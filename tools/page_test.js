@@ -1359,7 +1359,7 @@ async function areas(browser, base, seed) {
         reviews['q' + q.id] = {status: 'approved', fig: {zz_test: 'approved'}};
         const ok1 = qState(q) === 'approved';
         reviews['q' + q.id] = {status: 'approved', fig: {zz_test: 'changes'}};
-        const held = qState(q) !== 'approved', work = paperWork(q.doc).left.diagrams > 0;
+        const held = qState(q) !== 'approved', work = paperWork(q.doc).wait > 0;   // owner 30 Nov: waiting on Claude, not work for the checker
         reviews['q' + q.id] = {status: 'approved', fig: {}, fig_done: {zz_test: 'req -> redrawn'}};   // redrawn, not yet approved again
         const held2 = qState(q) !== 'approved';
         reviews['q' + q.id] = {status: 'approved', fig: {zz_test: 'approved'}, fig_done: {zz_test: 'req -> redrawn'}};
@@ -1367,7 +1367,7 @@ async function areas(browser, base, seed) {
         if (keep === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep;
         return {ok1, held, work, held2, ok2} });
       assert(!r.skip && r.ok1 && r.held && r.work && r.held2 && r.ok2, `diagram change request: ${JSON.stringify(r)}`);
-      return 'approved question with a diagram change request: not approved (out of the Bank) and its paper has diagram work left';
+      return 'approved question with a diagram change request: not approved (out of the Bank) and its paper waits on Claude';
     });
     await cp.context().close();
   }
@@ -3908,6 +3908,19 @@ async function trig1125(browser, base, seed) {
         tag: (document.querySelector('.iprow .rv-new')?.textContent || '')} });
     assert(r.n && !r.old && !r.bad && (!r.tag || r.tag === 'Still to do'), JSON.stringify(r));
     return `${r.n} papers; e.g. “${r.tag}”`;
+  });
+  // owner 30 Nov: "OK that flag should only appear if there is something ACTIVE for the checker (which is a he) to do."
+  await check('review: a diagram change waiting on Claude makes no "Still to do", but the paper is not cleared', page, async () => {
+    const r = await page.evaluate(() => { const W = [...allWork().values()], w0 = W.find(w => !w.n && !w.wait);
+      if (!w0) return {none: true};
+      const q = B.questions.find(q => w0.ids.includes(q.doc) && !q.dup_of && chkFigs(q).length), k = q && 'q' + q.id; if (!q) return {none: true};
+      const was = reviews[k]; reviews[k] = {...(was || {}), status: 'approved', fig: {...((was || {}).fig || {}), [chkFigs(q)[0]]: 'changes'}};
+      const w = paperWork(q.doc), out = {n: w.n, wait: w.wait, tag: leftTag(w), doc: q.doc};
+      if (was === undefined) delete reviews[k]; else reviews[k] = was;
+      return out });
+    assert(!r.none, 'no cleared paper with a diagram in the fixture');
+    assert(r.n === 0 && r.wait === 1 && r.tag === '', `a paper whose only item is a diagram sent to Claude: ${JSON.stringify(r)}`);
+    return `doc ${r.doc}: nothing left for the checker, 1 waiting on Claude, no tag`;
   });
   await check('standard trig: the exam builders list the same six rows; a home in them makes no review work', page, async () => {
     await page.evaluate(() => { location.hash = 'exams' }); await page.waitForFunction(() => view === 'exams', null, {timeout: 15000});

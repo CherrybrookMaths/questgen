@@ -3340,10 +3340,13 @@ function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k
   qs.forEach(q=>STEPS.forEach(([k])=>{if(inFilter(q,k)){total[k]++;if(isTodo(q,k))left[k]++}}));
   const pc=PCALL.list(ids);total.decide+=pc.length;left.decide+=pc.filter(c=>c.open).length;   // calls on the paper itself count in Your calls
   // owner 17 Nov: a paper is not cleared while any diagram in it waits on a requested change (it used to count as decided)
-  const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r)}).length;left.diagrams+=fx;total.diagrams+=fx;
+  // owner 30 Nov (a paper read "Still to do" while its only item was a diagram change sent to Claude): "OK that flag should only appear if
+  //   there is something ACTIVE for the checker (which is a he) to do." A diagram waiting on Claude is `wait`, not `left`: it keeps the paper
+  //   from counting as cleared (17 Nov rule above; 32_papers_q.js) but no longer makes the "Still to do" tag, the row highlight or the step badge
+  const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r)}).length;total.diagrams+=fx;
   const ready=ids.map(paperReady).filter(Boolean);left.sample+=ready.length;
   const n=STEPS.reduce((a,[k])=>a+left[k],0);
-  return {doc:main,ids,left,total,ready,n,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
+  return {doc:main,ids,left,total,ready,n,wait:fx,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
 // owner 25 Nov: "change the NOT LOOKED AT flag to a 'things still left to do' flag instead. word it in a way which makes sense" (replaces the
 //   24 Nov "Not looked at" tag): a paper with review work left is highlighted, and its tag says what is left, step by step
 // owner 25 Nov: "I'm not approving anything now, its just the checker": the orange "waiting on your call" marker is gone and a call reads as a
@@ -6581,7 +6584,7 @@ function reviewState(p){if(!B||!B.questions||!QG.detOK||typeof paperWork!=='func
   // owner 25 Nov ("when I switch to std, the adv ones none are reviewed"; Advanced "2 waiting" that were cleared): review state is known
   //   only for the course whose bank is open ('other' otherwise), and a paper retired whole (no questions left in the bank) has nothing to review
   if(!RV.m.has(p.id)){const ds=(p.f||[p.id]).filter(d=>B.docs[d]),fs=ds.filter(d=>B.questions.some(q=>q.doc===d));
-    RV.m.set(p.id,!ds.length?'other':fs.every(d=>paperWork(d).n===0)?'cleared':'waiting')}
+    RV.m.set(p.id,!ds.length?'other':fs.every(d=>{const w=paperWork(d);return w.n===0&&!w.wait})?'cleared':'waiting')}
   return RV.m.get(p.id)}
 // a batch of imported papers: cleared when every paper is (a paper not found stays waiting)
 const batchState=ps=>{const r=ps.map(reviewState).filter(s=>s!=='skip');return r.includes('other')?'other':r.length&&r.every(s=>s==='cleared')?'clr':'wait'};
@@ -7212,7 +7215,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'a66071e857e798bb',stale:false,t:null,at:0,
+const FRESH={build:'72cf4b5bde140b2b',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}

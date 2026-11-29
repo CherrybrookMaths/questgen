@@ -88,7 +88,7 @@ function reviewState(p){if(!B||!B.questions||!QG.detOK||typeof paperWork!=='func
   // owner 25 Nov ("when I switch to std, the adv ones none are reviewed"; Advanced "2 waiting" that were cleared): review state is known
   //   only for the course whose bank is open ('other' otherwise), and a paper retired whole (no questions left in the bank) has nothing to review
   if(!RV.m.has(p.id)){const ds=(p.f||[p.id]).filter(d=>B.docs[d]),fs=ds.filter(d=>B.questions.some(q=>q.doc===d));
-    RV.m.set(p.id,!ds.length?'other':fs.every(d=>paperWork(d).n===0)?'cleared':'waiting')}
+    RV.m.set(p.id,!ds.length?'other':fs.every(d=>{const w=paperWork(d);return w.n===0&&!w.wait})?'cleared':'waiting')}
   return RV.m.get(p.id)}
 // a batch of imported papers: cleared when every paper is (a paper not found stays waiting)
 const batchState=ps=>{const r=ps.map(reviewState).filter(s=>s!=='skip');return r.includes('other')?'other':r.length&&r.every(s=>s==='cleared')?'clr':'wait'};
