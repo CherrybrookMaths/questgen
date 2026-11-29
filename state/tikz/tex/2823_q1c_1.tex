@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+% 2019 Knox AT1 Q1(c): Vietnam Airlines boarding pass, remade as plain text and boxes (checker 30 Nov: "remake the boarding ticket").
+% Units = pt of the crop (184 x 118 pt), y downwards. Logos, no-smoking icons and the Vietnamese halves of the field names are left out.
+\begin{tikzpicture}[x=1pt,y=-1pt]
+\tikzset{fl/.style={anchor=base west,inner sep=0pt,font=\sffamily\fontsize{3.8}{4.5}\selectfont},
+  fv/.style={anchor=base west,inner sep=0pt,font=\ttfamily\bfseries\fontsize{6.8}{8}\selectfont}}
+\draw[rounded corners=2pt] (0,0) rectangle (183,117);
+\draw (0,19) -- (183,19) (0,109) -- (183,109);
+% header
+\node[anchor=base west,inner sep=0pt,font=\sffamily\fontsize{7.5}{9}\selectfont] at (6,13) {Vietnam Airlines};
+\node[anchor=base west,inner sep=0pt,font=\itshape\fontsize{11}{13}\selectfont] at (94,13) {Economy Class};
+% fields
+\node[fl] at (17,24) {CARRIER};          \node[fv] at (21,32) {VIETNAM AIRLINES};
+\node[fv] at (104,27.5) {TKNE/7385700368158C2};
+\node[fl] at (17,44) {NAME};             \node[fv] at (21,51) {BILTON/MICHAEL NATHA};
+\node[fl] at (104,44) {FLIGHT};          \node[fv] at (104,51) {VN318};
+\node[fl] at (152,44) {DATE};            \node[fv,anchor=base east] at (176,51) {16MAR};
+\node[fl] at (17,61.5) {FROM};           \node[fv] at (21,68.5) {DA NANG};
+\node[fl] at (104,61.5) {GATE};
+\node[fl] at (129,61.5) {BOARDING TIME}; \node[fv] at (146,69) {21:15};
+\node[fl] at (17,79) {TO};               \node[fv] at (21,86.5) {HANOI};
+\node[fl] at (104,79) {SEAT};            \node[fv] at (106,86.5) {29A};
+\node[fv] at (129,81) {SEQ NO.: 94};
+\node[fl] at (17,98) {REMARKS};
+% footer
+\node[anchor=base,inner sep=0pt,font=\ttfamily\bfseries\fontsize{5}{6}\selectfont] at (109,115) {BOARDING PASS};
+\end{tikzpicture}
+\end{document}
