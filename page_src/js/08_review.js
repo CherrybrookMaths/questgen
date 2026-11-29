@@ -147,10 +147,13 @@ function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k
   qs.forEach(q=>STEPS.forEach(([k])=>{if(inFilter(q,k)){total[k]++;if(isTodo(q,k))left[k]++}}));
   const pc=PCALL.list(ids);total.decide+=pc.length;left.decide+=pc.filter(c=>c.open).length;   // calls on the paper itself count in Your calls
   // owner 17 Nov: a paper is not cleared while any diagram in it waits on a requested change (it used to count as decided)
-  const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r)}).length;left.diagrams+=fx;total.diagrams+=fx;
+  // owner 30 Nov (a paper read "Still to do" while its only item was a diagram change sent to Claude): "OK that flag should only appear if
+  //   there is something ACTIVE for the checker (which is a he) to do." A diagram waiting on Claude is `wait`, not `left`: it keeps the paper
+  //   from counting as cleared (17 Nov rule above; 32_papers_q.js) but no longer makes the "Still to do" tag, the row highlight or the step badge
+  const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r)}).length;total.diagrams+=fx;
   const ready=ids.map(paperReady).filter(Boolean);left.sample+=ready.length;
   const n=STEPS.reduce((a,[k])=>a+left[k],0);
-  return {doc:main,ids,left,total,ready,n,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
+  return {doc:main,ids,left,total,ready,n,wait:fx,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
 // owner 25 Nov: "change the NOT LOOKED AT flag to a 'things still left to do' flag instead. word it in a way which makes sense" (replaces the
 //   24 Nov "Not looked at" tag): a paper with review work left is highlighted, and its tag says what is left, step by step
 // owner 25 Nov: "I'm not approving anything now, its just the checker": the orange "waiting on your call" marker is gone and a call reads as a

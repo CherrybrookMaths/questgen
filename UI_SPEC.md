@@ -1387,6 +1387,10 @@ looked at" tag) in Review's papers list and on the Papers page, whose subtitle c
 Steve's (checkerSeen).
 
 **Replaced 25 Nov.** Owner: "Also change the NOT LOOKED AT flag to a 'things still left to do' flag instead. word it in a way which makes sense". A paper with review work left is highlighted (blue edge) and its tag lists what is left, e.g. "Still to do: 2 flagged questions, 3 diagrams, 1 spot-check" (08_review.js leftTag), in Review's papers list and on the Papers page; the Papers subtitle counts papers "with things still to do"; the progress filter's "Review work left" reads "Things still to do" and the "Not looked at by the checker" option is gone. Then: "No one call for Steve or diagrams , just still to do.": the tag reads only "Still to do"; the breakdown ("1 decision, 3 diagrams") is its hover title.
+**30 Nov.** A paper (2022 Ascham AT4) read "Still to do" while its only item was a diagram change sent to Claude. Owner: "OK that flag should
+only appear if there is something ACTIVE for the checker (which is a he) to do." A diagram waiting on a requested change now counts as
+`wait`, not as work left (08_review.js workOf): no tag, no highlight, no step badge, and the paper leaves the Inbox list until Claude hands
+the diagram back. It still keeps the paper from counting as cleared (the 17 Nov rule; 32_papers_q.js).
 
 ## Bank: the level under a topic (24 Nov)
 Owner 24 Nov, on the Standard Bank cards "Critical path analysis · Critical path analysis 12" (also Formulas and equations,
