@@ -1,0 +1,86 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+% 2020 CTHS AP4 Standard Q34: section of an electricity bill (checker 30 Nov: "redraw the bill"). 1 unit = 1 crop pixel.
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\sffamily]
+  \def\fa{\sffamily\fontsize{3.4}{4.1}\selectfont}% chart labels
+  \def\fb{\sffamily\fontsize{4.1}{5}\selectfont}% left panel text
+  \def\fc{\sffamily\fontsize{4.6}{5.5}\selectfont\bfseries}% right panel text
+  % ---------- left panel ----------
+  \draw (2,0) rectangle (428,424);
+  % legend
+  \fill[black!30] (60,18) rectangle (86,26); \node[anchor=west,font=\fa\bfseries] at (88,22) {Offpeak};
+  \fill[black!50] (128,18) rectangle (156,26); \node[anchor=west,font=\fa\bfseries] at (158,22) {Shoulder};
+  \fill[black!72] (196,18) rectangle (228,26); \node[anchor=west,font=\fa\bfseries] at (230,22) {Peak};
+  \draw (262,22)--(287,22); \fill (274.5,18.5)--(278.5,25)--(270.5,25)--cycle;
+  \node[anchor=west,font=\fa\bfseries] at (290,22) {Greenhouse Gas};
+  % bars (bottom at y = 205.7; 1 kWh = 3.4 px)
+  \foreach \xa/\pk/\op in {74/148.7/126.3, 135/151/133, 197/87.7/64, 258/165/144, 319/148.7/127.7}{
+    \fill[black!72] (\xa,205.7) rectangle (\xa+34,\pk);
+    \fill[black!30] (\xa,\pk) rectangle (\xa+34,\op);
+  }
+  % axes
+  \draw (61,35.7)--(61,205.7)--(368,205.7)--(368,35.7);
+  \foreach \v [count=\i from 0] in {0,10,20,30,40,50}{
+    \draw (57,205.7-34*\i)--(65,205.7-34*\i);
+    \node[anchor=east,font=\fa] at (54,205.7-34*\i) {\v};
+  }
+  \foreach \v [count=\i from 0] in {0.0,0.8,1.6,2.4,3.2,4.0}{
+    \draw (364,205.7-34*\i)--(372,205.7-34*\i);
+    \node[anchor=west,font=\fa] at (375,205.7-34*\i) {\v};
+  }
+  \foreach \x in {122,183,245,305}{\draw (\x,205.7)--(\x,210);}
+  \node[rotate=90,font=\fb] at (27,140) {kWh};
+  \node[rotate=90,font=\fb] at (407,140) {Tonnes};
+  \foreach \x/\a/\b in {91/Previous/Year, 152/Nov/2019, 214/Jan/2020, 275/Apr/2020, 336/Current/Read}{
+    \node[font=\fa,align=center] at (\x,224) {\a\\\b};
+  }
+  % greenhouse gas line (1 tonne = 42.5 px)
+  \draw (91,126)--(152,140)--(214,74)--(275,144.3)--(336,127.3);
+  \foreach \x/\y in {91/126, 152/140, 214/74, 275/144.3, 336/127.3}{\fill (\x,\y-3.5)--(\x+3.2,\y+2)--(\x-3.2,\y+2)--cycle;}
+  % account summary text
+  \node[anchor=west,font=\fb,align=left,inner sep=0pt] at (20,266.5) {%
+    Average daily usage cost for this account (incl.\ STP): \$6.70\\
+    Average daily usage for this account: 22.76 kWh\\
+    Your greenhouse gas emissions: 1.84 tonnes.\\
+    For more information see www.energymadeeasy.gov.au};
+  \node[anchor=west,font=\fb\bfseries,inner sep=0pt] at (20,311) {Compare your usage to your local area averages};
+  % area-average table
+  \draw (12,323) rectangle (420,389);
+  \draw (12,346)--(420,346); \draw (12,368)--(420,368);
+  \foreach \x in {230,268,306,344,382}{\draw (\x,323)--(\x,389);}
+  \fill[shade dense dots, stipple color=black!45] (382.3,368.3) rectangle (419.7,388.7);
+  \node[anchor=west,font=\fb] at (16,334.5) {Number of people in household};
+  \node[anchor=west,font=\fb] at (16,357) {Average daily household usage (kWh)};
+  \node[anchor=west,font=\fb] at (16,378.5) {Your average daily usage};
+  \foreach \v [count=\i from 0] in {1,2,3,4,5}{\node[font=\fb\bfseries] at (249+38*\i,334.5) {\v};}
+  \foreach \v [count=\i from 0] in {8.769,13.132,13.934,17.297,19.725}{\node[font=\fa] at (249+38*\i,357) {\v};}
+  \node[font=\fa] at (401,378.5) {\halo{22.8}};
+  \node[anchor=west,font=\fa\bfseries\itshape,align=left,inner sep=0pt] at (20,404) {%
+    To find out more about how the average household energy usage is\\
+    calculated, get some energy efficiency tips and compare retail energy prices,};
+  % ---------- right panel ----------
+  \draw (432,5) rectangle (899,420);
+  \foreach \y in {28,157,201,223,267}{\draw (432,\y)--(899,\y);}
+  \draw (775,5)--(775,28); \draw (775,201)--(775,223);
+  \begin{scope}[every node/.style={anchor=west,font=\fc,inner sep=0pt}]
+    \node at (444,17) {ISSUE DATE 16 AUG 20};
+    \node at (444,39) {TRANSACTIONS SINCE PREVIOUS ACCOUNT};
+    \node at (444,60) {(Incl GST)};
+    \node at (444,81) {Previous Invoice Amount};             \node at (787,82) {\$500.04};
+    \node at (444,103) {Pay On Time\texttrademark\ Discount {\fontsize{3.8}{4.5}\selectfont(incl GST of \$4.55)}}; \node at (787,104) {\$50.00 Cr};
+    \node at (444,124) {Payment Received - Thank You};       \node at (787,125) {\$450.04 Cr};
+    \node at (444,145) {Balance Brought Forward};            \node at (787,147) {\$0.00};
+    \node at (444,168) {CURRENT TRANSACTIONS (Incl GST)};
+    \node at (444,190) {Electricity Charges \$643.26};
+    \node at (444,212) {TOTAL CURRENT TRANSACTIONS (Incl GST)}; \node at (787,212) {\$643.26};
+    \node at (444,234) {TOTAL AMOUNT DUE (Incl GST)};        \node at (787,234) {\$643.26};
+    \node at (444,254) {Total GST for this account is \$53.93};
+    \node[font=\sffamily\fontsize{6.3}{7.5}\selectfont\bfseries] at (444,283) {10\% PAY ON TIME\texttrademark\ DISCOUNT};
+    \node[font=\sffamily\fontsize{6.3}{7.5}\selectfont\bfseries] at (787,283) {\$64.33 Cr};
+    \node at (444,308) {if paid by 05 SEPT 20};
+    \node at (444,369) {Total Amount Due with discount (Incl GST)};
+    \node[font=\sffamily\fontsize{5.8}{7}\selectfont\mdseries] at (787,369) {XXXXXXX};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

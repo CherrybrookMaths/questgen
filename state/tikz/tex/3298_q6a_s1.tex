@@ -6,7 +6,9 @@
   \draw[->] (0,0) -- (15.1,0) node[right, inner sep=3pt, font=\large] {$x$};
   \draw[->] (0,0) -- (0,9.1) node[above, inner sep=3pt, font=\large] {$M$};
   \foreach \i in {1,...,14} \node[font=\large] at (\i,-0.58) {$\i$};
-  \foreach \i in {1,...,8} \node[font=\large, anchor=east] at (-0.18,\i) {$\i$};
+  \foreach \i in {1,...,14} \draw (\i,0) -- (\i,-0.12);
+  \foreach \i in {1,...,8} \draw (0,\i) -- (-0.12,\i);
+  \foreach \i in {1,...,8} \node[font=\large, anchor=east] at (-0.24,\i) {$\i$};
   \node[font=\large] at (-0.4,-0.5) {$0$};
   \node[font=\large, rotate=90] at (-1.5,4.55) {Mass (kg)};
   \node[font=\large] at (7.25,-1.52) {Number of days};

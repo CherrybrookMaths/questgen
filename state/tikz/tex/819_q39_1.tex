@@ -2,22 +2,26 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
-% back and hidden edges first (behind the spheres)
+% depth order copied from the crop (checker 30 Nov: "look at teh original image and just copy it I want to see the two
+% bottom lines connectig the the backmost bottom point to be seen where the balls are not. the front line should go in
+% front of the balls"):
+% 1. top face, back verticals and the two bottom edges that meet at the back bottom corner (298,311): drawn first,
+%    so the opaque balls hide them where they overlap and they show everywhere else
 \draw (95,67) -- (297,20) -- (388,100) -- (185,140) -- cycle;
 \draw (95,67) -- (95,355);
-\draw (297,20) -- (297,300);
-% checker 30 Nov: "keep the back lines just put them behind the spheres": the vertical that runs through the balls
-% is drawn before them, so the opaque balls hide it where they overlap (as in the crop)
-\draw (185,140) -- (185,415);
-% six balls as in the crop, drawn back to front: back row (left, middle, right),
+\draw (95,355) -- (298,311) -- (388,386);
+\draw (297,20) -- (298,311);
+% 2. six balls as in the crop, drawn back to front: back row (left, middle, right),
 % then the right ball, then the front row; highlight at upper right as in the crop
-\foreach \x/\y in {281/303, 217/318, 151/337, 332/337, 269/351, 204/362} {
+\foreach \x/\y in {281/303, 217/318, 151/337, 332/337, 269/351, 204/371} {
   \shade[ball color=black!10, shading angle=-90, draw=black!35, line width=0.3pt] (\x,\y) circle (40);
 }
-% near edges drawn over the balls: checker 25 Nov "put the front line of rectangle so that it is infront of the balls"
-\draw (95,355) -- (185,415) -- (388,380) -- (388,100);
+% 3. near edges drawn over the balls: checker 25 Nov "put the front line of rectangle so that it is infront of the balls";
+%    the front vertical crosses in front of the two left balls, as in the crop
+\draw (95,355) -- (185,430) -- (388,386) -- (388,100);
+\draw (185,140) -- (185,430);
 \node[font=\small] at (45,200) {40 cm};
-\node[font=\small] at (93,398) {20 cm};
-\node[font=\small] at (313,430) {30 cm};
+\node[font=\small] at (93,402) {20 cm};
+\node[font=\small] at (313,434) {30 cm};
 \end{tikzpicture}
 \end{document}
