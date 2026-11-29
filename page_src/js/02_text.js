@@ -69,6 +69,9 @@ function dtHTML(id,opts={}){
       const k=span[ri+','+c]; if(k>1) skip=k-1; const rs=rspan[ri+','+c]; const at=(k>1?` colspan="${k}"`:'')+(rs>1?` rowspan="${rs}"`:'');
       // checker 23 Nov (2023 HSC Std Q17): "shade out the boxes that are same city to the same city": a cell holding \shade is a grey, empty box, as printed
       if(String(r[c]??'').trim()==='\\shade'){ out+=`<td class="shd"${at}></td>`; continue }
+      // checker 30 Nov (2019 CTHS AP4 Q19a): "add the slashes in the diagram that are in the original table": a cell holding \slash is an
+      // empty box crossed by one line from bottom-left to top-right, as printed (a building's cell with itself in a cost table)
+      if(String(r[c]??'').trim()==='\\slash'){ out+=`<td class="slc"${at}><svg class="dgl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="100" x2="100" y2="0"/></svg></td>`; continue }
       // checker 25 Nov (2023 William Clarke AT3 Q9): "move hte dollar signs to the left rather than in the center": a body cell that
       // starts with \lcell is left-aligned, as the paper prints it (only cells marked so; every other table keeps centred cells)
       if(!head&&c>=lc&&/^\\lcell(?![a-zA-Z])/.test(String(r[c]??'').trim())){ out+=`<td class="lft"${at}>${cell(String(r[c]).trim().replace(/^\\lcell\s*/,''))}</td>`; continue }
