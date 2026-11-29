@@ -430,9 +430,10 @@ document
     marks: 1
     needs_review: 0
     data_table Tp12562_1
+      caption: stem-and-leaf plot of daily coffee sales
       header_rows: 0
-      label_col: 0
-      rows_json: [["3", "x\\ 6\\ 6"], ["4", "4\\ 8\\ 8\\ 9"], ["5", "0\\ 4\\ 7"], ["6", "3"], ["7", "1\\ 7"]]
+      label_col: 1
+      rows_json: [["3", "x 6 6"], ["4", "4 8 8 9"], ["5", "0 4 7"], ["6", "3"], ["7", "1 7"]]
       source_latex: $$\begin{array}{c|l} 3 & x\ 6\ 6 \\ 4 & 4\ 8\ 8\ 9 \\ 5 & 0\ 4\ 7 \\ 6 & 3 \\ 7 & 1\ 7 \end{array}$$
     tag 2024 S11-098
       focus_area: Data analysis
@@ -1486,7 +1487,7 @@ document
     caption: triangle with angle 23°37', sides 54.1 cm and 25 cm, obtuse angle theta
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Obtuse triangle in the crop's proportions. A 23°37′ arc with an arrowhead and a leader line marks the top vertex; a θ arc with an arrowhead onto the base marks the obtuse vertex. Side labels 54.1 cm and 25 cm. Labels were moved slightly so they clear the lines (rules 6a/11). Arcs are centred on the vertices (rules 14, 22) and arrowheads are filled -latex (rule 4).
+    redraw_notes: Obtuse triangle in the crop's proportions. A 23°37′ arc with an arrowhead and a leader line marks the top vertex; a θ arc with an arrowhead onto the base marks the obtuse vertex. Side labels 54.1 cm and 25 cm. Labels were moved slightly so they clear the lines (rules 6a/11). Arcs are centred on the vertices (rules 14, 22) and arrowheads are filled -latex (rule 4). Checker 30 Nov (2019-CTHS-AP4-STD-Q16b): "remove the arrows" -> Removed the arrowheads from the 23°37′ and θ angle arcs; the arcs, leader line and labels are unchanged.
   part -  id 12574
     ordinal: 1
     latex: |
@@ -2668,7 +2669,7 @@ document
   data_table 707_q19a_t1
     header_rows: 1
     label_col: 1
-    rows_json: [["", "A", "B", "C", "D", "E"], ["A", "", "10", "\\text{-}", "12", "7"], ["B", "10", "", "4", "11", "12"], ["C", "\\text{-}", "4", "", "6", "\\text{-}"], ["D", "12", "11", "6", "", "9"], ["E", "7", "12", "\\text{-}", "9", ""]]
+    rows_json: [["", "A", "B", "C", "D", "E"], ["A", "\\slash", "10", "\\text{-}", "12", "7"], ["B", "10", "\\slash", "4", "11", "12"], ["C", "\\text{-}", "4", "\\slash", "6", "\\text{-}"], ["D", "12", "11", "6", "\\slash", "9"], ["E", "7", "12", "\\text{-}", "9", "\\slash"]]
     spans_json: []
   part a  id 12593
     ordinal: 1
@@ -3326,10 +3327,11 @@ document
     page: 21
     bbox: [25, 88, 580, 770]
     png_path: figures/707_q21a_1.png
+    tikz_path: tikz/tex/707_q21a_1.tex
     caption: floor plan of first floor addition with dimensions, scale 1:100
-    redraw_status: keep_crop
-    redraw_class: photo
-    redraw_notes: Detailed architectural floor plan: dozens of rooms, doors, fixtures and dimension chains, plus the coffee-spill blot the question depends on. A TikZ redraw cannot reasonably be faithful to this, so the crop is kept.
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Full TikZ redraw of the first-floor plan at true printed size (1:100), measured from the paper at 300 dpi: double-line walls, 10 hinged internal doors, sliding robe doors, windows W1-W10, every printed dimension as printed (some do not add up in the paper; kept as printed, rule 1), ensuite length hidden under the coffee spill as in the paper. Checker 30 Nov (2019-CTHS-AP4-STD-Q21a): "redraw the house plans" -> Redrew the whole first-floor plan in TikZ at true 1:100 size (walls as double lines, 10 hinged internal doors, sliding robe doors, windows W1-W10, fixtures, room labels and every printed dimension), with the coffee spill still covering the ensuite length.
   part a  id 12604
     ordinal: 1
     latex: How many internal doors need to be ordered for this addition, excluding sliding doors?
