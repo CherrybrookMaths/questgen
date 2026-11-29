@@ -128,5 +128,23 @@
   },
   "notes": "No import running, no requests. Restored questions_20261126-2011 (matches v367; last night's 27 Nov night_log entry is not in this file: GitHub main was force-updated to v367 after that run). Fetched 60 published files + 40 asset packs (one read each). Folder rescan: 8 search_files calls (ancestors, pageSize 1000, orderBy modifiedTime desc), 7,067 items: 217 new files recorded (all Year 12 Standard folders, status excluded), 0 copies, 0 moved, 31 missing (same as before). Images: 0 cleared. Difficulty: 225 ratings, database already held them. Lean: 1 CSS rule removed. Prepublish needed the Pillow reinstall again (system PIL broken); core test 229/229, 0 blockers; published v368 (first publish refused until the live page and 8 data files were read; live = v367 exactly). Full page test 286/287: same dataSplit check as 26 Nov. DB backup questions_20261128-2229 uploaded (4 parts), 20261126-2011 set renamed superseded.",
   "effort": "light; the reviews export (6 pages) and folder listing (8 pages) were most of the tool calls"
+ },
+ {
+  "night": "2026-11-29",
+  "started": "2026-11-29T22:11+11:00",
+  "finished": "2026-11-29T22:33+11:00",
+  "minutes": {
+   "setup_restore_fetch": 4,
+   "requests": 0,
+   "folder_rescan": 2,
+   "images": 1,
+   "difficulty": 1,
+   "lean": 1,
+   "prepublish_publish": 0,
+   "full_page_test": 14,
+   "backup_push": 1
+  },
+  "notes": "No import running, no requests. Restored questions_20261128-2229 (matches v368). Fetched 60 published files + 40 asset packs (one read each); Pillow/pymupdf needed installing into /usr/local python (python3 -m pip). Folder rescan: 8 search_files calls (ancestors, pageSize 1000, orderBy modifiedTime desc), 7,067 items: 0 new, 0 copies, 0 moved, 31 missing (unchanged). Reviews export 6 pages (pages 3-6 and difficulty by a subagent to keep the listing out of context). Images: 0 cleared. Difficulty: 225 ratings, database already held them. Lean: nothing to clean; no page_src/tools commits since last night. Rebuild changed only build stamps, so the site files were reverted and nothing was published (live stays v368). First full page test 278/287: caused by this run, site/data/version.json (untracked) kept the rebuilt build id after git checkout of review.html, so the page saw itself as stale; restored the live version.json and reran: 287/287 (dataSplit passed tonight). Database unchanged: no backup.",
+  "effort": "light; folder listing and reviews export were most of the tool calls"
  }
 ]
