@@ -23,6 +23,13 @@
   \draw[wall] (712,352) -- (874,352);                      % Bedroom 3 bottom
   \draw[wall] (758,352) -- (758,445) -- (720,445);         % ensuite left wall
   \draw[wall] (758,445) -- (806,445); \draw[wall] (842,445) -- (874,445); % ensuite bottom, door to Bedroom 1
+  % doors (added 30 Nov, checker: "add doors"): leaf drawn open (0.6pt) from the hinge jamb, swing arc radius = opening width
+  \draw[wall] (668,208) -- (676,208);                      % jamb stub beside the Bedroom 2 door
+  \draw (721,208) -- (721,163); \draw (676,208) arc[start angle=180, end angle=270, radius=45];   % Bedroom 2 (opens up into it)
+  \draw (640,302) -- (640,266); \draw (604,302) arc[start angle=180, end angle=270, radius=36];   % BATH (opens up into it)
+  \draw (721,310) -- (763,310); \draw (721,352) arc[start angle=90, end angle=0, radius=42];      % Bedroom 3 (opens right into it)
+  \draw (712,352) -- (712,396); \draw (668,352) arc[start angle=180, end angle=90, radius=44];    % Bedroom 1 (opens down into it)
+  \draw (842,445) -- (842,481); \draw (806,445) arc[start angle=180, end angle=90, radius=36];    % ensuite BATH (opens into Bedroom 1)
   % linen cupboard and fireplace
   \draw (611,352) rectangle (668,378); \node[font=\fontsize{6}{7}\selectfont] at (639,366) {linen};
   \draw (20,480) rectangle (57,556);
@@ -35,7 +42,7 @@
   \node[room] at (138,193) {Dining Room};
   \node[room] at (302,296) {Kitchen};
   \node[room] at (472,199) {Family Room};
-  \node[room, rotate=90] at (621,236) {BATH};
+  \node[room, rotate=90] at (621,224) {BATH};
   \node[room] at (604,322) {HALL};
   \node[big] at (762,68) {Bedroom 2};
   \node[big] at (797.5,246) {Bedroom 3};
