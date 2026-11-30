@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (O) at (432,243);
+\draw[aux,->] (O)--(432,80);
+\node at (432,60) {N};
+\draw (O)--(563,93); \draw (O)--(246,157); \draw (O)--(100,281); \draw (O)--(520,425);
+\node[anchor=west] at (560,92) {$S$\ 039$^\circ$};
+\node[anchor=east] at (240,162) {311$^\circ$\ \,$R$};
+\node[anchor=east] at (93,282) {260$^\circ$\ \,$Q$};
+\node at (555,465) {$T$\ 142$^\circ$};
+\node at (452,258) {$O$};
+\node at (285,222) {55 m}; \node at (538,213) {32 m}; \node at (290,284) {42 m}; \node at (512,327) {40 m};
+\node[align=center] at (812,298) {NOT TO\\SCALE};
+% angles (solution): 49 between N and OR, 39 between N and OS, 118 between OQ and OT
+\draw (432,133) arc[start angle=90,end angle=155.2,radius=110];
+\draw (432,113) arc[start angle=90,end angle=48.9,radius=130];
+\draw ($(O)+(186.5:62)$) arc[start angle=186.5,end angle=295.8,radius=62];
+\node at ($(O)+(122:140)$) {$49^\circ$};
+\node at ($(O)+(68:160)$) {$39^\circ$};
+\node at ($(O)+(240:88)$) {$118^\circ$};
+\end{tikzpicture}
+\end{document}

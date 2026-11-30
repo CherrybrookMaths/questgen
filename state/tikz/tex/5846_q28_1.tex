@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (F) at (510,35); \coordinate (E) at (232,127); \coordinate (H) at (612,175);
+\coordinate (C) at (45,314); \coordinate (D) at (185,360); \coordinate (G) at (605,315); \coordinate (Dam) at (418,406);
+\draw (E)--(F)--(H)--(E)--(C)--(D)--(E); \draw (D)--(H)--(G)--(Dam)--(D);
+\foreach \p in {F,E,H,C,D,G,Dam} \fill (\p) circle (2.6);
+\node at (528,22) {$F$}; \node at (218,104) {$E$}; \node at (628,177) {$H$};
+\node at (20,318) {$C$}; \node at (176,384) {$D$}; \node at (624,322) {$G$};
+\node at (418,433) {Dam};
+\node at (372,55) {4}; \node at (603,95) {3}; \node at (450,118) {6};
+\node at (80,240) {10}; \node at (226,255) {3}; \node at (432,286) {8};
+\node at (646,252) {1}; \node at (100,357) {4}; \node at (296,409) {5}; \node at (518,383) {6};
+\end{tikzpicture}
+\end{document}

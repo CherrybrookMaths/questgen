@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\Large]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}}}
+\coordinate (So) at (213,308); \coordinate (A) at (408,178); \coordinate (B) at (408,373);
+\coordinate (C) at (668,113); \coordinate (D) at (603,308); \coordinate (E) at (797,437); \coordinate (T) at (927,307);
+\draw[mid] (So)--(A); \draw[mid] (So)--(B); \draw[mid] (B)--(A); \draw[mid] (A)--(C);
+\draw[mid] (A)--(D); \draw[mid] (D)--(C); \draw[mid] (C)--(T); \draw[mid] (B)--(E);
+\draw[mid] (E)--(D); \draw[mid] (E)--(T);
+\foreach \p in {So,A,B,C,D,E,T} \fill (\p) circle (4.5);
+\draw[aux] plot[smooth,tension=0.6] coordinates{(592,68) (602,128) (572,210) (545,290) (552,340) (620,350) (700,322) (770,302) (845,312) (905,355) (933,405) (940,447)};
+\node at (537,100) {$8$}; \node at (284,208) {$6$}; \node at (522,218) {$11$}; \node at (668,225) {$10$};
+\node at (822,178) {$7$}; \node at (447,285) {$2$}; \node[anchor=east] at (192,300) {source};
+\node[anchor=west] at (945,307) {sink}; \node at (287,385) {$7$}; \node at (720,348) {$x$};
+\node at (590,442) {$9$}; \node at (887,405) {$8$};
+\end{tikzpicture}
+\end{document}

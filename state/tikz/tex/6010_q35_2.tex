@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (30,355)--(400,355);
+\draw[->] (65,380)--(65,18);
+\draw[line width=0.9pt] plot[smooth, domain=0:16, samples=90] ({65+\x*19.375},{355-263*\x*(16-\x)/64});
+\node at (45,377) {$O$};
+\node at (330,377) {16};
+\node at (392,378) {$x$};
+\node at (44,22) {$A$};
+\end{tikzpicture}
+\end{document}

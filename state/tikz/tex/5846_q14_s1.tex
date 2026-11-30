@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (J) at (155,455); \coordinate (A) at (440,125);
+% Jessica compass
+\draw[->] (155,525) -- (155,375);
+\draw (65,455) -- (240,455);
+\node at (155,355) {N};
+% Audrey compass
+\draw[->] (440,215) -- (440,55);
+\draw (370,125) -- (500,125);
+\node at (440,35) {N};
+% journey line
+\draw (J) -- (A);
+% 50 at Jessica
+\draw[shift={(J)}, domain=49.2:90, samples=30, smooth] plot ({70*cos(\x)},{-70*sin(\x)});
+\node at ({155+95*cos(70)},{455-95*sin(70)}) {$50^\circ$};
+% 230 reflex bearing at Audrey
+\draw[->, shift={(A)}, domain=90:-130.8, samples=60, smooth] plot ({30*cos(\x)},{-30*sin(\x)});
+\node[anchor=west] at (478,150) {$230^\circ$};
+% 50 alternate at Audrey
+\draw[shift={(A)}, domain=229.2:270, samples=30, smooth] plot ({85*cos(\x)},{-85*sin(\x)});
+\node at ({440+62*cos(249.6)},{125-62*sin(249.6)}) {$50^\circ$};
+\node[anchor=west] at (520,55) {Audrey};
+\node[anchor=west] at (40,570) {Jessica};
+\end{tikzpicture}
+\end{document}

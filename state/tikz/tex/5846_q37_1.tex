@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (O) at (75,248); \coordinate (M) at (288,148); \coordinate (B) at (75,453);
+\draw[->] (O)--(75,38);
+\node at (73,22) {N};
+\draw (O)--(M); \draw (O)--(B); \draw[aux] (B)--(M);
+\foreach \p in {O,M,B} \fill (\p) circle (5);
+\node at (318,146) {$M$}; \node at (55,250) {$O$}; \node at (75,485) {$B$};
+\end{tikzpicture}
+\end{document}
