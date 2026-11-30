@@ -71,6 +71,13 @@ non-zero, printing the end of its log and the resume command (`--from <step>`; `
 step of Batch 16 ran without the split. The session still keeps progress/queue and progress/jobs current (CLAUDE.md)
 and runs the steps after verify by hand.
 
+### Publish each batch as it finishes (30 Nov)
+Owner 30 Nov: "Once a batch is done, lets get it up while the others continue to work, so that the checekr can continue his role".
+In a multi-batch run, each batch is published (prepublish, publish, mark-published, push) as soon as its steps after verify are done, so
+the checker can review it. The next batch waits until that publish is pushed: both write the same bank files, and mark-published commits
+the whole checkout, so a batch still running would land half-done on main (the night run publishes from main). Cost: about 20 minutes per
+publish added to the run.
+
 ### Copy check before any API spend (24 Nov; owner 23 Nov: "yes I do want c as well.")
 Schools sit commercial trials under their own name, and the API import paid for papers already in the bank: 2022 NEAP AT4 (doc 277,
 Batch 12, US$6.44) is 2022 Knox AT4 (doc 1612, Batch 11); 2021 King's AT4 (doc 1051, Batch 17, US$3.07) is the 2021 PEM trial (doc 1315,
