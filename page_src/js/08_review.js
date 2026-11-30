@@ -96,7 +96,10 @@ function approvedAt(q){const r=reviews['q'+q.id];if(r?.status==='approved')retur
 // flags waiting a drop down too so we can see": a question with a flag Claude has not fixed yet, or a diagram change request,
 // is waiting for Claude (waitQ) and is never "back", even when an older fix of it is still recorded.
 const waitR=r=>!!r&&((r.status==='flagged'&&!r.fixed)||Object.values(r.fig||{}).includes('changes'));
-const waitFlag=r=>!!r&&r.status==='flagged'&&!r.fixed;   // a flag the checker sent that Claude has not fixed yet
+// owner 30 Nov (QID 6841, 2022 Knox AT3 Q1(c): "This is still showing as a still to do, so is quite a few Year 12 std Batch 21 eaxms"): a
+//   flagged question whose OLD fix note is still recorded but which carries a new request (re-flagged, or a diagram change) is waiting on
+//   Claude too: the same test as the "Waiting for Claude" box (waitR), so the tag and the box never disagree
+const waitFlag=r=>!!r&&r.status==='flagged'&&waitR(r);
 function waitQ(q){return !q.dup_of&&waitR(reviews['q'+q.id])}
 function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.push(['Question',r.note||'(no note written)']);
   for(const [k,v] of Object.entries(r.fig||{}))if(v==='changes')rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',r.fig_notes?.[k]||'(no request written)']);

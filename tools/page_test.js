@@ -3948,13 +3948,16 @@ async function trig1125(browser, base, seed) {
       const k = 'q' + q.id, was = reviews[k];
       reviews[k] = {...(was || {}), status: 'flagged', note: 'wrong key', fixed: null};
       const a = {todo: isTodo(q, 'decide'), wait: paperWork(q.doc).wait};
-      reviews[k] = {...reviews[k], fixed: {note: 'Claude: fixed'}};
+      reviews[k] = {...reviews[k], fixed: {note: 'Claude: fixed'}, fig: {[(figKeys(q).all[0] || 'zz')]: 'changes'}};   // owner 30 Nov (QID 6841): old fix + new request
+      a.refl = {todo: isTodo(q, 'decide'), wait: paperWork(q.doc).wait, box: waitR(reviews[k])};
+      reviews[k] = {...reviews[k], fig: {}};
       const b = {todo: isTodo(q, 'decide')};
       if (was === undefined) delete reviews[k]; else reviews[k] = was;
       return {a, b, id: q.id} });
     assert(!r.none, 'no decide question without an open call in the fixture');
     assert(!r.a.todo && r.a.wait > 0, `a flagged call still counted as the checker's (QID ${r.id}): ${JSON.stringify(r)}`);
     assert(r.b.todo, `a call Claude fixed must come back to the checker (QID ${r.id}): ${JSON.stringify(r)}`);
+    assert(!r.a.refl.todo && r.a.refl.wait > 0 && r.a.refl.box, `re-flagged after an old fix: still counted as the checker's (QID ${r.id}): ${JSON.stringify(r)}`);
     return `QID ${r.id}: flagged = waiting on Claude; fixed = his again`;
   });
   // owner 30 Nov (QID 7356): "this question is not approving": a redraw request answered by removing the diagram must not stay "back"
