@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\newcommand\ebox[4]{\draw ({#1-22},{#2-30}) rectangle ({#1+22},{#2+30}); \draw ({#1-22},#2)--({#1+22},#2);
+  \node[font=\footnotesize] at (#1,{#2-15}) {#3}; \node[font=\footnotesize] at (#1,{#2+15}) {#4};}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (0,190);
+\coordinate (n1) at (140,60);
+\coordinate (n2) at (140,190);
+\coordinate (n3) at (140,320);
+\coordinate (n4) at (340,60);
+\coordinate (n5) at (480,120);
+\coordinate (n6) at (700,220);
+\coordinate (n7) at (860,220);
+\draw[mid] (S)--(n1);
+\draw[mid] (S)--(n2);
+\draw[mid] (S)--(n3);
+\draw[mid] (n1)--(n4);
+\draw[mid] (n2)--(n5);
+\draw[mid] (n4)--(n5);
+\draw[mid] (n5)--(n6);
+\draw[mid] (n3)--(n6);
+\draw[mid] (n6)--(n7);
+\foreach \p in {S,n1,n2,n3,n4,n5,n6,n7} \fill (\p) circle (4.5);
+\node at (35,100) {$A$, 5};
+\node at (90,170) {$B$, 4};
+\node at (35,280) {$C$, 3};
+\node at (240,38) {$D$, 3};
+\node at (300,124) {$E$, 7};
+\node at (436,64) {$F$, 2};
+\node at (615,142) {$H$, 3};
+\node at (420,302) {$G$, 1};
+\node at (780,198) {$I$, 5};
+\ebox{140}{14}{5}{6}
+\ebox{140}{238}{4}{4}
+\ebox{140}{370}{3}{13}
+\ebox{340}{14}{8}{9}
+\ebox{506}{74}{11}{11}
+\ebox{700}{270}{14}{14}
+\ebox{860}{270}{19}{19}
+\end{tikzpicture}
+\end{document}

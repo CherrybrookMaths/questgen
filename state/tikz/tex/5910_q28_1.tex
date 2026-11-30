@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (L) at (113,68); \coordinate (B) at (262,30); \coordinate (R) at (426,72);
+\coordinate (FR) at (392,104); \coordinate (FL) at (190,106);
+\coordinate (Lb) at (113,150); \coordinate (Bb) at (262,112); \coordinate (Rb) at (426,154);
+\coordinate (FRb) at (392,186); \coordinate (FLb) at (190,188);
+\draw (L)--(B)--(R)--(FR)--(FL)--cycle;
+\draw (L)--(Lb)--(FLb)--(FRb)--(Rb)--(R);
+\draw (FL)--(FLb); \draw (FR)--(FRb);
+\draw[aux] (B)--(Bb); \draw[aux] (Lb)--(Bb)--(Rb);
+\draw[aux,<->] (99,72)--(99,158);
+\node[anchor=east] at (90,112) {8 cm};
+\end{tikzpicture}
+\end{document}

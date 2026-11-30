@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\usetikzlibrary{decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,brc/.style={decorate,decoration={brace,amplitude=6pt}},every node/.style={font=\small}]
+\node[anchor=west] at (5,12) {(a) Actual measurement:};
+\draw (120,42) rectangle (360,150);
+\node at (240,98) {BED 2};
+\draw[aux] (360,42)--(398,42)--(398,152)--(360,152);
+\node[font=\scriptsize,align=center] at (379,97) {R\\[-3pt]O\\[-3pt]B\\[-3pt]E};
+\draw[brc] (112,150)--(112,42);
+\node[anchor=east] at (86,120) {17 mm};
+\draw[brc] (360,160)--(120,160);
+\node at (240,212) {30 mm};
+\draw[brc] (398,160)--(360,160);
+\node[font=\scriptsize] at (392,196) {3 mm};
+\draw (520,5) rectangle (697,182);
+\node at (608,90) {BED 1};
+\draw[brc] (705,5)--(705,182);
+\node[anchor=west] at (742,94) {36 mm};
+\draw[brc] (697,190)--(520,190);
+\node at (608,238) {22 mm};
+\end{tikzpicture}
+\end{document}

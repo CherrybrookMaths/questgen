@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\footnotesize]
+  \coordinate (A) at (55,115); \coordinate (B) at (202,27); \coordinate (C) at (202,100);
+  \coordinate (D) at (348,115); \coordinate (E) at (275,190);
+  \draw (A) -- (B) -- (C) -- (D); \draw (B) to[bend left=25] (D); \draw (C) -- (E) -- (D); \draw (A) -- (E);
+  \foreach \p in {A,B,C,D,E} \node[pt, inner sep=0.9pt] at (\p) {};
+  \node at (184,20) {$B$};
+  \node at (182,96) {$C$};
+  \node at (38,113) {$A$};
+  \node at (364,113) {$D$};
+  \node at (288,204) {$E$};
+  \node at (112,50) {180};
+  \node at (225,64) {100};
+  \node at (306,34) {150};
+  \node at (270,92) {220};
+  \node at (265,130) {200};
+  \node at (160,178) {310};
+  \node at (335,173) {350};
+\end{tikzpicture}
+\end{document}

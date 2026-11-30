@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  act/.style={postaction={decorate},decoration={markings,mark=at position 0.62 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\large}]
+\coordinate (S) at (27,88); \coordinate (N1) at (162,40); \coordinate (N2) at (162,210); \coordinate (N3) at (343,40);
+\coordinate (N4) at (343,210); \coordinate (E) at (517,115);
+\draw[act] (S)--(N1); \draw[act] (S)--(N2); \draw[act] (N1)--(N2); \draw[act] (N1)--(N3); \draw[act] (N2)--(N4);
+\draw[act] (N3)--(E); \draw[act] (N4)--(E);
+\foreach \p in {S,N1,N2,N3,N4,E} \fill (\p) circle (4);
+\node[lab] at (88,38) {$A$}; \node[lab] at (255,12) {$D$}; \node[lab] at (190,127) {$C$}; \node[lab] at (88,184) {$B$};
+\node[lab] at (260,240) {$E$}; \node[lab] at (434,46) {$F$}; \node[lab] at (440,190) {$G$};
+\end{tikzpicture}
+\end{document}

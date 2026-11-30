@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(110,765)},xscale=6.47,yscale=-0.715]
+\foreach \v in {2,4,...,98} \draw[black!22,line width=0.3pt] (\v,0)--(\v,1000);
+\foreach \v in {20,40,...,980} \draw[black!22,line width=0.3pt] (0,\v)--(100,\v);
+\foreach \v in {10,20,...,100} \draw[black!45,line width=0.4pt] (\v,0)--(\v,1000);
+\foreach \v in {100,200,...,1000} \draw[black!45,line width=0.4pt] (0,\v)--(100,\v);
+\draw[aux] (0,820)--(100,820);
+\draw[aux] (0,700)--(70,700)--(70,0);
+\draw[aux] (0,350)--(35,350)--(35,0);
+\draw[->] (0,0)--(107.4,0);
+\draw[->] (0,0)--(0,1039);
+\foreach \v in {0,10,...,100} \node[below,font=\scriptsize] at (\v,0) {$\v$};
+\foreach \v in {0,100,...,1000} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+\draw[line width=0.9pt,black!50] (0,420)--(100,820);
+\draw[line width=0.9pt] (0,0)--(100,1000);
+\node[anchor=west] at (101.5,1003) {Revenue};
+\node[anchor=west] at (102.5,815) {Cost};
+\node[rotate=90,font=\scriptsize] at (-13.6,496) {amount (\$)};
+\node[font=\scriptsize] at (51,-91) {number of masks};
+\end{scope}
+\end{tikzpicture}
+\end{document}

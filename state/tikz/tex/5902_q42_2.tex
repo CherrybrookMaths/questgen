@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,fill,inner sep=0pt,minimum size=0.15cm}, lab/.style={font=\scriptsize}]
+\node[v] (S) at (42,183) {}; \node[v] (A) at (210,35) {}; \node[v] (B) at (362,35) {};
+\node[v] (C) at (207,177) {}; \node[v] (D) at (352,168) {}; \node[v] (E) at (205,330) {};
+\node[v] (F) at (330,327) {}; \node[v] (t) at (503,167) {};
+\draw[->] (S) -- (A); \draw[->] (B) -- (A); \draw[->] (A) -- (C); \draw[->] (S) -- (C);
+\draw[->] (C) -- (B); \draw[->] (D) -- (C); \draw[->] (D) -- (t); \draw[->] (B) -- (t);
+\draw[->] (C) -- (E); \draw[->] (S) -- (E); \draw[->] (E) -- (D); \draw[->] (E) -- (F); \draw[->] (F) -- (t);
+\node[lab] at (148,74) {$7$}; \node[lab] at (278,18) {$4$}; \node[lab] at (222,82) {$5$};
+\node[lab] at (134,160) {$3$}; \node[lab] at (310,108) {$3$}; \node[lab] at (272,160) {$2$};
+\node[lab] at (420,150) {$9$}; \node[lab] at (434,80) {$7$}; \node[lab] at (220,262) {$4$};
+\node[lab] at (124,288) {$6$}; \node[lab] at (306,250) {$4$}; \node[lab] at (264,348) {$5$};
+\node[lab] at (424,266) {$7$};
+\node[font=\footnotesize] at (20,166) {$S$}; \node[anchor=west,font=\footnotesize] at (512,167) {$t$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % n -> 52 + 169 n ; $ -> 967 - 3.38 $
+  \foreach \k in {1,...,29} \draw[black!13,line width=0.4pt] ({52+33.8*\k},967) -- ({52+33.8*\k},2);
+  \foreach \j in {1,...,28} \draw[black!13,line width=0.4pt] (52,{967-33.8*\j}) -- (1040,{967-33.8*\j});
+  \foreach \k in {1,...,5} \draw[black!45,line width=0.4pt] ({52+169*\k},967) -- ({52+169*\k},2);
+  \foreach \j in {1,...,5} \draw[black!45,line width=0.4pt] (52,{967-169*\j}) -- (1040,{967-169*\j});
+  \draw[->] (52,967) -- (52,-4);
+  \draw[->] (52,967) -- (1048,967);
+  \node[font=\large] at (70,26) {$\$$};
+  \node[font=\large] at (1018,948) {$n$};
+  \node[font=\footnotesize] at (33,988) {$0$};
+  \foreach \k in {1,...,5} \node[font=\footnotesize] at ({52+169*\k},988) {$\k$};
+  \foreach \j/\v in {1/50,2/100,3/150,4/200,5/250} \node[font=\footnotesize] at (22,{967-169*\j}) {$\v$};
+\end{tikzpicture}
+\end{document}

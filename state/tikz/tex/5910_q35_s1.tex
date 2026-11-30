@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (G) at (160,-165); \coordinate (H) at (822,-358); \coordinate (F) at (160,-630);
+\draw[aux,->] (G)--(160,-40); \draw[aux,->] (H)--(822,-232);
+\draw[aux] (G)--(F)--(H);
+\draw (G)--(H);
+\foreach \p in {G,H,F} \fill (\p) circle[radius=4];
+\node[font=\Large] at (132,-160) {$G$}; \node[font=\Large,anchor=west] at (852,-346) {$H$}; \node[font=\Large] at (130,-630) {$F$};
+\node at (140,-52) {$N$}; \node at (848,-245) {$N$};
+% angles at G
+\draw (160,-125) arc[start angle=90,end angle=-16.3,radius=40];
+\node at (219,-120) {$110^\circ$};
+\draw ($(G)+(-16.3:40)$) arc[start angle=-16.3,end angle=-90,radius=40];
+\node at (205,-226) {$70^\circ$};
+% angles at H
+\draw (822,-318) arc[start angle=90,end angle=163.7,radius=40];
+\node at (777,-300) {$70^\circ$};
+\draw[->] (822,-334) arc[start angle=90,end angle=-157.7,radius=24];
+\node at (850,-405) {$242^\circ$};
+\node[rotate=-16.3] at (435,-222) {\textit{860 km}};
+\node[rotate=22.3] at (500,-516) {918 km};
+\node[anchor=east] at (150,-350) {730 km};
+\node[font=\bfseries] at (860,-560) {Not to scale};
+\end{tikzpicture}
+\end{document}

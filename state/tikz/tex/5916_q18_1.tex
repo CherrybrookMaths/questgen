@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.14059cm,y=0.04534cm]
+\foreach \v in {10,20,...,70} \draw[black!20,line width=0.5pt] (\v,0)--(\v,100);
+\foreach \v in {10,20,...,100} \draw[black!20,line width=0.5pt] (0,\v)--(70,\v);
+\draw[black!45,line width=0.5pt] (0,0)--(70,0) (0,0)--(0,100);
+\foreach \v in {0,10,...,70} \node[anchor=base,font=\fontsize{8.5}{10}\selectfont] at (\v,-9.5) {$\v$};
+\foreach \v in {0,10,...,100} \node[anchor=east,font=\fontsize{8.5}{10}\selectfont] at (-1.4,\v) {$\v$};
+\node[font=\fontsize{11.2}{13}\selectfont] at (35,111) {Homework completed (\%) vs Half Yearly Mark};
+\node[font=\fontsize{8.5}{10}\selectfont] at (35,-18.5) {Half Yearly Mark};
+\node[rotate=90,font=\fontsize{8.5}{10}\selectfont] at (-7.2,51) {Homework completed (\%)};
+\draw[line width=0.9pt] (0,10.5)--(58.5,100);
+\foreach \x/\y in {0/0,3.3/15,6.5/25,6.5/10,17/40,21.2/45,22/40,25.3/50,28.8/55,33.2/60,33.2/100,43.6/75,45/80,48.7/78,57/86,58.5/100,60/100}
+  \fill (\x,\y) circle[radius=2.2pt];
+\end{tikzpicture}
+\end{document}

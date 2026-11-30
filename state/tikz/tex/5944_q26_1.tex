@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\coordinate (P) at (63,374); \coordinate (Q) at (326,116); \coordinate (R) at (551,453);
+% angle at R
+\fill[black!18] (R) -- ++(189.2:60) arc[start angle=189.2,end angle=236.3,radius=60] -- cycle;
+\draw ($(R)+(189.2:60)$) arc[start angle=189.2,end angle=236.3,radius=60];
+% norths
+\draw[->] (63,440)--(63,195);
+\draw[->] (Q)--(326,42);
+\node at (62,180) {North};
+\node at (326,22) {North};
+% triangle
+\draw (P)--(Q)--(R)--cycle;
+% bearing arcs
+\draw (63,299) arc[start angle=270,end angle=315.55,radius=75];
+\draw (63,409) arc[start angle=90,end angle=9.2,radius=35];
+% points
+\foreach \p in {P,Q,R} \fill (\p) circle[radius=4.5];
+\node at (40,373) {$P$};
+\node at (349,98) {$Q$};
+\node at (573,462) {$R$};
+\node at (177,213) {12 km};
+\node at (478,268) {8.5 km};
+\node at (96,281) {$055^\circ$};
+\node at (111,421) {$100^\circ$};
+\node at (448,402) {$\angle QRP$};
+\end{tikzpicture}
+\end{document}

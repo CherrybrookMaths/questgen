@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (11,11) rectangle (1124,469);
+\coordinate (J) at (978,55); \coordinate (Su) at (343,107); \coordinate (SC) at (642,107);
+\coordinate (L) at (112,260); \coordinate (Cl) at (345,278); \coordinate (So) at (937,277);
+\coordinate (F) at (345,448); \coordinate (Ch) at (640,448);
+\draw (SC)--(J); \draw (SC)--(So); \draw (So)--(Ch); \draw (SC)--(Cl);
+\draw (Su)--(L); \draw (Su)--(Cl); \draw (Cl)--(F); \draw (F)--(Ch);
+\draw plot[smooth,tension=0.6] coordinates {(343,107) (385,103) (476,82) (676,53) (800,37) (930,27) (962,34) (978,55)};
+\draw plot[smooth,tension=0.6] coordinates {(642,107) (700,123) (800,124) (875,103) (940,75) (978,55)};
+\draw plot[smooth,tension=0.6] coordinates {(978,55) (1040,64) (1080,110) (1091,175) (1063,242) (1000,282) (937,277)};
+\draw plot[smooth,tension=0.6] coordinates {(978,55) (976,150) (962,225) (937,277)};
+\draw plot[smooth,tension=0.6] coordinates {(642,107) (656,160) (660,260) (654,370) (640,448)};
+\draw plot[smooth,tension=0.6] coordinates {(345,278) (372,296) (415,305) (475,299) (543,268) (602,205) (632,150) (642,107)};
+\draw plot[smooth,tension=0.6] coordinates {(343,107) (300,125) (230,135) (165,165) (128,205) (112,260)};
+\draw plot[smooth,tension=0.6] coordinates {(112,260) (135,282) (240,287) (345,278)};
+\draw plot[smooth,tension=0.6] coordinates {(112,260) (94,305) (110,360) (170,403) (260,422) (345,448)};
+\draw plot[smooth,tension=0.6] coordinates {(345,448) (385,417) (450,406) (520,410) (600,425) (640,448)};
+\foreach \p in {J,Su,SC,L,Cl,So,F,Ch} \fill (\p) circle (6.5);
+\node at (1035,33) {Jamison};
+\node at (294,79) {Sutcliff};
+\node[anchor=east] at (629,101) {St Claire};
+\node at (55,262) {Lyons};
+\node at (290,262) {Clifton};
+\node at (990,315) {Sonsbury};
+\node[anchor=east] at (336,398) {Fullton};
+\node[anchor=west] at (668,447) {Chadstone};
+\end{tikzpicture}
+\end{document}

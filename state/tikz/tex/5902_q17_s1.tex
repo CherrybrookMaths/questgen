@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (T) at (77,28); \coordinate (F) at (77,272);
+\coordinate (A) at (388,272); \coordinate (B) at (560,272);
+\draw (T)--(F)--(B)--cycle; \draw (T)--(A);
+\draw (77,257)--(92,257)--(92,272);
+\draw (A)++(180:45) arc[start angle=180,end angle=218.1,radius=45];
+\draw (A)++(218.1:22) arc[start angle=218.1,end angle=360,radius=22];
+\draw (B)++(180:45) arc[start angle=180,end angle=206.8,radius=45];
+\draw (T)++(26.8:200) arc[start angle=26.8,end angle=38.1,radius=200];
+\node at (308,252) {$18^\circ$};
+\node at (408,234) {$162^\circ$};
+\node at (469,254) {$15^\circ$};
+\node at (280,157) {$3^\circ$};
+\node[font=\large] at (38,165) {$y$};
+\node[font=\large] at (312,122) {$x$};
+\draw (388,293)--(560,293); \draw (388,283)--(388,303); \draw (560,283)--(560,303);
+\node at (474,315) {$5.35$ m};
+\end{tikzpicture}
+\end{document}

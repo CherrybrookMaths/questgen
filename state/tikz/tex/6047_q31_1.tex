@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,32} {\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else\draw[black!20,line width=0.4pt] ({70+18*\i},606) -- ({70+18*\i},22);\fi}
+\foreach \j in {1,...,27} {\pgfmathtruncatemacro\r{mod(\j,5)}\ifnum\r=0\else\draw[black!20,line width=0.4pt] (70,{606-21.25*\j}) -- (655,{606-21.25*\j});\fi}
+\foreach \i in {1,...,6} \draw[black!50,line width=0.4pt] ({70+90*\i},606) -- ({70+90*\i},22);
+\foreach \j in {1,...,5} \draw[black!50,line width=0.4pt] (70,{606-106.25*\j}) -- (655,{606-106.25*\j});
+\foreach \i in {1,...,32} \draw[line width=0.4pt] ({70+18*\i},606) -- ({70+18*\i},612);
+\foreach \j in {1,...,27} \draw[line width=0.4pt] (64,{606-21.25*\j}) -- (70,{606-21.25*\j});
+\draw[->] (70,606) -- (658,606);
+\draw[->] (70,606) -- (70,18);
+\foreach \i in {1,...,6} \node[anchor=north] at ({70+90*\i},616) {$\i$};
+\foreach \j in {10,20,30,40,50} \node[anchor=east] at (60,{606-10.625*\j}) {$\j$};
+\node at (672,630) {$t$};
+\node at (33,22) {$h$};
+\draw[line width=0.9pt] plot[smooth,domain=0:4,samples=90] ({70+90*\x},{606-10.625*(-5*\x*\x+10*\x+40)});
+\end{tikzpicture}
+\end{document}

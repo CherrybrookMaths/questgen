@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\tiny]
+\draw[rounded corners=3, fill=black!8] (66,2) rectangle (212,32);
+\node at (139,17) {First egg chosen};
+\draw[rounded corners=3, fill=black!8] (343,-4) rectangle (510,40);
+\node[align=center, inner sep=0pt] at (426.5,18) {Second egg chosen\\(without replacement)};
+\draw[rounded corners=3] (140,55) rectangle (192,105);
+\path[draw, shade dots] (166,80) ellipse[x radius=11,y radius=16];
+\draw[rounded corners=3] (140,165) rectangle (192,215);
+\draw (166,190) ellipse[x radius=11,y radius=16];
+\draw[->] (18,132)--(135,84);
+\draw[->] (18,132)--(135,182);
+\draw[->] (203,80)--(347,66);
+\draw[->] (203,80)--(347,118);
+\draw[->] (203,192)--(347,170);
+\draw[->] (203,192)--(347,222);
+\foreach \y/\t in {45/Brown egg,96/White egg,149/Brown egg,199/White egg} {
+  \draw[rounded corners=3] (352,\y) rectangle (505,\y+47);
+  \node[anchor=west] at (405,\y+23) {\t};
+}
+\path[draw, shade dots] (378,68) ellipse[x radius=10,y radius=14];
+\draw (378,119) ellipse[x radius=10,y radius=14];
+\path[draw, shade dots] (378,172) ellipse[x radius=10,y radius=14];
+\draw (378,222) ellipse[x radius=10,y radius=14];
+\begin{scope}[font=\scriptsize]
+\node at (58,80) {$\dfrac{2}{3}$};
+\node at (58,186) {$\dfrac{1}{3}$};
+\node at (268,44) {$\dfrac{11}{17}$};
+\node at (245,124) {$\dfrac{6}{17}$};
+\node at (303,150) {$\dfrac{12}{17}$};
+\node at (272,240) {$\dfrac{5}{17}$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

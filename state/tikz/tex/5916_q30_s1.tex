@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (40,283); \coordinate (C) at (608,283); \coordinate (D) at (310,68); \coordinate (B) at (430,283);
+\draw (A) -- (C) -- (D) -- cycle;
+\draw (D) -- (B);
+\draw ($(D)+(60.8:45)$) arc[start angle=60.8, end angle=141.5, radius=45];
+\draw ($(D)+(35.8:60)$) arc[start angle=35.8, end angle=60.8, radius=60];
+\draw ($(A)+(-38.5:45)$) arc[start angle=-38.5, end angle=0, radius=45];
+\draw ($(C)+(180:45)$) arc[start angle=180, end angle=215.8, radius=45];
+\coordinate (M1) at ($(A)!0.5!(D)$); \coordinate (M2) at ($(D)!0.5!(C)$);
+\draw ($(M1)!0.09cm!90:(D)$) -- ($(M1)!0.09cm!-90:(D)$);
+\draw ($(M2)!0.09cm!90:(D)$) -- ($(M2)!0.09cm!-90:(D)$);
+\node at (318,45) {$D$};
+\node at (25,305) {$A$};
+\node at (440,308) {$B$};
+\node at (625,305) {$C$};
+\node at (296,140) {$60^\circ$};
+\node at (398,164) {$20^\circ$};
+\node at (345,195) {$x$};
+\node at (111,259) {$\alpha$};
+\node at (537,260) {$\alpha$};
+\node[rotate=38.5] at (131,177) {30 cm};
+\node[rotate=-35.8] at (446,134) {30 cm};
+\end{tikzpicture}
+\end{document}

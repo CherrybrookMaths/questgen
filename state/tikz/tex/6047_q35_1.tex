@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (102,237) -- (102,88) -- (731,88) -- (731,219);
+\draw (416,88) -- (416,340);
+\draw (102,237) .. controls (215,258) and (320,340) .. (416,340) .. controls (510,340) and (615,240) .. (731,219);
+% right angles
+\draw (102,114) -- (128,114) -- (128,88);
+\draw (416,114) -- (443,114) -- (443,88);
+\draw (731,114) -- (705,114) -- (705,88);
+% equal-length ticks
+\foreach \x in {259,272,576,589} \draw (\x,77) -- (\x,99);
+% dimension
+\draw[aux,<->] (102,60) -- (731,60);
+\node at (416,28) {$7.5\,\mathrm{m}$};
+\node at (55,163) {$1.7\,\mathrm{m}$};
+\node at (473,190) {$2.5\,\mathrm{m}$};
+\node at (780,157) {$1.3\,\mathrm{m}$};
+\node[align=center,font=\normalsize] at (965,88) {NOT\\[-3pt]TO\\[-3pt]SCALE};
+\end{tikzpicture}
+\end{document}

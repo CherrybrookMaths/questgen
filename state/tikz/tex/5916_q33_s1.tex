@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.018cm,y=-0.018cm]
+\coordinate (O) at (240,264);
+\coordinate (P) at (112,99);
+\coordinate (Q) at (392,96);
+\coordinate (T) at (408,332);
+\coordinate (R) at (38,408);
+\draw (O)--(P) (O)--(Q) (O)--(T) (O)--(R) (P)--(Q);
+\draw[aux] (O)--(240,52);
+\draw[->] (240,60)--(240,40);
+\node at (240,26) {$N$};
+\foreach \p in {O,P,Q,T,R} \fill (\p) circle (4);
+% 40 deg between N and OP
+\draw (O) ++(-90:42) arc (-90:-127.8:42);
+\node at ($(O)+(-109:68)$) {$40^\circ$};
+% ? between N and OQ
+\draw[->] (O) ++(-90:42) arc (-90:-47.9:42);
+\node at ($(O)+(-69:66)$) {$?$};
+% reflex 320 clockwise from N to OP
+\draw[->] (O) ++(-90:22) arc (-90:232.2:22);
+\node at ($(O)+(-170:58)$) {$320^\circ$};
+\node[anchor=south] at (112,90) {$P$\ \ $320^\circ$};
+\node[anchor=west] at (402,94) {$Q$};
+\node at (455,362) {$T$\ \ $100^\circ$};
+\node at (70,432) {$R$\ \ $225^\circ$};
+\node at (128,180) {90\,m};
+\node at (368,180) {85\,m};
+\node at (305,80) {100\,m};
+\end{tikzpicture}
+\end{document}

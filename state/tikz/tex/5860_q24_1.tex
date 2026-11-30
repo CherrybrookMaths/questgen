@@ -10,12 +10,14 @@
   \draw[line width=0.9pt] (0,0) -- (212,4240);
   \draw[line width=0.9pt] (0,700) -- (212,3244);
 \end{scope}
+\foreach \v in {20,40,...,200} \draw ({147+2.7075*\v},438) -- ({147+2.7075*\v},444);
+\foreach \v in {500,1000,...,4000} \draw (147,{438-0.08743*\v}) -- (141,{438-0.08743*\v});
 \draw (147,438) circle (6);
 \foreach \v in {500,1000,...,4000} \node[anchor=east] at (137,{438-0.08743*\v}) {$\v$};
 \node[anchor=north] at (417,452) {$100$};
 \node[anchor=north] at (688,452) {$200$};
-\node[anchor=west] at (733,60) {Income};
-\node[anchor=west] at (731,153) {Cost};
+\node[anchor=west] at (726,56) {Income};
+\node[anchor=west] at (725,151) {Cost};
 \node at (417,16) {\bfseries Planned Income and Cost for the Dance};
 \node at (378,518) {Number of people, $x$};
 \node[rotate=90] at (20,262) {Dollars};

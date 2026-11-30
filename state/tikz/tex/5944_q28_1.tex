@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\node[font=\footnotesize\bfseries] at (480,40) {Fuel economy vs Speed};
+\node at (502,542) {Speed (km/h)};
+\node[rotate=90] at (30,280) {Fuel economy (litres per 100 km)};
+\begin{scope}[shift={(122,478)}, x=0.080772cm, y=0.42101cm]
+  \foreach \x in {20,40,...,120} \draw[black!30, line width=0.4pt, dash pattern=on 2pt off 1.5pt] (\x,0)--(\x,12);
+  \foreach \y in {2,4,...,12} \draw[black!30, line width=0.4pt, dash pattern=on 2pt off 1.5pt] (0,\y)--(120,\y);
+  \draw[->] (0,0)--(124.5,0);
+  \draw[->] (0,0)--(0,12.6);
+  \foreach \x in {0,20,...,120} \node at (\x,-0.72) {$\x$};
+  \foreach \y in {0,2,...,12} \node at (-4.2,\y) {$\y$};
+  \def\crv{plot[smooth, tension=0.6] coordinates {(0,10.1) (20,8) (40,6) (60,4.75) (80,4.9) (100,6.6) (120,10.05)}}
+  \begin{scope}
+    \clip (-1,0) rectangle (20,12);
+    \draw[line width=0.9pt, dash pattern=on 4pt off 2.5pt] \crv;
+  \end{scope}
+  \begin{scope}
+    \clip (20,0) rectangle (121,12.5);
+    \draw[line width=0.9pt] \crv;
+  \end{scope}
+  \foreach \x/\y in {20/8,40/6,60/4.75,80/4.9,100/6.6,120/10.05} \fill (\x,\y) circle[radius=2.3pt];
+\end{scope}
+\end{tikzpicture}
+\end{document}

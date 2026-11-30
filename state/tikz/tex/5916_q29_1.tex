@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (348,392);
+\coordinate (B) at (348,239);
+\coordinate (C) at ($(A)+(152.6:153)$);
+\coordinate (D) at ($(B)+(255.4:167)$);
+\coordinate (E) at ($(D)+(13:167)$);
+% sector A: from B (angle -90 in pixel coords = up) to C
+\filldraw[shade] (A) -- (B) arc[start angle=-90, end angle=-207.4, radius=153] -- cycle;
+\filldraw[shade] (D) -- (B) arc[start angle=75.4, end angle=13, radius=167] -- cycle;
+\foreach \p in {A,B,C,D,E} \node[pt, inner sep=2.2pt] at (\p) {};
+\node at (322,47) {$D$};
+\node at (486,86) {$E$};
+\node at (366,208) {$B$};
+\node at (367,362) {$A$};
+\node at (232,433) {$C$};
+\node at (278,166) {$190$ m};
+\node at (322,451) {$220$ m};
+\end{tikzpicture}
+\end{document}

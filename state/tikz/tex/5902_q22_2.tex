@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (28,57) -- (1276,57);
+  \draw (28,28) -- (28,86);
+  \draw (1276,28) -- (1276,86);
+  \foreach \i in {1,...,11} { \draw ({28+104*\i},37) -- ({28+104*\i},77); }
+  \foreach \i [evaluate=\i as \v using int(35+5*\i)] in {0,...,12} { \node at ({28+104*\i},120) {\v}; }
+  \node[font=\scriptsize\bfseries] at (602,163) {Weights (kg)};
+\end{tikzpicture}
+\end{document}

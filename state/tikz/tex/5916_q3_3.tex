@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (63,310) -- (362,310);
+  \draw[->] (63,310) -- (63,38);
+  \node[font=\large] at (43,52) {$y$};
+  \node[font=\large] at (352,330) {$x$};
+  \draw[->, line width=0.9pt, smooth, samples=90, domain=63:327, variable=\t] plot (\t, {310-28*exp(0.00806*(\t-63))});
+\end{tikzpicture}
+\end{document}

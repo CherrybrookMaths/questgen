@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (Q) at (73,367); \coordinate (P) at (357,237);
+\draw[->] (73,400)--(73,135);
+\draw[->] (357,330)--(357,68);
+\draw (Q)--(P);
+\draw (357,215) arc[start angle=90,end angle=204.6,radius=22];
+\fill (Q) circle (5); \fill (P) circle (5);
+\node[font=\Large] at (73,113) {\textit{North}};
+\node[font=\Large] at (357,45) {\textit{North}};
+\node[font=\Large,anchor=east] at (330,203) {$145^{\circ}$};
+\node[font=\Large] at (390,237) {$P$};
+\node[font=\Large] at (45,360) {$Q$};
+\end{tikzpicture}
+\end{document}

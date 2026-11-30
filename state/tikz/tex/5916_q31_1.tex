@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\def\tf{\fontsize{10}{12}\selectfont}
+\def\lf{\fontsize{9}{11}\selectfont}
+\foreach \i in {1,...,12} \draw[black!30, line width=0.5pt] ({173+42.6*\i},40) -- ({173+42.6*\i},578);
+\foreach \j in {1,...,15} \draw[black!30, line width=0.5pt] (173,{578-34.5*\j}) -- (717,{578-34.5*\j});
+\draw[->] (173,578) -- (173,20);
+\draw[->] (173,578) -- (745,578);
+\draw[line width=0.9pt, smooth, samples=90, domain=-8:123] plot ({173+4.26*\x},{578-8.625*0.00406*\x*\x});
+\node[font=\tf] at (135,62) {60};
+\node[font=\tf] at (135,234) {40};
+\node[font=\tf] at (135,407) {20};
+\node[font=\tf] at (160,598) {0};
+\node[font=\tf] at (386,610) {50};
+\node[font=\tf] at (599,610) {100};
+\node[font=\lf, rotate=90] at (55,320) {Braking Distance (m)};
+\node[font=\lf] at (450,686) {Speed of Car (km/h)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (18,173) -- (452,173);
+  \draw[->] (237,320) -- (237,38);
+  \draw[<->, line width=0.9pt, smooth, samples=90, domain=0.36:5.13, variable=\t] plot ({237+38*\t},{173-38/\t});
+  \draw[<->, line width=0.9pt, smooth, samples=90, domain=-5.13:-0.36, variable=\t] plot ({237+38*\t},{173-38/\t});
+  \fill (275,135) circle (3.2);
+  \node[anchor=west] at (290,126) {$(1,\,1)$};
+  \node at (447,190) {$x$};
+  \node at (224,48) {$y$};
+  \node at (219,191) {$O$};
+\end{tikzpicture}
+\end{document}

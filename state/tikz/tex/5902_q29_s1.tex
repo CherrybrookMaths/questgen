@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small,
+  ev/.style={circle,draw,line width=0.6pt,minimum size=1.3cm,inner sep=0pt},
+  mid/.style={decoration={markings,mark=at position #1 with {\arrow{>}}},postaction={decorate}}]
+\foreach \n/\x/\y/\a/\b in {a/68/282/0/0, b/232/282/7/7, c/335/150/8/8, d/478/54/10/10, e/485/197/12/14, f/627/137/15/15, g/693/282/16/16}{
+  \node[ev] (\n) at (\x,\y) {};
+  \draw (\x,\y-51) -- (\x,\y+51);
+  \node[font=\footnotesize] at (\x-26,\y+7) {$\a$};
+  \node[font=\footnotesize] at (\x+26,\y+5) {$\b$};
+}
+\draw[->] (a) -- (b);
+\draw[->] (b) -- (c);
+\draw[->] (c) -- (d);
+\draw[->] (c) -- (e);
+\draw[->] (d) -- (f);
+\draw[->] (e) -- (f);
+\draw[->] (f) -- (g);
+\draw[mid=0.55] (b) -- (g);
+\node at (152,256) {$A$, 7};
+\node at (246,205) {$B$, 1};
+\node at (392,64) {$D$, 2};
+\node at (394,206) {$E$, 4};
+\node at (572,72) {$F$, 5};
+\node at (574,226) {$G$, 1};
+\node at (712,180) {$H$, 1};
+\node at (482,302) {$C$, 5};
+\end{tikzpicture}
+\end{document}

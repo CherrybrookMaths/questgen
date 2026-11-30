@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={decoration={markings,mark=at position 0.55 with {\arrow{>}}},postaction={decorate}}]
+\newcommand{\bx}[5]{% x y a b halfwidth
+  \draw (#1-#5,#2-18) rectangle (#1+#5,#2+18); \draw (#1,#2-18)--(#1,#2+18);
+  \node at (#1-#5/2,#2) {$#3$}; \node at (#1+#5/2,#2) {$#4$};}
+\coordinate (S) at (98,248); \coordinate (N) at (293,248);
+\coordinate (T1) at (452,88); \coordinate (T2) at (683,88);
+\coordinate (B1) at (452,410); \coordinate (B2) at (683,410);
+\coordinate (H1) at (935,248); \coordinate (F) at (1130,248);
+\draw[mid] (S)--(N);
+\draw[mid] (N)--(T1);
+\draw[mid] (N)--(B1);
+\draw[mid] (T1)--(T2);
+\draw[mid] (B1)--(B2);
+\draw[mid] (T2)--(H1);
+\draw[mid] (B2)--(H1);
+\draw[mid] (H1)--(F);
+\draw[aux,decoration={markings,mark=at position 0.55 with {\arrow{>}}},postaction={decorate}] (B2)--(T2);
+\foreach \p in {S,N,T1,T2,B1,B2,H1,F} \fill (\p) circle[radius=6];
+\bx{75}{163}{0}{0}{24}
+\bx{268}{160}{5}{5}{24}
+\bx{402}{62}{7}{7}{24}
+\bx{683}{40}{13}{13}{32}
+\bx{950}{193}{17}{17}{32}
+\bx{1178}{185}{18}{18}{32}
+\bx{430}{460}{9}{10}{32}
+\bx{722}{460}{12}{13}{32}
+\node at (98,222) {Start};
+\node at (192,222) {$A$, 5};
+\node at (352,145) {$B$, 2};
+\node at (334,355) {$C$, 4};
+\node at (568,64) {$D$, 6};
+\node at (568,434) {$E$, 3};
+\node at (826,148) {$F$, 4};
+\node at (826,350) {$G$, 1};
+\node at (1036,222) {$H$, 1};
+\node at (1130,222) {Finish};
+\node at (660,268) {$d$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\X#1{({40+(#1-35)*16.583})}
+  % number line
+  \draw (40,209) -- (1035,209);
+  \foreach \i in {0,...,12} { \draw ({40+82.92*\i},185) -- ({40+82.92*\i},232); }
+  \foreach \i [evaluate=\i as \v using int(35+5*\i)] in {0,...,12} { \node[font=\footnotesize] at ({40+82.92*\i},258) {\v}; }
+  \node[font=\scriptsize\bfseries] at (500,295) {Weights (kg)};
+  % box plot (Q1 = 54, median = 61, Q3 = 66, min 40, max 90)
+  \begin{scope}[line width=0.9pt]
+    \draw ({40+19*16.583},30) rectangle ({40+31*16.583},130);
+    \draw ({40+26*16.583},30) -- ({40+26*16.583},130);
+    \draw ({40+5*16.583},80) -- ({40+19*16.583},80);
+    \draw ({40+31*16.583},80) -- ({40+55*16.583},80);
+    \draw ({40+5*16.583},40) -- ({40+5*16.583},120);
+    \draw ({40+55*16.583},40) -- ({40+55*16.583},120);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

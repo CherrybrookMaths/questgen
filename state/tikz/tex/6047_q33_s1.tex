@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% axes
+\draw[->] (183,1208) -- (995,1208);
+\draw[->] (206,1232) -- (206,140);
+\node[anchor=west] at (999,1208) {$t$};
+\node[anchor=south] at (206,136) {$P$};
+% P ticks every 100
+\foreach \p in {100,200,...,2000} \draw (199,{1208-0.515*\p}) -- (213,{1208-0.515*\p});
+\foreach \p in {500,1000,1500,2000} \node[anchor=east] at (192,{1208-0.515*\p}) {$\p$};
+% t ticks
+\foreach \t in {1,...,5} {\draw ({206+104.8*\t},1201) -- ({206+104.8*\t},1215);
+  \node[anchor=north] at ({206+104.8*\t},1220) {$\t$};}
+% curve
+\draw[line width=0.9pt,->] plot[domain=0:5.2,samples=90,smooth] ({206+104.8*\x},{1208-257.5*1.3^\x});
+% plotted points
+\foreach \t in {0,1,2,5} \node[pt] at ({206+104.8*\t},{1208-257.5*1.3^\t}) {};
+% doubling read-off
+\draw[aux] (206,693) -- ({206+104.8*2.642},693);
+\draw[aux,->] ({206+104.8*2.642},693) -- ({206+104.8*2.642},1208);
+% table of values
+\draw (965,40) rectangle (1475,160);
+\draw (965,100) -- (1475,100);
+\foreach \x in {1055,1195,1325} \draw (\x,40) -- (\x,160);
+\node at (1010,70) {$t$}; \node at (1125,70) {$0$}; \node at (1260,70) {$1$}; \node at (1400,70) {$2$};
+\node at (1010,130) {$P$}; \node at (1125,130) {$500$}; \node at (1260,130) {$650$}; \node at (1400,130) {$845$};
+\end{tikzpicture}
+\end{document}

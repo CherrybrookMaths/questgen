@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,fill,inner sep=0pt,minimum size=0.13cm}, lab/.style={font=\scriptsize}]
+\node[v] (S) at (22,157) {}; \node[v] (A) at (172,25) {}; \node[v] (B) at (305,22) {};
+\node[v] (C) at (170,153) {}; \node[v] (D) at (298,143) {}; \node[v] (E) at (165,290) {};
+\node[v] (F) at (275,285) {}; \node[v] (t) at (432,143) {};
+\draw[->] (S) -- (A); \draw[->] (A) -- (B); \draw[->] (A) -- (C); \draw[->] (S) -- (C);
+\draw[->] (C) -- (B); \draw[->] (D) -- (C); \draw[->] (D) -- (t); \draw[->] (B) -- (t);
+\draw[->] (C) -- (E); \draw[->] (S) -- (E); \draw[->] (E) -- (D); \draw[->] (E) -- (F); \draw[->] (F) -- (t);
+\draw plot[smooth,tension=0.7] coordinates {(55,60) (140,74) (196,105) (205,140) (180,190) (130,222) (70,238)};
+\node[lab] at (116,48) {$7$}; \node[lab] at (238,10) {$4$}; \node[lab] at (186,62) {$5$};
+\node[lab] at (100,132) {$3$}; \node[lab] at (264,90) {$3$}; \node[lab] at (226,130) {$2$};
+\node[lab] at (362,124) {$9$}; \node[lab] at (368,62) {$7$}; \node[lab] at (184,228) {$4$};
+\node[lab] at (94,250) {$6$}; \node[lab] at (258,214) {$4$}; \node[lab] at (218,302) {$5$};
+\node[lab] at (374,224) {$7$};
+\node[font=\footnotesize] at (20,132) {$S$}; \node[anchor=west,font=\footnotesize] at (440,143) {$t$};
+\end{tikzpicture}
+\end{document}

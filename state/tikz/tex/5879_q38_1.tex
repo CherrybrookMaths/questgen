@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[line join=round] (311,20) -- (173,436) -- (450,436) -- cycle;
+  \draw[smooth,samples=90,domain=108.35:288.35] plot ({242+219.2*cos(\x)},{228+219.2*sin(\x)});
+  \draw ({242-11*0.949},{228-11*0.315}) -- ({242+11*0.949},{228+11*0.315});
+  \draw ({380.5-11*0.948},{228+11*0.317}) -- ({380.5+11*0.948},{228-11*0.317});
+  \node[font=\large] at (311,495) {$10$ cm};
+\end{tikzpicture}
+\end{document}

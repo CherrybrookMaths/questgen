@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[black!25] (6,6) rectangle (946,568);
+  \foreach \v in {5,10,...,30} \draw[black!20] (124,{453-11.767*\v}) -- (911,{453-11.767*\v});
+  \foreach \u in {1,...,8} \draw[black!20] ({124+98.375*\u},100) -- ({124+98.375*\u},453);
+  \draw[black!45] (124,453) -- (911,453);
+  \foreach \v in {0,5,...,30} \node[font=\footnotesize,anchor=east] at (104,{453-11.767*\v}) {\v};
+  \foreach \u in {0,...,8} \node[font=\footnotesize] at ({124+98.375*\u},482) {\u};
+  \node[font=\normalsize] at (476,47) {Age of Boat vs Market Value};
+  \node[font=\footnotesize] at (517,522) {Age of Boat (Years)};
+  \node[font=\footnotesize,rotate=90] at (55,275) {Market Value (X \$1000)};
+  \draw[aux] ({124+98.375*1},{453-11.767*27.86}) -- ({124+98.375*7},{453-11.767*8.60});
+  \foreach \a/\b in {1/28,1.5/25,2/26,2.5/25,3/22,3.5/21,4/18,4.5/10,5/15,5.5/14,6/12,6.5/11,7/10}
+    \fill ({124+98.375*\a},{453-11.767*\b}) circle (7);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (77,34); \coordinate (F) at (242,34); \coordinate (B) at (77,131);
+\coordinate (E) at (408,131); \coordinate (C) at (77,228); \coordinate (D) at (242,228);
+\draw (A)--(B)--(C)--(D)--(E)--(F)--(B);
+\draw (B) arc[start angle=119.1,end angle=0,radius=111];
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle[radius=3.5];
+\node at (60,44) {$A$};
+\node at (244,14) {$F$};
+\node at (44,148) {$B$};
+\node at (440,143) {$E$};
+\node at (60,250) {$C$};
+\node at (243,268) {$D$};
+\end{tikzpicture}
+\end{document}

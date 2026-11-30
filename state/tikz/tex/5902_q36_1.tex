@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(108,740)},xscale=6.29,yscale=-0.692]
+\foreach \v in {2,4,...,98} \draw[black!22,line width=0.3pt] (\v,0)--(\v,1000);
+\foreach \v in {20,40,...,980} \draw[black!22,line width=0.3pt] (0,\v)--(100,\v);
+\foreach \v in {10,20,...,100} \draw[black!45,line width=0.4pt] (\v,0)--(\v,1000);
+\foreach \v in {100,200,...,1000} \draw[black!45,line width=0.4pt] (0,\v)--(100,\v);
+\draw[->] (0,0)--(107,0);
+\draw[->] (0,0)--(0,1040);
+\foreach \v in {0,10,...,100} \node[below,font=\scriptsize] at (\v,0) {$\v$};
+\foreach \v in {0,100,...,1000} \node[left,font=\scriptsize] at (0,\v) {$\v$};
+\draw[line width=0.9pt,black!50] (0,420)--(100,820);
+\draw[line width=0.9pt] (0,0)--(100,1000);
+\node[anchor=west] at (101,1000) {Revenue};
+\node[anchor=west] at (103,816) {Cost};
+\node[align=center] at (143.4,253) {NOT TO\\SCALE};
+\node[rotate=90,font=\scriptsize] at (-12.4,498) {amount (\$)};
+\node[font=\scriptsize] at (49.6,-91) {number of masks};
+\end{scope}
+\end{tikzpicture}
+\end{document}

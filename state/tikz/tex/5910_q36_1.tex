@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\fill[shade] (68,-67)--(68,-365) arc[start angle=180,end angle=360,x radius=153,y radius=36]
+  --(374,-67) arc[start angle=0,end angle=-180,x radius=153,y radius=36]--cycle;
+\draw (221,-67) ellipse[x radius=153,y radius=36];
+\draw (68,-67)--(68,-365) arc[start angle=180,end angle=360,x radius=153,y radius=36]--(374,-67);
+\fill (224,-64) circle[radius=5];
+\draw[->] (224,-64)--(373,-64);
+\node[inner sep=1pt] at (290,-12) {9 cm};
+\draw[<->] (410,-64)--(410,-368);
+\draw (395,-64)--(425,-64); \draw (395,-368)--(425,-368);
+\node[anchor=west] at (440,-210) {33 cm};
+\end{tikzpicture}
+\end{document}

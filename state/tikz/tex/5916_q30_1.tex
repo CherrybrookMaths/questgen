@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (62,368); \coordinate (C) at (685,368); \coordinate (D) at (373,67); \coordinate (B) at (500,368);
+\draw (A) -- (C) -- (D) -- cycle;
+\draw (D) -- (B);
+\draw[->] ($(D)+(67.1:95)$) arc[start angle=67.1, end angle=135.9, radius=95];
+\draw[->] ($(D)+(67.1:95)$) arc[start angle=67.1, end angle=44.0, radius=95];
+\coordinate (M1) at ($(A)!0.5!(D)$); \coordinate (M2) at ($(D)!0.5!(C)$);
+\draw ($(M1)!0.09cm!90:(D)$) -- ($(M1)!0.09cm!-90:(D)$);
+\draw ($(M2)!0.09cm!90:(D)$) -- ($(M2)!0.09cm!-90:(D)$);
+\node at (374,42) {$D$};
+\node at (45,394) {$A$};
+\node at (508,395) {$B$};
+\node at (702,395) {$C$};
+\node at (356,180) {$60^\circ$};
+\node at (457,190) {$20^\circ$};
+\node[anchor=east] at (205,215) {30 cm};
+\node[anchor=west] at (538,213) {30 cm};
+\node[align=center] at (800,192) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

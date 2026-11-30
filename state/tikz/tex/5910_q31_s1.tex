@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+\setlength\treeL{3.1cm}
+\treewidth{1}{$\overline{W}$}\treewidth{2}{$\overline{W}$}
+\treecolumns{2}
+\treeroot{r}{0cm}
+\treenode{a}{1}{1.73cm}{$W$}
+\treenode{b}{1}{-1.73cm}{$\overline{W}$}
+\treenode{aa}{2}{2.81cm}{$W$}
+\treenode{ab}{2}{0.65cm}{$\overline{W}$}
+\treenode{ba}{2}{-0.65cm}{$W$}
+\treenode{bb}{2}{-2.81cm}{$\overline{W}$}
+\treebranch{r}{a}{$\dfrac{5}{200}$}
+\treebranch{r}{b}{$\dfrac{195}{200}$}
+\treebranch{a}{aa}{$\dfrac{4}{199}$}
+\treebranch{a}{ab}{$\dfrac{195}{199}$}
+\treebranch{b}{ba}{$\dfrac{5}{199}$}
+\treebranch{b}{bb}{$\dfrac{194}{199}$}
+\treehead{1}{3.7cm}{\textbf{First Prize}}
+\treehead{2}{3.7cm}{\textbf{Second Prize}}
+\end{tikzpicture}
+\end{document}

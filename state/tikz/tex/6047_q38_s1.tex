@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\usetikzlibrary{shapes.multipart}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{nd/.style={circle,fill,inner sep=0pt,minimum size=2.3mm}, ar/.style={->,shorten >=0.3mm},
+  bx/.style={draw,rectangle split,rectangle split horizontal,rectangle split parts=2,inner sep=2.5pt,font=\small}}
+\node[nd] (S) at (157,207) {}; \node[nd] (n1) at (393,207) {}; \node[nd] (n2) at (276,364) {};
+\node[nd] (n3) at (549,88) {}; \node[nd] (n4) at (748,207) {}; \node[nd] (n5) at (905,88) {};
+\node[nd] (n6) at (905,364) {}; \node[nd] (n7) at (1062,207) {}; \node[nd] (F) at (1220,207) {};
+\draw[ar] (S) -- (n1); \draw[ar] (S) -- (n2); \draw[ar] (n2) -- (n1); \draw[ar] (n1) -- (n3);
+\draw[ar] (n1) -- (n4); \draw[ar] (n2) -- (n6); \draw[ar] (n3) -- (n5); \draw[ar] (n4) -- (n5);
+\draw[ar] (n4) -- (n7); \draw[ar] (n4) -- (n6); \draw[ar] (n5) -- (n7); \draw[ar] (n7) -- (F);
+\draw[ar] (n6) -- (F);
+\node[anchor=east] at (140,207) {START}; \node[anchor=west] at (1236,207) {FINISH};
+\node at (270,180) {$A$, 6}; \node at (167,286) {$B$, 3}; \node at (377,286) {$C$, 2};
+\node at (447,127) {$D$, 3}; \node at (565,180) {$E$, 5}; \node at (590,392) {$F$, 5};
+\node at (727,62) {$G$, 4}; \node at (803,127) {$H$, 2}; \node at (905,232) {$I$, 2};
+\node at (780,286) {$J$, 3}; \node at (1080,312) {$K$, 3}; \node at (1028,147) {$L$, 5};
+\node at (1140,180) {$M$, 1};
+% earliest | latest start times
+\node[bx] at (140,150) {0\nodepart{two}0};
+\node[bx] at (455,252) {6\nodepart{two}6};
+\node[bx] at (250,425) {3\nodepart{two}4};
+\node[bx] at (525,45) {9\nodepart{two}9};
+\node[bx] at (710,170) {11\nodepart{two}11};
+\node[bx] at (890,40) {13\nodepart{two}13};
+\node[bx] at (900,422) {14\nodepart{two}16};
+\node[bx] at (1112,128) {18\nodepart{two}18};
+\node[bx] at (1268,272) {19\nodepart{two}19};
+\end{tikzpicture}
+\end{document}

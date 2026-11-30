@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\node at (645,22) {Shoe Size versus Vocabulary in Primary School children};
+\node[rotate=90] at (28,345) {Vocabulary};
+\node at (657,672) {Shoe Size};
+\begin{scope}[shift={(151,605)},xscale=214.7,yscale=-0.0421]
+  % grid
+  \foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23} {\draw[black!15,line width=0.4pt] (\i*0.2,0)--(\i*0.2,11500);}
+  \foreach \j in {1,2,3,5,6,7,9,10,11,13,14,15,17,18,19,21,22,23} {\draw[black!15,line width=0.4pt] (0,\j*500)--(4.6,\j*500);}
+  \foreach \i in {1,...,4} {\draw[black!35,line width=0.4pt] (\i,0)--(\i,11500);}
+  \foreach \j in {1,...,5} {\draw[black!35,line width=0.4pt] (0,\j*2000)--(4.6,\j*2000);}
+  % axes
+  \draw[->] (0,0)--(4.74,0);
+  \draw[->] (0,0)--(0,12100);
+  \foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23} {\draw (\i*0.2,-110)--(\i*0.2,110);}
+  \foreach \i in {1,...,4} {\draw (\i,-190)--(\i,0);}
+  \foreach \j in {1,...,23} {\draw (-0.028,\j*500)--(0,\j*500);}
+  \foreach \i in {1,...,4} {\node at (\i,-830) {$\i$};}
+  \foreach \j/\t in {2000/2\,000,4000/4\,000,6000/6\,000,8000/8\,000,10000/10\,000} {\node[anchor=east] at (-0.07,\j) {$\t$};}
+  \node at (4.83,0) {$x$};
+  \node at (0,12830) {$y$};
+  % line of best fit (fitted to the crop's drawn line)
+  \draw[line width=0.9pt] (1.043,0)--(4.714,{2996*(4.714-1.043)});
+  % residuals and points
+  \foreach \x/\v in {1/1100,1.5/2000,1.5/1200,2/3100,2/2500,2/1450,2.5/4900,2.5/4100,3/6300,3/5800,3/5400,3/4100,3.5/8300,3.5/7900,3.5/7200,3.5/6900,4/9300,4/8000,4.5/11050}
+    {\draw[aux,line width=0.4pt] (\x,\v)--(\x,{max(0,2996*(\x-1.043))});}
+  \foreach \x/\v in {1/1100,1.5/2000,1.5/1200,2/3100,2/2500,2/1450,2.5/4900,2.5/4100,3/6300,3/5800,3/5400,3/4100,3.5/8300,3.5/7900,3.5/7200,3.5/6900,4/9300,4/8000,4.5/11050}
+    {\node[circle,draw,fill=black!35,inner sep=0pt,minimum size=0.18cm,line width=0.6pt] at (\x,\v) {};}
+\end{scope}
+\end{tikzpicture}
+\end{document}

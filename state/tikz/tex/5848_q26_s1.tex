@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.35cm,y=1cm]
+\draw (0,0) -- (30,0);
+\foreach \v in {0,...,30}{\pgfmathtruncatemacro\m{mod(\v,5)}
+  \ifnum\m=0 \draw (\v,0) -- (\v,-0.18) node[below,font=\small] {\pgfmathtruncatemacro\w{\v+20}\w};
+  \else \draw (\v,0) -- (\v,-0.1); \fi}
+\begin{scope}[line width=0.9pt]
+% Group A
+\draw (3,2.6) -- (9,2.6); \draw (21,2.6) -- (27,2.6);
+\draw (9,2.25) rectangle (21,2.95); \draw (15,2.25) -- (15,2.95);
+\draw (3,2.45) -- (3,2.75); \draw (27,2.45) -- (27,2.75);
+% Group X
+\draw (3,1.35) -- (11,1.35); \draw (24,1.35) -- (27,1.35);
+\draw (11,1.0) rectangle (24,1.7); \draw (21,1.0) -- (21,1.7);
+\draw (3,1.2) -- (3,1.5); \draw (27,1.2) -- (27,1.5);
+\end{scope}
+\node[anchor=east] at (-0.6,2.6) {Group $A$};
+\node[anchor=east] at (-0.6,1.35) {Group $X$};
+\foreach \v/\t in {3/23,11/31,21/41,24/44,27/47} \node[font=\small] at (\v,0.68) {\t};
+\end{tikzpicture}
+\end{document}

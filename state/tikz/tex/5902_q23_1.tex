@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$R$}\treewidth{1}{$B$}
+  \treewidth{2}{$R$}\treewidth{2}{$B$}
+  \treecolumns{2}
+  \treeroot{o}{0cm}
+  \treenode{r}{1}{2cm}{$R$}
+  \treenode{b}{1}{-2cm}{$B$}
+  \treenode{rr}{2}{3.1cm}{$R$}
+  \treenode{rb}{2}{0.9cm}{$B$}
+  \treenode{br}{2}{-0.9cm}{$R$}
+  \treenode{bb}{2}{-3.1cm}{$B$}
+  \treebranch{o}{r}{$\dfrac{4}{9}$}
+  \treebranch{o}{b}{}
+  \treebranch{r}{rr}{}
+  \treebranch{r}{rb}{}
+  \treebranch{b}{br}{$\dfrac{4}{8}$}
+  \treebranch{b}{bb}{}
+  \node[tree head, anchor=base] at ({0.5*\treeX{1}},4cm) {1\textsuperscript{st} Selection};
+  \node[tree head, anchor=base] at ({0.5*(\treeX{1}+\treeW{1}+\treeX{2})},4cm) {2\textsuperscript{nd} Selection};
+\end{tikzpicture}
+\end{document}

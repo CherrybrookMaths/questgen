@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (2,2) rectangle (1080,721);
+\foreach \k in {0,...,8} \draw[black!40] ({260+89.375*\k},89)--({260+89.375*\k},590);
+\foreach \v in {10,20,...,80} \draw[black!40] (180,{590-6.2625*\v})--(975,{590-6.2625*\v});
+\draw[->] (180,590)--(180,22);
+\draw (180,590)--(196,590)--(201,581)--(207,598)--(213,581)--(218,590);
+\draw[->] (218,590)--(1045,590);
+\foreach \v in {0,10,...,80} {\draw (172,{590-6.2625*\v})--(180,{590-6.2625*\v});
+  \node[font=\Large,anchor=east] at (166,{590-6.2625*\v}) {$\v$};}
+\foreach \t/\l in {8/8 am,9/9 am,10/10 am,11/11 am,12/12 pm}
+  \node[font=\Large] at ({260+178.75*(\t-8)},633) {\l};
+\node[font=\Large,rotate=90] at (62,338) {Number of bees};
+\node[font=\Large] at (617,693) {Time};
+\foreach \a/\b in {8/20,8.5/28,8.5/20,9/31,9.5/36,9.5/24,10/37,10.5/37.5,10.5/28.5,11/44.5,11/40.5,11.5/47.5,12/59,12/42}
+  \fill ({260+178.75*(\a-8)},{590-6.2625*\b}) circle (5.5);
+\end{tikzpicture}
+\end{document}

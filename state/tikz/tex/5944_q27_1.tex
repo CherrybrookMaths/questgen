@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{40.95}
+\draw (204,362)--(1105,362);
+\foreach \v in {0,2,...,22} {
+  \draw ({204+\u*\v},362)--({204+\u*\v},378);
+  \node[font=\small] at ({204+\u*\v},406) {$\v$};
+}
+\node at (655,455) {Tree height (metres)};
+\node[anchor=west] at (16,74) {Central Park};
+\node[anchor=west] at (16,240) {East Park};
+\begin{scope}[line width=0.9pt]
+% Central Park: 4, 4.5, 7, 9.5, 10
+\draw ({204+\u*4.5},33) rectangle ({204+\u*9.5},115);
+\draw ({204+\u*7},33)--({204+\u*7},115);
+\draw ({204+\u*4},74)--({204+\u*4.5},74); \draw ({204+\u*9.5},74)--({204+\u*10},74);
+\draw ({204+\u*4},63)--({204+\u*4},85); \draw ({204+\u*10},63)--({204+\u*10},85);
+% East Park: 2, 3, 4, 9.5, 18
+\draw ({204+\u*3},198) rectangle ({204+\u*9.5},278);
+\draw ({204+\u*4},198)--({204+\u*4},278);
+\draw ({204+\u*2},238)--({204+\u*3},238); \draw ({204+\u*9.5},238)--({204+\u*18},238);
+\draw ({204+\u*2},226)--({204+\u*2},250); \draw ({204+\u*18},226)--({204+\u*18},250);
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\bnd{(15,242)(50,195)(90,155)(130,122)(152,90)(163,40)(180,12)(200,15)(230,35)(270,60)(310,88)(345,112)(365,115)(390,108)(440,107)(480,100)(510,78)}
+\begin{scope}
+\clip (10,0) rectangle (180,250);
+\path[shade hatch] plot[smooth,tension=0.6] coordinates{\bnd} -- (510,242) -- cycle;
+\end{scope}
+\draw[line width=0.9pt] plot[smooth,tension=0.6] coordinates{\bnd};
+\draw (15,242) -- (510,242);
+\draw[aux] (180,12) -- (180,112); \draw[aux] (180,155) -- (180,242);
+\draw[aux] (345,112) -- (345,137); \draw[aux] (345,183) -- (345,242);
+\draw[aux] (510,78) -- (510,146); \draw[aux] (510,194) -- (510,242);
+\foreach \x in {15,180,345,510} \fill (\x,242) circle (1.4pt);
+\foreach \x in {97,262,427} {\draw (\x-3,232) -- (\x-3,252); \draw (\x+3,232) -- (\x+3,252);}
+\node[font=\large] at (196,133) {\halo{240 m}};
+\node[font=\large] at (352,160) {94 m};
+\node[font=\large] at (522,170) {105 m};
+\draw[aux,<-] (15,305) -- (208,305);
+\draw[aux,->] (318,305) -- (510,305);
+\node[font=\large] at (263,303) {450 m};
+\node[align=center,font=\large] at (705,120) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

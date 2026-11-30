@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\footnotesize]
+  \coordinate (A) at (35,157); \coordinate (B) at (182,68); \coordinate (C) at (182,143);
+  \coordinate (D) at (330,158); \coordinate (E) at (256,231);
+  \draw (A) -- (B) -- (C) -- (E); \draw (B) -- (D);
+  \foreach \p in {A,B,C,D,E} \node[pt, inner sep=0.9pt] at (\p) {};
+  \node at (165,62) {$B$};
+  \node at (163,138) {$C$};
+  \node at (19,155) {$A$};
+  \node at (345,153) {$D$};
+  \node at (269,244) {$E$};
+  \node at (93,88) {180};
+  \node at (207,118) {100};
+  \node at (272,89) {150};
+  \node at (244,167) {200};
+\end{tikzpicture}
+\end{document}

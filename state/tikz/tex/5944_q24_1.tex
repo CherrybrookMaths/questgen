@@ -1,0 +1,53 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% bathroom tile floor (flat light grey)
+\fill[black!10] (380,52)--(473,52)--(473,132)--(538,132)--(538,208)--(400,208)--(400,175)--(380,175)--cycle;
+\begin{scope}[line width=0.9pt]
+\draw (12,57)--(12,12)--(267,12);
+\draw (335,12)--(377,12); \draw (448,12)--(642,12); \draw (782,12)--(840,12)--(840,80);
+\draw (840,212)--(840,443)--(722,443); \draw (580,443)--(465,443); \draw (323,443)--(275,443);
+\draw (200,443)--(12,443)--(12,397); \draw (12,268)--(12,187);
+\draw (335,12)--(335,210)--(400,210);
+\draw (455,210)--(582,210);
+\draw (540,12)--(540,210); \draw (582,12)--(582,210);
+\draw (575,275)--(840,275);
+\draw (273,275)--(395,275); \draw (452,275)--(512,275);
+\draw (512,275)--(512,443);
+\draw (793,275)--(793,443);
+\draw (275,372)--(275,443);
+\draw (455,155)--(455,210);
+\end{scope}
+\foreach \a/\b/\c/\d in {377/6/448/18, 642/6/782/18, 835/80/847/212, 580/437/722/449, 323/437/465/449, 6/268/18/397, 6/57/18/187}
+  \draw (\a,\b) rectangle (\c,\d);
+\draw (335,80) arc[start angle=90,end angle=180,radius=68];
+\draw (400,210) arc[start angle=180,end angle=270,radius=55];
+\draw (582,210) arc[start angle=270,end angle=360,radius=65];
+\draw (574,275) arc[start angle=0,end angle=90,radius=62];
+\draw (200,443) arc[start angle=180,end angle=270,radius=75];
+\draw (475,15) rectangle (537,132);
+\draw[rounded corners=6] (485,35) rectangle (528,122);
+\draw[rounded corners=4] (410,26) rectangle (443,48);
+\draw[fill=white] (506,172) ellipse[x radius=21,y radius=14];
+\draw (527,162) rectangle (537,182);
+\draw (345,60) rectangle (370,90); \draw (345,90) rectangle (370,122);
+\draw (345,130) rectangle (380,175); \draw (345,175) rectangle (400,210);
+\draw (331,277) rectangle (393,328);
+\draw (460,285) rectangle (507,335); \draw (468,345) rectangle (507,385);
+\draw (277,372) rectangle (322,443);
+\draw (322,400)--(470,400)--(470,388)--(507,388);
+\draw[rounded corners=4] (380,413) rectangle (412,433);
+\node at (175,138) {Lounge};
+\node at (118,353) {Dining};
+\node at (392,378) {Kitchen};
+\node at (427,100) {Bath};
+\node[rotate=90] at (563,113) {Robe};
+\node at (715,133) {Bed 1};
+\node at (658,358) {Bed 2};
+\node[rotate=90] at (817,360) {Robe};
+\node[font=\footnotesize] at (357.5,75) {T}; \node[font=\footnotesize] at (357.5,106) {T};
+\node at (372,193) {LN};
+\node[font=\tiny] at (505,172) {WC};
+\end{tikzpicture}
+\end{document}

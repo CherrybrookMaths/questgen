@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\bx#1#2{\draw (#1,#2) rectangle ++(78,77); \draw (#1,#2+38.5) -- ++(78,0);}
+\draw (173,210.5)--(326,58.5);
+\draw (173,210.5)--(680,208.5);
+\draw (173,210.5)--(363,441.5);
+\draw (404,58.5)--(670,51.5);
+\draw (404,58.5)--(680,208.5);
+\draw (748,51.5)--(1030,208.5);
+\draw (758,208.5)--(1030,208.5);
+\draw (441,441.5)--(660,446.5);
+\draw (738,446.5)--(1030,208.5);
+\bx{95}{172}\bx{326}{20}\bx{670}{13}\bx{680}{170}\bx{1030}{170}\bx{363}{403}\bx{660}{408}
+\node at (205,118) {$A(8)$};
+\node at (520,30) {$D(12)$};
+\node at (600,110) {$E(15)$};
+\node at (430,242) {$B(5)$};
+\node at (905,78) {$G(7)$};
+\node at (865,184) {$H(6)$};
+\node at (225,355) {$C(17)$};
+\node at (550,486) {$F(2)$};
+\node at (905,362) {$I(1)$};
+\node[anchor=east] at (88,210) {Start};
+\node[anchor=west] at (1112,208) {Finish};
+\end{tikzpicture}
+\end{document}

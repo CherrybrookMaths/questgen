@@ -2,9 +2,6 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\def\X#1{(108+47.25*#1)}
-\def\Y#1{(508-0.945*#1)}
-% grid
 \foreach \t in {1,2,3,4,6,7,8,9,11,12,13,14,16,17}
   \draw[black!35, line width=0.4pt, dash pattern=on 1pt off 1pt] ({108+47.25*\t},508) -- ({108+47.25*\t},130);
 \foreach \h in {50,150,250,350}
@@ -14,17 +11,15 @@
 \foreach \h in {100,200,300,400}
   \draw[black!50, line width=0.4pt] (108,{508-0.945*\h}) -- (911,{508-0.945*\h});
 \draw[black!50, line width=0.4pt] (911,508) -- (911,130);
-% axes
 \draw[->] (108,508) -- (1000,508);
-\draw[->] (108,508) -- (108,68);
+\draw[->] (108,508) -- (108,75);
 \foreach \t in {1,...,17} \draw ({108+47.25*\t},508) -- ({108+47.25*\t},518);
 \foreach \h in {50,100,...,400} \draw (108,{508-0.945*\h}) -- (98,{508-0.945*\h});
-\foreach \t in {0,5,10,15} \node[font=\large,anchor=north] at ({108+47.25*\t},521) {\t};
-\foreach \h in {0,50,100,...,400} \node[font=\large,anchor=east] at (95,{508-0.945*\h}) {\h};
-\node[font=\large,align=center,anchor=south] at (108,64) {$h$\\[-3pt](metres)};
-\node[font=\large,align=center,anchor=north] at (975,512) {$t$\\[-3pt](seconds)};
-% curve
+\foreach \t in {0,5,10,15} \node[anchor=north] at ({108+47.25*\t},521) {\t};
+\foreach \h in {0,50,100,...,400} \node[anchor=east] at (95,{508-0.945*\h}) {\h};
+\node[align=center,anchor=south] at (108,70) {$h$\\[-4pt](metres)};
+\node[align=center,anchor=north] at (965,512) {$t$\\[-4pt](seconds)};
 \draw[line width=0.9pt] plot[smooth, domain=0:16, samples=90, variable=\t] ({108+47.25*\t},{508-0.945*(-5*\t*\t+80*\t)});
-\node[font=\large] at (735,226) {\halo{$h=-5t^2+80t$}};
+\node at (742,226) {\halo{$h=-5t^2+80t$}};
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}]
+\coordinate (A) at (62,205); \coordinate (B) at (232,72); \coordinate (C) at (453,175);
+\coordinate (D) at (405,312); \coordinate (E) at (545,300);
+\draw[mid] (A) -- (B);
+\draw[mid] (B) -- (C);
+\draw[mid] (C) -- (D);
+\draw[mid] (C) -- (E);
+\draw[mid] (D) -- (E);
+\foreach \p in {A,B,C,D,E} \node[pt, inner sep=1.6pt] at (\p) {};
+\node[font=\large] at (22,182) {$A$};
+\node[font=\large] at (214,38) {$B$};
+\node[font=\large] at (490,150) {$C$};
+\node[font=\large] at (360,318) {$D$};
+\node[font=\large] at (585,333) {$E$};
+\node at (122,100) {350};
+\node at (342,50) {300};
+\node at (385,240) {150};
+\node at (540,212) {150};
+\node at (470,345) {100};
+\end{tikzpicture}
+\end{document}

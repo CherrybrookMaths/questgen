@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \def\r{66}
+  \coordinate (n1) at (78,358); \coordinate (n2) at (270,355); \coordinate (n3) at (398,173);
+  \coordinate (n4) at (568,75); \coordinate (n5) at (578,248); \coordinate (n6) at (746,170);
+  \coordinate (n7) at (830,340);
+  \foreach \n in {n1,n2,n3,n4,n5,n6,n7} \draw (\n) circle (\r);
+  \def\e#1#2#3{\draw[mid=#3] ($(#1)!0.838cm!(#2)$) -- ($(#2)!0.838cm!(#1)$);}
+  \draw[mid=0.6] (144,352) -- (204,352);
+  \draw[mid=0.57] (336,348) -- (764,348);
+  \e{n2}{n3}{0.6}
+  \e{n3}{n4}{0.85}
+  \e{n3}{n5}{0.85}
+  \e{n4}{n6}{0.85}
+  \e{n5}{n6}{0.85}
+  \draw[->] ($(n6)!0.838cm!(n7)$) -- ($(n7)!0.838cm!(n6)$);
+  \node at (175,320) {$A,7$}; \node at (295,260) {$B,1$}; \node at (470,93) {$D,2$};
+  \node at (480,252) {$E,4$}; \node at (683,97) {$F,5$}; \node at (712,254) {$G,1$};
+  \node at (857,228) {$H,1$}; \node at (580,382) {$C,5$};
+\end{tikzpicture}
+\end{document}

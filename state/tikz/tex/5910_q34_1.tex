@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (120,232)--(120,170)--(830,170);
+\draw (357,170)--(357,446); \draw (595,170)--(595,522);
+\draw plot[smooth] coordinates {(120,232) (135,262) (155,315) (190,365) (240,410) (300,437) (355,446)};
+\draw plot[smooth] coordinates {(357,446) (420,447) (480,456) (540,481) (595,522)};
+\draw plot[smooth] coordinates {(595,522) (640,452) (680,385) (700,322) (725,288) (770,255) (805,210) (830,170)};
+\draw[<->] (120,135)--(357,135); \draw[<->] (357,135)--(595,135); \draw[<->] (595,135)--(830,135);
+\node at (236,114) {$x$ m}; \node at (476,112) {$x$ m}; \node at (714,118) {$x$ m};
+\node[font=\bfseries] at (452,50) {Ground Level};
+\node[font=\bfseries] at (938,305) {Not to scale};
+\node[anchor=east] at (112,215) {0.4 m};
+\node[anchor=east] at (350,305) {2.8 m};
+\node[anchor=east] at (590,322) {3.6 m};
+\end{tikzpicture}
+\end{document}

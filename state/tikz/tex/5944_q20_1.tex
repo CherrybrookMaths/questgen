@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  \def\u{27.2}
+  \foreach \l/\f in {118/4, 180/6, 242/1, 305/7, 367/3}
+    \draw[shade] (\l,238) rectangle ({\l+62.4},{238-\f*\u});
+  \draw[->] (88,238) -- (88,18);
+  \draw[->] (88,238) -- (470,238);
+  \foreach \f in {1,...,7} \node at (51,{238-\f*\u}) {$\f$};
+  \foreach \v/\x in {25/149, 50/211, 75/273, 100/336, 125/398} \node at (\x,271) {$\v$};
+  \node at (278,307) {Shop area (square metres)};
+  \node[rotate=90] at (26,128) {Frequency};
+\end{tikzpicture}
+\end{document}

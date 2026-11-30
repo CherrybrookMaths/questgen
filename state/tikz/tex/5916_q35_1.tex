@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\f(#1){324-276*exp(-0.5*((#1-462)/91)^2)}
+\path[shade dots, stipple color=black!55] (120,330) -- plot[smooth,domain=120:628,samples=70] (\x,{324-276*exp(-0.5*((\x-462)/91)^2)}) -- (628,330) -- cycle;
+\draw[<->] (85,330)--(848,330);
+\draw[line width=0.9pt] plot[smooth,domain=120:808,samples=90] (\x,{324-276*exp(-0.5*((\x-462)/91)^2)});
+\draw (628,330)--(628,{324-276*exp(-0.5*((628-462)/91)^2)});
+\node[font=\large] at (628,352) {$z$};
+\end{tikzpicture}
+\end{document}

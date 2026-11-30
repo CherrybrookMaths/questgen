@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (90,212) -- (90,312) -- (498,312) -- (498,25);
+\draw (293,312) -- (293,90);
+\draw plot[smooth,tension=0.6] coordinates {(90,212) (97,180) (118,148) (160,122) (215,108) (262,100) (293,90) (350,66) (410,44) (455,33) (498,25)};
+\draw[line width=0.9pt] (90,212) -- (293,90) -- (498,25);
+\draw[aux,<->] (90,352) -- (498,352);
+\node[anchor=east,font=\small] at (86,262) {$20m$};
+\node[anchor=east,font=\small] at (288,200) {$90m$};
+\node[anchor=east,font=\small] at (494,170) {$150m$};
+\node[font=\small] at (293,380) {$220m$};
+\end{tikzpicture}
+\end{document}

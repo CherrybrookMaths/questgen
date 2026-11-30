@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\def\tf{\fontsize{8.5}{10}\selectfont}
+\draw[aux, black!45] (412,25) -- (412,657);
+\draw (103,25) -- (103,657) -- (1030,657);
+\foreach \k in {0,...,8} {
+  \pgfmathtruncatemacro\v{100*\k}
+  \draw (103,{657-76*\k}) -- (96,{657-76*\k}) node[left, font=\tf, inner sep=2pt] {\v};
+}
+\foreach \k in {0,...,7} \draw (103,{657-76*\k-38}) -- (99,{657-76*\k-38});
+\foreach \k in {0,...,15} \draw ({103+61.8*\k},657) -- ++(0,7) node[below, font=\tf, inner sep=2pt] {\k};
+\draw[line width=0.9pt] (103,49) -- (412,163);
+\draw[line width=0.9pt, smooth, samples=90, domain=5:15, variable=\t] plot ({103+61.8*\t},{657-0.76*650*0.8^(\t-5)});
+\node[rotate=90, font=\fontsize{9.5}{11}\selectfont] at (35,340) {Population (number of Devils)};
+\node[font=\fontsize{9.5}{11}\selectfont] at (567,709) {Years since initial population};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{{249+19.15*(#1-100)}}
+\foreach \v in {100,102,...,140} \draw[black!40,line width=0.5pt,dash pattern=on 0.6pt off 1.2pt] (\X{\v},5)--(\X{\v},372);
+% axis with break
+\draw (198,384)--(225,384)--(232,368)--(238,400)--(243,384);
+\draw[->] (243,384)--(1062,384);
+\foreach \v in {102,104,...,138} \draw (\X{\v},384)--(\X{\v},378);
+\foreach \v in {100,110,...,140} {\draw (\X{\v},384)--(\X{\v},378); \node[anchor=north,font=\fontsize{9}{10}\selectfont] at (\X{\v},400) {$\v$};}
+\begin{scope}[line width=0.9pt]
+\draw (\X{102},108)--(\X{102},181) (\X{135},108)--(\X{135},181);
+\draw (\X{102},145)--(\X{104},145) (\X{116},145)--(\X{135},145);
+\draw (\X{104},108) rectangle (\X{116},181) (\X{108},108)--(\X{108},181);
+\draw (\X{102},263)--(\X{102},336) (\X{135},263)--(\X{135},336);
+\draw (\X{102},298)--(\X{119},298) (\X{131},298)--(\X{135},298);
+\draw (\X{119},263) rectangle (\X{131},336) (\X{129},263)--(\X{129},336);
+\end{scope}
+\node[anchor=east,font=\fontsize{9.6}{11}\selectfont] at (174,145) {Trial\ \ Group};
+\node[anchor=east,font=\fontsize{9.6}{11}\selectfont] at (174,298) {Control Group};
+\end{tikzpicture}
+\end{document}

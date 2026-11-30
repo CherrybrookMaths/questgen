@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (255,258); \coordinate (A) at (535,76); \coordinate (E) at (816,186);
+\coordinate (X) at (1128,307); \coordinate (C) at (691,369); \coordinate (D) at (847,441); \coordinate (B) at (444,562);
+\foreach \p/\q in {S/A,A/E,E/X,S/C,C/E,C/X,D/C,D/X,S/B,B/D} \draw[mid] (\p)--(\q);
+\foreach \p in {S,A,E,X,C,D,B} \fill (\p) circle[radius=6];
+\node at (535,40) {$A$}; \node at (832,153) {$E$}; \node at (678,342) {$C$};
+\node at (858,472) {$D$}; \node at (432,596) {$B$};
+\node[align=center,font=\bfseries] at (128,262) {Baggage\\Claim Hall};
+\node[align=center,font=\bfseries] at (1218,308) {Arrivals\\Exit};
+\node at (355,143) {80}; \node at (672,93) {70}; \node at (979,215) {85}; \node at (532,298) {65};
+\node at (737,250) {45}; \node at (912,307) {60}; \node at (815,402) {30}; \node at (977,407) {40};
+\node at (332,456) {50}; \node at (641,528) {45};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[opacity=0.4]
+\path[shade hatch] (40,355) -- plot[domain=40:420,samples=90,smooth] ({\x},{355-308*exp(-((\x-345)/62.5)^2/2)}) -- (420,355) -- cycle;
+\path[shade hatch reverse] (40,355) -- plot[domain=40:420,samples=90,smooth] ({\x},{355-308*exp(-((\x-345)/62.5)^2/2)}) -- (420,355) -- cycle;
+\end{scope}
+\draw[<->] (10,355) -- (680,355) node[right] {$x$};
+\draw[->] (345,355) -- (345,30) node[above,inner sep=1pt] {$y$};
+\draw[line width=0.9pt] plot[domain=20:420,samples=90,smooth] ({\x},{355-308*exp(-((\x-345)/62.5)^2/2)});
+\draw[aux,line width=0.9pt] plot[domain=420:665,samples=60,smooth] ({\x},{355-308*exp(-((\x-345)/62.5)^2/2)});
+\draw[aux] (420,355) -- (420,205.1);
+\node at (340,384) {$0$};
+\node at (414,384) {$z$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(112,330)}, xscale=154.5, yscale=-15.4]
+\foreach \a in {0,0.5,...,3.5} \foreach \b in {0.1,0.2,0.3,0.4} \draw[black!60, line width=0.4pt, dash pattern=on 1pt off 1pt] (\a+\b,0)--(\a+\b,20);
+\foreach \a in {0,5,10,15} \foreach \b in {1,2,3,4} \draw[black!60, line width=0.4pt, dash pattern=on 1pt off 1pt] (0,\a+\b)--(4,\a+\b);
+\foreach \x in {0.5,1,...,3.5} \draw[black!60, line width=0.4pt] (\x,0)--(\x,20);
+\foreach \y in {5,10,15} \draw[black!60, line width=0.4pt] (0,\y)--(4,\y);
+\draw (0,0) rectangle (4,20);
+\draw[line width=0.9pt] plot[smooth, samples=90, domain=0:4] (\x, {20*\x-5*\x*\x});
+\foreach \x/\l in {0/0,0.5/0.5,1/1.0,1.5/1.5,2/2.0,2.5/2.5,3/3.0,3.5/3.5,4/4.0} \node[font=\small, anchor=north] at (\x,-0.3) {$\l$};
+\foreach \y in {5,10,15,20} \node[font=\small, anchor=east] at (-0.035,\y) {$\y$};
+\end{scope}
+\node[font=\small] at (420,405) {Time (seconds)};
+\node[font=\small, rotate=90] at (40,175) {Height (metres)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path[fill=black!10] (155,8) -- (618,8) arc[start angle=90,end angle=-90,radius=1.7018cm] -- (155,276) arc[start angle=270,end angle=90,radius=1.7018cm] -- cycle;
+  \draw[aux] (155,8) -- (155,276);
+  \draw[aux] (618,8) -- (618,276);
+  \draw (155,8) -- (618,8);
+  \draw (155,276) -- (618,276);
+  \draw[smooth,samples=90,domain=90:270] plot ({155+134*cos(\x)},{142-134*sin(\x)});
+  \draw[smooth,samples=90,domain=-90:90] plot ({618+134*cos(\x)},{142-134*sin(\x)});
+  \fill (155,142) circle (6);
+  \fill (618,142) circle (6);
+  \node[font=\fontsize{9.5}{12}\selectfont,align=center] at (385,136) {Leisure\\Centre};
+\end{tikzpicture}
+\end{document}

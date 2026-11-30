@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (M) at (143,60); \coordinate (N) at (378,138); \coordinate (O) at (497,155); \coordinate (P) at (378,257); \coordinate (Q) at (64,257);
+\draw (M)--(N)--(P)--(O); \draw (M)--(Q);
+\draw (N) .. controls (420,130) and (465,138) .. (O);
+\draw (Q) .. controls (180,247) and (300,243) .. (P);
+\foreach \p in {M,N,O,P,Q} \fill (\p) circle (5.5);
+\node at (136,37) {$M$};
+\node at (378,114) {$N$};
+\node at (518,160) {$O$};
+\node at (378,282) {$P$};
+\node at (40,283) {$Q$};
+\end{tikzpicture}
+\end{document}

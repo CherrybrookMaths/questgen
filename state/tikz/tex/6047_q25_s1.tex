@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (52,193); \coordinate (B) at (241,51); \coordinate (C) at (524,83);
+\coordinate (F) at (303,217); \coordinate (D) at (603,320); \coordinate (G) at (178,414); \coordinate (E) at (478,476);
+\def\band#1#2#3{\fill[#3] ($(#1)!0.09cm!90:(#2)$) -- ($(#2)!0.09cm!-90:(#1)$) -- ($(#2)!0.09cm!90:(#1)$) -- ($(#1)!0.09cm!-90:(#2)$) -- cycle;
+  \fill[#3] (#1) circle (7); \fill[#3] (#2) circle (7);}
+% minimum spanning tree (purple on the paper): mid grey band
+\foreach \p/\q in {A/B,A/F,F/C,C/D,D/E,A/G} {\band{\p}{\q}{black!30}}
+% shortest path B-C-E (orange on the paper): light grey band
+\foreach \p/\q in {B/C,C/E} {\band{\p}{\q}{black!12}}
+\draw (A)--(B) (B)--(C) (A)--(C) (A)--(F) (F)--(C) (C)--(D) (A)--(G) (G)--(F) (F)--(E) (C)--(E) (D)--(E) (G)--(E);
+\foreach \p in {A,B,C,D,E,F,G} \fill (\p) circle (2.8);
+\node at (26,195) {$A$}; \node at (241,24) {$B$}; \node at (551,87) {$C$}; \node at (303,192) {$F$};
+\node at (634,321) {$D$}; \node at (178,440) {$G$}; \node at (478,504) {$E$};
+\node at (111,124) {20}; \node at (381,45) {25}; \node at (312,113) {40}; \node at (388,135) {22};
+\node at (591,202) {22}; \node at (178,229) {20}; \node at (88,306) {20}; \node at (220,307) {25};
+\node at (406,326) {25}; \node at (529,282) {35}; \node at (556,422) {15}; \node at (327,468) {30};
+\node[align=center,font=\fontsize{12}{11}\selectfont] at (840,168) {NOT TO\\SCALE};
+\fill[black!12] (700,270) rectangle (740,284); \node[anchor=west,font=\small] at (748,277) {shortest path $B$ to $E$};
+\fill[black!30] (700,310) rectangle (740,324); \node[anchor=west,font=\small] at (748,317) {minimum spanning tree};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (45,313) -- (360,313);
+  \draw[->] (45,313) -- (45,18);
+  \node[font=\large] at (21,32) {$y$};
+  \node[font=\large] at (352,337) {$x$};
+  \draw[<-, line width=0.9pt, smooth, samples=90, domain=77:295, variable=\t] plot (\t, {313-(719.18/((\t+75.3)/100)-194.2)});
+\end{tikzpicture}
+\end{document}

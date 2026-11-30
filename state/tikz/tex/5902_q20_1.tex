@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (42,252)--(1068,252);
+\node[font=\Large,anchor=west] at (1072,254) {$t$};
+\draw[->] (42,252)--(42,58);
+\node[font=\Large] at (40,25) {$f(t)$};
+\draw (42,252) circle[radius=5];
+\foreach \t in {5,10,...,105} \draw (42+9.3*\t,246)--(42+9.3*\t,258);
+\foreach \t in {20,40,...,100} \node[font=\Large] at (42+9.3*\t,292) {$\t$};
+\draw[line width=0.9pt,smooth,samples=90,domain=15:97] plot ({42+9.3*\x},{252-163*exp(-1*((\x-55)^2)/180.5)});
+\draw[line width=0.9pt,smooth,samples=90,domain=25:97] plot ({42+9.3*\x},{252-184*exp(-1*((\x-60)^2)/141.12)});
+\draw[line width=0.9pt,smooth,samples=90,domain=22:108] plot ({42+9.3*\x},{252-148*exp(-1*((\x-65)^2)/220.5)});
+\node[font=\Large] at (356,182) {$W$};
+\draw (374,188)--(421,198);
+\node[font=\Large] at (704,70) {$X$};
+\draw (688,78)--(640,90);
+\node[font=\Large] at (812,184) {$Y$};
+\draw (797,192)--(782,196);
+\end{tikzpicture}
+\end{document}

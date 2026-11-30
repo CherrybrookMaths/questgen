@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.26226cm,y=0.0059055cm]
+\foreach \i in {1,...,40} {\pgfmathtruncatemacro\m{mod(\i,5)}
+  \ifnum\m=0 \draw[black!40,line width=0.4pt] (\i,0)--(\i,1800); \else \draw[black!18,line width=0.3pt] (\i,0)--(\i,1800); \fi}
+\foreach \j in {1,...,18} {\pgfmathtruncatemacro\m{mod(\j,2)}
+  \ifnum\m=0 \draw[black!40,line width=0.4pt] (0,\j*100)--(40,\j*100); \else \draw[black!18,line width=0.3pt] (0,\j*100)--(40,\j*100); \fi}
+\draw[->] (0,0)--(41.3,0);
+\draw[->] (0,0)--(0,1858);
+\foreach \i in {1,...,40} \draw (\i,0) ++(0,-3pt) -- ++(0,6pt);
+\foreach \j in {1,...,18} \draw (0,\j*100) -- ++(-3.5pt,0);
+\foreach \i in {5,10,...,40} \node[anchor=north] at ([yshift=-5pt]\i,0) {\i};
+\foreach \j in {200,400,...,1800} \node[anchor=east] at ([xshift=-5pt]0,\j) {\j};
+\node[anchor=west] at (41.3,0) {$x$};
+\node at (0,1948) {$C$};
+\node[rotate=90] at (-5.6,804) {Dollars (\$)};
+\node at (20.6,-245) {Number of people};
+\draw[line width=0.9pt] (0,0)--(40,1800);
+\end{tikzpicture}
+\end{document}

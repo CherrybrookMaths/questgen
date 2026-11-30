@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\scriptsize}]
+\def\bx#1#2#3#4{\draw (#1,#2) rectangle ++(45,46); \draw (#1,#2+23) -- ++(45,0);
+  \node at (#1+22.5,#2+11.5) {$#3$}; \node at (#1+22.5,#2+34.5) {$#4$};}
+\draw (110,130)--(197,40);
+\draw (110,130)--(402,130);
+\draw (110,130)--(220,263);
+\draw (242,40)--(395,38);
+\draw (242,40)--(402,130);
+\draw (440,38)--(600,131);
+\draw (447,130)--(600,131);
+\draw (265,263)--(390,264);
+\draw (435,264)--(600,131);
+\bx{65}{107}{0}{0}\bx{197}{17}{8}{8}\bx{395}{15}{20}{20}\bx{402}{107}{16}{21}
+\bx{600}{108}{27}{27}\bx{220}{240}{17}{24}\bx{390}{241}{19}{26}
+\node at (128,75) {$A(8)$};
+\node at (312,22) {$D(12)$};
+\node at (358,70) {$E(8)$};
+\node at (283,147) {$B(5)$};
+\node at (535,55) {$G(7)$};
+\node at (510,114) {$H(6)$};
+\node at (138,218) {$C(17)$};
+\node at (325,290) {$F(2)$};
+\node at (535,218) {$I(1)$};
+\node[anchor=east] at (60,130) {Start};
+\node[anchor=west] at (650,131) {Finish};
+\end{tikzpicture}
+\end{document}

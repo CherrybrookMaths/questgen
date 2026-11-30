@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{(117+18.222*(#1-110))}
+\def\Y#1{(535-16.867*(#1-15))}
+\foreach \h in {115,120,...,155} \draw[black!25,line width=0.4pt] ({117+18.222*(\h-110)},535) -- ({117+18.222*(\h-110)},29);
+\foreach \m in {20,25,...,45} \draw[black!25,line width=0.4pt] (117,{535-16.867*(\m-15)}) -- (937,{535-16.867*(\m-15)});
+\draw[->] (117,535) -- (940,535);
+\draw[->] (117,535) -- (117,26);
+\foreach \h in {110,115,...,155} \node[anchor=north] at ({117+18.222*(\h-110)},541) {$\h$};
+\foreach \m in {15,20,...,45} \node[anchor=east] at (111,{535-16.867*(\m-15)}) {$\m$};
+\node at (527,610) {Height (cm)};
+\node[rotate=90] at (30,282) {Mass (kg)};
+\draw ({117+18.222*5},{535-16.867*5}) -- ({117+18.222*40},{535-16.867*25});
+\foreach \h/\m in {116/22,119/20,121/25,125/24,128/29,131/27,134/33,137/31,141/38,144/36,147/42,150/40}
+  \fill ({117+18.222*(\h-110)},{535-16.867*(\m-15)}) circle (5.5);
+\end{tikzpicture}
+\end{document}

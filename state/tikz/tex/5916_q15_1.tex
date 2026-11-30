@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor grid
+\foreach \k in {-5,5,10,15,25,30,35,45,50,55,65} \draw[black!12,line width=0.5pt] ({147+9.83*\k},30) -- ({147+9.83*\k},715);
+\foreach \k in {-15,-10,-5,5,10,15,25,30,35,45,50,55} \draw[black!12,line width=0.5pt] (88,{507-8.68*\k}) -- (815,{507-8.68*\k});
+% major grid
+\foreach \k in {20,40,60} \draw[black!30,line width=0.5pt] ({147+9.83*\k},30) -- ({147+9.83*\k},715);
+\foreach \k in {-20,20,40} \draw[black!30,line width=0.5pt] (88,{507-8.68*\k}) -- (815,{507-8.68*\k});
+% frame ticks
+\foreach \k in {-5,0,...,65} \draw[black!60,line width=0.5pt] ({147+9.83*\k},715) -- ({147+9.83*\k},721);
+\foreach \k in {-20,-15,...,55} \draw[black!60,line width=0.5pt] (88,{507-8.68*\k}) -- (82,{507-8.68*\k});
+% axes
+\draw[->] (147,715) -- (147,30);
+\draw[->] (88,507) -- (812,507);
+% graph y = 2x - 10
+\draw[line width=0.9pt] ({147+9.83*(-6.1)},{507-8.68*(-22.2)}) -- ({147+9.83*32.5},{507-8.68*55});
+% tick labels
+\begin{scope}[font=\tiny]
+\foreach \k in {0,20,40,60} \node at ({147+9.83*\k},737) {$\k$};
+\foreach \k in {-20,0,20,40} \node[anchor=east] at (77,{507-8.68*\k}) {$\k$};
+\end{scope}
+\node[font=\scriptsize] at (450,762) {Number of cups sold};
+\node[font=\scriptsize,rotate=90] at (28,365) {Lemonade stand profit (\$)};
+\end{tikzpicture}
+\end{document}

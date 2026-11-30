@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (G) at (167,-162); \coordinate (H) at (826,-357); \coordinate (F) at (167,-628);
+\draw[aux,->] (G)--(167,-35); \draw[aux,->] (H)--(826,-230);
+\draw[aux] (G)--(F)--(H);
+\draw (G)--(H);
+\foreach \p in {G,H,F} \fill (\p) circle[radius=4];
+\node[font=\Large] at (140,-157) {$G$}; \node[font=\Large] at (853,-360) {$H$}; \node[font=\Large] at (135,-628) {$F$};
+\node at (145,-60) {$N$}; \node at (852,-243) {$N$};
+\node[rotate=-16.5] at (450,-224) {\textit{860 km}};
+\node[anchor=east] at (157,-340) {730 km};
+\node[font=\bfseries] at (866,-533) {Not to scale};
+\end{tikzpicture}
+\end{document}

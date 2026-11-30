@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (5,272)--(665,272);
+\foreach \v/\n [count=\i from 0] in {3/1,4/2,5/2,6/2,7/3,8/4,9/7,10/8} {
+  \pgfmathsetmacro\xx{44+82.86*\i}
+  \draw[black!60] (\xx,267)--(\xx,277);
+  \node at (\xx,302) {$\v$};
+  \foreach \k in {1,...,\n} \fill (\xx,{272-31.6*\k}) circle (5);
+}
+\end{tikzpicture}
+\end{document}

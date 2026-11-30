@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (165,179);
+\foreach \i in {0,...,4}{\coordinate (V\i) at ($(O)+({158.6*sin(72*\i)},{-158.6*cos(72*\i)})$);}
+\draw (V0)--(V1)--(V2)--(V3)--(V4)--cycle;
+\draw[aux] (O)--(V0); \draw[aux] (O)--(V1);
+\fill (O) circle (8);
+\node[anchor=east] at (157,118) {10 cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (1,1) rectangle (1112,545);
+\coordinate (B) at (320,88); \coordinate (E) at (526,145); \coordinate (D) at (731,202);
+\coordinate (A) at (115,260); \coordinate (F) at (937,317); \coordinate (C) at (526,432);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle[radius=6];
+\foreach \p/\x/\y in {B/322/32,E/528/90,D/735/147,A/117/205,F/937/376,C/530/490}
+  \node[font=\Large] at (\x,\y) {$\p$};
+\end{tikzpicture}
+\end{document}

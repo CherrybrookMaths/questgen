@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (5,291) -- (398,291);
+\node[anchor=west,font=\scriptsize] at (400,291) {$x$};
+\draw[<->] (137.2,467) -- (137.2,14);
+\node[font=\scriptsize] at (128,10) {$y$};
+\draw[line width=0.9pt,->,smooth,samples=90,domain=-0.3:10.65] plot ({137.2+24.4*\x},{291-12.6*(\x*\x-11*\x+18)});
+\node[pt] at (137.2,64.2) {};
+\node[pt] at (186,291) {};
+\node[pt] at (357,291) {};
+\node[anchor=west,font=\scriptsize] at (146,64) {$(0,18)$};
+\node[anchor=south west,font=\scriptsize] at (188,280) {$(2,0)$};
+\node[anchor=south east,font=\scriptsize] at (355,280) {$(9,0)$};
+\end{tikzpicture}
+\end{document}

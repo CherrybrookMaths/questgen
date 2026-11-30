@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (82,420) -- (82,42);
+\node at (82,20) {\textbf{N}};
+\draw (82,202) -- (318,358);
+\fill (82,202) circle (4.5); \fill (318,358) circle (4.5);
+\node[anchor=east] at (74,203) {$O$};
+\node[anchor=west] at (326,360) {$B$};
+\draw plot[smooth,domain=0:56.5,samples=30] ({82+63*sin(\x)},{202+63*cos(\x)});
+\node at (138,270) {$65^\circ$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path[shade hatch] (312,270) -- plot[smooth,domain=312:488,samples=40] (\x,{270-180*exp(-0.5*((\x-400)/110)^2)}) -- (488,270) -- cycle;
+\draw (0,270)--(800,270);
+\draw[line width=0.9pt] plot[smooth,domain=26:774,samples=90] (\x,{270-180*exp(-0.5*((\x-400)/110)^2)});
+\foreach \a in {290,400,510} \draw (\a,270)--(\a,{270-180*exp(-0.5*((\a-400)/110)^2)});
+\foreach \a in {312,488} {\draw[aux] (\a,{270-180*exp(-0.5*((\a-400)/110)^2)})--(\a,372);
+  \draw[->] (\a,365)--(\a,380);}
+\node at (290,292) {52};
+\node at (400,292) {62};
+\node at (510,292) {72};
+\node[anchor=east] at (304,325) {$z=-1$};
+\node at (400,325) {$z=0$};
+\node[anchor=west] at (496,325) {$z=1$};
+\node[anchor=north] at (312,383) {54};
+\node[anchor=north] at (488,383) {70};
+\node[anchor=north west] at (506,383) {$z=\,?$};
+\end{tikzpicture}
+\end{document}

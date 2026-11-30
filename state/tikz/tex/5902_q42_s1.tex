@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,fill,inner sep=0pt,minimum size=0.13cm}, lab/.style={font=\scriptsize}]
+% left: capacities and the minimum cut
+\begin{scope}
+\node[v] (S) at (60,185) {}; \node[v] (A) at (187,72) {}; \node[v] (B) at (307,72) {};
+\node[v] (C) at (185,182) {}; \node[v] (D) at (300,177) {}; \node[v] (E) at (183,300) {};
+\node[v] (F) at (282,300) {}; \node[v] (t) at (420,175) {};
+\draw[->] (S) -- (A); \draw[->] (B) -- (A); \draw[->] (A) -- (C); \draw[->] (S) -- (C);
+\draw[->] (C) -- (B); \draw[->] (D) -- (C); \draw[->] (D) -- (t); \draw[->] (B) -- (t);
+\draw[->] (C) -- (E); \draw[->] (S) -- (E); \draw[->] (E) -- (D); \draw[->] (E) -- (F); \draw[->] (F) -- (t);
+\node[lab] at (112,104) {$7$}; \node[lab] at (236,58) {$4$}; \node[lab] at (197,128) {$5$};
+\node[lab] at (122,166) {$3$}; \node[lab] at (278,120) {$3$}; \node[lab] at (232,166) {$2$};
+\node[lab] at (355,162) {$9$}; \node[lab] at (366,110) {$7$}; \node[lab] at (197,248) {$4$};
+\node[lab] at (102,262) {$6$}; \node[lab] at (280,238) {$4$}; \node[lab] at (240,318) {$5$};
+\node[lab] at (364,264) {$7$};
+\node[font=\footnotesize] at (40,172) {$S$}; \node[anchor=west,font=\footnotesize] at (428,175) {$t$};
+\draw[line width=0.9pt] plot[smooth,tension=0.7] coordinates {(262,38) (258,110) (262,190) (258,270) (260,335)};
+\node[font=\footnotesize] at (260,352) {$12$};
+\end{scope}
+% right: remaining capacities after the maximum flow
+\begin{scope}
+\node[v] (S) at (615,190) {}; \node[v] (A) at (765,65) {}; \node[v] (B) at (898,65) {};
+\node[v] (C) at (765,188) {}; \node[v] (D) at (893,185) {}; \node[v] (E) at (762,325) {};
+\node[v] (F) at (868,325) {}; \node[v] (t) at (1025,183) {};
+\draw[->] (S) -- (A); \draw[->] (B) -- (A); \draw[->] (A) -- (C); \draw[->] (S) -- (C);
+\draw[->] (C) -- (B); \draw[->] (D) -- (C); \draw[->] (D) -- (t); \draw[->] (B) -- (t);
+\draw[->] (C) -- (E); \draw[->] (S) -- (E); \draw[->] (E) -- (D); \draw[->] (E) -- (F); \draw[->] (F) -- (t);
+\node[lab] at (676,108) {$2$}; \node[lab] at (822,48) {$4$}; \node[lab] at (751,128) {$0$};
+\node[lab] at (695,172) {$1$}; \node[lab] at (815,120) {$0$}; \node[lab] at (872,170) {$2$};
+\node[lab] at (960,170) {$5$}; \node[lab] at (978,108) {$4$}; \node[lab] at (751,258) {$0$};
+\node[lab] at (680,274) {$1$}; \node[lab] at (874,252) {$0$}; \node[lab] at (815,343) {$0$};
+\node[lab] at (966,272) {$2$};
+\node[font=\footnotesize] at (595,177) {$S$}; \node[anchor=west,font=\footnotesize] at (1033,183) {$t$};
+\draw[line width=0.9pt] plot[smooth,tension=0.7] coordinates {(850,15) (842,100) (847,190) (840,280) (846,370)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

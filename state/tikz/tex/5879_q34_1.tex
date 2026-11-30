@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % value u -> x = 43 + 13.49 (u-40)
+  \foreach \u in {42,44,...,92} \draw[black!18,line width=0.4pt] ({43+13.49*(\u-40)},10) -- ({43+13.49*(\u-40)},350);
+  \foreach \j in {0,...,20} \draw[black!18,line width=0.4pt] (43,{10+16.95*\j}) -- (742.5,{10+16.95*\j});
+  \foreach \u in {40,50,...,90} \draw[black!45,line width=0.4pt] ({43+13.49*(\u-40)},10) -- ({43+13.49*(\u-40)},350);
+  \foreach \j in {5,10,15} \draw[black!45,line width=0.4pt] (43,{10+16.95*\j}) -- (742.5,{10+16.95*\j});
+  % axis with break
+  \draw[->] (7,350) -- (762,350);
+  \draw (7,342) -- (7,358);
+  \draw (20,358) -- (30,342);
+  \draw (29,358) -- (39,342);
+  \foreach \u in {42,44,46,48,52,54,56,58,62,64,66,68,72,74,76,78,82,84,86,88} \draw ({43+13.49*(\u-40)},345) -- ({43+13.49*(\u-40)},355);
+  \foreach \u in {40,50,...,90} {\draw ({43+13.49*(\u-40)},341) -- ({43+13.49*(\u-40)},359);
+    \node[font=\normalsize] at ({43+13.49*(\u-40)},380) {$\u$};}
+  \node[font=\normalsize] at (775,348) {$x$};
+  % Group A box plot: 43, 50, 68, 85, 89
+  \begin{scope}[line width=0.9pt]
+    \draw (178.0,27) rectangle (650.2,161);
+    \draw (420.8,27) -- (420.8,161);
+    \draw (83.5,95) -- (178.0,95);
+    \draw (650.2,95) -- (704.2,95);
+    \draw (83.5,60) -- (83.5,130);
+    \draw (704.2,60) -- (704.2,130);
+  \end{scope}
+  \node[font=\scriptsize\bfseries] at (105,159) {Group A};
+  \node[font=\scriptsize\bfseries] at (104,329) {Group B};
+\end{tikzpicture}
+\end{document}

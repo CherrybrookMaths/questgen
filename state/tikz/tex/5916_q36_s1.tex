@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.12065cm,y=0.0027095cm]
+\foreach \i in {1,...,40} {\pgfmathtruncatemacro\m{mod(\i,5)}
+  \ifnum\m=0 \draw[black!40,line width=0.4pt] (\i,0)--(\i,1800); \else \draw[black!18,line width=0.3pt] (\i,0)--(\i,1800); \fi}
+\foreach \j in {1,...,18} {\pgfmathtruncatemacro\m{mod(\j,2)}
+  \ifnum\m=0 \draw[black!40,line width=0.4pt] (0,\j*100)--(40,\j*100); \else \draw[black!18,line width=0.3pt] (0,\j*100)--(40,\j*100); \fi}
+\draw[->] (0,0)--(42.5,0);
+\draw[->] (0,0)--(0,1880);
+\foreach \i in {1,...,40} \draw (\i,0) ++(0,-2pt) -- ++(0,4pt);
+\foreach \j in {1,...,18} \draw (0,\j*100) -- ++(-2.5pt,0);
+\foreach \i in {5,10,...,40} \node[font=\scriptsize,anchor=north] at ([yshift=-4pt]\i,0) {\i};
+\foreach \j in {200,400,...,1800} \node[font=\scriptsize,anchor=east] at ([xshift=-4pt]0,\j) {\j};
+\node[font=\scriptsize,anchor=west] at (42.5,0) {$x$};
+\node[font=\scriptsize] at (0,1975) {$C$};
+\node[font=\scriptsize,rotate=90] at (-7.8,900) {Dollars (\$)};
+\node[font=\scriptsize] at (20.5,-330) {Number of people};
+\draw[aux] (26,1170)--(0,1170);
+\draw[aux] (26,1170)--(26,0);
+\draw[line width=0.9pt] (0,0)--(40,1800);
+\draw[line width=0.9pt] (0,650)--(41.5,1480);
+\foreach \p in {(0,650),(5,750),(15,950),(26,1170)} \fill \p circle (1.6pt);
+\node[font=\footnotesize,anchor=west] at (41.7,1490) {$C=650+20x$};
+\end{tikzpicture}
+\end{document}

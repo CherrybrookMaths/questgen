@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (Q) at (280,97); \coordinate (R) at (569,88); \coordinate (P) at (66,284);
+\coordinate (S) at (272,294); \coordinate (T) at (531,306); \coordinate (U) at (815,281);
+\coordinate (V) at (362,535); \coordinate (W) at (645,532);
+\foreach \a/\b in {Q/T,R/U,T/U,P/V,V/W}{\draw[aux] (\a)--(\b);}
+\foreach \a/\b in {Q/R,P/Q,P/S,S/T,T/V,T/W,W/U}{\draw[line width=0.9pt] (\a)--(\b);}
+\foreach \n in {P,Q,R,S,T,U,V,W}{\fill (\n) circle (8);}
+\node at (280,67) {Q}; \node at (569,61) {R};
+\node at (38,284) {P}; \node at (272,264) {S};
+\node at (531,277) {T}; \node at (843,283) {U};
+\node at (362,565) {V}; \node at (645,565) {W};
+\node at (434,70) {235}; \node at (152,171) {230};
+\node at (448,193) {345}; \node at (703,153) {330};
+\node at (181,272) {200}; \node at (385,281) {210};
+\node at (658,273) {360}; \node at (180,418) {440};
+\node at (414,403) {280}; \node at (619,395) {260};
+\node at (757,418) {320}; \node at (505,555) {300};
+\node[font=\bfseries] at (928,82) {Not to scale};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={decoration={markings,mark=at position 0.55 with {\arrow{>}}},postaction={decorate}}]
+\coordinate (S) at (42,267); \coordinate (N) at (237,267);
+\coordinate (T1) at (398,105); \coordinate (T2) at (627,105);
+\coordinate (B1) at (398,428); \coordinate (B2) at (627,428);
+\coordinate (H1) at (880,267); \coordinate (F) at (1075,267);
+\draw[mid] (S)--(N);
+\draw[mid] (N)--(T1);
+\draw[mid] (N)--(B1);
+\draw[mid] (T1)--(T2);
+\draw[mid] (B1)--(B2);
+\draw[mid] (H1)--(F);
+\foreach \p in {S,N,T1,T2,B1,B2,H1,F} \fill (\p) circle[radius=7];
+\node at (48,240) {Start};
+\node at (140,237) {$A$, 5};
+\node at (296,163) {$B$, 2};
+\node at (288,368) {$C$, 4};
+\node at (980,237) {$H$, 1};
+\node at (1075,244) {Finish};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (G) at (150,170); \coordinate (F) at (330,45); \coordinate (H) at (690,233); \coordinate (I) at (845,183);
+\draw (105,170) -- (G);
+\draw (I) -- (918,183);
+\draw[mid] (G) -- (F);
+\draw[mid] (F) .. controls (480,15) and (725,35) .. (I);
+\draw[mid] (F) -- (H);
+\draw[mid] (G) -- (H);
+\draw[mid] (H) -- (I);
+\draw[mid] (G) .. controls (255,375) and (680,415) .. (I);
+\foreach \p in {G,F,H,I} \fill (\p) circle (1.3pt);
+\draw[aux] (750,15) .. controls (730,55) and (712,130) .. (712,200) .. controls (712,270) and (738,320) .. (735,365) .. controls (732,420) and (712,450) .. (695,490);
+\node[font=\small] at (55,162) {Source};
+\node[font=\small] at (960,183) {Sink};
+\node at (145,212) {$G$};
+\node at (318,22) {$F$};
+\node at (688,268) {$H$};
+\node at (853,153) {$I$};
+\node[font=\small] at (226,90) {100};
+\node[font=\small] at (618,24) {110};
+\node[font=\small] at (522,120) {60};
+\node[font=\small] at (422,178) {80};
+\node[font=\small] at (760,186) {90};
+\node[font=\small] at (572,374) {120};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (D) at (112,208); \coordinate (A) at (418,57); \coordinate (B) at (418,208); \coordinate (C) at (418,310);
+\draw (62,207) circle (50);
+\draw (D)--(A); \draw (D)--(B); \draw (D)--(C); \draw (A)--(C);
+\draw (D) .. controls (190,250) and (230,378) .. (305,378) .. controls (360,378) and (395,340) .. (C);
+\fill (D) circle (6); \fill (A) circle (6); \fill (C) circle (6); \fill (B) circle (2.5);
+\node[font=\large] at (455,42) {$A$};
+\node[font=\large] at (462,208) {$B$};
+\node[font=\large] at (460,312) {$C$};
+\node[font=\large] at (78,207) {$D$};
+\end{tikzpicture}
+\end{document}

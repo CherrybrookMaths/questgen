@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(-402.1,515)},x={(13.25*0.0127cm,0)},y={(0,14.9*0.0127cm)}]
+\foreach \w in {44.5,54.5,64.5,74.5,84.5} \draw[black!15,line width=0.4pt] (\w,0)--(\w,32);
+\foreach \n in {5,10,...,30} \draw[black!15,line width=0.4pt] (34.5,\n)--(94.5,\n);
+\draw[black!30,line width=0.4pt] (34.5,32)--(94.5,32)--(94.5,0);
+\foreach \a/\h in {40/5,50/12,60/21,70/25,80/25} \draw[fill=black!15] (\a,0) rectangle (\a+10,\h);
+\draw (34.5,32)--(34.5,0)--(94.5,0);
+\foreach \w in {34.5,44.5,64.5,54.5,74.5,84.5,94.5} {\draw (\w,0)--(\w,-0.3); \node[font=\tiny,anchor=north] at (\w,-0.4) {$\w$};}
+\foreach \n in {0,5,...,30} {\draw (34.5,\n)--(34.2,\n); \node[font=\tiny,anchor=east] at (34.0,\n) {$\n$};}
+\draw[line width=0.9pt] (40,0)--(50,5)--(60,12)--(70,21)--(80,25)--(90,25);
+\foreach \p in {(40,0),(50,5),(60,12),(70,21),(80,25),(90,25)} \fill \p circle[radius=0.3];
+\node[font=\footnotesize] at (64.5,-2.8) {Weight (kg)};
+\node[font=\footnotesize,rotate=90] at (30.9,16) {Number of students};
+\node[font=\small] at (64.5,33.6) {Cumulative Frequency of Student Weights};
+\end{scope}
+\end{tikzpicture}
+\end{document}

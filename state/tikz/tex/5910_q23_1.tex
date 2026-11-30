@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(160,367)}, xscale=68.7, yscale=-0.138]
+\foreach \x in {1,...,6} \draw[black!60, line width=0.4pt, dotted] (\x,0)--(\x,2500);
+\foreach \y in {500,1000,...,2500} \draw[black!60, line width=0.4pt, dotted] (0,\y)--(6,\y);
+\draw (0,2500)--(0,0)--(6,0);
+\foreach \y in {0,500,...,2500} \draw (0,\y)--(-0.11,\y);
+\foreach \x in {1,...,6} \draw (\x,0)--(\x,-55);
+\draw[line width=0.9pt] (0,2500)--(6,700);
+\foreach \y/\l in {0/0,500/500,1000/1\,000,1500/1\,500,2000/2\,000,2500/2\,500} \node[font=\small, anchor=east] at (-0.2,\y) {$\l$};
+\foreach \x in {0,...,6} \node[font=\small, anchor=north] at (\x,-75) {$\x$};
+\end{scope}
+\node[font=\small] at (375,451) {Number of years};
+\node[font=\small, rotate=90] at (35,195) {Value (\$)};
+\end{tikzpicture}
+\end{document}

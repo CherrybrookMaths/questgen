@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2.6mm,width=1.8mm]}}}}]
+\coordinate (H) at (225,258); \coordinate (A) at (520,75); \coordinate (E) at (818,185);
+\coordinate (C) at (685,368); \coordinate (D) at (851,440); \coordinate (B) at (425,560);
+\coordinate (X) at (1148,305);
+\foreach \a/\b in {H/A,A/E,E/X,H/C,C/E,C/X,C/D,D/X,H/B,B/D}{\draw[flow] (\a)--(\b);}
+\foreach \n in {H,A,E,C,D,B,X}{\fill (\n) circle (8);}
+\node[font=\bfseries,align=center] at (113,255) {Baggage\\Claim Hall};
+\node[font=\bfseries,align=center] at (1245,308) {Arrivals\\Exit};
+\node at (522,44) {$\boldsymbol{A}$}; \node at (836,155) {$\boldsymbol{E}$};
+\node at (670,343) {$\boldsymbol{C}$}; \node at (860,472) {$\boldsymbol{D}$};
+\node at (414,592) {$\boldsymbol{B}$};
+\node at (363,135) {80}; \node at (688,97) {70};
+\node at (990,212) {85}; \node at (527,298) {65};
+\node at (741,247) {45}; \node at (905,312) {60};
+\node at (822,398) {30}; \node at (995,412) {40};
+\node at (310,455) {50}; \node at (648,535) {45};
+\draw[aux] plot[smooth,tension=0.6] coordinates {(1005,145) (960,185) (928,228) (900,270) (850,315) (795,365) (762,405) (742,450) (735,510) (722,600)};
+\node[font=\bfseries] at (1052,113) {Cut 1};
+\end{tikzpicture}
+\end{document}

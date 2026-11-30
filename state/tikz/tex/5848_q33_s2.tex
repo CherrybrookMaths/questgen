@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[ev/.style={circle,draw,minimum size=10mm,inner sep=0pt}, lab/.style={font=\small,inner sep=2pt}, crit/.style={->,line width=0.9pt}]
+\newcommand\ev[4]{\node[ev] (#1) at (#2) {}; \draw (#1.north) -- (#1.south);
+  \node[font=\small] at ($(#1)+(-0.24,0)$) {#3}; \node[font=\small] at ($(#1)+(0.24,0)$) {#4};}
+\ev{S}{0,2}{0}{0} \ev{N1}{2.4,1.2}{4}{4} \ev{N2}{3.4,4}{18}{20}
+\ev{N3}{6,1.2}{11}{11} \ev{N4}{3.4,-0.8}{7}{8} \ev{N5}{8.2,0}{17}{17}
+\ev{N6}{8.8,4}{27}{27} \ev{Fi}{11,2}{33}{33}
+\node[left=2pt] at (S.west) {Start}; \node[right=2pt] at (Fi.east) {Finish};
+\draw[->] (S) -- node[lab,above left] {$B$ (5)} (N2);
+\draw[crit] (S) -- node[lab,above,pos=0.45,yshift=3pt] {$A$ (4)} (N1);
+\draw[->] (S) -- node[lab,above right,pos=0.74,xshift=3pt] {$F$ (5)} (N4);
+\draw[->] (S) to[bend right=35] node[lab,below left] {$E$ (7)} (N4);
+\draw[->] (N1) -- node[lab,right] {$C$ (14)} (N2);
+\draw[crit] (N1) -- node[lab,above] {$D$ (7)} (N3);
+\draw[crit] (N3) -- node[lab,above right] {$H$ (6)} (N5);
+\draw[->] (N4) -- node[lab,below,yshift=-3pt] {$J$ (9)} (N5);
+\draw[crit] (N5) -- node[lab,right] {$K$ (10)} (N6);
+\draw[->] (N2) -- node[lab,above] {$G$ (7)} (N6);
+\draw[crit] (N6) -- node[lab,above right] {$L$ (6)} (Fi);
+\end{tikzpicture}
+\end{document}

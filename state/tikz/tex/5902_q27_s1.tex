@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large]
+  \draw (23,28) rectangle (1297,681);
+  \coordinate (G) at (525,110); \coordinate (A) at (418,240); \coordinate (C) at (586,302);
+  \coordinate (E) at (783,378); \coordinate (D) at (797,212); \coordinate (B) at (416,418);
+  \coordinate (F) at (700,528);
+  \draw[line width=0.9pt] (G)--(A)--(C)--(E)--(D) (A)--(B) (E)--(F);
+  \foreach \p in {G,A,C,E,D,B,F} \fill (\p) circle (9);
+  \node at (522,77) {$G$}; \node at (382,242) {$A$}; \node at (580,353) {$C$};
+  \node at (833,222) {$D$}; \node at (824,410) {$E$}; \node at (395,465) {$B$}; \node at (699,566) {$F$};
+  \node at (424,187) {4}; \node at (511,254) {1}; \node at (679,312) {2};
+  \node at (820,285) {3}; \node at (388,342) {3}; \node at (763,470) {4};
+\end{tikzpicture}
+\end{document}

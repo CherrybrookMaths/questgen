@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[black!40] (5,5) rectangle (530,570);
+\draw[black!40] (548,5) rectangle (1075,570);
+% 2023
+\filldraw[fill=black!40] (262,365) -- ++(0,-150) arc (-90:115.2:150) -- cycle;
+\filldraw[fill=black!12] (262,365) -- ++(115.2:150) arc (115.2:270:150) -- cycle;
+% 2025
+\filldraw[fill=black!40] (818,365) -- ++(0,-150) arc (-90:144:150) -- cycle;
+\filldraw[fill=black!12] (818,365) -- ++(144:150) arc (144:270:150) -- cycle;
+\begin{scope}[font=\large]
+\node at (262,45) {AI ``creates more problems};
+\node at (262,87) {than it solves''};
+\node at (262,130) {2023};
+\node at (818,45) {AI ``creates more problems};
+\node at (818,87) {than it solves''};
+\node at (818,130) {2025};
+\node at (95,190) {43\%}; \node at (88,233) {disagree};
+\node at (660,165) {35\%}; \node at (655,215) {disagree};
+\node at (445,465) {57\%}; \node at (445,510) {agree};
+\node at (985,480) {65\%}; \node at (985,522) {agree};
+\end{scope}
+\end{tikzpicture}
+\end{document}
