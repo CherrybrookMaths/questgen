@@ -39,9 +39,11 @@ DELTA_BASE = paths.W + 'delta_base.txt'  # the copy of the last published databa
 # Files every publish regenerates: on a merge conflict origin's copy is taken and rebuilt in step 4 / by mark-published
 DERIVED = ('site/review.html', 'site/data/bank.json', 'site/data/bank/', 'site/data/inventory.json', 'site/data/inventory_files.json',
            'site/data/progress.json', 'site/project/tikz_sources.json', 'dbtext/', 'state/work/published_manifest.json')
-REBUILD = [['tools/integrity.py'], ['tools/build_bank.py'], ['tools/bank_split.py'], ['tools/inventory.py'], ['tools/tikz_sources.py']]
+# build_bank comes after every database write of the publish (replay above; integrity.py's fixes here), owner 30 Nov: "how can it show as
+# fixed but the bank not be republishes"; batch_check blocks a bank built from another state of the database
+REBUILD = [['tools/integrity.py'], ['tools/tikz_sources.py'], ['tools/build_bank.py'], ['tools/bank_split.py'], ['tools/inventory.py']]
 DRY = '--dry-run' in sys.argv
-ENV = {**os.environ, 'TZ': 'Australia/Sydney'}
+ENV = {**os.environ, 'TZ': 'Australia/Sydney', 'QG_LANE_PUBLISH': '1'}   # batch_check: a bank not built from this database is a blocker
 
 
 def say(m): print(m, flush=True)
@@ -145,6 +147,7 @@ def end():
         base = dd.backup(paths.DBS, 'published')
         open(DELTA_BASE, 'w').write(base)
         say(f'-- {base}: the base for the next import delta (db_delta.py export ... --base {base})')
+    say('Flag lane: before any hand-back, python3 tools/handback_check.py --edits <the run\'s flag_edits script> --diagrams <ids> (FLAGS.md step 4)')
     say('Now, in this order (the lock stays held until the last one):')
     say('  a. Drive: upload every file in work/dbparts/ to the folder "HSC Advanced Question Bank" (id 1mD-XIPf4vrrtJSFybjsjXgl_ezPq2F8S):')
     say('     create_file, base64Content = the "sha256:<hash>:<path>" db_backup.py printed, contentMimeType application/octet-stream')

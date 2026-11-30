@@ -28,6 +28,26 @@ def _record(name):
     open(DB_FROM, 'w').write(f'{name} {sha(open(paths.DBS, "rb").read())}')
 
 
+# owner 30 Nov ("how can it show as fixed but the bank not be republishes"): the 1:35 flag run built the bank before its database edit
+# landed and published the old text. build_bank.py records the sha256 of the database it read; batch_check compares (a blocker in a lane
+# publish, tools/publish_lane.py)
+BUILT = paths.W + 'bank_built_from.txt'
+
+
+def db_sha():
+    return sha(open(paths.DBS, 'rb').read()) if os.path.exists(paths.DBS) else ''
+
+
+def record_built():
+    os.makedirs(os.path.dirname(BUILT), exist_ok=True); open(BUILT, 'w').write(db_sha())
+
+
+def bank_matches_db():
+    """True when site/data/bank.json was built from the database as it is now (None: no record, a bank built before 30 Nov)."""
+    if not os.path.exists(BUILT): return None
+    return open(BUILT).read().strip() == db_sha()
+
+
 def current():
     """The backup set this database is, or '' when unknown or when the database changed since (an unfinished run's edits)."""
     try: name, h = open(DB_FROM).read().split()

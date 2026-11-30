@@ -102,7 +102,13 @@ Setting it up (a supervised session, once; the tasks cannot be switched in place
      flagged and write `fixed: {note: 'Claude <time>: needs the owner: <why>'}` so the checker sees why it is still open.
 3. **Publish** (CLAUDE.md "Publish procedure", lanes, `--lane flags`): lock (wait for it, never fail for it), begin (newest backup + the flag
    scripts, build, prepublish: 0 blockers), publish_set, publish, end (mark-published, database backup to Drive, push), release the lock.
-4. **Hand back** (only after the publish is live): for each fixed diagram, delete its `fig` entry and add `fig_done[<id>] = "<request> -> Claude <time>: <what changed>"`;
+4. **Hand back** (only after the publish is live, and only what is live). Owner 30 Nov: "ALSO the solutions aren't changed, look at what
+   claude changedand the answer" and "how can it show as fixed but the bank not be republishes" (v375 went out with a bank built before
+   the fixes landed, and every item was handed back as fixed). First `python3 tools/handback_check.py --edits <this run's flag_edits
+   script> --diagrams <redrawn ids> --json work/handback_check.json` (it reads the bank and the packs AT the publish commit, not the
+   database). An item it marks NOT LIVE is handed back as `fixed: {note: 'Claude <time>: fixed in the database, not live yet', at}`
+   (never "Approve if right"), and the run's result says how many ("<n> fixed, <k> not live yet"); fix the cause (rebuild and publish
+   again through the lanes) before anything else. Then, for what is live: for each fixed diagram, delete its `fig` entry and add `fig_done[<id>] = "<request> -> Claude <time>: <what changed>"`;
    for each fixed text flag keep `status: 'flagged'` and add `fixed: {note: 'Claude <time>: <what changed>. Approve if right.', at}`.
    ArtifactData `batch`, each write pinned with `if_version` from the export (re-read and redo a write that hits a newer version: the checker may be working).
 5. Commit and push. Reply in 3 lines: what was fixed, what waits on the owner, the version published.

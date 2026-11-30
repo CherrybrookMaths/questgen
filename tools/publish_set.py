@@ -69,6 +69,20 @@ def publishable():
                   and (not r.startswith('project/') or r in PROJECT_KEEP))
 
 
+# owner 30 Nov ("add them in, we need to cut publish time down a lot safely"): page code, whose change since the last publish needs the
+# CORE page test; a publish that changed none of it runs the short DATA tier (tools/prepublish.sh, batch_check.py)
+PAGE_CODE = ('page_src', 'tools/page_test.js', 'tools/build_page.py', 'site/vendor', 'tools/vendor_manifest.json')
+
+
+def page_code_changed():
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    g = lambda *a: subprocess.run(['git', '-C', root, *a], capture_output=True, text=True).stdout.split()
+    last = g('log', '-1', '--format=%H', '--grep=^publish v')
+    if not last: return ['(no publish commit)']
+    return g('diff', '--name-only', last[0], '--', *PAGE_CODE) + g('ls-files', '--others', '--exclude-standard', '--', *PAGE_CODE)
+
+
 def arg(flag):
     return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv and sys.argv.index(flag) + 1 < len(sys.argv) else None
 
@@ -121,4 +135,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--page-code-changed' in sys.argv:   # tools/prepublish.sh: prints the changed page-code files; exit 1 when there are none
+        ch = page_code_changed(); print('\n'.join(ch)); sys.exit(0 if ch else 1)
     main()

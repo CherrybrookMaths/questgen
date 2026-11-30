@@ -28,11 +28,11 @@ if '--mark-published' in sys.argv:
     json.dump(dict(at=time.strftime('%Y-%m-%d %H:%M'), files=files), open(MAN, 'w'), indent=0)
     print('recorded', len(files), 'published files')
     open(P + 'work/synced_publish.txt', 'w').write(json.load(open(MAN))['at'])   # this checkout is the live page now (fetch_published.SYNC)
-    # version control (stage 1, 15 Nov; owner: "I don't want to have to do that"): commit everything, tag publish-vNNN,
-    # refresh the Drive bundle. tools/snapshot.py only warns on a git problem; this guard keeps a crash from blocking too.
+    # version control (stage 1, 15 Nov; owner: "I don't want to have to do that"): commit everything, tag publish-vNNN
+    # (the Drive bundle only with --bundle since 30 Nov: "add them in, we need to cut publish time down a lot safely"). tools/snapshot.py only warns on a git problem; this guard keeps a crash from blocking too.
     try:
         import subprocess
-        subprocess.run([sys.executable, P + 'tools/snapshot.py'] + [a for a in sys.argv[1:] if a.startswith('--version') or a.isdigit()], timeout=600)
+        subprocess.run([sys.executable, P + 'tools/snapshot.py'] + [a for a in sys.argv[1:] if a.startswith('--version') or a.isdigit() or a == '--bundle'], timeout=600)
     except Exception as e: print('  WARN    snapshot not taken:', e)
     sys.exit(0)
 
@@ -100,6 +100,15 @@ if untri: I(f'{len(untri)} questions have no triage entry (pilot questions preda
 # 4. Bank build freshness
 if max(mt(paths.S + 'work/triage.json'), mt(DB), mt(paths.S + 'tikz/all_results.json')) > mt(P + 'site/data/bank.json') + 1:
     W('site/data/bank.json is older than the database / triage / redraws: run tools/build_bank.py')
+# 4a. owner 30 Nov: "ALSO the solutions aren't changed, look at what claude changedand the answer" / "how can it show as fixed but the bank
+# not be republishes": v375 went out with a bank built BEFORE the flag run's database edit. The bank must be built from the database as it
+# is now (sha256 recorded by build_bank.py). In a lane publish (tools/publish_lane.py sets QG_LANE_PUBLISH) that is a blocker.
+import db_backup as _dbb
+_m = _dbb.bank_matches_db()
+if _m is False:
+    (B if os.environ.get('QG_LANE_PUBLISH') else W)('site/data/bank.json was built from another state of the database (it changed after build_bank.py ran): run tools/build_bank.py, then prepublish again')
+elif _m is None and os.environ.get('QG_LANE_PUBLISH'):
+    B('no record of the database site/data/bank.json was built from (work/bank_built_from.txt): run tools/build_bank.py')
 
 # 4z. owner 19 Nov ("fix the second problem you just raised"): the live page was last published by ANOTHER session (the manifest in git is
 # newer than this checkout's last publish or sync), so files here may be older copies of what it changed; publishing would undo its work
@@ -222,6 +231,9 @@ except Exception as e:
 # --- automated page test (hardening action 1, 14 Nov): tools/page_test.js must have passed on THIS build of the page ---
 # Run it with: bash tools/prepublish.sh (build, page test, this check) or node tools/page_test.js. Its result file records the
 # sha256 of the page and data it tested; a failed, partial (--quick), missing or stale result blocks the publish.
+def page_code_changed():
+    import publish_set; return publish_set.page_code_changed()   # one copy, in publish_set.py
+
 try:
     _pt = P + 'work/page_test/last_result.json'
     _page = P + 'site/review.html'
@@ -245,9 +257,13 @@ try:
             B(f'page test is stale: {", ".join("site/review.html" if k == "page" else "site/data/bank/" if k == "index" else f"site/data/{k}.json" for k in _stale)} changed since it ran: run node tools/page_test.js')
         elif mt(_pt) < mt(_page):
             B('page test is older than site/review.html: run node tools/page_test.js')
+        elif _r.get('tier') == 'data' and page_code_changed():
+            # owner 30 Nov ("add them in, we need to cut publish time down a lot safely"): the short DATA tier is only for publishes that
+            # changed no page code; one that did needs the core run
+            B(f'page test ran the DATA tier but page code changed since the last publish ({", ".join(page_code_changed()[:4])}): run bash tools/prepublish.sh (it picks CORE)')
         elif _r.get('core'):
             # owner 25 Nov: "Do you want the core-set-per-publish plus full-suite-at-night setup? yes i want this"
-            W(f'page test passed {_r.get("at", "")[:16]} as a CORE run ({_r.get("passed")} checks in {_r.get("seconds")} s; groups {", ".join(_r["core"])}): the night run runs the full suite')
+            W(f'page test passed {_r.get("at", "")[:16]} as a {(_r.get("tier") or "core").upper()} run ({_r.get("passed")} checks in {_r.get("seconds")} s; groups {", ".join(_r["core"])}): the night run runs the full suite')
         else:
             I(f'page test passed {_r.get("at", "")[:16]}: {_r.get("passed")} checks in {_r.get("seconds")} s')
 except Exception as e:
