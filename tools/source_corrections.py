@@ -1242,3 +1242,99 @@ for _d, _s in ((5873, 'Barker College'), (5847, 'Abbotsleigh'), (5859, 'Ascham S
 # 5873 came with no short name (documents.school); the other Barker papers in the inventory use "Barker", so its keys read 2025-Barker-AT4-STD-Q*.
 db.execute("update documents set school='Barker' where id=5873 and (school is null or school='')")
 db.commit(); print('done s16 naming')
+
+# Standard batch s16 (30 Nov, found by the API verifier; 2025 Barker, 2024 Abbotsleigh, Ascham, Blacktown Boys, Caringbah, Gosford, Hornsby
+# Girls, Hunters Hill, Hurlstone AT4), checked by hand. Left for review (triage shows them): Abbotsleigh Q16 (calories vs kilocalories:
+# 4.02 kJ as worded, 4016.64 kJ as meant), Q24 (accept range 13-15% leaves out 15.6%), Q32(b) and Caringbah Q38(b) (ambiguous sine: 195 or
+# 205 degrees, the diagram draws the angle obtuse), Q35 (the table is per period in months: 3% per month and $23 156.31, the guideline says
+# 3% p.a. and uses 0.03/12), Q38 (two activities labelled J; critical path AFJ or AFI), Q39(c) (the switch after month 2 is ignored:
+# $60 782.88 vs about $61 206); Blacktown Boys Q37(b) (586.2/293.2 from rounded values vs 586.3/293.1); Gosford Q30 (the graph labels the
+# intercept -20, the model gives -10; solutions now follow the model), Q34(c) (the guideline counts the fuel saving as a daily solar benefit:
+# $167.83 vs $11.05); Hornsby Girls Q25 (105 degrees does not fit EC = 15, AC = 120), Q27 (AS:BS = 10:7 does not fit the bearings); Hunters
+# Hill Q33(c) (CE +10 also gives a maximum flow of 60).
+C34 = [
+ # Abbotsleigh 2024 Q23: Kruskal takes AB = 350, not AF = 380 (redraw 5847_q23_s2 changed to match)
+ (13207, [(r'AF &= 380', r'AB &= 350')], [], r'the tree used $AF=380$; after $DE, BF, EF, CE$ the shortest edge joining $A$ is $AB=350$ (the guideline drew $AF$)', None),
+ (13208, [(r'110 + 120 + 180 + 200 + 380 \\ &= 990', r'110 + 120 + 180 + 200 + 350 \\ &= 960')], [], r'with $AB=350$ in the tree (not $AF=380$) the total is $960$ m, not $990$ m', None),
+ # Abbotsleigh 2024 Q25: 9 am + 18 h is 3 am
+ (13210, [('9 am Monday $+ 18$ hours.', r'9 am Monday $+ 18$ hours is 3 am Tuesday.'), ('join at 2 am Tuesday', 'join at 3 am Tuesday')], [], r'9 am Monday $+18$ h was given as 2 am Tuesday; it is 3 am Tuesday', None),
+ # Abbotsleigh 2024 Q31: 64 min is z = 2 for Town A; z = 1 for Town B
+ (13217, [], [], r'the working treated $z=2$ as one standard deviation ($16\%$); above $z=2$ is $2.5\%$', _mcq(r"""Lucy's trip is $64 - 54 = 10$ minutes above the mean, which is $\dfrac{10}{5} = 2$ standard deviations ($z = 2$).
+
+By the 68-95-99.7 rule, $95\%$ of trips are within $2$ standard deviations of the mean, so $5\%$ are outside, half of them above.
+$$\begin{aligned} \text{Percentage longer} &= \dfrac{100\% - 95\%}{2} \\ &= 2.5\% \end{aligned}$$""")),
+ (13218, [], [], r'with $z=1$, $50\%+34\%=84\%$ of trips are under $64$ minutes ($840$), not $66\%$ ($660$)', _mcq(r"""Lucy's time of $64$ minutes on the Town $B$ trips has
+$$z = \dfrac{64 - 56}{8} = 1$$
+By the 68-95-99.7 rule, $50\% + 34\% = 84\%$ of trips are less than $1$ standard deviation above the mean.
+$$\begin{aligned} \text{Expected number} &= 1000 \times 84\% \\ &= 840 \text{ trips} \end{aligned}$$""")),
+ (13219, [(r'x \approx 50 \text{ minutes (or 51 minutes)}', r'x \approx 51 \text{ minutes}')], [], r'$50.66\ldots$ was rounded to $50$; it is $51$ minutes', None),
+ # Abbotsleigh 2024 Q36: -1.5 to 0 is the same area as 0 to 1.5
+ (13227, [(r'\text{so } -1.5 \text{ to } 0 &= 0.216595', r'\text{so } -1.5 \text{ to } 0 &= 0.43319 \text{ (by symmetry)}'),
+          (r'P &= 0.216595 + 0.09871 \\ &= 0.315305', r'P &= 0.43319 + 0.09871 \\ &= 0.5319')], [], r'the area from $z=-1.5$ to $0$ was halved ($0.216595$); by symmetry it equals the area from $0$ to $1.5$, $0.43319$, so $P=0.5319$', None),
+ # Ascham 2024 Q23(b)
+ (13263, [(r'&= 5046.53\ldots', r'&= 5045.53\ldots')], [], r'$\dfrac12\times130\times80\times\sin76^\circ$ was written $5046.53$; it is $5045.53\ldots$ ($5050$ m$^2$ unchanged)', None),
+ # Ascham 2024 Q35: alpha is the bearing of B from C
+ (13294, [(r'The angle $\alpha$ at $B$ in triangle $ABC$ is found from the bearing, using alternate angles on parallel lines:', r'The angle $\alpha$ is the bearing of $B$ from $C$, the back bearing of $290^\circ$ (alternate angles on parallel lines):')], [],
+  r'the working called $\alpha$ the angle at $B$; it is the bearing of $B$ from $C$, which is what makes bearing $=\alpha+\theta$ ($133^\circ$ unchanged)', None),
+ # Barker 2025 Q33: a 2-mark question had criteria out of 3
+ (13162, [], [], r'the criteria were out of $3$ for a $2$-mark question', lambda l, c: (l, [[2, 'Correct answer'], [1, 'Finds the other path lengths and sets up the condition, or equivalent merit']])),
+ # Blacktown Boys 2024 Q32: digits transposed
+ (13348, [('146.174015', '146.174105'), ('66.174015', '66.174105')], [], r'$146.174105$ was written $146.174015$ (and $66.174015$); $\$66.46$ unchanged', None),
+ # Blacktown Boys 2024 Q34(b): the break-even point was never stated
+ (13351, [(r'\exfigure{5877_q34_s1}', r'\exfigure{5877_q34_s1}' + '\n\n' + r'The lines meet where $4x = 2x + 100$, so $x = 50$ and $C = R = 200$.' + '\n' + r'$$\therefore\ \text{break-even point } (50,\ 200)\text{: } 50 \text{ toys, } \$200$$')], [], r'the break-even point the question asks for was not stated: $(50, 200)$', None),
+ # Blacktown Boys 2024 Q39(b): a 2-mark part had criteria out of 3
+ (13362, [], [], r'the criteria were out of $3$ for a $2$-mark part', lambda l, c: (l, [[2, 'Correct answer'], [1, 'Two triangles correctly substituted, or equivalent merit']])),
+ # Caringbah 2024 Q39(c): the question asks for the interest paid to Commonwealth Bank only
+ (13416, [], [], r'the question asks for the interest paid to Commonwealth Bank; $\$61\,206.19$ also counted the $\$1533.81$ paid to Westpac, so it is $\$59\,671.95$', _mcq(r"""Number of remaining months: $142$. Monthly rate: $\dfrac{0.06}{12} = 0.5\%$.
+
+From the table, the present value of an annuity of $\$1$ for $142$ periods at $0.5\%$ is $101.497$.
+
+The present value is the balance $PV = 149\,533.81$.
+$$\text{repayment} = \dfrac{149\,533.81}{101.497} = \$1473.28$$
+Interest paid to Commonwealth Bank is everything repaid to it less the balance it took over:
+$$\begin{aligned} \text{Interest} &= 1473.28 \times 142 - 149\,533.81 \\ &= \$59\,671.95 \end{aligned}$$
+(Over both banks: $59\,671.95 + 1533.81 = \$61\,205.76$, the paid interest including Westpac's two months.)""")),
+ # Gosford 2024 Q20: the angle is AOC
+ (13442, [(r'\angle COB=57^\circ', r'\angle AOC=57^\circ')], [], r'the angle was labelled $\angle COB$; it is $\angle AOC$ (area unchanged)', None),
+ # Gosford 2024 Q25(c): rounded volume before the height
+ (13452, [(r'31&=\pi\times 1.8^2\times h\\ h&=\dfrac{31}{\pi\times 1.8^2}\\ &=3.0455\ldots\text{ m}\\ &\approx 305\text{ cm}', r'30.9375&=\pi\times 1.8^2\times h\\ h&=\dfrac{30.9375}{\pi\times 1.8^2}\\ &=3.0394\ldots\text{ m}\\ &\approx 304\text{ cm}')], [],
+  r'the volume was rounded to $31$ m$^3$ first ($305$ cm); with $30.9375$ m$^3$ the height is $304$ cm', None),
+ # Gosford 2024 Q29: 36.588 rounds to 37
+ (13462, [(r'36 \text{ (or } 37\text{) students', r'37 \text{ students')], [], r'$36.588$ was given as "36 (or 37)"; the expected number is about $37$', None),
+ # Gosford 2024 Q30(a)-(c): the model's intercepts are -10 and 40 (the graph's label -20 is wrong)
+ (13463, [], [], r'the working used the graph\'s intercept $-20$ ($x=10$, $\$20$); the model $I=-2x^2+60x+800=-2(x+10)(x-40)$ has intercepts $-10$ and $40$, so $x=15$ and the price is $\$25$', _mcq(r"""The model factorises as $I = -2x^2 + 60x + 800 = -2(x + 10)(x - 40)$, so its $x$-intercepts are $-10$ and $40$ (the graph labels the left one $-20$).
+
+A quadratic has its maximum halfway between the $x$-intercepts.
+$$x_{\max} = \dfrac{40 + (-10)}{2} = 15$$
+$$\therefore\ \text{Hannah should charge } 10 + 15 = \$25 \text{ to maximise } I.$$
+Check: $I = -2(15)^2 + 60(15) + 800 = 1250$, more than at any other value of $x$.""")),
+ (13464, [], [], r'follows from $x=15$: $80-30=50$ hats, not $60$', _mcq(r"""Each dollar increase sells $2$ fewer hats, so a $\$15$ increase sells $15\times 2=30$ fewer hats.
+$$80-30=50$$
+$$\therefore\ \text{Hannah sells } 50 \text{ hats.}$$""")),
+ (13465, [], [], r'follows from $x=15$: income $\$1250$, cost $\$750$, profit $\$500$, not $\$400$', _mcq(r"""Cost is $\$500$ plus $\$5$ per hat for $50$ hats; income is found from the model at $x=15$.
+$$\begin{aligned}\text{Cost}&=500+5\times 50=\$750\\ \text{Income}&=-2(15)^2+60(15)+800=\$1250\\ \text{Profit}&=1250-750=\$500\end{aligned}$$""")),
+ # Hornsby Girls 2024 Q14: the 1.6A bar is the 4th artist's
+ (13485, [(r"The 5th artist's bar is the one whose share is read from the chart; its height is $1.6A$ and it represents $8\%$ of the downloads.", r"The 4th artist's bar has height $1.6A$ and it represents $8\%$ of the downloads (the cumulative line rises by $8\%$ there).")], [],
+  r'the working called the $1.6A$ ($8\%$) bar the 5th artist\'s; it is the 4th (key B unchanged)', None),
+ # Hornsby Girls 2024 Q36: 2.74 x 2550 is 6987; 6974.51 is the unrounded cost
+ (13531, [(r'&= \$2.74 \end{aligned}', r'&= \$2.7351 \end{aligned}'), (r'2.74\times 2550', r'2.7351\times 2550')], [], r'the line read $2.74\times2550=6974.51$; $2.74\times2550=6987$, and $6974.51$ is $2.7351\times2550$ ($\$6975$ unchanged)', None),
+ # Hunters Hill 2024 Q30(b): the guideline also accepts 3.61 m
+ (13552, [(r'$$\therefore\ \text{width} \approx 1.48\text{ m}$$', r'$$\therefore\ \text{width} \approx 1.48\text{ m}$$' + '\n' + r'(The plan\'s dimension lines give $9.05 - 2.62 - 2.82 = 3.61$ m; the school\'s guideline also accepts $3.61$ m.)')], [],
+  r'the school\'s guideline also accepts $3.61$ m (from the plan\'s dimension lines), which the working left out', None),
+ # Hunters Hill 2024 Q38(d): the area from z = 0 to 3 is 49.85%
+ (13572, [('49.83', '49.85')], [], r'the area from $z=0$ to $3$ was written $49.83\%$; it is $49.85\%$ ($\tfrac12\times99.7\%$), so $49.85-34=15.85\%$', None),
+ # Hunters Hill 2024 Q41: sqrt(21) rounded too early
+ (13577, [(r'&\approx 4.582 \end{aligned}', r'&= \sqrt{21} = 4.5825\ldots \end{aligned}'), (r'4.582 \times 8 \\', r'4.5825\ldots \times 8 \\'), ('+ 36.6 \\\\', r'+ 36.66\ldots \\'),
+          (r'&\approx 125.92 \text{ cm}^2', r'&= 125.98\ldots \\ &\approx 126.0 \text{ cm}^2'), (r'SA \approx 125.9 \text{', r'SA \approx 126.0 \text{')], [],
+  r'$\sqrt{21}$ was rounded to $4.582$ and $4.582\times8$ to $36.6$, giving $125.9$; unrounded the surface area is $125.98\ldots\approx126.0$ cm$^2$', None),
+]
+for sid, lat, crit, note, extra in C34:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Hurlstone 2024 Q38(b): the working table's D6 read $21,557.08 (from the guideline); 21 414.29 + 142.76 = 21 557.05 (= E6 + 800)
+_r = db.execute("select rows_json from data_tables where id='Ts13635_1'").fetchone()
+if _r and '557.08' in _r[0]:
+    db.execute("update data_tables set rows_json=? where id='Ts13635_1'", (_r[0].replace('21{,}557.08', '21{,}557.05'),))
+db.commit(); print('done C34 (s16)')
