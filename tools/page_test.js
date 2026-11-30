@@ -66,6 +66,22 @@ const CORE_MAP = {'js/07_bank.js': BANK_G, 'js/03_tags.js': BANK_G, 'css/02_bank
   'js/38_worksheets.js': ['worksheets'], 'css/24_worksheets.css': ['worksheets'], 'css/08_exam.css': EXAM_G, 'css/11_exam_auto.css': EXAM_G, 'css/12_exams.css': EXAM_G, 'css/13_mine.css': EXAM_G,
   'js/27_reports.js': ['reportActions'], 'css/16_reports.css': ['reportActions'], 'js/31_notes.js': ['nextUp', 'tonight', 'processes'], 'css/20_notes.css': ['nextUp', 'tonight', 'processes'],
   'js/13_shell.js': ['phone', 'areas'], 'js/22_phone_menu.js': ['phone'], 'css/10_phone.css': ['phone'], 'css/19_areas.css': ['areas'], 'js/26_guide.js': [], 'css/15_guide.css': [], 'js/28_schema.js': [], 'css/18_schema.css': [], 'css/07_logo.css': []};
+// owner 30 Nov: "Yes do 1 and 2." (2: "Map more files to their own checks: the renderer and the Review styles count as 'shared', so they
+// trigger everything; most changes to them only need the review and text checks (the full set still runs every night)"). Each file below
+// maps to the groups whose checks draw its output (found from which page files call its functions); CORE always runs too.
+const TEXT_G = ['fixes1125', 'paperTables', 'dataRender', 'reportActions'];   // question text, tables, solutions: Review, Bank, reports
+Object.assign(CORE_MAP, {
+  'js/02_text.js': [...TEXT_G, 'examPools'],              // the LaTeX/text renderer; exams lay out its tables (no scroll bar on any sheet)
+  'css/03_question.css': TEXT_G,                          // question cards in Bank and Review
+  'js/04_solutions.js': ['fixes1125', 'dataRender'],      // solution blocks (exams with answers: flows, in CORE)
+  'js/05_figures.js': ['fixes1125', 'dataRender', 'examPools', 'worksheets', 'paperTables'],   // figures in Review, Bank, exams, sheets
+  'js/06_question.js': [...TEXT_G, 'examPools', 'worksheets'],   // qBody: every view that draws a question
+  'js/36_undo.js': ['fixes1125'],                         // Review's Recent decisions / Undo (reviewFlow is in CORE)
+  'js/37_fresh.js': ['fixes1125', 'skillGates'],          // Review and Difficulty
+});
+// Truly shared: start-up, the core state and data loading, routing, MathJax set-up, the base styles and palette, the page skeleton and
+// build list. A change to one of these, or to a page file in neither list, runs the full suite.
+const SHARED = new Set(['js/00_mathjax_config.js', 'js/01_core.js', 'js/09_router.js', 'js/14_start.js', 'css/01_base.css', 'css/17_theme2.css', 'page.html', 'build.json']);
 function coreGroups() {
   const sh = c => require('child_process').execSync(c, {cwd: ROOT, encoding: 'utf8'}).trim();
   const last = SINCE || sh("git log -1 --format=%H --grep='^publish v'");
@@ -75,7 +91,7 @@ function coreGroups() {
   for (const f of changed) {
     if (f.startsWith('site/data/bank')) { BANK_G.forEach(x => g.add(x)); continue }
     const k = f.replace(/^page_src\//, '');
-    if (!(k in CORE_MAP)) return null;   // shared page code: the full suite
+    if (SHARED.has(k) || !(k in CORE_MAP)) return null;   // shared page code (or a file not mapped yet): the full suite
     CORE_MAP[k].forEach(x => g.add(x));
   }
   return g;
@@ -4721,37 +4737,123 @@ async function dataRender(browser, base, seed) {
 }
 
 if (require.main !== module) { /* required by a debugging script: hand over the helpers, run nothing */ module.exports = {serve, newPage, boot, settle, unzip, FIXTURE, OUT}; return }
+// owner 30 Nov: "Yes do 1 and 2." (1: "Run the checks in parallel: today they run one at a time in one browser; split across 4 browsers, the
+// full set would take roughly 4–5 minutes instead of 15, every check still run"). --jobs N splits the selected groups into units (a group;
+// the sweep is one unit per width/theme) and runs them in N worker processes, each with its own browser and server port; every check still
+// runs, results merge into the same last_result.json and the same PASS/FAIL lines. A unit's checks stay together, in order, in one worker.
+// Units balance by their last measured time (work/page_test/unit_times.json). --jobs 1 (the default) is the single-process run as before.
+// SERIAL: units that must not share the machine with others (a check that fails only in parallel is pinned here, never dropped); they run
+// alone after the workers.
+const SERIAL = new Set([]);
+const JOBS = process.argv.includes('--jobs') ? Math.max(1, +process.argv[process.argv.indexOf('--jobs') + 1] || 1) : 1;
+const WORKER = process.argv.includes('--worker') ? process.argv[process.argv.indexOf('--worker') + 1] : null;
+const UNITS_ARG = process.argv.includes('--units') ? new Set(process.argv[process.argv.indexOf('--units') + 1].split(',')) : null;
+const TIMES = path.join(OUT, 'unit_times.json');
+function unitList(c) {   // c: {browser, base, seed, seedR, fx}, read only when a unit runs
+  const combos = DATA_RUN ? [[1280, 'light']] : [[1280, 'light'], [390, 'light']].concat(QUICK ? [] : [[1280, 'dark'], [390, 'dark']]);
+  const u = (g, st, go, id = g) => ({id, g, st, go});
+  return [...combos.map(([w, t]) => u('sweep', 1, () => sweep(c.browser, c.base, c.seedR, w, t), `sweep@${w}${t}`)),
+    u('phone', 1, () => phone(c.browser, c.base, c.seedR)), u('areas', 1, () => areas(c.browser, c.base, c.seedR)), u('processes', 1, () => processes(c.browser, c.base, c.seed)),
+    u('tonight', 1, () => tonight(c.browser, c.base, c.seed)), u('reviewFlow', 1, () => reviewFlow(c.browser, c.base, c.seedR)), u('bankChip', 1, () => bankChip(c.browser, c.base, c.seed)),
+    u('nextUp', 1, () => nextUp(c.browser, c.base, c.seed)), u('papersLanes', 1, () => papersLanes(c.browser, c.base, c.seed, c.fx.papers)), u('driveScan', 1, () => driveScan(c.browser, c.base, c.seed, c.fx)),
+    u('availOverlap', 1, () => availOverlap(c.browser, c.base, c.seed)), u('queueChecks', 1, () => queueChecks(c.browser, c.base, c.seed)), u('dataSplit', 1, () => dataSplit(c.browser, c.base, c.seed)),
+    u('questionKeys', 1, () => questionKeys(c.browser, c.base, c.seed)), u('reportActions', 1, () => reportActions(c.browser, c.base, c.seed)), u('skillGates', 1, () => skillGates(c.browser, c.base, c.seed)),
+    u('paperTables', 1, () => paperTables(c.browser, c.base, c.seed)), u('fixes1125', 1, () => fixes1125(c.browser, c.base, c.seed)), u('trig1125', 1, () => trig1125(c.browser, c.base, c.seed)),
+    u('std2_1125', 1, () => std2_1125(c.browser, c.base, c.seedR)), u('cpa1125', 1, () => cpa1125(c.browser, c.base, c.seedR)), u('dataRender', 1, () => dataRender(c.browser, c.base, c.seed)),
+    // fix 13 Nov: the exam pool runs go beside the flows, not in the crowd above (each lays out up to 100-mark papers): stage 2
+    u('flows', 2, () => flows(c.browser, c.base, c.seed, c.seedR)), u('examPools', 2, () => examPools(c.browser, c.base, {live: c.seed, workload: c.seedR})), u('worksheets', 2, () => worksheets(c.browser, c.base, c.seed))]
+    .filter(x => !ONLY || ONLY.has(x.g));
+}
+// run units: stage 1 together, then stage 2 together (as the single-process run always did); returns {unit id: seconds}
+async function runUnits(us) {
+  const times = {}, go = async x => { const t = Date.now(); await x.go(); times[x.id] = Math.round((Date.now() - t) / 1000) };
+  await Promise.all(us.filter(x => x.st === 1).map(go));
+  await Promise.all(us.filter(x => x.st === 2).map(go));
+  return times;
+}
+// one page test per machine at a time (30 Nov: three heavy jobs at once made 236 checks time out): a lock file in SCRATCH; a run that
+// finds it held by a live process says so and waits; a lock whose process is gone is taken over
+async function machineLock() {
+  const dir = process.env.QG_SCRATCH || path.join(require('os').tmpdir(), 'questgen'), f = path.join(dir, 'page_test.lock');
+  fs.mkdirSync(dir, {recursive: true});
+  let said = false;
+  for (;;) {
+    try { fs.writeFileSync(f, JSON.stringify({pid: process.pid, at: new Date().toISOString(), root: ROOT}), {flag: 'wx'});
+      process.on('exit', () => { try { if (JSON.parse(fs.readFileSync(f, 'utf8')).pid === process.pid) fs.unlinkSync(f) } catch (e) {} });
+      for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(130));
+      return } catch (e) { if (e.code !== 'EEXIST') throw e }
+    let h = null; try { h = JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) {}
+    let alive = false; try { if (h && h.pid) { process.kill(h.pid, 0); alive = true } } catch (e) { alive = e.code === 'EPERM' }
+    if (!alive) { try { fs.unlinkSync(f) } catch (e) {} continue }
+    if (!said) { console.log(`page_test: waiting: another page test is running on this machine (pid ${h.pid}, since ${h.at}, ${h.root}); one at a time (${f})`); said = true }
+    await new Promise(r => setTimeout(r, 10000));
+  }
+}
+// LPT: the longest units first, each to the least loaded worker (unknown units count 60 s)
+function plan(us, n) {
+  let t = {}; try { t = JSON.parse(fs.readFileSync(TIMES, 'utf8')) } catch (e) {}
+  const bins = Array.from({length: n}, () => ({load: 0, ids: []}));
+  for (const x of [...us].sort((a, b) => (t[b.id] || 60) - (t[a.id] || 60))) { const bn = bins.reduce((m, b) => b.load < m.load ? b : m); bn.load += t[x.id] || 60; bn.ids.push(x.id) }
+  return bins.filter(b => b.ids.length);
+}
+
 (async () => {
+  if (!WORKER) await machineLock();
+  const T1 = Date.now();   // after any wait for the machine lock: the test's own time
   for (const d of [OUT, SHOTS, DL]) fs.mkdirSync(d, {recursive: true});
-  for (const d of [SHOTS, DL]) for (const f of fs.readdirSync(d)) fs.unlinkSync(path.join(d, f));
+  if (!WORKER) for (const d of [SHOTS, DL]) for (const f of fs.readdirSync(d)) fs.unlinkSync(path.join(d, f));
   if (!fs.existsSync(FIXTURE)) { try { cp.execFileSync('python3', [path.join(__dirname, 'page_test_fixture.py'), FIXTURE], {stdio: 'inherit'}) } catch (e) { console.log('(no fixture: the fake database starts empty)') } }
   const fx = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, 'utf8')) : {docs: {}};
   const seed = fx.docs || {};
   // owner 13 Nov (Review: Inbox + one paper at a time): every live paper is approved, so the Review pages get a workload
   // (page_test_fixture.py WORKLOAD): these review docs are left out. Bank and Exams keep the live approved set.
   const dropR = new Set((fx.workload || {}).drop || []), seedR = Object.fromEntries(Object.entries(seed).filter(([k]) => !dropR.has(k)));
+  const ctx = {seed, seedR, fx};
+  if (WORKER) {   // a worker of --jobs: run its units, hand its checks back in a file, nothing else
+    const srv = await serve(); ctx.base = `http://127.0.0.1:${srv.address().port}/`;
+    ctx.browser = await chromium.launch({headless: !HEADED, args: ['--disable-dev-shm-usage']});
+    let fatal = null, times = {};
+    try { times = await runUnits(unitList(ctx).filter(x => UNITS_ARG.has(x.id))) } catch (e) { fatal = String(e && e.stack || e); console.error(`worker ${WORKER} could not finish:`, fatal) }
+    await ctx.browser.close(); srv.close();
+    fs.writeFileSync(path.join(OUT, `worker_${WORKER}.json`), JSON.stringify({checks, outside, fatal, times}));
+    process.exit(0);
+  }
   // Fix 1 (14 Nov): the page loads the course index, not bank.json; index = sha256 of every file under data/bank/ (index + topic files)
   const bankDir = path.join(SITE, 'data/bank'), walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   const tested = {page: sha(PAGE), bank: sha(path.join(SITE, 'data/bank.json')), dotpoints: sha(path.join(SITE, 'data/dotpoints.json')),
     index: crypto.createHash('sha256').update(walk(bankDir).sort().map(f => path.relative(SITE, f) + ':' + sha(f)).join('\n')).digest('hex')};
-  const srv = await serve(); const base = `http://127.0.0.1:${srv.address().port}/`;
-  console.log(`page_test: ${path.relative(ROOT, PAGE)} sha256 ${tested.page.slice(0, 12)} on ${base} · fixture ${Object.keys(seed).length} db docs${QUICK ? ' · QUICK' : ''}${DATA_RUN ? ' · DATA ' : CORE_RUN ? ' · CORE ' : ONLY ? ' · only ' : ''}${ONLY ? [...ONLY].join(',') : process.argv.includes('--core') ? ' · FULL (shared page code changed)' : ''}`);
-  const browser = await chromium.launch({headless: !HEADED, args: ['--disable-dev-shm-usage']});
-  let fatal = null;
+  const srv = await serve(); ctx.base = `http://127.0.0.1:${srv.address().port}/`;
+  const all = unitList(ctx), bins = JOBS > 1 ? plan(all.filter(x => !SERIAL.has(x.id)), JOBS) : [];
+  console.log(`page_test: ${path.relative(ROOT, PAGE)} sha256 ${tested.page.slice(0, 12)} on ${ctx.base} · fixture ${Object.keys(seed).length} db docs${QUICK ? ' · QUICK' : ''}${DATA_RUN ? ' · DATA ' : CORE_RUN ? ' · CORE ' : ONLY ? ' · only ' : ''}${ONLY ? [...ONLY].join(',') : process.argv.includes('--core') ? ' · FULL (shared page code changed)' : ''}${JOBS > 1 ? ` · ${bins.length} workers` : ''}`);
+  let fatal = null, times = {};
   try {
-    const combos = DATA_RUN ? [[1280, 'light']] : [[1280, 'light'], [390, 'light']].concat(QUICK ? [] : [[1280, 'dark'], [390, 'dark']]);
-    const run = (f, ...a) => !ONLY || ONLY.has(f.name) ? f(...a) : null;
-    await Promise.all([...combos.map(([w, t]) => run(sweep, browser, base, seedR, w, t)), run(phone, browser, base, seedR), run(areas, browser, base, seedR), run(processes, browser, base, seed), run(tonight, browser, base, seed), run(reviewFlow, browser, base, seedR), run(bankChip, browser, base, seed), run(nextUp, browser, base, seed), run(papersLanes, browser, base, seed, fx.papers), run(driveScan, browser, base, seed, fx), run(availOverlap, browser, base, seed), run(queueChecks, browser, base, seed), run(dataSplit, browser, base, seed), run(questionKeys, browser, base, seed), run(reportActions, browser, base, seed), run(skillGates, browser, base, seed), run(paperTables, browser, base, seed), run(fixes1125, browser, base, seed), run(trig1125, browser, base, seed), run(std2_1125, browser, base, seedR), run(cpa1125, browser, base, seedR), run(dataRender, browser, base, seed)]);
-    // fix 13 Nov: the exam pool runs go beside the flows, not in the crowd above (each lays out up to 100-mark papers)
-    await Promise.all([run(flows, browser, base, seed, seedR), run(examPools, browser, base, {live: seed, workload: seedR}), run(worksheets, browser, base, seed)]);
+    if (JOBS > 1) {
+      const args = process.argv.slice(2).filter((a, i, v) => a !== '--jobs' && v[i - 1] !== '--jobs');
+      const res = await Promise.all(bins.map((b, k) => new Promise(done => {
+        const ch = cp.spawn(process.execPath, [__filename, ...args, '--worker', String(k), '--units', b.ids.join(',')], {cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe']});
+        let buf = ''; ch.stdout.on('data', d => { buf += d; const ls = buf.split('\n'); buf = ls.pop(); ls.forEach(l => console.log(l)) });
+        ch.stderr.on('data', d => process.stderr.write(d));
+        ch.on('close', code => { if (buf) console.log(buf); const f = path.join(OUT, `worker_${k}.json`);
+          let r = null; try { r = JSON.parse(fs.readFileSync(f, 'utf8')); fs.unlinkSync(f) } catch (e) {}
+          done(r || {checks: [], outside: [], fatal: `worker ${k} (${b.ids.join(',')}) exited ${code} without a result`, times: {}}) });
+      })));
+      for (const r of res) { checks.push(...r.checks); outside.push(...r.outside); Object.assign(times, r.times); if (r.fatal) fatal = (fatal ? fatal + ' | ' : '') + r.fatal }
+    }
+    const rest = JOBS > 1 ? all.filter(x => SERIAL.has(x.id)) : all;
+    if (rest.length) {
+      ctx.browser = await chromium.launch({headless: !HEADED, args: ['--disable-dev-shm-usage']});
+      Object.assign(times, await runUnits(rest));
+      await ctx.browser.close();
+    }
     const ext = [...new Set(outside)], bad = ext.filter(u => !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u));
     await check('offline: no requests to public CDNs', null, async () => { assert(!bad.length, `${bad.length} outside request(s): ${bad.slice(0, 5).join(' ')}`); return ext.length ? `${ext.length} Google Fonts request(s) blocked, allowed` : 'none' });
   } catch (e) { fatal = String(e && e.stack || e); console.error('page_test could not finish:', fatal) }
-  await browser.close(); srv.close();
+  srv.close();
+  if (!fatal && !QUICK) { let t = {}; try { t = JSON.parse(fs.readFileSync(TIMES, 'utf8')) } catch (e) {} fs.writeFileSync(TIMES, JSON.stringify({...t, ...times}, null, 1)) }
   const failed = checks.filter(c => !c.ok);
-  const res = {ok: !fatal && !failed.length && checks.length > 0, quick: QUICK, core: CORE_RUN ? [...CORE_RUN].sort() : null, tier: DATA_RUN ? 'data' : CORE_RUN ? 'core' : ONLY ? 'only' : 'full', at: new Date().toISOString(), seconds: Math.round((Date.now() - T0) / 1000),
+  const res = {ok: !fatal && !failed.length && checks.length > 0, quick: QUICK, core: CORE_RUN ? [...CORE_RUN].sort() : null, tier: DATA_RUN ? 'data' : CORE_RUN ? 'core' : ONLY ? 'only' : 'full', jobs: JOBS, at: new Date().toISOString(), seconds: Math.round((Date.now() - T1) / 1000), waited: Math.round((T1 - T0) / 1000),
     tested, fixture: {made: fx.made || null, synced: fx.synced || null, docs: Object.keys(seed).length},
-    passed: checks.length - failed.length, failed: failed.length, fatal, checks};
+    passed: checks.length - failed.length, failed: failed.length, fatal, units: times, checks};
   fs.writeFileSync(RESULT, JSON.stringify(res, null, 1));
   console.log(`\npage_test: ${res.passed} passed, ${res.failed} failed${fatal ? ', STOPPED EARLY' : ''} in ${res.seconds} s → ${path.relative(ROOT, RESULT)}`);
   failed.forEach(c => console.log(`  FAIL ${c.name}: ${c.detail}${c.shot ? ' [' + c.shot + ']' : ''}`));

@@ -106,7 +106,8 @@ id; owner 25 Nov: "fix the image store issue as well"; `tools/asset_prune.py` li
 ## 4b. Full page test (every night)
 Owner 25 Nov, on "are all those checks actually necessary?": "Do you want the core-set-per-publish plus full-suite-at-night setup? yes i
 want this". Supervised publishes run only the core page-test groups (prepublish's default `--core`), so every night runs every group:
-`TZ=Australia/Sydney node tools/page_test.js` (about 5 min; after step 4, whether or not anything was published). All passed: result
+`TZ=Australia/Sydney node tools/page_test.js --jobs 4` (owner 30 Nov: "Yes do 1 and 2.": the groups split across 4 browser processes,
+every check still run; about 5 min at --jobs 1; after step 4, whether or not anything was published). All passed: result
 "Full page test: N checks passed". Any failure: result "Full page test: <n> failed: <first check names>", and a Next up note "Full page
 test failed <date>: <check names>; screenshots work/page_test/shots/" so the next session fixes it before its own publish. Do not publish
 on the strength of this run, and do not change code to make it pass at night.

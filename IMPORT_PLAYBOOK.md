@@ -401,6 +401,20 @@ them before uploading the full set (UI_SPEC "Data on demand").
 
 **Needs:** `node` with `playwright` and its Chromium (preinstalled in the sandbox; elsewhere run `npm i playwright` and `npx playwright install chromium`), and `python3`. No network is needed.
 
+### Faster page tests (30 Nov)
+Owner 30 Nov: "add them in, we need to cut publish time down a lot safely" and "Yes do 1 and 2." (1: "Run the checks in parallel: today they
+run one at a time in one browser; split across 4 browsers, the full set would take roughly 4–5 minutes instead of 15, every check still
+run"; 2: "Map more files to their own checks: the renderer and the Review styles count as 'shared', so they trigger everything; most
+changes to them only need the review and text checks (the full set still runs every night)").
+- Tiers (tools/prepublish.sh picks): DATA when no page code changed since the last publish (`page_test.js --data`), else CORE plus the
+  groups CORE_MAP lists for each changed page file; a file in SHARED (start-up, core state and data loading, router, MathJax set-up, base
+  styles and palette, page skeleton) or not mapped runs everything. The night run runs everything.
+- `--jobs N` (prepublish and the night run: 4): the groups run in N worker processes, each with its own browser and port, balanced by the
+  last measured unit times (work/page_test/unit_times.json); results merge into the same last_result.json. A check that fails only in
+  parallel goes into SERIAL in page_test.js (it then runs alone after the workers), never dropped.
+- One page test per machine at a time: a lock file in SCRATCH (page_test.lock). A second run prints "waiting: another page test is
+  running ..." and waits (30 Nov: three heavy jobs at once made 236 checks time out).
+
 ## Version control (15 Nov)
 Nothing to do by hand. `batch_check.py --mark-published` (after every publish) commits everything and tags `publish-vNNN` via `tools/snapshot.py`; on a Drive sync also upload `/mnt/user-data/outputs/questgen_repo.bundle`. Never `git add -f` anything under src/, work/ or site/data/img: `.gitignore` is an allow-list on purpose. To undo a bad publish: `python3 tools/snapshot.py --rollback publish-vNNN` (plan only), then `--yes`. Details: RESUME.md "Version control".
 

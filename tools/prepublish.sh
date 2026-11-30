@@ -42,6 +42,8 @@ case " $* " in
   *' --core '*) PT_ARGS+=(--core) ;;
   *) if python3 tools/publish_set.py --page-code-changed >/dev/null; then PT_ARGS+=(--core); else PT_ARGS+=(--data); echo '   no page code changed since the last publish: DATA tier'; fi ;;
 esac
+# owner 30 Nov: "Yes do 1 and 2." (1: run the checks in parallel across 4 browsers, every check still run): --jobs 4 unless given
+case " $* " in *' --jobs '*) ;; *) PT_ARGS+=(--jobs 4) ;; esac
 echo '== 3/4 page test';             node tools/page_test.js "${PT_ARGS[@]}" | grep -v '^PASS  tab ' || { echo 'PAGE TEST FAILED: see work/page_test/last_result.json and work/page_test/shots/'; exit 1; }
 echo '== 4/4 batch check';           python3 tools/batch_check.py
 echo '== publish set';               python3 tools/publish_set.py | sed -n '1,6p'; echo '   (full files map: python3 tools/publish_set.py --json)'
