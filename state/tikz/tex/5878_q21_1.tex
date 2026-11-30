@@ -7,7 +7,9 @@
 \treecolumns{2}
 \begin{tikzpicture}
   \treeroot{r}{0cm}
-  \treenode{a}{1}{1.98cm}{\textit{On time}}
+  \treenode{a}{1}{1.98cm}{}
+  % checker 30 Nov: "move the on time to the center": label centred in its column
+  \node[tree outcome, anchor=mid] at ({\treeX{1}+0.5*\treeW{1}},1.98cm) {\textit{On time}};
   \treenode{b}{1}{0cm}{\textit{Slightly delayed}}
   \treenode{c}{1}{-1.98cm}{\textit{Heavily delayed}}
   \treebranch{r}{a}{}
