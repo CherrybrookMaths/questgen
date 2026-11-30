@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% ruler
+\draw (1140,163)--(25,163)--(25,325)--(1140,325);
+\foreach \i in {0,...,64}{
+  \pgfmathsetmacro\L{mod(\i,10)==0 ? 64 : (mod(\i,5)==0 ? 50 : 32)}
+  \draw (93+\i*15.88,163)--++(0,\L);}
+\foreach \n in {1,...,6} \node[font=\huge] at (93+\n*158.8,268) {\n};
+\node[font=\huge] at (93,268) {cm};
+% pencil: eraser
+\filldraw[fill=black!40, rounded corners=9] (140,42) -- (93,42) -- (93,133) -- (140,133) -- cycle;
+% ferrule
+\draw[fill=white] (130,42) rectangle (185,133);
+\draw (138,42)--(138,133) (178,42)--(178,133);
+\fill (130,42) rectangle (136,133);
+\fill (180,42) rectangle (185,133);
+\foreach \y in {53,65,77,89,101,113,125} \fill (147,\y-2.5) rectangle (170,\y+2.5);
+% body
+\draw (185,42)--(545,42) (185,133)--(545,133);
+\draw (185,76)--(526,76) (185,110)--(526,110);
+\draw (520,42)--(526,58)--(521,76)--(528,93)--(522,110)--(528,122)--(523,133);
+% point
+\draw (545,42)--(620,88)--(545,133);
+\fill (586,69) .. controls (582,80) and (582,96) .. (586,107) -- (620,88) -- cycle;
+\end{tikzpicture}
+\end{document}
