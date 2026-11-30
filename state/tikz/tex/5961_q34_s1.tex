@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \def\ox{127}\def\oy{370}
+  % axes
+  \draw[->] (\ox,\oy) -- (\ox,65);
+  \draw[->] (\ox,\oy) -- (500,\oy);
+  \node[anchor=west,inner sep=1pt] at (503,371) {Time ($t$) (seconds)};
+  \node[anchor=west,inner sep=1pt] at (25,46) {Height ($h$) (metres)};
+  % R1: span 201, peak 190 ; R2: span 263, peak 250
+  \draw[line width=0.9pt] plot[smooth,domain=0:1,samples=90,variable=\u] ({\ox+201*\u},{\oy-4*190*\u*(1-\u)});
+  \draw[line width=0.9pt] plot[smooth,domain=0:1,samples=90,variable=\u] ({\ox+263*\u},{\oy-4*250*\u*(1-\u)});
+  % turning points
+  \node[pt] at ({\ox+100.5},{\oy-190}) {};
+  \node[pt] at ({\ox+131.5},{\oy-250}) {};
+  % axis marks
+  \draw ({\ox-7},{\oy-190}) -- (\ox,{\oy-190});
+  \draw ({\ox-7},{\oy-250}) -- (\ox,{\oy-250});
+  \node[anchor=east,inner sep=1pt] at ({\ox-10},{\oy-190}) {64};
+  \node[anchor=east,inner sep=1pt] at ({\ox-10},{\oy-250}) {100};
+  \foreach \xx/\lab in {100.5/8,131.5/10,201/16,263/20}{
+    \draw ({\ox+\xx},\oy) -- ({\ox+\xx},{\oy+7});
+    \node[anchor=north,inner sep=1pt] at ({\ox+\xx},{\oy+10}) {\lab};}
+  % labels with leaders
+  \node[anchor=west,inner sep=1pt] at (455,76) {$h = 20t - t^2$};
+  \draw[->] (450,86) -- ({\ox+263*0.81},{\oy-4*250*0.81*0.19-3});
+  \node[anchor=west,inner sep=1pt] at (383,213) {$h = 16t - t^2$};
+  \draw[->] (379,222) -- ({\ox+201*0.89},{\oy-4*190*0.89*0.11-3});
+\end{tikzpicture}
+\end{document}

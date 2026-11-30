@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (W) at (775,52);
+\coordinate (Z) at (172,356);
+\coordinate (O) at (457,318);
+\coordinate (X) at (652,468);
+\coordinate (Y) at (316,610);
+\draw[line join=round] (W) -- (Z) -- (Y) -- (X) -- cycle;
+\draw (O) -- (W) (O) -- (Z) (O) -- (Y) (O) -- (X);
+\begin{scope}[font=\Large]
+\node at (803,32) {$W$};
+\node at (835,90) {$050^\circ$};
+\node at (130,343) {$Z$};
+\node at (98,387) {$263^\circ$};
+\node at (466,378) {$O$};
+\node at (682,488) {$X$};
+\node at (690,540) {$129^\circ$};
+\node at (292,646) {$Y$};
+\node[rotate=39.9] at (553,212) {$73$ m};
+\node[rotate=7.6] at (350,300) {$60$ m};
+\node[rotate=-37.6] at (566,364) {$57$ m};
+\node[rotate=64.2] at (343,470) {$62$ m};
+\end{scope}
+\end{tikzpicture}
+\end{document}

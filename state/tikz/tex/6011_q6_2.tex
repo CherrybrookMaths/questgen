@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \foreach \s/\t [count=\i from 0] in {5/162,6/136,7/99,8/62,9/34,10/62,11/98,12/136,13/162} {
+    \draw[shade] ({67+41.4*\i},185) rectangle ({67+41.4*(\i+1)},\t);
+    \node[font=\small] at ({67+41.4*(\i+0.5)},208) {$\s$};
+  }
+  \draw[->] (47,185) -- (472,185);
+  \draw[->] (47,185) -- (47,22);
+  \node at (258,238) {Score};
+  \node[rotate=90] at (20,108) {Frequency};
+\end{tikzpicture}
+\end{document}

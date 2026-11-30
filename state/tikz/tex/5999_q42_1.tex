@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (10,265)--(1020,265);
+  \draw[line width=0.9pt,smooth,samples=90,domain=70:715] plot (\x,{265-247*exp(-0.5*((\x-392)/75)^2)});
+  \draw[line width=0.9pt,smooth,samples=90,domain=302:945] plot (\x,{265-247*exp(-0.5*((\x-625)/75)^2)});
+  \draw (392,265)--(392,18);
+  \draw (625,265)--(625,18);
+  \draw (508.5,265)--(508.5,{265-247*exp(-0.5*(116.5/75)^2)});
+  \node[anchor=north] at (392,272) {12};
+  \node[anchor=north] at (508.5,272) {17};
+  \node[anchor=north] at (625,272) {22};
+  \node at (275,28) {Group $X$};
+  \node at (752,28) {Group $Y$};
+\end{tikzpicture}
+\end{document}

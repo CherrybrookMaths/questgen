@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,v/.style={circle,draw,line width=0.6pt,minimum size=0.78cm,inner sep=0pt},
+  oth/.style={black!45,line width=0.6pt}, path/.style={line width=0.9pt}]
+\node[v] (E) at (541,58) {$E$}; \node[v] (G) at (855,73) {$G$}; \node[v] (A) at (68,213) {$A$};
+\node[v] (C) at (385,355) {$C$}; \node[v] (F) at (700,318) {$F$}; \node[v] (H) at (1015,357) {$H$};
+\node[v] (B) at (85,452) {$B$}; \node[v] (D) at (423,648) {$D$};
+\draw[oth] (A)--(E) (A)--(C) (E)--(F) (G)--(H) (C)--(F) (C)--(D) (F)--(D) (D)--(H) (B)--(D);
+\draw[path] (A)--(B)--(C)--(E)--(G)--(F)--(H);
+\node at (306,116) {$14$}; \node at (698,45) {$4$}; \node at (228,266) {$9$}; \node at (55,333) {$4$};
+\node at (443,208) {$3$}; \node at (640,188) {$8$}; \node at (797,198) {$3$}; \node at (955,217) {$8$};
+\node at (543,318) {$14$}; \node at (856,316) {$4$}; \node at (235,382) {$3$}; \node at (425,505) {$2$};
+\node at (590,485) {$10$}; \node at (720,527) {$16$}; \node at (256,573) {$10$};
+\begin{scope}[every node/.style={font=\large}]
+\node at (485,32) {$10$}; \node at (905,42) {$14$}; \node at (38,470) {$4$}; \node at (355,408) {$7$};
+\node at (480,672) {$9$}; \node at (708,384) {$17$}; \node at (1085,360) {$21$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

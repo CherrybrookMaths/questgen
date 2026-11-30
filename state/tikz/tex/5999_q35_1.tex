@@ -1,0 +1,52 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+% frame
+\draw (92,8) rectangle (1045,52);
+\draw (92,52) \foreach \k in {0,...,10} {-- ({92+86.636*\k+43.318},10) -- ({92+86.636*(\k+1)},52)};
+% stage
+\draw (45,650)--(45,535)--(1092,535)--(1092,650);
+\coordinate (E) at (212,68);
+\coordinate (G) at (922,70);
+\coordinate (B) at (410,535);
+\coordinate (C) at (727,535);
+% lamps
+\begin{scope}[shift={(195,42)},rotate=-57]
+  \draw[fill=white] (18,-17)--(-14,-17) arc[start angle=-90,end angle=-270,x radius=6,y radius=17]--(18,17);
+  \draw[fill=white] (18,0) ellipse [x radius=6,y radius=17];
+\end{scope}
+\begin{scope}[shift={(940,46)},rotate=-118]
+  \draw[fill=white] (18,-17)--(-14,-17) arc[start angle=-90,end angle=-270,x radius=6,y radius=17]--(18,17);
+  \draw[fill=white] (18,0) ellipse [x radius=6,y radius=17];
+\end{scope}
+% beams
+\draw (E)--(B) (E)--(C) (G)--(B) (G)--(C);
+% verticals
+\draw[aux] (200,72)--(200,535);
+\draw[aux] (937,78)--(937,535);
+\draw[aux] (200,505)--(228,505)--(228,535);
+\draw[aux] (937,505)--(909,505)--(909,535);
+% angle arcs
+\draw[<->] (E) ++(66.8:165) arc[start angle=66.8,end angle=42.1,radius=165];
+\draw[<->] (G) ++(137.8:100) arc[start angle=137.8,end angle=183,radius=100];
+% dimension
+\draw (410,568)--(410,640) (727,568)--(727,640);
+\draw[<->] (410,585)--(727,585);
+\node at (568,612) {diameter of bright spot};
+% labels
+\node at (172,80) {$E$};
+\node at (965,80) {$G$};
+\node at (198,555) {$A$};
+\node at (410,553) {$B$};
+\node at (729,553) {$C$};
+\node at (937,555) {$D$};
+\node at (370,517) {$72^\circ$};
+\node at (665,517) {$45^\circ$};
+\node at (777,517) {$70^\circ$};
+\node at (291,177) {$28^\circ$};
+\node at (868,82) {$35^\circ$};
+\node at (685,222) {9.6 m};
+\node at (145,318) {5.5 m};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{111+22.2*((#1)-150)}
+\def\Y#1{347-10.4*((#1)-150)}
+% grid
+\foreach \u in {151,...,179} \draw[black!20,line width=0.4pt] ({\X{\u}},{\Y{150}})--({\X{\u}},{\Y{180}});
+\foreach \v in {151,...,179} \draw[black!20,line width=0.4pt] ({\X{150}},{\Y{\v}})--({\X{180}},{\Y{\v}});
+\foreach \u in {155,160,...,175} \draw[black!55,line width=0.4pt] ({\X{\u}},{\Y{150}})--({\X{\u}},{\Y{180}});
+\foreach \v in {155,160,...,175} \draw[black!55,line width=0.4pt] ({\X{150}},{\Y{\v}})--({\X{180}},{\Y{\v}});
+\draw[black!55,line width=0.4pt] ({\X{150}},{\Y{150}}) rectangle ({\X{180}},{\Y{180}});
+% y axis with break
+\draw[->] (74,352)--(74,15);
+\draw (74,352)--(80,356)--(68,363)--(74,367)--(74,383);
+% x axis with break
+\draw (74,383)--(88,383); \draw[->] (104,383)--(808,383);
+\draw (82,391)--(92,375); \draw (98,391)--(108,375);
+% ticks
+\foreach \v in {150,...,180} \draw (69,{\Y{\v}})--(74,{\Y{\v}});
+\foreach \v in {150,155,...,180} \draw (64,{\Y{\v}})--(74,{\Y{\v}});
+\foreach \u in {150,...,180} \draw ({\X{\u}},383)--({\X{\u}},388);
+\foreach \u in {150,155,...,180} \draw ({\X{\u}},383)--({\X{\u}},393);
+% tick labels
+\foreach \v in {150,155,...,180} \node[font=\tiny,anchor=east] at (61,{\Y{\v}}) {\v};
+\foreach \u in {150,155,...,180} \node[font=\tiny,anchor=north] at ({\X{\u}},397) {\u};
+\node[font=\tiny] at (450,445) {Height of Father (cm)};
+\node[font=\tiny,rotate=90] at (20,200) {Height of Oldest Son (cm)};
+% points
+\foreach \a/\b in {155/165,158/165,160/163,163/170,165/162,167/167,168/170,170/173,170/178,175/170}
+  \draw[fill=black!55] ({\X{\a}},{\Y{\b}}) circle (5.5);
+\end{tikzpicture}
+\end{document}

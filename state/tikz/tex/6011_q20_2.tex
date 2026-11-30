@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.73 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (63,-240);
+\coordinate (B) at (293,-37);
+\coordinate (E) at (753,-37);
+\coordinate (D) at (522,-240);
+\coordinate (F) at (955,-240);
+\coordinate (C) at (320,-440);
+\coordinate (G) at (753,-440);
+\foreach \p/\q in {A/B,A/D,A/C,B/E,B/D,B/F,E/F,D/F,D/G,C/D,C/G,G/F}
+  \draw[mid] (\p) -- (\q);
+\foreach \p in {A,B,C,D,E,F,G} \fill (\p) circle[radius=6];
+\node at (38,-240) {$A$};
+\node at (293,-12) {$B$};
+\node at (753,-12) {$E$};
+\node at (530,-212) {$D$};
+\node at (980,-240) {$F$};
+\node at (320,-468) {$C$};
+\node at (753,-468) {$G$};
+\begin{scope}[every node/.style={font=\small}]
+\node at (175,-116) {8};
+\node at (293,-222) {13};
+\node at (183,-360) {7};
+\node at (522,-18) {8};
+\node at (424,-125) {9};
+\node at (634,-120) {17};
+\node at (872,-126) {10};
+\node at (742,-222) {14};
+\node at (647,-321) {6};
+\node at (403,-328) {5};
+\node at (535,-423) {9};
+\node at (862,-362) {8};
+\end{scope}
+\end{tikzpicture}
+\end{document}

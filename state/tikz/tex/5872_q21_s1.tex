@@ -1,22 +1,22 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{9}{11}\selectfont},
   e/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}},
-  v/.style={circle,fill,inner sep=1.1pt}]
+  v/.style={circle,fill,inner sep=1pt}]
 \coordinate (S) at (100,120); \coordinate (A) at (148,57); \coordinate (B) at (228,57);
-\coordinate (C) at (268,85); \coordinate (K) at (372,100); \coordinate (E) at (148,180); \coordinate (D) at (250,182);
+\coordinate (C) at (293,103); \coordinate (K) at (372,100); \coordinate (E) at (148,180); \coordinate (D) at (258,180);
 \draw[e] (S)--(A); \draw[e] (S)--(E); \draw[e] (E)--(A); \draw[e] (A)--(B); \draw[e] (B)--(C);
 \draw[e] (E)--(D); \draw[e] (D)--(C); \draw[e] (C)--(K);
 \foreach \p in {S,A,B,C,K,E,D} \node[v] at (\p) {};
 \draw (312,10)--(195,236);
-\node[anchor=west] at (318,36) {Cut};
-\node[anchor=east] at (95,120) {Source};
-\node[anchor=north] at (378,108) {Sink};
-\node at (142,38) {$A$}; \node at (230,37) {$B$}; \node at (290,84) {$C$};
-\node at (143,206) {$E$}; \node at (262,205) {$D$};
-\node at (184,40) {10}; \node at (262,62) {9}; \node at (325,78) {15};
-\node at (110,74) {8}; \node at (165,118) {7}; \node at (103,170) {5};
-\node at (200,206) {1}; \node at (284,152) {3};
+\node[anchor=west] at (320,30) {Cut};
+\node[anchor=east] at (94,120) {Source};
+\node at (380,120) {Sink};
+\node at (146,41) {$A$}; \node at (230,41) {$B$}; \node at (300,86) {$C$};
+\node at (146,198) {$E$}; \node at (266,197) {$D$};
+\node at (188,43) {10}; \node at (259,57) {9}; \node at (334,86) {15};
+\node at (113,80) {8}; \node at (161,118) {7}; \node at (112,162) {5};
+\node at (194,196) {1}; \node at (290,143) {3};
 \end{tikzpicture}
 \end{document}

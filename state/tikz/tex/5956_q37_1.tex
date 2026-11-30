@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{87}\def\oy{738}\def\sx{5.565}\def\sy{11.76}
+\foreach \i in {1,...,40} \draw[black!45,line width=0.4pt] ({\ox+\i*5*\sx},\oy) -- ({\ox+\i*5*\sx},{\oy-60*\sy});
+\foreach \j in {1,...,30} \draw[black!45,line width=0.4pt] (\ox,{\oy-\j*2*\sy}) -- ({\ox+200*\sx},{\oy-\j*2*\sy});
+\foreach \i in {1,...,40} \draw ({\ox+\i*5*\sx},{\oy-5}) -- ({\ox+\i*5*\sx},{\oy+5});
+\foreach \j in {1,...,30} \draw ({\ox-5},{\oy-\j*2*\sy}) -- ({\ox+5},{\oy-\j*2*\sy});
+\draw[->] (\ox,\oy) -- (1235,\oy);
+\draw[->] (\ox,\oy) -- (\ox,5);
+\foreach \k in {20,40,...,200} \node[font=\footnotesize,anchor=north] at ({\ox+\k*\sx},{\oy+18}) {\k};
+\foreach \k in {10,20,...,60} \node[font=\footnotesize,anchor=east] at ({\ox-10},{\oy-\k*\sy}) {\k};
+\node at (643,813) {distance (km)};
+\node[rotate=90] at (22,385) {fuel (litres)};
+\end{tikzpicture}
+\end{document}

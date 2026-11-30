@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \n/\p in {a/{90,33},b/{180,16},c/{156,72},d/{237,77},e/{15,75},f/{84,118},g/{18,152},h/{143,154},i/{95,196}}
+    \coordinate (\n) at (\p);
+  \draw (f)--(a) (f)--(e) (f)--(g) (f)--(h) (f)--(i) (f)--(c) (c)--(b)--(d)--(c);
+  \foreach \n in {a,b,c,d,e,f,g,h,i} \fill (\n) circle (8);
+\end{tikzpicture}
+\end{document}

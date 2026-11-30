@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[e/.style={->,shorten >=2.5pt,shorten <=2.5pt}]
+  \coordinate (S) at (0,0); \coordinate (A) at (2,0); \coordinate (C) at (4,1.6);
+  \coordinate (B) at (4,-1.6); \coordinate (F) at (8,1.6); \coordinate (E) at (7,0);
+  \coordinate (D) at (6.5,-1.6); \coordinate (T) at (10,0);
+  \draw[e] (S)--(A); \draw[e] (A)--(C); \draw[e] (A)--(B); \draw[e] (C)--(F);
+  \draw[e] (F)--(T); \draw[e] (C)--(B); \draw[e] (C)--(E); \draw[e] (B)--(E);
+  \draw[e] (B)--(D); \draw[e] (D)--(E); \draw[e] (E)--(F);
+  \foreach \p in {S,A,B,C,D,E,F,T} \node[pt] at (\p) {};
+  \node[anchor=east] at ([xshift=-3pt]S) {Start};
+  \node[anchor=west] at ([xshift=3pt]T) {Finish};
+  \node[anchor=north] at ([yshift=-3pt]A) {$A$};
+  \node[anchor=south] at ([yshift=3pt]C) {$C$};
+  \node[anchor=north] at ([yshift=-3pt]B) {$B$};
+  \node[anchor=south] at ([yshift=3pt]F) {$F$};
+  \node[anchor=north west] at ([xshift=2pt,yshift=-2pt]E) {$E$};
+  \node[anchor=north] at ([yshift=-3pt]D) {$D$};
+  \node[anchor=south] at ([yshift=2pt]$(S)!0.5!(A)$) {14};
+  \node[anchor=south east] at ([xshift=-1pt,yshift=1pt]$(A)!0.5!(C)$) {8};
+  \node[anchor=north east] at ([xshift=-1pt,yshift=-1pt]$(A)!0.5!(B)$) {6};
+  \node[anchor=west] at ([xshift=3pt]$(C)!0.5!(B)$) {2};
+  \node[anchor=south] at ([yshift=2pt]$(C)!0.68!(F)$) {2};
+  \node[anchor=south west] at ([xshift=1pt,yshift=1pt]$(C)!0.62!(E)$) {4};
+  \node[anchor=north west] at ([xshift=1pt,yshift=-1pt]$(B)!0.62!(E)$) {3};
+  \node[anchor=north] at ([yshift=-3pt]$(B)!0.7!(D)$) {2};
+  \node[anchor=west] at ([xshift=3pt]$(D)!0.5!(E)$) {5};
+  \node[anchor=north west] at ([xshift=2pt,yshift=-1pt]$(E)!0.5!(F)$) {12};
+  \node[anchor=south west] at ([xshift=2pt,yshift=1pt]$(F)!0.5!(T)$) {14};
+  \draw[aux] (5.2,2.4) -- (5.2,-2.4);
+  \node[anchor=south] at (5.2,2.45) {minimum cut};
+  \node[anchor=north] at (5.2,-2.45) {Capacity $=3+2+4+2=11$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path[shade hatch] (475,313) -- plot[smooth,samples=20,domain=475:515] (\x,{313-300*exp(-0.5*((\x-395)/100)^2)}) -- (515,313) -- cycle;
+\draw[<->] (25,313) -- (765,313);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=45:745] (\x,{313-300*exp(-0.5*((\x-395)/100)^2)});
+\draw[aux] (395,313) -- (395,13);
+\draw (475,321) -- (475,{313-300*exp(-0.32)});
+\draw (515,321) -- (515,{313-300*exp(-0.72)});
+\node[font=\small] at (395,340) {125};
+\node[font=\small,anchor=north east,inner sep=1pt] at (472,326) {137};
+\node[font=\small,anchor=north west,inner sep=1pt] at (518,326) {143};
+\node[align=center,font=\large] at (760,115) {partial\\scholarship};
+\draw[->] (665,140) -- (503,220);
+\end{tikzpicture}
+\end{document}

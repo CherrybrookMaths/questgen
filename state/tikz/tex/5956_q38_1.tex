@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{135}\def\oy{438}\def\sx{151}\def\sy{7.017}
+\foreach \j in {1,...,11} \draw[black!45,line width=0.4pt] (\ox,{\oy-\j*5*\sy}) -- ({\ox+5*\sx},{\oy-\j*5*\sy});
+\foreach \i in {1,...,4} \draw[black!45,line width=0.4pt] ({\ox+\i*\sx},\oy) -- ({\ox+\i*\sx},{\oy-60*\sy});
+\draw (\ox,\oy) rectangle ({\ox+5*\sx},{\oy-60*\sy});
+\draw[line width=0.9pt] plot[smooth,domain=0:5,samples=60] ({\ox+\sx*\x},{\oy-\sy*(30+29*\x-7*\x*\x)});
+\foreach \t in {0,...,5} \fill ({\ox+\sx*\t},{\oy-\sy*(30+29*\t-7*\t*\t)}) circle[radius=4];
+\foreach \t in {0,...,5} \node[font=\footnotesize,anchor=north] at ({\ox+\sx*\t},{\oy+6}) {\t};
+\foreach \k in {0,10,...,60} \node[font=\footnotesize,anchor=east] at ({\ox-6},{\oy-\k*\sy}) {\k};
+\node[font=\small] at (475,518) {Time (s)};
+\node[font=\small,rotate=90] at (32,228) {Height (m)};
+\end{tikzpicture}
+\end{document}

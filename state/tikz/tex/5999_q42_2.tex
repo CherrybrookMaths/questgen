@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[shade] (70,263) -- plot[smooth,samples=70,domain=70:508] (\x,{263-245*exp(-0.5*((\x-392)/75)^2)}) -- (508,263) -- cycle;
+  \draw[<->] (12,263)--(770,263);
+  \draw[line width=0.9pt,smooth,samples=90,domain=70:712] plot (\x,{263-245*exp(-0.5*((\x-392)/75)^2)});
+  \draw (392,263)--(392,18);
+  \draw (508,263)--(508,{263-245*exp(-0.5*(116/75)^2)});
+  \node[anchor=north] at (392,270) {12};
+  \node[anchor=north] at (507,270) {$n$};
+  \node at (392,352) {Number of Push-ups};
+  \node at (275,26) {Group $X$};
+\end{tikzpicture}
+\end{document}

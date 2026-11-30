@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (62,438); \coordinate (B) at (418,140); \coordinate (C) at (418,312);
+\draw (A)--(B)--(C)--cycle;
+\draw[->] (B)--(418,62); \node[font=\sffamily\bfseries] at (418,40) {N};
+\draw[->] (A)--(62,345); \node[font=\sffamily\bfseries] at (62,326) {N};
+\draw (418,272) arc[start angle=90, end angle=199.5, radius=0.508cm];
+\node[font=\large] at (400,297) {$\theta$};
+\foreach \n in {A,B,C} \fill (\n) circle (1.6pt);
+\node[font=\large] at (42,453) {$A$};
+\node[font=\large] at (443,125) {$B$};
+\node[font=\large] at (441,312) {$C$};
+\node[font=\large,align=center] at (632,222) {NOT\\TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (157,183); \coordinate (N1) at (298,99); \coordinate (N2) at (298,282);
+\coordinate (N3) at (590,99); \coordinate (N6) at (938,99); \coordinate (F) at (1025,293);
+\coordinate (N5) at (432,418); \coordinate (N8) at (805,418);
+\draw[->] (S)--(N2); \draw[->] (N2)--(N3);
+\draw[->] (N3)--(F); \draw[->] (N2)--(N5);
+\draw[->] (N5)--(N8); \draw[->] (N8)--(F);
+\begin{scope}[line width=0.9pt]
+\draw[->] (S)--(N1); \draw[->] (N1)--(N3); \draw[->] (N3)--(N6); \draw[->] (N6)--(F);
+\end{scope}
+\node at (190,125) {$A_1$ (4)};
+\node at (182,250) {$A_2$ (6)};
+\node at (445,75) {$A_3$ (7)};
+\node at (385,182) {$A_4$ (3)};
+\node at (768,72) {$A_6$ (8)};
+\node at (772,220) {$A_7$ (9)};
+\node at (1035,175) {$A_9$ (4)};
+\node at (318,370) {$A_5$ (2)};
+\node at (605,448) {$A_8$ (6)};
+\node at (975,368) {$A_{10}$ (3)};
+\node[align=center,font=\bfseries] at (88,185) {Start\\12\textsuperscript{th} May};
+\node[font=\bfseries,anchor=west] at (1035,297) {Finish};
+% EST LST at each node
+\node[font=\small] at (300,18) {EST\enspace LST};
+\node at (300,62) {4\enspace 4};
+\node at (590,62) {11\enspace 11};
+\node at (950,62) {19\enspace 19};
+\node at (88,240) {0\enspace 0};
+\node at (262,312) {6\enspace 8};
+\node at (440,455) {8\enspace 14};
+\node at (815,455) {14\enspace 20};
+\node at (1210,297) {23\enspace 23};
+\end{tikzpicture}
+\end{document}

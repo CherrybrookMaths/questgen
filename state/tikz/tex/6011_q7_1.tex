@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  % grid
+  \foreach \k in {1,...,11} { \draw[black!45, line width=0.4pt, dash pattern=on 1pt off 1.5pt] ({180+60*\k},45) -- ({180+60*\k},558); }
+  \foreach \k in {1,...,19} { \draw[black!45, line width=0.4pt, dash pattern=on 1pt off 1.5pt] (180,{558-25.65*\k}) -- (900,{558-25.65*\k}); }
+  % bars
+  \foreach \c/\v in {240/170,360/130,480/85,600/60,720/25,840/10} {
+    \draw[shade] ({\c-42},558) rectangle ({\c+42},{558-2.565*\v});
+  }
+  % frame
+  \draw (180,45) rectangle (900,558);
+  % axis labels
+  \foreach \v in {0,20,...,200} { \node[anchor=east] at (172,{558-2.565*\v}) {$\v$}; }
+  \foreach \p in {0,10,...,100} { \node[anchor=west] at (908,{558-5.13*\p}) {$\p\%$}; }
+  % cumulative line
+  \draw[black!70] (240,{558-5.13*35.42}) -- (360,{558-5.13*62.5}) -- (480,{558-5.13*80.21}) -- (600,{558-5.13*92.71}) -- (720,{558-5.13*97.92}) -- (840,{558-5.13*100});
+  \foreach \c/\p in {240/35.42,360/62.5,480/80.21,600/92.71,720/97.92,840/100} { \fill (\c,{558-5.13*\p}) circle (5); }
+  % category labels
+  \foreach \c/\t in {240/Too large,360/Ugly,480/Spotty,600/Too small,720/Dirty,840/Wrong} { \node[anchor=base] at (\c,612) {\t}; }
+  \node[anchor=base] at (840,643) {shape};
+  \node[rotate=90] at (88,310) {Number of customers};
+  \node[rotate=90] at (995,305) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

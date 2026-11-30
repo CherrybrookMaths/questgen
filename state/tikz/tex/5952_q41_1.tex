@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path[shade hatch] (187,322) -- plot[smooth,domain=187:355,samples=40] (\x,{322-250*exp(-((\x-270)/55)^2/2)}) -- (355,322) -- cycle;
+  \draw[<->] (28,322) -- (515,322);
+  \draw[->] (270,322) -- (270,48);
+  \draw[line width=0.9pt] plot[smooth,domain=45:495,samples=90] (\x,{322-250*exp(-((\x-270)/55)^2/2)});
+  \draw (187,322) -- (187,{322-250*exp(-((187-270)/55)^2/2)});
+  \draw (355,322) -- (355,{322-250*exp(-((355-270)/55)^2/2)});
+  \node[font=\scriptsize] at (190,340) {$-z$};
+  \node[font=\scriptsize] at (270,340) {$0$};
+  \node[font=\scriptsize] at (353,340) {$z$};
+\end{tikzpicture}
+\end{document}

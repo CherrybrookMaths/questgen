@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.53 with {\arrow{>}}}},
+  every node/.style={font=\footnotesize}]
+\coordinate (S) at (85,210);
+\coordinate (n1) at (290,210);
+\coordinate (n2) at (378,62);
+\coordinate (n3) at (545,62);
+\coordinate (n4) at (627,210);
+\coordinate (n5) at (875,62);
+\coordinate (n6) at (1000,210);
+\coordinate (F) at (1168,210);
+\coordinate (n7) at (378,383);
+\draw[mid] (S)--(n1);
+\draw[mid] (n1)--(n2);
+\draw[mid] (n2)--(n3);
+\draw[mid] (n3)--(n4);
+\draw[mid] (n1)--(n4);
+\draw[mid] (S)--(n7);
+\draw[mid] (n7)--(n4);
+\draw[mid] (n4)--(n5);
+\draw[mid] (n5)--(n6);
+\draw[mid] (n4)--(n6);
+\draw[mid] (n6)--(F);
+\foreach \p in {S,n1,n2,n3,n4,n5,n6,F,n7} \fill (\p) circle (8);
+\node at (22,211) {Start};
+\node at (1220,211) {Finish};
+\node at (187,180) {B(3)};
+\node at (302,118) {C(4)};
+\node at (461,33) {D(2)};
+\node at (462,180) {E(5)};
+\node at (624,113) {G(5)};
+\node at (734,108) {J(3)};
+\node at (972,107) {K(4)};
+\node at (812,247) {H(4)};
+\node at (1076,247) {L(5)};
+\node at (211,331) {A(4)};
+\node at (527,338) {F(7)};
+\end{tikzpicture}
+\end{document}

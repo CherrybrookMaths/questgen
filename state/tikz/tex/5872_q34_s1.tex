@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\coordinate (A) at (75,36); \coordinate (X) at (160,142); \coordinate (B) at (300,148); \coordinate (C) at (95,252);
+\draw (A) -- (X) -- (B); \draw (X) -- (C);
+\draw (A) -- (B) -- (C) -- cycle;
+\draw (X) ++(2.5:26) arc[start angle=2.5,end angle=120.6,radius=26];
+\node at (182,180) {$\theta$};
+\node at (60,16) {$328^\circ$}; \node at (56,44) {$A$};
+\node at (170,124) {$X$}; \node at (314,128) {$B$}; \node at (342,154) {$110^\circ$};
+\node at (84,280) {$C$};
+\node at (104,102) {25}; \node at (232,160) {28}; \node at (142,212) {19};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (30,447) -- (30,62);
+  \draw[->] (30,447) -- (430,447);
+  \node[font=\large] at (25,28) {$C$};
+  \node[font=\large,anchor=west] at (436,447) {$r$};
+  \draw[line width=0.9pt,<->,domain=57:433,samples=90,smooth] plot ({\x},{447-10924/(\x-28.4)});
+\end{tikzpicture}
+\end{document}

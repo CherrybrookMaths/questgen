@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (22,8) rectangle (843,352);
+\coordinate (A) at (68,147); \coordinate (B) at (139,78); \coordinate (C) at (434,53);
+\coordinate (D) at (139,213); \coordinate (E) at (296,143); \coordinate (F) at (343,304);
+\coordinate (G) at (661,189); \coordinate (H) at (774,189);
+\draw[line width=0.9pt] (A)--(D)--(F)--(H)--(C)--(B)--(E); \draw[line width=0.9pt] (G)--(H);
+\foreach \p in {A,B,C,D,E,F,G,H} \fill (\p) circle (2.2);
+\begin{scope}[font=\small]
+\node at (47,147) {$A$}; \node at (135,59) {$B$}; \node at (433,35) {$C$}; \node at (130,233) {$D$};
+\node at (283,161) {$E$}; \node at (352,321) {$F$}; \node at (632,189) {$G$}; \node at (792,192) {$H$};
+\end{scope}
+\node at (255,45) {13}; \node at (205,132) {9}; \node at (82,203) {7};
+\node at (240,288) {13}; \node at (620,96) {10}; \node at (683,172) {5};
+\node at (603,270) {6};
+\end{tikzpicture}
+\end{document}

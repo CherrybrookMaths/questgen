@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (5,325) -- (550,325);
+  \draw[->] (333,325) -- (333,8);
+  \draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-2.75:2.70] ({281+100*\x},{325-263*exp(-(\x)^2/2.5)});
+  \node[font=\small,anchor=north] at (333,329) {$0$};
+  \node[font=\small,anchor=west] at (552,326) {$x$};
+\end{tikzpicture}
+\end{document}

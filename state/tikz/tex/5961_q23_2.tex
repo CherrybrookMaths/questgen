@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \n/\x/\y/\lx/\ly in {A/40/125/25/97, B/377/63/367/27, C/636/160/673/142, F/377/225/348/250, E/442/354/467/387, D/273/392/260/428}{
+  \fill (\x,\y) circle (1.6pt);
+  \node[font=\Large] at (\lx,\ly) {$\n$};
+}
+\end{tikzpicture}
+\end{document}

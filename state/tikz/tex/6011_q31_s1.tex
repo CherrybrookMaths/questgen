@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm,declare function={f(\x)=190*exp(-0.5*((\x-419)/138)^2);}]
+\fill[shade] (227,0) -- plot[domain=227:419,samples=40,smooth] (\x,{f(\x)}) -- (419,0) -- cycle;
+\fill[black!32] (419,0) -- plot[domain=419:515,samples=30,smooth] (\x,{f(\x)}) -- (515,0) -- cycle;
+\draw[aux] (227,0) -- (227,{f(227)});
+\draw[aux] (515,0) -- (515,{f(515)});
+\draw (52,0) -- (786,0);
+\draw[line width=0.9pt] plot[domain=60:778,samples=90,smooth] (\x,{f(\x)});
+\foreach \v [count=\i from -3] in {3.2,4.4,5.6,6.8,8,9.2,10.4} {
+  \draw ({419+96*\i},0) -- ({419+96*\i},-7);
+  \node[font=\large, anchor=north] at ({419+96*\i},-12) {$\v$};
+}
+\node[font=\large] at (328,66) {47.5\%};
+\node[font=\large] at (467,84) {34\%};
+\end{tikzpicture}
+\end{document}

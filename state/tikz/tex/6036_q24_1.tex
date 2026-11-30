@@ -3,15 +3,17 @@
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
   \coordinate (O) at (123,447); \coordinate (B) at (516,447); \coordinate (A) at (123,54); \coordinate (C) at (123,341);
-  \fill[shade] (B) arc[start angle=0,end angle=-90,radius=393] arc[start angle=-90,end angle=90,radius=143.5] -- (O) -- cycle;
+  \fill[fill=black!30] (B) arc[start angle=0,end angle=-90,radius=393] arc[start angle=-90,end angle=90,radius=143.5] -- (O) -- cycle;
   \draw (B) arc[start angle=0,end angle=-90,radius=393] arc[start angle=-90,end angle=90,radius=143.5] -- (O) -- cycle;
   \draw[aux] (A) -- (C);
   \draw (123,427) -- (143,427) -- (143,447);
+  \begin{scope}[font=\Large]
   \node at (90,45) {$A$};
   \node at (95,341) {$C$};
-  \node at (95,460) {$O$};
-  \node at (545,460) {$B$};
+  \node at (95,462) {$O$};
+  \node at (547,460) {$B$};
   \node at (63,190) {8 cm};
-  \node at (320,488) {12 cm};
+  \node at (320,490) {12 cm};
+  \end{scope}
 \end{tikzpicture}
 \end{document}

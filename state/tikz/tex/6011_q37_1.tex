@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\def\r{274}
+\fill[shade] (274,0) arc[start angle=0,end angle=60,radius=\r] arc[start angle=120,end angle=60,radius=\r] arc[start angle=120,end angle=180,radius=\r] -- cycle;
+\fill[shade] (274,0) arc[start angle=0,end angle=-60,radius=\r] arc[start angle=-120,end angle=-60,radius=\r] arc[start angle=-120,end angle=-180,radius=\r] -- cycle;
+\draw (0,0) circle[radius=\r];
+\draw (274,0) circle[radius=\r];
+\draw (548,0) circle[radius=\r];
+\draw (0,0) -- (137,237.3) -- (274,0) -- cycle;
+% equal-side ticks
+\draw (137,-7) -- (137,7);
+\draw ($(68.5,118.65)+(-6.06,3.5)$) -- ($(68.5,118.65)+(6.06,-3.5)$);
+\draw ($(205.5,118.65)+(6.06,3.5)$) -- ($(205.5,118.65)+(-6.06,-3.5)$);
+\foreach \x in {0,274,548} \fill (\x,0) circle[radius=8];
+\node[font=\LARGE] at (42,25) {$A$};
+\node[font=\LARGE] at (309,28) {$B$};
+\node[font=\LARGE] at (581,26) {$C$};
+\node[font=\small] at (137,-25) {4 cm};
+\end{tikzpicture}
+\end{document}

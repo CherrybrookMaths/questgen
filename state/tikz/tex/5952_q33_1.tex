@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% outer path boundary
+\draw (161.5,17)--(605.5,17) arc[start angle=-90,end angle=90,x radius=151.5,y radius=151.5]
+  -- (161.5,320) arc[start angle=90,end angle=270,x radius=151.5,y radius=151.5] -- cycle;
+% pool
+\fill[shade] (166.5,65)--(595.5,65) arc[start angle=-90,end angle=90,x radius=101.5,y radius=101.5]
+  -- (166.5,268) arc[start angle=90,end angle=270,x radius=101.5,y radius=101.5] -- cycle;
+\draw (161.5,314)--(161.5,326); \draw (605.5,314)--(605.5,326);
+\draw[<->] (155,67)--(155,266);
+\node[font=\footnotesize] at (240,160) {\halo{6.3\,m}};
+\draw[<->] (165,282)--(586,282);
+\node[font=\footnotesize] at (385,300) {17\,m};
+\draw[<->] (697,165)--(757,165);
+\node[font=\footnotesize] at (721,186) {0.9\,m};
+\node[font=\footnotesize,align=center] at (803,278) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

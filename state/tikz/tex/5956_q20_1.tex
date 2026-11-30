@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{35+(#1-160)*14.4625}
+\draw (35,22)--(1192,22);
+\foreach \v in {162,164,...,238}{\draw ({\X{\v}},16)--({\X{\v}},28);}
+\foreach \v in {160,170,...,240}{\draw ({\X{\v}},12)--({\X{\v}},32); \node[font=\large] at ({\X{\v}},60) {\v};}
+\node[font=\large] at (613,120) {Electricity Amount (\$)};
+\end{tikzpicture}
+\end{document}

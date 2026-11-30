@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\cx{322.5}\def\rx{189.5}\def\ry{38}
+\def\bt{229}\def\bb{371}
+% label band (crosshatch, as the crop)
+\path[shade hatch] (133,\bt) -- plot[domain=180:360,samples=60] ({\cx+\rx*cos(\x)},{\bt-\ry*sin(\x)}) -- (512,\bb) -- plot[domain=360:180,samples=60] ({\cx+\rx*cos(\x)},{\bb-\ry*sin(\x)}) -- cycle;
+\path[shade hatch reverse] (133,\bt) -- plot[domain=180:360,samples=60] ({\cx+\rx*cos(\x)},{\bt-\ry*sin(\x)}) -- (512,\bb) -- plot[domain=360:180,samples=60] ({\cx+\rx*cos(\x)},{\bb-\ry*sin(\x)}) -- cycle;
+% cylinder
+\draw plot[domain=0:360,samples=120] ({\cx+\rx*cos(\x)},{107-\ry*sin(\x)});
+\draw (133,107)--(133,483); \draw (512,107)--(512,483);
+\draw plot[domain=180:360,samples=60] ({\cx+\rx*cos(\x)},{483-\ry*sin(\x)});
+\draw plot[domain=180:360,samples=60] ({\cx+\rx*cos(\x)},{\bt-\ry*sin(\x)});
+\draw plot[domain=180:360,samples=60] ({\cx+\rx*cos(\x)},{\bb-\ry*sin(\x)});
+% 8 cm
+\draw[aux] (133,30)--(282,30); \draw[aux] (363,30)--(512,30);
+\draw (133,20)--(133,40); \draw (512,20)--(512,40);
+\node at (322,30) {8 cm};
+% 10 cm
+\draw[aux] (57,108)--(57,274); \draw[aux] (57,321)--(57,482);
+\draw (47,108)--(67,108); \draw (47,482)--(67,482);
+\node at (57,297) {10 cm};
+% x cm upper
+\draw[aux] (587,107)--(587,143); \draw[aux] (587,182)--(587,215);
+\draw (577,107)--(597,107); \draw (577,215)--(597,215);
+\node at (585,162) {$x$ cm};
+% x cm lower
+\draw[aux] (587,371)--(587,408); \draw[aux] (587,448)--(587,482);
+\draw (577,371)--(597,371); \draw (577,482)--(597,482);
+\node at (585,428) {$x$ cm};
+\end{tikzpicture}
+\end{document}

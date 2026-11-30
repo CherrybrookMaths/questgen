@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (8,7) rectangle (264,150);
+  \draw (18,99) .. controls (75,38) and (165,10) .. (258,12);
+  \draw (36,135) .. controls (95,92) and (165,62) .. (252,57);
+  \foreach \p in {(54,98),(89,72),(126,46),(171,40)}
+    \node[star, star points=5, star point ratio=2.5, fill, inner sep=0pt, minimum size=0.45cm] at \p {};
+  \node[star, star points=5, star point ratio=2.5, draw, line width=0.6pt, inner sep=0pt, minimum size=0.36cm] at (209,45) {};
+  \node[align=center, font=\fontsize{6.2}{6.6}\selectfont, inner sep=0pt] at (178,113) {The more stars,\\the more water\\efficient.};
+\end{tikzpicture}
+\end{document}

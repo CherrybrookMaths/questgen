@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid: origin (2.0, 50) at (167,803); 0.1 kg = 71.5 px horizontally, 1 kg = 71.5 px vertically
+\foreach \i in {1,...,168} {\pgfmathsetmacro\xx{167+7.15*\i}
+  \draw[black!22, line width=0.3pt] (\xx,803) -- (\xx,17);}
+\foreach \j in {1,...,109} {\pgfmathsetmacro\yy{803-7.15*\j}
+  \draw[black!22, line width=0.3pt] (167,\yy) -- (1368,\yy);}
+\foreach \i in {1,...,16} {\pgfmathsetmacro\xx{167+71.5*\i}
+  \draw[black!65] (\xx,803) -- (\xx,17);}
+\foreach \j in {1,...,11} {\pgfmathsetmacro\yy{803-71.5*\j}
+  \draw[black!65] (167,\yy) -- (1368,\yy);}
+\draw[->] (167,803) -- (1385,803);
+\draw[->] (167,803) -- (167,4);
+% axis breaks
+\draw (156,772) -- (180,762) (156,782) -- (180,772);
+\draw (187,811) -- (201,795) (199,811) -- (213,795);
+\foreach \v [count=\k] in {2.2,2.4,2.6,2.8,3.0,3.2,3.4,3.6}
+  \node at (167+143*\k,834) {\v};
+\foreach \v in {51,...,60} \node[anchor=east] at (160,803-71.5*\v+71.5*50) {\v};
+\node[font=\large] at (768,890) {Birth Weight ($x$) in kg};
+\node[font=\large,rotate=90] at (63,415) {Weight at 21 ($y$) in kg};
+\foreach \px/\py in {2.4/53,2.5/53.8,2.6/52.2,2.7/56.2,3.0/56.6,3.2/59.8,3.4/57.4} {
+  \pgfmathsetmacro\X{167+715*(\px-2)}\pgfmathsetmacro\Y{803-71.5*(\py-50)}
+  \draw[line width=0.9pt] (\X-7,\Y-7) -- (\X+7,\Y+7) (\X-7,\Y+7) -- (\X+7,\Y-7);}
+\end{tikzpicture}
+\end{document}

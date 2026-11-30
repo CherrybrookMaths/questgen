@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{12}{14}\selectfont]
+\coordinate (P) at (240,338);
+\coordinate (T) at (66,50);
+\coordinate (U) at (473,163);
+\coordinate (R) at (33,498);
+\coordinate (S) at (531,630);
+\draw (T)--(U)--(S)--(R)--cycle;
+\draw (P)--(T) (P)--(U) (P)--(R) (P)--(S);
+\draw[->] (P)--(240,222);
+\node[anchor=south,inner sep=2pt] at (240,220) {$N$};
+\node[inner sep=0pt] at (270,342) {$P$};
+\node[anchor=south,inner sep=2pt] at (92,44) {$T$\ \,$318^{\circ}$};
+\node[anchor=west,inner sep=2pt] at (482,163) {$U$\,$056^{\circ}$};
+\node[anchor=north west,inner sep=2pt] at (530,636) {$S$\,$148^{\circ}$};
+\node[anchor=north,inner sep=2pt] at (28,505) {$R$};
+\path (T)--(P) node[pos=0.45,sloped,above,inner sep=2.5pt] {50m};
+\path (P)--(U) node[pos=0.5,sloped,above,inner sep=2.5pt] {45m};
+\path (R)--(P) node[pos=0.46,sloped,above,inner sep=2.5pt] {41m};
+\path (P)--(S) node[pos=0.55,sloped,above,inner sep=2.5pt] {56m};
+\end{tikzpicture}
+\end{document}

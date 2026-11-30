@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\coordinate (A) at (88,56); \coordinate (B) at (580,56); \coordinate (C) at (88,250);
+\coordinate (D) at (88,511);
+\draw (A) -- (B) -- (D) -- cycle; \draw (B) -- (C);
+\draw (88,76) -- (108,76) -- (108,56);
+\node at (72,42) {$A$}; \node at (600,44) {$B$}; \node at (70,250) {$C$}; \node at (88,536) {$D$};
+\node at (333,38) {12.5 cm};
+\node[rotate=21.5] at (283,150) {17 cm};
+\node[font=\large] at (110,206) {$\theta$};
+\node[font=\large] at (355,311) {$x$};
+\draw[->] (65,374) -- (65,264); \draw[->] (65,404) -- (65,506);
+\node at (48,389) {8 cm};
+\end{tikzpicture}
+\end{document}

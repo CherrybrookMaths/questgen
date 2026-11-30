@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (U) at (540,22); \coordinate (L) at (540,210); \coordinate (B) at (60,507); \coordinate (G) at (540,507);
+\draw[aux] (200,22)--(765,22); \draw[aux] (200,210)--(740,210);
+\draw (U)--(G)--(B)--cycle; \draw (B)--(L);
+\draw[aux,<-] plot[domain=180:225.3,samples=40] ({540+100*cos(\x)},{22-100*sin(\x)});
+\draw[aux,<-] plot[domain=180:211.75,samples=40] ({540+110*cos(\x)},{210-110*sin(\x)});
+\node at (480,41) {$33^\circ$};
+\node at (466,227) {$28^\circ$};
+\draw[<-] (570,22)--(570,102); \draw[->] (570,138)--(570,215);
+\node at (568,120) {8 m};
+\draw[<-] (60,545)--(285,545); \draw[->] (311,545)--(540,545);
+\draw (60,535)--(60,555); \draw (540,535)--(540,555);
+\node at (298,545) {$d$};
+\node at (557,5) {$U$};
+\node at (565,236) {$L$};
+\node at (32,527) {$B$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \coordinate (S) at (215,207); \coordinate (P) at (370,90); \coordinate (Q) at (605,90);
+  \coordinate (T) at (798,166); \coordinate (M) at (447,285); \coordinate (R) at (681,285);
+  \coordinate (L) at (370,403);
+  \draw[mid] (S) -- (P); \draw[mid] (S) -- (M); \draw[mid] (S) -- (L);
+  \draw[mid] (L) -- (M); \draw[mid] (P) -- (Q); \draw[mid] (P) -- (M);
+  \draw[mid] (P) -- (R); \draw[mid] (M) -- (R); \draw[mid] (R) -- (Q);
+  \draw[mid] (Q) -- (T); \draw[mid] (R) -- (T);
+  \foreach \p in {S,P,Q,T,M,R,L} \fill (\p) circle (3.5);
+  \node[anchor=east,font=\large] at (209,207) {source};
+  \node[anchor=west,font=\large] at (804,165) {sink};
+  \node[font=\large] at (277,127) {$18$};
+  \node[font=\large] at (329,215) {$9$};
+  \node[font=\large] at (270,327) {$7$};
+  \node[font=\large] at (433,357) {$6$};
+  \node[font=\large] at (487,62) {$5$};
+  \node[font=\large] at (383,200) {$7$};
+  \node[font=\large] at (541,165) {$18$};
+  \node[font=\large] at (575,315) {$15$};
+  \node[font=\large] at (666,178) {$15$};
+  \node[font=\large] at (703,104) {$22$};
+  \node[font=\large] at (754,250) {$11$};
+\end{tikzpicture}
+\end{document}

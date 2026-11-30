@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{116}\def\oy{546}\def\sx{11.53}\def\sy{0.54}
+\foreach \i in {1,...,24}{\draw[black!45,line width=0.4pt] ({\ox+\sx*2.5*\i},\oy)--({\ox+\sx*2.5*\i},18);}
+\foreach \j in {1,...,19}{\draw[black!45,line width=0.4pt] (\ox,{\oy-\sy*50*\j})--(822,{\oy-\sy*50*\j});}
+\draw[->] (\ox,\oy)--(\ox,8);
+\draw[->] (\ox,\oy)--(834,\oy);
+\draw[line width=0.9pt,->] (\ox,{\oy-\sy*300})--({\ox+\sx*61},{\oy-\sy*788});
+\foreach \a/\b in {0/300,25/500,50/700}{\node[pt] at ({\ox+\sx*\a},{\oy-\sy*\b}) {};}
+\foreach \v in {0,10,...,60}{\node[font=\footnotesize] at ({\ox+\sx*\v},565) {\v};}
+\foreach \v in {100,200,...,900}{\node[font=\footnotesize,anchor=east] at (107,{\oy-\sy*\v}) {\v};}
+\node[font=\footnotesize,anchor=west] at (838,123) {\textbf{Cost (}$\boldsymbol{C}$\textbf{)}};
+\node[font=\footnotesize,rotate=90] at (40,300) {Amount (\$)};
+\node[font=\footnotesize] at (462,592) {Number of glasses of mulled wine sold ($n$)};
+\end{tikzpicture}
+\end{document}

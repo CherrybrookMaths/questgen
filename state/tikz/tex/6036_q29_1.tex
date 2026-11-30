@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\OX{87}\def\OY{773}\def\SX{50.07}\def\SY{14.06}
+% grid
+\foreach \i in {1,...,15}{\pgfmathsetmacro\X{\OX+\SX*\i}\draw[black!35,line width=0.4pt] (\X,\OY) -- (\X,{\OY-50*\SY});}
+\foreach \j in {1,...,50}{\pgfmathsetmacro\Y{\OY-\SY*\j}\draw[black!35,line width=0.4pt] (\OX,\Y) -- ({\OX+15*\SX},\Y);}
+% axes
+\draw[->] (\OX,\OY) -- (861,\OY) node[right,font=\large] {$P$};
+\draw[->] (\OX,\OY) -- (\OX,54) node[above,font=\large] {$R$};
+\foreach \i in {1,...,15}{\pgfmathsetmacro\X{\OX+\SX*\i}\draw (\X,\OY) -- (\X,\OY+7) node[below,font=\footnotesize,inner sep=2pt] {$\i$};}
+\foreach \j in {1,...,50}{\pgfmathsetmacro\Y{\OY-\SY*\j}\draw (\OX,\Y) -- (\OX-4,\Y);}
+\foreach \j in {5,10,...,50}{\pgfmathsetmacro\Y{\OY-\SY*\j}\draw (\OX,\Y) -- (\OX-8,\Y) node[left,font=\footnotesize,inner sep=2pt] {$\j$};}
+\node[rotate=90,font=\small] at (22,418) {Revenue};
+\node[font=\small] at (462,836) {Price per cup};
+% curve
+\draw[line width=0.9pt] plot[smooth,domain=0:4,samples=40] ({\OX+\SX*\x},{\OY-\SY*(14*\x-\x*\x)});
+\node[rotate=72] at (160,428) {$R=14P-P^2$};
+\end{tikzpicture}
+\end{document}

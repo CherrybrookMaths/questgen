@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\gx{100.33}\def\gy{100.75}
+\foreach \i in {1,...,8} {\pgfmathsetmacro\xx{47+\gx*\i}\draw[black!35] (\xx,40)--(\xx,443);}
+\foreach \j in {1,2,3} {\pgfmathsetmacro\yy{40+\gy*\j}\draw[black!35] (47,\yy)--(950,\yy);}
+\draw (47,40) rectangle (950,443);
+\draw[line width=0.9pt] (47,40)--(950,40)--(649,443)--(47,443);
+\foreach \p in {(47,40),(950,40),(649,443),(47,443)} \fill \p circle (2.2pt);
+\node[font=\large] at (20,22) {$A$};
+\node[font=\large] at (970,26) {$B$};
+\node[font=\large] at (650,470) {$C$};
+\node[font=\large] at (25,472) {$D$};
+\node[font=\large] at (397,212) {Park};
+\end{tikzpicture}
+\end{document}

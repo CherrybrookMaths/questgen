@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.3447cm,y=0.3119cm]
+  \draw[black!28,line width=0.4pt] (0,0) grid[step=1] (35,45);
+  \draw[black!40,line width=0.6pt] (0,0) grid[step=5] (35,45);
+  \draw[->] (0,0)--(36.4,0) node[right,inner sep=2pt]{$x$};
+  \draw[->] (0,0)--(0,46.6) node[above,inner sep=2pt]{$y$};
+  \foreach \i in {1,...,35}{\pgfmathtruncatemacro\m{mod(\i,5)}
+    \ifnum\m=0 \draw (\i,0)++(0,-3pt)--++(0,5pt); \node[anchor=north] at ([yshift=-6pt]\i,0) {\i};
+    \else \draw (\i,0)++(0,-2pt)--++(0,4pt); \fi}
+  \foreach \j in {1,...,45}{\pgfmathtruncatemacro\m{mod(\j,5)}
+    \ifnum\m=0 \draw (0,\j)++(-3pt,0)--++(5pt,0); \node[anchor=east] at ([xshift=-5pt]0,\j) {\j};
+    \else \draw (0,\j)++(-2pt,0)--++(4pt,0); \fi}
+  \node[anchor=north] at ([yshift=-6pt]-0.45,0) {0};
+\end{tikzpicture}
+\end{document}

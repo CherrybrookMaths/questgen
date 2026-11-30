@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% kite
+\fill[black!30] (690,10)--(659,42)--(690,104)--(722,42)--cycle;
+\draw (690,10)--(659,42)--(690,104)--(722,42)--cycle;
+\draw (659,42)--(722,42);
+% string
+\draw[aux] (172,596)--(690,104);
+% horizontal
+\draw[dotted, line width=0.8pt] (172,596)--(690,596);
+% height
+\draw[<->] (177,598)--(177,803);
+\node at (234,688) {$150\,\mathrm{cm}$};
+\node at (250,570) {$63^\circ$};
+\node at (510,357) {$8\,\mathrm{metres}$};
+% simple figure of the person holding the handle
+\draw (70,580) circle (36);
+\draw (70,616)--(70,725);
+\draw (70,725)--(45,800);
+\draw (70,725)--(95,800);
+\draw (70,650)--(166,600);
+\draw (70,650)--(35,700);
+\end{tikzpicture}
+\end{document}

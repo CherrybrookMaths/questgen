@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm,every node/.style={font=\footnotesize}]
+\coordinate (A) at (300,-228);
+\coordinate (B) at (727,-370);
+\coordinate (C) at (96,-505);
+% north lines
+\draw[->] (300,-268) -- (300,-60);
+\draw[->] (727,-370) -- (727,-165);
+\draw[->] (96,-505) -- (96,-372);
+\node at (300,-34) {\textbf{N}};
+\node at (727,-139) {\textbf{N}};
+\node at (96,-349) {\textbf{N}};
+\draw (A) -- (B) -- (C) -- cycle;
+% bearing arcs
+\draw[->] (300,-163) arc[start angle=90,end angle=-18.4,radius=65];
+\node at (326,-208) {$100^\circ$};
+\draw[->] (727,-308) arc[start angle=90,end angle=-167.9,radius=62];
+\node at (752,-392) {$255^\circ$};
+\node at (282,-224) {$A$};
+\node at (744,-356) {$B$};
+\node at (96,-526) {$C$};
+\path (A) -- (B) node[pos=0.47, above=2pt, sloped] {5 km};
+\path (C) -- (A) node[pos=0.6, above=2pt, sloped] {3.5 km};
+\end{tikzpicture}
+\end{document}

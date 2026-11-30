@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (T) at (35,93);
+  \coordinate (C) at (245,213);
+  \coordinate (R) at (431,660);
+  \draw (T) -- (C) -- (R) -- cycle;
+  \draw[aux,->] (C) -- (245,44);
+  \draw[->] plot[domain=0:156, samples=60] ({245+108*sin(\x)},{213-108*cos(\x)});
+  \draw[->] plot[domain=0:296, samples=80] ({245+32*sin(\x)},{213-32*cos(\x)});
+  \node[font=\large] at (245,22) {N};
+  \node[font=\fontsize{13}{15}\selectfont, inner sep=0pt] at (315,203) {$170^\circ$};
+  \node[font=\large] at (213,264) {$289^\circ$};
+  \node[font=\large] at (15,82) {$T$};
+  \node[font=\large] at (220,170) {$C$};
+  \node[font=\large] at (446,685) {$R$};
+\end{tikzpicture}
+\end{document}

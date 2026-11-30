@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % level 0 -> 1
+  \draw[tree branch] (10,366) -- (225,220);
+  \draw[tree branch] (10,366) -- (225,512);
+  \node[tree outcome] at (240,220) {Jo};
+  \node[tree outcome] at (240,512) {Ali};
+  % level 1 -> 2 (same horizontal run, symmetric fan)
+  \foreach \y in {220,512} {
+    \draw[tree branch] (315,\y) -- (527,\y-97);
+    \draw[tree branch] (315,\y) -- (527,\y);
+    \draw[tree branch] (315,\y) -- (527,\y+97);
+    \node[tree outcome] at (540,\y-97) {Louis};
+    \node[tree outcome] at (540,\y) {Connor};
+    \node[tree outcome] at (540,\y+97) {Britt};
+    \node[tree prob] at (421,\y-67) {0.25};
+    \node[tree prob] at (421,\y-7) {0.35};
+  }
+  \node[tree prob] at (117.5,273) {0.4};
+  \node[tree head] at (258,128) {President};
+  \node[tree head] at (590,52) {Vice-President};
+\end{tikzpicture}
+\end{document}

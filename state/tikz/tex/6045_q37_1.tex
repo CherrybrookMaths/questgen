@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{{255+((#1)-11)*275.5}}
+  \foreach \i in {2,...,9,11,...,19,21,...,29,31,...,39,41,...,44}{
+    \draw[black!12, line width=0.4pt] (\X{10+\i/10},10) -- (\X{10+\i/10},437);
+    \draw[line width=0.4pt] (\X{10+\i/10},433) -- (\X{10+\i/10},441);}
+  \foreach \v in {11,12,13,14}{
+    \draw[black!25, line width=0.4pt] (\X{\v},10) -- (\X{\v},437);
+    \draw[line width=0.4pt] (\X{\v},433) -- (\X{\v},441);
+    \node at (\X{\v},467) {$\v$};}
+  \draw[->] (5,437) -- (1222,437);
+  \node at (612,515) {time (seconds)};
+  \node at (90,118) {Team A};
+  \node at (90,331) {Team B};
+  % Team A box plot
+  \begin{scope}[line width=0.9pt]
+    \filldraw[fill=black!15] (\X{11.8},64) rectangle (\X{12.5},170);
+    \draw (\X{12.2},64) -- (\X{12.2},170);
+    \draw (\X{11.4},117) -- (\X{11.8},117) (\X{12.5},117) -- (\X{14},117);
+  \end{scope}
+  \node[pt] at (\X{11.4},117) {};
+  \node[pt] at (\X{14},117) {};
+\end{tikzpicture}
+\end{document}

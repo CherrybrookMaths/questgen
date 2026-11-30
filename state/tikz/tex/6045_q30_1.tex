@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % stand
+  \filldraw[shade] (95,476) rectangle (375,510);
+  \filldraw[shade] (218,400) rectangle (253,476);
+  % pointer housing
+  \draw (200,18) rectangle (263,57);
+  % wheel
+  \draw[fill=white] (232,230) circle (173);
+  \filldraw[shade] (212,18) -- (232,18) -- (216,90) -- cycle;
+  \foreach \a in {0,45,...,315} \fill (232,230) ++(\a:166) circle (5.5);
+  \draw (232,230) -- ++(-90:166);
+  \draw (232,230) -- ++(180:166);
+  \draw (232,230) -- ++(45:166);
+  \fill (232,230) circle (16);
+  \node[font=\footnotesize] at (150,152) {Abseiling};
+  \node[font=\footnotesize] at (323,173) {Hiking};
+  \node[font=\footnotesize] at (183,320) {Canoeing};
+\end{tikzpicture}
+\end{document}

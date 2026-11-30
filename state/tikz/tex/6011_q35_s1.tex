@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\setlength\treeL{3.4cm}
+\newcommand\bx[1]{\fbox{\vbox to 0.95cm{\vss\hbox to 0.5cm{\hss#1\hss}\vss}}}
+\begin{document}
+\begin{tikzpicture}
+\treewidth{1}{$\$1$}\treewidth{1}{$\$2$}\treewidth{2}{$\$1$}\treewidth{2}{$\$2$}
+\treecolumns{2}
+\treeroot{r}{0}
+\treenode{a}{1}{2.3}{$\$1$}
+\treenode{b}{1}{-2.3}{$\$2$}
+\treenode{aa}{2}{3.65}{$\$1$}
+\treenode{ab}{2}{0.95}{$\$2$}
+\treenode{ba}{2}{-0.95}{$\$1$}
+\treenode{bb}{2}{-3.65}{$\$2$}
+\treebranch{r}{a}{$\dfrac{5}{12}$}
+\treebranch{r}{b}{$\dfrac{7}{12}$}
+\treebranch{a}{aa}{\bx{$\dfrac{4}{11}$}}
+\treebranch{a}{ab}{\bx{$\dfrac{7}{11}$}}
+\treebranch{b}{ba}{\bx{$\dfrac{5}{11}$}}
+\treebranch{b}{bb}{\bx{$\dfrac{6}{11}$}}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \begin{scope}[shift={(47,500)}, x=1.25095cm, y=1.2535cm]
+    \draw[black!25, line width=0.4pt, step=1] (0,0) grid (4.75,4.7);
+    \path[shade hatch] (0,0) -- plot[smooth, tension=0.6] coordinates {(0,1.97) (0.5,2.35) (1,3.0) (1.3,3.7) (1.55,3.97) (1.9,4.05) (2.25,3.88) (2.6,3.5) (3,3.0) (3.4,2.6) (3.7,2.42) (3.87,2.6) (4,3.05)} -- (4,0) -- cycle;
+    \draw[->] (0,0)--(5.05,0) node[right] {$x$};
+    \draw[->] (0,0)--(0,4.95);
+    \foreach \v in {1,2,3,4} {\draw (\v,-0.07)--(\v,0.07); \draw (-0.07,\v)--(0.07,\v);
+      \node[font=\small, below] at (\v,-0.09) {$\v$}; \node[font=\small, left] at (-0.09,\v) {$\v$};}
+    \draw[line width=0.9pt] (0,0) -- plot[smooth, tension=0.6] coordinates {(0,1.97) (0.5,2.35) (1,3.0) (1.3,3.7) (1.55,3.97) (1.9,4.05) (2.25,3.88) (2.6,3.5) (3,3.0) (3.4,2.6) (3.7,2.42) (3.87,2.6) (4,3.05)} -- (4,0);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

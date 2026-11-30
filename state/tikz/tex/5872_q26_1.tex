@@ -1,14 +1,14 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\coordinate (B) at (283,40); \coordinate (A) at (107,155); \coordinate (D) at (107,283); \coordinate (C) at (415,283);
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+\coordinate (B) at (239,75); \coordinate (A) at (107,183); \coordinate (D) at (107,283); \coordinate (C) at (415,283);
 \draw (A)--(B)--(C)--(D)--cycle; \draw (A)--(C);
-\draw ($(B)!14!(A)$) -- ($(B)!14!(A)+(B)!14!(C)-(B)$) -- ($(B)!14!(C)$);
+\draw ($(B)!0.178cm!(A)$) -- ($(B)!0.178cm!(A)+(B)!0.178cm!(C)-(B)$) -- ($(B)!0.178cm!(C)$);
 \draw (107,269)--(121,269)--(121,283);
-\node at (283,21) {$B$}; \node at (91,155) {$A$}; \node at (91,283) {$D$}; \node at (431,287) {$C$};
-\node at (128,148) {$\theta$};
-\node at (150,87) {5.7 cm}; \node at (55,215) {3.5 cm}; \node at (260,316) {8 cm};
-\node[align=center] at (530,152) {NOT TO\\SCALE};
+\node at (239,58) {$B$}; \node at (91,183) {$A$}; \node at (91,285) {$D$}; \node at (430,287) {$C$};
+\node at (131,177) {$\theta$};
+\node at (125,110) {5.7 cm}; \node at (57,230) {3.5 cm}; \node at (247,310) {8 cm};
+\node[align=center] at (472,138) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}

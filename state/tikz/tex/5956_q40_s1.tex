@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\draw (55,58) -- (415,58);
+\draw[aux] (415,58) -- (725,58);
+\draw[aux] (725,58) -- (725,383);
+\draw[aux] (0,383) -- (725,383);
+\draw (725,383) -- (830,383);
+\draw (55,58) -- (725,383);
+\draw (415,58) -- (725,383);
+\draw[aux] (710,58) -- (710,73) -- (725,73);
+\draw[->] (55,58) ++(25.88:72) arc[start angle=25.88,end angle=0,radius=72];
+\draw[->] (415,58) ++(46.36:60) arc[start angle=46.36,end angle=0,radius=60];
+\node at (155,80) {$8^\circ$};
+\node at (497,94) {$33^\circ$};
+\draw[<->] (55,40) -- (415,40);
+\draw[<->] (415,40) -- (725,40);
+\draw[<->] (47,58) -- (47,383);
+\draw[<->] (762,58) -- (762,383);
+\draw[<->] (47,405) -- (725,405);
+\node[font=\small] at (235,24) {$x$};
+\node[font=\small] at (570,24) {$b$};
+\node[font=\small] at (390,426) {$a$};
+\node at (100,219) {1000 m};
+\node at (811,219) {1000 m};
+\node at (50,21) {Plane};
+\node at (802,411) {Runway};
+\node at (302,271) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

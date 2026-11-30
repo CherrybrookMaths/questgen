@@ -1,0 +1,56 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(159,92)}]
+\coordinate (A) at (40,333);
+\coordinate (B) at (203,118);
+\coordinate (C) at (802,92);
+\coordinate (D) at (865,237);
+\coordinate (E) at (655,353);
+\coordinate (F) at (383,387);
+\draw[mid=0.42] (A) -- (B);
+\draw[mid=0.44] (A) -- (F);
+\draw[mid=0.42] (B) -- (C);
+\draw[mid=0.38] (B) -- (E);
+\draw[mid=0.4] (F) -- (B);
+\draw[mid=0.53] (F) -- (E);
+\draw[mid=0.46] (E) -- (C);
+\draw[mid=0.46] (C) -- (D);
+\draw[mid=0.53] (E) -- (D);
+\draw[aux] plot[smooth] coordinates {(366,35) (360,85) (352,140) (340,195) (312,245) (291,290) (276,335) (268,390) (270,440)};
+\node[anchor=south] at (366,28) {cut $=45$};
+\begin{scope}[font=\small]
+\node at (13,341) {$A$};
+\node at (183,97) {$B$};
+\node at (798,72) {$C$};
+\node at (882,247) {$D$};
+\node at (668,371) {$E$};
+\node at (380,411) {$F$};
+\node at (62,225) {$19$};
+\node at (198,392) {$18$};
+\node at (504,78) {$15$};
+\node at (480,235) {$12$};
+\node at (326,257) {$9$};
+\node at (530,393) {$7$};
+\node at (683,205) {$10$};
+\node at (866,175) {$15$};
+\node at (800,307) {$24$};
+\end{scope}
+\end{scope}
+% candidate cuts
+\draw plot[smooth] coordinates {(240,318) (262,360) (265,420) (255,480) (242,530)};
+\draw plot[smooth] coordinates {(858,105) (815,190) (775,290) (745,390) (735,470) (742,565)};
+\draw plot[smooth] coordinates {(897,125) (890,200) (885,290) (898,380) (925,450)};
+\draw plot[smooth] coordinates {(1045,285) (1012,305) (996,340) (986,380)};
+\draw plot[smooth] coordinates {(765,488) (800,420) (860,345) (930,270) (1000,215) (1040,192)};
+\begin{scope}[font=\small]
+\node at (200,262) {$C_1=19+18=37$};
+\node[anchor=south west] at (840,88) {$C_2=7+12+15=34$ L/min};
+\node[anchor=west] at (1046,186) {$C_5=15+10+12+7=44$ L/min};
+\node[anchor=west] at (1052,282) {$C_3=15+24=39$ L/min};
+\node[anchor=west] at (930,466) {$C_4=15+10+24=39$ L/min};
+\end{scope}
+\end{tikzpicture}
+\end{document}

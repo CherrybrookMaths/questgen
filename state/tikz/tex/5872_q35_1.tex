@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\tiny]
+\foreach \i in {2,4,...,10} \draw[black!35,line width=0.4pt] ({95+29.4*\i},478) -- ({95+29.4*\i},44);
+\foreach \j in {2,4,...,40} \draw[black!35,line width=0.4pt] (95,{478-10.85*\j}) -- (389,{478-10.85*\j});
+\draw[->] (95,478) -- (414,478);
+\draw[->] (95,478) -- (95,17);
+\foreach \i in {0,2,...,10} \draw (({95+29.4*\i},478) -- ({95+29.4*\i},482);
+\foreach \j in {0,10,...,40} \draw (95,{478-10.85*\j}) -- (91,{478-10.85*\j});
+\foreach \i in {0,2,...,10} \node[anchor=north] at ({95+29.4*\i},484) {\i};
+\foreach \j in {0,10,...,40} \node[anchor=east] at (88,{478-10.85*\j}) {\j};
+\node[rotate=90] at (40,262) {Height (m)};
+\node at (241,526) {Time (s)};
+\draw[line width=0.9pt] plot[smooth,domain=0:4,samples=90] ({95+29.4*\x},{478-10.85*(32+12*\x-5*\x*\x)});
+\end{tikzpicture}
+\end{document}

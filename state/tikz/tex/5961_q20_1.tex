@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (190,193);
+  \path[shade dots] (O) -- ($(O)+(135:188)$) arc[start angle=135,end angle=45,radius=188] -- cycle;
+  \draw (O) circle (188);
+  \draw ($(O)+(135:188)$) -- (O) -- ($(O)+(45:188)$);
+  \node at (190,172) {$O$};
+  \node at (265,240) {$4$};
+  \node at (49,343) {$A$};
+  \node at (329,343) {$B$};
+\end{tikzpicture}
+\end{document}

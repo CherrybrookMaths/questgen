@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (28,172) -- (862,172);
+\begin{scope}[line width=0.9pt]
+\draw (253,40) rectangle (607,120);
+\draw (383,40) -- (383,120);
+\draw (153,85) -- (253,85) (607,85) -- (720,85);
+\draw (153,65) -- (153,105) (720,65) -- (720,105);
+\end{scope}
+\foreach \x/\t in {153/1.7,256/2.0,383/2.4,596/3.2,718/3.7} \node at (\x,208) {\t};
+\node at (814,208) {(metres)};
+\end{tikzpicture}
+\end{document}

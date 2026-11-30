@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (52,131); \coordinate (B) at (388,70); \coordinate (C) at (647,167);
+\coordinate (F) at (388,233); \coordinate (E) at (453,362); \coordinate (D) at (285,401);
+\draw[line width=0.9pt] (A)--(B)--(F)--(E)--(C); \draw[line width=0.9pt] (D)--(E);
+\foreach \n in {A,B,C,D,E,F} \fill (\n) circle (1.6pt);
+\foreach \n/\lx/\ly in {A/38/105, B/378/38, C/685/150, F/358/260, E/478/397, D/268/437}
+  \node[font=\LARGE] at (\lx,\ly) {$\n$};
+\begin{scope}[font=\large]
+\node[rotate=10] at (205,80) {350};
+\node[rotate=90] at (366,155) {120};
+\node[rotate=-63] at (432,280) {180};
+\node[rotate=45] at (526,240) {200};
+\node[rotate=12] at (345,366) {110};
+\end{scope}
+\end{tikzpicture}
+\end{document}

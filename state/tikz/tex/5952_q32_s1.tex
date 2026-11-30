@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[nd/.style={circle,draw,minimum size=1cm,inner sep=0pt}, cr/.style={->,line width=0.9pt}]
+  \newcommand\esls[4]{\node[nd] (#1) at (#2) {};
+    \draw (#1.west) -- (#1.east);
+    \node[font=\small] at ([yshift=0.24cm]#1.center) {#3};
+    \node[font=\small] at ([yshift=-0.24cm]#1.center) {#4};}
+  \esls{n1}{0,0}{0}{0}
+  \esls{n2}{3.5,1.8}{13}{24}
+  \esls{n3}{3.5,-1.8}{9}{9}
+  \esls{n4}{7,-1.8}{23}{23}
+  \esls{n5}{10.5,0}{34}{34}
+  \esls{n6}{13.5,0}{36}{36}
+  \draw[->] (n1) -- node[above left=1pt] {$A$, 13} (n2);
+  \draw[cr] (n1) -- node[below left=1pt] {$B$, 9} (n3);
+  \draw[->] (n2) -- node[above right=1pt] {$C$, 10} (n5);
+  \draw[cr] (n3) -- node[below=2pt] {$D$, 14} (n4);
+  \draw[cr] (n4) -- node[above left=1pt] {$E$, 11} (n5);
+  \draw[->] (n4) -- node[below right=1pt] {$G$, 5} (n6);
+  \draw[cr] (n5) -- node[above=2pt] {$F$, 2} (n6);
+  \node[anchor=north] at ([yshift=-2pt]n1.south) {Start};
+  \node[anchor=north] at ([yshift=-2pt]n6.south) {Finish};
+  \node[anchor=north,font=\small,align=center] at (6.75,-3.2) {Each node: earliest start (top), latest start (bottom).\\ Critical path $B$, $D$, $E$, $F$ (bold).};
+\end{tikzpicture}
+\end{document}

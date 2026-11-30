@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[fill=black!12] (12,12) rectangle (1085,308);
+  \draw[fill=white] (45,77) rectangle (1055,265);
+  \node[anchor=base west, inner sep=0pt] at (80,49) {Tyre Pressure};
+  \node[anchor=base east, inner sep=0pt] at (1028,49) {kPa};
+  \draw (60,158) -- (1012,158);
+  \foreach \v in {0,20,...,300} {
+    \draw ({60+\v*3.17333},151) -- ({60+\v*3.17333},165);
+    \node[anchor=base, inner sep=0pt] at ({60+\v*3.17333},195) {\v};
+  }
+  \foreach \v in {10,30,...,290} \draw ({60+\v*3.17333},154) -- ({60+\v*3.17333},162);
+  \draw[fill=black!45, line join=round] (835,78) -- (868,78) -- ({60+250*3.17333},158) -- cycle;
+\end{tikzpicture}
+\end{document}

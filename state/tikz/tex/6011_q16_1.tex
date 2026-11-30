@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (35,110) -- (865,110);
+\foreach \k in {0,...,12} {
+  \pgfmathsetmacro\xx{80+61*\k}\pgfmathtruncatemacro\v{35+5*\k}
+  \draw (\xx,110) -- (\xx,118);
+  \node[font=\large] at (\xx,145) {\v};}
+\node[font=\large] at (450,184) {Marks};
+\begin{scope}[line width=0.9pt]
+\draw (385,40) rectangle (568,84);
+\draw (507,40) -- (507,84);
+\draw (141,62) -- (385,62) (568,62) -- (690,62);
+\end{scope}
+\fill (141,62) circle (1.8pt); \fill (690,62) circle (1.8pt);
+\end{tikzpicture}
+\end{document}

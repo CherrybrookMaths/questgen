@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % grid
+  \foreach \v in {15,30,...,150} \draw[black!25,line width=0.4pt] (128,{603-\v*3.8}) -- (1065,{603-\v*3.8});
+  % bars
+  \foreach \xa/\h in {184/144,332/119,480/64,628/55,776/26,922/17}
+    \draw[fill=black!35] (\xa,603) rectangle ({\xa+96},{603-\h*3.8});
+  % axes frame
+  \draw (128,33) -- (128,603) -- (1065,603) -- (1065,33);
+  \foreach \v in {0,15,...,150} {\draw (122,{603-\v*3.8}) -- (128,{603-\v*3.8});
+     \node[anchor=east,font=\small] at (116,{603-\v*3.8}) {\v};}
+  \foreach \p in {0,10,...,100} {\draw (1065,{603-\p*5.7}) -- (1071,{603-\p*5.7});
+     \node[anchor=west,font=\small] at (1074,{603-\p*5.7}) {\p\%};}
+  % cumulative line
+  \draw[line width=0.9pt] (232,{603-33.88*5.7}) -- (380,{603-61.88*5.7}) -- (528,{603-76.94*5.7}) -- (676,{603-89.88*5.7}) -- (824,{603-96.0*5.7}) -- (970,{603-100*5.7});
+  \foreach \x/\p in {232/33.88,380/61.88,528/76.94,676/89.88,824/96.0,970/100}
+    \draw[fill=black!45,line width=0.6pt] (\x,{603-\p*5.7}) circle (6);
+  % category labels
+  \foreach \x/\t in {232/{Internet\\Speed},380/{Printer Error},528/{Forgotten\\Password},676/{Missing\\Files},824/{Slow\\Computer},970/{Other}}
+    \node[anchor=north,align=center,font=\small,inner sep=0pt] at (\x,620) {\t};
+  \node[font=\small] at (597,738) {Type of Issue};
+  \node[font=\small,rotate=90] at (55,318) {Frequency};
+  \node[font=\small,rotate=90] at (1182,318) {Cumulative Percentage};
+\end{tikzpicture}
+\end{document}

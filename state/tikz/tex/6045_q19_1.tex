@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=11.16cm, height=9.37cm,
+  xmin=-80, xmax=100, ymin=-80, ymax=120,
+  xtick={-80,-60,...,100}, ytick={-80,-60,...,120},
+  grid=major, grid style={black!15, line width=0.4pt},
+  axis line style={line width=0.6pt}, tick style={black, line width=0.6pt},
+  tick label style={font=\normalsize},
+  xlabel={Change in Wealth (\%)}, ylabel={Change in Fast Food Sales (\%)},
+  clip=false]
+\addplot[black, line width=0.9pt, domain=-60:85, samples=2] {20.3+0.72*x};
+\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {
+ (-36,-29) (-28,61) (-22,2) (-17,-20) (-10,0) (-1,7) (0,29) (0,20.3) (2,-7) (8,48)
+ (12,28.94) (18,18) (20,75) (20,70) (21,18) (30,21) (37,36) (38,38) (58,90) (78,64)};
+\node[font=\large] at (axis cs:17.5,24.5) {$A$};
+\node[font=\large] at (axis cs:3,13.5) {$B$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

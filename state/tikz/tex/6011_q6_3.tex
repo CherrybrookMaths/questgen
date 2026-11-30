@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (22,152) -- (500,152);
+  \foreach \k/\n in {0/4,1/6,2/4,3/3,4/2,5/2,6/1,7/0,8/1} {
+    \pgfmathsetmacro\xx{55+51.4*\k}
+    \draw (\xx,152) -- (\xx,159);
+    \node[font=\small] at (\xx,178) {$\k$};
+    \ifnum\n>0 \foreach \j in {1,...,\n} { \fill (\xx,{154-22*\j}) circle (3.3); } \fi
+  }
+  \node at (260,220) {Number of goals scored};
+\end{tikzpicture}
+\end{document}

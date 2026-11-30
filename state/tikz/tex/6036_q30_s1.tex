@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (W) at (1085,88);
+\coordinate (Z) at (477,385);
+\coordinate (O) at (762,348);
+\coordinate (X) at (957,500);
+\coordinate (Y) at (622,640);
+\draw[line join=round] (W) -- (Z) -- (Y) -- (X) -- cycle;
+\draw (O) -- (W) (O) -- (Z) (O) -- (Y) (O) -- (X);
+\pgfmathsetmacro\aW{atan2(-(88-348),1085-762)}
+\pgfmathsetmacro\aZ{atan2(-(385-348),477-762)+360}
+\pgfmathsetmacro\aY{atan2(-(640-348),622-762)+360}
+\pgfmathsetmacro\aX{atan2(-(500-348),957-762)+360}
+\draw (O) ++({55*cos(\aW)},{-55*sin(\aW)}) arc[start angle=-\aW, end angle=-\aZ, radius=55];
+\draw (O) ++({40*cos(\aZ)},{-40*sin(\aZ)}) arc[start angle=-\aZ, end angle=-\aY, radius=40];
+\draw (O) ++({55*cos(\aY)},{-55*sin(\aY)}) arc[start angle=-\aY, end angle=-\aX, radius=55];
+\draw (O) ++({40*cos(\aX)},{-40*sin(\aX)}) arc[start angle=-\aX, end angle={-(\aW+360)}, radius=40];
+\begin{scope}[font=\large]
+\node at (777,271) {$147^\circ$};
+\node at (697,395) {$57^\circ$};
+\node at (781,431) {$77^\circ$};
+\node at (836,342) {$79^\circ$};
+\end{scope}
+\begin{scope}[font=\Large]
+\node at (741,325) {$O$};
+\node at (1120,68) {$W$};
+\node at (1145,122) {$050^\circ$};
+\node at (437,368) {$Z$};
+\node at (405,420) {$263^\circ$};
+\node at (985,515) {$X$};
+\node at (990,568) {$129^\circ$};
+\node at (600,675) {$Y$};
+\node at (648,712) {$206^\circ$};
+\node[rotate=38.8] at (865,230) {$73$ m};
+\node[rotate=7.4] at (655,332) {$60$ m};
+\node[rotate=-37.9] at (882,408) {$57$ m};
+\node[rotate=64.4] at (655,490) {$62$ m};
+\end{scope}
+\end{tikzpicture}
+\end{document}

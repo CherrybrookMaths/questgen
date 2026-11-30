@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% road side and offsets
+\draw (318,37)--(590,37); \draw (275,232)--(590,232); \draw (150,432)--(590,432);
+\draw (590,37)--(590,432);
+\draw (579,37) rectangle (590,48); \draw (579,232) rectangle (590,243); \draw (579,421) rectangle (590,432);
+\draw (580,133)--(600,133); \draw (580,343)--(600,343);
+% 1.3 km dimension
+\draw[->] (632,220)--(632,37); \draw[->] (632,244)--(632,432);
+\node[font=\footnotesize] at (632,232) {1.3\,km};
+% river banks
+\draw (318,37) .. controls (312,110) and (300,180) .. (275,232) .. controls (240,300) and (175,360) .. (150,432);
+\draw (258,38) .. controls (262,110) and (240,180) .. (190,240) .. controls (120,320) and (65,350) .. (60,410);
+\node[font=\footnotesize] at (455,20) {0.75\,km};
+\node[font=\footnotesize] at (420,215) {0.90\,km};
+\node[font=\footnotesize] at (370,414) {1.25\,km};
+\node[font=\footnotesize\bfseries] at (140,117) {NOT TO SCALE};
+\node[font=\scriptsize] at (192,286) {RIVER};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % origin (110,647); 12.367 px per km/h; 19.9 px per m
+  \foreach \m in {1,...,29} {\pgfmathparse{mod(\m,5)==0}\ifnum\pgfmathresult=0
+    \draw[black!30,line width=0.4pt] (110,{647-19.9*\m}) -- (852,{647-19.9*\m});\fi}
+  \foreach \m in {5,10,...,30} \draw[black!55,line width=0.4pt] (110,{647-19.9*\m}) -- (852,{647-19.9*\m});
+  \foreach \v in {5,15,...,55} \draw[black!35,line width=0.4pt] ({110+12.367*\v},647) -- ({110+12.367*\v},50);
+  \foreach \v in {10,20,...,60} \draw[black!55,line width=0.4pt] ({110+12.367*\v},647) -- ({110+12.367*\v},50);
+  \foreach \m in {1,...,30} \draw (110,{647-19.9*\m}) -- (104,{647-19.9*\m});
+  \foreach \v in {5,10,...,60} \draw ({110+12.367*\v},647) -- ({110+12.367*\v},653);
+  \draw[->] (110,647) -- (890,647);
+  \draw[->] (110,647) -- (110,14);
+  \foreach \v in {10,20,...,60} \node[font=\normalsize,anchor=north] at ({110+12.367*\v},666) {$\mathrm{\v}$};
+  \foreach \m in {5,10,...,30} \node[font=\normalsize,anchor=east] at (96,{647-19.9*\m}) {$\mathrm{\m}$};
+  \node[font=\normalsize] at (497,727) {Speed (km/h)};
+  \node[font=\normalsize,rotate=90] at (26,345) {Braking Distance (m)};
+  \draw[line width=0.9pt,->] plot[smooth,samples=90,domain=0:62.9] ({110+12.367*\x},{647-19.9*0.0075*\x*\x});
+\end{tikzpicture}
+\end{document}

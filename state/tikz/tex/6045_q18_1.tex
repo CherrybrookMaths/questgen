@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,v/.style={circle,draw,minimum size=0.81cm,inner sep=0pt}]
+\node[v] (E) at (531,52) {$E$}; \node[v] (G) at (845,67) {$G$}; \node[v] (A) at (58,208) {$A$};
+\node[v] (C) at (373,350) {$C$}; \node[v] (F) at (688,310) {$F$}; \node[v] (H) at (1002,348) {$H$};
+\node[v] (B) at (73,445) {$B$}; \node[v] (D) at (411,640) {$D$};
+\draw (A)--(E) (E)--(G) (A)--(C) (A)--(B) (E)--(C) (E)--(F) (G)--(F) (G)--(H) (C)--(F) (F)--(H)
+  (B)--(C) (C)--(D) (F)--(D) (D)--(H) (B)--(D);
+\node at (295,105) {$14$}; \node at (687,38) {$4$}; \node at (215,258) {$9$}; \node at (45,328) {$4$};
+\node at (432,200) {$3$}; \node at (628,182) {$8$}; \node at (786,188) {$3$}; \node at (943,208) {$8$};
+\node at (532,308) {$14$}; \node at (845,308) {$4$}; \node at (222,375) {$3$}; \node at (411,493) {$2$};
+\node at (578,477) {$10$}; \node at (706,520) {$16$}; \node at (242,567) {$10$};
+\end{tikzpicture}
+\end{document}

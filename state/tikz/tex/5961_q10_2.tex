@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (22,492)--(22,30);
+\draw[->] (22,492)--(457,492);
+\node[font=\large,anchor=south] at (20,28){$m$};
+\node[font=\large,anchor=west] at (457,494){$v$};
+\draw[->,line width=0.9pt] plot[smooth,domain=0:443,samples=90] ({22+\x},{492-447*(1-((\x-440)/440)^2)});
+\end{tikzpicture}
+\end{document}

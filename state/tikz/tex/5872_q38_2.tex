@@ -1,11 +1,11 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
 \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},mid/.default=0.55}
 \coordinate (A) at (207,237); \coordinate (B) at (350,70); \coordinate (C) at (535,70);
 \coordinate (D) at (353,201); \coordinate (E) at (537,201); \coordinate (F) at (326,357);
-\node[draw,inner sep=3pt,minimum width=36\pgflinewidth] (W) at (38,238) {$W$};
+\node[draw,inner sep=4pt] (W) at (38,238) {$W$};
 \node[draw,inner sep=3pt] (S) at (683,70) {$S$};
 \draw[mid=0.55] (W.east) -- (A);
 \draw[mid=0.55] (A) -- (B);
@@ -18,10 +18,10 @@
 \draw[mid=0.5] (E) -- (C);
 \draw[mid=0.5] (F) -- (E);
 \foreach \p in {A,B,C,D,E,F} \fill (\p) circle (2.2);
-\node at (200,212) {$A$}; \node at (347,48) {$B$}; \node at (533,48) {$C$};
-\node at (333,188) {$D$}; \node at (550,214) {$E$}; \node at (325,380) {$F$};
+\node at (200,213) {$A$}; \node at (347,50) {$B$}; \node at (533,50) {$C$};
+\node at (334,188) {$D$}; \node at (550,214) {$E$}; \node at (325,378) {$F$};
 \node at (130,265) {400}; \node at (250,135) {190}; \node at (288,248) {110};
-\node at (447,42) {220}; \node at (603,100) {400};
-\foreach \a/\b in {365/118,548/125,389/210,202/311,416/298} \draw (\a,\b) rectangle ++(67,39);
+\node at (447,44) {220}; \node at (603,100) {400};
+\foreach \a/\b in {366/119,549/126,390/212,202/312,417/299} \draw (\a,\b) rectangle ++(67,39);
 \end{tikzpicture}
 \end{document}

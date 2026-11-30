@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,3.4); \coordinate (E) at (3.4,2); \coordinate (D) at (7.5,2);
+  \coordinate (B) at (0,0); \coordinate (C) at (3.2,-0.8);
+  \draw (A)--(E); \draw (B)--(C); \draw (C)--(D); \draw (E)--(D);
+  \foreach \p in {A,B,C,D,E} \node[pt] at (\p) {};
+  \node[anchor=south east] at (A) {$A$};
+  \node[anchor=north east] at (B) {$B$};
+  \node[anchor=north] at ([yshift=-2pt]C) {$C$};
+  \node[anchor=west] at ([xshift=2pt]D) {$D$};
+  \node[anchor=south] at ([yshift=3pt]E) {$E$};
+  \node[anchor=south west] at ([xshift=1pt,yshift=2pt]$(A)!0.5!(E)$) {7};
+  \node[anchor=north east] at ([xshift=-1pt,yshift=-2pt]$(B)!0.5!(C)$) {4};
+  \node[anchor=north west] at ([xshift=2pt,yshift=-2pt]$(C)!0.5!(D)$) {6};
+  \node[anchor=south] at ([yshift=3pt]$(E)!0.5!(D)$) {9};
+  \node at (3.75,-1.9) {Total cost $=4+6+9+7=26$ (thousand dollars)};
+\end{tikzpicture}
+\end{document}

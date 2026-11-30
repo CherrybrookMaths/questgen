@@ -1,24 +1,24 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{11}{13}\selectfont}]
-% frequency f -> y = 375 - 2.775 f ; percent p -> y = 375 - 3.33 p
-\foreach \f in {20,40,...,120} \draw[black!35] (118,{375-2.775*\f})--(690,{375-2.775*\f});
-\foreach \x/\h in {153/98,249/62,344/24,440/8,535/6,630/1}
-  \draw[fill=black!25] (\x-31,375) rectangle (\x+31,{375-2.775*\h});
-\draw (118,42)--(118,375)--(690,375)--(690,42);
-\foreach \f in {0,20,...,120} {\draw (112,{375-2.775*\f})--(118,{375-2.775*\f});
-  \node[anchor=east] at (110,{375-2.775*\f}) {\f};}
-\foreach \p in {0,10,...,100} {\draw (690,{375-3.33*\p})--(696,{375-3.33*\p});
-  \node[anchor=west] at (697,{375-3.33*\p}) {\p\%};}
-\draw (153,{375-3.33*50}) \foreach \x/\p in {249/80,344/92,440/95,535/98,630/100} { -- (\x,{375-3.33*\p}) };
-\foreach \x/\p in {153/50,249/80,344/92,440/95,535/98,630/100} \fill (\x,{375-3.33*\p}) circle (1.6pt);
-\node at (153,186) {50\%}; \node at (249,105) {80\%}; \node at (348,64) {92\%};
-\node at (440,54) {95\%}; \node at (535,44) {98\%}; \node at (630,38) {100\%};
-\foreach \x/\t in {153/Traffic,249/Overslept,344/Childcare,440/Weather,535/Emergency,630/Other}
-  \node[anchor=base] at (\x,412) {\t};
-\node[font=\fontsize{11}{13}\selectfont\bfseries] at (404,18) {Reasons for Arriving Late for Work};
-\node[font=\fontsize{12}{14}\selectfont\bfseries,rotate=90] at (37,208) {Frequency};
-\node[font=\fontsize{12}{14}\selectfont\bfseries,rotate=-90] at (772,208) {Cumulative Frequency};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{8}{10}\selectfont}]
+% frequency f -> y = 375 - 2.583 f ; percent p -> y = 375 - 3.1 p
+\foreach \f in {20,40,...,120} \draw[black!35] (118,{375-2.583*\f})--(665,{375-2.583*\f});
+\foreach \i/\h in {0/98,1/62,2/24,3/8,4/6,5/1}
+  \draw[fill=black!25] ({118+95.6*\i},375) rectangle ({187+95.6*\i},{375-2.583*\h});
+\draw (118,65)--(118,375)--(665,375)--(665,65);
+\foreach \f in {0,20,...,120} {\draw (113,{375-2.583*\f})--(118,{375-2.583*\f});
+  \node[anchor=east] at (110,{375-2.583*\f}) {\f};}
+\foreach \p in {0,10,...,100} {\draw (665,{375-3.1*\p})--(670,{375-3.1*\p});
+  \node[anchor=west] at (673,{375-3.1*\p}) {\p\%};}
+\draw (152.5,{375-3.1*49.25}) -- (248.1,{375-3.1*80.40}) -- (343.7,{375-3.1*92.46}) -- (439.3,{375-3.1*96.48}) -- (534.9,{375-3.1*99.50}) -- (630.5,{375-3.1*100});
+\foreach \x/\p in {152.5/49.25,248.1/80.40,343.7/92.46,439.3/96.48,534.9/99.50,630.5/100} \fill (\x,{375-3.1*\p}) circle (1.3pt);
+\node at (155,186) {50\%}; \node at (248,108) {80\%}; \node at (344,70) {92\%};
+\node at (446,59) {95\%}; \node at (543,51) {98\%}; \node at (634,45) {100\%};
+\foreach \i/\t in {0/Traffic,1/Overslept,2/Childcare,3/Weather,4/Emergency,5/Other}
+  \node at ({152.5+95.6*\i},403) {\t};
+\node[font=\fontsize{8}{10}\selectfont\bfseries] at (392,27) {Reasons for Arriving Late for Work};
+\node[font=\fontsize{8}{10}\selectfont\bfseries,rotate=90] at (37,210) {Frequency};
+\node[font=\fontsize{8}{10}\selectfont\bfseries,rotate=-90] at (766,218) {Cumulative Frequency};
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.1232cm,y=0.1073cm]
+\foreach \i in {1,...,100}{\draw[black!15,line width=0.25pt] (\i,0)--(\i,100);}
+\foreach \j in {2,4,...,100}{\draw[black!15,line width=0.25pt] (0,\j)--(100,\j);}
+\foreach \i in {5,10,...,100}{\draw[black!45,line width=0.4pt] (\i,0)--(\i,100);}
+\foreach \j in {10,20,...,100}{\draw[black!45,line width=0.4pt] (0,\j)--(100,\j);}
+\foreach \i in {1,...,100}{\draw (\i,-0.45)--(\i,0.45);}
+\foreach \j in {2,4,...,100}{\draw (-0.4,\j)--(0.4,\j);}
+\draw[->] (0,0)--(103,0) node[right,font=\large]{$A$};
+\draw[->] (0,0)--(0,103) node[above,font=\large]{$S$};
+\foreach \i in {5,10,...,100}{\node[below,font=\small] at (\i,-0.8){\i};}
+\foreach \j in {10,20,...,100}{\node[left,font=\small] at (-0.6,\j){\j};}
+\node[font=\small] at (50,-7.2){Age};
+\node[font=\small,rotate=90] at (-7.4,50){Score};
+\draw[line width=0.9pt] (0,17)--(101.5,79.9);
+\foreach \a/\s in {20/30,23/30,25/27,27/38,34/41,40/32,42/50,44/42,45/45,53/41,55/50,58/50,60/60,60/55,65/58,68/70,70/58,77/56,81/62,85/75}
+ {\node[circle,draw,fill=black!45,inner sep=0pt,minimum size=0.17cm,line width=0.5pt] at (\a,\s){};}
+\end{tikzpicture}
+\end{document}

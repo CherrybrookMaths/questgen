@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\grass{(123,367) (180,355) (270,362) (380,376) (480,383) (530,360) (570,305) (605,275) (643,267)}
+\fill[shade] plot[smooth] coordinates {\grass} -- (643,575) -- (123,575) -- cycle;
+\draw[name path=grass] plot[smooth] coordinates {\grass};
+\draw (123,267) -- (123,575) -- (643,575) -- (643,267);
+\draw (643,267) arc[start angle=0,end angle=-180,radius=260];
+\draw[aux] (123,267) -- (378,267);
+\draw[<->] (378,267) -- (643,267);
+\draw (123,553) -- (145,553) -- (145,575);
+\draw (643,553) -- (621,553) -- (621,575);
+\draw (253,569) -- (253,581); \draw (513,569) -- (513,581);
+\draw[<->] (668,267) -- (668,575);
+\draw[<->] (100,367) -- (100,575);
+\draw[<->] (123,598) -- (643,598);
+\path[name path=v] (383,300) -- (383,600);
+\draw[<->, name intersections={of=grass and v}] (intersection-1) -- (383,575);
+\node at (388,137) {lake};
+\node[anchor=west] at (628,80) {DIAGRAM};
+\node[anchor=west] at (628,123) {NOT TO SCALE};
+\node at (508,247) {110 m};
+\node at (725,420) {180 m};
+\node at (45,470) {135 m};
+\node at (443,478) {\halo{120 m}};
+\node at (252,446) {\halo{grassed}};
+\node at (248,490) {\halo{section}};
+\node at (370,625) {220 m};
+\end{tikzpicture}
+\end{document}

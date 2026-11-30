@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=9.64cm, height=5.94cm,
+  xmin=0, xmax=60, ymin=0, ymax=1000,
+  axis x line*=bottom, axis y line*=left,
+  xtick={0,20,40,60}, ytick={0,200,...,1000},
+  /pgf/number format/1000 sep={},
+  grid=major, grid style={black!30, line width=0.4pt},
+  axis line style={line width=0.6pt,-}, tick style={black, line width=0.6pt}, tick align=outside,
+  tick label style={font=\small},
+  xlabel={\normalsize Number of T-Shirts}, ylabel={\normalsize Amount (\$)},
+  clip=false]
+\draw[black!30, line width=0.4pt] (axis cs:0,1000)--(axis cs:60,1000)--(axis cs:60,0);
+\addplot[black, line width=0.9pt, domain=0:60, samples=2] {15*x};
+\addplot[black, line width=0.9pt, domain=0:60, samples=2] {400+5*x};
+\node[anchor=west] at (axis cs:60.6,880) {Revenue $R$};
+\node[anchor=west] at (axis cs:61,700) {$C = 400+5n$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

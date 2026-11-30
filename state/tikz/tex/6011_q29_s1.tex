@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{142}\def\oy{532}\def\sx{8.97}\def\sy{0.422}
+\foreach \i in {1,...,24}{\draw[black!45,line width=0.4pt] ({\ox+\sx*2.5*\i},\oy)--({\ox+\sx*2.5*\i},{\oy-\sy*975});}
+\foreach \j in {1,...,19}{\draw[black!45,line width=0.4pt] (\ox,{\oy-\sy*50*\j})--({\ox+\sx*61.25},{\oy-\sy*50*\j});}
+\draw[->] (\ox,\oy)--(\ox,{\oy-\sy*1005});
+\draw[->] (\ox,\oy)--(702,\oy);
+% guide lines
+\draw[aux] (\ox,{\oy-\sy*500})--({\ox+\sx*25},{\oy-\sy*500})--({\ox+\sx*25},\oy);
+\draw[aux] (\ox,{\oy-\sy*700})--({\ox+\sx*50},{\oy-\sy*700})--({\ox+\sx*50},\oy);
+% cost and income
+\draw[line width=0.9pt,->] (\ox,{\oy-\sy*300})--({\ox+\sx*61},{\oy-\sy*788});
+\draw[line width=0.9pt] (\ox,\oy)--({\ox+\sx*62},{\oy-\sy*868});
+\foreach \a/\b in {0/300,25/500,50/700}{\node[pt] at ({\ox+\sx*\a},{\oy-\sy*\b}) {};}
+\foreach \v in {0,10,...,60}{\node[font=\scriptsize] at ({\ox+\sx*\v},547) {\v};}
+\foreach \v in {100,200,...,900}{\node[font=\scriptsize,anchor=east] at (133,{\oy-\sy*\v}) {\v};}
+\node[font=\scriptsize,anchor=west] at (700,199) {Cost ($C$)};
+\node[font=\small,anchor=west] at (712,135) {Income ($I$)};
+\node[font=\scriptsize,rotate=90] at (80,320) {Amount (\$)};
+\node[font=\scriptsize] at (412,574) {Number of glasses of mulled wine sold ($n$)};
+\end{tikzpicture}
+\end{document}

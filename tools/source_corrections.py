@@ -1366,3 +1366,87 @@ for _d, _s in ((5942, 'Killara High School'), (5952, 'Knox Grammar School'), (59
 for _d, _s in ((5872, 'Barker'), (5961, 'Merewether'), (5999, 'Pymble')):
     db.execute("update documents set school=? where id=? and (school is null or school='')", (_s, _d))
 db.commit(); print('done s17 naming')
+
+# Standard batch s17 (30 Nov, found by the API verifier; 2024 Killara, Knox, Manly, Riverview, St George Girls, Sydney Grammar, Barker,
+# Merewether, Pymble AT4), checked by hand. Left for review (triage shows them): Barker Q34(b) (ambiguous sine: 195 or 205 degrees, the
+# diagram draws the angle obtuse); Knox Q6 (the paper's triangle sides and angles do not fit together; key D by the intended method),
+# Q27(b) (profit with or without the $1500 dividend: $157 or $1657); Manly Q25(b) (P(gym | runs) = 5/13 against the guideline's
+# P(runs and gym) = 5/24) and Q25(c) (2 marks, 1-mark criterion in the guideline); Merewether Q35(c) (the paper's 4.4 km2 label cannot
+# fit OA = 1.4, OD = 1.5, 60 degrees: 8.5 from the labels, about 5.0 from the lengths), Q36(a) (4 June or 3 June by the counting
+# convention); Pymble Q27(a) (the stored tree has every branch blank; the paper's partly completed tree shows 40% and 60%).
+C35 = [
+ # Barker 2024 Q26: AC comes from right triangle ADC (AD 3.5, DC 8); theta is in right triangle ABC (AB 5.7)
+ (13963, [(r"In right-angled triangle $ABC$, Pythagoras' theorem gives $AC$.", r"In right-angled triangle $ADC$, Pythagoras' theorem gives $AC$."),
+          (r'In right-angled triangle $ADC$, using the cosine ratio:', r'In right-angled triangle $ABC$, using the cosine ratio:')], [],
+  r'the working named the triangles the wrong way round: $AC^2=3.5^2+8^2$ is in triangle $ADC$ and $\cos\theta=\dfrac{5.7}{AC}$ in triangle $ABC$ (answer unchanged)', None),
+ # Barker 2024 Q37(b): the rounded 11.4 L/100 km was used
+ (13984, [(r'Petrol used for 325 km at $11.4$ L/100 km, then cost at \$1.795 per litre:', r'Petrol used for 325 km at the unrounded rate $\dfrac{24}{210}$ L/km, then cost at \$1.795 per litre:'),
+          (r'\text{Cost} &= 11.4\times\dfrac{325}{100}\times 1.795 \\ &\approx \$66.50', r'\text{Petrol} &= \dfrac{24}{210}\times 325 = 37.142\ldots\text{ L} \\ \text{Cost} &= 37.142\ldots\times 1.795 \\ &= 66.671\ldots \\ &\approx \$66.67'),
+          (r'$$\therefore\ \text{cost} \approx \$66.50$$', r'$$\therefore\ \text{cost} \approx \$66.67$$' + '\n' + r'(With the rounded $11.4$ L/100 km from part (a): $\$66.50$.)')], [],
+  r'the working used the rounded $11.4$ L/100 km ($\$66.50$); unrounded, $37.142\ldots$ L cost $\$66.67$', None),
+ # Killara 2024 Q29: the paper's row is $45 001 - $135 000
+ (13674, [(r'using the row for $\$45\,000$ to $\$120\,000$:', r'using the row for $\$45\,001$ to $\$135\,000$:')], [], r'the working named the row "$\$45\,000$ to $\$120\,000$"; the paper\'s row is $\$45\,001$ to $\$135\,000$ (answer unchanged)', None),
+ # Killara 2024 Q36(c): 20 is E's latest finish time
+ (13685, [('The float time of $E$ is the latest start minus the earliest start minus the duration.', 'The float time of $E$ is the latest finish time minus the earliest start time minus the duration.')], [],
+  r'the working called $20$ the latest start; it is $E$\'s latest finish time (its latest start is $15$), so float $=$ LFT $-$ EST $-$ duration (answer unchanged)', None),
+ # Killara 2024 Q42(b): the new point (7, 2.4) is the mean point of the plotted data
+ (13694, [], [], r'the working gave "gets closer to $-1$" first; the plotted data have mean point $(7,\ 2.4)$, so the new point is the mean point and $r$ stays exactly the same (the school accepted both)', _mcq(r"""The plotted data have
+$$\bar{x} = \dfrac{70}{10} = 7, \qquad \bar{y} = \dfrac{24}{10} = 2.4$$
+so the new person's point $(7,\ 2.4)$ is the mean point of the data (it lies on the regression line, which always passes through $(\bar{x},\bar{y})$).
+
+Adding a point at the mean adds nothing to the sums of squared deviations or of products of deviations, so
+$$\therefore\ \text{the correlation coefficient stays the same } (r \text{ is unchanged}).$$
+(The school's guideline also accepted "gets closer to $-1$".)""")),
+ # Killara 2024 Q44: the last line said the opposite of the line before it
+ (13696, [(r'$$\therefore\ \text{no, at least 90\% will not fit the packaging requirement}$$', r'$$\therefore\ \text{no: fewer than 90\% of the bars will fit (about 88.5\%)}$$')], [],
+  r'the conclusion read "at least 90\% will not fit", which contradicts $z=1.2<1.28$; fewer than $90\%$ will fit', None),
+ # Merewether 2024 Q24(b): 18.5 cos 74 17' is 5.0113; the unrounded angle gives 5.0089
+ (14020, [(r'$$\cos 74^\circ 17' + "'" + r' = \dfrac{CW}{18.5}$$', r'$$\cos 74.2909\ldots^\circ = \dfrac{CW}{18.5}$$'),
+          (r'CW &= 5.0092\text{ km}', r'CW &= 18.5\cos 74.2909\ldots^\circ \\ &= 5.0089\ldots\text{ km}')], [('$CW = 5.0092$ km', '$CW = 5.0089$ km')],
+  r'the line $\cos 74^\circ17\'=\dfrac{CW}{18.5}$, $CW=5.0092$ km did not hold ($5.0113$ with $74^\circ17\'$); with the unrounded angle $CW=5.0089$ km ($5009$ m unchanged)', None),
+ # Merewether 2024 Q27(a): 15 646.375 rounds to 15 646.38
+ (14027, [(r'15\,646.37 + 1549.50 \\ &= \$17\,195.87', r'15\,646.375 + 1549.50 \\ &= 17\,195.875 \\ &\approx \$17\,195.88'), (r'\text{Total tax payable} = \$17\,195.87$$', r'\text{Total tax payable} = \$17\,195.88$$')], [],
+  r'the tax $\$15\,646.375$ was cut to $\$15\,646.37$; the total is $\$17\,195.875\approx\$17\,195.88$', None),
+ (14028, [(r'(17\,195.87 + 780) \div 52', r'(17\,195.88 + 780) \div 52')], [], r'carried part (a)\'s $\$17\,195.87$; with $\$17\,195.88$ it is still $\$345.69$', None),
+ # Merewether 2024 Q31(c): digits transposed
+ (14035, [('-0.959936', '-0.959365')], [], r'$r$ was written $-0.959936\ldots$; it is $-0.959365\ldots$ ($-0.96$ unchanged)', None),
+ # Merewether 2024 Q38: the average of all eight was never given
+ (14049, [], [], r'the working never gave the average length of all eight crocodiles the question asks for ($2.6$ m), and mixed up the old and new crocodile numbers', _mcq(r"""\textbf{First capture} (7 crocodiles in order of length $C_1,\ldots,C_7$), read from the box plot:
+$$C_1 = 1.7,\quad Q_1 = C_2 = 2.0,\quad \text{median } C_4 = 2.4,\quad Q_3 = C_6 = 3.2,\quad C_7 = 3.7$$
+\textbf{Second capture} (8 crocodiles in order $L_1,\ldots,L_8$): min $1.7$, $Q_1 = 2.0$, median $2.4$, $Q_3 = 3.3$, max $3.7$.
+
+$Q_3$ rose from $3.2$ to $3.3$ and the maximum is still $3.7$, so the new crocodile is longer than $3.2$ m:
+$$L_6 = 3.2,\ L_8 = 3.7, \qquad Q_3 = \dfrac{L_6 + L_7}{2} = \dfrac{3.2 + L_7}{2} = 3.3 \ \Rightarrow\ L_7 = 3.4$$
+$$\therefore\ \text{the 8th crocodile is } 3.4 \text{ m long.}$$
+The other first-capture lengths now follow from the second box plot:
+$$Q_1 = \dfrac{L_2 + L_3}{2} = \dfrac{2.0 + C_3}{2} = 2.0 \ \Rightarrow\ C_3 = 2.0, \qquad \text{median} = \dfrac{L_4 + L_5}{2} = \dfrac{2.4 + C_5}{2} = 2.4 \ \Rightarrow\ C_5 = 2.4$$
+So the eight lengths are $1.7,\ 2.0,\ 2.0,\ 2.4,\ 2.4,\ 3.2,\ 3.4,\ 3.7$.
+$$\begin{aligned} \text{Average} &= \dfrac{1.7 + 2.0 + 2.0 + 2.4 + 2.4 + 3.2 + 3.4 + 3.7}{8} \\ &= \dfrac{20.8}{8} \\ &= 2.6 \text{ m} \end{aligned}$$
+$$\therefore\ \text{8th crocodile } 3.4 \text{ m; average of all eight } 2.6 \text{ m}$$""")),
+ # Riverview 2024 Q20: the cut line added flows, not cut capacities
+ (13782, [(r'\text{Minimum cut} &= 30 + 24 + 54 + 30 + 20 + 40 \\ &= 198', r'\text{Minimum cut} &= BE + BF + DF + GF \\ &= 30 + 54 + 60 + 54 \\ &= 198')], [],
+  r'the cut line added path flows ($30+24+54+30+20+40$); the minimum cut drawn is $BE+BF+DF+GF=30+54+60+54=198$ (answer unchanged)', None),
+ # St George Girls 2024 Q24: 10 pi + 16 is 47.4159...
+ (13859, [(r'&= 47.41519265\ldots \\ &\approx 47.415 \text{ cm}', r'&= 47.41592653\ldots \\ &\approx 47.416 \text{ cm}')], [], r'$10\pi+16$ was written $47.41519265\ldots\approx47.415$; it is $47.41592653\ldots\approx47.416$ cm', None),
+ # St George Girls 2024 Q33: digits
+ (13880, [('2926.209406', '2926.209906')], [], r'$2900(1.0006)^{15}$ was written $2926.209406\ldots$; it is $2926.209906\ldots$ ($\$2926.21$ unchanged)', None),
+ # Sydney Grammar 2024 Q33(b): 3.5776 comes from the unrounded angle
+ (13924, [(r'\angle R &= 180^\circ-57.4^\circ-119^\circ \\ &= 3.5776^\circ', r'\angle R &= 180^\circ-57.4223\ldots^\circ-119^\circ \\ &= 3.5776\ldots^\circ')], [],
+  r'the line $180^\circ-57.4^\circ-119^\circ=3.5776^\circ$ is $3.6^\circ$ as written; $3.5776^\circ$ comes from the unrounded $57.4223\ldots^\circ$ (answer unchanged)', None),
+ # Sydney Grammar 2024 Q36(b): 30 2/3 is 30.7 to 1 d.p.
+ (13932, [(r'(\approx 30.6\text{ cm})', r'(\approx 30.7\text{ cm})')], [], r'$30\tfrac23$ was given as $\approx30.6$; it is $30.666\ldots\approx30.7$ cm (the paper\'s $30.6$ is $30.\dot6$)', None),
+]
+for sid, lat, crit, note, extra in C35:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+db.commit(); print('done C35 (s17)')
+
+# s17 (30 Nov, batch_check blockers before the s17 publish): 2024 Riverview AT4 Q31(c) prints its own probability table (figure 6011_q31_2,
+# just above the question) but says "the probability table provided on the previous page", which is wrong in any exam built from the bank
+_r = db.execute("select p.id from parts p join question_keys k on k.question_id=p.question_id where k.key='2024-Riverview-AT4-STD-Q31' and p.latex like '%probability table provided on the previous page%'").fetchone()
+if _r: db.execute("update parts set latex=replace(latex, 'using the probability table provided on the previous page', 'using the probability table above') where id=?", _r)
+# 2024 Sydney Grammar AT4 Q23 table 6045_q23_t1: the corner cell's words were outside \text{} (render italic)
+db.execute(r"update data_tables set rows_json=replace(rows_json, '\\diag{Period}{Rate}', '\\diag{\\text{Period}}{\\text{Rate}}') where id='6045_q23_t1'")
+db.commit(); print('done s17 blocker fixes')

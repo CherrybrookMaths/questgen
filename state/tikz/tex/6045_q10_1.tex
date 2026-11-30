@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (35,496)--(575,496);
+\draw[->] (35,496)--(35,48);
+\draw[line width=0.9pt,->] plot[domain=0:360,smooth,samples=90] ({35+\x},{496-356*(\x/360)^2});
+\node at (596,496) {$x$}; \node at (35,22) {$y$};
+\end{tikzpicture}
+\end{document}

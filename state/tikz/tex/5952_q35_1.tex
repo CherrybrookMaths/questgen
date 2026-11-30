@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (15,25)--(150,225)--(318,225)--cycle;
+% 23 37' arc
+\draw[->] plot[domain=33.4:55,samples=20,smooth] ({15+54*cos(\x)},{25+54*sin(\x)});
+\draw (56,57)--(68,49);
+\node[anchor=west,font=\small] at (66,43) {$23^\circ 37'$};
+% theta arc
+\draw[->] plot[domain=236:359,samples=40,smooth] ({150+40*cos(\x)},{225+40*sin(\x)});
+\node[font=\small] at (160,207) {$\theta$};
+\node[font=\small] at (230,110) {54.1 cm};
+\node[font=\small] at (238,244) {25 cm};
+\end{tikzpicture}
+\end{document}

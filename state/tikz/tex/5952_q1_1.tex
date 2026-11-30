@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0654cm,y=0.03556cm,font=\scriptsize]
+  % grid
+  \foreach \x in {10,20,...,80} \draw[black!35,line width=0.4pt] (\x,0) -- (\x,110);
+  \foreach \y in {20,40,...,100} \draw[black!35,line width=0.4pt] (0,\y) -- (80,\y);
+  % minor ticks
+  \foreach \x in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58,62,64,66,68,72,74,76,78} \draw[line width=0.4pt] (\x,0) -- (\x,2.5);
+  \foreach \y in {4,8,12,16,24,28,32,36,44,48,52,56,64,68,72,76,84,88,92,96,104,108} \draw[line width=0.4pt] (0,\y) -- (0.7,\y);
+  % axes
+  \draw (0,0) -- (80,0);
+  \draw (0,0) -- (0,110);
+  \foreach \x in {0,10,...,80} {\draw (\x,0) -- (\x,-3); \pgfmathtruncatemacro\l{100+\x}\node[below,inner sep=2pt] at (\x,-3) {\l};}
+  \foreach \y in {0,20,...,100} {\draw (0,\y) -- (-1,\y); \node[left,inner sep=2pt] at (-1.5,\y) {\y};}
+  \node[align=center] at (-18.4,40.4) {Lung Space\\(in mL)};
+  \node at (39.8,-19.3) {Height (in cm)};
+  \foreach \x/\y in {110/42,118/30,125/39,130/40,131/50,139/78,140/66,150/58,151/59,154/75,155/77,158/80,165/85,170/100,175/90}
+    \fill ({\x-100},\y) circle (1.5pt);
+\end{tikzpicture}
+\end{document}

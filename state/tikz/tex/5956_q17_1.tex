@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (55,216); \coordinate (B) at (258,158); \coordinate (D) at (472,63);
+  \coordinate (C) at (550,280); \coordinate (F) at (153,416); \coordinate (E) at (376,428);
+  \draw (A)--(B)--(C) (D)--(C) (C)--(F)--(E)--(C) (A)--(E);
+  \draw plot[smooth, samples=60, domain=56.6:163.7] ({320+276*cos(\x)},{296-279*sin(\x)});
+  \foreach \n in {A,B,C,D,E,F} \fill (\n) circle (10);
+  \node[font=\large] at (25,222) {$A$};
+  \node[font=\large] at (262,126) {$B$};
+  \node[font=\large] at (502,48) {$D$};
+  \node[font=\large] at (582,285) {$C$};
+  \node[font=\large] at (138,448) {$F$};
+  \node[font=\large] at (400,462) {$E$};
+\end{tikzpicture}
+\end{document}

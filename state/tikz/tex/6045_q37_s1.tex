@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{{253+((#1)-11)*275.3}}
+  \foreach \i in {2,...,9,11,...,19,21,...,29,31,...,39,41,...,44}{
+    \draw[black!12, line width=0.4pt] (\X{10+\i/10},12) -- (\X{10+\i/10},439);
+    \draw[line width=0.4pt] (\X{10+\i/10},435) -- (\X{10+\i/10},443);}
+  \foreach \v in {11,12,13,14}{
+    \draw[black!25, line width=0.4pt] (\X{\v},12) -- (\X{\v},439);
+    \draw[line width=0.4pt] (\X{\v},435) -- (\X{\v},443);
+    \node at (\X{\v},470) {$\v$};}
+  \draw[->] (5,439) -- (1218,439);
+  \node at (612,517) {time (seconds)};
+  \node at (88,121) {Team A};
+  \node at (88,335) {Team B};
+  \begin{scope}[line width=0.9pt]
+    % Team A
+    \filldraw[fill=black!15] (\X{11.8},66) rectangle (\X{12.5},172);
+    \draw (\X{12.2},66) -- (\X{12.2},172);
+    \draw (\X{11.4},119) -- (\X{11.8},119) (\X{12.5},119) -- (\X{14},119);
+    % Team B: 11.2, 12, 12.5, 13, 13.5
+    \draw (\X{12},290) rectangle (\X{13},380);
+    \draw (\X{12.5},290) -- (\X{12.5},380);
+    \draw (\X{11.2},335) -- (\X{12},335) (\X{13},335) -- (\X{13.5},335);
+  \end{scope}
+  \node[pt] at (\X{11.4},119) {};
+  \node[pt] at (\X{14},119) {};
+  \node[pt] at (\X{11.2},335) {};
+  \node[pt] at (\X{13.5},335) {};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid
+\foreach \i in {1,...,80} \draw[black!30,line width=0.3pt] ({130+11.5875*\i},1102) -- ({130+11.5875*\i},74);
+\foreach \j in {1,...,120} \draw[black!30,line width=0.3pt] (130,{1102-8.567*\j}) -- (1057,{1102-8.567*\j});
+% axes
+\draw[->] (130,1102) -- (1082,1102);
+\draw[->] (130,1102) -- (130,46);
+\foreach \i in {1,...,40} \draw (130+23.175*\i,1098) -- (130+23.175*\i,1106);
+\foreach \j in {1,...,60} \draw (126,1102-17.134*\j) -- (134,1102-17.134*\j);
+\foreach \i in {5,10,...,40} \node[anchor=north] at (130+23.175*\i,1112) {\i};
+\foreach \j/\t in {1/100,2/200,3/300,4/400,5/500,6/600,7/700,8/800,9/900,10/1\,000,11/1\,100,12/1\,200}
+  \node[anchor=east] at (122,1102-85.67*\j) {\t};
+\node[font=\large] at (130,22) {$C/I$};
+\node[font=\large,anchor=west] at (1084,1102) {$N$};
+\node at (603,1167) {Number of Units Sold};
+\node[rotate=90] at (25,585) {Cost/Income};
+% graph
+\draw[line width=0.9pt,->] (130,1102) -- (1080.2,48.3);
+\node[font=\large,rotate=48] at (572,560) {$I=30N$};
+\end{tikzpicture}
+\end{document}

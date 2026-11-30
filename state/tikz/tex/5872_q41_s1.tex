@@ -1,9 +1,9 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
 \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},mid/.default=0.55}
-\newcommand\est[4]{\node[draw,inner sep=2.5pt,font=\small,anchor=east] (l) at (#1,#2) {#3};\node[draw,inner sep=2.5pt,font=\small,anchor=west] at (#1,#2) {#4};}
+\newcommand\est[4]{\node[draw,inner sep=2.5pt,anchor=east] at (#1,#2) {#3};\node[draw,inner sep=2.5pt,anchor=west] at (#1,#2) {#4};}
 \coordinate (S) at (22,192); \coordinate (P) at (128,192); \coordinate (Q) at (135,93);
 \coordinate (R) at (265,30); \coordinate (T) at (373,192); \coordinate (U) at (90,298);
 \draw[mid=0.55] (S) -- (P);
@@ -15,17 +15,17 @@
 \draw[mid=0.55] (U) -- (P);
 \draw[mid=0.5] (U) -- (T);
 \foreach \p in {S,P,Q,R,T,U} \fill (\p) circle (2);
-\node[font=\small] at (22,212) {Start};
-\node[font=\small] at (378,212) {Finish};
-\node[font=\small] at (78,172) {$A$, 6}; \node[font=\small] at (300,172) {$E$, ?};
-\node[font=\small] at (162,145) {$D$, 3}; \node[font=\small] at (178,48) {$G$, 4};
-\node[font=\small] at (340,100) {$H$, 6}; \node[font=\small] at (36,262) {$B$, 3};
-\node[font=\small] at (143,240) {$C$, 5}; \node[font=\small] at (238,268) {$F$, 8};
+\node[anchor=east] at (16,192) {Start};
+\node[anchor=north west] at (378,200) {Finish};
+\node at (78,172) {$A$, 6}; \node at (300,172) {$E$, ?};
+\node at (162,145) {$D$, 3}; \node at (178,48) {$G$, 4};
+\node at (340,100) {$H$, 6}; \node at (36,262) {$B$, 3};
+\node at (140,250) {$C$, 5}; \node at (238,268) {$F$, 8};
 \est{28}{168}{0}{0}
-\est{110}{93}{11}{11}
+\est{88}{80}{11}{11}
 \est{318}{22}{15}{15}
 \est{410}{168}{21}{21}
-\est{160}{212}{8}{8}
+\est{160}{214}{8}{8}
 \est{100}{326}{3}{3}
 \end{tikzpicture}
 \end{document}

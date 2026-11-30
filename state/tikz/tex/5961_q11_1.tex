@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[opacity=0.3,transparency group]
+\path[shade hatch reverse] (10,92)--(650,92)--(650,250) .. controls (500,245) and (400,240) .. (330,222) .. controls (260,203) and (220,198) .. (150,197) -- (10,197)--cycle;
+\path[shade hatch reverse] (650,92)--(810,10)--(810,168)--(650,250)--cycle;
+\end{scope}
+\draw (10,197)--(10,92)--(650,92)--(650,250);
+\draw (650,250) .. controls (500,245) and (400,240) .. (330,222) .. controls (260,203) and (220,198) .. (150,197) -- (10,197);
+\draw[aux] (330,92)--(330,222);
+\draw (10,92)--(170,10)--(810,10)--(650,92);
+\draw[aux] (810,10)--(810,168)--(650,250);
+\draw[aux,black!50] (10,197)--(10,300) (330,222)--(330,300) (650,250)--(650,300);
+\draw[<->] (10,303)--(330,303);
+\draw[<->] (330,303)--(650,303);
+\node[font=\small,anchor=south] at (170,299){$25$ m};
+\node[font=\small,anchor=south] at (490,299){$25$ m};
+\node[font=\small,rotate=27,anchor=south] at (84,46){$25$ m};
+\node[font=\small,anchor=west] at (16,135){\halo{$0.9$ m}};
+\node[font=\small,anchor=west] at (334,155){\halo{$1.5$ m}};
+\node[font=\small,anchor=west] at (658,172){\halo{$2.5$ m}};
+\end{tikzpicture}
+\end{document}

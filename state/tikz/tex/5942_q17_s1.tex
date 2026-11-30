@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.004436cm,y=0.01524cm,font=\fontsize{9}{11}\selectfont]
+\draw[black!30,line width=0.4pt] (0,0) grid[xstep=100,ystep=25] (1600,300);
+\draw[->] (0,0) -- (1652,0);
+\draw[->] (0,0) -- (0,315);
+\foreach \x in {200,400,...,1600} \node[anchor=north] at (\x,-12) {\x};
+\foreach \y in {50,100,...,300} \node[anchor=east] at (-30,\y) {\y};
+\foreach \a/\b in {185/110,395/125,495/160,595/135,722/178,940/170,1090/222,1265/200,1495/251}
+  \node[pt,inner sep=1.3pt] at (\a,\b) {};
+\draw[line width=0.9pt] (150,102) -- (1530,255.0);
+\draw[aux] (0,174.07) -- (800,174.07) -- (800,0);
+\node[rotate=90] at (-245,162) {Cost of a Plane Ticket (\$)};
+\node at (827,-58) {Distance (km)};
+\end{tikzpicture}
+\end{document}

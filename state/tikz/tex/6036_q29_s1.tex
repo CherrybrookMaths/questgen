@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\OX{97}\def\OY{780}\def\SX{50.2}\def\SY{14.16}
+% grid
+\foreach \i in {1,...,15}{\pgfmathsetmacro\X{\OX+\SX*\i}\draw[black!35,line width=0.4pt] (\X,\OY) -- (\X,{\OY-50*\SY});}
+\foreach \j in {1,...,50}{\pgfmathsetmacro\Y{\OY-\SY*\j}\draw[black!35,line width=0.4pt] (\OX,\Y) -- ({\OX+15*\SX},\Y);}
+% axes
+\draw[->] (\OX,\OY) -- (872,\OY) node[right,font=\large] {$P$};
+\draw[->] (\OX,\OY) -- (\OX,56) node[above,font=\large] {$R$};
+\foreach \i in {1,...,15}{\pgfmathsetmacro\X{\OX+\SX*\i}\draw (\X,\OY) -- (\X,\OY+7) node[below,font=\footnotesize,inner sep=2pt] {$\i$};}
+\foreach \j in {1,...,50}{\pgfmathsetmacro\Y{\OY-\SY*\j}\draw (\OX,\Y) -- (\OX-4,\Y);}
+\foreach \j in {5,10,...,50}{\pgfmathsetmacro\Y{\OY-\SY*\j}\draw (\OX,\Y) -- (\OX-8,\Y) node[left,font=\footnotesize,inner sep=2pt] {$\j$};}
+\node[rotate=90,font=\small] at (30,415) {Revenue};
+\node[font=\small] at (480,842) {Price per cup};
+% curve
+\draw[line width=0.9pt] plot[smooth,domain=0:14,samples=90] ({\OX+\SX*\x},{\OY-\SY*(14*\x-\x*\x)});
+\node[rotate=71] at (163,425) {$R=14P-P^2$};
+% points
+\foreach \p/\r in {0/0,5/45,6/48,7/49,8/48,9/45,10/40,11/33,12/24,13/13,14/0}{\node[pt] at ({\OX+\SX*\p},{\OY-\SY*\r}) {};}
+\node[font=\large] at (575,36) {$(7,49)$ max $R$};
+\draw[->] (484,56) -- ({\OX+\SX*7+6},{\OY-\SY*49-6});
+\node[font=\large,anchor=north east,inner sep=1pt] at (90,786) {$(0,0)$};
+\node[font=\large,anchor=south west,inner sep=1pt] at (807,757) {\halo{$(14,0)$}};
+% table of values
+\draw (858,42) rectangle (1366,182);
+\draw (858,112) -- (1366,112);
+\foreach \x in {910,986,1062,1138,1214,1290}{\draw (\x,42) -- (\x,182);}
+\node[font=\large] at (884,77) {$P$};
+\node[font=\large] at (884,147) {$R$};
+\foreach \p/\r [count=\k] in {5/45,6/48,7/49,8/48,9/45,14/0}{
+  \pgfmathsetmacro\X{910+76*\k-38}
+  \node[font=\large] at (\X,77) {$\p$};
+  \node[font=\large] at (\X,147) {$\r$};}
+\foreach \t [count=\k] in {{(10,40)},{(11,33)},{(12,24)},{(13,13)}}{
+  \node[font=\large] at (1022,{195+60*\k}) {$\t$};}
+\end{tikzpicture}
+\end{document}

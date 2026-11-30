@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{22+(#1-160)*12.35}
+\draw (22,125)--(1010,125);
+\foreach \v in {162,164,...,238}{\draw ({\X{\v}},119)--({\X{\v}},131);}
+\foreach \v in {160,170,...,240}{\draw ({\X{\v}},115)--({\X{\v}},135); \node at ({\X{\v}},160) {\v};}
+\node at (516,222) {Electricity Amount (\$)};
+\begin{scope}[line width=0.9pt]
+\draw ({\X{163}},60)--({\X{174}},60) ({\X{199}},60)--({\X{234}},60);
+\draw ({\X{174}},18) rectangle ({\X{199}},101);
+\draw ({\X{186}},18)--({\X{186}},101);
+\end{scope}
+\fill ({\X{163}},60) circle (5) ({\X{234}},60) circle (5);
+\end{tikzpicture}
+\end{document}

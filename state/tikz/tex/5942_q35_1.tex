@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (12,50) -- (640,50);
+\draw (80,50) -- (80,183) -- (573,183) -- (573,50);
+\draw (245,50) -- (245,183); \draw (409,50) -- (409,183);
+\node[font=\large] at (313,22) {Wall};
+\foreach \x in {62,229,392,553} \node[font=\large] at (\x,118) {$x$};
+\draw (80,205) -- (80,221); \draw (573,205) -- (573,221);
+\draw[aux] (80,213) -- (262,213); \draw[aux] (380,213) -- (573,213);
+\node at (321,216) {$30-4x$};
+\end{tikzpicture}
+\end{document}

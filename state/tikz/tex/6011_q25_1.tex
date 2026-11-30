@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{282}\def\oy{502}\def\sx{28.93}\def\sy{3.41}
+% grid
+\foreach \i in {1,...,35}{\draw[black!20,line width=0.3pt] ({\ox+\sx*\i},\oy)--({\ox+\sx*\i},{\oy-\sy*120});}
+\foreach \j in {1,...,24}{\draw[black!20,line width=0.3pt] (\ox,{\oy-\sy*5*\j})--({\ox+\sx*35},{\oy-\sy*5*\j});}
+\foreach \i in {5,10,...,35}{\draw[black!40,line width=0.4pt] ({\ox+\sx*\i},\oy)--({\ox+\sx*\i},{\oy-\sy*120});}
+\foreach \j in {20,40,...,120}{\draw[black!40,line width=0.4pt] (\ox,{\oy-\sy*\j})--({\ox+\sx*35},{\oy-\sy*\j});}
+% axes and ticks
+\draw[->] (\ox,\oy)--(1368,\oy);
+\draw[->] (\ox,\oy)--(\ox,66);
+\foreach \i in {1,...,35}{\draw ({\ox+\sx*\i},{\oy-4})--({\ox+\sx*\i},{\oy+4});}
+\foreach \j in {1,...,24}{\draw ({\ox-4},{\oy-\sy*5*\j})--({\ox+4},{\oy-\sy*5*\j});}
+\draw (\ox,\oy) circle[radius=0.1cm];
+% curve
+\draw[line width=0.9pt,->] plot[domain=0:37,samples=90,smooth] ({\ox+\sx*\x},{\oy-\sy*100*exp(\x*ln(0.94))});
+% labels
+\foreach \v in {5,10,...,35}{\node[font=\scriptsize] at ({\ox+\sx*\v},533) {\v};}
+\foreach \v in {20,40,...,120}{\node[font=\scriptsize,anchor=east] at (268,{\oy-\sy*\v}) {\v};}
+\node[font=\scriptsize] at (272,44) {$A$};
+\node[font=\scriptsize] at (1382,\oy) {$t$};
+\node[font=\small,align=center] at (133,280) {Level of\\[3pt]radioactivity\\[3pt]($A$)};
+\node[font=\small] at (828,592) {Time in years ($t$)};
+\end{tikzpicture}
+\end{document}

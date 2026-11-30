@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}, mid/.default=0.5]
+\coordinate (N0) at (63,167); \coordinate (N1) at (152,167); \coordinate (N2) at (260,167);
+\coordinate (N3) at (519,167); \coordinate (N4) at (650,167); \coordinate (N5) at (784,167);
+\coordinate (N6) at (404,330); \coordinate (N7) at (626,328);
+\draw[mid] (N0) -- (N1); \draw[mid] (N1) -- (N2);
+\draw (N2) .. controls (285,70) and (490,58) .. (N3);
+\draw[mid] (N2) -- (N3); \draw[mid] (N3) -- (N4); \draw[mid] (N4) -- (N5);
+\draw[mid] (N2) -- (N6); \draw[mid] (N6) -- (N7); \draw[mid] (N7) -- (N5);
+\foreach \p in {N0,N1,N2,N3,N4,N5,N6,N7} \fill (\p) circle (2.4);
+\foreach \x/\y/\e/\l in {16/190/0/0,108/70/20/20,238/32/25/25,474/185/205/205,612/94/215/215,764/102/275/275,358/346/45/105,580/346/165/225}
+  {\draw (\x,\y) rectangle (\x+92,\y+48); \draw (\x+46,\y) -- (\x+46,\y+48);
+   \node at (\x+23,\y+24) {\e}; \node at (\x+69,\y+24) {\l};}
+\draw[->] (285,84) -- (262,162);
+\node at (104,146) {$A,20$}; \node at (202,146) {$B,5$};
+\node at (387,108) {$C,180$}; \node at (390,149) {$F,50$};
+\node at (585,149) {$D,10$}; \node at (714,187) {$E,60$};
+\node at (362,240) {$G,20$}; \node at (523,311) {$H,120$}; \node at (731,259) {$I,50$};
+\end{tikzpicture}
+\end{document}

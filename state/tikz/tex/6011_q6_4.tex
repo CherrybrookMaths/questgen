@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\u{19.13}\def\o{15}
+  \draw[->] (\o,127) -- (482,127);
+  \draw (\o,117) -- (\o,136);
+  \foreach \k in {1,...,22} { \draw ({\o+\u*\k},127) -- ({\o+\u*\k},133); }
+  \foreach \k in {5,10,15,20} { \node[font=\large] at ({\o+\u*\k},160) {$\k$}; }
+  \begin{scope}[line width=0.9pt]
+    \draw ({\o+\u*10},28) rectangle ({\o+\u*18},93);
+    \draw ({\o+\u*16},28) -- ({\o+\u*16},93);
+    \draw ({\o+\u*5},60) -- ({\o+\u*10},60);
+    \draw ({\o+\u*18},60) -- ({\o+\u*20},60);
+    \draw ({\o+\u*5},40) -- ({\o+\u*5},80);
+    \draw ({\o+\u*20},40) -- ({\o+\u*20},80);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

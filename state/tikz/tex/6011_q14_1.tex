@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (528,52); \coordinate (B) at (708,140); \coordinate (C) at (565,132);
+\coordinate (I) at (275,143); \coordinate (H) at (470,252); \coordinate (G) at (298,258);
+\coordinate (F) at (70,296); \coordinate (E) at (256,436); \coordinate (D) at (512,436);
+\draw (I)--(A) (A)--(B) (A)--(C) (C)--(B) (I)--(H) (C)--(H) (I)--(G) (G)--(H) (I)--(F)
+      (F)--(E) (G)--(E) (E)--(H) (H)--(D) (E)--(D) (B)--(D);
+\foreach \p in {A,B,C,H,G,F,E,D} \fill (\p) circle (1.2pt);
+\fill (I) circle (2.9pt);
+\node at (527,24) {$A$}; \node at (735,140) {$B$}; \node at (538,132) {$C$};
+\node at (262,106) {$I$}; \node at (464,222) {$H$}; \node at (270,260) {$G$};
+\node at (44,296) {$F$}; \node at (256,468) {$E$}; \node at (512,468) {$D$};
+\node at (393,62) {21}; \node at (640,72) {23}; \node at (521,97) {6};
+\node at (628,166) {11}; \node at (393,176) {11}; \node at (155,203) {18};
+\node at (265,207) {9}; \node at (365,232) {10}; \node at (540,210) {18};
+\node at (248,340) {12}; \node at (330,340) {8}; \node at (518,328) {15};
+\node at (628,322) {31}; \node at (385,462) {19}; \node[font=\Large] at (140,390) {$x$};
+\end{tikzpicture}
+\end{document}

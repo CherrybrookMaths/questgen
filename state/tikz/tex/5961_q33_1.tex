@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{10.5}{12.5}\selectfont]
+  % beam
+  \draw[shade] (100,74) rectangle (868,120);
+  \draw (180,74) -- (180,175);
+  \draw (710,74) -- (710,175);
+  % pivot
+  \draw[fill=black] (452,151) -- (500,151) -- (476,104) -- cycle;
+  \draw[->] (476,268) -- (476,158);
+  \node[anchor=base] at (476,306) {Pivot};
+  % weights
+  \foreach \c in {180,710}{
+    \draw[fill=black!10] ({\c-61},193) -- ({\c-61},235) arc[start angle=180,end angle=360,x radius=61,y radius=8] -- ({\c+61},193);
+    \draw[fill=black!10] (\c,193) ellipse[x radius=61,y radius=8];
+    \draw[fill=black!30] ({\c-12},178) rectangle ({\c+12},190);
+  }
+  \node[anchor=base] at (180,282) {\textbf{?}};
+  \node[anchor=base] at (712,276) {\textbf{5 kg}};
+  % dimensions
+  \draw[<->] (180,63) -- (478,63);
+  \draw[<->] (486,63) -- (710,63);
+  \node[anchor=base] at (330,45) {2.25 m};
+  \node[anchor=base] at (598,45) {1.5 m};
+  \node[anchor=west,align=left] at (928,172) {DIAGRAM NOT\\TO SCALE};
+\end{tikzpicture}
+\end{document}

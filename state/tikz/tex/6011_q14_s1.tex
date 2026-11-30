@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (508,62); \coordinate (B) at (692,150); \coordinate (C) at (545,143);
+\coordinate (I) at (258,150); \coordinate (H) at (452,262); \coordinate (G) at (283,268);
+\coordinate (F) at (53,303); \coordinate (E) at (238,443); \coordinate (D) at (493,443);
+% minimum spanning tree highlighted (grey band in place of the green highlighter)
+\draw[black!28, line width=4.5pt, line cap=round, line join=round]
+  (I)--(G)--(H)--(E)--(F) (H)--(C)--(A) (C)--(B) (H)--(D);
+\draw (I)--(A) (A)--(B) (A)--(C) (C)--(B) (I)--(H) (C)--(H) (I)--(G) (G)--(H) (I)--(F)
+      (F)--(E) (G)--(E) (E)--(H) (H)--(D) (E)--(D) (B)--(D);
+\foreach \p in {A,B,C,H,G,F,E,D} \fill (\p) circle (1.2pt);
+\fill (I) circle (2.9pt);
+\node at (508,36) {$A$}; \node at (716,150) {$B$}; \node at (518,143) {$C$};
+\node at (244,120) {$I$}; \node at (446,234) {$H$}; \node at (255,268) {$G$};
+\node at (28,303) {$F$}; \node at (238,474) {$E$}; \node at (493,474) {$D$};
+\node at (375,72) {21}; \node at (622,82) {23}; \node at (499,102) {6};
+\node at (607,174) {11}; \node at (372,186) {11}; \node at (135,210) {18};
+\node at (247,214) {9}; \node at (346,240) {10}; \node at (522,218) {18};
+\node at (230,350) {12}; \node at (313,350) {8}; \node at (497,338) {15};
+\node at (608,330) {31}; \node at (368,468) {19}; \node[font=\Large] at (122,400) {$x$};
+\end{tikzpicture}
+\end{document}

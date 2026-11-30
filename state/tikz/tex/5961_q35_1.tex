@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (130,60); \coordinate (B) at (722,183); \coordinate (C) at (563,480);
+\coordinate (D) at (130,510); \coordinate (O) at (322,268);
+\path[shade hatch reverse] (A)--(B)--(C)--(O)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw[aux] (O)--(A) (O)--(B) (O)--(C) (O)--(D);
+\foreach \p in {A,B,C,D,O} \fill (\p) circle (1.3pt);
+\node at (152,22) {$A$ 300\textdegree};
+\node at (787,190) {$B$\ \ 078\textdegree};
+\node at (608,496) {$C$ 155\textdegree};
+\node at (152,528) {$D$ 240\textdegree};
+\node at (315,308) {$O$};
+\node at (52,265) {1.5 km};
+\node at (318,522) {2.2 km};
+\node at (685,352) {2.5 km};
+\node[rotate=-47.3] at (262,168) {\halo{1.4 km}};
+\node[rotate=12] at (522,249) {\halo{2.2 km}};
+\node[rotate=51.6] at (220,357) {\halo{1.5 km}};
+\node[rotate=-41.3] at (420,384) {1.7 km};
+\node at (400,182) {\halo{1.0 km$^2$}};
+\node at (198,240) {\halo{4.4 km$^2$}};
+\node at (535,318) {\halo{1.8 km$^2$}};
+\node at (1110,185) {NOT TO};
+\node at (1110,228) {SCALE};
+\end{tikzpicture}
+\end{document}

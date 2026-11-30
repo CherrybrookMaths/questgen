@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{67}\def\oy{572}\def\sx{117.4}\def\sy{8.033}
+\foreach \i in {1,...,16} \draw[black!35, line width=0.4pt] ({\ox+\sx*\i/2},\oy) -- ({\ox+\sx*\i/2},{\oy-60*\sy});
+\foreach \j in {1,...,12} \draw[black!35, line width=0.4pt] (\ox,{\oy-5*\j*\sy}) -- ({\ox+8*\sx},{\oy-5*\j*\sy});
+\draw[->] (\ox,\oy) -- (1042,\oy);
+\draw[->] (\ox,\oy) -- (\ox,55);
+\foreach \i in {1,...,16} \draw ({\ox+\sx*\i/2},\oy) -- ({\ox+\sx*\i/2},{\oy+7});
+\foreach \i in {1,...,8} \node[font=\large] at ({\ox+\sx*\i},605) {\i};
+\foreach \j in {5,10,...,60} \node[font=\large,anchor=east] at (56,{\oy-\j*\sy}) {\j};
+\node[font=\large] at (\ox,24) {$A$};
+\node[font=\large] at (1057,572) {$x$};
+\draw[line width=0.9pt] plot[domain=0:7.5, samples=90, smooth] ({\ox+\sx*\x},{\oy-\sy*(30*\x-4*\x*\x)});
+\end{tikzpicture}
+\end{document}

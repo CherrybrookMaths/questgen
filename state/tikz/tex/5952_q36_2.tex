@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{68+3.02*(#1)}
+\def\Y#1{467-11.03*(#1)}% #1 in thousands
+% minor grid
+\foreach \u in {-20,-10,10,20,30,40,60,70,80,90,110,120,130,140,160,170,180,190,210,220,230,240,260}
+  \draw[black!15,line width=0.4pt] ({\X{\u}},5)--({\X{\u}},508);
+\foreach \v in {5,10,15,25,30,35}
+  \draw[black!15,line width=0.4pt] (0,{\Y{\v}})--(875,{\Y{\v}});
+% major grid
+\foreach \u in {50,100,150,200,250}
+  \draw[black!45,line width=0.4pt] ({\X{\u}},5)--({\X{\u}},508);
+\foreach \v in {20,40}
+  \draw[black!45,line width=0.4pt] (0,{\Y{\v}})--(875,{\Y{\v}});
+% axes
+\draw (0,467)--(875,467); \draw (68,5)--(68,508);
+% curve A = 500x - 2x^2 (in thousands)
+\draw[line width=0.9pt] plot[domain=0:250,samples=90,smooth] ({\X{\x}},{\Y{0.5*\x-0.002*\x*\x}});
+\foreach \u/\v in {0/0,125/31.25,250/0} \fill[black!45] ({\X{\u}},{\Y{\v}}) circle (5.5);
+% labels
+\node[font=\footnotesize,anchor=north east] at (62,474) {0};
+\foreach \u in {50,100,150,200,250} \node[font=\footnotesize,anchor=north] at ({\X{\u}},476) {\u};
+\node[font=\footnotesize,anchor=east] at (64,{\Y{20}}) {20000};
+\node[font=\footnotesize,anchor=east] at (64,{\Y{40}}) {40000};
+\end{tikzpicture}
+\end{document}

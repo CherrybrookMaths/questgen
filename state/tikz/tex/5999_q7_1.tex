@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (40,298); \coordinate (O) at (353,298); \coordinate (C) at (623,298);
+  \coordinate (B) at (437,42);
+  \draw (A)--(C); \draw (A)--(B)--(O);
+  \draw (C) arc[start angle=0, end angle={-atan2(256,84)}, radius=270];
+  % equal-length ticks
+  \draw ($(O)!0.5!(B)+(-9,-3)$)--($(O)!0.5!(B)+(9,3)$);
+  \draw (488,289)--(488,307);
+  \node at (440,22) {$B$}; \node at (18,322) {$A$}; \node at (352,324) {$O$}; \node at (640,322) {$C$};
+  \node at (200,148) {$9.5$}; \node at (192,322) {$6$}; \node at (488,324) {$4.5$};
+  \node at (326,274) {$107^\circ$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (85,318); \coordinate (F) at (450,318); \coordinate (G) at (607,207);
+  \coordinate (H) at (242,207); \coordinate (C) at (346,262.5); \coordinate (B) at (267.5,318);
+  \coordinate (E) at (528.5,262.5); \coordinate (D) at (346,40);
+  \path[shade hatch] (D) -- (F) -- (G) -- cycle;
+  \draw[aux] (A) -- (H) -- (G); \draw[aux] (D) -- (H);
+  \draw[aux] (D) -- (C); \draw[aux] (D) -- (B); \draw[aux] (B) -- (C) -- (E); \draw[aux] (D) -- (E);
+  \draw (A) -- (F) -- (G) -- (D) -- cycle; \draw (D) -- (F);
+  % right angles
+  \draw[aux,line width=0.5pt] ($(B)+(-18,0)$) -- ($(B)+(-18,0)+(11.5,-8.1)$) -- ($(B)+(11.5,-8.1)$);
+  \draw[aux,line width=0.5pt] ($(C)+(0,-18)$) -- ($(C)+(0,-18)+(-11.5,8.1)$) -- ($(C)+(-11.5,8.1)$);
+  \draw[aux,line width=0.5pt] ($(E)!14pt!(D)$) -- ($(E)!14pt!(D)+(E)!14pt!(G)-(E)$) -- ($(E)!14pt!(G)$);
+  \foreach \p in {A,F,G,C,B,E,D} \fill (\p) circle (2.5);
+  \node[font=\small] at (364,22) {$D$};
+  \node[font=\small] at (50,322) {$A$};
+  \node[font=\small] at (283,340) {$B$};
+  \node[font=\small] at (366,281) {$C$};
+  \node[font=\small] at (541,274) {$E$};
+  \node[font=\small] at (460,336) {$F$};
+  \node[font=\small] at (632,199) {$G$};
+  \node[font=\small,rotate=-50.7] at (484,170) {$4.7$ m};
+  \draw[aux,<->] (543,318) -- (693,212);
+  \node[font=\small,rotate=35.3] at (604,248) {$3.2$ m};
+  \draw[aux,<->] (82,384) -- (452,384);
+  \node[font=\small] at (267,369) {$7.2$ m};
+\end{tikzpicture}
+\end{document}

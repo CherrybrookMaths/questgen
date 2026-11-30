@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid
+\foreach \i in {1,...,29} {\pgfmathsetmacro\yy{535-16.667*\i}\draw[black!25,line width=0.4pt] (172,\yy)--(980,\yy);}
+\foreach \i in {1,...,11} {\pgfmathsetmacro\xx{172+67.333*\i}\draw[black!40,line width=0.4pt] (\xx,35)--(\xx,535);}
+\foreach \i in {1,...,5} {\pgfmathsetmacro\yy{535-83.333*\i}\draw[black!40,line width=0.4pt] (172,\yy)--(980,\yy);}
+\draw[black!40,line width=0.4pt] (172,35) rectangle (980,535);
+% axes
+\draw[->] (123,583)--(1005,583);
+\draw[->] (123,583)--(123,10);
+% y ticks
+\foreach \i in {0,...,30} {\pgfmathsetmacro\yy{535-16.667*\i}\draw (123,\yy)--(117,\yy);}
+\foreach \v/\t in {1/1,1.5/1.5,2/2,2.5/2.5,3/3,3.5/3.5,4/4} {\pgfmathsetmacro\yy{535-166.67*(\v-1)}\draw (123,\yy)--(111,\yy); \node[anchor=east] at (106,\yy) {\t};}
+% x ticks
+\foreach \i in {0,...,12} {\pgfmathsetmacro\xx{172+67.333*\i}\draw (\xx,583)--(\xx,577);}
+\foreach \v in {4,...,10} {\pgfmathsetmacro\xx{172+134.67*(\v-4)}\draw (\xx,577)--(\xx,589); \node at (\xx,615) {\v};}
+% points
+\foreach \a/\b in {5/3.6,5.5/3.4,5.5/3,6/2.6,7/2.5,7.5/1.5,8/2,8/1.5,8.5/2.4,9/1.5}
+  {\fill ({172+134.67*(\a-4)},{535-166.67*(\b-1)}) circle (2.2pt);}
+\node at (575,668) {Hours of sleep ($x$ hours)};
+\node[rotate=90] at (25,290) {Reaction time ($y$ seconds)};
+\end{tikzpicture}
+\end{document}

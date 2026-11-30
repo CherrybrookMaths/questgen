@@ -1,14 +1,14 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\coordinate (B) at (158,42); \coordinate (A) at (60,95); \coordinate (D) at (60,165); \coordinate (C) at (240,190);
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{9}{11}\selectfont}]
+\coordinate (B) at (157,35); \coordinate (A) at (60,95); \coordinate (D) at (60,167); \coordinate (C) at (238,183);
 \draw (A)--(B)--(C)--(D)--cycle; \draw (A)--(C);
-\draw ($(B)!11!(A)$) -- ($(B)!11!(A)+(B)!11!(C)-(B)$) -- ($(B)!11!(C)$);
-\draw ($(D)!11!(A)$) -- ($(D)!11!(A)+(D)!11!(C)-(D)$) -- ($(D)!11!(C)$);
-\node at (158,24) {$B$}; \node at (45,95) {$A$}; \node at (45,168) {$D$}; \node at (256,196) {$C$};
-\node at (82,93) {$\theta$};
-\node at (100,58) {5.7}; \node at (34,130) {3.5}; \node at (150,193) {8};
-\node[rotate=-23] at (167,128) {$8.732\ldots$};
+\draw ($(B)!0.14cm!(A)$) -- ($(B)!0.14cm!(A)+(B)!0.14cm!(C)-(B)$) -- ($(B)!0.14cm!(C)$);
+\draw ($(D)!0.14cm!(A)$) -- ($(D)!0.14cm!(A)+(D)!0.14cm!(C)-(D)$) -- ($(D)!0.14cm!(C)$);
+\node at (160,18) {$B$}; \node at (46,95) {$A$}; \node at (46,170) {$D$}; \node at (253,190) {$C$};
+\node at (87,95) {$\theta$};
+\node at (97,52) {5.7}; \node at (38,131) {3.5}; \node at (148,190) {8};
+\node[rotate=-26.3] at (156,127) {$8.732\ldots$};
 \end{tikzpicture}
 \end{document}

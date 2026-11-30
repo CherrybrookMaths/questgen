@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\normalsize,
+  fl/.style={decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}},postaction={decorate}},
+  fl/.default=0.53]
+  \coordinate (S) at (148,237); \coordinate (P1) at (290,70); \coordinate (P2) at (548,46);
+  \coordinate (P3) at (855,118); \coordinate (Q) at (338,188); \coordinate (M) at (665,212);
+  \coordinate (R) at (290,378); \coordinate (T) at (690,448); \coordinate (K) at (1065,331);
+  \foreach \a/\b in {S/P1,S/Q,S/R,P1/P2,P1/Q,P1/M,P2/P3,M/P2,Q/M,Q/R,R/M,M/P3,P3/K,M/K,M/T,R/T,T/K}
+    \draw[fl] (\a)--(\b);
+  \foreach \p in {S,P1,P2,P3,Q,M,R,T,K} \fill (\p) circle (3);
+  \draw[aux] plot[smooth,tension=0.6] coordinates {(925,143) (895,147) (865,165) (800,180) (745,173) (690,150) (610,128) (530,133) (475,152) (442,190) (430,240) (440,282) (480,316) (560,343) (615,357) (665,350) (715,344) (785,347) (818,368) (828,440)};
+  \node at (413,20) {3}; \node at (710,45) {5}; \node at (190,130) {4};
+  \node at (293,138) {3}; \node at (493,103) {6}; \node at (632,108) {3};
+  \node at (237,186) {6}; \node at (500,235) {5}; \node at (780,210) {4};
+  \node at (992,190) {3}; \node at (873,245) {8}; \node at (350,290) {3};
+  \node at (720,282) {6}; \node at (182,340) {4}; \node at (455,352) {9};
+  \node at (483,457) {7}; \node at (887,424) {7};
+  \node[anchor=east] at (136,232) {source};
+  \node[anchor=west] at (1078,331) {sink};
+  \node at (828,472) {cut};
+\end{tikzpicture}
+\end{document}

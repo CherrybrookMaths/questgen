@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\m{293}\def\s{65}\def\h{144}\def\base{158}
+\fill[shade] (30,\base) -- plot[domain=30:376,samples=90,smooth] (\x,{\base-\h*exp(-((\x-\m)/\s)^2/2)}) -- (376,\base) -- cycle;
+\draw[<->] (10,\base)--(580,\base);
+\draw[line width=0.9pt] plot[domain=30:556,samples=90,smooth] (\x,{\base-\h*exp(-((\x-\m)/\s)^2/2)});
+\draw (376,\base)--(376,{\base-\h*exp(-((376-\m)/\s)^2/2)});
+\node[font=\large] at (300,98) {90\%};
+\node[font=\large] at (375,185) {$z$ = 1.28};
+\end{tikzpicture}
+\end{document}

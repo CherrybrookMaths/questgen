@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  nd/.style={circle,fill,inner sep=0.9pt}, lb/.style={font=\footnotesize}, tm/.style={font=\footnotesize}]
+\coordinate (S) at (70,207); \coordinate (N7) at (213,207); \coordinate (N11) at (330,112);
+\coordinate (N14) at (400,277); \coordinate (N16) at (555,117); \coordinate (N19) at (695,68);
+\coordinate (N22) at (591,207); \coordinate (N26) at (637,325); \coordinate (F) at (780,207);
+\draw[mid] (S)--(N7); \draw[mid] (N7)--(N11); \draw[mid] (N7)--(N14);
+\draw[mid] (N11)--(N16); \draw[mid] (N11)--(N14); \draw[mid] (N14)--(N22);
+\draw[mid] (N14)--(N26); \draw[mid] (N16)--(N19); \draw[mid] (N16)--(N22);
+\draw[mid] (N22)--(N26); \draw[mid] (N22)--(F); \draw[mid] (N19)--(F); \draw[mid] (N26)--(F);
+\foreach \n in {S,N7,N11,N14,N16,N19,N22,N26,F} \node[nd] at (\n) {};
+\node[lb] at (140,188) {$A$, 7};
+\node[lb] at (248,145) {$B$, 4};
+\node[lb] at (285,265) {$C$, 6};
+\node[lb] at (397,180) {$D$, 3};
+\node[lb] at (440,97) {$E$, 5};
+\node[lb] at (488,222) {$F$, 8};
+\node[lb] at (510,325) {$G$, 9};
+\node[lb] at (604,80) {$H$, 3};
+\node[lb] at (598,134) {$I$, 2};
+\node[lb] at (580,272) {$J$, 4};
+\node[lb] at (762,112) {$K$, 6};
+\node[lb] at (683,190) {$L$, 9};
+\node[lb] at (740,290) {$M$, 3};
+\node[lb] at (35,190) {Start};
+\node[lb] at (825,188) {Finish};
+\node[tm] at (70,248) {$\dfrac{0}{0}$};
+\node[tm] at (212,245) {$\dfrac{7}{7}$};
+\node[tm] at (313,85) {$\dfrac{11}{11}$};
+\node[tm] at (393,310) {$\dfrac{14}{14}$};
+\node[tm] at (524,80) {$\dfrac{16}{20}$};
+\node[tm] at (690,28) {$\dfrac{19}{25}$};
+\node[tm] at (627,173) {$\dfrac{22}{22}$};
+\node[tm] at (640,360) {$\dfrac{26}{28}$};
+\node[tm] at (795,245) {$\dfrac{31}{31}$};
+\end{tikzpicture}
+\end{document}

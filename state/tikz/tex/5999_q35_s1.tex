@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (B) at (0,0); \coordinate (C) at (4.1,0); \coordinate (G) at ($(C)+(70:4.1)$); \coordinate (D) at (7.6,0);
+  \draw (B)--(D);
+  \draw (B)--(G)--(C);
+  \pic[draw,"$35^\circ$",angle radius=1.0cm,angle eccentricity=1.5]{angle=C--B--G};
+  \pic[draw,"$110^\circ$",angle radius=0.55cm,angle eccentricity=1.9]{angle=G--C--B};
+  \pic[draw,"$70^\circ$",angle radius=0.6cm,angle eccentricity=1.75]{angle=D--C--G};
+  \pic[draw,"$35^\circ$",angle radius=1.0cm,angle eccentricity=1.8]{angle=B--G--C};
+  \node[anchor=north east,inner sep=3pt] at (B) {$B$};
+  \node[anchor=north,inner sep=4pt] at (C) {$C$};
+  \node[anchor=north,inner sep=4pt] at (D) {$D$};
+  \node[anchor=south,inner sep=4pt] at (G) {$G$};
+  \node[anchor=north,inner sep=5pt] at ($(B)!0.5!(C)$) {$5.86$ m};
+  \node[anchor=south east,inner sep=3pt] at ($(B)!0.5!(G)$) {$9.6$ m};
+\end{tikzpicture}
+\end{document}

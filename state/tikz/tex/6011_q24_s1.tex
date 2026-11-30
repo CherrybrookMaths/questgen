@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor grid (0.02 kg / 0.2 kg)
+\foreach \i in {1,...,85}{\draw[black!22,line width=0.3pt] ({109+12.4*\i},35)--({109+12.4*\i},716);}
+\foreach \j in {1,...,55}{\draw[black!22,line width=0.3pt] (109,{716-12.4*\j})--(1163,{716-12.4*\j});}
+% major grid (0.1 kg / 1 kg)
+\foreach \i in {1,...,17}{\draw[black!55,line width=0.5pt] ({109+62*\i},35)--({109+62*\i},716);}
+\foreach \j in {1,...,11}{\draw[black!55,line width=0.5pt] (109,{716-62*\j})--(1163,{716-62*\j});}
+% axes
+\draw[->] (109,716)--(109,18);
+\draw[->] (109,716)--(1175,716);
+% axis breaks
+\draw (98,692)--(120,680); \draw (98,703)--(120,691);
+\draw (116,724)--(128,708); \draw (128,724)--(140,708);
+% tick labels
+\foreach \v in {2.2,2.4,2.6,2.8,3.0,3.2,3.4,3.6}{\node[font=\small] at ({109+620*(\v-2)},742) {\v};}
+\foreach \v in {51,...,60}{\node[font=\small,anchor=east] at (99,{716-62*(\v-50)}) {\v};}
+% data
+\foreach \a/\b in {2.4/53,2.5/53.8,2.6/52.2,2.7/56.2,3.0/56.6,3.2/59.8,3.4/57.4,3.5/58.2}{
+  \draw[line width=0.9pt] ({109+620*(\a-2)-6},{716-62*(\b-50)-6}) --++(12,12) ++(0,-12) --++(-12,12);}
+% axis titles
+\node[font=\small] at (630,797) {Birth Weight ($x$) in kg};
+\node[font=\small,rotate=90] at (24,355) {Weight at 21 ($y$) in kg};
+\end{tikzpicture}
+\end{document}

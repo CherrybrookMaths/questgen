@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{232}\def\oy{420}\def\sx{25.2}\def\sy{2.96}
+% grid
+\foreach \i in {1,...,35}{\draw[black!20,line width=0.3pt] ({\ox+\sx*\i},\oy)--({\ox+\sx*\i},{\oy-\sy*120});}
+\foreach \j in {1,...,24}{\draw[black!20,line width=0.3pt] (\ox,{\oy-\sy*5*\j})--({\ox+\sx*35},{\oy-\sy*5*\j});}
+\foreach \i in {5,10,...,35}{\draw[black!40,line width=0.4pt] ({\ox+\sx*\i},\oy)--({\ox+\sx*\i},{\oy-\sy*120});}
+\foreach \j in {20,40,...,120}{\draw[black!40,line width=0.4pt] (\ox,{\oy-\sy*\j})--({\ox+\sx*35},{\oy-\sy*\j});}
+% axes and ticks
+\draw[->] (\ox,\oy)--(1172,\oy);
+\draw[->] (\ox,\oy)--(\ox,36);
+\foreach \i in {1,...,35}{\draw ({\ox+\sx*\i},{\oy-4})--({\ox+\sx*\i},{\oy+4});}
+\foreach \j in {1,...,24}{\draw ({\ox-4},{\oy-\sy*5*\j})--({\ox+4},{\oy-\sy*5*\j});}
+\draw (\ox,\oy) circle[radius=0.09cm];
+% curve
+\draw[line width=0.9pt,->] plot[domain=0:37.2,samples=90,smooth] ({\ox+\sx*\x},{\oy-\sy*100*exp(\x*ln(0.94))});
+% half-life construction: A = 50 at t = ln(0.5)/ln(0.94) = 11.20
+\pgfmathsetmacro\th{ln(0.5)/ln(0.94)}
+\draw[aux] (\ox,{\oy-\sy*50})--({\ox+\sx*\th},{\oy-\sy*50})--({\ox+\sx*\th},\oy);
+% labels
+\foreach \v in {5,10,...,35}{\node[font=\tiny] at ({\ox+\sx*\v},444) {\v};}
+\foreach \v in {20,40,...,120}{\node[font=\tiny,anchor=east] at (220,{\oy-\sy*\v}) {\v};}
+\node[font=\tiny] at (232,18) {$A$};
+\node[font=\tiny] at (1183,\oy) {$t$};
+\node[font=\footnotesize,align=center] at (105,228) {Level of\\[2pt]radioactivity\\[2pt]($A$)};
+\node[font=\footnotesize] at (698,500) {Time in years ($t$)};
+\node[font=\footnotesize,anchor=base] at ({\ox+\sx*\th-50},506) {half-life $\approx 11$ years};
+\end{tikzpicture}
+\end{document}

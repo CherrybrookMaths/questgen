@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path[shade dots] (342,222) -- plot[domain=342:426,samples=30,smooth] ({\x},{234-214*exp(-0.5*((\x-342)/160)^2)}) -- (426,222) -- cycle;
+  \draw (20,222) -- (665,222);
+  \draw[domain=20:664,samples=90,smooth] plot ({\x},{234-214*exp(-0.5*((\x-342)/160)^2)});
+  \draw (342,222) -- (342,20);
+  \draw (426,222) -- (426,{234-214*exp(-0.5*(84/160)^2)});
+  \node[font=\large] at (342,248) {$0$};
+  \node[font=\large] at (426,248) {$z$};
+\end{tikzpicture}
+\end{document}

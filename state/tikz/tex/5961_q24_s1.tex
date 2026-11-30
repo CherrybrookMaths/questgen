@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (77,455); \coordinate (B) at (432,155); \coordinate (C) at (432,323); \coordinate (W) at (432,455);
+\draw (A)--(B)--(C)--cycle;
+\draw (C)--(W)--(A);
+\draw (W)++(-18,0) -- ++(0,-18) -- ++(18,0);
+\draw[->] (B)--(432,68); \node[font=\sffamily\bfseries] at (432,50) {N};
+\draw[->] (A)--(77,358); \node[font=\sffamily\bfseries] at (77,340) {N};
+\draw (432,283) arc[start angle=90, end angle=200.4, radius=0.508cm];
+\node[font=\large] at (414,308) {$\theta$};
+\draw (77,415) arc[start angle=90, end angle=40.2, radius=0.508cm];
+\node at (108,383) {$58^\circ$};
+\draw (432,215) arc[start angle=-90, end angle=-139.8, radius=0.762cm];
+\node at (402,245) {$58^\circ$};
+\node[rotate=40.2] at (232,304) {21 km};
+\node[rotate=20.4] at (275,410) {18.5};
+\foreach \n in {A,B,C} \fill (\n) circle (1.6pt);
+\node[font=\large] at (57,468) {$A$};
+\node[font=\large] at (456,138) {$B$};
+\node[font=\large] at (455,323) {$C$};
+\node[font=\large] at (456,462) {$W$};
+\node[font=\large,align=center] at (642,240) {NOT\\TO\\SCALE};
+\end{tikzpicture}
+\end{document}

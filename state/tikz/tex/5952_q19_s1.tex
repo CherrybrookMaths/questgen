@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=8cm, axis lines=left, axis line style={->},
+  xmin=0,xmax=108,ymin=0,ymax=26500, xtick={0,20,...,100}, ytick={0,5000,...,25000},
+  grid=major, grid style={black!15,line width=0.4pt},
+  xlabel={Number of shirts ($n$)}, ylabel={Amount (\$)},
+  scaled y ticks=false, yticklabel style={/pgf/number format/.cd,1000 sep={}},
+  tick label style={font=\small}, label style={font=\small}, clip=false, enlargelimits=false,
+  extra x ticks={50}, extra x tick labels={$n=50$}, extra x tick style={grid=none}]
+  \addplot[line width=0.9pt,black,domain=0:100,samples=2] {7000+80*x};
+  \addplot[line width=0.9pt,black,domain=0:100,samples=2] {220*x};
+  \draw[aux] (axis cs:50,0) -- (axis cs:50,11000) -- (axis cs:0,11000);
+  \node[pt] at (axis cs:50,11000) {};
+  \node[anchor=south west,font=\small] at (axis cs:1.5,11150) {$11000$};
+  \node[anchor=west,font=\small] at (axis cs:101,15000) {Cost, $C$};
+  \node[anchor=west,font=\small] at (axis cs:101,22000) {Revenue, $R$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

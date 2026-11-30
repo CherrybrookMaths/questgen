@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{104+(#1)*11.4}
+\def\Y#1{624-(#1)*22.04}
+\begin{scope}[black!40,line width=0.4pt]
+\foreach \v in {2,4,...,70} \draw ({\X{\v}},{\Y{0}})--({\X{\v}},{\Y{25}});
+\foreach \v in {1,...,25} \draw ({\X{0}},{\Y{\v}})--({\X{70}},{\Y{\v}});
+\end{scope}
+\draw[->] ({\X{0}},{\Y{0}})--(930,{\Y{0}});
+\draw[->] ({\X{0}},{\Y{0}})--({\X{0}},45);
+\foreach \v in {2,4,...,70} \draw ({\X{\v}},{\Y{0}-5})--({\X{\v}},{\Y{0}+5});
+\foreach \v in {1,...,25} \draw ({\X{0}-5},{\Y{\v}})--({\X{0}+5},{\Y{\v}});
+\foreach \v in {10,20,...,70} \node at ({\X{\v}},654) {\v};
+\foreach \v in {5,10,...,25} \node[anchor=east] at (88,{\Y{\v}}) {\v};
+\node at (945,{\Y{0}}) {$x$}; \node at ({\X{0}},20) {$y$};
+\node at (505,695) {Dose (grams)};
+\node[rotate=90] at (25,340) {Concentration in urine (mg per g)};
+\foreach \p/\q in {34/10,40/11,40/13,42/13,44/12,46/12,48/15,54/14,56/17,60/17} \fill ({\X{\p}},{\Y{\q}}) circle (7);
+\end{tikzpicture}
+\end{document}

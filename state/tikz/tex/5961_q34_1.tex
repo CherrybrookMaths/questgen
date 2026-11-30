@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  % axes
+  \draw[->] (142,378) -- (142,73);
+  \draw[->] (142,378) -- (532,378);
+  \node[anchor=west,inner sep=1pt] at (535,379) {Time ($t$) (seconds)};
+  \node[anchor=west,inner sep=1pt] at (40,50) {Height ($h$) (metres)};
+  % R1: span 200, peak 193 ; R2: span 263, peak 250
+  \draw[line width=0.9pt] plot[smooth,domain=0:1,samples=90,variable=\u] ({142+200*\u},{378-4*193*\u*(1-\u)});
+  \draw[line width=0.9pt] plot[smooth,domain=0:1,samples=90,variable=\u] ({142+263*\u},{378-4*250*\u*(1-\u)});
+  % labels with leaders
+  \node[anchor=west,inner sep=1pt] at (474,94) {$h = 20t - t^2$};
+  \draw[->] (468,102) -- ({142+263*0.81},{378-4*250*0.81*0.19-3});
+  \node[anchor=west,inner sep=1pt] at (396,226) {$h = 16t - t^2$};
+  \draw[->] (392,234) -- ({142+200*0.89},{378-4*193*0.89*0.11-3});
+\end{tikzpicture}
+\end{document}

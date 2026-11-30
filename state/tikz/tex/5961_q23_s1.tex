@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (43,113); \coordinate (B) at (318,63); \coordinate (C) at (530,145);
+\coordinate (F) at (318,195); \coordinate (E) at (373,303); \coordinate (D) at (235,333);
+\draw (A)--(B)--(C)--(F)--(A)--(D)--(E)--(C); \draw (B)--(F)--(E);
+\foreach \n in {A,B,C,D,E,F} \fill (\n) circle (1.6pt);
+\foreach \n/\lx/\ly in {A/25/90, B/310/35, C/560/127, F/292/217, E/393/328, D/220/360}
+  \node[font=\Large] at (\lx,\ly) {$\n$};
+\begin{scope}[font=\normalsize]
+\node[rotate=10] at (182,70) {350};
+\node[rotate=-21] at (437,90) {300};
+\node[rotate=90] at (300,128) {120};
+\node[rotate=-17] at (206,140) {380};
+\node[rotate=13] at (410,153) {220};
+\node[rotate=-49] at (128,262) {400};
+\node[rotate=-63] at (360,236) {180};
+\node[rotate=45] at (472,234) {200};
+\node[rotate=12] at (312,343) {110};
+\end{scope}
+\end{tikzpicture}
+\end{document}

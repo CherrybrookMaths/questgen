@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (55,298)--(928,298);
+\foreach \x in {160,271,383,605,716,828}{\draw (\x,292)--(\x,304);}
+\draw (493,304)--(493,60);
+\draw[line width=0.9pt] plot[domain=55:928,samples=90,smooth] (\x,{298-238*exp(-((\x-493)/180)^2/2)});
+\node at (493,326) {6.8};
+\end{tikzpicture}
+\end{document}

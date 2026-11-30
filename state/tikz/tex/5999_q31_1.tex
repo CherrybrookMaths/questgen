@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \t in {1,2,3,4,6,7,8,9,11,12,13,14,16,17}
+  \draw[black!30,line width=0.6pt] ({97+54*\t},563)--({97+54*\t},90);
+\foreach \t in {5,10,15}
+  \draw[black!85,line width=0.6pt] ({97+54*\t},563)--({97+54*\t},90);
+\foreach \h in {50,100,...,400}
+  \draw[black!85,line width=0.6pt] (97,{563-1.1825*\h})--(1015,{563-1.1825*\h});
+\foreach \t in {1,...,17} \draw ({97+54*\t},563)--({97+54*\t},571);
+\foreach \h in {50,100,...,400} \draw (89,{563-1.1825*\h})--(97,{563-1.1825*\h});
+\draw[->] (97,563)--(1058,563);
+\draw[->] (97,563)--(97,52);
+\foreach \h in {0,50,...,400} \node[anchor=east] at (78,{563-1.1825*\h}) {$\mathrm{\h}$};
+\foreach \t in {0,5,10,15} \node at ({97+54*\t},603) {$\mathrm{\t}$};
+\node[anchor=west] at (10,25) {$h$ \ (metres)};
+\node[anchor=west] at (1012,587) {$t$ \ (seconds)};
+\node at (775,187) {$h=-5t^2+80t$};
+\draw[line width=0.9pt,smooth,samples=90,domain=0:16,variable=\t] plot ({97+54*\t},{563-1.1825*(-5*\t*\t+80*\t)});
+\end{tikzpicture}
+\end{document}

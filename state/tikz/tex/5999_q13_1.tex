@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  mid/.default=0.55]
+  \coordinate (S) at (135,212);
+  \coordinate (A) at (293,96);
+  \coordinate (B) at (687,96);
+  \coordinate (C) at (452,174);
+  \coordinate (T) at (884,212);
+  \coordinate (D) at (650,370);
+  \draw[mid] (S) -- (A);
+  \draw[mid] (A) -- (B);
+  \draw[mid] (A) -- (C);
+  \draw[mid] (C) -- (B);
+  \draw[mid] (C) -- (T);
+  \draw[mid] (C) -- (D);
+  \draw[mid] (B) -- (T);
+  \draw[mid] (S) -- (D);
+  \draw[mid] (D) -- (T);
+  \foreach \p in {S,A,B,C,T,D} \fill (\p) circle (1.6pt);
+  \node[anchor=east] at (110,212) {Source};
+  \node[anchor=west] at (908,212) {Sink};
+  \node at (190,142) {5};
+  \node at (495,62) {8};
+  \node at (348,160) {4};
+  \node at (575,156) {3};
+  \node at (672,163) {12};
+  \node at (525,295) {7};
+  \node at (802,132) {6};
+  \node at (358,316) {9};
+  \node at (795,310) {4};
+  \draw[aux] (685,15) .. controls (640,50) and (612,75) .. (610,120)
+     .. controls (608,180) and (575,210) .. (530,235)
+     .. controls (480,262) and (455,320) .. (415,370);
+  \node at (378,391) {Cut A};
+\end{tikzpicture}
+\end{document}

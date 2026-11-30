@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,3.4); \coordinate (E) at (3.4,2); \coordinate (D) at (7.5,2);
+  \coordinate (B) at (0,0); \coordinate (C) at (3.2,-0.8);
+  \draw (A)--(B); \draw (A)--(E); \draw (A)--(D); \draw (B)--(E); \draw (B)--(D);
+  \draw (B)--(C); \draw (C)--(D); \draw (E)--(D);
+  \foreach \p in {A,B,C,D,E} \node[pt] at (\p) {};
+  \node[anchor=south east] at (A) {$A$};
+  \node[anchor=north east] at (B) {$B$};
+  \node[anchor=north] at ([yshift=-2pt]C) {$C$};
+  \node[anchor=west] at ([xshift=2pt]D) {$D$};
+  \node[anchor=south] at ([yshift=3pt]E) {$E$};
+  \node[anchor=east] at ([xshift=-3pt]$(A)!0.5!(B)$) {10};
+  \node[anchor=north east] at ([xshift=-1pt,yshift=-2pt]$(A)!0.5!(E)$) {7};
+  \node[anchor=south] at ([yshift=3pt]$(A)!0.5!(D)$) {12};
+  \node[anchor=south east] at ([xshift=-1pt,yshift=2pt]$(B)!0.5!(E)$) {12};
+  \node[anchor=north] at ([yshift=-3pt]$(B)!0.55!(D)$) {11};
+  \node[anchor=north east] at ([xshift=-1pt,yshift=-2pt]$(B)!0.5!(C)$) {4};
+  \node[anchor=north west] at ([xshift=2pt,yshift=-2pt]$(C)!0.5!(D)$) {6};
+  \node[anchor=north] at ([yshift=-3pt]$(E)!0.35!(D)$) {9};
+\end{tikzpicture}
+\end{document}

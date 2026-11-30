@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \def\ox{100}\def\oy{393}\def\sx{78}\def\sy{38}
+  \draw[->] (\ox,\oy) -- (\ox,65);
+  \draw[->] (\ox,\oy) -- (595,\oy);
+  \node[anchor=west,inner sep=1pt] at (598,\oy) {Distance from pivot ($d$)};
+  \node[anchor=base west,inner sep=0pt] at (37,52) {Weight (kg)};
+  \foreach \i in {1,...,5}{
+    \draw ({\ox+\i*\sx},\oy) -- ({\ox+\i*\sx},{\oy+7});
+    \node[anchor=north,inner sep=1pt] at ({\ox+\i*\sx},{\oy+10}) {\i};
+    \draw ({\ox-7},{\oy-\i*\sy}) -- (\ox,{\oy-\i*\sy});}
+  \node[anchor=east,inner sep=1pt] at ({\ox-10},{\oy-5*\sy}) {5};
+  \draw[<->,line width=0.9pt] plot[smooth,domain=0.92:5.3,samples=90,variable=\d] ({\ox+\d*\sx},{\oy-7.5/\d*\sy});
+  \node[pt] at ({\ox+1.5*\sx},{\oy-5*\sy}) {};
+  \node[pt] at ({\ox+2.25*\sx},{\oy-7.5/2.25*\sy}) {};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  v/.style={circle,draw,minimum size=1.3cm,inner sep=0pt,font=\LARGE},
+  w/.style={font=\LARGE,inner sep=2pt}]
+\node[v] (A) at (143,188) {$A$};
+\node[v] (B) at (160,440) {$B$};
+\node[v] (C) at (563,312) {$C$};
+\node[v] (D) at (760,462) {$D$};
+\node[v] (E) at (740,68) {$E$};
+\node[v] (G) at (1177,163) {$G$};
+\node[v] (F) at (953,340) {$F$};
+\node[v] (H) at (1295,372) {$H$};
+\draw (A)--(B) node[midway,left=6pt,w]{$4$};
+\draw (B)--(C) node[midway,above left=2pt,w]{$3$};
+\draw (C)--(E) node[midway,left=8pt,w]{$3$};
+\draw (C)--(D) node[midway,below left=2pt,w]{$2$};
+\draw (E)--(G) node[midway,above=6pt,w]{$4$};
+\draw (G)--(F) node[midway,above left=2pt,w]{$3$};
+\draw (F)--(H) node[midway,below=8pt,w]{$4$};
+\end{tikzpicture}
+\end{document}

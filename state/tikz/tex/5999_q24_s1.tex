@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (DN) at (115,225); \coordinate (MI) at (288,138); \coordinate (BG) at (585,102);
+  \coordinate (GU) at (458,230); \coordinate (LK) at (808,225); \coordinate (QU) at (245,355);
+  \coordinate (EC) at (636,355); \coordinate (RI) at (1071,355); \coordinate (TT) at (549,485);
+  \draw (TT)--(EC) node[midway,anchor=west,inner sep=4pt]{7};
+  \draw (MI)--(GU) node[midway,anchor=south west,inner sep=3pt]{8};
+  \draw (DN)--(QU) node[midway,anchor=north east,inner sep=3pt]{8};
+  \draw (DN)--(MI) node[midway,anchor=south east,inner sep=3pt]{9};
+  \draw (GU)--(BG) node[midway,anchor=south east,inner sep=3pt]{11};
+  \draw (BG)--(LK) node[midway,anchor=south west,inner sep=3pt]{12};
+  \draw (GU)--(EC) node[midway,anchor=south west,inner sep=3pt]{13};
+  \draw (LK)--(RI) node[midway,anchor=south west,inner sep=3pt]{16};
+  \foreach \p in {DN,MI,BG,GU,LK,QU,EC,RI,TT} \node[pt] at (\p) {};
+  \node[anchor=east,inner sep=5pt] at (DN) {Dove Nest};
+  \node[anchor=south,inner sep=5pt] at (MI) {Miner};
+  \node[anchor=south,inner sep=5pt] at (BG) {Budge Gee};
+  \node[anchor=north east,inner sep=4pt] at (GU) {Gullie};
+  \node[anchor=south west,inner sep=4pt] at (LK) {Lorry Kate};
+  \node[anchor=north,inner sep=5pt] at (QU) {Quacker};
+  \node[anchor=west,inner sep=6pt] at (EC) {Ecky};
+  \node[anchor=north,inner sep=5pt] at (RI) {Ringer};
+  \node[anchor=north,inner sep=5pt] at (TT) {Tiel Town};
+  \node at (590,580) {Total length $=84$ km};
+\end{tikzpicture}
+\end{document}

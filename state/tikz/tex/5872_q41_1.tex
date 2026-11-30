@@ -1,24 +1,24 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
 \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},mid/.default=0.55}
-\coordinate (S) at (88,195); \coordinate (P) at (243,195); \coordinate (Q) at (272,67);
-\coordinate (R) at (503,32); \coordinate (T) at (617,195); \coordinate (U) at (170,370);
-\draw[mid=0.55] (S) -- (P);
-\draw[mid=0.5] (P) -- (T);
+\coordinate (S) at (88,195); \coordinate (P) at (243,195); \coordinate (Q) at (273,67);
+\coordinate (R) at (506,30); \coordinate (T) at (618,195); \coordinate (U) at (171,313);
+\draw[mid=0.5] (S) -- (P);
+\draw[mid=0.45] (P) -- (T);
 \draw[mid=0.5] (P) -- (Q);
 \draw[mid=0.5] (Q) -- (R);
 \draw[mid=0.5] (R) -- (T);
 \draw[mid=0.5] (S) -- (U);
 \draw[mid=0.5] (U) -- (P);
 \draw[mid=0.5] (U) -- (T);
-\foreach \p in {S,P,Q,R,T,U} \fill (\p) circle (3.2);
+\foreach \p in {S,P,Q,R,T,U} \fill (\p) circle (3);
 \node[anchor=east] at (82,195) {Start};
-\node[anchor=west] at (623,195) {Finish};
-\node at (157,174) {$A$, 6}; \node at (468,174) {$E$, ?};
-\node at (233,128) {$D$, 3}; \node at (388,15) {$G$, 4};
-\node at (582,115) {$H$, 6}; \node at (102,300) {$B$, 3};
-\node at (237,283) {$C$, 5}; \node at (432,332) {$F$, 8};
+\node[anchor=west] at (624,195) {Finish};
+\node at (158,176) {$A$, 6}; \node at (403,176) {$E$, ?};
+\node at (228,124) {$D$, 3}; \node at (381,28) {$G$, 4};
+\node at (592,105) {$H$, 6}; \node at (104,272) {$B$, 3};
+\node at (240,255) {$C$, 5}; \node at (393,280) {$F$, 8};
 \end{tikzpicture}
 \end{document}

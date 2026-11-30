@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, line join=round]
+  % outer top edge: A's top and the country's top
+  \draw plot[smooth, tension=0.5] coordinates {(48,109) (100,90) (157,72) (210,52) (263,31) (330,15) (420,15) (468,40) (493,69)};
+  % right edge round region 4 down to the bottom of 3
+  \draw plot[smooth, tension=0.6] coordinates {(493,69) (523,119) (539,165) (532,184) (540,209) (533,269) (493,314) (423,347) (403,356) (396,376) (373,388) (323,390) (293,376) (263,356) (203,360) (168,351) (143,329) (120,320) (98,318) (93,306) (112,300)};
+  % region A
+  \draw plot[smooth, tension=0.5] coordinates {(48,109) (40,122) (40,200) (38,282) (46,297) (75,301) (100,302) (112,300)};
+  \draw plot[smooth, tension=0.5] coordinates {(157,72) (159,130) (162,185) (159,240) (158,263) (140,273) (122,280) (116,292) (112,300)};
+  % 2/3 boundary
+  \draw plot[smooth, tension=0.5] coordinates {(159,250) (180,244) (205,258) (240,265) (300,264) (351,261)};
+  % 1/2 boundary and bottom of 1
+  \draw plot[smooth, tension=0.5] coordinates {(263,31) (253,59) (266,99) (291,139) (313,164) (336,174) (355,189) (393,201) (433,209) (461,204)};
+  % 1/4 boundary
+  \draw plot[smooth, tension=0.5] coordinates {(493,69) (470,88) (447,110) (432,132) (435,152) (453,167) (462,186) (461,204) (450,232) (436,252) (412,262) (375,263) (351,261)};
+  % 3/4 boundary
+  \draw plot[smooth, tension=0.5] coordinates {(351,261) (359,276) (373,299) (380,320) (423,347)};
+  \node[font=\small] at (366,82) {$1$};
+  \node[font=\small] at (236,162) {$2$};
+  \node[font=\small] at (270,305) {$3$};
+  \node[font=\small] at (492,228) {$4$};
+  \node[font=\Large] at (97,208) {$A$};
+\end{tikzpicture}
+\end{document}

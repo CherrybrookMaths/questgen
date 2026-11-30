@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.08357cm,y=0.2525cm,font=\footnotesize]
+  \foreach \n in {5,10,15,25,30,35,45,50,55,65,70,75,85,90,95} \draw[black!20,line width=0.3pt] (\n,0)--(\n,25);
+  \foreach \a in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24} \draw[black!20,line width=0.3pt] (0,\a)--(100,\a);
+  \foreach \n in {20,40,60,80} \draw[black!45,line width=0.4pt] (\n,0)--(\n,25);
+  \foreach \a in {5,10,15,20} \draw[black!45,line width=0.4pt] (0,\a)--(100,\a);
+  \draw (0,0) rectangle (100,25);
+  \foreach \n in {5,10,...,95} \draw (\n,0)--(\n,0.35);
+  \foreach \a in {1,...,24} \draw (0,\a)--(1.2,\a);
+  \node at (-2.3,-2.0) {$0$};
+  \foreach \n in {20,40,60,80,100} \node at (\n,-2.0) {$\n$};
+  \foreach \a/\t in {0/0,5/5000,10/10000,15/15000,20/20000,25/25000} \node[anchor=east] at (-1.5,\a) {$\t$};
+  \node at (49,-3.75) {Number of shirts ($n$)};
+  \node[rotate=90] at (-17.5,12.7) {Amount (\$)};
+  \draw[line width=0.9pt] (0,7)--(100,15);
+  \node at (89,16.6) {Cost, \$$C$};
+\end{tikzpicture}
+\end{document}

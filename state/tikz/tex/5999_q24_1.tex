@@ -1,0 +1,45 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\coordinate (Mi) at (305,87);
+\coordinate (Bu) at (549,57);
+\coordinate (Do) at (165,157);
+\coordinate (Gu) at (445,160);
+\coordinate (Lo) at (737,157);
+\coordinate (Qu) at (270,265);
+\coordinate (Ec) at (592,265);
+\coordinate (Ri) at (952,265);
+\coordinate (Ti) at (521,371);
+\draw (Do)--(Mi)--(Bu)--(Lo)--(Ri)--(Ti)--(Qu)--(Do);
+\draw (Mi)--(Gu)--(Bu);
+\draw (Gu)--(Lo)--(Ec)--(Ti);
+\draw (Qu)--(Gu)--(Ec)--(Qu);
+\foreach \p in {Mi,Bu,Do,Gu,Lo,Qu,Ec,Ri,Ti} \fill (\p) circle (7);
+\node[anchor=east] at (150,157) {Dove Nest};
+\node[anchor=east] at (290,68) {Miner};
+\node at (610,22) {Budge Gee};
+\node[anchor=east] at (425,162) {Gullie};
+\node[anchor=west] at (755,148) {Lorry Kate};
+\node[anchor=east] at (250,270) {Quacker};
+\node[anchor=west] at (610,270) {Ecky};
+\node[anchor=west] at (975,268) {Ringer};
+\node at (533,405) {Tiel Town};
+\node[align=center] at (1012,92) {NOT TO\\SCALE};
+\node at (419,46) {15};
+\node at (206,112) {9};
+\node at (342,127) {8};
+\node at (527,108) {11};
+\node at (674,96) {12};
+\node at (588,139) {16};
+\node at (328,206) {10};
+\node at (546,207) {13};
+\node at (692,226) {14};
+\node at (880,200) {16};
+\node at (190,218) {8};
+\node at (432,243) {17};
+\node at (367,338) {18};
+\node at (536,322) {7};
+\node at (754,347) {25};
+\end{tikzpicture}
+\end{document}

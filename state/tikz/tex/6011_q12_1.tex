@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (233,250); \coordinate (B) at (418,440);
+  \draw[<->] (233,48) -- (233,445);
+  \draw[<->] (48,250) -- (415,250);
+  \draw (O) -- (B);
+  \fill (O) circle (8); \fill (B) circle (8);
+  \pgfmathsetmacro\ang{atan2(190,185)}
+  \draw (338,250) arc[start angle=0, end angle=\ang, radius=105];
+  \node[font=\large] at (300,268) {$35^\circ$};
+  \node at (233,24) {N};
+  \node[anchor=south east] at (222,236) {Town $A$};
+  \node[anchor=west] at (434,456) {Town $B$};
+\end{tikzpicture}
+\end{document}

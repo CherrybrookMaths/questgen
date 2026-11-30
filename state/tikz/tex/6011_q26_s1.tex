@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\tikzset{ev/.style={circle,draw,minimum size=0.94cm,inner sep=0pt}}
+\newcommand\ev[5]{\node[ev](#1) at (#2,#3){}; \draw (#1.north)--(#1.south);
+  \node[font=\scriptsize] at ({#2-17},#3){#4}; \node[font=\scriptsize] at ({#2+17},#3){#5};}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\ev{n0}{182}{237}{0}{0}
+\ev{n1}{297}{60}{5}{5}
+\ev{n2}{424}{243}{13}{13}
+\ev{n3}{297}{445}{7}{9}
+\ev{n4}{642}{65}{11}{18}
+\ev{n5}{652}{442}{17}{17}
+\ev{n6}{982}{65}{23}{25}
+\ev{n7}{982}{443}{26}{26}
+\ev{n8}{1242}{240}{31}{31}
+\draw (47,210) rectangle (122,265); \node[font=\small] at (85,238) {Start};
+\draw (1297,213) rectangle (1380,265); \node[font=\small] at (1338,239) {Finish};
+\draw[->] (n0)--(n1); \draw[->] (n0)--(n2); \draw[->] (n0)--(n3);
+\draw[->] (n1)--(n2); \draw[->] (n3)--(n2); \draw[->] (n1)--(n4);
+\draw[->] (n2)--(n5); \draw[->] (n4)--(n6); \draw[aux,->] (n4)--(n7);
+\draw[->] (n5)--(n6); \draw[->] (n5)--(n7); \draw[->] (n6)--(n8); \draw[->] (n7)--(n8);
+\node[font=\small] at (197,143) {$A5$};
+\node[font=\small] at (292,220) {$B9$};
+\node[font=\small] at (270,335) {$C7$};
+\node[font=\small] at (385,128) {$E8$};
+\node[font=\small] at (482,45) {$D6$};
+\node[font=\small] at (822,45) {$H7$};
+\node[font=\small] at (572,318) {$G4$};
+\node[font=\small] at (852,165) {$J6$};
+\node[font=\small] at (1138,122) {$L6$};
+\node[font=\small] at (360,400) {$F$}; \draw (375,380) rectangle (411,418); \node[font=\small] at (393,399) {4};
+\node[font=\small] at (792,415) {$K$}; \draw (808,395) rectangle (844,433); \node[font=\small] at (826,414) {9};
+\node[font=\small] at (1053,318) {$M$}; \draw (1070,299) rectangle (1106,337); \node[font=\small] at (1088,318) {5};
+\end{tikzpicture}
+\end{document}

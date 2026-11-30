@@ -6,10 +6,10 @@
 \node[font=\fontsize{10}{12}\selectfont, rotate=90] at (22,575) {Cost/Income};
 \node[font=\fontsize{10}{12}\selectfont] at (603,1165) {Number of Units Sold};
 \begin{scope}[shift={(130,1103)}, x=0.29464cm, y=0.0109cm]
-\foreach \i in {1,...,80} \draw[black!25, line width=0.3pt] (\i/2,0)--(\i/2,1200);
-\foreach \j in {1,...,120} \draw[black!25, line width=0.3pt] (0,\j*10)--(40,\j*10);
-\foreach \i in {5,10,...,40} \draw[black!50, line width=0.45pt] (\i,0)--(\i,1200);
-\foreach \j in {100,200,...,1200} \draw[black!50, line width=0.45pt] (0,\j)--(40,\j);
+\foreach \i in {1,...,80} {\pgfmathtruncatemacro\m{mod(\i,10)}\ifnum\m>0 \draw[black!28, line width=0.3pt] (\i/2,0)--(\i/2,1200);\fi}
+\foreach \j in {1,...,120} {\pgfmathtruncatemacro\m{mod(\j,10)}\ifnum\m>0 \draw[black!28, line width=0.3pt] (0,\j*10)--(40,\j*10);\fi}
+\foreach \i in {5,10,...,40} \draw[black!55, line width=0.5pt] (\i,0)--(\i,1200);
+\foreach \j in {100,200,...,1200} \draw[black!55, line width=0.5pt] (0,\j)--(40,\j);
 \foreach \i in {1,...,80} \draw[line width=0.4pt] (\i/2,0)--(\i/2,-6);
 \foreach \j in {1,...,120} \draw[line width=0.4pt] (0,\j*10)--(-0.13,\j*10);
 \draw[->] (0,0)--(41.3,0) node[anchor=west, font=\fontsize{11}{13}\selectfont] {$N$};

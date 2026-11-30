@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\X#1{45+65.45*(#1-5)}
+  \draw (12,190)--(785,190);
+  \foreach \v in {5,...,16} {\draw ({\X{\v}},181)--({\X{\v}},199); \node at ({\X{\v}},232) {$\v$};}
+  \begin{scope}[line width=0.9pt]
+    \draw ({\X{7}},14) rectangle ({\X{11}},132);
+    \draw ({\X{10}},14)--({\X{10}},132);
+    \draw ({\X{5}},73)--({\X{7}},73); \draw ({\X{11}},73)--({\X{16}},73);
+    \draw ({\X{5}},60)--({\X{5}},87); \draw ({\X{16}},60)--({\X{16}},87);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

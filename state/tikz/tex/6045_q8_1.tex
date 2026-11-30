@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (52,619)--(440,619);
+\draw[->] (52,619)--(52,52);
+\draw[aux] (52,{619-47.3*4})--({52+47.3*3},{619-47.3*4})--({52+47.3*3},619);
+\draw[aux] (52,{619-47.3*2})--({52+47.3*6},{619-47.3*2})--({52+47.3*6},619);
+\draw[line width=0.6pt] plot[domain=1:8,smooth,samples=90] ({52+47.3*\x},{619-47.3*12/\x});
+\node at (452,617) {$x$}; \node at (52,28) {$y$};
+\node at (32,645) {$0$}; \node at ({52+47.3*3},645) {$3$}; \node at ({52+47.3*6},645) {$6$};
+\node at (26,{619-47.3*4}) {$H$}; \node at (26,{619-47.3*2}) {$G$};
+\node at (242,385) {$y=\dfrac{12}{x}$};
+\end{tikzpicture}
+\end{document}
