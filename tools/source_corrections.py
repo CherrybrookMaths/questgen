@@ -1345,3 +1345,10 @@ db.execute("update parts set latex=replace(latex, 'standardised z-scores table o
 # 2025 Barker AT4 Q28 table 5873_q28_t1: the corner cell's words were outside \text{} (render italic)
 db.execute(r"update data_tables set rows_json=replace(rows_json, '\\diag{Period}{Rate}', '\\diag{\\text{Period}}{\\text{Rate}}') where id='5873_q28_t1'")
 db.commit(); print('done s16 blocker fixes')
+
+# 30 Nov (main session; found by the new data page test): 2025 Abbotsleigh AT4 Q15 (QID 8195, Batch s14) solution 12540 showed a maths
+# error "Unknown environment 'center'": an empty \begin{center}\end{center} left by the import. Removed.
+_r = db.execute("select latex from solutions where id=12540").fetchone()
+if _r and '\\begin{center}\\end{center}' in _r[0]:
+    db.execute("update solutions set latex=? where id=12540", (_r[0].replace('\\begin{center}\\end{center}\n', '').replace('\\begin{center}\\end{center}', ''),))
+db.commit(); print('done QID 8195 center')
