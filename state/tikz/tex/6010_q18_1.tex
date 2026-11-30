@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (62,158); \coordinate (B) at (140,318); \coordinate (C) at (336,40);
+\coordinate (D) at (260,240); \coordinate (E) at (295,397); \coordinate (F) at (493,82);
+\coordinate (G) at (532,282); \coordinate (H) at (688,80); \coordinate (I) at (540,358);
+\coordinate (J) at (726,276);
+\draw (A)--(C) (C)--(F) (F)--(H) (A)--(D) (C)--(D) (C)--(G) (F)--(G) (H)--(J) (D)--(G)
+      (G)--(J) (A)--(B) (B)--(E) (E)--(G) (E)--(I) (I)--(J);
+\foreach \p in {A,B,C,D,E,F,G,H,I,J} \fill (\p) circle (4.5);
+\begin{scope}[font=\large]
+\node at (36,158) {$A$}; \node at (120,340) {$B$}; \node at (336,14) {$C$};
+\node at (263,268) {$D$}; \node at (283,421) {$E$}; \node at (494,54) {$F$};
+\node at (544,305) {$G$}; \node at (690,54) {$H$}; \node at (541,384) {$I$};
+\node at (750,290) {$J$};
+\node at (175,80) {$8$}; \node at (418,43) {$6$}; \node at (600,58) {$7$};
+\node at (168,182) {$9$}; \node at (275,148) {$5$}; \node at (428,138) {$4$};
+\node at (510,174) {$10$}; \node at (735,177) {$9$}; \node at (400,235) {$2$};
+\node at (633,257) {$3$}; \node at (85,262) {$2$}; \node at (203,377) {$7$};
+\node at (410,324) {$1$}; \node at (425,410) {$10$}; \node at (656,338) {$5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

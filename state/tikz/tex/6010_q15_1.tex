@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.156cm,y=0.489cm]
+\foreach \i in {0,...,27} \draw[black!15,line width=0.4pt] ({0.2*\i},-2) -- ({0.2*\i},10.4);
+\foreach \i in {-5,...,26} \draw[black!15,line width=0.4pt] (0,{0.4*\i}) -- (5.4,{0.4*\i});
+\foreach \x in {1,...,5} \draw[black!40,line width=0.4pt] (\x,-2) -- (\x,10.4);
+\foreach \y in {2,4,...,10} \draw[black!40,line width=0.4pt] (0,\y) -- (5.4,\y);
+\draw[black!40,line width=0.4pt] (0,-2) -- (5.4,-2);
+\draw[->] (0,0) -- (5.7,0) node[right,font=\large] {$x$};
+\draw[<->] (0,-2.6) -- (0,10.9) node[above,font=\large] {$y$};
+\foreach \i in {1,...,27} \draw (0.2*\i,-0.2) -- (0.2*\i,0.2);
+\foreach \i in {-4,...,26} \ifnum\i=0\else \draw (-0.045,{0.4*\i}) -- (0.045,{0.4*\i}); \fi
+\foreach \x in {1,...,5} \node[below,font=\large] at (\x,-0.4) {$\x$};
+\node[below left,font=\large] at (0,-0.4) {$0$};
+\foreach \y in {2,4,...,10} \node[left,font=\large] at (-0.06,\y) {$\y$};
+\node[left,font=\large] at (-0.06,-2) {$-2$};
+\draw[line width=0.9pt,->,smooth] plot[domain=0:5.3,samples=90] (\x,{1.5^\x});
+\end{tikzpicture}
+\end{document}

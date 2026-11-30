@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (55,407); \coordinate (R) at (336,407); \coordinate (B) at (336,110);
+\draw (A)--(R)--(B)--cycle;
+\draw[->] (B) -- (336,30);
+\draw[->] (A) -- (55,315);
+\draw (R)++(-19,0) -- ++(0,-19) -- ++(19,0);
+\node at (336,8) {North}; \node at (55,295) {North};
+\node at (38,425) {$A$}; \node at (350,110) {$B$};
+\node at (373,248) {80 km}; \node at (200,432) {35 km};
+\end{tikzpicture}
+\end{document}
