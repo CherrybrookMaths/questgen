@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (E) at (2.5,1.4); \coordinate (I) at (5,0);
+\coordinate (G) at (7.5,1.4); \coordinate (H) at (10,0);
+\draw[line width=0.9pt] (A)--(E)--(I)--(G)--(H);
+\foreach \p in {A,E,I,G,H} \node[pt] at (\p) {};
+\node[anchor=east] at (-0.15,0) {$A$};
+\node[anchor=south] at (2.5,1.55) {$E$};
+\node[anchor=north] at (5,-0.15) {$I$};
+\node[anchor=south] at (7.5,1.55) {$G$};
+\node[anchor=west] at (10.15,0) {$H$};
+\node at (1.05,1.05) {$8$};
+\node at (3.95,1.05) {$8$};
+\node at (6.05,1.05) {$7$};
+\node at (8.95,1.05) {$10$};
+\node at (5,-1.1) {Shortest path: $A$, $E$, $I$, $G$, $H$ \quad length $=33$ km};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[black!20] (111.4,619)--(111.4,75);
+\foreach \j in {0,...,7} {\pgfmathsetmacro\yy{619-67.9*(\j+0.5)}\draw[black!20] (84,\yy)--(1208,\yy);}
+\foreach \j in {1,...,8} {\pgfmathsetmacro\yy{619-67.9*\j}\draw[black!45] (84,\yy)--(1208,\yy);}
+\foreach \i in {1,...,8} {\pgfmathsetmacro\xx{84+137.1*\i}\draw[black!45] (\xx,619)--(\xx,75);}
+\foreach \j in {1,...,16} {\pgfmathsetmacro\yy{619-33.95*\j}\draw (77,\yy)--(84,\yy);}
+\draw[->] (84,619)--(1215,619); \draw[->] (84,619)--(84,42);
+\node[anchor=west] at (1217,619) {$x$}; \node[anchor=south] at (84,40) {$y$};
+\foreach \j in {1,...,8} {\node at (60,619-67.9*\j) {\j};}
+\foreach \i in {0,5,...,40} {\node at (84+27.42*\i,646) {\i};}
+\node[rotate=90,font=\bfseries] at (32,296) {Area of Arctic Sea ice};
+\node[font=\bfseries] at (645,686) {Years from 1980};
+\draw[aux,line width=0.9pt] (84,{619-67.9*7.202}) -- ({84+27.42*40.8},{619-67.9*(7.202-0.082*40.8)});
+\foreach \a/\b in {0/7.51,5/6.49,10/6.01,15/6.01,20/5.74,25/5.31,30/4.62,35/4.43,40/3.82}
+  \fill ({84+27.42*\a},{619-67.9*\b}) circle (7);
+\end{tikzpicture}
+\end{document}

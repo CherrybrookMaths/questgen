@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{126+(#1-25)*5.74}
+  \def\Y#1{327-#1*0.3213}
+  \foreach \v in {200,400,600,800} \draw[black!40, dash pattern=on 1pt off 1pt, line width=0.4pt] (126,{\Y{\v}}) -- (512,{\Y{\v}});
+  \draw[->] (126,327) -- (126,40);
+  \draw[->] (120,327) -- (548,327);
+  \foreach \v in {0,200,...,800} {\draw (120,{\Y{\v}}) -- (126,{\Y{\v}});
+    \node[anchor=east,font=\scriptsize] at (117,{\Y{\v}}) {$\v$};}
+  \foreach \s in {25,35,...,85} {\draw ({\X{\s}},327) -- ({\X{\s}},333);
+    \node[anchor=north,font=\scriptsize] at ({\X{\s}},338) {$\s$};}
+  \foreach \a/\h in {30/100,40/300,50/400,60/500,70/600,80/800}
+    \draw ({\X{\a}},327) rectangle ({\X{\a+10}},{\Y{\h}});
+  \draw ({\X{30}},{\Y{0}}) -- ({\X{40}},{\Y{100}}) -- ({\X{50}},{\Y{300}}) -- ({\X{60}},{\Y{400}}) -- ({\X{70}},{\Y{500}}) -- ({\X{80}},{\Y{600}}) -- ({\X{90}},{\Y{800}});
+  \node[font=\scriptsize] at (318,383) {Score};
+  \node[font=\scriptsize,rotate=90] at (45,198) {Cumulative frequency};
+\end{tikzpicture}
+\end{document}

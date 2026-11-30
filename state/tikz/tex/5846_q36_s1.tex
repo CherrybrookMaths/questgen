@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\begin{scope}[shift={(127,680)},x=0.0494cm,y=0.0536cm]
+\foreach \v in {5,10,...,120} \draw[black!40,line width=0.4pt] (\v,0)--(\v,150);
+\foreach \v in {5,10,...,150} \draw[black!40,line width=0.4pt] (0,\v)--(120,\v);
+\draw[->] (0,0)--(134.5,0);
+\draw[->] (0,0)--(0,161);
+\foreach \v in {0,30,...,120} \node[anchor=north] at (\v,-3) {$\v$};
+\foreach \v in {0,30,...,150} \node[anchor=east] at (-3,\v) {$\v$};
+\draw[line width=0.9pt] (10,150)--(110,0);
+\foreach \p in {(6.25,120),(24,131.8),(30,120),(31.5,109.8),(36,102.3),(42,90.2),(48,102.3),(60,114.3),(60,90),(60,66),(65,76.8),(66.5,47.5),(73.5,60.5),(82.3,35.2),(84,66),(84.8,84),(84.8,47.5),(89.8,35.2),(90,30),(102.3,17.5),(89.8,5)}
+  \fill \p circle (1.4pt);
+% gradient triangle from the solution
+\draw[aux] (30,120)--(30,30)--(90,30);
+\draw (30,34)--(34,34)--(34,30);
+\draw (30,120) circle (2.4mm); \draw (90,30) circle (2.4mm);
+\node[anchor=south west,font=\normalsize] at (36,124) {\halo{$(30,120)$}};
+\node[anchor=south west,font=\normalsize] at (96,34) {\halo{$(90,30)$}};
+\node at (61,-19) {Chemistry exam result};
+\node[rotate=90] at (-25,75) {Mathematics exam result};
+\end{scope}
+\end{tikzpicture}
+\end{document}

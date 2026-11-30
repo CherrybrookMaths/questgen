@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (43,98)--(1070,98);
+\foreach \i in {0,...,90}{\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m=0\else\draw (43+\i*11.4111,98)--++(0,-5);\fi}
+\foreach \i in {0,...,8}{\draw (43+5*11.4111+\i*114.111,98)--++(0,-8);}
+\foreach \i in {0,...,9}{\draw (43+\i*114.111,98)--++(0,-12);
+  \pgfmathtruncatemacro\v{1000+1000*\i}\node at (43+\i*114.111,135) {\v};}
+\node[anchor=west] at (1078,101) {Price(\$)};
+\begin{scope}[line width=0.9pt]
+\draw[shade] (408.2,24) rectangle (659.2,90);
+\draw (545.1,24)--(545.1,90);
+\draw (191.3,57)--(408.2,57) (659.2,57)--(921.7,57);
+\draw (191.3,40)--(191.3,74) (921.7,40)--(921.7,74);
+\end{scope}
+\end{tikzpicture}
+\end{document}

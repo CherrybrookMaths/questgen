@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.039243cm,y=0.00075248cm,every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+\foreach \i in {5,10,...,100} \draw[black!22,line width=0.4pt] (\i,0)--(\i,8000);
+\foreach \j in {500,1000,...,8000} \draw[black!22,line width=0.4pt] (0,\j)--(100,\j);
+\foreach \i in {20,40,...,100} \draw[black!50,line width=0.4pt] (\i,0)--(\i,8000);
+\foreach \j in {2000,4000,...,8000} \draw[black!50,line width=0.4pt] (0,\j)--(100,\j);
+\foreach \i in {5,10,...,100} \draw (\i,0)--(\i,-110);
+\foreach \j in {500,1000,...,8000} \draw (0,\j)--(-2,\j);
+\draw[->] (0,0)--(108,0) node[right] {$x$};
+\draw[->] (0,0)--(0,8400) node[above] {$y$};
+\draw[->,line width=0.9pt] (0,0)--(106,8480);
+\draw[->,line width=0.9pt] (0,4500)--(109,7770);
+\foreach \i in {20,40,...,100} \node[anchor=north] at (\i,-230) {\i};
+\foreach \j/\t in {2000/2\,000,4000/4\,000,6000/6\,000,8000/8\,000} \node[anchor=east] at (-3,\j) {$\t$};
+\node at (77,7750) {Income};
+\node at (29,6143) {Cost};
+\node[rotate=90] at (-31,4000) {Dollars};
+\node at (51,-1000) {Number of backpacks sold};
+\end{tikzpicture}
+\end{document}

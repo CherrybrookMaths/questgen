@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5503cm,y=0.5644cm]
+\foreach \x in {133,135,...,149} \draw[black!15,line width=0.35pt] (\x,138) -- (\x,154);
+\foreach \y in {139,141,...,153} \draw[black!15,line width=0.35pt] (132,\y) -- (150,\y);
+\foreach \x in {132,134,...,150} \draw[black!35,line width=0.35pt] (\x,138) -- (\x,154);
+\foreach \y in {138,140,...,154} \draw[black!35,line width=0.35pt] (132,\y) -- (150,\y);
+% axes with breaks
+\draw[->] (131,137.17) -- (131.2,137.17) -- (131.4,137.34) -- (131.62,137.0) -- (131.85,137.17) -- (150.2,137.17);
+\draw[->] (131,137.17) -- (131,137.45) -- (131.15,137.62) -- (130.85,137.8) -- (131,137.97) -- (131,154.43);
+\foreach \x in {132,...,150} \draw (\x,137.07) -- (\x,137.27);
+\foreach \y in {138,138.5,...,154} \draw (130.9,\y) -- (131.1,\y);
+\foreach \x in {132,134,...,150} \node[below,font=\small,inner sep=2pt] at (\x,137.0) {\x};
+\foreach \y in {138,140,...,154} \node[left,font=\small,inner sep=2pt] at (130.9,\y) {\y};
+\node at (141,135.4) {Arm span (in cm)};
+\node[rotate=90] at (129.1,146) {Height (in cm)};
+% data
+\foreach \px/\py in {136/142,138/142,140/146,144/149,144/148,146/150,148/152}
+  \draw ($(\px,\py)+(-3pt,-3pt)$) -- ($(\px,\py)+(3pt,3pt)$) ($(\px,\py)+(-3pt,3pt)$) -- ($(\px,\py)+(3pt,-3pt)$);
+% line of best fit
+\draw[line width=0.9pt] (135.92,141.29) -- (147.76,152.18);
+% reading at 139
+\draw[aux] (131,144.12) -- (139,144.12) -- (139,137.17);
+\end{tikzpicture}
+\end{document}

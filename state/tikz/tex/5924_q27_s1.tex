@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (82,177); \coordinate (T) at (207,53); \coordinate (N1) at (330,177);
+\coordinate (N2) at (497,177); \coordinate (N3) at (662,177); \coordinate (N4) at (827,177); \coordinate (N5) at (992,177);
+\draw (S)--(T)--(N1); \draw (S)--(N5);
+\foreach \p in {S,T,N1,N2,N3,N4,N5}{\fill (\p) circle (5.5);}
+\node[anchor=east] at (68,177) {Start}; \node[anchor=west] at (1006,177) {End};
+\node at (112,97) {$A(2)$}; \node at (305,97) {$B(5)$}; \node at (212,206) {$C(4)$};
+\node at (414,152) {$D(2)$}; \node at (579,152) {$E(3)$}; \node at (745,152) {$F(1)$}; \node at (912,152) {$G(3)$};
+\node at (207,28) {2}; \node at (207,82) {2};
+\node at (80,148) {0}; \node at (82,207) {0};
+\foreach \x/\v in {330/7,497/9,662/12,827/13,992/16}{\node at (\x,152) {\v}; \node at (\x,207) {\v};}
+\end{tikzpicture}
+\end{document}

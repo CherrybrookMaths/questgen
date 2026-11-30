@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\top{(58,135) (100,118) (130,98) (185,85) (240,62) (305,35) (330,47) (360,58) (420,68) (480,83) (515,95) (547,95)}
+\fill[shade] (58,410) -- plot[smooth, tension=0.5] coordinates {\top} -- (547,410) -- cycle;
+\draw plot[smooth, tension=0.5] coordinates {\top};
+\draw (58,410) -- (547,410);
+\draw[aux] (58,410) -- (58,135);
+\draw[aux] (305,410) -- (305,35);
+\draw[aux] (547,410) -- (547,95);
+\node[font=\large] at (32,262) {$a$};
+\node[font=\large,anchor=east] at (293,252) {\halo{$a+30$}};
+\node[font=\large,anchor=west] at (556,268) {$a+20$};
+\node[font=\large] at (182,442) {$80$ m};
+\node[font=\large] at (426,445) {$80$ m};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={X(\v)=263+(\v-40)*14.458;}]
+\draw (212,285)--(1040,285);
+\foreach \v in {40,45,...,90}{
+  \draw ({X(\v)},274)--({X(\v)},296);
+  \node at ({X(\v)},326) {\v};}
+\node at (625,378) {Resting heart rate (bpm)};
+\begin{scope}[line width=0.9pt]
+ % cyclists
+ \draw ({X(40)},40)--({X(45)},40) ({X(55)},40)--({X(70)},40);
+ \draw ({X(40)},27)--({X(40)},53) ({X(70)},27)--({X(70)},53);
+ \draw ({X(45)},2) rectangle ({X(55)},80);
+ \draw ({X(50)},2)--({X(50)},80);
+ % weightlifters
+ \draw ({X(55)},181)--({X(60)},181) ({X(80)},181)--({X(85)},181);
+ \draw ({X(55)},168)--({X(55)},194) ({X(85)},168)--({X(85)},194);
+ \draw ({X(60)},141) rectangle ({X(80)},221);
+ \draw ({X(70)},141)--({X(70)},221);
+\end{scope}
+\node[anchor=east] at (172,40) {Cyclists};
+\node[anchor=east] at (172,181) {Weightlifters};
+\end{tikzpicture}
+\end{document}

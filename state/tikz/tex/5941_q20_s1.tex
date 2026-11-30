@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (292,78); \coordinate (B) at (582,77); \coordinate (D) at (148,277);
+\coordinate (E) at (382,346); \coordinate (C) at (780,297);
+\draw (A)--(E); \draw (A)--(C); \draw (D)--(E); \draw (B)--(C);
+\foreach \p in {A,B,C,D,E} \fill (\p) circle (5);
+\node[font=\large] at (258,65) {$A$};
+\node[font=\large] at (607,55) {$B$};
+\node[font=\large] at (117,300) {$D$};
+\node[font=\large] at (398,380) {$E$};
+\node[font=\large] at (797,330) {$C$};
+\node at (362,228) {10};
+\node at (553,172) {11};
+\node at (705,165) {13};
+\node at (258,338) {12};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{9}{11}\selectfont] at (22,492) {Length of minimum spanning tree $=$};
+\draw (378,497)--(845,497);
+\node[anchor=base, font=\large] at (520,486) {46};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (22,333) -- (22,25);
+  \draw[->] (22,333) -- (525,333);
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=-1:1] ({245+165*\x},{243-175*\x*\x});
+\end{tikzpicture}
+\end{document}

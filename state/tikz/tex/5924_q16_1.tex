@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\fontsize{11}{13}\selectfont]
+  \def\L{108}\def\R{906}\def\W{79.8}
+  % grid, kept out of the bars
+  \begin{scope}[even odd rule]
+    \clip (\L,648) rectangle (\R,12)
+      (122,648) rectangle (250,{648-2.544*225})
+      (280,648) rectangle (408,{648-2.544*145})
+      (597,648) rectangle (725,{648-2.544*30})
+      (756,648) rectangle (884,{648-2.544*20});
+    \foreach \v in {5,10,15,20,30,35,40,45,55,60,65,70,80,85,90,95,105,110,115,120,130,135,140,145,155,160,165,170,180,185,190,195,205,210,215,220,230,235,240,245} {\draw[black!45, line width=0.4pt, dash pattern=on 1.5pt off 1.5pt] (\L,{648-2.544*\v}) -- (\R,{648-2.544*\v});}
+    \foreach \k in {1,...,9} {\draw[black!55, line width=0.4pt, dash pattern=on 1.5pt off 1.5pt] ({\L+\W*\k},648) -- ({\L+\W*\k},12);}
+    \foreach \v in {25,50,...,225} {\draw[black!80, line width=0.6pt] (\L,{648-2.544*\v}) -- (\R,{648-2.544*\v});}
+  \end{scope}
+  % bars
+  \foreach \a/\b/\h in {122/250/225, 280/408/145, 597/725/30, 756/884/20} {
+    \fill[shade dots, stipple color=black!60] (\a,648) rectangle (\b,{648-2.544*\h});
+    \draw (\a,648) rectangle (\b,{648-2.544*\h});
+  }
+  % frame
+  \draw (\L,12) rectangle (\R,648);
+  % left ticks
+  \foreach \v in {0,25,...,250} {\node[anchor=east] at (\L-6,{648-2.544*\v}) {$\v$};}
+  % right ticks
+  \foreach \p in {0,10,...,100} {\node[anchor=west] at (\R+6,{648-6.36*\p}) {$\p\%$};}
+  % categories
+  \foreach \c [count=\i from 0] in {Dog,Cat,Fish,Bird,Rabbit} {\node[anchor=north] at ({186+158.5*\i},648) {\c};}
+  % cumulative line
+  \draw[line width=0.9pt] (186,{648-6.36*45}) -- (344.5,{648-6.36*74}) -- (503,{648-6.36*90}) -- (661.5,{648-6.36*96}) -- (820,{648-6.36*100});
+  \foreach \x/\p in {186/45, 344.5/74, 503/90, 661.5/96, 820/100} {\fill (\x,{648-6.36*\p}) circle (1.7pt);}
+  % titles
+  \node[font=\normalsize] at (503,740) {Types of pet owned};
+  \node[font=\normalsize, rotate=90] at (16,330) {Number of students};
+  \node[font=\normalsize, rotate=90] at (1008,330) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

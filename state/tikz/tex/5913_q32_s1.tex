@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % grid: 0.5 min and 50 L squares
+  \foreach \i in {-1,...,21} \draw[black!20, line width=0.4pt] ({131+30.335*\i},71) -- ({131+30.335*\i},694);
+  \foreach \j in {-1,...,22} \draw[black!20, line width=0.4pt] (100,{667-27.1*\j}) -- (772,{667-27.1*\j});
+  % axes
+  \draw[->] (131,667) -- (131,93);
+  \draw[->] (131,667) -- (772,667);
+  \node[font=\Large] at (88,50) {$V$};
+  \node[font=\Large, anchor=west] at (782,672) {$m$};
+  \foreach \m in {1,...,6} {
+    \draw ({131+60.67*\m},661) -- ({131+60.67*\m},673);
+    \node[anchor=north, inner sep=2pt] at ({131+60.67*\m},678) {$\m$};}
+  \foreach \v in {100,200,...,1000} {
+    \draw (125,{667-0.542*\v}) -- (137,{667-0.542*\v});
+    \node[anchor=east, inner sep=2pt] at (120,{667-0.542*\v}) {$\v$};}
+  % curve V = 1000(0.82)^m
+  \draw[line width=0.9pt, smooth, domain=0:6, samples=60] plot ({131+60.67*\x},{667-0.542*1000*pow(0.82,\x)});
+  \fill (131,125) circle[radius=2.2pt];
+  \fill (495.0,502.2) circle[radius=2.2pt];
+  \node[font=\large, anchor=west] at (150,100) {$(0,\,1000)$};
+  \node[font=\large, anchor=west] at (512,482) {$(6,\,304)$};
+\end{tikzpicture}
+\end{document}

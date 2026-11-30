@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (115,80) -- (390,80) -- (585,278) -- (115,278) -- cycle;
+  \draw (115,80) arc[start angle=270, end angle=90, radius=99];
+  % 35
+  \draw[<->] (115,42) -- (390,42);
+  \draw (115,30) -- (115,54); \draw (390,30) -- (390,54);
+  \node at (252,22) {$35$};
+  % 25
+  \draw[<->] (152,80) -- (152,278);
+  \node[rotate=-90, anchor=south, inner sep=2pt] at (155,179) {$25$};
+  % 59.76
+  \draw[<->] (115,320) -- (585,320);
+  \draw (115,308) -- (115,332); \draw (585,308) -- (585,332);
+  \node at (350,299) {$59.76$};
+\end{tikzpicture}
+\end{document}

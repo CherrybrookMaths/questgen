@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,12} \draw[black!35, line width=0.4pt] ({166+58.333*\i},530) -- ({166+58.333*\i},64);
+  \foreach \j in {1,...,12} \draw[black!35, line width=0.4pt] (166,{530-38.83*\j}) -- (866,{530-38.83*\j});
+  \draw[->] (166,530) -- (166,22);
+  \draw[->] (166,530) -- (910,530);
+  \foreach \i in {0,...,12} {
+    \draw ({166+58.333*\i},530) -- ({166+58.333*\i},537);
+    \node[font=\small, anchor=north, inner sep=1pt] at ({166+58.333*\i},541) {$\i$};}
+  \foreach \j/\l in {0/0,1/0.1,2/0.2,3/0.3,4/0.4,5/0.5,6/0.6,7/0.7,8/0.8,9/0.9,10/1.0,11/1.1,12/1.2} {
+    \draw (159,{530-38.83*\j}) -- (166,{530-38.83*\j});
+    \node[font=\small, anchor=east, inner sep=1pt] at (155,{530-38.83*\j}) {$\l$};}
+  \foreach \px/\py in {1/0.1,4/0.4,5/0.6,5/0.5,6/0.6,8/0.9,9/0.8,11/1.0,12/1.1}
+    \fill ({166+58.333*\px},{530-388.3*\py}) circle[radius=2.2pt];
+  \node[rotate=90] at (72,297) {width (cm)};
+  \node at (530,605) {length (cm)};
+\end{tikzpicture}
+\end{document}

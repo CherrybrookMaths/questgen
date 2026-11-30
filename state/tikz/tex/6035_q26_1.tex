@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (102,185) -- (102,30) -- (300,30);
+  \draw (102,30) -- (276,56);
+  \draw (300,30) .. controls (302,40) and (292,52) .. (276,56);
+  \draw (276,56) -- (276,212);
+  \draw (102,185) -- (276,212);
+  \draw (276,212) .. controls (292,208) and (302,196) .. (300,185);
+  \draw (300,30) -- (300,185);
+  \draw[aux] (102,185) -- (300,185);
+  \node[anchor=east] at (99,92) {\small $20$\,cm};
+  \node[align=center] at (420,115) {\small NOT TO\\[3pt]\small SCALE};
+\end{tikzpicture}
+\end{document}

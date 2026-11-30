@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path[shade dots, stipple color=black!70] (190,258) .. controls (330,195) and (420,165) .. (482,172) .. controls (560,180) and (620,290) .. (700,278) .. controls (735,272) and (760,245) .. (775,230) -- (775,413) .. controls (700,480) and (580,546) .. (470,548) .. controls (380,550) and (250,470) .. (190,355) -- cycle;
+\draw (190,258) .. controls (330,195) and (420,165) .. (482,172) .. controls (560,180) and (620,290) .. (700,278) .. controls (735,272) and (760,245) .. (775,230);
+\draw (775,413) .. controls (700,480) and (580,546) .. (470,548) .. controls (380,550) and (250,470) .. (190,355);
+\draw (190,48) rectangle (775,548);
+\draw[aux] (482,48)--(482,172);
+\node[align=center] at (485,320) {\halo{Lake}\\\halo{Jindabyne}};
+\node at (218,133) {13}; \node at (497,133) {8}; \node at (737,133) {10};
+\node at (218,492) {10}; \node at (748,492) {7};
+\node at (75,163) {North side}; \node at (75,465) {South side};
+\draw[<-] (190,15)--(430,15); \draw[->] (535,15)--(775,15); \node at (482,15) {24 km};
+\draw[<-] (855,48)--(855,272); \draw[->] (855,328)--(855,548); \node at (855,300) {30 km};
+\end{tikzpicture}
+\end{document}

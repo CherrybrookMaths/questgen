@@ -1,0 +1,47 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\newcommand\actbox[5]{% x, top, ES, LS, float
+  \draw (#1-22,#2) rectangle (#1+22,#2+34); \draw (#1-22,#2+34) rectangle (#1+22,#2+68);
+  \node at (#1,#2+17) {#3}; \node at (#1,#2+51) {#4};
+  \node[anchor=west] at (#1+24,#2+34) {#5};}
+\newcommand\crit[2]{\draw ($(#1)!0.06!(#2)!3pt!-90:(#2)$) -- ($(#2)!0.06!(#1)!3pt!90:(#1)$);}
+\coordinate (S) at (103,340); \coordinate (A) at (273,195); \coordinate (B) at (593,148);
+\coordinate (C) at (643,320); \coordinate (F) at (1028,412); \coordinate (K) at (343,463);
+\draw[mid=0.56] (S)--(A);
+\draw[mid=0.53] (A)--(B);
+\draw[mid=0.54] (S)--(K);
+\draw[mid=0.52] (K)--(B);
+\draw[mid=0.72] (B)--(C);
+\draw[mid=0.54] (B)--(F);
+\draw[mid=0.52] (C)--(F);
+\draw[mid=0.52] (K)--(F);
+\draw[mid=0.5] (K) .. controls (577,563) and (806,546) .. (F);
+% critical path H K M N
+\crit{S}{K}\crit{K}{B}\crit{B}{C}\crit{C}{F}
+\node[rotate=40.5] at (150,268) {$G, 7$};
+\node at (395,160) {$I, 5$};
+\node[rotate=-27.1] at (193,358) {$H, 9$};
+\node[rotate=51.6] at (412,340) {$K, 8$};
+\node[rotate=-73.8] at (594,252) {$M, 6$};
+\node[rotate=-31.3] at (736,216) {$L, 10$};
+\node[rotate=-13.4] at (793,328) {$N, 7$};
+\node[rotate=4.3] at (575,428) {$P, 11$};
+\node at (742,550) {$R, 13$};
+\node[anchor=east] at (98,340) {Start};
+\node[anchor=west] at (1036,420) {Finish};
+% scans: ES / LS, float
+\node at (40,176) {$G$}; \actbox{40}{196}{0}{5}{5}
+\node at (65,380) {$H$}; \actbox{65}{400}{0}{0}{}
+\node at (268,64) {$I$}; \actbox{268}{84}{7}{12}{5}
+\node at (600,14) {$L$}; \actbox{600}{34}{17}{20}{3}
+\node at (695,14) {$M$}; \actbox{695}{34}{17}{17}{0}
+\node at (630,358) {$N$}; \actbox{670}{340}{23}{23}{0}
+\node at (318,487) {$K$}; \actbox{325}{508}{9}{9}{0}
+\node at (408,562) {$P$}; \actbox{408}{582}{9}{19}{10}
+\node at (505,568) {$R$}; \actbox{505}{588}{9}{17}{8}
+\actbox{1100}{318}{30}{30}{}
+\end{tikzpicture}
+\end{document}

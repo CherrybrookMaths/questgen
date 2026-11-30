@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle, draw, minimum size=0.559cm, inner sep=0pt}]
+  \node[v] (A) at (32,316) {}; \node[v] (B) at (196,152) {}; \node[v] (C) at (386,36) {};
+  \node[v] (D) at (692,127) {}; \node[v] (F) at (290,316) {}; \node[v] (G) at (598,316) {};
+  \node[v] (H) at (855,316) {}; \node[v] (E) at (220,457) {}; \node[v] (I) at (546,457) {};
+  \draw (A)--(B) (B)--(C) (C)--(D) (C)--(F) (D)--(G) (D)--(H) (A)--(F) (F)--(G) (G)--(H) (A)--(E) (F)--(E) (G)--(I) (E)--(I) (I)--(H);
+  \foreach \l/\x/\y in {A/18/268,B/196/110,C/333/36,D/672/80,F/273/270,G/566/274,H/898/280,E/222/505,I/597/470}
+    \node at (\x,\y) {\large $\l$};
+  \foreach \w/\x/\y in {9/97/215,6/272/86,7/550/62,10/364/187,8/621/222,12/795/200,12/172/293,13/456/293,10/712/290,8/110/410,5/284/385,7/546/383,8/398/482,19/723/413}
+    \node at (\x,\y) {$\w$};
+\end{tikzpicture}
+\end{document}

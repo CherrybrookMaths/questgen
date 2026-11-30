@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[black!10] (72,38) rectangle (660,497);
+  % roads
+  \draw[rounded corners=0.55cm] (480,38) -- (480,153) -- (72,153);
+  \draw[rounded corners=0.55cm] (72,190) -- (480,190) -- (480,497);
+  \draw[rounded corners=0.15cm] (522,38) -- (522,197) -- (570,197);
+  \draw[rounded corners=0.12cm] (570,243) -- (525,243) -- (525,277) -- (570,277);
+  \draw[rounded corners=0.6cm] (660,312) -- (522,312) -- (522,497);
+  % buildings
+  \draw[fill=black!25] (72,38) rectangle (139,123);
+  \draw[fill=black!25] (162,38) rectangle (286,123);
+  \draw[fill=black!25] (309,61) rectangle (433,123);
+  \draw[fill=black!25] (570,153) rectangle (660,277);
+  % trees
+  \foreach \cx/\cy/\r in {107/233/20, 108/393/20, 116/451/26, 558/80/19, 613/99/30, 564/377/31, 594/446/26}
+    \draw[fill=black!25, line width=0.4pt] plot[smooth cycle, domain=0:354, samples=60]
+      ({\cx+\r*(0.9+0.12*abs(cos(5*\x)))*cos(\x)},{\cy+\r*(0.9+0.12*abs(cos(5*\x)))*sin(\x)});
+  % warehouse
+  \draw[fill=black!40] (151,226) rectangle (445,430);
+  \node[font=\footnotesize] at (300,245) {10 cm};
+  \node[font=\footnotesize] at (188,333) {7 cm};
+  \node[font=\footnotesize] at (305,404) {warehouse};
+  \draw (72,38) rectangle (660,497);
+  \node[font=\footnotesize, align=center] at (776,268) {NOT\\TO\\SCALE};
+\end{tikzpicture}
+\end{document}

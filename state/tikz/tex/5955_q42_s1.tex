@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  ma/.style={postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}]
+\coordinate (S) at (22,226); \coordinate (A) at (150,226); \coordinate (B) at (368,96);
+\coordinate (C) at (368,226); \coordinate (D) at (368,356); \coordinate (E) at (585,226);
+\coordinate (F) at (757,96); \coordinate (G) at (757,356); \coordinate (H) at (887,226);
+\coordinate (T) at (1018,226);
+\foreach \p/\q in {S/A,A/B,A/C,A/D,B/F,B/E,C/E,D/E,D/G,F/E,E/H,E/G,F/H,G/H,H/T}{\draw[ma] (\p)--(\q);}
+\foreach \p in {S,A,B,C,D,E,F,G,H,T} \fill (\p) circle (2.2pt);
+\draw[aux] plot[smooth] coordinates {(302,100) (280.8,148) (305,166) (368,170) (418,178) (437,200) (440,226) (432,250) (405,270) (368,278) (305,286) (280.8,304) (266,348)};
+\node at (22,203) {$S$}; \node at (143,203) {$A$}; \node at (368,72) {$B$};
+\node at (368,203) {$C$}; \node at (585,201) {$E$}; \node at (757,72) {$F$};
+\node at (903,205) {$H$}; \node at (1018,203) {$T$};
+\node at (368,385) {$D$}; \node at (757,385) {$G$};
+\node at (85,250) {60}; \node at (240,135) {20}; \node at (250,203) {30};
+\node at (238,315) {10}; \node at (562,73) {10}; \node at (488,138) {10};
+\node at (500,203) {20}; \node at (470,272) {10}; \node at (562,333) {20};
+\node at (656,138) {10}; \node at (733,203) {20}; \node at (686,270) {20};
+\node at (838,145) {30}; \node at (808,272) {30}; \node at (952,206) {60};
+\node at (520,440) {Cut capacity $= 20 + 10 + 20 = 50$};
+\end{tikzpicture}
+\end{document}

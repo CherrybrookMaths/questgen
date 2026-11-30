@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\coordinate (B) at (183,40); \coordinate (O) at (183,210); \coordinate (A) at (14,408);
+\draw (A)--(B)--(O)--cycle;
+\draw pic[draw,angle radius=0.13cm] {angle=B--O--A};
+\draw pic[draw,angle radius=0.5cm] {angle=A--B--O};
+\node at (169,110) {$\theta$};
+\node[anchor=south east,inner sep=1pt,font=\footnotesize] at (179,197) {$152^\circ$};
+\node at (72,170) {$139.2$};
+\node at (133,333) {$95$};
+\node at (205,20) {$B$};
+\node at (208,215) {$O$};
+\node at (25,428) {$A$};
+\end{tikzpicture}
+\end{document}

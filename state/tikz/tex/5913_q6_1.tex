@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,draw,minimum size=0.47cm,inner sep=0pt,font=\fontsize{11}{13}\selectfont}, every node/.append style={font=\fontsize{9}{11}\selectfont}]
+\node[v] (G) at (32,98) {$G$}; \node[v] (H) at (372,125) {$H$}; \node[v] (K) at (228,235) {$K$};
+\node[v] (I) at (562,238) {$I$}; \node[v] (L) at (58,348) {$L$}; \node[v] (J) at (397,332) {$J$};
+\draw (G) -- (H) (G) -- (K) (G) -- (L) (H) -- (K) (H) -- (I) (K) -- (L) (K) -- (J) (J) -- (I);
+\draw (G) .. controls (130,20) and (290,20) .. (H);
+\draw (L) .. controls (150,410) and (330,405) .. (J);
+\draw (H) .. controls (530,-35) and (585,30) .. (H);
+\node at (204,12) {20};
+\node at (203,130) {17};
+\node at (500,88) {16};
+\node at (490,168) {18};
+\node at (330,190) {12};
+\node at (171,168) {15};
+\node at (70,236) {28};
+\node at (182,292) {16};
+\node at (331,266) {19};
+\node at (508,303) {17};
+\node at (234,412) {29};
+\end{tikzpicture}
+\end{document}

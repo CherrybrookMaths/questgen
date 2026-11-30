@@ -1,23 +1,23 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \newcommand{\leg}[3]{\draw[aux,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}]
-  ($($(#1)!0.14!(#2)$)!4.5pt!#3:(#2)$) -- ($($(#2)!0.14!(#1)$)!4.5pt!-#3:(#1)$);}
+  ($($(#1)!0.14!(#2)$)!5pt!#3:(#2)$) -- ($($(#2)!0.14!(#1)$)!5pt!-#3:(#1)$);}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\coordinate (F) at (492,60); \coordinate (E) at (222,150); \coordinate (H) at (628,195);
-\coordinate (C) at (45,328); \coordinate (D) at (183,372); \coordinate (G) at (585,328); \coordinate (Dam) at (405,418);
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{15}{18}\selectfont}]
+\coordinate (F) at (522,66); \coordinate (E) at (254,154); \coordinate (H) at (658,200);
+\coordinate (C) at (75,333); \coordinate (D) at (212,377); \coordinate (G) at (617,333); \coordinate (Dam) at (436,423);
 \draw (E)--(F)--(H)--(E)--(C)--(D)--(E); \draw (D)--(H)--(G)--(Dam)--(D);
-\foreach \p in {F,E,H,C,D,G,Dam} \fill (\p) circle (2.6);
-\node at (508,45) {$F$}; \node at (210,128) {$E$}; \node at (646,197) {$H$};
-\node at (20,331) {$C$}; \node at (172,397) {$D$}; \node at (604,333) {$G$};
-\node at (405,447) {Dam};
-\node at (385,80) {4}; \node at (566,118) {3}; \node at (436,140) {6};
-\node at (75,230) {10}; \node at (213,268) {3}; \node at (430,302) {8};
-\node at (614,268) {1}; \node at (100,372) {4}; \node at (290,424) {5}; \node at (508,398) {6};
-\node[align=center] at (735,370) {NOT TO\\SCALE};
+\foreach \p in {F,E,H,C,D,G,Dam} \fill (\p) circle (3.4);
+\node at (540,51) {$F$}; \node at (242,131) {$E$}; \node at (684,205) {$H$};
+\node at (48,337) {$C$}; \node at (204,403) {$D$}; \node at (635,341) {$G$};
+\node at (438,452) {Dam};
+\node at (390,84) {4}; \node at (618,118) {3}; \node at (466,141) {6};
+\node at (132,234) {10}; \node at (215,272) {3}; \node at (440,262) {8};
+\node at (668,272) {1}; \node at (128,377) {4}; \node at (318,428) {5}; \node at (537,404) {6};
+\node[align=center,font=\normalsize] at (800,367) {NOT TO\\SCALE};
 \leg{Dam}{G}{90} \leg{G}{H}{90} \leg{H}{D}{90} \leg{D}{E}{-90} \leg{E}{H}{-90}
 \leg{H}{F}{90} \leg{F}{E}{90} \leg{E}{C}{90} \leg{C}{D}{90} \leg{D}{Dam}{90}
-\draw[->] (500,478) -- (418,466);
-\node[anchor=west] at (505,480) {Start\,/\,Finish};
+\draw[->] (540,512) -- (448,486);
+\node[anchor=west] at (548,514) {Start\,/\,Finish};
 \end{tikzpicture}
 \end{document}

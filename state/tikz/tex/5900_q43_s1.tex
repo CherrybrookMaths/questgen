@@ -1,0 +1,46 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\newcommand\bx[4]{\draw (#1,#2) rectangle ++(112,60); \draw (#1+56,#2)--++(0,60);
+  \node at (#1+28,#2+30) {#3}; \node at (#1+84,#2+30) {#4};}
+\coordinate (S) at (205,287); \coordinate (T) at (358,132); \coordinate (N2) at (420,287);
+\coordinate (M) at (697,287); \coordinate (N3) at (910,287); \coordinate (F) at (1063,287);
+\coordinate (C) at (482,440); \coordinate (D) at (635,440); \coordinate (I) at (788,440);
+\draw[mid=0.6] (S)--(T);
+\draw[mid=0.45] (T)--(M);
+\draw[mid=0.58] (S)--(N2);
+\draw[mid=0.5] (N2)--(M);
+\draw[mid=0.6] (N2)--(C);
+\draw[mid=0.6] (C)--(D);
+\draw[mid=0.5] (D)--(M);
+\draw[mid=0.55] (M)--(N3);
+\draw[mid=0.6] (M)--(I);
+\draw[mid=0.62] (I)--(N3);
+\draw[mid=0.6] (N3)--(F);
+\foreach \p in {S,T,N2,M,N3,F,C,D,I} \node[pt,inner sep=1.6pt] at (\p) {};
+\node[anchor=east] at (193,287) {Start};
+\node[anchor=west] at (1075,287) {Finish};
+\node at (270,176) {$A$, 3};
+\node at (522,180) {$F$, 7};
+\node at (315,311) {$B$, 2};
+\node at (533,262) {$E$, 5};
+\node at (413,382) {$C$, 4};
+\node at (545,466) {$D$, 3};
+\node at (690,386) {$G$, 5};
+\node at (805,262) {$H$, 4};
+\node at (766,342) {$I$, 2};
+\node at (885,357) {$J$, 4};
+\node at (990,262) {$K$, 3};
+\bx{12}{258}{$0$}{$0$}
+\bx{297}{36}{$3$}{$7$}
+\bx{342}{196}{$2$}{$2$}
+\bx{640}{182}{$14$}{$14$}
+\bx{857}{181}{$20$}{$20$}
+\bx{1162}{258}{$23$}{$23$}
+\bx{404}{488}{$6$}{$6$}
+\bx{580}{488}{$9$}{$9$}
+\bx{745}{488}{$16$}{$16$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.56 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\normalsize}]
+  \coordinate (S) at (20,176); \coordinate (A) at (183,50); \coordinate (B) at (349,50);
+  \coordinate (C) at (226,176); \coordinate (T) at (515,176); \coordinate (D) at (143,299); \coordinate (E) at (309,299);
+  \foreach \p/\q in {S/A,A/B,S/B,B/C,B/T,S/D,D/C,C/T,D/E,E/T} \draw[mid] (\p) -- (\q);
+  \foreach \p in {S,A,B,C,T,D,E} \fill (\p) circle (4.5);
+  \node[lab] at (78,96) {4};
+  \node[lab] at (266,24) {5};
+  \node[lab] at (172,148) {7};
+  \node[lab] at (311,125) {3};
+  \node[lab] at (443,88) {4};
+  \node[lab] at (56,253) {6};
+  \node[lab] at (175,212) {5};
+  \node[lab] at (353,203) {7};
+  \node[lab] at (223,326) {3};
+  \node[lab] at (425,258) {4};
+\end{tikzpicture}
+\end{document}

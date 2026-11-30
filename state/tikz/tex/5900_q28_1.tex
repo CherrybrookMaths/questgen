@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  edge/.style={postaction={decorate}, decoration={markings, mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\scriptsize}]
+  \coordinate (S) at (55,130);
+  \coordinate (A) at (215,42);
+  \coordinate (C) at (390,118);
+  \coordinate (T) at (522,138);
+  \coordinate (B) at (175,240);
+  \coordinate (D) at (458,240);
+  \draw[edge] (S) -- (A);
+  \draw[edge] (A) -- (C);
+  \draw[edge] (C) -- (T);
+  \draw[edge] (S) -- (B);
+  \draw[edge] (B) -- (C);
+  \draw[edge] (B) -- (D);
+  \draw[edge] (D) -- (T);
+  \foreach \p in {S,A,C,T,B,D} \fill (\p) circle (6.5);
+  \node[lab, anchor=east] at (43,130) {$S$};
+  \node[lab, anchor=south] at (215,30) {$A$};
+  \node[lab, anchor=south] at (390,106) {$C$};
+  \node[lab, anchor=west] at (534,140) {$T$};
+  \node[lab, anchor=north] at (175,252) {$B$};
+  \node[lab, anchor=north] at (458,252) {$D$};
+  \node[lab] at (128,68) {30};
+  \node[lab] at (315,60) {20};
+  \node[lab] at (458,108) {50};
+  \node[lab] at (97,203) {50};
+  \node[lab] at (303,194) {15};
+  \node[lab] at (325,267) {50};
+  \node[lab] at (512,196) {25};
+  % minimum cut
+  \draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {(268,28) (265,70) (270,115) (300,150) (360,180) (440,200) (500,212) (545,228) (580,238)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.975,6.8);
+\coordinate (F) at (2.975,0);
+\draw (A) -- (B);
+\draw (A) -- (F);
+\draw[aux] (B) -- (F);
+\draw (F) ++(-0.25,0) -- ++(0,0.25) -- ++(0.25,0);
+\draw[->] (B) -- ++(0,1.6) node[above] {$N$};
+\fill (A) circle (1.5pt) (B) circle (1.5pt);
+\node[below left] at (A) {$A$};
+\node[left=3pt] at (B) {$B$};
+% bearing 204 deg clockwise from north
+\draw[->] ($(B)+(90:0.6)$) arc[start angle=90,end angle=-113.6,radius=0.6];
+\node at ($(B)+(-5:1.15)$) {$204^\circ$};
+% theta between south line and BA
+\draw ($(B)+(246.4:3.3)$) arc[start angle=246.4,end angle=270,radius=3.3];
+\node at ($(B)+(257.5:4.05)$) {$\theta = 24^\circ$};
+\node[below] at (1.4875,0) {35 km};
+\node[right] at (2.975,3.4) {80 km};
+\end{tikzpicture}
+\end{document}

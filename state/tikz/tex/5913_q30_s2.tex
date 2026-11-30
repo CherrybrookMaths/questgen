@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (E) at (275,44); \coordinate (B) at (515,120); \coordinate (A) at (120,183);
+\coordinate (C) at (388,215); \coordinate (D) at (268,326);
+\draw (E) -- node[sloped,above,inner sep=4pt] {150} (B);
+\draw (E) -- node[sloped,above,inner sep=4pt] {250} (C);
+\draw (A) -- node[sloped,above,inner sep=4pt] {300} (C);
+\draw (D) -- node[sloped,below,inner sep=4pt] {200} (C);
+\foreach \p in {A,B,C,D,E} {\fill (\p) circle[radius=7];}
+\node at (240,30) {$E$};
+\node at (550,128) {$B$};
+\node at (85,190) {$A$};
+\node at (410,248) {$C$};
+\node at (268,360) {$D$};
+\end{tikzpicture}
+\end{document}

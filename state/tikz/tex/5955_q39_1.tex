@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small,
+  ma/.style={postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}]
+\coordinate (s) at (15,247); \coordinate (a) at (205,140); \coordinate (b) at (205,355);
+\coordinate (c) at (395,140); \coordinate (d) at (395,355); \coordinate (e) at (557,140);
+\coordinate (f) at (557,355); \coordinate (t) at (722,357);
+\draw plot[smooth] coordinates {(205,140) (250,84) (330,34) (440,10) (550,20) (640,72) (703,165) (730,262) (729,325) (722,357)};
+\draw[ma] (s)--(a); \draw[ma] (s)--(b);
+\draw[ma] (a)--(c); \draw[ma] (c)--(e); \draw[ma] (e)--(t);
+\draw[ma] (b)--(d); \draw[ma] (d)--(f); \draw[ma] (f)--(t);
+\draw[aux,ma] (a)--(b); \draw[aux,ma] (c)--(d);
+\foreach \p in {s,a,b,c,d,e,f,t} \fill (\p) circle (2.2pt);
+\node at (95,163) {$B(6)$};
+\node at (95,329) {$A(3)$};
+\node at (300,108) {$D(5)$};
+\node at (475,108) {$F(1)$};
+\node at (692,256) {$H(3)$};
+\node at (300,383) {$C(6)$};
+\node at (475,383) {$E(7)$};
+\node at (625,24) {$I(2)$};
+\node at (640,383) {$G(3)$};
+\node at (258,247) {dummy};
+\node at (448,247) {dummy};
+\end{tikzpicture}
+\end{document}

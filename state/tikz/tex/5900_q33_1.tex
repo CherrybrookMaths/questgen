@@ -1,0 +1,76 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\tk#1#2{\draw (#1,#2) ++(-6,6) -- ++(12,-12);}
+% walls
+\fill (75,188) rectangle (93.9,345);
+\fill (75,490) rectangle (93.9,988);
+\fill (75,188) rectangle (203,206.9);
+\fill (347,188) rectangle (550.5,206.9);
+\fill (531.7,188) rectangle (550.5,497);
+\fill (461.7,490) rectangle (531.7,497);
+\fill (531.7,483) rectangle (566,497);
+\fill (612,478) rectangle (645,497);
+\fill (626,478) rectangle (645,742);
+\fill (626,885) rectangle (645,988);
+\fill (75,969) rectangle (645,988);
+\fill (461.7,490) rectangle (468.8,661.2);
+\fill (461.7,654.1) rectangle (475.1,661.2);
+\fill (548.2,654.1) rectangle (626,661.2);
+\fill (164.6,661.2) rectangle (171.7,969);
+% windows
+\draw (203,192) rectangle (347,203);
+\draw (79,345) rectangle (90,490);
+\draw (566,486) rectangle (612,494);
+\draw (630,742) rectangle (641,885);
+% door
+\draw (475.1,661.2) -- (475.1,588.2);
+\draw (548.1,661.2) arc[start angle=0,end angle=-90,radius=73];
+% fixtures
+\draw (468.8,530) -- (626,530);
+\draw (488,508) -- (488,530) .. controls (488,550) and (530,550) .. (530,530) -- (530,508) -- cycle;
+\draw (580,557) ellipse[x radius=20,y radius=18];
+\draw (611,535) rectangle (626,580);
+\draw (555,588) rectangle (626,654.1);
+\draw (555,588)--(626,654.1) (555,654.1)--(626,588);
+% stairs
+\foreach \y in {661.2,683,705,727,749,771,793} {\draw (93.9,\y)--(164.6,\y);}
+\draw[->] (127,932)--(127,673);
+% A-B
+\draw[aux,<->] (397,208)--(397,968);
+\node at (420,228) {$A$};
+\node at (420,948) {$B$};
+\node[font=\small,align=center] at (300,576) {RUMPUS\\ROOM};
+% top dimensions
+\draw (75,30)--(75,162) (550.5,35)--(550.5,106) (644.9,30)--(644.9,54) (531.7,90)--(531.7,106);
+\foreach \x in {93.9,164.6,171.7,461.7,468.8,626,644.9} {\draw (\x,143)--(\x,162);}
+\draw (68,44)--(652,44); \tk{75}{44}\tk{550.5}{44}\tk{644.9}{44}
+\draw (68,98)--(558,98); \tk{75}{98}\tk{531.7}{98}\tk{550.5}{98}
+\draw (68,153)--(178,153); \tk{75}{153}\tk{93.9}{153}\tk{164.6}{153}\tk{171.7}{153}
+\draw (455,153)--(652,153); \tk{461.7}{153}\tk{468.8}{153}\tk{626}{153}\tk{644.9}{153}
+\begin{scope}[font=\footnotesize]
+\node at (311,27) {6050}; \node at (598,27) {1200};
+\node at (311,81) {5810}; \node[anchor=west] at (556,87) {240};
+\node at (44,137) {240}; \node at (127,137) {900}; \node at (194,137) {90};
+\node at (438,137) {90}; \node at (546,137) {2000}; \node at (674,137) {240};
+\end{scope}
+% right dimensions
+\draw (718,182)--(718,994); \draw (770,182)--(770,994);
+\draw (700,188)--(790,188) (700,987.8)--(790,987.8) (755,478)--(790,478);
+\foreach \y in {206.9,489.8,496.9,654.1,661.2,969} {\draw (711,\y)--(730,\y);}
+\foreach \y in {188,206.9,489.8,496.9,654.1,661.2,969,987.8} {\tk{718}{\y}}
+\foreach \y in {188,478,987.8} {\tk{770}{\y}}
+\begin{scope}[font=\footnotesize]
+\node[rotate=90] at (685,198) {240}; \node[rotate=90] at (700,348) {3600};
+\node[rotate=90] at (700,493) {90}; \node[rotate=90] at (700,577) {2000};
+\node[rotate=90] at (700,658) {90}; \node[rotate=90] at (700,815) {3915};
+\node[rotate=90] at (685,978) {240};
+\node[rotate=90] at (752,348) {3690}; \node[rotate=90] at (752,733) {6485};
+\end{scope}
+% north
+\draw[->] (818,90)--(818,28);
+\node[font=\large\bfseries] at (818,117) {N};
+\node[font=\small,align=center] at (915,557) {All measurements\\are in millimetres.};
+\end{tikzpicture}
+\end{document}

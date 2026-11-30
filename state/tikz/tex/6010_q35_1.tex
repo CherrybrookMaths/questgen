@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% stippled faces (cross-section rectangle left out, it is hatched)
+\def\rect{(272,109) rectangle (584,174)}
+\path[shade dense dots, even odd rule] (82,296)--(390,296)--(720,84)--(412,84)--cycle \rect;
+\path[shade dense dots, even odd rule] (82,232)--(412,22)--(412,84)--(82,296)--cycle \rect;
+\path[shade dense dots, even odd rule] (390,232)--(720,22)--(720,84)--(390,296)--cycle \rect;
+\path[shade hatch] \rect;
+\draw[aux] \rect;
+% flat sheet outline (dashed)
+\draw[aux] (82,296)--(14,296)--(82,252.5);
+\draw[aux] (390,296)--(436,296)--(766,84)--(720,84);
+% gutter edges
+\draw (82,296)--(390,296);
+\draw (82,296)--(82,232)--(412,22)--(412,84);
+\draw (82,296)--(412,84)--(720,84);
+\draw (390,296)--(390,232)--(720,22)--(720,84)--(390,296);
+\node at (424,146) {\halo{$A$}};
+% x cm dimensions
+\draw[aux,<->] (110,237)--(110,292);
+\node[rotate=32,font=\footnotesize] at (146,238) {\halo{$x$ cm}};
+\draw[aux,<->] (418,237)--(418,292);
+\node[rotate=32,font=\footnotesize] at (454,238) {\halo{$x$ cm}};
+% 32 cm
+\draw (14,312)--(14,333); \draw (436,312)--(436,333);
+\draw[aux,->] (180,322)--(14,322);
+\draw[aux,->] (262,322)--(436,322);
+\node[font=\small] at (221,322) {\textbf{32 cm}};
+\end{tikzpicture}
+\end{document}

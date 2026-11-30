@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\Y#1{443-6.53*#1}
+  \begin{scope}[even odd rule]
+    \clip (100,0) rectangle (470,460) (162,443) rectangle (255,{\Y{48}}) (312,443) rectangle (404,{\Y{52}});
+    \foreach \v in {10,20,...,60}{\draw[black!60, line width=0.4pt, dash pattern=on 0.6pt off 1pt] (122,{\Y{\v}}) -- (455,{\Y{\v}});}
+  \end{scope}
+  \path[shade dots, stipple color=black!45] (162,443) rectangle (255,{\Y{48}});
+  \path[shade dots, stipple color=black!45] (312,443) rectangle (404,{\Y{52}});
+  \draw (162,443) rectangle (255,{\Y{48}});
+  \draw (312,443) rectangle (404,{\Y{52}});
+  \draw[->] (122,443) -- (122,10);
+  \draw (122,443) -- (455,443);
+  \foreach \v in {0,10,...,60}{\draw (114,{\Y{\v}}) -- (122,{\Y{\v}});
+    \node[anchor=east, inner sep=1pt, font=\footnotesize] at (111,{\Y{\v}}) {\v};}
+  \node[font=\footnotesize] at (32,15) {(D)};
+  \node[font=\sffamily\bfseries\scriptsize] at (296,15) {Survey Results};
+  \node[rotate=90, font=\footnotesize] at (55,248) {Percentage of responses};
+  \node[font=\footnotesize] at (208,465) {Brand X};
+  \node[font=\footnotesize] at (358,465) {Brand Y};
+\end{tikzpicture}
+\end{document}

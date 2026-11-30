@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.16256cm,y=0.0077368cm]
+\foreach \m in {0,10,...,60} \foreach \k in {2,4,6,8} \draw[black!25] (\m+\k,0) -- (\m+\k,1200);
+\foreach \m in {0,200,...,1000} \foreach \k in {40,80,120,160} \draw[black!25] (0,\m+\k) -- (70,\m+\k);
+\foreach \i in {10,20,...,70} \draw[black!55] (\i,0) -- (\i,1200);
+\foreach \j in {200,400,...,1200} \draw[black!55] (0,\j) -- (70,\j);
+\draw[->] (0,0) -- (71.5,0);
+\draw[->] (0,0) -- (0,1238);
+\foreach \i in {2,4,...,70} \draw (\i,-6) -- (\i,6);
+\foreach \j in {40,80,...,1200} \draw (-0.35,\j) -- (0.35,\j);
+\draw[line width=0.9pt,smooth,samples=90,domain=0:64] plot (\x,{64*\x-\x*\x});
+\foreach \i in {10,20,...,70} \node[below,font=\small] at (\i,-8) {$\i$};
+\foreach \j in {200,400,...,1200} \node[left,font=\small] at (-0.4,\j) {$\j$};
+\node[below left,font=\small,inner sep=2pt] at (0,0) {$0$};
+\node[font=\Large] at (-0.1,1272) {$A$};
+\node[anchor=west,font=\Large,inner sep=2pt] at (71.5,0) {$w$};
+\node[rotate=90,font=\large] at (-8.1,599) {Area};
+\node[font=\large] at (34.8,-107) {Width};
+\end{tikzpicture}
+\end{document}

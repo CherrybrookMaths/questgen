@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{8.5}{10}\selectfont},
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (77,267); \coordinate (A) at (205,135); \coordinate (F) at (355,135);
+\coordinate (B) at (212,267); \coordinate (E) at (350,267); \coordinate (T) at (487,267);
+\coordinate (C) at (207,397);
+\draw[mid] (S) -- (A); \draw[mid] (A) -- (F); \draw[mid] (F) -- (T);
+\draw[mid] (S) -- (B); \draw[mid] (B) -- (E); \draw[mid] (E) -- (T);
+\draw[mid] (S) -- (C); \draw[mid] (C) -- (E);
+\foreach \p in {S,A,F,B,E,T,C} \fill (\p) circle (6);
+\newcommand\bx[4]{\draw (#1,#2) rectangle ++(42,40) (#1,{#2+40}) rectangle ++(42,40);
+  \node at ({#1+21},{#2+20}) {#3}; \node at ({#1+21},{#2+60}) {#4};}
+\bx{36}{160}{0}{0}
+\bx{186}{30}{15}{20}
+\bx{336}{30}{24}{29}
+\bx{191}{163}{7}{23}
+\bx{331}{163}{41}{41}
+\bx{484}{157}{43}{43}
+\bx{187}{420}{20}{20}
+\node[anchor=east] at (68,267) {Start};
+\node[anchor=west] at (497,267) {Finish};
+\node at (120,186) {$A$, 15};
+\node at (285,117) {$F$, 9};
+\node at (157,247) {$B$, 7};
+\node at (298,247) {$E$, 18};
+\node at (420,247) {$H$, 2};
+\node at (448,190) {$G$, 14};
+\node at (124,355) {$C$, 20};
+\node at (310,353) {$D$, 21};
+\end{tikzpicture}
+\end{document}

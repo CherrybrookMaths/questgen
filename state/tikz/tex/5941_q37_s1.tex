@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.01581cm,y=0.01581cm]
+\foreach \m in {0,100,...,400} \foreach \k in {20,40,60,80} {
+  \draw[black!30,dash pattern=on 2pt off 1.5pt] (\m+\k,0) -- (\m+\k,500);
+  \draw[black!30,dash pattern=on 2pt off 1.5pt] (0,\m+\k) -- (500,\m+\k);}
+\foreach \i in {100,200,...,500} {\draw[black!55] (\i,0) -- (\i,500); \draw[black!55] (0,\i) -- (500,\i);}
+\draw[->] (0,0) -- (510,0);
+\draw[->] (0,0) -- (0,512);
+\foreach \i in {20,40,...,500} {\draw (\i,-2.5) -- (\i,2.5); \draw (-2.5,\i) -- (2.5,\i);}
+\foreach \i in {100,200,...,500} {\node[below,font=\scriptsize] at (\i,-3) {$\i$}; \node[left,font=\scriptsize] at (-3,\i) {$\i$};}
+\node[anchor=west,font=\scriptsize,inner sep=2pt] at (510,0) {$x$};
+\node[anchor=south,font=\scriptsize,inner sep=2pt] at (0,512) {$y$};
+\draw[line width=0.9pt] (0,480) -- (480,0);
+\draw[line width=0.9pt] (0,0) -- (490,245);
+\node[pt] at (320,160) {}; \node[pt] at (0,480) {}; \node[pt] at (480,0) {};
+\end{tikzpicture}
+\end{document}

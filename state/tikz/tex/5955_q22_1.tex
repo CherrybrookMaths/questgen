@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\fontsize{10.5}{13.5}\selectfont]
+  % solid edges
+  \draw (87,298) -- (378,298) -- (378,173) -- (233,93) -- (87,173) -- cycle;
+  \draw (233,93) -- (489,13) -- (635,93) -- (635,218) -- (378,298);
+  \draw (378,173) -- (635,93);
+  % hidden edges
+  \draw[aux] (87,298) -- (344,218) -- (635,218);
+  \draw[aux] (344,218) -- (344,93) -- (87,173);
+  % 3m
+  \draw (12,173) -- (72,173); \draw (12,298) -- (72,298);
+  \draw[aux,<->] (20,173) -- (20,298);
+  \node[anchor=west, inner sep=1.5pt] at (22,236) {3m};
+  % 5 m
+  \draw (489,13) -- (748,13); \draw (635,218) -- (748,218);
+  \draw[aux,<->] (737,13) -- (737,218);
+  \node[anchor=west, inner sep=1.5pt] at (741,118) {5 m};
+  % 6 m
+  \draw (87,312) -- (87,388); \draw (378,312) -- (378,388);
+  \draw[aux,<->] (87,377) -- (378,377);
+  \node[anchor=south, inner sep=2pt] at (232,368) {6 m};
+  % 10 m
+  \draw (379,316) -- (399,366); \draw (636,236) -- (656,286);
+  \draw[aux,<->] (395,357) -- (652,277);
+  \node at (518,292) {10 m};
+  \node[align=center] at (948,122) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\Y#1{(460-#1*14.233)}
+\def\P#1{(460-#1*4.27)}
+% grid
+\foreach \v in {5,10,...,30}{\draw[black!20,line width=0.4pt] (127,{\Y{\v}}) -- (553,{\Y{\v}});}
+\foreach \x in {199,270,341,412,483}{\draw[black!20,line width=0.4pt] (\x,33) -- (\x,460);}
+% bars
+\foreach \a/\b/\h in {163/235/25,235/306/9,306/377/7.5,377/447/5.25,447/518/2.5}{
+  \draw[fill=black!40] (\a,460) rectangle (\b,{\Y{\h}});}
+% axes
+\draw (127,33) -- (127,460) -- (553,460) -- (553,33);
+\foreach \v in {0,5,...,30}{\draw (119,{\Y{\v}}) -- (127,{\Y{\v}}); \node[anchor=east] at (112,{\Y{\v}}) {\v};}
+\foreach \v in {0,10,...,100}{\draw (553,{\P{\v}}) -- (561,{\P{\v}}); \node[anchor=west] at (566,{\P{\v}}) {\v};}
+\foreach \x/\m in {199/Apr,270/May,341/Mar,412/Feb,483/Jan}{
+  \draw (\x,460) -- (\x,468);
+  \node[rotate=45,anchor=north east,inner sep=1pt] at (\x+8,474) {\m};}
+% cumulative line
+\draw (199,{\P{50}}) -- (270,{\P{67.5}}) -- (341,{\P{84}}) -- (412,{\P{95}}) -- (483,{\P{100}});
+\foreach \x/\v in {199/50,270/67.5,341/84,412/95,483/100}{\fill (\x,{\P{\v}}) circle (6);}
+\node[rotate=90] at (40,245) {Orders};
+\node[rotate=-90] at (655,245) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \newcommand\struck[2]{\node[font=\footnotesize, inner sep=1pt] at #1 {\ooalign{\hfil#2\hfil\cr\hfil\raisebox{0.15ex}{\rotatebox[origin=c]{55}{---}}\hfil}};}
+  \coordinate (A) at (193,76); \coordinate (B) at (465,76); \coordinate (S) at (60,211);
+  \coordinate (C) at (330,211); \coordinate (T) at (655,211); \coordinate (D) at (193,374); \coordinate (E) at (446,374);
+  \draw[mid=0.6] (S) -- (A);
+  \draw[mid=0.55] (A) -- (B);
+  \draw[mid=0.55] (A) -- (C);
+  \draw[mid=0.58] (S) -- (C);
+  \draw[mid=0.6] (C) -- (B);
+  \draw[mid=0.62] (B) -- (T);
+  \draw[mid=0.6] (S) -- (D);
+  \draw[mid=0.5] (D) -- (E);
+  \draw[mid=0.5] (C) -- (E);
+  \draw[mid=0.6] (E) -- (T);
+  \foreach \p in {A,B,S,C,T,D,E} \fill (\p) circle[radius=2.2pt];
+  \begin{scope}[every node/.style={font=\footnotesize}]
+  \node at (196,52) {$A$}; \node at (475,52) {$B$}; \node at (43,211) {$S$}; \node at (332,185) {$C$};
+  \node at (674,211) {$T$}; \node at (193,395) {$D$}; \node at (454,395) {$E$};
+  \end{scope}
+  % original capacities struck out, remaining capacity after the four flows
+  \struck{(106,124)}{16} \node[font=\small] at (106,94) {0};
+  \struck{(328,51)}{10}  \node[font=\small] at (328,22) {0};
+  \struck{(288,124)}{11} \node[font=\small] at (316,124) {5};
+  \struck{(422,146)}{6}  \node[font=\small] at (424,182) {0};
+  \struck{(586,124)}{19} \node[font=\small] at (586,94) {3};
+  \struck{(210,240)}{12} \node[font=\small] at (215,270) {3};
+  \struck{(414,284)}{9}  \node[font=\small] at (412,252) {0};
+  \struck{(566,311)}{18} \node[font=\small] at (600,309) {0};
+  \struck{(114,322)}{11} \node[font=\small] at (118,357) {2};
+  \struck{(308,401)}{15} \node[font=\small] at (308,432) {6};
+  % flow paths
+  \begin{scope}[every node/.style={font=\small, anchor=base west, inner sep=0pt}]
+  \node at (700,362) {$SABT$};  \node at (808,362) {10};
+  \node at (700,390) {$SACBT$}; \node at (808,390) {6};
+  \node at (700,418) {$SCET$};  \node at (808,418) {9};
+  \node at (700,446) {$SDET$};  \node at (808,446) {9};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

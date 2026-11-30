@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % quadrant (centre O at (70,208), radius 186) and triangle
+  \draw (70,208) -- (70,22) arc[start angle=-90, end angle=0, radius=186];
+  \draw (256,208) -- (70,365) -- (70,208);
+  \draw[aux] (70,208) -- (256,208);
+  % right-angle mark
+  \draw (70,193) -- (85,193) -- (85,208);
+  % equal-length ticks
+  \draw (62,117) -- (78,117);
+  \draw (163,200) -- (163,216);
+  % 6 cm dimension
+  \draw[aux, <->] (38,209) -- (38,364);
+  \draw (28,208) -- (48,208);
+  \draw (28,365) -- (48,365);
+  \node[font=\scriptsize, anchor=east] at (34,280) {6 cm};
+  \node[font=\scriptsize] at (190,302) {10 cm};
+  \node[font=\scriptsize, align=center] at (338,135) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

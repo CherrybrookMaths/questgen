@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% light grid: every person, every $50
+\foreach \i in {1,...,40} {\draw[black!20,line width=0.4pt] ({104+15.25*\i},79) -- ({104+15.25*\i},692);}
+\foreach \j in {1,...,36} {\draw[black!20,line width=0.4pt] (104,{692-17.028*\j}) -- (714,{692-17.028*\j});}
+\foreach \i in {5,10,...,40} {\draw[black!35,line width=0.4pt] ({104+15.25*\i},79) -- ({104+15.25*\i},692);}
+\foreach \j in {4,8,...,36} {\draw[black!35,line width=0.4pt] (104,{692-17.028*\j}) -- (714,{692-17.028*\j});}
+% ticks
+\foreach \i in {1,...,40} {\draw ({104+15.25*\i},687) -- ({104+15.25*\i},697);}
+\foreach \j in {2,4,...,36} {\draw (99,{692-17.028*\j}) -- (109,{692-17.028*\j});}
+% axes
+\draw[->] (104,692) -- (730,692);
+\draw[->] (104,692) -- (104,60);
+\node[anchor=west,font=\small] at (731,692) {$x$};
+\node[font=\small] at (104,28) {$C$};
+\foreach \i in {5,10,...,40} {\node[font=\footnotesize] at ({104+15.25*\i},720) {\i};}
+\foreach \v in {200,400,...,1800} {\node[anchor=east,font=\footnotesize] at (91,{692-0.34056*\v}) {\v};}
+\node[rotate=90,font=\footnotesize] at (14,410) {Dollars (\$)};
+\node[font=\footnotesize] at (420,776) {Number of people};
+% income I = 45x and cost C = 650 + 20x
+\draw[line width=0.9pt] (104,692) -- (714,79);
+\draw[line width=0.9pt] (104,470.6) -- (714,198.2);
+\node[anchor=south,rotate=24.1,inner sep=5pt] at (317.5,375.3) {\halo{$C=650+20x$}};
+\node[anchor=south,rotate=45.1,inner sep=5pt] at (607,186.3) {\halo{$I=45x$}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (333,341);
+  \draw[->] (333,585) -- (333,68);
+  \draw (88,341) -- (580,341);
+  \draw[->] (O) -- (60,695);
+  \draw[->] ({333+90*cos(128)},{341+90*sin(128)}) arc[start angle=128,end angle=180,radius=90];
+  \node[font=\large] at (220,390) {$52^\circ$};
+  \node at (333,40) {\large\textbf{North}};
+  \node[font=\large] at (356,320) {$O$};
+  \node[font=\large] at (42,722) {$A$};
+\end{tikzpicture}
+\end{document}

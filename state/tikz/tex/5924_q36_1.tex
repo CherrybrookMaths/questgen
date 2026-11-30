@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (352,277); \coordinate (A) at (628,76); \coordinate (B) at (553,462);
+\coordinate (C) at (195,500); \coordinate (D) at (78,150);
+\fill[shade] (O)--(B)--(C)--(D)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (O)--(A) (O)--(B) (O)--(C) (O)--(D);
+\draw[aux,->] (O)--(352,20);
+\node[font=\small\bfseries] at (366,14) {N};
+\small
+\node at (652,62) {$A$};
+\node at (667,110) {(040$^\circ$)};
+\node at (47,160) {$D$};
+\node at (38,200) {(283$^\circ$)};
+\node at (260,198) {15 km};
+\node at (530,212) {11 km};
+\node at (352,303) {\halo{$O$}};
+\node at (496,353) {10 km};
+\node at (340,392) {\halo{12 km}};
+\node at (590,478) {$B$};
+\node at (598,523) {(142$^\circ$)};
+\node at (196,536) {$C$};
+\node at (372,520) {18 km};
+\end{tikzpicture}
+\end{document}

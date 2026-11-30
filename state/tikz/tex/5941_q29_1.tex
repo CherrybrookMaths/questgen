@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5cm,y=-0.5cm]
+\fill[black!30, even odd rule] (0,2) rectangle (12,10) (2,6) rectangle (4,10) (7,6) rectangle (11,8);
+\fill[black!30] (17,10)--(17,2)--(29,3)--(29,10)--cycle;
+\foreach \i in {0,...,30} \draw[line width=0.4pt, black!60] (\i,0)--(\i,12);
+\foreach \j in {0,...,12} \draw[line width=0.4pt, black!60] (0,\j)--(30,\j);
+\draw (0,2) rectangle (12,10);
+\draw (2,10)--(2,6)--(4,6)--(4,10);
+\draw (7,6) rectangle (11,8);
+\draw (17,10)--(17,2)--(29,3)--(29,10)--cycle;
+\node[font=\Large\bfseries] at (5.74,13.45) {Front wall};
+\node[font=\Large\bfseries] at (23.0,13.45) {Side wall};
+\end{tikzpicture}
+\end{document}

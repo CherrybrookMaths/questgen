@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (208,210);
+\coordinate (A) at ($(C)+(144.5:190)$);
+\coordinate (D) at ($(C)+(12.5:190)$);
+\coordinate (B) at (733,320);
+\draw (A) arc[start angle=144.5,end angle=372.5,radius=190];
+\draw (D) -- (B);
+\draw (A) -- (B);
+\draw[aux] (C) -- (A);
+\draw[aux] (C) -- (D);
+\draw ($(C)+(12.5:30)$) arc[start angle=12.5,end angle=144.5,radius=30];
+\fill (C) circle (6);
+\draw[<->] ($(D)+(2.5,-11.7)$) -- ($(B)+(2.5,-11.7)$);
+\node at (210,182) {$C$};
+\node at (36,342) {$A$};
+\node[anchor=west] at (748,322) {$B$};
+\node at (92,240) {7 cm};
+\node at (318,203) {7 cm};
+\node at (582,247) {9 cm};
+\node at (213,278) {$150^\circ$};
+\end{tikzpicture}
+\end{document}

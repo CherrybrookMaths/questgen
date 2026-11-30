@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (V) at (458,-150);
+\coordinate (U) at (101.7,-399.5);
+\coordinate (W) at (705.5,-578.7);
+% north lines
+\draw[aux,->] (U) -- ++(0,185);
+\draw[aux,->] (V) -- ++(0,125);
+\draw[aux,->] (W) -- ++(0,140);
+\node at (80,-300) {N};
+\node at (437,-88) {N};
+\node at (724,-470) {N};
+% given bearings
+\draw[aux] ($(U)+(0,140)$) arc[start angle=90,end angle=35,radius=140];
+\node at (157,-298) {$55^\circ$};
+\draw[aux] ($(V)+(0,110)$) arc[start angle=90,end angle=-60,radius=110];
+\node at (517,-135) {$150^\circ$};
+% triangle
+\draw (U) -- node[sloped,above,pos=0.5]{70 km} (V);
+\draw (V) -- node[sloped,above,pos=0.53]{82 km} (W);
+\draw (U) -- (W);
+% solution: south line at V and angles
+\draw[aux] (V) -- ++(0,-215);
+\draw ($(V)+(215:80)$) arc[start angle=215,end angle=270,radius=80];
+\node at ($(V)+(242:108)$) {$55^\circ$};
+\draw ($(V)+(270:58)$) arc[start angle=270,end angle=300,radius=58];
+\node at ($(V)+(285:105)$) {$30^\circ$};
+\draw ($(V)+(215:150)$) arc[start angle=215,end angle=300,radius=150];
+\node at ($(V)+(257:178)$) {$85^\circ$};
+% at W
+\draw ($(W)+(90:70)$) arc[start angle=90,end angle=120,radius=70];
+\node at ($(W)+(105:118)$) {$30^\circ$};
+\draw ($(W)+(120:55)$) arc[start angle=120,end angle=163.5,radius=55];
+\node at ($(W)+(142:84)$) {$\theta$};
+% vertex labels
+\node[font=\Large] at (45,-412) {$U$};
+\node[font=\Large] at (432,-125) {$V$};
+\node[font=\Large] at (748,-572) {$W$};
+\node[align=center] at (790,-200) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (70,222);
+\draw (20,222) rectangle (70,725);
+\draw (425,20) rectangle (472,725);
+\draw (O)--(425,20);
+\draw (O)--(425,725);
+\draw[aux] (O)--(425,222);
+\pgfmathsetmacro\ae{atan2(202,355)}
+\pgfmathsetmacro\de{atan2(503,355)}
+\draw[->] ($(O)+(\ae:0.889cm)$) arc[start angle=\ae, end angle=0, radius=0.889cm];
+\draw[->] ($(O)+(0:0.56cm)$) arc[start angle=0, end angle=-\de, radius=0.56cm];
+\node at (172,196) {$34^\circ$};
+\node at (138,258) {$51^\circ$};
+\node at (112,476) {$66$ m};
+\node[font=\bfseries, align=center] at (572,373) {Diagram\\not to scale};
+\end{tikzpicture}
+\end{document}

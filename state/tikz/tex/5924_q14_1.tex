@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\fontsize{8}{9}\selectfont]
+  \def\zc{0.7}
+  \fill[shade dots] ({264+70*\zc},196) -- plot[domain=\zc:3.3, samples=60, smooth] ({264+70*\x},{196-194*exp(-0.29*\x*\x)}) -- ({264+70*3.3},196) -- cycle;
+  \draw[<->] (5,196) -- (527,196);
+  \foreach \z in {-3,...,3} {
+    \draw[aux] ({264+70*\z},196) -- ({264+70*\z},{196-194*exp(-0.29*\z*\z)});
+    \node[anchor=north] at ({264+70*\z},203) {$\z$};
+  }
+  \draw ({264+70*\zc},196) -- ({264+70*\zc},{196-194*exp(-0.29*\zc*\zc)});
+  \draw[line width=0.9pt] plot[domain=-3.3:3.3, samples=90, smooth] ({264+70*\x},{196-194*exp(-0.29*\x*\x)});
+  \node at (264,247) {$z$-score};
+\end{tikzpicture}
+\end{document}

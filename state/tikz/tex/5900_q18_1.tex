@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{99+16.27*#1}
+  \def\Y#1{602-0.1928*#1}
+  \foreach \k in {-1,...,13}{\draw[black!22, line width=0.4pt] ({99+48.8*\k},40) -- ({99+48.8*\k},684);}
+  \foreach \k in {-1,...,11}{\draw[black!22, line width=0.4pt] (40,{602-48.2*\k}) -- (738,{602-48.2*\k});}
+  \draw[->] (99,602) -- (99,72);
+  \draw[->] (99,602) -- (695,602);
+  \foreach \v in {500,1000,...,2500}{\draw (93,{\Y{\v}}) -- (99,{\Y{\v}});
+    \node[anchor=east, inner sep=1pt, font=\footnotesize] at (91,{\Y{\v}}) {\$\v};}
+  \foreach \v in {6,12,...,30}{\draw ({\X{\v}},602) -- ({\X{\v}},608);
+    \node[anchor=north, inner sep=1pt, font=\footnotesize] at ({\X{\v}},610) {\v};}
+  \draw[line width=0.9pt] ({\X{0}},{\Y{2500}}) -- ({\X{30}},{\Y{0}});
+  \node[font=\footnotesize] at (392,655) {Age (months)};
+  \node[draw, fill=white, font=\footnotesize, minimum width=252*0.0127cm, minimum height=52*0.0127cm] at (395,73) {Laptop Value vs Age};
+\end{tikzpicture}
+\end{document}

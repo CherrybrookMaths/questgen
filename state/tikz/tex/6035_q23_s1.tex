@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle, draw, minimum size=0.559cm, inner sep=0pt},
+  mst/.style={double=black!35, double distance=1.8pt, line width=0.6pt}]
+  \node[v] (A) at (68,305) {}; \node[v] (B) at (229,148) {}; \node[v] (C) at (410,36) {};
+  \node[v] (D) at (704,128) {}; \node[v] (F) at (318,305) {}; \node[v] (G) at (612,305) {};
+  \node[v] (H) at (860,305) {}; \node[v] (E) at (253,438) {}; \node[v] (I) at (565,438) {};
+  \draw (A)--(B) (C)--(F) (D)--(H) (A)--(F) (F)--(G) (I)--(H);
+  \draw[mst] (B)--(C) (C)--(D) (D)--(G) (G)--(H) (A)--(E) (F)--(E) (G)--(I) (E)--(I);
+  \foreach \l/\x/\y in {A/62/262,B/228/107,C/368/38,D/686/86,F/304/267,G/587/267,H/900/268,E/252/490,I/605/458}
+    \node at (\x,\y) {\large $\l$};
+  \foreach \w/\x/\y in {6/306/76,7/570/66,9/135/207,10/386/182,12/198/283,13/476/283,8/630/214,12/798/196,10/722/283,8/148/396,5/312/376,7/567/374,8/418/470,19/737/400}
+    \node at (\x,\y) {$\w$};
+\end{tikzpicture}
+\end{document}

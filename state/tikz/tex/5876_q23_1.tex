@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{122}\def\oy{938}\def\sx{72.8}\def\sy{65}
+  % minor grid
+  \foreach \i in {1,...,53}{\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m=0\else
+    \draw[black!22,line width=0.3pt] ({\ox+\i*\sx/5},\oy) -- ({\ox+\i*\sx/5},2);\fi}
+  \foreach \j in {1,...,72}{\pgfmathtruncatemacro\m{mod(\j,5)}\ifnum\m=0\else
+    \draw[black!22,line width=0.3pt] (\ox,{\oy-\j*\sy/5}) -- (905,{\oy-\j*\sy/5});\fi}
+  % major grid
+  \foreach \i in {1,...,10}{\draw[black!50,line width=0.6pt] ({\ox+\i*\sx},\oy) -- ({\ox+\i*\sx},2);}
+  \foreach \j in {1,...,14}{\draw[black!50,line width=0.6pt] (\ox,{\oy-\j*\sy}) -- (905,{\oy-\j*\sy});}
+  % axes
+  \draw[->] (\ox,\oy) -- (914,\oy);
+  \draw[->] (\ox,\oy) -- (\ox,-5);
+  \foreach \i in {1,...,10}{\node[font=\large] at ({\ox+\i*\sx},968) {$\i$};}
+  \node[font=\large] at (95,968) {$0$};
+  \foreach \j in {1,...,14}{\pgfmathtruncatemacro\v{10*\j}\node[font=\large,anchor=east] at (111,{\oy-\j*\sy}) {$\v$};}
+  \node[font=\Large] at (157,20) {$d$};
+  \node[font=\Large] at (876,912) {$t$};
+\end{tikzpicture}
+\end{document}

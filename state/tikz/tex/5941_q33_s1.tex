@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  marr/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\newcommand\bx[7]{\draw (#1,#2) rectangle (#3,#4); \draw (#5,#2)--(#5,#4);
+  \node at ({(#1+#5)/2},{(#2+#4)/2}) {#6}; \node at ({(#5+#3)/2},{(#2+#4)/2}) {#7};}
+\coordinate (S) at (227,313); \coordinate (a) at (359,158); \coordinate (b) at (429,315); \coordinate (d) at (567,158);
+\coordinate (f) at (767,90); \coordinate (g) at (765,337); \coordinate (z) at (992,450); \coordinate (j) at (1150,293);
+\draw[marr=0.57] (S)--(a); \draw[marr=0.6] (a)--(d); \draw[marr=0.55] (S)--(b); \draw[marr=0.57] (b)--(d);
+\draw[marr=0.55] (d)--(f); \draw[marr=0.55] (d)--(g); \draw[marr=0.55] (f)--(z); \draw[marr=0.57] (g)--(z);
+\draw[marr=0.53] (S)--(z); \draw[marr=0.57] (z)--(j);
+\foreach \p in {S,a,b,d,f,g,z,j} \fill (\p) circle (4);
+\bx{99}{290}{202}{335}{152}{0}{0}
+\bx{240}{98}{347}{140}{289}{10}{11}
+\bx{489}{98}{594}{142}{542}{13}{13}
+\bx{784}{52}{889}{98}{835}{14}{14}
+\bx{445}{306}{551}{352}{497}{9}{9}
+\bx{760}{278}{864}{324}{810}{14}{15}
+\bx{997}{468}{1099}{515}{1047}{17}{17}
+\bx{1167}{258}{1269}{303}{1217}{18}{18}
+\node at (250,222) {$A$,10}; \node at (452,133) {$D$,2}; \node at (339,296) {$B$,9}; \node at (526,255) {$E$,4};
+\node at (652,90) {$F$,1}; \node at (704,228) {$G$,1}; \node at (914,246) {$H$,3}; \node at (862,360) {$I$,2};
+\node at (587,418) {$C$,3}; \node at (1112,390) {$J$,1};
+\end{tikzpicture}
+\end{document}

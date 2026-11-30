@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.07461cm,y=0.048cm,font=\large]
+\draw[->] (0,0)--(109.3,0) node[anchor=west] {$x$};
+\draw[->] (0,0)--(0,109.2) node[anchor=south] {$y$};
+\foreach \u in {5,10,...,105}{\draw (\u,-1.6)--(\u,1.6);}
+\foreach \v in {5,10,...,105}{\draw (-1.1,\v)--(1.1,\v);}
+\foreach \u in {20,40,60,80,100}{\node at (\u,-12.2) {\u};}
+\foreach \v in {20,40,60,80,100}{\node[anchor=east] at (-2.8,\v) {\v};}
+\node at (53.1,-24.4) {Exam Mark};
+\node[rotate=90] at (-20.2,55.2) {Motivation};
+\draw (0,37.2)--(106.7,92.7);
+\foreach \a/\b in {47/55,48/100,53/50,67/50,68/80,71/50,73/70,74/90,81/80,84/75,85/85,92/90,94/90,98/95}{
+  \draw (\a,\b) ++(-0.1cm,-0.1cm)--++(0.2cm,0.2cm) (\a,\b) ++(-0.1cm,0.1cm)--++(0.2cm,-0.2cm);}
+\end{tikzpicture}
+\end{document}

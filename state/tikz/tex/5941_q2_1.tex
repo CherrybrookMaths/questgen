@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{32+#1*45.2}% #1 in units of 5000
+  \draw[->] (30,235) -- (1192,235);
+  \foreach \k in {0,...,25} \draw ({\X{\k}},229) -- ({\X{\k}},241);
+  \foreach \k/\v in {0/0,5/25000,10/50000,15/75000,20/100000,25/125000} \node[anchor=north] at ({\X{\k}},248) {$\v$};
+  \node at (608,296) {Income (\$)};
+  \begin{scope}[line width=0.9pt]
+    \draw ({\X{10}},25) rectangle ({\X{18}},210);
+    \draw ({\X{16}},25) -- ({\X{16}},210);
+    \draw ({\X{2}},117) -- ({\X{10}},117);
+    \draw ({\X{18}},117) -- ({\X{20}},117);
+    \draw ({\X{2}},68) -- ({\X{2}},166);
+    \draw ({\X{20}},68) -- ({\X{20}},166);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

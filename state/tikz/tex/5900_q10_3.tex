@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\Y#1{444-32.83*(#1-46)}
+  \begin{scope}[even odd rule]
+    \clip (100,0) rectangle (480,460)
+      (174,444) -- (174,{\Y{48}}) -- (213,{\Y{48}-27}) -- (305,{\Y{48}-27}) -- (305,417) -- (266,444) -- cycle
+      (323,444) -- (323,{\Y{52}}) -- (362,{\Y{52}-27}) -- (455,{\Y{52}-27}) -- (455,417) -- (416,444) -- cycle;
+    \foreach \v in {48,50,...,58}{\draw[black!60, line width=0.4pt, dash pattern=on 0.6pt off 1pt] (147,{\Y{\v}}) -- (465,{\Y{\v}});}
+    \draw (147,444) -- (180,415);
+  \end{scope}
+  % bar X
+  \path[shade dots, stipple color=black!45] (174,444) rectangle (266,{\Y{48}});
+  \filldraw[fill=black!8] (174,{\Y{48}}) -- (213,{\Y{48}-27}) -- (305,{\Y{48}-27}) -- (266,{\Y{48}}) -- cycle;
+  \filldraw[shade] (266,444) -- (266,{\Y{48}}) -- (305,{\Y{48}-27}) -- (305,417) -- cycle;
+  \draw (174,444) rectangle (266,{\Y{48}});
+  % bar Y
+  \path[shade dots, stipple color=black!45] (323,444) rectangle (416,{\Y{52}});
+  \filldraw[fill=black!8] (323,{\Y{52}}) -- (362,{\Y{52}-27}) -- (455,{\Y{52}-27}) -- (416,{\Y{52}}) -- cycle;
+  \filldraw[shade] (416,444) -- (416,{\Y{52}}) -- (455,{\Y{52}-27}) -- (455,417) -- cycle;
+  \draw (323,444) rectangle (416,{\Y{52}});
+  \draw[->] (147,444) -- (147,10);
+  \draw (147,444) -- (465,444);
+  \foreach \v in {46,48,...,58}{\draw (139,{\Y{\v}}) -- (147,{\Y{\v}});
+    \node[anchor=east, inner sep=1pt, font=\footnotesize] at (136,{\Y{\v}}) {\v};}
+  \node[font=\footnotesize] at (40,15) {(C)};
+  \node[font=\sffamily\bfseries\scriptsize] at (306,15) {Survey Results};
+  \node[rotate=90, font=\footnotesize] at (65,248) {Percentage of responses};
+  \node[font=\footnotesize] at (220,465) {Brand X};
+  \node[font=\footnotesize] at (370,465) {Brand Y};
+\end{tikzpicture}
+\end{document}

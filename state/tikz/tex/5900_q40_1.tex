@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\coordinate (O) at (82,242); \coordinate (X) at (463,72); \coordinate (Y) at (463,412);
+\draw (X)--(O)--(Y);
+\draw[aux] (X)--(Y);
+\draw plot[domain=-59.4:59.4,samples=60,smooth] ({362.5+197.5*cos(\x)},{242+197.5*sin(\x)});
+\draw ($(O)!0.5!(X)+(-4,-9)$)--($(O)!0.5!(X)+(4,9)$);
+\draw ($(O)!0.5!(Y)+(-4,9)$)--($(O)!0.5!(Y)+(4,-9)$);
+\node[rotate=24] at (224,130) {1200 mm};
+\node[rotate=-24] at (224,370) {1200 mm};
+\node at (153,248) {$50^\circ$};
+\node[anchor=east] at (72,238) {$O$};
+\node[anchor=south] at (463,62) {$X$};
+\node[anchor=north] at (463,422) {$Y$};
+\node[align=center,font=\small] at (714,283) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

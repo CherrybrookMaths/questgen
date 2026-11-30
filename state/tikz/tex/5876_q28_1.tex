@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (108,242); \coordinate (B) at (334,48); \coordinate (C) at (635,395); \coordinate (D) at (108,395);
+  \draw (A)--(B)--(C)--(D)--cycle; \draw (A)--(C);
+  % right angles
+  \draw ($(B)!7pt!(A)$) -- ($(B)!7pt!(A)!7pt!90:(A)$) -- ($(B)!7pt!(C)$);
+  \draw (108,370) -- (133,370) -- (133,395);
+  \node at (334,28) {$B$};
+  \node at (88,242) {$A$};
+  \node at (88,398) {$D$};
+  \node at (653,398) {$C$};
+  \node at (150,231) {$\theta$};
+  \node at (163,135) {4.9 cm};
+  \node at (62,325) {3 cm};
+  \node at (366,418) {8 cm};
+  \node[align=center] at (730,172) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\s{18}
+  \draw (30,113) rectangle (403,277);
+  \draw (30,{113+\s}) -| ({30+\s},113);
+  \draw ({403-\s},113) |- (403,{113+\s});
+  \draw (30,{277-\s}) -| ({30+\s},277);
+  \draw ({403-\s},277) |- (403,{277-\s});
+  \node at (216,82) {$15$ cm};
+  \node at (452,196) {$x$ cm};
+  \draw (612,68) rectangle (845,298);
+  \draw (612,{68+\s}) -| ({612+\s},68);
+  \draw ({845-\s},68) |- (845,{68+\s});
+  \draw (612,{298-\s}) -| ({612+\s},298);
+  \draw ({845-\s},298) |- (845,{298-\s});
+  \draw (724,58) -- (724,78); \draw (732,58) -- (732,78);
+  \draw (835,179) -- (855,179); \draw (835,187) -- (855,187);
+  \node at (728,34) {$11$ cm};
+\end{tikzpicture}
+\end{document}

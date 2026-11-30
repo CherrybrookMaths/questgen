@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (A) at (63,175); \coordinate (B) at (395,453); \coordinate (C) at (898,88);
+\draw[->] (A) -- (63,65);
+\node at (63,37) {N};
+\draw[->] (B) -- (395,318);
+\node at (395,290) {N};
+\draw (A) -- (B) -- (C);
+\draw[->] ($(A)+(0,-42)$) arc[start angle=-90,end angle=39.9,radius=42];
+\draw[->] ($(B)+(0,-52)$) arc[start angle=-90,end angle=-35.97,radius=52];
+\node[pt,inner sep=1pt] at (A) {}; \node[pt,inner sep=1pt] at (B) {}; \node[pt,inner sep=1pt] at (C) {};
+\node at (36,190) {$A$}; \node at (395,487) {$B$}; \node at (926,80) {$C$};
+\node at (152,143) {$130^\circ$};
+\node at (180,330) {$80$ m};
+\node at (778,267) {$100$ m};
+\node at (457,380) {$54^\circ$};
+\node[anchor=west,align=left,font=\large\bfseries] at (938,395) {Diagram not\\to scale};
+\end{tikzpicture}
+\end{document}

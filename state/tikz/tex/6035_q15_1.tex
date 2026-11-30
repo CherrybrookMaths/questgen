@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.7145cm,y=0.22581cm]
+  % grid
+  \foreach \r in {1,...,50} \draw[black!40, line width=0.4pt] (0,\r) -- (6,\r);
+  \foreach \t in {1,...,6} \draw[black!40, line width=0.4pt] (\t,0) -- (\t,50);
+  % axes
+  \draw[->] (0,0) -- (6.22,0);
+  \draw[->] (0,0) -- (0,50.9);
+  \foreach \r in {1,...,50} \draw (0,\r) -- (-0.045,\r);
+  \foreach \r in {2,4,...,50} \node[anchor=east, inner sep=1pt] at (-0.05,\r) {\normalsize $\r$};
+  \foreach \t in {1,...,6} {\draw (\t,0) -- (\t,-0.35); \node[anchor=north, inner sep=1pt] at (\t,-0.7) {\normalsize $\t$};}
+  % curve
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:6.05] plot (\x,{48*2^(-\x)});
+  \node[anchor=south, inner sep=1pt] at (0,51.6) {\large $R$};
+  \node[anchor=west, inner sep=2pt] at (6.22,0) {\large $t$};
+  \node[anchor=north] at (2.98,-2.4) {\small Time (months)};
+  \node[rotate=90] at (-0.45,25.2) {\small Approval Rating (Percent)};
+\end{tikzpicture}
+\end{document}

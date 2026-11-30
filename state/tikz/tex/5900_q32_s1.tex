@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8585cm, y=0.851cm]
+  \def\xa{-6.67}\def\xb{3.32}\def\ya{-3.67}\def\yb{7.37}
+  % minor grid every 0.5
+  \foreach \i in {-13,...,6} {\pgfmathsetmacro\xx{0.5*\i}\draw[black!15, line width=0.4pt] (\xx,\ya) -- (\xx,\yb);}
+  \foreach \i in {-7,...,14} {\pgfmathsetmacro\yy{0.5*\i}\draw[black!15, line width=0.4pt] (\xa,\yy) -- (\xb,\yy);}
+  % major grid every 2
+  \foreach \x in {-6,-4,-2,2} \draw[black!45, line width=0.6pt] (\x,\ya) -- (\x,\yb);
+  \foreach \y in {-2,2,4,6} \draw[black!45, line width=0.6pt] (\xa,\y) -- (\xb,\y);
+  % axes
+  \draw (\xa,0) -- (\xb,0);
+  \draw (0,\ya) -- (0,\yb);
+  \foreach \x in {-6,-4,-2,2} \node[anchor=north, font=\scriptsize] at (\x,-0.14) {$\x$};
+  \foreach \y in {-2,2,6} \node[anchor=east, font=\scriptsize] at (-0.1,\y) {$\y$};
+  \node[anchor=south east, font=\scriptsize] at (-0.08,4.06) {$4$};
+  \node[anchor=north east, font=\scriptsize] at (-0.1,-0.14) {$0$};
+  % y = 2x + 7 and x - 2y + 8 = 0
+  \draw[line width=0.9pt] (-5.335,\ya) -- (0.185,\yb);
+  \draw[line width=0.9pt] (\xa,{\xa/2+4}) -- (\xb,{\xb/2+4});
+  \fill (-2,3) circle (2pt);
+\end{tikzpicture}
+\end{document}

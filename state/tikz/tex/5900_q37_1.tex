@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \j in {1,...,6} \draw[black!45] (155,{597-78.33*\j})--(795,{597-78.33*\j});
+\draw[->] (155,597)--(797,597);
+\draw[->] (155,597)--(155,90);
+\draw[aux] (155,244.5)--(672,244.5);
+\draw[aux] (672,127)--(672,597);
+\draw[line width=0.9pt,->] (155,597)--(755.5,51);
+\draw[line width=0.9pt,->] (155,362)--(845,205.2);
+\foreach \j/\t in {0/0,1/20\,000,2/40\,000,3/60\,000,4/80\,000,5/100\,000,6/120\,000}
+  \node[anchor=east,font=\small] at (149,{597-78.33*\j}) {$\t$};
+\node[font=\small] at (107,60) {Cost \$};
+\node[anchor=north,font=\small] at (672,601) {$N$};
+\node[font=\small] at (465,644) {Number of parts sold};
+\node[anchor=west,align=left,font=\small,inner sep=1pt] at (768,60) {Income ($I$)\\($I=20N$)};
+\node[anchor=west,align=left,font=\small,inner sep=1pt] at (852,225) {Costs ($C$)\\($C=60\,000+5N$)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % cylinder
+  \draw (205,133) ellipse [x radius=180, y radius=22];
+  \draw (25,133) -- (25,285); \draw (385,133) -- (385,285);
+  \draw (25,285) arc[start angle=180, end angle=0, x radius=180, y radius=24];
+  % hemisphere
+  \draw (25,285) arc[start angle=180, end angle=0, x radius=180, y radius=125];
+  % dimensions
+  \draw[<->] (33,70) -- (385,70);
+  \node[font=\large] at (220,40) {$4\ m$};
+  \draw[<->] (483,133) -- (483,289);
+  \draw[<->] (483,291) -- (483,410);
+  \node[font=\large, anchor=west] at (500,212) {$4\ m$};
+  \node[font=\large, anchor=west] at (500,352) {$2\ m$};
+  \node at (565,68) {Not to scale};
+\end{tikzpicture}
+\end{document}

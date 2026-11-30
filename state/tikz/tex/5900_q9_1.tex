@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\f#1{(270-218*exp(-0.5*(((#1)-385)/153.5)^2))}
+\fill[shade dots] (385,270) -- plot[domain=385:474,samples=20,smooth] (\x,{\f{\x}}) -- (474,270) -- cycle;
+\draw (40,270) -- (730,270);
+\draw (385,270) -- (385,{\f{385}});
+\draw (474,270) -- (474,{\f{474}});
+\draw[line width=0.9pt] plot[domain=42:728,samples=90,smooth] (\x,{\f{\x}});
+\node at (385,298) {$0$};
+\node at (474,296) {$z$};
+\end{tikzpicture}
+\end{document}

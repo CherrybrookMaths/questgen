@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.02013cm,y=0.02013cm]
+\foreach \m in {0,100,...,400} \foreach \k in {20,40,60,80} {
+  \draw[black!30,dash pattern=on 2pt off 1.5pt] (\m+\k,0) -- (\m+\k,500);
+  \draw[black!30,dash pattern=on 2pt off 1.5pt] (0,\m+\k) -- (500,\m+\k);}
+\foreach \i in {100,200,...,500} {\draw[black!55] (\i,0) -- (\i,500); \draw[black!55] (0,\i) -- (500,\i);}
+\draw[->] (0,0) -- (509,0);
+\draw[->] (0,0) -- (0,510);
+\foreach \i in {20,40,...,500} {\draw (\i,-2) -- (\i,2); \draw (-2,\i) -- (2,\i);}
+\foreach \i in {100,200,...,500} {\node[below,font=\footnotesize] at (\i,-3) {$\i$}; \node[left,font=\footnotesize] at (-3,\i) {$\i$};}
+\node[anchor=west,font=\footnotesize,inner sep=2pt] at (509,0) {$x$};
+\node[anchor=south,font=\footnotesize,inner sep=2pt] at (0,510) {$y$};
+\end{tikzpicture}
+\end{document}

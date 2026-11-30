@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid every 10
+\foreach \k in {1,...,10} {\draw[black!30,line width=0.4pt] (110,{540-46.8*\k}) -- (1050,{540-46.8*\k});}
+% bars
+\foreach \h [count=\i from 0] in {90,55,45,15,10,5} {\draw[line width=0.9pt, fill=black!18] ({110+156.67*\i},540) rectangle ({110+156.67*(\i+1)},{540-4.68*\h});}
+\draw (110,540) -- (1050,540);
+\foreach \i in {0,...,6} {\draw ({110+156.67*\i},540) -- ({110+156.67*\i},548);}
+% axis numbers
+\foreach \k in {0,...,10} {\pgfmathtruncatemacro\v{10*\k}\node[anchor=east,font=\scriptsize] at (98,{540-46.8*\k}) {\v};
+  \node[anchor=west,font=\scriptsize] at (1060,{540-46.8*\k}) {\v\%};}
+% categories
+\foreach \t [count=\i from 0] in {damaged parts,Dirty,Missing instructions,Missing Parts,Unpainted,Poor Quality} {\node[font=\scriptsize] at ({188.3+156.67*\i},569) {\t};}
+% cumulative percentage line
+\draw[line width=0.9pt] (188.3,348.5) -- (345,231.5) -- (501.7,135.8) -- (658.3,103.9) -- (815,82.6) -- (971.7,72);
+% titles
+\node[font=\footnotesize\bfseries] at (588,32) {Flat pack furniture defects};
+\node[font=\footnotesize\bfseries] at (580,612) {Flat Pack Furniture Defects};
+\node[font=\footnotesize\bfseries,rotate=90] at (40,310) {Frequency};
+\node[font=\footnotesize\bfseries,rotate=90] at (1140,310) {Cumulative percentage frequency};
+\end{tikzpicture}
+\end{document}

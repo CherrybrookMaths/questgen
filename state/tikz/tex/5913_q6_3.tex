@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,draw,minimum size=0.47cm,inner sep=0pt,font=\fontsize{11}{13}\selectfont}, every node/.append style={font=\fontsize{9}{11}\selectfont}]
+\node[v] (G) at (44,50) {$G$}; \node[v] (H) at (352,73) {$H$}; \node[v] (K) at (218,173) {$K$};
+\node[v] (I) at (518,178) {$I$}; \node[v] (J) at (372,263) {$J$};
+\path (0,0) (560,390);
+\draw (G) -- (K) (H) -- (K) (H) -- (I) (K) -- (J);
+\node at (166,113) {15};
+\node at (311,132) {12};
+\node at (455,109) {18};
+\node at (302,205) {19};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (32,297) -- (32,35);
+  \draw[->] (32,297) -- (578,297);
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=-2.5:2.5] ({262+80*\x},{230-155*exp(-(\x*\x)/2)});
+\end{tikzpicture}
+\end{document}

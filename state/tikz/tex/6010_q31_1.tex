@@ -2,8 +2,8 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-% grid (light grey), only where not inside a bar
-\begin{scope}[line width=0.4pt, black!35]
+% grid (light grey, dotted as on the paper), only where not inside a bar
+\begin{scope}[line width=0.4pt, black!45, dash pattern=on 1pt off 1pt]
 \foreach \y in {405.7,356.4,307.1}{\draw (130,\y)--(173,\y); \draw (516,\y)--(565,\y);}
 \draw (130,257.8)--(310.2,257.8); \draw (516,257.8)--(565,257.8);
 \draw (130,208.5)--(378.8,208.5); \draw (516,208.5)--(565,208.5);
@@ -24,8 +24,8 @@
 \foreach \x/\l in {207.3/145,275.9/155,344.5/165,413.1/175,481.7/185}{\node at (\x,490) {\l};}
 % polygon
 \draw[line width=0.9pt] (173,455)--(241.6,307.1)--(310.2,282.5)--(378.8,233.2)--(447.4,183.9)--(516,159.2);
-\node[font=\Large\bfseries] at (345,25) {Heights of factory workers};
+\node[font=\large\bfseries] at (345,27) {Heights of factory workers};
 \node[rotate=90] at (38,282) {Number of people};
-\node at (345,530) {Height (cm)};
+\node at (345,533) {Height (cm)};
 \end{tikzpicture}
 \end{document}

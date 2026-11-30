@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\T{61.53}% tangent point: tan t = (311*120)/(115*176)
+% front end
+\draw (14,160)--(366,160);
+\draw plot[smooth,samples=90,domain=0:180] ({190+176*cos(\x)},{160+120*sin(\x)});
+% top edges
+\draw (14,160)--(325,45)--(677,45)--(366,160);
+% back end: visible part and hidden part
+\draw plot[smooth,samples=40,domain=0:\T] ({501+176*cos(\x)},{45+120*sin(\x)});
+\draw[aux] plot[smooth,samples=70,domain=\T:180] ({501+176*cos(\x)},{45+120*sin(\x)});
+% lower silhouette
+\draw ({190+176*cos(\T)},{160+120*sin(\T)})--({501+176*cos(\T)},{45+120*sin(\T)});
+\node at (140,82) {2.1 m};
+\node at (510,24) {60 cm};
+\end{tikzpicture}
+\end{document}

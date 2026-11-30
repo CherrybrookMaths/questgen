@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\draw[->] (40,297)--(538,297);
+\draw[->] (250,514)--(250,51);
+\foreach \i in {-2,-1,1,2,3} \draw ({250+71*\i},292)--({250+71*\i},302);
+\foreach \i in {-2,-1,1,2} \draw (245,{297-71*\i})--(255,{297-71*\i});
+\foreach \i/\t in {-2/$-2$,-1/$-1$,1/$1$,2/$2$,3/$3$} \node[anchor=north] at ({250+71*\i},307) {\t};
+\node[anchor=east] at (242,155) {$2$};
+\node[anchor=north east] at (246,229) {$1$};
+\node[anchor=east] at (242,368) {$-1$};
+\node[anchor=east] at (242,439) {$-2$};
+\node[anchor=north] at (522,307) {$x$};
+\node[anchor=east] at (240,57) {$y$};
+\draw[<->,line width=0.9pt] (102.3,176.8)--(505.6,311.2);
+\end{tikzpicture}
+\end{document}

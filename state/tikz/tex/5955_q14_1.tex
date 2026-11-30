@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (78,432)--(462,432); \draw[->] (78,432)--(78,48);
+\node at (478,433) {$x$}; \node at (74,22) {$y$};
+\draw (395,425)--(395,439); \draw (71,110)--(85,110);
+\node[font=\small] at (393,466) {$100$}; \node[font=\small] at (40,110) {$100$};
+\draw[line width=0.9pt,smooth,samples=90,domain=-0.04:2.05,variable=\t] plot ({78+3.17*10^\t},{432-322/(10^\t)});
+\end{tikzpicture}
+\end{document}

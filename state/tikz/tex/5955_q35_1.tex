@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.2573cm,y=3.9624cm]
+\draw[<->] (-3.33,0)--(3.4,0) node[right] {$z$};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-3.17:3.14] (\x,{exp(-\x*\x/2)});
+\foreach \z in {-2,-1,0,1,2} \draw (\z,0)--(\z,{exp(-\z*\z/2)});
+\foreach \z in {-3,3} \draw (\z,-0.025)--(\z,0.025);
+\foreach \z/\t in {-3/-3,-2/-2,-1/-1,0/0,1/1,2/2,3/3} \node[anchor=north] at (\z,-0.04) {$\t$};
+\end{tikzpicture}
+\end{document}

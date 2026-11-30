@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\def\Y#1{(440-(#1-46)*32.67)}
+\foreach \v in {48,50,...,58}{\draw[black!45,line width=0.4pt,dash pattern=on 0.6pt off 1.2pt] (147,{\Y{\v}}) -- (472,{\Y{\v}});}
+\fill[shade dots] (175,440) rectangle (266,{\Y{48}});
+\fill[shade dots] (323,440) rectangle (415,{\Y{52}});
+\draw (175,440) rectangle (266,{\Y{48}});
+\draw (323,440) rectangle (415,{\Y{52}});
+\draw (147,440) -- (472,440);
+\draw[->] (147,440) -- (147,8);
+\foreach \v in {46,48,...,58}{\draw (139,{\Y{\v}}) -- (147,{\Y{\v}}); \node[anchor=east] at (133,{\Y{\v}}) {\v};}
+\node at (220,465) {Brand X};
+\node at (368,465) {Brand Y};
+\node[font=\footnotesize\bfseries] at (310,14) {Survey Results};
+\node at (40,14) {(A)};
+\node[rotate=90] at (65,275) {Percentage of responses};
+\end{tikzpicture}
+\end{document}

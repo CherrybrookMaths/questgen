@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (70,432) -- (462,432);
+  \draw[->] (78,440) -- (78,46);
+  \draw (70,110) -- (88,110);
+  \draw (397,424) -- (397,440);
+  \node[anchor=east, font=\small] at (64,110) {$100$};
+  \node[font=\small] at (397,468) {$100$};
+  \node[font=\large] at (74,20) {$y$};
+  \node[font=\large] at (480,434) {$x$};
+  \draw[line width=0.9pt,->] plot[smooth, domain=0:4.80, samples=90, variable=\t] ({395.6-1000/(3.17*exp(\t))},{431-3.17*exp(\t)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (124,404)--(778,404);
+  \draw (124,404)--(124,108);
+  \draw (450,404)--(450,80);
+  \draw (778,404)--(778,142);
+  \draw plot[smooth, tension=0.6] coordinates {(124,108) (200,55) (285,33) (370,52) (450,80) (550,108) (640,135) (715,143) (778,142)};
+  \draw (124,388)--(140,388)--(140,404);
+  \draw (450,388)--(466,388)--(466,404);
+  \draw (778,388)--(762,388)--(762,404);
+  \draw (288,387)--(288,421);
+  \draw (613,387)--(613,421);
+  \fill (450,404) circle (1.3pt);
+  \draw[<->] (124,467)--(778,467);
+  \node[font=\small] at (450,452) {30 m};
+  \node at (74,232) {13 m};
+  \node at (390,230) {13.9};
+  \node at (820,228) {12 m};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\Large]
+\newcommand\crit[2]{\draw[line width=0.9pt] (#1)--(#2); \draw ($(#1)!0.08!(#2)!3pt!-90:(#2)$) -- ($(#2)!0.08!(#1)!3pt!90:(#1)$);}
+\coordinate (C) at (85,210); \coordinate (D) at (297,85); \coordinate (E) at (540,208);
+\coordinate (F) at (337,292); \coordinate (G) at (285,438);
+\draw (D)--(E); \draw (C)--(G); \draw (F)--(G);
+\crit{C}{D}\crit{C}{F}\crit{F}{E}\crit{G}{E}
+\foreach \p in {C,D,E,F,G} \node[pt] at (\p) {};
+\node at (42,208) {$C$};
+\node at (297,50) {$D$};
+\node at (585,210) {$E$};
+\node at (337,256) {$F$};
+\node at (285,478) {$G$};
+\node at (203,98) {$3$};
+\node at (440,118) {$4$};
+\node at (255,234) {$3$};
+\node at (432,226) {$2$};
+\node at (222,324) {$6$};
+\node at (334,362) {$7$};
+\node at (390,306) {$5$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={X(\t)=346+\t*966;Y(\v)=367-(\v-60)*9.17;}]
+\tikzset{minor/.style={line width=0.4pt,black!70,dash pattern=on 0.6pt off 1.4pt}}
+\def\hole#1{(300,{Y(#1)-12})--(300,{Y(#1)+12})--(343,{Y(#1)+12})--(343,{Y(#1)-12})--cycle}
+\begin{scope}
+\clip (30,-5)--(940,-5)--(940,470)--(30,470)--cycle \hole{90} \hole{80} \hole{70} \hole{60};
+\foreach \i in {1,...,44}{\pgfmathtruncatemacro\r{mod(\i,5)}
+  \ifnum\r=0\else\draw[minor] ({X(-0.3+\i*0.02)},{Y(50)})--({X(-0.3+\i*0.02)},0);\fi}
+\foreach \i in {1,...,24}{\pgfmathtruncatemacro\r{mod(\i,5)}
+  \ifnum\r=0\else\draw[minor] ({X(-0.3)},{Y(50+\i*2)})--({X(0.6)},{Y(50+\i*2)});\fi}
+\foreach \v in {50,60,70,80,90}\draw ({X(-0.3)},{Y(\v)})--({X(0.6)},{Y(\v)});
+\foreach \t in {-0.3,-0.2,-0.1,0.1,0.2,0.3,0.4,0.5,0.6}\draw ({X(\t)},{Y(50)})--({X(\t)},0);
+\end{scope}
+\draw ({X(0)},0)--({X(0)},405)--++(7,4)--++(-14,7)--++(14,7)--++(-14,7)--++(14,7)--++(-7,4)--({X(0)},{Y(50)});
+\foreach \v in {60,70,80,90}\node at (322,{Y(\v)}) {\v};
+\foreach \t/\l in {-0.3/$-0.3$,-0.2/$-0.2$,-0.1/$-0.1$,0/0,0.1/0.1,0.2/0.2,0.3/0.3,0.4/0.4,0.5/0.5,0.6/0.6}
+  \node at ({X(\t)},496) {\l};
+\node at (490,552) {Temperature difference from 37$^\circ$ C};
+\node[rotate=90] at (14,265) {Resting heart rate (bpm)};
+\draw ({X(-0.3)},{Y(69)})--({X(0.5)},{Y(85)});
+\foreach \t/\v in {-0.3/77,-0.3/70,-0.2/74,-0.2/63,-0.1/65,0/78,0.2/79,0.5/86}\fill ({X(\t)},{Y(\v)}) circle (5);
+\end{tikzpicture}
+\end{document}

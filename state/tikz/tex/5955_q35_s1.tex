@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9398cm,y=2.9337cm]
+\fill[shade] (-3.2,0) -- plot[smooth,samples=30,domain=-3.2:-1.8] (\x,{exp(-\x*\x/2)}) -- (-1.8,0) -- cycle;
+\draw[<->] (-3.32,0)--(3.26,0) node[right,font=\small] {$z$};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-3.17:3.14] (\x,{exp(-\x*\x/2)});
+\foreach \z in {-1.8,-1,0,1,2} \draw (\z,0)--(\z,{exp(-\z*\z/2)});
+\foreach \z in {-3,3} \draw (\z,-0.025)--(\z,0.025);
+\foreach \z/\t in {-3/-3,-2/-2,-1/-1,0/0,1/1,2/2,3/3} \node[anchor=north,font=\small] at (\z,-0.04) {$\t$};
+\end{tikzpicture}
+\end{document}

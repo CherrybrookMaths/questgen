@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (70,434) -- (462,434);
+  \draw[->] (78,442) -- (78,50);
+  \foreach \y/\v in {363/100,293/200,222/300,151/400,80/500} {
+    \draw (71,\y) -- (85,\y);
+    \node[anchor=east, font=\small] at (64,\y) {$\v$};
+  }
+  \node[font=\large] at (74,22) {$y$};
+  \node[font=\large] at (480,436) {$x$};
+  \draw[line width=0.9pt,->] plot[smooth, domain=0:1, samples=90, variable=\u] ({78+294*\u},{434-70.8*exp(1.69*\u)});
+\end{tikzpicture}
+\end{document}

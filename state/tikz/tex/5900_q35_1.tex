@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (157,461)--(732,461);
+\draw[->] (157,461)--(157,35);
+\draw (157,461)--(157,470);
+\foreach \m in {0,...,10} {\draw ({206+47.3*\m},461)--({206+47.3*\m},470);
+  \node[font=\small] at ({206+47.3*\m},493) {\m};}
+\foreach \n in {1,...,8} {\draw (149,{461-47.15*\n})--(157,{461-47.15*\n});
+  \node[anchor=east,font=\small] at (141,{461-47.15*\n}) {\n};}
+\foreach \m/\c in {0/7,1/2,2/2,3/2,4/2,8/1,9/6,10/8}
+  \foreach \n in {1,...,\c} \fill ({206+47.3*\m},{461-47.15*\n}) circle[radius=6];
+\node[font=\small] at (447,537) {Mark};
+\node[font=\small,rotate=90] at (76,278) {Number of students};
+\end{tikzpicture}
+\end{document}

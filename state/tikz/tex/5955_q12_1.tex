@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (133,202); \coordinate (P) at (280,73); \coordinate (Q) at (431,144);
+\coordinate (R) at (659,82); \coordinate (T) at (899,229); \coordinate (U) at (624,353);
+\draw[mid=0.6] (S)--(P);
+\draw[mid=0.55] (P)--(R);
+\draw[mid=0.6] (P)--(Q);
+\draw[mid=0.55] (R)--(Q);
+\draw[mid=0.55] (Q)--(T);
+\draw[mid=0.6] (U)--(Q);
+\draw[mid=0.55] (S)--(U);
+\draw[mid=0.55] (U)--(T);
+\draw[mid=0.55] (R)--(T);
+\foreach \p in {S,P,Q,R,T,U} \fill (\p) circle (8);
+\draw[aux] (650,12) .. controls (620,40) and (600,60) .. (597,110)
+  .. controls (594,160) and (590,190) .. (540,212)
+  .. controls (480,235) and (455,255) .. (452,300)
+  .. controls (450,335) and (425,348) .. (402,354);
+\node at (182,113) {5}; \node at (470,32) {8}; \node at (342,135) {4}; \node at (552,135) {3};
+\node at (673,153) {12}; \node at (793,130) {6}; \node at (500,275) {7}; \node at (368,312) {9};
+\node at (771,318) {4};
+\node at (58,197) {Source}; \node at (948,207) {Sink}; \node at (360,377) {Cut $A$};
+\end{tikzpicture}
+\end{document}

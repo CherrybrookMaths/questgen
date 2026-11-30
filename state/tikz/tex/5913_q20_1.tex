@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeresultsep{1.5cm}
+  \treewidth{1}{$B$}\treewidth{1}{$R$}
+  \treewidth{2}{$B$}\treewidth{2}{$R$}
+  \treecolumns{2}
+  \treeroot{O}{0cm}
+  \treenode{B}{1}{1.7cm}{$B$}
+  \treenode{R}{1}{-1.7cm}{$R$}
+  \treenode{BB}{2}{2.4cm}{$B$}
+  \treebranch{O}{B}{$\dfrac{7}{12}$}
+  \treebranch{O}{R}{}
+  \treebranch{B}{BB}{}
+  \treehead{1}{3.3cm}{1st discs}
+  \treehead{2}{3.3cm}{2nd disc}
+  \treeresulthead{3.3cm}{Outcomes}
+  \treeresult{2.4cm}{$BB$}
+\end{tikzpicture}
+\end{document}

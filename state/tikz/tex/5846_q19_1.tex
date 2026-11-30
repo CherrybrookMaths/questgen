@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (U) at (73,388); \coordinate (V) at (452,138); \coordinate (W) at (700,588);
+\draw[aux,->] (U) -- (73,195);
+\draw[aux,->] (V) -- (452,12);
+\draw (U) -- node[sloped, above, pos=0.49, inner sep=3pt] {70 km} (V);
+\draw (V) -- node[sloped, above, pos=0.5, inner sep=3pt] {82 km} (W);
+\foreach \p in {U,V,W} \fill (\p) circle (1.3pt);
+% 55 arc
+\draw[aux, shift={(U)}, domain=33.4:90, samples=40, smooth] plot ({145*cos(\x)},{-145*sin(\x)});
+\node at (128,292) {$55^\circ$};
+\node at (55,295) {N};
+% 150 arc
+\draw[aux, shift={(V)}, domain=-61.1:90, samples=80, smooth] plot ({116*cos(\x)},{-116*sin(\x)});
+\node at (512,124) {$150^\circ$};
+\node at (430,78) {N};
+\node[font=\large] at (437,192) {$V$};
+\node[font=\large] at (22,410) {$U$};
+\end{tikzpicture}
+\end{document}

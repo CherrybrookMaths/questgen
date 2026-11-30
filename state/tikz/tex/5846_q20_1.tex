@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.07582cm,y=0.008319cm]
+\draw[black!35,line width=0.35pt] (0,0) grid[xstep=2,ystep=20] (100,1000);
+\draw[->] (0,0) -- (107,0);
+\draw[->] (0,0) -- (0,1040);
+\foreach \x in {0,10,...,100} \draw (\x,0) -- (\x,-9) node[below,font=\fontsize{9}{11}\selectfont,inner sep=2pt] {\x};
+\foreach \y in {0,100,...,1000} \draw (0,\y) -- (-1,\y) node[left,font=\fontsize{9}{11}\selectfont,inner sep=2pt] {\y};
+\draw[line width=0.9pt] (0,0) -- (100,1000);
+\draw[line width=0.9pt] (0,420) -- (100,820);
+\node[anchor=west] at (101.5,1003) {Revenue};
+\node[anchor=west] at (103,817) {Cost};
+\node[rotate=90,font=\fontsize{9}{11}\selectfont] at (-13,500) {amount (\$)};
+\node[font=\fontsize{9}{11}\selectfont] at (50,-92) {number of masks};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% light grid: every person, every $50
+\foreach \i in {1,...,40} {\draw[black!20,line width=0.4pt] ({148+22*\i},111) -- ({148+22*\i},1000);}
+\foreach \j in {1,...,36} {\draw[black!20,line width=0.4pt] (148,{1000-24.694*\j}) -- (1028,{1000-24.694*\j});}
+% darker grid: every 5 people, every $200
+\foreach \i in {5,10,...,40} {\draw[black!40,line width=0.4pt] ({148+22*\i},111) -- ({148+22*\i},1000);}
+\foreach \j in {4,8,...,36} {\draw[black!40,line width=0.4pt] (148,{1000-24.694*\j}) -- (1028,{1000-24.694*\j});}
+% ticks
+\foreach \i in {1,...,40} {\draw ({148+22*\i},994) -- ({148+22*\i},1006);}
+\foreach \j in {2,4,...,36} {\draw (142,{1000-24.694*\j}) -- (154,{1000-24.694*\j});}
+% axes
+\draw[->] (148,1000) -- (1058,1000);
+\draw[->] (148,1000) -- (148,82);
+\node[anchor=west] at (1060,1000) {$x$};
+\node at (147,37) {$C$};
+\foreach \i in {5,10,...,40} {\node at ({148+22*\i},1037) {\i};}
+\foreach \v in {200,400,...,1800} {\node[anchor=east] at (130,{1000-0.49389*\v}) {\v};}
+\node[rotate=90] at (35,540) {Dollars (\$)};
+\node at (600,1122) {Number of people};
+% income line I = 45x
+\draw[line width=0.9pt] (148,1000) -- (1028,111);
+\end{tikzpicture}
+\end{document}

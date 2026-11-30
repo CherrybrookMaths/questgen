@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, v/.style={circle, draw, minimum size=0.47cm, inner sep=0pt, font=\small}]
+  \node[v] (G) at (60,48) {$G$};
+  \node[v] (H) at (368,70) {$H$};
+  \node[v] (K) at (234,170) {$K$};
+  \node[v] (I) at (536,174) {$I$};
+  \node[v] (L) at (80,278) {$L$};
+  \node[v] (J) at (390,265) {$J$};
+  \draw (G)--(K); \draw (K)--(H); \draw (H)--(I); \draw (K)--(J); \draw (J)--(I); \draw (K)--(L);
+  \begin{scope}[font=\footnotesize]
+  \node at (176,106) {15};
+  \node at (325,132) {12};
+  \node at (470,104) {18};
+  \node at (326,206) {19};
+  \node at (184,228) {16};
+  \node at (486,234) {17};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{v/.style={circle, draw, minimum size=38*0.0127cm, inner sep=0pt, font=\small}}
+  \node[v] (A) at (48,72) {$A$};
+  \node[v] (C) at (285,125) {$C$};
+  \node[v] (B) at (185,205) {$B$};
+  \node[v] (D) at (535,205) {$D$};
+  \node[v] (E) at (368,268) {$E$};
+  \node[v] (F) at (245,415) {$F$};
+  \draw (A.60) .. controls (80,5) and (150,0) .. (C.150);
+  \draw (A.-50) .. controls (100,120) and (130,180) .. (B.150);
+  \draw (A.-90) .. controls (60,250) and (70,420) .. (F.180);
+  \draw (C.-140) .. controls (235,140) and (215,160) .. (B.40);
+  \draw (C.-40) .. controls (370,170) and (368,200) .. (E.90);
+  \draw (C.40) .. controls (360,70) and (420,60) .. (470,180) .. controls (490,230) and (500,260) .. (D.-150);
+  \draw (B.-60) .. controls (210,270) and (240,290) .. (E.180);
+  \draw (B.-120) .. controls (110,280) and (180,330) .. (F.120);
+  \draw (E.-20) .. controls (420,300) and (260,320) .. (F.70);
+  \draw (D.-70) .. controls (570,320) and (500,370) .. (F.10);
+\end{tikzpicture}
+\end{document}

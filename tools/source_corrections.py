@@ -1461,3 +1461,121 @@ for _d, _s in ((5846, 'Abbotsleigh'), (5876, 'Blacktown Boys High School'), (590
                (5955, 'Northern Beaches Secondary College Manly Campus'), (6010, "Saint Ignatius' College"), (6035, 'St George Girls High School')):
     db.execute("update documents set school_formal=?, task_code='AT4' where id=? and school_formal is null", (_s, _d))
 db.commit(); print('done s18 naming')
+
+# Standard batch s18 (30 Nov, found by the API verifier; 2023 Abbotsleigh, Blacktown Boys, Gosford, Hunters Hill, Hurlstone, Killara,
+# Manly, Riverview, St George Girls AT4), checked by hand against the paper. Left for review (triage shows them): Abbotsleigh Q10 (key D
+# weak positive; the plot reads as moderate to strong), Q26 (rack side 26.3 cm = 10 radii; a triangle holding 5 balls a side is about
+# 30.1 cm), Q36(b) (school: weak negative; the points sit fairly close to the line, r about -0.87); Gosford Q33(c) (school: windows
+# 150-200 mm from 1.7 mm on a 1:100 plan; scaled against the 6050 mm dimension each window is about 1800 mm); St George Girls Q35 (the
+# stem says 250 people, the table totals 240).
+C36 = [
+ # Abbotsleigh 2023 Q20(c): cost = 420 + 4n, so 100 masks cost $820
+ (14215, [(r'\text{Profit}&=1000-810\\&=\$190', r'\text{Cost}&=420+4\times100\\&=\$820\\\text{Profit}&=1000-820\\&=\$180')], [],
+  r'the cost of 100 masks was read as $\$810$; the model $420+4n$ (and the graph\'s cost line) gives $\$820$, so the profit is $\$180$, not $\$190$', None),
+ # Blacktown Boys 2023 Q17: 200 / 14.628... = 13.67
+ (14257, [(r'&\approx 7.31 \text{ ml} \end{aligned}$$', r'&= 7.3142\ldots \text{ ml} \end{aligned}$$'),
+          (r'$$\text{Daily dose} = 7.31\times 2 = 14.628 \text{ ml}$$', r'$$\text{Daily dose} = 7.3142\ldots\times 2 = 14.628\ldots \text{ ml}$$'),
+          (r'\dfrac{200}{14.628} \\ &\approx 13.68 \text{ days}', r'\dfrac{200}{14.628\ldots} \\ &= 13.671875 \\ &\approx 13.67 \text{ days}'),
+          (r'\text{the bottle lasts about } 13.68 \text{ days}', r'\text{the bottle lasts about } 13.67 \text{ days (13 full days)}')], [],
+  r'$7.31\times2$ was written $14.628$ and $200\div14.628$ as $13.68$; unrounded, $200\div14.628\ldots=13.671875\approx13.67$ days', None),
+ # Blacktown Boys 2023 Q25(d): the line from (c) is l = 0.15m + 210.6
+ (14272, [(r'275 &= 0.15m+210 \\ m &= \dfrac{275-210}{0.15} \\ &\approx 433.33', r'275 &= 0.15m+210.6 \\ m &= \dfrac{275-210.6}{0.15} \\ &= 429.33\ldots'),
+          (r'$$\therefore\ m\approx 433 \text{ g}$$', r'$$\therefore\ m\approx 429 \text{ g}$$' + '\n' + r'(With the calculator\'s unrounded gradient $0.152571\ldots$: about $422$ g.)')], [],
+  r'the working substituted $210$ for the intercept $210.6$ found in (c) ($433$ g); with $l=0.15m+210.6$ the mass is $429$ g ($422$ g with the unrounded gradient)', None),
+ # Blacktown Boys 2023 Q28: AC is in triangle ACD (3, 8); theta is in triangle ABC (AB 4.9)
+ (14278, [(r"In right-angled triangle $ABC$, use Pythagoras' theorem.", r"In right-angled triangle $ACD$, use Pythagoras' theorem.")], [],
+  r'the working named triangle $ABC$; $AC^2=8^2+3^2$ is in triangle $ACD$ (answer unchanged)', None),
+ (14279, [(r'In right-angled triangle $ACD$, use the cosine ratio.', r'In right-angled triangle $ABC$, use the cosine ratio.')], [],
+  r'the working named triangle $ACD$; $\cos\theta=\dfrac{4.9}{8.5}$ is in triangle $ABC$ (answer unchanged)', None),
+ # Blacktown Boys 2023 Q36(a): the hemisphere is at the bottom; 17.59 / 5 = 3.52
+ (14295, [(r'The container has a curved cylinder surface, a hemisphere top and a circular base.', r'The container has a curved cylinder surface, a hemisphere at the bottom and a circular top.'),
+          (r'\dfrac{17.59}{5} \\ &\approx 3.51', r'\dfrac{17.59}{5} \\ &\approx 3.52')], [],
+  r'the working put the hemisphere on top (the figure has it at the bottom, with the flat circle on top) and gave $17.59\div5\approx3.51$ ($3.52$); answer unchanged', None),
+ # Blacktown Boys 2023 Q37(c): sin^-1(0.9904) = 82.0
+ (14299, [(r'&\approx 82.7^\circ \\ &\approx 83^\circ', r'&= 82.03\ldots^\circ \\ &\approx 82^\circ'), (r'$$\therefore\ \angle CWD \approx 83^\circ$$', r'$$\therefore\ \angle CWD \approx 82^\circ$$')], [],
+  r'$\sin^{-1}\left(\dfrac{12\sin50^\circ}{9.282}\right)$ was given as $82.7^\circ\approx83^\circ$; it is $82.03^\circ\approx82^\circ$ (the cosine rule agrees)', None),
+ # Gosford 2023 Q1: the box plot (140, 150, 155, 190, 200) is positively skewed; the school keyed C (negatively skewed)
+ (14666, [], [], r'the school\'s key was C (negatively skewed); the plot\'s upper whisker and box are far longer than the lower ones, so the data are positively skewed: key changed to B', None),
+ # Gosford 2023 Q16: 7/20
+ (14301, [(r'P(\text{clubs}) &= \dfrac{7}{25}', r'P(\text{clubs}) &= \dfrac{7}{20}')], [], r'$P(\text{clubs})$ was written $\dfrac{7}{25}$; it is $\dfrac{7}{20}$ (answer unchanged)', None),
+ # Gosford 2023 Q23: the figure is in cm
+ (14309, [(r'&\approx 12.57 \text{ m}', r'&\approx 12.57 \text{ cm}'), (r'&= 36.57 \text{ m}', r'&= 36.57 \text{ cm}'), (r'P \approx 36.6 \text{ m}', r'P \approx 36.6 \text{ cm}')], [],
+  r'the working gave the lengths in metres; the figure is in centimetres ($36.6$ cm)', None),
+ # Gosford 2023 Q40: 1200^2 + 1200^2 - 2(1200)(1200)cos 50 = 1 028 772
+ (14683, [(r'&\approx 1\,028\,837', r'&\approx 1\,028\,772')], [], r'$XY^2$ was written $1\,028\,837$; it is $1\,028\,771.7\ldots$, which gives the stated $XY\approx1014.28$ mm (answer unchanged)', None),
+ # Hunters Hill 2023 Q19: the semicircle has diameter 24 (radius 12)
+ (14342, [(r'a semicircle of diameter $12$ (radius $6$)', r'a semicircle of diameter $24$ (radius $12$)')], [], r'the working said the semicircle has diameter $12$ (radius $6$); the figure and the working use diameter $24$, radius $12$ (answer unchanged)', None),
+ # Hunters Hill 2023 Q36(b): AB to 13 also gives 37
+ (14382, [(r'Only edge $CB$ can be increased to give an increase of $3$ L/min.' + '\n' + r'$$\therefore\ \text{edge } CB$$',
+           r'Raising $CB$ from $6$ to $9$ lets $C$ pass on all it receives ($12$ from $S$ and $6$ from $A$): $B$ then receives $10+9=19$ and $E$ receives $9+9=18$, a maximum flow of $37$ L/min.' + '\n\n' +
+           r'Raising $AB$ from $10$ to $13$ also works: $A$ sends $13$ to $B$ and $3$ to $C$, $C$ sends $6$ to $B$ and $9$ to $E$, $D$ sends $9$ to $E$, so $19$ reach $T$ through $B$ and $18$ through $E$: $37$ L/min.' + '\n' +
+           r'$$\therefore\ \text{edge } CB \text{ (the school\'s answer; } AB \text{ also gives } 37 \text{ L/min)}$$')], [],
+  r'the working said only $CB$ gives $+3$ L/min; raising $AB$ to $13$ also gives $37$ L/min (the school\'s criterion accepts $BC$)', None),
+ # Hunters Hill 2023 Q37(b): to the nearest square kilometre
+ (14384, [(r'$$56.7311 + 47.6927 = 104.4 \text{ km}^2$$', r'$$56.7311 + 47.6927 = 104.42\ldots \approx 104 \text{ km}^2$$')], [], r'the total was left as $104.4$ km$^2$; the question asks for the nearest square kilometre: $104$ km$^2$', None),
+ # Killara 2023 Q27(b): 157.426... x 2.5, to the nearest litre
+ (14462, [(r'V &= 157\times 2.5 \\ &= 392.5 \text{ m}^3 \\ &= 392\,500 \text{ L}', r'V &= 157.426\ldots\times 2.5 \\ &= 393.566\ldots \text{ m}^3 \\ &\approx 393\,566 \text{ L}')], [],
+  r'the working used the area rounded to $157$ m$^2$ ($392\,500$ L); with part (a)\'s $157.426\ldots$ m$^2$ the volume is $393\,566$ L to the nearest litre ($393\,500$ L from $157.4$)', None),
+ # Killara 2023 Q33(c): C runs from 0 to the node with LST 17
+ (14475, [(r'$$\text{Float time for activity C}=5 \text{ weeks}$$', r'Activity $C$ starts at time $0$ and ends at the node with latest start time $17$.' + '\n' + r'$$\begin{aligned} \text{Float} &= 17-0-3 \\ &= 14 \text{ weeks} \end{aligned}$$' + '\n' + r'$$\therefore\ \text{float time for activity } C = 14 \text{ weeks}$$')], [],
+  r'the school\'s answer was $5$ weeks; $C$ (3 weeks) runs from the start to the node whose latest time is $17$, so its float is $17-0-3=14$ weeks', None),
+ (14473, [], [], r'the school\'s network had three wrong latest start times (after $A$ $10$, after $B$ $14$, after $G$ $14$); from the backward scan they are $11$, $9$ and $15$ (critical path $B$-$E$-$F$-$H$-$J$, 18 weeks); the redrawn network shows the corrected values', None),
+ # Gosford 2023 Q43(a): the node after A
+ (14335, [], [], r'the school\'s network gave the node after $A$ as EST $3$ / LST $3$; its latest start time is $14-7=7$ (the redrawn network shows $3$ / $7$)', None),
+ # Manly 2023 Q9: option B has 8 edges
+ (14724, [(r'Option B has 7 edges and contains the cycle $A$-$B$-$D$-$E$-$A$.', r'Option B has 8 edges and contains the cycles $A$-$B$-$D$-$E$-$A$ and $D$-$F$-$G$-$D$.')], [],
+  r'the working said option B has 7 edges; it has 8 ($CB$, $BA$, $BD$, $AE$, $ED$, $DF$, $DG$, $FG$) and a second cycle $D$-$F$-$G$ (key A unchanged)', None),
+ # Manly 2023 Q17: 2:30 pm Tuesday - 15 h = 11:30 pm Monday
+ (14491, [(r'2{:}30\text{ pm Tuesday} - 15\text{ h} &= 11{:}30\text{ am Monday}', r'2{:}30\text{ pm Tuesday} - 15\text{ h} &= 11{:}30\text{ pm Monday}'), (r'$$\therefore\ \text{11:30 am Monday}$$', r'$$\therefore\ \text{11:30 pm Monday}$$')], [],
+  r'the school\'s answer was 11:30 am Monday; 15 hours before 2:30 pm Tuesday is 11:30 pm Monday', None),
+ # St George Girls 2023 Q11: adding 5 leaves the mean at 5
+ (14605, [(r'Adding $5$ or $4$ would lower the mean.', r'Adding $5$ would leave the mean at $\dfrac{45}{9}=5$ (and make the median $5$); adding $4$ would lower it.')], [],
+  r'the working said adding $5$ lowers the mean; it leaves it at $5$ (key B unchanged)', None),
+ # St George Girls 2023 Q18: measurements to the nearest 0.1 cm
+ (14612, [('Each measurement is correct to the nearest $0.5$ cm... the maximum values are half a unit above the measurement.\n\n', '')], [], r'the first line said the measurements are to the nearest $0.5$ cm, against the next line ($0.1$ cm); removed (answer unchanged)', None),
+ # St George Girls 2023 Q26(b): 60 pi = 188.4956
+ (14629, [(r'&= 188.5 \text{ cm}^2 \\ &\approx 189 \text{ cm}^2', r'&= 188.4955\ldots \text{ cm}^2 \\ &\approx 188 \text{ cm}^2')], [], r'$60\pi=188.4955\ldots$ was rounded to $188.5$ and then up to $189$; to the nearest square centimetre it is $188$ cm$^2$', None),
+ # St George Girls 2023 Q29: 583.3 rounds to 583
+ (14634, [('Round up, as a population is a whole number of magpies.\n\n', ''), (r'$$\therefore\ P \approx 584 \text{ magpies}$$', r'$$\therefore\ P \approx 583 \text{ magpies}$$')], [],
+  r'the school rounded $583.3$ up to $584$ ("a population is a whole number"); an estimate is rounded to the nearest whole number: $583$', None),
+ # St George Girls 2023 Q34(a): four decimal places
+ (14640, [(r'$$r = 0.96158$$', r'$$\begin{aligned} r &= 0.96158\ldots \\ &\approx 0.9616 \end{aligned}$$')], [], r'$r$ was left as $0.96158$; the question asks for four decimal places: $0.9616$', None),
+ # St George Girls 2023 Q35(a): nearest percent; 240 people
+ (14643, [(r'From the table, $20$ of the $240$ females do not enjoy fishing.', r'From the table, $20$ of the $240$ people are females who do not enjoy fishing.'),
+          (r'&= \dfrac{1}{12} \end{aligned}$$', r'&= \dfrac{1}{12} \\ &= 8.33\ldots\% \\ &\approx 8\% \end{aligned}$$' + '\n' + r'(With the $250$ people of the stem: $\dfrac{20}{250}=8\%$.)')], [],
+  r'the working spoke of "the $240$ females" (there are $85$; $240$ is everyone in the table) and stopped at $\dfrac{1}{12}$; to the nearest percent it is $8\%$', None),
+]
+for sid, lat, crit, note, extra in C36:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+if db.execute("select is_correct from mcq_options where question_id=9369 and label='C'").fetchone()[0]:   # 2023 Gosford AT4 Q1: key C -> B (positively skewed)
+    db.execute("update mcq_options set is_correct=(label='B') where question_id=9369")
+# 2023 Manly AT4 Q26 (QID 9549): '10%' unescaped in the question text (LaTeX drops the rest of the line)
+db.execute(r"update parts set latex=replace(latex, 'at a rate of 10% per annum', 'at a rate of 10\% per annum') where id=15087")   # idempotent: the escaped text no longer matches
+# Gosford 2023 Q38(c) and Q43(d): no solution after the import (the parse left them blank)
+if not db.execute('select 1 from solutions where part_id=14868').fetchone():
+    db.execute("insert into solutions(part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (14868, 9406, 'generated', ?, 'claude-opus-5-5', 'by-hand-s18', ?, ?)",
+               (r"""From part (b), Alexa's $z$-score is $-0.82$. By symmetry and the table:
+$$\begin{aligned} P(z<-0.82) &= 1-P(z<0.82) \\ &= 1-0.7939 \\ &= 0.2061 \end{aligned}$$
+$$\begin{aligned} \text{Number of residents} &= 0.2061\times 10\,000 \\ &= 2061 \end{aligned}$$
+$$\therefore\ \text{about } 2061 \text{ residents}$$""",
+                json.dumps([[2, "Correct answer"], [1, "Finds $P(z<-0.82)=0.2061$, or equivalent merit"]]), json.dumps({'generated_note': 'Written by hand on 30 Nov: the part had no solution after the import.'})))
+if not db.execute('select 1 from solutions where part_id=14878').fetchone():
+    db.execute("insert into solutions(part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (14878, 9411, 'generated', ?, 'claude-opus-5-5', 'by-hand-s18', ?, ?)",
+               (r"""Activity $E$ (5 days) starts at the node with earliest start time $2$ and ends at the node with latest start time $14$.
+$$\begin{aligned} \text{Float} &= 14-2-5 \\ &= 7 \text{ days} \end{aligned}$$
+$$\therefore\ \text{the float time of } E \text{ is } 7 \text{ days}$$""",
+                json.dumps([[1, "Correct answer"]]), json.dumps({'generated_note': 'Written by hand on 30 Nov: the part had no solution after the import.'})))
+db.commit(); print('done C36 (s18)')
+
+# s18 (30 Nov, batch_check blockers before the s18 publish): 2023 Riverview AT4 Q29 prints its own extract of the probability table
+# (figure 6010_q29_1, just above) but asks to use "the probability table provided", which reads as a table at the back (ztable check)
+db.execute("update parts set latex=replace(latex, 'Using the standardised scores and the probability table provided,', 'Using the standardised scores and the probability table above,') where id=15161")
+# 2023 Hurlstone AT4 Q21 table Tf6089 (figure 5924_q21_1): the formula I = Prn read as a word to the italics check; written I = P r n
+# (renders the same in maths mode)
+_r = db.execute("select rows_json from data_tables where id='Tf6089'").fetchone()
+if _r and 'I = Prn' in _r[0]:
+    db.execute("update data_tables set rows_json=? where id='Tf6089'", (_r[0].replace('I = Prn', 'I = P r n'),))
+db.commit(); print('done s18 blocker fixes')

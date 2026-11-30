@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.073025cm,y=0.007976cm]
+\draw[black!35,line width=0.35pt] (0,0) grid[xstep=2,ystep=20] (100,1000);
+\draw[->] (0,0) -- (107,0);
+\draw[->] (0,0) -- (0,1040);
+\foreach \x in {0,10,...,100} \draw (\x,0) -- (\x,-9) node[below,font=\fontsize{9}{11}\selectfont,inner sep=2pt] {\x};
+\foreach \y in {0,100,...,1000} \draw (0,\y) -- (-1,\y) node[left,font=\fontsize{9}{11}\selectfont,inner sep=2pt] {\y};
+\draw[line width=0.9pt] (0,0) -- (100,1000);
+\draw[line width=0.9pt] (0,420) -- (100,820);
+% readings from the solution
+\draw[aux] (0,700) -- (70,700) -- (70,0);
+\draw[aux] (0,350) -- (35,350) -- (35,0);
+\draw[aux] (0,810) -- (100,810) -- (100,0);
+\node[circle,fill,inner sep=1.1pt] at (70,700) {};
+\node[anchor=north west,font=\small] at (71.5,688) {$(70,700)$};
+\node[anchor=east,font=\small,inner sep=2pt] at (-1,350) {350};
+\node[anchor=east,font=\small,inner sep=2pt] at (-9,822) {810};
+\node[font=\small] at (35,-62) {35};
+\node[anchor=west] at (101.5,1003) {Revenue};
+\node[anchor=west] at (103,817) {Cost};
+\node[rotate=90,font=\fontsize{9}{11}\selectfont] at (-13.6,450) {amount (\$)};
+\node[font=\fontsize{9}{11}\selectfont] at (50,-98) {number of masks};
+\end{tikzpicture}
+\end{document}

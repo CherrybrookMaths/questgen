@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm, font=\large, mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}, mid/.default=0.55]
+\coordinate (S) at (117,-282);
+\coordinate (A) at (300,-122);
+\coordinate (B) at (645,-68);
+\coordinate (C) at (697,-252);
+\coordinate (D) at (380,-410);
+\coordinate (E) at (1118,-358);
+\draw[mid] (S) -- node[sloped,above,pos=0.25]{G, 7} (A);
+\draw[mid] (A) -- node[sloped,above,pos=0.35]{I, 5} (B);
+\draw[mid] (S) -- node[sloped,above,pos=0.37]{H, 9} (D);
+\draw[mid] (D) -- node[sloped,above,pos=0.3]{K, 8} (B);
+\draw[mid=0.64] (B) -- node[sloped,below,pos=0.76]{M, 6} (C);
+\draw[mid] (B) -- node[sloped,above,pos=0.36]{L, 10} (E);
+\draw[mid] (C) -- node[sloped,above,pos=0.35]{N, 7} (E);
+\draw[mid] (D) -- node[sloped,above,pos=0.33]{P, 11} (E);
+\draw[mid=0.52] (D) .. controls (560,-512) and (960,-495) .. (E);
+\node at (795,-505) {R, 13};
+% boxes
+\foreach \xa/\ya/\xb/\yb/\xd in {10/258/117/305/63, 195/63/300/117/248, 580/10/688/62/634, 580/258/686/313/633, 287/427/392/478/340, 1132/333/1238/385/1185}{
+  \draw (\xa,-\ya) rectangle (\xb,-\yb); \draw (\xd,-\ya) -- (\xd,-\yb);}
+\node at (36.5,-281.5) {0};
+\node at (90,-281.5) {0};
+\end{tikzpicture}
+\end{document}

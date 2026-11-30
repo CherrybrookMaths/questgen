@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid
+\foreach \j in {1,...,20} \draw[black!25,line width=0.4pt] (115,{470-20.4*\j}) -- (577,{470-20.4*\j});
+\foreach \h in {500,1000,...,3000} \draw[black!25,line width=0.4pt] ({115+0.154*\h},470) -- ({115+0.154*\h},62);
+% axes
+\draw[->] (115,470) -- (603,470);
+\draw[->] (115,470) -- (115,36);
+\foreach \h in {100,200,...,3000} \draw ({115+0.154*\h},466) -- ({115+0.154*\h},474);
+\foreach \j in {1,...,20} \draw (111,{470-20.4*\j}) -- (119,{470-20.4*\j});
+\foreach \h in {0,500,1000,...,3000} \node[anchor=north,font=\small,inner sep=1pt] at ({115+0.154*\h},480) {\h};
+\foreach \t in {2,4,6,8,10} \node[anchor=east,font=\small,inner sep=1pt] at (104,{470-40.8*\t}) {\t};
+\node[anchor=south,inner sep=1pt] at (115,24) {$T$};
+\node[anchor=west,inner sep=1pt] at (609,470) {$h$};
+\node[anchor=west,inner sep=1pt] at (628,493) {(metres)};
+\node at (40,270) {$^\circ C$};
+% curve T = 4500/h
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=425:3190,variable=\h] ({115+0.154*\h},{470-40.8*(4500/\h)});
+\end{tikzpicture}
+\end{document}

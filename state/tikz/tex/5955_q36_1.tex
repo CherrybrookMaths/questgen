@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  ma/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}]
+\coordinate (so) at (118,341); \coordinate (tl) at (420,112); \coordinate (tr) at (722,112);
+\coordinate (si) at (875,265); \coordinate (bl) at (268,492); \coordinate (br) at (572,492);
+\draw[ma=0.5] (so)--(tl);
+\draw[ma=0.56] (tl)--(tr);
+\draw[ma=0.5] (tr)--(si);
+\draw[postaction={decorate,decoration={markings,mark=at position 0.29 with {\arrow{Latex[length=2mm,width=1.3mm]}},mark=at position 0.68 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}] (so)--(si);
+\draw[ma=0.6] (so)--(bl);
+\draw[ma=0.6] (bl)--(br);
+\draw[ma=0.54] (br)--(si);
+\draw[aux] plot[smooth] coordinates {(797,38) (760,100) (735,170) (720,240) (690,295) (620,340) (545,380) (505,430) (498,490) (505,565)};
+\node at (603,60) {$B$, 7};
+\node at (230,153) {$A$, 8};
+\node at (887,138) {$F$, 6};
+\node at (323,268) {$D$, 5};
+\node at (640,250) {$H$, 6};
+\node at (905,290) {sink};
+\node at (50,327) {source};
+\node at (160,478) {$C$, 2};
+\node at (793,440) {$G$, 5};
+\node at (413,553) {$E$, 2};
+\end{tikzpicture}
+\end{document}

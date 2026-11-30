@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {0,...,50} \draw[black!22,line width=0.3pt] ({145+12.8*\i},79)--({145+12.8*\i},718);
+\foreach \j in {0,...,50} \draw[black!22,line width=0.3pt] (145,{718-12.78*\j})--(785,{718-12.78*\j});
+\foreach \i in {1,...,10} \draw[black!50,line width=0.6pt] ({145+64*\i},79)--({145+64*\i},718);
+\foreach \j in {1,...,10} \draw[black!50,line width=0.6pt] (145,{718-63.9*\j})--(785,{718-63.9*\j});
+\draw[->] (145,718)--(835,718);
+\draw[->] (145,718)--(145,15);
+\foreach \j in {0,...,10} {\draw (137,{718-63.9*\j})--(145,{718-63.9*\j});
+  \pgfmathtruncatemacro\v{200*\j}\node[anchor=east,font=\footnotesize] at (134,{718-63.9*\j}) {\v};}
+\foreach \i in {0,...,10} {\draw ({145+64*\i},718)--({145+64*\i},726);
+  \pgfmathtruncatemacro\v{2*\i}\node[font=\footnotesize] at ({145+64*\i},765) {\v};}
+\draw[line width=0.9pt,smooth,samples=90,domain=0:20] plot ({145+32*\x},{718-0.3195*(1600+120*\x-10*\x*\x)});
+\node[font=\footnotesize] at (465,805) {Increase in ticket price (\$)};
+\node[font=\footnotesize,rotate=90] at (40,400) {Income (\$)};
+\end{tikzpicture}
+\end{document}

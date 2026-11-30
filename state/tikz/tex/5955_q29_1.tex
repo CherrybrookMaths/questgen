@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (BG) at (630,80); \coordinate (MI) at (320,155); \coordinate (GU) at (480,203);
+\coordinate (DN) at (182,226); \coordinate (LK) at (812,218); \coordinate (QU) at (277,325);
+\coordinate (EC) at (633,327); \coordinate (RI) at (1033,341); \coordinate (TT) at (570,430);
+\draw (MI)--(BG) (GU)--(BG) (BG)--(LK) (DN)--(MI) (MI)--(GU) (GU)--(LK) (DN)--(QU)
+ (QU)--(GU) (GU)--(EC) (EC)--(LK) (QU)--(EC) (LK)--(RI) (QU)--(TT) (EC)--(TT) (TT)--(RI);
+\foreach \p in {BG,MI,GU,DN,LK,QU,EC,RI,TT} \fill (\p) circle (6.5);
+\node at (462,93) {15}; \node at (588,143) {11}; \node at (737,133) {12};
+\node at (226,183) {9}; \node at (364,199) {8}; \node at (665,192) {16};
+\node at (206,288) {8}; \node at (351,254) {10}; \node at (576,251) {13};
+\node at (687,270) {14}; \node at (465,300) {17}; \node at (950,265) {16};
+\node at (400,402) {18}; \node at (577,378) {7}; \node at (826,412) {25};
+\node at (690,45) {Budge Gee}; \node at (295,120) {Miner}; \node at (472,163) {Gullie};
+\node at (82,220) {Dove Nest}; \node at (895,196) {Lorry Kete}; \node at (262,358) {Quacker};
+\node at (698,350) {Ecky}; \node at (1066,375) {Ringer}; \node at (583,468) {Tiel Town};
+\node[align=center] at (1075,110) {NOT TO\\[-3pt]SCALE};
+\end{tikzpicture}
+\end{document}

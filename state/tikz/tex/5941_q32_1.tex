@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,24} {\pgfmathsetmacro\xx{68+29.3*\i}\draw[black!20] (\xx,689)--(\xx,65);}
+\foreach \j in {1,...,20} {\pgfmathsetmacro\yy{689-31.2*\j}\draw[black!20] (68,\yy)--(772,\yy);}
+\foreach \i in {1,...,6} {\pgfmathsetmacro\xx{68+117.2*\i}\draw[black!45] (\xx,689)--(\xx,65);}
+\foreach \j in {1,...,4} {\pgfmathsetmacro\yy{689-156*\j}\draw[black!45] (68,\yy)--(772,\yy);}
+\foreach \i in {1,...,24} {\pgfmathsetmacro\xx{68+29.3*\i}\draw (\xx,684)--(\xx,694);}
+\foreach \j in {1,...,20} {\pgfmathsetmacro\yy{689-31.2*\j}\draw (63,\yy)--(73,\yy);}
+\draw[->] (68,689)--(795,689); \draw[->] (68,689)--(68,42);
+\node[anchor=west] at (797,689) {$t$}; \node[anchor=south] at (68,40) {$h$};
+\foreach \i in {1,...,6} {\node at (68+117.2*\i,718) {\i};}
+\foreach \j in {1,...,4} {\node[anchor=east] at (58,689-156*\j) {\j00};}
+\draw[line width=0.9pt,smooth,domain=0:5,samples=90] plot ({68+117.2*\x},{689-1.56*(-30*\x*\x+102*\x+240)});
+\end{tikzpicture}
+\end{document}

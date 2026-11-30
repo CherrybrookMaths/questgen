@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (70,434) -- (462,434);
+  \draw[->] (78,442) -- (78,50);
+  \draw (70,112) -- (88,112);
+  \node[anchor=east, font=\small] at (64,112) {$100$};
+  \node[font=\large] at (74,22) {$y$};
+  \node[font=\large] at (480,436) {$x$};
+  \draw[line width=0.9pt,->] plot[smooth, domain=0:1, samples=90, variable=\u] ({78+382*\u},{434-322*exp(-2.13*\u)});
+\end{tikzpicture}
+\end{document}

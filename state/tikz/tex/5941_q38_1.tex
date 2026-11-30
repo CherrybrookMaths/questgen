@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[black!30] (57,325) -- plot[smooth,samples=70,domain=-3.92:0.9615] ({567+130*\x},{325-305*exp(-\x*\x/2)}) -- (692,325) -- cycle;
+\draw (567,325) -- (567,20);
+\draw (692,325) -- (692,{325-305*exp(-0.9615*0.9615/2)});
+\draw[<->] (18,325) -- (1105,325);
+\draw[line width=0.9pt,smooth,samples=90,domain=-3.92:3.92] plot ({567+130*\x},{325-305*exp(-\x*\x/2)});
+\node[font=\large] at (567,356) {$0$};
+\node[font=\large] at (692,354) {$z$};
+\node[anchor=west,inner sep=3pt,font=\large] at (1105,325) {$z$};
+\end{tikzpicture}
+\end{document}

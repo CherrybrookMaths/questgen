@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{(63+(#1-140)*13.95)}
+% number line
+\draw (63,165) -- (900,165);
+\foreach \v in {140,145,...,200}{\draw ({\X{\v}},157) -- ({\X{\v}},173);}
+\foreach \v in {140,150,...,200}{\node[anchor=base] at ({\X{\v}},216) {\v};}
+% box plot
+\begin{scope}[line width=0.9pt]
+\draw ({\X{150}},18) rectangle ({\X{190}},97);
+\draw ({\X{155}},18) -- ({\X{155}},97);
+\draw ({\X{140}},58) -- ({\X{150}},58);
+\draw ({\X{190}},58) -- ({\X{200}},58);
+\draw ({\X{140}},43) -- ({\X{140}},73);
+\draw ({\X{200}},43) -- ({\X{200}},73);
+\end{scope}
+\end{tikzpicture}
+\end{document}

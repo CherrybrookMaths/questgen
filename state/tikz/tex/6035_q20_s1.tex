@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.797cm,y=0.806cm]
+  \foreach \i in {1,...,9} {\draw[black!30, line width=0.4pt] (\i,0) -- (\i,9); \draw[black!30, line width=0.4pt] (0,\i) -- (9,\i);}
+  \draw[->] (0,0) -- (9.35,0);
+  \draw[->] (0,0) -- (0,9.35);
+  \foreach \i in {1,...,9} {
+    \draw (\i,0) -- (\i,-0.09); \node[anchor=north, inner sep=1pt] at (\i,-0.22) {$\i$};
+    \draw (0,\i) -- (-0.09,\i); \node[anchor=east, inner sep=1pt] at (-0.22,\i) {$\i$};}
+  \foreach \p in {(1,8),(2,8),(2,7),(2,6),(3,6),(4,6),(4,5),(4,4),(5,5),(5,4),(5,3),(6,4),(6,3),(6,2),(7,2),(8,1)}
+    \fill \p circle (2.2pt);
+  \draw[line width=0.9pt] (0,9) -- (9.27,-0.27);
+  \node[anchor=south, inner sep=1pt] at (0,9.42) {\large $N$};
+  \node[anchor=west, inner sep=2pt] at (9.35,0) {\large $A$};
+  \node[anchor=north] at (4.51,-0.72) {Age};
+  \node[rotate=90] at (-1.39,4.66) {Number of Interventions};
+\end{tikzpicture}
+\end{document}

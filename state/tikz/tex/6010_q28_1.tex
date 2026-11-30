@@ -1,0 +1,47 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\edge[2]{\draw ($#1!-0.5cm!#2$) -- ($#2!-0.5cm!#1$);}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[even odd rule]
+\clip (-100,-100) rectangle (1200,700)
+ (195,100) ellipse[x radius=95,y radius=40] (835,62) ellipse[x radius=90,y radius=40]
+ (445,214) ellipse[x radius=92,y radius=37] (102,302) ellipse[x radius=92,y radius=40]
+ (735,297) ellipse[x radius=85,y radius=40] (240,465) ellipse[x radius=95,y radius=39]
+ (585,530) ellipse[x radius=98,y radius=39] (966,506) ellipse[x radius=93,y radius=40];
+\edge{(292,100)}{(757,65)}
+\edge{(275,128)}{(363,190)}
+\edge{(177,140)}{(122,260)}
+\edge{(252,145)}{(290,430)}
+\edge{(522,195)}{(797,98)}
+\edge{(517,235)}{(652,290)}
+\edge{(822,102)}{(772,257)}
+\edge{(902,97)}{(982,468)}
+\edge{(682,320)}{(327,445)}
+\edge{(742,335)}{(640,495)}
+\edge{(807,327)}{(917,470)}
+\edge{(327,480)}{(492,520)}
+\edge{(677,527)}{(877,517)}
+\end{scope}
+\draw (195,100) ellipse[x radius=95,y radius=40] (835,62) ellipse[x radius=90,y radius=40]
+ (445,214) ellipse[x radius=92,y radius=37] (102,302) ellipse[x radius=92,y radius=40]
+ (735,297) ellipse[x radius=85,y radius=40] (240,465) ellipse[x radius=95,y radius=39]
+ (585,530) ellipse[x radius=98,y radius=39] (966,506) ellipse[x radius=93,y radius=40];
+\node at (195,100) {Spa}; \node at (835,62) {Cabin D}; \node at (445,214) {Cabin E};
+\node at (102,302) {Laundry}; \node at (735,297) {Reception}; \node at (240,465) {Cabin A};
+\node at (585,530) {Cabin B}; \node at (966,506) {Cabin C};
+\node at (520,60) {130};
+\node at (624,133) {85};
+\node at (300,180) {25};
+\node[font=\LARGE] at (115,200) {$x$};
+\node at (818,212) {80};
+\node at (970,268) {70};
+\node at (588,293) {15};
+\node at (228,345) {40};
+\node at (476,366) {65};
+\node at (661,405) {30};
+\node at (842,420) {30};
+\node at (412,532) {25};
+\node at (787,552) {70};
+\end{tikzpicture}
+\end{document}

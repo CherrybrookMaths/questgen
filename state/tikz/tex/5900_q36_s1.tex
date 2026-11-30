@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\f#1{(300-3350*0.066490*exp(-0.5*((#1-58)/6)^2))}
+\fill[shade] plot[smooth,samples=60,domain=34.2:64] ({303+20.85*(\x-40)},{\f{\x}}) -- (803.4,300) -- (182,300) -- cycle;
+\draw (177,300)--(1180,300);
+\draw (177,300)--(177,32);
+\draw (803.4,300)--(803.4,{\f{64}});
+\draw[line width=0.9pt,smooth,samples=90,domain=34.2:82] plot ({303+20.85*(\x-40)},{\f{\x}});
+\foreach \v/\t in {0/0.00,1/0.02,2/0.04,3/0.06,4/0.08} \node[anchor=east,font=\small] at (155,{300-67*\v}) {\t};
+\foreach \v in {40,50,60,70,80} \node[font=\small] at ({303+20.85*(\v-40)},328) {\v};
+\node[font=\small] at (678,360) {$x$};
+\node[font=\small,rotate=90] at (60,165) {$f(x)$};
+\end{tikzpicture}
+\end{document}

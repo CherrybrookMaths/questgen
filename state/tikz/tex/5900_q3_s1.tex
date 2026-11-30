@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (C) at (0,-3.6); \coordinate (B) at (3.344,-3.011);
+% north lines
+\draw[->] (A)--(0,1.7) node[above] {$N$};
+\draw[->] (B)--(3.344,-1.2) node[above] {$N$};
+\draw (A)--(C);
+\draw (A)--(B);
+% 48 deg at A between south and AB
+\draw (0,-1.1) arc[start angle=-90,end angle=-42,radius=1.1];
+\node at ($(A)+(-66:1.5)$) {$48^\circ$};
+% bearing 132 at A
+\draw[->] (0,0.6) arc[start angle=90,end angle=-42,radius=0.6];
+\node at ($(A)+(25:1.05)$) {$132^\circ$};
+% bearing 312 at B
+\draw[->] ($(B)+(0,0.7)$) arc[start angle=90,end angle=-222,radius=0.7];
+\node at ($(B)+(-90:1.05)$) {$312^\circ$};
+\node[anchor=north,font=\small] at ($(B)+(0,-1.4)$) {bearing of $A$ from $B=312^\circ$};
+\foreach \p in {A,B,C} \node[pt] at (\p) {};
+\node[anchor=east] at (-0.15,0) {$A$};
+\node[anchor=north] at ($(C)+(0,-0.12)$) {$C$};
+\node at ($(B)+(20:0.38)$) {$B$};
+\end{tikzpicture}
+\end{document}

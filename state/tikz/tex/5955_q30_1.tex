@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.057468cm,y=0.0010716cm]
+\foreach \i in {5,10,...,100} \draw[black!22,line width=0.4pt] (\i,0)--(\i,8000);
+\foreach \j in {500,1000,...,8000} \draw[black!22,line width=0.4pt] (0,\j)--(100,\j);
+\foreach \i in {20,40,...,100} \draw[black!50,line width=0.4pt] (\i,0)--(\i,8000);
+\foreach \j in {2000,4000,...,8000} \draw[black!50,line width=0.4pt] (0,\j)--(100,\j);
+\foreach \i in {5,10,...,100} \draw (\i,0)--(\i,-90);
+\foreach \j in {500,1000,...,8000} \draw (0,\j)--(-1.6,\j);
+\draw[->] (0,0)--(108,0) node[right] {$x$};
+\draw[->] (0,0)--(0,8300) node[above] {$y$};
+\draw[->,line width=0.9pt] (0,0)--(105,8400);
+\foreach \i in {20,40,...,100} \node[anchor=north] at (\i,-200) {\i};
+\foreach \j/\t in {2000/2\,000,4000/4\,000,6000/6\,000,8000/8\,000} \node[anchor=east] at (-2.5,\j) {$\t$};
+\node at (76,7526) {Income};
+\node[rotate=90] at (-25,4000) {Dollars};
+\node at (51,-915) {Number of backpacks sold};
+\end{tikzpicture}
+\end{document}

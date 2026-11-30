@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,24} {\pgfmathparse{mod(\i,5)==0?1:0}\ifnum\pgfmathresult=0
+  \draw[black!12,line width=0.4pt] ({63+35.08*\i},53)--({63+35.08*\i},479);
+  \draw[black!12,line width=0.4pt] (63,{479-17.04*\i})--(940,{479-17.04*\i});\fi}
+\foreach \k in {1,...,4} {\draw[black!30,line width=0.5pt] ({63+175.4*\k},53)--({63+175.4*\k},479);
+  \draw[black!30,line width=0.5pt] (63,{479-85.2*\k})--(940,{479-85.2*\k});}
+\draw (63,53) rectangle (940,479);
+\foreach \i in {1,...,24} \draw ({63+35.08*\i},479)--({63+35.08*\i},486);
+\foreach \i in {1,...,24} \draw (63,{479-17.04*\i})--(56,{479-17.04*\i});
+\foreach \k in {0,...,5} {\node[font=\small] at ({63+175.4*\k},505) {$\k$}; \node[font=\small] at (40,{479-85.2*\k}) {$\k$};}
+\node[font=\small] at (500,533) {Goals};
+\node[rotate=90,font=\small] at (16,266) {Frequency};
+\node[font=\small] at (480,18) {Goals per game};
+\foreach \g/\n in {0/2,1/5,2/4,3/3,4/2,5/1} \foreach \f in {1,...,\n}
+  \filldraw[fill=black!55,draw=black,line width=0.5pt] ({63+175.4*\g},{479-85.2*\f}) circle (6.5);
+\end{tikzpicture}
+\end{document}

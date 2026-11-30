@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{129+7.54*#1}
+\draw (55,257) -- (960,257);
+\foreach \v in {0,10,...,100} {\draw ({\X{\v}},247) -- ({\X{\v}},267); \node at ({\X{\v}},293) {\v};}
+\begin{scope}[line width=0.9pt]
+% English: 10, 50, 70, 80, 95
+\draw ({\X{10}},80) -- ({\X{50}},80); \draw ({\X{80}},80) -- ({\X{95}},80);
+\draw ({\X{10}},66) -- ({\X{10}},94); \draw ({\X{95}},66) -- ({\X{95}},94);
+\draw ({\X{50}},51) rectangle ({\X{80}},107); \draw ({\X{70}},51) -- ({\X{70}},107);
+% Mathematics: 50, 65, 75, 80, 90
+\draw ({\X{50}},175) -- ({\X{65}},175); \draw ({\X{80}},175) -- ({\X{90}},175);
+\draw ({\X{50}},161) -- ({\X{50}},189); \draw ({\X{90}},161) -- ({\X{90}},189);
+\draw ({\X{65}},150) rectangle ({\X{80}},200); \draw ({\X{75}},150) -- ({\X{75}},200);
+\end{scope}
+\node[anchor=west] at (50,80) {English};
+\node[anchor=west] at (50,175) {Mathematics};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (80,148); \coordinate (P) at (232,148); \coordinate (T) at (355,22);
+\coordinate (M) at (418,148); \coordinate (R) at (602,148); \coordinate (F) at (757,148); \coordinate (L) at (418,300);
+\draw[mid=0.55] (S)--(P);
+\draw[mid=0.55] (P)--(T);
+\draw[mid=0.6] (P)--(M);
+\draw[mid=0.62] (M)--(R);
+\draw[mid=0.55] (T)--(R);
+\draw[mid=0.55] (R)--(F);
+\draw[mid=0.55] (P)--(L);
+\draw[mid=0.6] (L)--(R);
+\draw[aux,mid=0.6] (T)--(M);
+\foreach \p in {S,P,T,M,R,F,L} \node[pt,inner sep=1.6pt] at (\p) {};
+\node[anchor=east] at (66,148) {Start};
+\node[anchor=west] at (770,148) {Finish};
+\node at (150,121) {$A$, 4};
+\node at (260,70) {$B$, 4};
+\node at (358,172) {$C$, 5};
+\node at (488,172) {$F$, 7};
+\node at (518,70) {$G$, 3};
+\node at (680,123) {$H$, 2};
+\node at (310,245) {$D$, 8};
+\node at (555,242) {$E$, 9};
+\end{tikzpicture}
+\end{document}

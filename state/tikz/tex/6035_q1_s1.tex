@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (B) at (0,0); \coordinate (M) at (0,3); \coordinate (W) at (4.8,0);
+\draw (M) -- (B) -- (W) -- cycle;
+\draw[aux] (M) -- (5.4,3);
+\draw (0.3,0) -- (0.3,0.3) -- (0,0.3);
+\draw (M) ++(1.4,0) arc[start angle=0, end angle=-32, radius=1.4];
+\draw (W) ++(-1.4,0) arc[start angle=180, end angle=148, radius=1.4];
+\node at ($(M)+(-16:2.05)$) {$32^\circ$};
+\node at ($(W)+(164:2.05)$) {$32^\circ$};
+\node[anchor=east] at (-0.1,1.5) {$12$ m};
+\node at (2.65,1.75) {$x$};
+\node[pt] at (M) {}; \node[pt] at (W) {};
+\node[anchor=south] at (0,3.1) {Magpie};
+\node[anchor=north] at (4.8,-0.12) {Earthworm};
+\end{tikzpicture}
+\end{document}

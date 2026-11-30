@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\coordinate (P) at ({5*sin(48)},{5*cos(48)});
+\coordinate (C) at ({5*sin(48)},{-5*cos(48)});
+\draw[aux,->] (0,-4.1)--(0,4.3) node[anchor=south] {$N$};
+\draw (O)--(P) (O)--(C);
+\draw[aux] (C)--(P);
+\draw[->] ($(C)+(0,0.6)$)--($(C)+(0,1.4)$);
+\node[anchor=west] at ($(C)+(0.08,1.25)$) {$N$};
+\fill (O) circle (1.3pt) (P) circle (1.3pt) (C) circle (1.3pt);
+\draw (0,0.9) arc (90:42:0.9);
+\node at (66:1.3) {$48^\circ$};
+\draw (0,-0.9) arc (-90:-42:0.9);
+\node at (-66:1.3) {$48^\circ$};
+\draw[->] ($(C)+(0,0.5)$) arc (90:-222:0.5);
+\node at ($(C)+(-0.15,-0.95)$) {$312^\circ$};
+\node[anchor=east] at (-0.1,0) {$O$};
+\node[anchor=south west] at ($(P)+(0.05,0.05)$) {$P$};
+\node[anchor=west] at ($(C)+(0.62,0)$) {$C$};
+\node at ($(O)!0.5!(P)+(-0.42,0.42)$) {2 km};
+\node at ($(O)!0.5!(C)+(-0.42,-0.42)$) {2 km};
+\end{tikzpicture}
+\end{document}

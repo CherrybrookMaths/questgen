@@ -8,20 +8,20 @@
 \draw (65,455) -- (240,455);
 \node at (155,355) {N};
 % Audrey compass
-\draw[->] (440,215) -- (440,55);
+\draw[->] (440,255) -- (440,55);
 \draw (370,125) -- (500,125);
 \node at (440,35) {N};
 % journey line
 \draw (J) -- (A);
 % 50 at Jessica
-\draw[shift={(J)}, domain=49.2:90, samples=30, smooth] plot ({70*cos(\x)},{-70*sin(\x)});
-\node at ({155+95*cos(70)},{455-95*sin(70)}) {$50^\circ$};
+\draw[shift={(J)}, domain=49.2:90, samples=30, smooth] plot ({55*cos(\x)},{-55*sin(\x)});
+\node at (191,371) {$50^\circ$};
 % 230 reflex bearing at Audrey
 \draw[->, shift={(A)}, domain=90:-130.8, samples=60, smooth] plot ({30*cos(\x)},{-30*sin(\x)});
 \node[anchor=west] at (478,150) {$230^\circ$};
 % 50 alternate at Audrey
-\draw[shift={(A)}, domain=229.2:270, samples=30, smooth] plot ({85*cos(\x)},{-85*sin(\x)});
-\node at ({440+62*cos(249.6)},{125-62*sin(249.6)}) {$50^\circ$};
+\draw[shift={(A)}, domain=229.2:270, samples=30, smooth] plot ({110*cos(\x)},{-110*sin(\x)});
+\node at (413,201) {$50^\circ$};
 \node[anchor=west] at (520,55) {Audrey};
 \node[anchor=west] at (40,570) {Jessica};
 \end{tikzpicture}

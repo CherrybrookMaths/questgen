@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  marr/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=1.7mm,width=1.1mm]}}}}]
+\begin{scope}[shift={(4.6,-1)},scale=0.797]
+\coordinate (S) at (136,246); \coordinate (J) at (260,116); \coordinate (L) at (512,118);
+\coordinate (K) at (330,246); \coordinate (M) at (588,240); \coordinate (N) at (505,327);
+\coordinate (Q) at (764,300); \coordinate (R) at (926,265); \coordinate (P) at (686,373); \coordinate (O) at (444,452);
+\draw[aux] plot[smooth] coordinates {(642,66)(576,139)(531,184)(516,249)(531,304)(571,354)(579,404)(561,464)(521,504)};
+\node[anchor=west] at (646,62) {Cut 1};
+\draw plot[smooth] coordinates {(712,120)(682,202)(678,265)(697,340)(747,397)(791,440)(810,484)(816,535)};
+\node[anchor=west] at (830,528) {44 L/min};
+\draw[marr=0.6] (S)--(J); \draw[marr=0.48] (J)--(L); \draw[marr=0.52] (S)--(K);
+\draw[marr=0.62] (L)--(K); \draw[marr=0.6] (M)--(L); \draw[marr=0.56] (L)--(R);
+\draw[marr=0.65] (K)--(N); \draw[marr=0.53] (K)--(O); \draw[marr=0.57] (O)--(N);
+\draw[marr=0.8] (N)--(M); \draw[marr=0.54] (M)--(Q); \draw[marr=0.68] (N)--(P);
+\draw[marr=0.5] (Q)--(P); \draw[marr=0.55] (Q)--(R); \draw[marr=0.62] (O)--(P);
+\draw[marr=0.52] (O) .. controls (620,495) and (915,440) .. (R);
+\foreach \p in {S,J,L,K,M,N,Q,R,P,O} \fill (\p) circle (9);
+\node[anchor=east] at (122,246) {source}; \node[anchor=west] at (942,267) {sink};
+\node at (250,92) {$J$}; \node at (512,92) {$L$}; \node at (313,220) {$K$}; \node at (610,216) {$M$};
+\node at (498,302) {$N$}; \node at (766,272) {$Q$}; \node at (926,240) {$R$}; \node at (694,400) {$P$}; \node at (428,480) {$O$};
+\node at (185,160) {20}; \node at (365,93) {18}; \node at (225,272) {35}; \node at (393,170) {12};
+\node at (573,170) {5}; \node at (740,160) {15}; \node at (436,270) {19}; \node at (544,254) {15};
+\node at (652,230) {10}; \node at (848,310) {16}; \node at (610,330) {14}; \node at (795,368) {12};
+\node at (362,366) {20}; \node at (458,374) {8}; \node at (600,432) {11}; \node at (760,470) {19};
+\end{scope}
+\end{tikzpicture}
+\end{document}

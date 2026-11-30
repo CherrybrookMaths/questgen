@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  edge/.style={postaction={decorate}, decoration={markings, mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\scriptsize}]
+  \coordinate (S) at (48,133);
+  \coordinate (A) at (213,41);
+  \coordinate (C) at (392,121);
+  \coordinate (T) at (530,140);
+  \coordinate (B) at (172,245);
+  \coordinate (D) at (461,245);
+  \draw[edge] (S) -- (A);
+  \draw[edge] (A) -- (C);
+  \draw[edge] (C) -- (T);
+  \draw[edge] (S) -- (B);
+  \draw[edge] (B) -- (C);
+  \draw[edge] (B) -- (D);
+  \draw[edge] (D) -- (T);
+  \foreach \p in {S,A,C,T,B,D} \fill (\p) circle (6.5);
+  \node[lab, anchor=east] at (36,133) {$S$};
+  \node[lab, anchor=south] at (213,29) {$A$};
+  \node[lab, anchor=south] at (392,109) {$C$};
+  \node[lab, anchor=west] at (542,142) {$T$};
+  \node[lab, anchor=north] at (172,257) {$B$};
+  \node[lab, anchor=north] at (461,257) {$D$};
+  \path (0,320);
+\end{tikzpicture}
+\end{document}

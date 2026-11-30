@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.009576cm,y=-0.009576cm,font=\small,
+  ma/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\newcommand\bx[4]{\draw (#1-55,#2-25) rectangle (#1+55,#2+25); \draw (#1,#2-25)--(#1,#2+25);
+  \node at (#1-27.5,#2) {#3}; \node at (#1+27.5,#2) {#4};}
+\coordinate (S) at (135,300); \coordinate (P) at (392,300); \coordinate (T) at (489,75);
+\coordinate (M) at (651,300); \coordinate (B) at (489,530); \coordinate (R) at (941,300);
+\coordinate (Q) at (845,530); \coordinate (F) at (1425,300);
+\foreach \a/\b in {S/P,P/T,P/M,P/B,T/M,T/R,T/F,M/R,B/M,B/Q,M/Q,Q/R,R/F,Q/F} \draw[ma] (\a)--(\b);
+\foreach \a in {S,P,T,M,B,R,Q,F} \fill (\a) circle (2pt);
+\node at (258,337) {A, 4}; \node at (390,152) {B, 8}; \node at (515,328) {C, 5};
+\node at (382,420) {D, 10}; \node at (530,207) {E, 7}; \node at (808,190) {F, 12};
+\node at (913,148) {G, 5}; \node at (786,325) {H, 9}; \node at (634,415) {I, 14};
+\node at (667,565) {J, 8}; \node at (790,406) {K, 3}; \node at (960,428) {L, 15};
+\node at (1110,278) {M, 4}; \node at (1147,445) {N, 9};
+\node[font=\small\bfseries] at (38,300) {Start}; \node[font=\small\bfseries] at (1533,300) {Finish};
+\bx{80}{257}{0}{0} \bx{335}{259}{4}{4} \bx{496}{24}{12}{21} \bx{710}{264}{28}{28}
+\bx{1011}{343}{46}{46} \bx{497}{584}{14}{14} \bx{860}{574}{31}{31} \bx{1494}{250}{50}{50}
+\end{tikzpicture}
+\end{document}

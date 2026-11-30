@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{9}{11}\selectfont]
+\begin{scope}[even odd rule]
+\clip (85,10) rectangle (712,507) (97,59.7) rectangle (196,507) (220,218.7) rectangle (320,507) (343,348) rectangle (443,507) (467,447.4) rectangle (567,507) (591,467.2) rectangle (691,507);
+\foreach \i in {1,...,49}{\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m>0 \draw[black!45,line width=0.4pt,dash pattern=on 0.8pt off 1.2pt] (85,{507-1.988*5*\i})--(712,{507-1.988*5*\i});\fi}
+\foreach \x in {146,269,393,517,641}{\draw[black!45,line width=0.4pt,dash pattern=on 0.8pt off 1.2pt] (\x,10)--(\x,507);}
+\foreach \i in {1,...,9}{\draw[black!75] (85,{507-49.7*\i})--(712,{507-49.7*\i});}
+\end{scope}
+\draw (85,10) rectangle (712,507);
+\foreach \a/\b/\h in {97/196/59.7,220/320/218.7,343/443/348,467/567/447.4,591/691/467.2}{\draw[shade dots, stipple color=black!50] (\a,\h) rectangle (\b,507);}
+\draw[line width=0.9pt] (146,283.4)--(269,139.2)--(393,59.7)--(517,29.9)--(641,10);
+\foreach \x/\y in {146/283.4,269/139.2,393/59.7,517/29.9,641/10}{\fill (\x,\y) circle (2.6);}
+\foreach \i in {0,...,10}{\pgfmathtruncatemacro\v{25*\i}\pgfmathtruncatemacro\p{10*\i}
+  \node[anchor=east] at (78,{507-49.7*\i}) {\v};
+  \node[anchor=west] at (716,{507-49.7*\i}) {\p\%};}
+\foreach \x/\t in {146/Dog,269/Cat,393/Fish,517/Bird,641/Rabbit}{\node[anchor=north] at (\x,512) {\t};}
+\node[rotate=90] at (12,258) {Number of students};
+\node[rotate=90] at (788,258) {Cumulative percentage};
+\node at (390,575) {Types of pet owned};
+\end{tikzpicture}
+\end{document}

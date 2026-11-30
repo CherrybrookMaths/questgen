@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (100,421) -- (100,55);
+  \draw[->] (100,421) -- (624,421);
+  \node at (100,34) {$A$};
+  \node[anchor=west] at (626,423) {$x$};
+  \node[anchor=north] at (588,432) {$T$};
+  \draw[line width=0.9pt, smooth, domain=100:594, samples=90] plot (\x,{421-339*(1-((\x-347)/247)^2)});
+  \node[font=\small] at (679,126) {$A = 30x(15 - x)$};
+\end{tikzpicture}
+\end{document}

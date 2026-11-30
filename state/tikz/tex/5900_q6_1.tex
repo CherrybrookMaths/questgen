@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (J) at (266,227); \coordinate (K) at (436,227);
+\coordinate (M) at (752,227); \coordinate (N) at (955,227);
+\coordinate (L) at (608,62);
+\draw (J) -- (N); \draw (K) -- (L) -- (M);
+\foreach \p in {J,K,L,M,N}{\fill (\p) circle (5.5);}
+\node at (608,30) {$L$};
+\node at (252,262) {$J$};
+\node at (432,262) {$K$};
+\node at (752,265) {$M$};
+\node at (970,258) {$N$};
+\node at (350,252) {$2$};
+\node at (598,252) {$5$};
+\node at (860,250) {$1$};
+\node at (500,128) {$4$};
+\node at (708,128) {$6$};
+\end{tikzpicture}
+\end{document}

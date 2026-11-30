@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\g#1{(262-227*exp(-0.5*((#1-318)/74)^2))}
+\fill[shade] plot[smooth,samples=60,domain=34:397] (\x,{\g{\x}}) -- (397,262) -- (34,262) -- cycle;
+\draw[<->] (15,262)--(625,262);
+\draw[aux] (318,35)--(318,262);
+\draw (397,262)--(397,{\g{397}});
+\draw[line width=0.9pt,smooth,samples=90,domain=34:602] plot (\x,{\g{\x}});
+\node[anchor=north,font=\small] at (318,268) {$0$};
+\node[anchor=north,font=\small] at (397,268) {$z$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (108,132); \coordinate (B) at (108,418); \coordinate (C) at (243,299);
+\draw[aux,->] (A)--(108,32);
+\node at (108,15) {N};
+\draw (A)--(B)--(C)--cycle;
+\foreach \p in {A,B,C}{\fill (\p) circle (5.5);}
+\node at (130,120) {$A$}; \node at (108,442) {$B$}; \node at (270,302) {$C$};
+\node[anchor=east] at (100,272) {7.5 km}; \node at (217,377) {3 km};
+\node at (134,360) {\small$45^\circ$};
+\node[align=center] at (420,240) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

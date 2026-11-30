@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,draw,minimum size=0.47cm,inner sep=0pt,font=\fontsize{11}{13}\selectfont}, every node/.append style={font=\fontsize{9}{11}\selectfont}]
+\node[v] (G) at (70,72) {$G$}; \node[v] (H) at (362,93) {$H$}; \node[v] (K) at (238,185) {$K$};
+\node[v] (I) at (520,190) {$I$}; \node[v] (L) at (86,288) {$L$}; \node[v] (J) at (382,272) {$J$};
+\draw (G) -- (K) (H) -- (K) (H) -- (I) (K) -- (L) (K) -- (J);
+\draw (H) .. controls (506,-30) and (550,22) .. (H);
+\node at (183,126) {15};
+\node at (325,152) {12};
+\node at (462,129) {18};
+\node at (192,234) {16};
+\node at (328,219) {19};
+\node at (470,64) {16};
+\end{tikzpicture}
+\end{document}

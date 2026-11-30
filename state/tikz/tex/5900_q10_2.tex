@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\Y#1{441-6.55*#1}
+  % dotted grid lines, not through the bars
+  \begin{scope}[even odd rule]
+    \clip (100,0) rectangle (470,460) (185,441) rectangle (232,{\Y{48}}) (312,441) rectangle (404,{\Y{52}});
+    \foreach \v in {10,20,...,60}{\draw[black!60, line width=0.4pt, dash pattern=on 0.6pt off 1pt] (122,{\Y{\v}}) -- (455,{\Y{\v}});}
+  \end{scope}
+  \path[shade dots, stipple color=black!45] (185,441) rectangle (232,{\Y{48}});
+  \path[shade dots, stipple color=black!45] (312,441) rectangle (404,{\Y{52}});
+  \draw (185,441) rectangle (232,{\Y{48}});
+  \draw (312,441) rectangle (404,{\Y{52}});
+  \draw[->] (122,441) -- (122,8);
+  \draw (122,441) -- (455,441);
+  \foreach \v in {0,10,...,60}{\draw (114,{\Y{\v}}) -- (122,{\Y{\v}});
+    \node[anchor=east, inner sep=1pt, font=\footnotesize] at (111,{\Y{\v}}) {\v};}
+  \node[font=\footnotesize] at (32,15) {(B)};
+  \node[font=\sffamily\bfseries\scriptsize] at (300,15) {Survey Results};
+  \node[rotate=90, font=\footnotesize] at (55,245) {Percentage of responses};
+  \node[font=\footnotesize] at (208,464) {Brand X};
+  \node[font=\footnotesize] at (358,464) {Brand Y};
+\end{tikzpicture}
+\end{document}

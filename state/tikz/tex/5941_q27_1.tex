@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (603,52); \coordinate (B) at (87,328); \coordinate (C) at (87,697); \coordinate (D) at (357,697);
+\draw (A)--(B)--(C)--(D)--cycle; \draw (B)--(D);
+\draw (87,671)--(113,671)--(113,697);
+\foreach \p in {A,B,C,D} \fill (\p) circle (4);
+\node[font=\large] at (628,32) {$A$};
+\node[font=\large] at (64,314) {$B$};
+\node[font=\large] at (70,722) {$C$};
+\node[font=\large] at (380,722) {$D$};
+\node[font=\large] at (318,160) {16 m};
+\node[font=\large] at (538,126) {$64^\circ$};
+\node[font=\large] at (543,385) {18 m};
+\node[font=\large] at (46,536) {8 m};
+\node[font=\large] at (233,727) {7 m};
+\node[font=\large\bfseries, align=center] at (630,580) {Diagram\\not to scale};
+\end{tikzpicture}
+\end{document}

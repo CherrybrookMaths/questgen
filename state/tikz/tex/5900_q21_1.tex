@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \foreach \i in {0,...,4} {
+    \pgfmathsetmacro\ox{47+174*\i}
+    \begin{scope}[shift={(\ox,0)}]
+      % front, side, top faces
+      \filldraw[fill=black!30] (0,95) rectangle (78,187);
+      \filldraw[fill=black!40] (78,95) -- (143,70) -- (143,162) -- (78,187) -- cycle;
+      \filldraw[fill=black!18] (0,95) -- (65,70) -- (143,70) -- (78,95) -- cycle;
+      % tape over the top and down the front
+      \filldraw[fill=white] (29,95) -- (46,95) -- (111,70) -- (94,70) -- cycle;
+      \filldraw[fill=white] (29,95) rectangle (46,124);
+      \filldraw[fill=white] (29,158) rectangle (46,187);
+      % label on the side
+      \filldraw[fill=white] (95,170) -- (121,160) -- (121,148) -- (95,158) -- cycle;
+      \pgfmathtruncatemacro\n{\i+1}
+      \node[font=\small] at (72,28) {Box \n};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{document}

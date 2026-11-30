@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\def\u{40.78}
+\node at (493,47) {Distribution of the ages of children in a town.};
+\draw (126,301)--({126+18*\u},301);
+\foreach \i in {0,2,...,18} {\draw ({126+\i*\u},293)--({126+\i*\u},309); \node at ({126+\i*\u},340) {\i};}
+\node at (493,374) {Age (years)};
+\begin{scope}[line width=0.9pt]
+% 2023
+\draw (126,130)--(126,154); \draw (126,142)--({126+2*\u},142);
+\draw ({126+2*\u},119) rectangle ({126+12*\u},165); \draw ({126+6*\u},119)--({126+6*\u},165);
+\draw ({126+12*\u},142)--({126+18*\u},142); \draw ({126+18*\u},130)--({126+18*\u},154);
+% 2013
+\draw (126,222)--(126,246); \draw (126,234)--({126+8*\u},234);
+\draw ({126+8*\u},211) rectangle ({126+16*\u},257); \draw ({126+12*\u},211)--({126+12*\u},257);
+\draw ({126+16*\u},234)--({126+18*\u},234); \draw ({126+18*\u},222)--({126+18*\u},246);
+\end{scope}
+\node[font=\normalsize\bfseries] at (57,145) {2023};
+\node[font=\normalsize\bfseries] at (57,238) {2013};
+\end{tikzpicture}
+\end{document}
