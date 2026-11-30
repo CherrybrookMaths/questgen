@@ -18,6 +18,21 @@ import glob, hashlib, lzma, os, subprocess, sys, time
 
 PART = 1_500_000
 OUT = paths.P + 'work/dbparts/'
+# owner 30 Nov (lanes; "add them in, we need to cut publish time down a lot safely"): which backup set the database IS, written on join and on
+# split, so tools/warm_start.py and tools/publish_lane.py skip the download when Drive has nothing newer
+DB_FROM = paths.W + 'db_from.txt'
+
+
+def _record(name):
+    os.makedirs(os.path.dirname(DB_FROM), exist_ok=True)
+    open(DB_FROM, 'w').write(f'{name} {sha(open(paths.DBS, "rb").read())}')
+
+
+def current():
+    """The backup set this database is, or '' when unknown or when the database changed since (an unfinished run's edits)."""
+    try: name, h = open(DB_FROM).read().split()
+    except Exception: return ''
+    return name if os.path.exists(paths.DBS) and sha(open(paths.DBS, 'rb').read()) == h else ''
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -41,6 +56,7 @@ def split():
     print(f'{len(data) / 1e6:.2f} MB in {len(lines) - 1} parts -> {OUT}')
     for f in sorted(os.listdir(OUT)):
         print(f'  {f}  sha256:{sha(open(OUT + f, "rb").read())}:{os.path.abspath(OUT + f)}')
+    _record(name)
 
 
 def join(d, dest=None):
@@ -57,6 +73,7 @@ def join(d, dest=None):
         data += b
     if whole and sha(data) != whole[0][0]: sys.exit('joined file: checksum differs')
     open(dest, 'wb').write(lzma.decompress(data))
+    if os.path.abspath(dest) == os.path.abspath(paths.DBS): _record(os.path.basename(sums[0]).split('.SHA256SUMS')[0])
     print(f'{len(parts)} parts checked and joined -> {dest} ({os.path.getsize(dest) / 1e6:.1f} MB)')
 
 

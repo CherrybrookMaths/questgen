@@ -1,6 +1,7 @@
 """Apply review decisions exported from the review artifact into questions.db.
 Usage: ArtifactData list reviews with out_dir=<repo>/reviews_export, then: python3 tools/reconcile.py <repo>/reviews_export/reviews"""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import json,glob,sqlite3,sys,datetime
 db=sqlite3.connect(paths.DBS)
 import course_dots   # 23 Nov (Standard): every course's dot points in one lookup (ids never clash)
@@ -23,10 +24,10 @@ for f in _files:
     for pid,e in (r.get('tag_edits') or {}).items():
         db.execute("delete from tags where part_id=? and scheme='2024'",(int(pid),))
         if e.get('cov'):
-            db.execute("insert into tags(part_id,scheme,coverage,is_primary,tag_source,mapping_version) values (?,?,?,?,?,?)",(int(pid),'2024',e['cov'],1,'human','v1'))
+            db.execute("insert into tags(id,part_id,scheme,coverage,is_primary,tag_source,mapping_version) values (" + NEW_ID('tags') + ",?,?,?,?,?,?)",(int(pid),'2024',e['cov'],1,'human','v1'))
         else:
             d=dps[e['id']]
-            db.execute("insert into tags(part_id,scheme,focus_area,dot_point,code,year_level,coverage,is_primary,confidence,tag_source,mapping_version) values (?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("insert into tags(id,part_id,scheme,focus_area,dot_point,code,year_level,coverage,is_primary,confidence,tag_source,mapping_version) values (" + NEW_ID('tags') + ",?,?,?,?,?,?,?,?,?,?,?)",
               (int(pid),'2024',d['focus_area'],d['text'],d['id'],d['year_level'],course_dots.coverage(d['id']),1,1.0,'human','v1'))
         t+=1
     # diagram redraw decisions (approved -> use TikZ redraw; rejected -> keep the crop)

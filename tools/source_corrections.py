@@ -2,6 +2,7 @@
 Each correction: (solution id, [(old, new) in latex], [(old,new) in criteria text], note). Original kept in meta.source_original.
 Duplicate copies with identical source text get the same correction."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import sqlite3, json, re, sys
 db = sqlite3.connect(paths.DBS)
 C = [
@@ -441,7 +442,7 @@ $$\begin{aligned} P\left(X<\tfrac12 \,\middle|\, X<\tfrac23\right) &= \dfrac{P\l
 ]
 for pid, lat, crit in _GEN16:
     if db.execute('select 1 from solutions where part_id=?', (pid,)).fetchone(): continue
-    db.execute('insert into solutions (part_id, source, latex, model, prompt_version, criteria_json, meta_json) values (?,?,?,?,?,?,?)',
+    db.execute('insert into solutions (id,part_id, source, latex, model, prompt_version, criteria_json, meta_json) values (' + NEW_ID('solutions') + ',?,?,?,?,?,?,?)',
                (pid, 'generated', lat, 'claude (session)', 'b16-fix', json.dumps(crit), json.dumps({'generated_note': 'The guideline has no working for this part; written while checking the verifier findings (23 Nov).'})))
 # 2021 Hornsby Girls AT4 Q27(c) sign table (Ts6035_1): dr/dk at k=2 is (4-8)/13^{3/2} = -0.085..., not -0.85...
 db.execute(r"""update data_tables set rows_json=replace(rows_json, '"-0.85\\ldots"', '"-0.085\\ldots"') where id='Ts6035_1'""")
@@ -589,7 +590,7 @@ $$\begin{aligned} P(90<X<120)&=P(-1<Z<2) \\ &=P(Z<2)-P(Z<-1) \\ &=0.9772-0.1587 
 ]
 for pid, lat, crit in _GEN18:
     if db.execute('select 1 from solutions where part_id=?', (pid,)).fetchone(): continue
-    db.execute('insert into solutions (part_id, source, latex, model, prompt_version, criteria_json, meta_json) values (?,?,?,?,?,?,?)',
+    db.execute('insert into solutions (id,part_id, source, latex, model, prompt_version, criteria_json, meta_json) values (' + NEW_ID('solutions') + ',?,?,?,?,?,?,?)',
                (pid, 'generated', lat, 'claude (session)', 'b18-fix', json.dumps(crit), json.dumps({'generated_note': 'The guideline has no working for this part; written while checking the verifier findings (24 Nov).'})))
 # Batch 19 (24 Nov, same night): the verifier's 7 findings on 2020 Knox AT2, Northern Beaches, Moorebank and Oakhill AT1, checked by hand.
 # 2020 Knox AT2: the parse left the multiple-choice option texts empty; filled from the paper (Q3(a)'s options are sketches).
@@ -797,7 +798,7 @@ for sid, lat, crit, note, extra in C23:
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2023 Oakhill AT3 Q14(c) (part 10059) had no solution: the school's key answers another version (EST 6, LST 8)
 if not db.execute('select 1 from solutions where part_id=10059').fetchone():
-    db.execute("insert into solutions(part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (10059, 6283, 'generated', ?, 'claude-opus-5-5', 'by-hand-s4', ?, ?)",
+    db.execute("insert into solutions(id,part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (" + NEW_ID('solutions') + ",10059, 6283, 'generated', ?, 'claude-opus-5-5', 'by-hand-s4', ?, ?)",
                (r"""$X$ can start once $C$ and $D$ are both finished: the earliest start time there is $8$ hours ($B$ then $D$: $2+6$).
 It must finish by the latest start time of $H$, which is $13-2=11$ hours, so its latest start time is $11-2=9$ hours.
 $$\therefore\ X \text{ runs from the node where } C \text{ and } D \text{ end to the node where } F \text{ ends (the start of } H\text{), parallel to } F$$""",
@@ -927,7 +928,7 @@ for sid, lat, crit, note, extra in C27:
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2022 Oakhill AT2 Q28(b) (part 11196) had no solution
 if not db.execute('select 1 from solutions where part_id=11196').fetchone():
-    db.execute("insert into solutions(part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (11196, 7029, 'generated', ?, 'claude-opus-5-5', 'by-hand-s8', ?, ?)",
+    db.execute("insert into solutions(id,part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (" + NEW_ID('solutions') + ",11196, 7029, 'generated', ?, 'claude-opus-5-5', 'by-hand-s8', ?, ?)",
                (r"""Substitute each $F$ into $C = 10 + 1.2F$:
 $$\begin{array}{c|c|c|c|c|c} F & 0 & 20 & 40 & 60 & 80 \\ \hline C & 10 & 34 & 58 & 82 & 106 \end{array}$$""",
                 json.dumps([[1, "Correct table"]]), json.dumps({'generated_note': 'Written by hand on 25 Nov: the part had no solution after the import.'})))
@@ -1124,7 +1125,7 @@ for sid, lat, crit, note, extra in C32:
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Blacktown Boys 2026 Q35(a): no solution after the import (the guideline left it blank)
 if not db.execute('select 1 from solutions where part_id=12690').fetchone():
-    db.execute("insert into solutions(part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (12690, 7982, 'generated', ?, 'claude-opus-5-5', 'by-hand-s14', ?, ?)",
+    db.execute("insert into solutions(id,part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (" + NEW_ID('solutions') + ",12690, 7982, 'generated', ?, 'claude-opus-5-5', 'by-hand-s14', ?, ?)",
                (r"""At $L$ the back bearing to $J$ is $285^\circ$ and the bearing to $M$ is $045^\circ$, so $\angle JLM=360^\circ-240^\circ=120^\circ$.
 $$\begin{aligned} JM^2 &= 0.9^2+1.6^2-2(0.9)(1.6)\cos120^\circ \\ &= 4.81 \\ JM &= 2.193\ldots \text{ km} \end{aligned}$$
 $$\begin{aligned} \text{Total distance} &= 0.9+1.6+2.193\ldots \\ &= 4.693\ldots \\ &\approx 4.69 \text{ km} \end{aligned}$$""",

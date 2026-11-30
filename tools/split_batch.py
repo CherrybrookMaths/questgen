@@ -6,6 +6,7 @@ Each group becomes its own question numbered "<n>(<first label>)" (e.g. 13(a), 1
 solutions, figures and tags move with their parts; question-level solutions/figures stay with the first group.
 Run BEFORE tagging/verify where possible (question ids of the later groups are new)."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import sys, json, sqlite3
 P = paths.P
 db = sqlite3.connect(paths.DBS); db.row_factory = sqlite3.Row
@@ -42,7 +43,7 @@ else:
         num = q['number']
         for k, g in enumerate(groups):
             pids = [x for l in g for x in family(tops[l])]
-            tid = qid if k == 0 else db.execute(f"insert into questions({','.join(cols)}) select {','.join(cols)} from questions where id=?", (qid,)).lastrowid
+            tid = qid if k == 0 else db.execute(f"insert into questions(id,{','.join(cols)}) select {NEW_ID('questions')},{','.join(cols)} from questions where id=?", (qid,)).lastrowid
             m = sum(marks(tops[l]) for l in g)
             db.execute('update questions set number=?, marks_total=?, stem_latex=? where id=?', (f'{num}({g[0]})', m, q['stem_latex'] if k == 0 else None, tid))
             if k:

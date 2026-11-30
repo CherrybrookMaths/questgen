@@ -1,5 +1,6 @@
 """Stage 3 loader: out/<id>.json -> questions.db. Idempotent per document (deletes that doc's rows first)."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import json, sqlite3, glob, os, datetime
 DB = paths.DBS
 db = sqlite3.connect(DB); db.execute('PRAGMA foreign_keys=ON')
@@ -70,13 +71,13 @@ for f in FILES:
     partmap = {}  # (qnum, path) -> part_id for target doc
     for q in d.get('questions', []):
         nr = int(bool(q.get('needs_review'))) or (1 if d.get('parse_path') == 'scan' else 0)
-        cur = db.execute('insert into questions(document_id,number,section,question_type,stem_latex,marks_total,page_start,page_end,needs_review,review_note) values (?,?,?,?,?,?,?,?,?,?)',
+        cur = db.execute('insert into questions(id,document_id,number,section,question_type,stem_latex,marks_total,page_start,page_end,needs_review,review_note) values (' + NEW_ID('questions') + ',?,?,?,?,?,?,?,?,?,?)',
             (doc, str(q['number']), q.get('section'), q.get('question_type','short'), q.get('stem_latex'), q.get('marks_total'), q.get('page_start'), q.get('page_end'), nr,
              '; '.join(q.get('review_reasons') or []) + ('; MARKS_MISMATCH' if q.get('marks_mismatch') else '') or None))
         qid = cur.lastrowid; label_to_id = {}
         for p in sorted(q['parts'], key=lambda x: x.get('ordinal', 0)):
             par = label_to_id.get(p.get('parent_label'))
-            pid = db.execute('insert into parts(question_id,label,parent_part_id,ordinal,latex,marks,needs_review) values (?,?,?,?,?,?,?)',
+            pid = db.execute('insert into parts(id,question_id,label,parent_part_id,ordinal,latex,marks,needs_review) values (' + NEW_ID('parts') + ',?,?,?,?,?,?,?)',
                 (qid, p.get('label'), par, p.get('ordinal', 0), p.get('latex') or '', p.get('marks'), int(bool(p.get('needs_review'))) or nr)).lastrowid
             label_to_id[p.get('label')] = pid
             partmap[(str(q['number']), leaf_key(p, q['parts']) or None)] = pid
@@ -94,11 +95,11 @@ for f in FILES:
             fk = None
             for fig in q.get('figures', []):
                 if (fig.get('attach') or '').lower() == 'option ' + o['label'].lower(): fk = fig.get('id')
-            db.execute('insert into mcq_options(question_id,label,latex,is_correct,key_source,figure_key) values (?,?,?,?,?,?)', (qid, o['label'], o.get('latex') or '', ic, 'extracted' if ic is not None else None, fk))
+            db.execute('insert into mcq_options(id,question_id,label,latex,is_correct,key_source,figure_key) values (' + NEW_ID('mcq_options') + ',?,?,?,?,?,?)', (qid, o['label'], o.get('latex') or '', ic, 'extracted' if ic is not None else None, fk))
         for fig in q.get('figures', []):
             att = fig.get('attach') or 'question'
             pid = None if att == 'question' or att.startswith('option') else partmap.get((str(q['number']), att))
-            db.execute('insert into figures(question_id,part_id,page,bbox,png_path,tikz_path,caption) values (?,?,?,?,?,?,?)',
+            db.execute('insert into figures(id,question_id,part_id,page,bbox,png_path,tikz_path,caption) values (' + NEW_ID('figures') + ',?,?,?,?,?,?,?)',
                 (qid, pid, fig.get('page', 0), json.dumps(fig.get('bbox')), f"figures/{fig.get('id')}.png", None, ((att + ': ') if att.startswith('option') else '') + (fig.get('caption') or '')))
     db.commit()
 
@@ -134,7 +135,7 @@ for f in FILES:
         meta = dict(s.get('meta') or {})
         if s.get('needs_review') and s.get('review_reasons'): meta['concern'] = '; '.join(s['review_reasons'])
         src = s.get('source') or 'extracted'
-        db.execute('insert into solutions(part_id,question_id,source,latex,marks_breakdown,source_document_id,model,prompt_version,verified_by,verified_at,meta_json) values (?,?,?,?,?,?,?,?,?,?,?)',
+        db.execute('insert into solutions(id,part_id,question_id,source,latex,marks_breakdown,source_document_id,model,prompt_version,verified_by,verified_at,meta_json) values (' + NEW_ID('solutions') + ',?,?,?,?,?,?,?,?,?,?,?)',
                    (pid, None if pid else qid, src, s.get('latex') or '', s.get('marks_breakdown'), doc, 'claude-opus-5-5' if src == 'generated' else None, 'parse-v1', None, None, json.dumps(meta) if meta else None))
     # tables the parser stored as data (\extable{id} in the text)
     for t in d.get('tables', []):
@@ -163,7 +164,7 @@ for f in FILES:
     stats[doc] = (matched, unmatched)
     t = TOK.get(doc)
     db.execute('delete from runs where document_id=? and stage=?', (doc, 'parse'))
-    db.execute('insert into runs(document_id,stage,started_at,finished_at,model,prompt_version,input_tokens,output_tokens,est_cost_usd,outcome,error) values (?,?,?,?,?,?,?,?,?,?,?)',
+    db.execute('insert into runs(id,document_id,stage,started_at,finished_at,model,prompt_version,input_tokens,output_tokens,est_cost_usd,outcome,error) values (' + NEW_ID('runs') + ',?,?,?,?,?,?,?,?,?,?,?)',
                (doc, 'parse', now, now, 'claude-opus-5-5 (subagent)', 'parse-v1', t, None, round(t / 1e6 * RATE_PER_M, 3) if t else None, 'ok' if d.get('status') != 'partial' else 'failed',
                 f'tool_calls={TOOLS.get(doc)}; tokens are subagent totals (input+output combined)'))
     db.execute("update documents set status='parsed' where id=?", (doc,))

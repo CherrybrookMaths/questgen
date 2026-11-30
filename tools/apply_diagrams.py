@@ -5,6 +5,7 @@ Usage: python3 apply_diagrams.py tikz/result_b1_*.json [work/b1/gen2026_out_*.js
 - updates the figures row (adds one for a solution figure that has none); tables -> data_tables 'Tf<figure id>'
 Same field rules as the 11 Nov one-off ui_v2_data.py section 3 (archive/tools_unused_1121/), but only for the given ids (never re-parses other data)."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import json, sys, os, sqlite3, re
 P = paths.P
 db = sqlite3.connect(paths.DBS)
@@ -33,7 +34,7 @@ for f in sys.argv[1:]:
             m = re.match(r'(\d+)_q([^_]+)_s\d+$', k)
             q = db.execute('select id from questions where document_id=? and number=?', (int(m.group(1)), m.group(2))).fetchone() if m else None
             if not q: print('no question for', k); miss += 1; continue
-            row = (db.execute('insert into figures(question_id,page,bbox,png_path,caption) values (?,?,?,?,?)', (q[0], 0, '[]', png, 'solution diagram (drawn by Claude)')).lastrowid,)
+            row = (db.execute('insert into figures(id,question_id,page,bbox,png_path,caption) values (' + NEW_ID('figures') + ',?,?,?,?,?)', (q[0], 0, '[]', png, 'solution diagram (drawn by Claude)')).lastrowid,)
         fid = row[0]; tid = None
         if r['status'] == 'table' and r.get('table'):
             tb = r['table']; tid = 'Tf' + str(fid); nt += 1
