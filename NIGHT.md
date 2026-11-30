@@ -13,18 +13,27 @@ The Tonight card on Processes › Work shows exactly what this run does, from tw
 - `runs` with `status: "requested"`: what the owner asked for from page buttons (cover-page check, import queue). He can
   remove one before the run (it becomes `cancelled`): never run a cancelled request.
 
-## While an import is running (owner 23 Nov)
+## While an import is running (owner 23 Nov; lanes 30 Nov)
 Owner 23 Nov: "please take actions to ensure that the batches are ready for checking by the morning" (an overnight import of Advanced
 batches through tools/api_import.py, run from the owner's session). Before anything else, read `progress/jobs`. If it lists a job
-whose name starts with "Import" and whose `started` is under 12 hours old, an import owns the database, the batch lists and the
-publishes tonight:
+whose name starts with "Import" and whose `started` is under 12 hours old:
 - do NOT overwrite `progress/jobs`: add "Night run" to its list and remove only that entry at the end;
-- requests (step 1): leave every `runs` doc as it is (flag requests too: the import session publishes; the shift check or the next
-  night run takes them);
-- skip steps 2 (rescan: it writes the database and the lanes), 3, 3b and 3c, 4 (publish) and 5 (backup: the importing session backs
-  the database up when it finishes);
-- step 6: results as usual, each skipped step "Skipped: import running (<job name>)".
-Never stop or change the import.
+- never stop or change the import; leave its papers' rows alone (they are held: tools/import_hold.py).
+Until 30 Nov the night run also skipped its database steps, the publish and the backup while an import ran, because both wrote ONE shared
+questions.db. Owner 30 Nov: "I don't want flags to block this session's publishes and vice versa. There has to be a way for them to run
+concurrently: import, flags and page updates"; to the plan (database backup inside every publish + a "publishing now" marker): "Yeah lets
+implement those." Each session now has its own database and every publish goes through the lock (CLAUDE.md "Publish procedure", lanes),
+so the night run runs every step; it only WAITS for the lock while the import publishes (poll every 60 s, up to 45 min; never fail for it).
+
+## The night's database steps happen under the lock (30 Nov)
+Steps 1 (cover check), 2 (rescan) and 3b (your difficulty ratings) write the database, and a publish rebuilds the bank from the database it
+runs on. So before step 1: take the publish lock (CLAUDE.md "Publish procedure" L1, `--lane night`), find the newest backup (L2), and
+`TZ=Australia/Sydney python3 tools/publish_lane.py begin --lane night --only restore --lock-doc work/publish_lock/progress/publish.json
+--backup-...` (code merged, newest backup restored, flag scripts and released import deltas replayed). Run steps 1-3c (heartbeat the lock
+at each: `publish_lock.py step "<step>"`). Step 4 then continues with `publish_lane.py begin --lane night --only build --reviews-export
+<step 3's export>` and L4-L5; step 5's backup is L5's. Nothing to publish: release the lock (`publish_lock.py release --result
+"nothing to publish"`). If the lock is still held by another lane after 45 minutes of waiting and not stale, skip steps 1-5 with
+"Skipped: the publish lock was held by <holder>" and do 4b and 6.
 
 ## 0. Start
 1. The repo: if /home/user/questgen is missing, attach CherrybrookMaths/questgen with the add_repo tool (push access) and
@@ -49,7 +58,8 @@ Never stop or change the import.
   `python3 tools/inventory.py` so settled papers move into their lanes. Set the run `status: "done"` with
   `result: "<n> sorted into lanes, <m> need you"`.
 - `kind: "flags"` (the checker's "Fix my flags now", owner 19 Nov): FLAGS.md "Scheduled check" steps 2-4 (this session is already
-  set up). Its publish is this run's step 4 publish when both change things: publish once.
+  set up). Its publish is this run's step 4 publish when both change things: publish once (its text fixes are recorded with
+  tools/flag_edits.py record, FLAGS.md "Lanes", and replayed by begin).
 - Any other kind: leave it, result "Not handled at night yet".
 
 ## 2. Rescan the exam folder (read-only)
@@ -85,8 +95,8 @@ step 3's crop changes). batch_check blocks a build whose svg packs lost any redr
    result "Lean: nothing to clean". The fixes themselves are done in a supervised session, not at night.
 
 ## 4. Publish if anything changed
-If steps 1–3 changed anything the page shows: the CLAUDE.md "Publish procedure" (prepublish must exit 0 with 0 blockers;
-publish only the review page; then --mark-published). Changed asset-store packs (18 Nov): run prepublish first; when the page
+If steps 1–3 changed anything the page shows: the CLAUDE.md "Publish procedure" (lanes) from `begin --only build` (above; prepublish must
+exit 0 with 0 blockers; publish only the review page; then `publish_lane.py end`, which runs --mark-published and the backup). Changed asset-store packs (18 Nov): run prepublish first; when the page
 test passed ("0 failed") and the only blockers are "asset store: ... re-upload it", upload them (tools/asset_upload_plan.py, which
 refuses an empty, missing or halved pack; one Artifact call per file; tools/asset_manifest.py), then prepublish again: 0 blockers
 before the publish. After the publish, delete each blob asset_manifest.py printed as "superseded: <id>" (Artifact `delete`, `path` = the
@@ -102,12 +112,13 @@ test failed <date>: <check names>; screenshots work/page_test/shots/" so the nex
 on the strength of this run, and do not change code to make it pass at night.
 
 ## 5. Back up and push
-If questions.db changed: `TZ=Australia/Sydney python3 tools/db_backup.py split` (owner 23 Nov: "Lets split the db backup as well": the
+Done by step 4's `publish_lane.py end` when it published (30 Nov: the backup is part of every publish). Otherwise, if questions.db changed
+(still under the lock): `TZ=Australia/Sydney python3 tools/db_backup.py split` (owner 23 Nov: "Lets split the db backup as well": the
 xz reached 2.93 MB against the Drive connector's ~3.1 MB upload limit), then upload each file it lists to the Drive folder "HSC Advanced
 Question Bank" with `base64Content` = the printed `sha256:<hash>:<absolute path>`, `contentMimeType` application/octet-stream (text/plain for
 the SHA256SUMS file), `disableConversionToGoogleType` true. Then rename the previous set (and any older questions.db.xz / .zip)
 "<name> (superseded <date>, safe to delete)" (never trash). Commit anything left and
-`git -c push.negotiate=true push origin main`.
+`git -c push.negotiate=true push origin main`. Then release the publish lock.
 
 ## 6. Results (always, even after a failure)
 Write `progress/night`:

@@ -78,6 +78,26 @@ the checker can review it. The next batch waits until that publish is pushed: bo
 the whole checkout, so a batch still running would land half-done on main (the night run publishes from main). Cost: about 20 minutes per
 publish added to the run.
 
+### The batch's publish goes through the lanes (30 Nov)
+Owner 30 Nov: "I don't want flags to block this session's publishes and vice versa. There has to be a way for them to run concurrently:
+import, flags and page updates"; to the plan (database backup inside every publish + a "publishing now" marker): "Yeah lets implement
+those." The import session's database is its own copy; flag runs and the night run publish from theirs. So a batch never publishes this
+session's database as it stands:
+1. At the start of the batch the database is copied to archive/ (CLAUDE.md rule); after a lane publish, `publish_lane.py end` leaves that
+   copy for you (work/delta_base.txt). This is the batch's BASE.
+2. When the batch has passed its checks: `import_hold.py release <batch>`, then
+   `python3 tools/db_delta.py export <batch> <doc ids> --base <the base>` -> state/work/import/delta/<batch>.json.gz: every row of the
+   batch's papers with its id, plus every other row the batch changed (copy-check marks on other documents, fingerprints, dupes on older
+   questions) as guarded before/after ops. Commit it.
+3. Publish: CLAUDE.md "Publish procedure" (lanes) with `--lane import --delta state/work/import/delta/<batch>.json.gz`: lock (wait while a
+   flag run publishes), begin (newest backup + every flag script + this delta; a conflict stops with the row named, nothing written),
+   publish, end (backup to Drive, push), release.
+4. The next batch continues on the database begin built (it now holds the flag fixes too); its base is the copy `end` made.
+New ids: load.py, post_load.py, split_batch.py, load_tags_batch.py, apply_text.py, apply_diagrams.py, source_corrections.py (and
+merge_tags_v2.py, reconcile.py) take every new id from `db_delta.new_id_sql(<table>)`: the next id below 50,000,000. Flag fixes use the
+range above it; SQLite's own max(id)+1 would follow one flag row up there and collide. A new tool that inserts rows does the same
+(db_delta export refuses a batch with an id in the reserved range).
+
 ### Copy check before any API spend (24 Nov; owner 23 Nov: "yes I do want c as well.")
 Schools sit commercial trials under their own name, and the API import paid for papers already in the bank: 2022 NEAP AT4 (doc 277,
 Batch 12, US$6.44) is 2022 Knox AT4 (doc 1612, Batch 11); 2021 King's AT4 (doc 1051, Batch 17, US$3.07) is the 2021 PEM trial (doc 1315,
@@ -164,7 +184,9 @@ then its publish. First used for Batch 11 (v258 published the checker's flag fix
 The import's own later steps (homes.js, difficulty) read the bank, so they run on a build that includes the held papers:
 `QG_WITH_HELD=1 python3 tools/build_bank.py && python3 tools/bank_split.py`. Such a bank never goes live: tools/prepublish.sh rebuilds it
 without the held papers before testing (owner 18 Nov: "yeah fix whatever needs fixing first"), and batch_check blocks one that slips
-through. Publishing during an import works in the same session only: each session has its own questions.db.
+through. Publishing during an import works in the same session only: each session has its own questions.db. Since 30 Nov the other
+sessions publish anyway through the lanes (CLAUDE.md "Publish procedure"): they rebuild from the newest Drive backup, which holds no row of
+a held batch until the batch's own publish replays its delta ("The batch's publish goes through the lanes").
 
 ## Big PDFs wait outside the batches (18 Nov)
 Owner 18 Nov: "for Batch 8,9, and future, if the pdf is too big, just move it somewhere else for later (big pdfs)". A ready paper
@@ -271,7 +293,8 @@ Owner, 12 Nov: "I don't have time to check 6000 questions".
 - Keep the bank private. Get copyright advice before sharing.
 - Never send the owner's email to external services.
 - Record every owner ruling in the matching spec, quoting him.
-- Sync to Drive after major changes (include `questgen_repo.bundle`, see "Version control").
+- Sync to Drive after major changes. The `questgen_repo.bundle` only when asked (`batch_check.py --mark-published --bundle`): since 30 Nov
+  GitHub holds the history (owner 30 Nov: "add them in, we need to cut publish time down a lot safely").
 - Import resumed 16 Nov for supervised sessions (owner: "go"); the night run still skips it. Knox AT1 waits for the owner's PC.
 - Your review decisions (approvals, flags, home picks) are stored **only** in the page's database. On every Drive sync, export them to `project/reviews_backup.json` inside project_files.zip. The first backup was made on 12 Nov and holds 1,065 docs.
 
