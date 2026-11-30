@@ -6,7 +6,8 @@
   \draw (65,10) -- (65,120) -- (358,120) -- cycle;
   % dashed guides meet on the ramp at x=195
   \draw[aux] (65,{10+110*130/293}) -- (195,{10+110*130/293}) -- (195,120);
-  \fill (192,40) circle (16);
+  % checker 30 Nov: "make it so that hte ball is sitting onthe corner": the ball touches the ramp exactly where the dashed guides meet (195, 58.8); centre = that point + 16 along the ramp's outward normal
+  \fill ({195+16*110/312.97},{10+110*130/293-16*293/312.97}) circle (16);
   \draw[->] (42,100) -- (42,58);
   \node[inner sep=0pt] at (42,119) {$h$};
   \draw[->] (145,153) -- (65,153);
