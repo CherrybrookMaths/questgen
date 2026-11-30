@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (75,320); \coordinate (B) at (205,133); \coordinate (C) at (328,365);
+\coordinate (D) at (584,58); \coordinate (E) at (619,369); \coordinate (F) at (847,295);
+\coordinate (G) at (877,399); \coordinate (H) at (1114,156);
+\foreach \p in {A,B,C,D,E,F,G,H} \node[pt,inner sep=1.6pt] at (\p) {};
+\begin{scope}[every node/.style={font=\small,inner sep=1pt}]
+\node at (47,303) {$A$}; \node at (222,107) {$B$}; \node at (315,397) {$C$}; \node at (601,31) {$D$};
+\node at (611,405) {$E$}; \node at (863,322) {$F$}; \node at (912,405) {$G$}; \node at (1131,130) {$H$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

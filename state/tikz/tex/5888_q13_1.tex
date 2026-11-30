@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,10} \draw[black!45] ({155+42.2*\i},67) -- ({155+42.2*\i},762);
+  \foreach \j in {20,40,...,100} \draw[black!45] (155,{762-6.95*\j}) -- (577,{762-6.95*\j});
+  \draw[->] (155,762) -- (632,762);
+  \draw[->] (155,762) -- (155,14);
+  \draw[line width=0.9pt] (155,762) -- ({155+42.2*20/3},67);
+  \foreach \i in {0,...,10} \node[anchor=north,inner sep=1pt] at ({155+42.2*\i},778) {$\i$};
+  \foreach \j in {0,20,...,100} \node[anchor=east,inner sep=1pt] at (143,{762-6.95*\j}) {$\j$};
+  \node[rotate=90] at (55,415) {Income (\$)};
+  \node at (373,852) {Number of picture frames sold};
+\end{tikzpicture}
+\end{document}

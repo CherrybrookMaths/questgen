@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(165,671)},x=0.286385cm,y=1.42494cm]
+\begin{scope}
+\clip (-7.3,-0.88) rectangle (22.4,5.98);
+\draw[black!15,line width=0.4pt,xstep=2,ystep=0.25] (-10,-1) grid (24,7);
+\draw[black!40,line width=0.4pt,xstep=10,ystep=1] (-10,-1) grid (24,7);
+\end{scope}
+\draw[->] (-7.3,0)--(22.2,0);
+\draw[->] (0,-0.88)--(0,5.85);
+\draw[line width=0.9pt,smooth,samples=90,domain=0:20] plot (\x,{(-40*\x*\x+800*\x)/1000});
+\foreach \j in {1,2,3,4,5} \node[font=\normalsize,anchor=east,inner sep=1pt] at ([xshift=-4pt]0,\j) {$\j000$};
+\node[font=\normalsize,anchor=north east,inner sep=1pt] at ([xshift=-4pt,yshift=-4pt]0,0) {$0$};
+\foreach \i in {10,20} \node[font=\normalsize,anchor=north,inner sep=1pt] at ([yshift=-4pt]\i,0) {$\i$};
+\node[font=\Large,inner sep=1pt] at (13.88,-0.6) {Time in seconds ($t$)};
+\node[font=\Large,inner sep=1pt,rotate=90] at (-5.6,3.84) {Height in metres ($h$)};
+\node[font=\Large,inner sep=1pt] at (10.42,5.38) {$h=-40t^2+800t$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

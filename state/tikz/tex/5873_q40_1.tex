@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\bx}[2]{\draw (#1-54,#2-26) rectangle (#1+54,#2+26); \draw (#1,#2-26)--(#1,#2+26);}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,e/.style={->,shorten >=1.3mm}]
+\coordinate (n1) at (78,277); \coordinate (n2) at (282,277); \coordinate (n3) at (433,73); \coordinate (n4) at (736,73);
+\coordinate (n5) at (583,277); \coordinate (n6) at (838,277); \coordinate (n7) at (1045,277);
+\coordinate (n8) at (435,528); \coordinate (n9) at (737,528);
+\draw[e] (n1)--(n2); \draw[e] (n2)--(n3); \draw[e] (n2)--(n4); \draw[e] (n2)--(n8);
+\draw[e] (n3)--(n4); \draw[e] (n4)--(n7); \draw[e] (n5)--(n6); \draw[e] (n6)--(n7);
+\draw[e] (n8)--(n5); \draw[e] (n8)--(n9); \draw[e] (n9)--(n6); \draw[e] (n9)--(n7);
+\foreach \n in {n1,n2,n3,n4,n5,n6,n7,n8,n9} \fill (\n) circle[radius=0.7mm];
+\bx{78}{218} \bx{242}{336} \bx{434}{28} \bx{736}{28} \bx{586}{232} \bx{829}{234} \bx{1072}{200} \bx{432}{576} \bx{740}{576}
+\node at (185,242) {$A(4)$}; \node at (340,138) {$B(7)$}; \node at (498,143) {$E(16)$}; \node at (580,42) {$D(11)$};
+\node at (885,130) {$J(4)$}; \node at (700,242) {$H(8)$}; \node at (940,246) {$K(10)$}; \node at (482,372) {$F(3)$};
+\node at (318,423) {$C(11)$}; \node at (585,497) {$G(8)$}; \node at (762,378) {$I(2)$}; \node at (935,425) {$L(10)$};
+\end{tikzpicture}
+\end{document}

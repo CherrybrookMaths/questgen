@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\path[shade] (135,145) -- (135,170) plot[smooth, tension=0.6] coordinates {(135,170) (200,195) (280,230) (330,262) (380,305) (430,338) (480,345) (530,338) (580,320) (630,295) (680,280) (750,275) (850,271) (892,260) (915,238) (928,205)} -- (928,145) -- cycle;
+\draw (135,145) -- (928,145);
+\draw (135,145) -- (135,170);
+\draw (928,145) -- (928,205);
+\draw plot[smooth, tension=0.6] coordinates {(135,170) (200,195) (280,230) (330,262) (380,305) (430,338) (480,345) (530,338) (580,320) (630,295) (680,280) (750,275) (850,271) (892,260) (915,238) (928,205)};
+\draw[aux] (530,145) -- (530,338);
+\draw[aux] (135,40) -- (135,145);
+\draw[aux] (928,40) -- (928,145);
+\draw[<->] (135,40) -- (928,40);
+% right angles
+\draw (135,157) -- (147,157) -- (147,145);
+\draw (524,145) -- (524,157) -- (536,157) -- (536,145);
+\draw (916,145) -- (916,157) -- (928,157);
+% equal ticks
+\draw (342,136) -- (342,154); \draw (348,136) -- (348,154);
+\draw (727,136) -- (727,154); \draw (733,136) -- (733,154);
+\node[font=\large] at (531,14) {38.2 m};
+\node[font=\large, anchor=east] at (125,160) {1.2 m};
+\node[font=\large, anchor=west] at (936,172) {2.3 m};
+\node[font=\large, anchor=west] at (536,240) {3.5 m};
+\node[font=\large, align=left, anchor=west] at (1048,165) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

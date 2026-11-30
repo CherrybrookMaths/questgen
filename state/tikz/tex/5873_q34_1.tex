@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}},
+  v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=2.4mm},
+  vf/.style={circle,draw,fill=black,inner sep=0pt,minimum size=2.4mm}]
+\coordinate (S) at (124,41); \coordinate (A) at (508,41); \coordinate (B) at (985,41);
+\coordinate (C) at (124,281); \coordinate (D) at (338,214); \coordinate (E) at (790,281); \coordinate (F) at (985,281);
+\coordinate (G) at (124,469); \coordinate (H) at (457,469); \coordinate (T) at (985,469);
+\draw[mid=0.56] (S)--(A); \draw[mid=0.55] (A)--(B); \draw[mid=0.57] (S)--(C); \draw[mid=0.56] (A)--(D);
+\draw[mid=0.55] (A)--(E); \draw[mid=0.55] (B)--(E); \draw[mid=0.58] (B)--(F); \draw[mid=0.58] (C)--(D);
+\draw[mid=0.59] (C)--(G); \draw[mid=0.54] (D)--(G); \draw[mid=0.55] (E)--(T); \draw[mid=0.58] (F)--(T);
+\draw[mid=0.56] (G)--(H); \draw[mid=0.54] (H)--(E); \draw[mid=0.54] (H)--(T);
+\foreach \n in {A,B,C,D,E,F,G,H} \node[v] at (\n) {};
+\node[vf] at (S) {}; \node[vf] at (T) {};
+\node at (305,12) {$4$}; \node at (745,12) {$7$}; \node at (86,165) {$10$}; \node at (446,160) {$3$};
+\node at (614,173) {$6$}; \node at (856,148) {$5$}; \node at (1028,174) {$4$}; \node at (234,210) {$6$};
+\node at (86,370) {$7$}; \node at (282,350) {$8$}; \node at (880,328) {$9$}; \node at (1028,370) {$2$};
+\node at (624,342) {$4$}; \node at (305,500) {$9$}; \node at (737,500) {$3$};
+\node[font=\bfseries] at (55,14) {source};
+\node[font=\bfseries] at (1050,490) {sink};
+\end{tikzpicture}
+\end{document}

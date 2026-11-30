@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (38,252); \coordinate (B) at (587,252); \coordinate (C) at (211,82);
+  \draw (A)--(B)--(C)--cycle;
+  \draw[->] (A) -- (38,124);
+  \draw[->] (B) -- (587,124);
+  \node at (38,106) {N};
+  \node at (587,106) {N};
+  % theta arc at A (bearing 0 to bearing of AC)
+  \pgfmathsetmacro\bAC{atan2(173,170)}
+  \draw[->] plot[domain=0:\bAC, samples=30, smooth] ({38+62*sin(\x)},{252-62*cos(\x)});
+  \node at (51,218) {$\theta$};
+  % 302 degree arc at B
+  \pgfmathsetmacro\bBC{360-atan2(376,170)}
+  \draw[->] plot[domain=0:\bBC, samples=90, smooth] ({587+62*sin(\x)},{252-62*cos(\x)});
+  \node at (569,220) {$B$};
+  \node at (38,277) {$A$};
+  \node at (211,62) {$C$};
+  \node at (588,285) {$302^\circ$};
+  \node[rotate=44.5] at (121,136) {150 km};
+  \node[rotate=-24.3] at (400,137) {200 km};
+\end{tikzpicture}
+\end{document}

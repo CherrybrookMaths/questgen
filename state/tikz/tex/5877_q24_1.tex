@@ -3,30 +3,31 @@
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
   % boxes
-  \draw (5,5) rectangle (378,292);
-  \draw (437,5) rectangle (815,292);
+  \draw (20,14) rectangle (378,292);
+  \draw (438,14) rectangle (797,292);
   % wine glass
-  \def\bowl{(47,20) .. controls (38,50) and (30,85) .. (33,115) .. controls (36,160) and (60,190) .. (76,197)
-     -- (88,197) .. controls (104,190) and (128,160) .. (131,115) .. controls (134,85) and (126,50) .. (117,20) -- cycle}
+  \def\bowl{(46,22) .. controls (38,50) and (33,80) .. (35,105) .. controls (37,135) and (55,155) .. (78,160)
+     -- (88,160) .. controls (111,155) and (129,135) .. (131,105) .. controls (133,80) and (128,50) .. (120,22) -- cycle}
   \begin{scope}
     \clip \bowl;
-    \fill[shade] (0,100) rectangle (200,210);
+    \fill[shade] (0,100) rectangle (200,170);
   \end{scope}
-  \draw (47,20) .. controls (38,50) and (30,85) .. (33,115) .. controls (36,160) and (60,190) .. (76,197)
-     -- (76,258) .. controls (76,268) and (55,271) .. (42,274);
-  \draw (117,20) .. controls (126,50) and (134,85) .. (131,115) .. controls (128,160) and (104,190) .. (88,197)
-     -- (88,258) .. controls (88,268) and (109,271) .. (122,274);
-  \draw (47,20) -- (117,20);
-  \draw (82,277) ellipse (43 and 6);
-  \draw (32,100) .. controls (60,104) and (104,104) .. (132,100);
+  \draw (46,22) .. controls (38,50) and (33,80) .. (35,105) .. controls (37,135) and (55,155) .. (78,160)
+     .. controls (79,175) and (78,190) .. (78,210) -- (78,262) .. controls (78,268) and (60,271) .. (44,273);
+  \draw (120,22) .. controls (128,50) and (133,80) .. (131,105) .. controls (129,135) and (111,155) .. (88,160)
+     .. controls (87,175) and (88,190) .. (88,210) -- (88,262) .. controls (88,268) and (106,271) .. (122,273);
+  \draw (83,22) ellipse (37 and 2.5);
+  \draw (83,276) ellipse (43 and 6);
+  \draw (35,100) .. controls (60,103) and (106,103) .. (131,100);
   % spirits glass
-  \fill[shade] (463,156) -- (470,207) .. controls (490,210) and (512,210) .. (532,207) -- (539,156) -- cycle;
-  \draw (461,143) -- (470,207) .. controls (490,210) and (512,210) .. (532,207) -- (541,143) -- cycle;
-  \draw (463,156) -- (539,156);
+  \fill[shade] (462,158) -- (468,207) .. controls (488,210) and (513,210) .. (533,207) -- (539,158) -- cycle;
+  \draw (460,143) -- (468,207) .. controls (488,210) and (513,210) .. (533,207) -- (541,143);
+  \draw (500.5,143) ellipse (40.5 and 2.5);
+  \draw (462,158) .. controls (480,160) and (521,160) .. (539,158);
   % text
-  \node[anchor=base west, align=left] at (146,165) {Wine};
-  \node[anchor=base west] at (146,197) {1.2 standard drinks};
-  \node[anchor=base west] at (556,165) {Spirits};
-  \node[anchor=base west] at (556,197) {1 standard drink};
+  \node[anchor=base west, inner sep=0pt, font=\footnotesize] at (148,165) {Wine};
+  \node[anchor=base west, inner sep=0pt, font=\footnotesize] at (148,197) {1.2 standard drinks};
+  \node[anchor=base west, inner sep=0pt, font=\footnotesize] at (570,165) {Spirits};
+  \node[anchor=base west, inner sep=0pt, font=\footnotesize] at (570,197) {1 standard drink};
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \begin{scope}[line width=0.9pt]
+    % country A
+    \draw (183,50) rectangle (455,163);
+    \draw (300,50) -- (300,163);
+    \draw (123,107) -- (183,107); \draw (455,107) -- (513,107);
+    \draw (123,97) -- (123,117); \draw (513,97) -- (513,117);
+    % country B
+    \draw (455,214) rectangle (608,328);
+    \draw (532,214) -- (532,328);
+    \draw (361,268) -- (455,268); \draw (608,268) -- (727,268);
+    \draw (361,258) -- (361,278); \draw (727,258) -- (727,278);
+  \end{scope}
+  % scale
+  \draw (105,371) -- (727,371);
+  \foreach \i in {1,...,15} \draw ({105+\i*38.875},365) -- ({105+\i*38.875},377);
+  \draw (105,361) -- (105,381); \draw (727,361) -- (727,381);
+  \node[font=\footnotesize] at (420,403) {\textit{\textbf{height}}};
+  \node[font=\footnotesize, anchor=west, inner sep=0pt] at (0,80) {country $A$};
+  \node[font=\footnotesize, anchor=west, inner sep=0pt] at (0,243) {country $B$};
+\end{tikzpicture}
+\end{document}

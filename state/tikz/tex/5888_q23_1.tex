@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % branches
+  \draw (18,468) -- (290,245);
+  \draw (18,468) -- (290,698);
+  \draw (472,245) -- (745,108);
+  \draw (472,245) -- (745,380);
+  \draw (472,698) -- (745,562);
+  \draw (472,698) -- (745,834);
+  % outcome boxes
+  \draw (290,199) rectangle (472,290); \node at (381,244) {red};
+  \draw (290,652) rectangle (472,743); \node at (381,697) {not red};
+  \draw (745,63) rectangle (927,153); \node at (836,107) {red};
+  \draw (745,335) rectangle (927,425); \node at (836,379) {not red};
+  \draw (745,517) rectangle (927,607);
+  \draw (745,789) rectangle (927,879);
+  % probability boxes
+  \draw (63,220) rectangle (155,357); \node at (109,288) {$\dfrac{8}{17}$};
+  \draw (63,584) rectangle (155,720);
+  \draw (517,17) rectangle (608,153);
+  \draw (517,312) rectangle (608,448);
+  \draw (517,493) rectangle (608,630);
+  \draw (517,766) rectangle (608,902);
+\end{tikzpicture}
+\end{document}

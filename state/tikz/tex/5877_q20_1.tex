@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (55,326); \coordinate (B) at (188,133); \coordinate (C) at (315,373);
+\coordinate (D) at (578,57); \coordinate (E) at (615,377); \coordinate (F) at (850,300);
+\coordinate (G) at (880,408); \coordinate (H) at (1127,158);
+\draw (A)--(B) (B)--(C) (A)--(C) (B)--(D) (C)--(D) (C)--(E) (D)--(E) (D)--(F) (D)--(H) (E)--(F) (F)--(H) (E)--(G) (G)--(H);
+\foreach \p in {A,B,C,D,E,F,G,H} \node[pt,inner sep=1.6pt] at (\p) {};
+\begin{scope}[every node/.style={font=\small,inner sep=1pt}]
+\node at (25,313) {$A$}; \node at (205,108) {$B$}; \node at (295,400) {$C$}; \node at (597,32) {$D$};
+\node at (605,410) {$E$}; \node at (868,327) {$F$}; \node at (912,412) {$G$}; \node at (1145,130) {$H$};
+\node at (92,215) {$35$}; \node at (268,230) {$30$}; \node at (183,372) {$50$}; \node at (378,70) {$70$};
+\node at (462,243) {$25$}; \node at (480,393) {$15$}; \node at (628,260) {$45$}; \node at (773,202) {$35$};
+\node at (870,85) {$50$}; \node at (728,318) {$20$}; \node at (952,220) {$45$}; \node at (752,410) {$25$};
+\node at (1015,315) {$50$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

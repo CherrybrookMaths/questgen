@@ -1,7 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
   \coordinate (A) at (102,215);
   \coordinate (TL) at (233,18);
   \coordinate (TM) at (397,50);
@@ -13,21 +13,21 @@
   \coordinate (Bt) at (332,347);
   \draw (A)--(TL)--(TM)--(RT)--(Bo)--(LR)--(LM)--(Bt)--(A)--(M)--(TM);
   \draw (M)--(RT); \draw (M)--(LR); \draw (M)--(LM);
-  \foreach \p in {A,TL,TM,M,RT,Bo,LR,LM,Bt} \fill (\p) circle (2.4pt);
+  \foreach \p in {A,TL,TM,M,RT,Bo,LR,LM,Bt} \fill (\p) circle (2.6pt);
   \node[anchor=east] at (88,215) {Austin};
-  \node[anchor=west] at (970,168) {Boyle};
+  \node[anchor=west] at (968,168) {Boyle};
   \node at (145,110) {2};
-  \node at (348,22) {4};
-  \node at (497,60) {1};
-  \node at (775,108) {1};
+  \node at (322,16) {4};
+  \node at (503,46) {1};
+  \node at (775,106) {1};
   \node at (382,130) {3};
   \node at (482,135) {3};
   \node at (273,195) {5};
-  \node at (580,212) {2};
+  \node at (580,210) {2};
   \node at (478,268) {2};
   \node at (212,298) {1};
-  \node at (465,368) {3};
-  \node at (662,293) {4};
+  \node at (467,342) {3};
+  \node at (664,296) {4};
   \node at (850,230) {3};
 \end{tikzpicture}
 \end{document}

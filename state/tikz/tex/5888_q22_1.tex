@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {0,...,49} {\pgfmathsetmacro\xx{105+82.3*\i/5}
+    \pgfmathtruncatemacro\r{mod(\i,5)}
+    \ifnum\r>0 \draw[black!40, line width=0.4pt, dash pattern=on 0.8pt off 0.8pt] (\xx,25) -- (\xx,358);\fi}
+  \foreach \j in {0,...,19} {\pgfmathsetmacro\yy{358-4.1625*4*\j}
+    \pgfmathtruncatemacro\r{mod(\j,5)}
+    \ifnum\r>0 \draw[black!40, line width=0.4pt, dash pattern=on 0.8pt off 0.8pt] (105,\yy) -- (928,\yy);\fi}
+  \foreach \i in {1,...,9} \draw[black!60] ({105+82.3*\i},25) -- ({105+82.3*\i},358);
+  \foreach \j in {20,40,60} \draw[black!60] (105,{358-4.1625*\j}) -- (928,{358-4.1625*\j});
+  \draw (105,25) rectangle (928,358);
+  \draw[line width=0.9pt] plot[domain=0:4, samples=90, smooth] ({105+82.3*\x},{358-4.1625*(40*\x-5*\x*\x)});
+  \foreach \i in {0,...,10} \node[anchor=north,inner sep=1pt] at ({105+82.3*\i},370) {$\i$};
+  \foreach \j in {20,40,60,80} \node[anchor=east,inner sep=1pt] at (96,{358-4.1625*\j}) {$\j$};
+  \node[rotate=90] at (34,190) {Height (metres)};
+  \node at (517,443) {Time (seconds)};
+\end{tikzpicture}
+\end{document}
