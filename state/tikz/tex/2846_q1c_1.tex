@@ -2,7 +2,9 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{10}{12}\selectfont]
-\fill[black!18] (612,120) rectangle (712,298);
+% checker 30 Nov: "Fix so that the grey box next to the foyer doesn't enter the house.": grey stops at the outer wall (x=658)
+% and fills only the entry recess between the walls at y=168 and y=290
+\fill[black!18] (658,120) -- (712,120) -- (712,298) -- (658,298) -- (658,290) -- (612,290) -- (612,168) -- (658,168) -- cycle;
 \draw (658,120) -- (712,120) -- (712,298) -- (658,298);
 \fill[black!18] (297,412) -- (378,412) -- (378,358) -- (462,358) -- (462,493) -- (297,493) -- cycle;
 % walls
