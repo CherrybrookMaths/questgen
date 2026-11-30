@@ -100,3 +100,11 @@
 /* owner 23 Nov: "stale page approvals" (37_fresh.js): the reload bar, above everything, until the page reloads */
 .freshbar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--warn-soft);color:var(--ink);border-bottom:2px solid var(--warn);font:500 14px var(--sans)}
 .freshbar b{color:var(--warn)}.freshbar span{flex:1 1 280px}
+/* owner 30 Nov (checker's screenshot of "Why this is here / What to check"): "make it so that this stays at the top even when you scroll down".
+   It sticks under the page header (the source pane's offset), opaque over the question scrolling beneath it; a long box scrolls inside
+   itself. Wide screens only: on a phone it would cover the question. */
+@media (min-width:900px){
+  #rout>.why:not(.pcall){position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px);z-index:3;max-height:40vh;overflow:auto;
+    background:linear-gradient(var(--warn-soft),var(--warn-soft)),var(--panel);box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+  #rout>.why.sample:not(.pcall){background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--panel)}
+}

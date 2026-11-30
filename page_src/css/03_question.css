@@ -69,6 +69,14 @@ table.dt th.dg .dgbl{position:absolute;bottom:0;left:0;white-space:nowrap;text-a
 table.slp{border-collapse:collapse;margin:6px auto;font-family:var(--serif,serif);font-size:1.05em}
 table.slp th{font-weight:400;text-align:right;padding:3px 12px 3px 4px;border-right:1.5px solid currentColor}
 table.slp td{text-align:left;padding:3px 4px 3px 12px;white-space:pre;word-spacing:.35em}
+/* owner 30 Nov ("better stem and leaf plot"): labels over the plot with a rule under them; back-to-back: rules either side of the stems */
+table.slp thead th{font-weight:400;border-bottom:1px solid currentColor;padding:2px 12px 4px}
+table.slp thead th.s{text-align:right;border-right:1.5px solid currentColor}
+table.slp thead th.r{text-align:left}
+table.slp2 td.l{text-align:right;padding:3px 12px 3px 4px;white-space:pre;word-spacing:.35em}
+table.slp2 th.s{text-align:center;padding:3px 12px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor}
+table.slp2 thead th.l{text-align:right}
+table.slp2 thead th.s{border-left:1.5px solid currentColor}
 table.dt td:empty{background:none}   /* owner: empty cells are for filling in; never shaded */
 table.dt.blankok td:empty{background:none}
 table.ot tr.correct.show td{background:var(--ok-soft)}   /* owner: "why is D randomly bolded" - no bold; the badge says it is the answer */
