@@ -1450,3 +1450,14 @@ if _r: db.execute("update parts set latex=replace(latex, 'using the probability 
 # 2024 Sydney Grammar AT4 Q23 table 6045_q23_t1: the corner cell's words were outside \text{} (render italic)
 db.execute(r"update data_tables set rows_json=replace(rows_json, '\\diag{Period}{Rate}', '\\diag{\\text{Period}}{\\text{Rate}}') where id='6045_q23_t1'")
 db.commit(); print('done s17 blocker fixes')
+
+# Standard batch s18 (30 Nov): the 2023 papers from the 28 Nov folder scan have no school_formal / task_code, so exam_name.py could not
+# label them; set from each paper's parsed cover (state/out/<doc>.json cover: school_formal, task_code AT4, year 2023), which match the
+# formal names the bank already uses for these schools (Manly = Northern Beaches Secondary College Manly Campus; Riverview = Saint
+# Ignatius' College). Set before the held build, so the question keys come out as 2023-<School>-AT4-STD-Q*. All nine already carry the
+# short names (documents.school) the inventory uses.
+for _d, _s in ((5846, 'Abbotsleigh'), (5876, 'Blacktown Boys High School'), (5900, 'Gosford High School'), (5913, 'Hunters Hill High School'),
+               (5924, 'Hurlstone Agricultural High School'), (5941, 'Killara High School'),
+               (5955, 'Northern Beaches Secondary College Manly Campus'), (6010, "Saint Ignatius' College"), (6035, 'St George Girls High School')):
+    db.execute("update documents set school_formal=?, task_code='AT4' where id=? and school_formal is null", (_s, _d))
+db.commit(); print('done s18 naming')
