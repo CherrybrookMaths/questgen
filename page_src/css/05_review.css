@@ -104,7 +104,9 @@
    It sticks under the page header (the source pane's offset), opaque over the question scrolling beneath it; a long box scrolls inside
    itself. Wide screens only: on a phone it would cover the question. */
 @media (min-width:900px){
-  #rout>.why:not(.pcall){position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px);z-index:3;max-height:40vh;overflow:auto;
+  /* owner 30 Nov (checker's screenshot, 2024 Abbotsleigh AT4 Q23): "the top gets covered when you scroll down": Review's header (paper,
+     steps, step note) is taller than the 120 px the source pane uses, so the box now sticks under the header's measured height (--hdr) */
+  #rout>.why:not(.pcall){position:sticky;top:calc(var(--hdr,120px) + 8px);z-index:3;max-height:40vh;overflow:auto;
     background:linear-gradient(var(--warn-soft),var(--warn-soft)),var(--panel);box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
   #rout>.why.sample:not(.pcall){background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--panel)}
 }

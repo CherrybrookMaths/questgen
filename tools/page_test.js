@@ -3933,13 +3933,17 @@ async function trig1125(browser, base, seed) {
       const out = {}; for (const [k, t] of Object.entries(T)) { B.tables['__slp_' + k] = t; const d = document.createElement('div'); d.innerHTML = dtHTML('__slp_' + k);
         const tb = d.querySelector('table'); out[k] = {slp: tb.classList.contains('slp'), two: tb.classList.contains('slp2'), text: [...d.querySelectorAll('th,td')].map(c => c.textContent.trim()).filter(Boolean).join(' '), head: !!d.querySelector('thead')}; delete B.tables['__slp_' + k] }
       const why = document.createElement('div'); why.className = 'why decide'; why.textContent = 'x'; const ro = document.getElementById('rout'); ro.prepend(why);
-      out.sticky = innerWidth >= 900 ? getComputedStyle(why).position : 'sticky'; why.remove();
+      out.sticky = innerWidth >= 900 ? getComputedStyle(why).position : 'sticky';
+      // owner 30 Nov: "the top gets covered when you scroll down": the box sticks below the header, never under it
+      const hb = document.querySelector('header')?.getBoundingClientRect().height || 0, top = parseFloat(getComputedStyle(why).top) || 0;
+      out.clear = innerWidth < 900 || top >= hb; out.hb = hb; out.top = top; why.remove();
       return out });
     assert(r.a.slp && r.a.head && !/\\/.test(r.a.text) && /Stem Leaf 1 2 3 5 2 0 4/.test(r.a.text), `Stem | Leaf table: ${JSON.stringify(r.a)}`);
     assert(r.b.slp && !r.b.head && r.b.text === '4 0 0 2 5 1', `spaced leaves: ${JSON.stringify(r.b)}`);
     assert(r.c.slp && r.c.two && /11 A/.test(r.c.text) && /11 B/.test(r.c.text), `back-to-back: ${JSON.stringify(r.c)}`);
     assert(!r.d.slp, `an ordinary table stays a table: ${JSON.stringify(r.d)}`);
     assert(r.sticky === 'sticky', `Why this is here is not sticky: ${r.sticky}`);
+    assert(r.clear, `Why this is here sticks under the header (top ${r.top}px, header ${r.hb}px)`);
     return 'three plot shapes render as plots, a probability table stays a table, the Why box sticks';
   });
   // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade"
