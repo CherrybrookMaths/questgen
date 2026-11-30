@@ -21,7 +21,7 @@ document
   school_formal: Gosford High School
   task_code: AT4
 
-## Q1  key -  id 9369
+## Q1  key 2023-Gosford-AT4-STD-Q1  id 9369
   section: I
   question_type: mcq
   marks_total: 1
@@ -30,17 +30,19 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:11|Data analysis|Graphs and displays
+  home_source: computed
   option A
     latex: Symmetrical
     is_correct: 0
     key_source: extracted
   option B
     latex: Positively skewed
-    is_correct: 0
+    is_correct: 1
     key_source: extracted
   option C
     latex: Negatively skewed
-    is_correct: 1
+    is_correct: 0
     key_source: extracted
   option D
     latex: Normally distributed
@@ -50,7 +52,11 @@ document
     page: 1
     bbox: [78, 250, 422, 340]
     png_path: figures/5900_q1_1.png
+    tikz_path: tikz/tex/5900_q1_1.tex
     caption: box-and-whisker plot
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Box plot (min 140, Q1 150, median 155, Q3 190, max 200) over a 140-200 number line with ticks every 5 and labels every 10. Box, median and whiskers at 0.9pt (rule 9), number line 0.6pt. Round 2 lowered the number line 5 px to match the crop. Rules 1, 2, 3, 9.
   part -  id 14820
     ordinal: 1
     latex: |
@@ -110,9 +116,22 @@ document
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"confidence": 0.5, "generated_note": "SOURCE KEY LOOKS WRONG. The source key is C (negatively skewed), but the plot has median 155, Q1 = 150 and Q3 = 190, so the long tail is on the high side and the data is positively skewed (B). The working above gives B and mcq_keys gives B. Owner to confirm.", "self_check": "Read the quartiles from the plot. Median 155 is near Q1 = 150 and far from Q3 = 190, which gives a right (positive) skew."}
+      meta_json: {"confidence": 0.5, "corrected": "Corrected from source: the school\\'s key was C (negatively skewed); the plot\\'s upper whisker and box are far longer than the lower ones, so the data are positively skewed: key changed to B.", "generated_note": "SOURCE KEY LOOKS WRONG. The source key is C (negatively skewed), but the plot has median 155, Q1 = 150 and Q3 = 190, so the long tail is on the high side and the data is positively skewed (B). The working above gives B and mcq_keys gives B. Owner to confirm.", "overwritten_from_source": "Corrected from source: the school\\'s key was C (negatively skewed); the plot\\'s upper whisker and box are far longer than the lower ones, so the data are positively skewed: key changed to B.", "self_check": "Read the quartiles from the plot. Median 155 is near Q1 = 150 and far from Q3 = 190, which gives a right (positive) skew.", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "Reading the five-number summary from the plot:\n$$\\text{min}=140,\\quad Q_1=150,\\quad \\text{median}=155,\\quad Q_3=190,\\quad \\text{max}=200$$\nThe distance from the median to $Q_1$ is $5$, but from the median to $Q_3$ it is $35$.\n\nThe upper part of the box is much longer than the lower part, so the data is stretched out towards the higher values.\n\nThe median is close to $Q_1$, so the data is not symmetrical and is not normally distributed.\n\nData stretched towards the higher values is positively skewed.\n$$\\therefore\\ \\text{the data is positively skewed (option B)}$$"}}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7174
+      confidence: high
+      reason: Read skewness directly from box plot shape
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q2  key -  id 9370
+## Q2  key 2023-Gosford-AT4-STD-Q2  id 9370
   section: I
   question_type: mcq
   marks_total: 1
@@ -121,6 +140,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:11|Managing money|Purchasing goods
+  home_source: computed
   option A
     latex: Repairs to Koddy’s car
     is_correct: 0
@@ -174,8 +195,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.95, "self_check": "Standard definition of CTP insurance."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9550
+      confidence: high
+      reason: Direct recall of what CTP insurance covers
+      area: Y11_Managing_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q3  key -  id 9371
+## Q3  key 2023-Gosford-AT4-STD-Q3  id 9371
   section: I
   question_type: mcq
   marks_total: 1
@@ -184,6 +218,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:12|Trigonometry|Bearings
+  home_source: computed
   option A
     latex: $048^\circ$
     is_correct: 0
@@ -204,7 +240,20 @@ document
     page: 2
     bbox: [266, 60, 441, 234]
     png_path: figures/5900_q3_1.png
+    tikz_path: tikz/tex/5900_q3_1.tex
     caption: towns A, B, C with 48 degree angle at A
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: North arrow from C through A with a filled Latex head and a 'North' label, segment AB, dots at C and B, 48° in the angle at A, and 'Not to scale'. The crop has no angle arc, so none was added. Labels are clear of the lines. Rules 1, 3, 4, 11.
+  figure 5900_q3_s1.png
+    page: 0
+    bbox: []
+    png_path: figures/5900_q3_s1.png
+    tikz_path: tikz/tex/5900_q3_s1.tex
+    caption: solution diagram (drawn by Claude)
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: New sketch from the description: C due south of A, B at bearing 132° from A, with north arrows at A and B. Arcs mark 48° (between AC and AB), the 132° bearing (arrowed, clockwise from N) and the 312° bearing at B (arrowed, from N clockwise round to BA). It also carries the text 'bearing of A from B = 312°'. Angle arcs are true arcs ending on the arms (rules 14, 22). Label check passes.
   part -  id 14822
     ordinal: 1
     latex: |
@@ -248,8 +297,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.95, "self_check": "B is south-east of A (132 degrees), so A is north-west of B (312 degrees)."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7064
+      confidence: medium
+      reason: Find bearing from diagram then reverse it by 180 degrees
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q4  key -  id 9372
+## Q4  key 2023-Gosford-AT4-STD-Q4  id 9372
   section: I
   question_type: mcq
   marks_total: 1
@@ -259,6 +321,8 @@ document
   review_status: unreviewed
   options_layout: text
   old_syllabus: Pareto chart (statistics of a data set); in neither 2024 syllabus
+  home_topic: special:removed
+  home_source: computed
   option A
     latex: $69\%$
     is_correct: 0
@@ -279,7 +343,11 @@ document
     page: 2
     bbox: [166, 433, 414, 629]
     png_path: figures/5900_q4_1.png
+    tikz_path: tikz/tex/5900_q4_1.tex
     caption: Pareto chart of orders
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Pareto chart: bar heights measured from the crop (25, 9, 7.5, 5.25, 2.5) and the cumulative-percentage points from the crop (50, 67.5, 84, 95, 100). Kept exactly as printed, even though they don't add up perfectly (rule 1). Dark grey bars drawn as a lighter grey (black!40), and the grey cumulative line drawn black (rules 5, 6). Light grey grid, rotated month labels, left (Orders) and right (Cumulative percentage) axes as in the crop.
   part -  id 14823
     ordinal: 1
     latex: |
@@ -315,8 +383,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.85, "self_check": "Read the cumulative points off the right axis: 50% at April, about 67.5% at May. Difference about 17.5%, which is closest to 18%."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9554
+      confidence: high
+      reason: Read cumulative percentages from Pareto chart and subtract
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q5  key -  id 9373
+## Q5  key 2025-WilliamClarke-INTERNALEXAM-STD-Q2  id 9373
   section: I
   question_type: mcq
   marks_total: 1
@@ -325,6 +406,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:12|Investment and loans|Compound interest
+  home_source: computed
   option A
     latex: \$3.37
     is_correct: 0
@@ -386,8 +469,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.97, "self_check": "Computed 2.85*1.013^14 = 3.4149."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6955
+      confidence: high
+      reason: Substitute into compound growth formula for inflation
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q6  key -  id 9374
+## Q6  key 2023-Gosford-AT4-STD-Q6  id 9374
   section: I
   question_type: mcq
   marks_total: 1
@@ -396,6 +492,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:11|Networks, paths and trees|Shortest paths and spanning trees
+  home_source: computed
   option A
     latex: $8$
     is_correct: 0
@@ -416,7 +514,11 @@ document
     page: 3
     bbox: [139, 246, 520, 353]
     png_path: figures/5900_q6_1.png
+    tikz_path: tikz/tex/5900_q6_1.tex
     caption: weighted network J, K, L, M, N
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Weighted network J-K-M-N (2, 5, 1) and triangle K-L-M (4, 6), with dots at the vertices. The scan's slight tilt of the J-N line is straightened (rule 1, draw level), which accounts for most of the red. The original score of 0.755 is also lowered by the scan's heavier strokes.
   part -  id 14825
     ordinal: 1
     latex: |
@@ -458,8 +560,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.97, "self_check": "Kruskal's algorithm on the graph with edges JK2, KL4, KM5, LM6, MN1."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9600
+      confidence: high
+      reason: Standard Kruskal's algorithm on small network
+      area: Y11_Networks_paths_and_trees
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q7  key -  id 9375
+## Q7  key 2023-Gosford-AT4-STD-Q7  id 9375
   section: I
   question_type: mcq
   marks_total: 1
@@ -468,6 +583,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:11|Managing money|Purchasing goods
+  home_source: computed
   option A
     latex: \$9360
     is_correct: 0
@@ -520,8 +637,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.98, "self_check": "820*48 = 39360; +2200 = 41560; -30000 = 11560."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7042
+      confidence: medium
+      reason: Total repayments plus deposit minus price; two routine steps
+      area: Y11_Managing_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q8  key -  id 9376
+## Q8  key 2023-Gosford-AT4-STD-Q8  id 9376
   section: I
   question_type: mcq
   marks_total: 1
@@ -530,6 +660,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:12|Algebraic relationships|Exponential relationships
+  home_source: computed
   option A
     latex: a straight line
     is_correct: 0
@@ -593,8 +725,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.98, "self_check": "Definition of an exponential function."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9599
+      confidence: high
+      reason: Recognise y=3^x as exponential; direct recall
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q9  key -  id 9377
+## Q9  key 2023-Gosford-AT4-STD-Q9  id 9377
   section: I
   question_type: mcq
   marks_total: 1
@@ -603,6 +748,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: special:removed
+  home_source: computed
   option A
     latex: $0.1554$
     is_correct: 0
@@ -623,7 +770,11 @@ document
     page: 4
     bbox: [179, 360, 467, 485]
     png_path: figures/5900_q9_1.png
+    tikz_path: tikz/tex/5900_q9_1.tex
     caption: normal curve with area between 0 and z shaded
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Standard normal curve drawn from the equation (Gaussian at 0.9pt), fitted to the crop's peak and tail heights and centred at 0. The region from 0 to z is shaded with shade dots, with vertical lines ending on the curve (rules 5, 10, 12). Low scores: the crop's curve is slightly flatter-topped and uneven compared with a true normal, and the crop has grey stipple and faint scan strokes. Round 1 failed to compile and did not count.
   part -  id 14828
     ordinal: 1
     latex: |
@@ -670,8 +821,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"confidence": 0.98, "self_check": "0.5 - 0.2257 = 0.2743."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7162
+      confidence: high
+      reason: Use 0-to-z table and symmetry: 0.5 minus table value
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q10  key -  id 9378
+## Q10  key 2023-Gosford-AT4-STD-Q10  id 9378
   section: I
   question_type: mcq
   marks_total: 1
@@ -680,6 +844,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: graph
+  home_topic: sub:11|Data analysis|Graphs and displays
+  home_source: computed
   option A
     latex: \exfigure{5900_q10_1}
     is_correct: 0
@@ -723,22 +889,38 @@ document
     page: 5
     bbox: [108, 186, 282, 364]
     png_path: figures/5900_q10_1.png
+    tikz_path: tikz/tex/5900_q10_1.tex
     caption: option A: bar chart, axis from 46
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Option A: bar chart with the y-axis starting at 46 (the misleading feature, kept), ticks 46-58, light grey dotted gridlines, and stippled bars Brand X = 48 and Brand Y = 52. Bold title 'Survey Results' centred over the plot area (rule 20) in the house serif font instead of the crop's sans-serif. Round 2 reduced the font to \small to match the crop. The low redraw score is mostly stipple-dot placement.
   figure 5900_q10_2.png
     page: 5
     bbox: [292, 186, 466, 364]
     png_path: figures/5900_q10_2.png
+    tikz_path: tikz/tex/5900_q10_2.tex
     caption: option B: bar chart, axis from 0, narrow bars
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Option B bar chart: y axis 0-60 with an arrow, faint dotted gridlines that stop at the bars, narrow stippled bars at 48 and 52, bold sans title, (B) tag, rotated axis title. The first attempt did not compile (clip option), then there was one fix round. The low redraw score comes from stipple-dot placement plus a y axis about 10 px left of the scan's. Rules 1,2,3,4,5,5a,7,13.
   figure 5900_q10_3.png
     page: 5
     bbox: [108, 390, 282, 568]
     png_path: figures/5900_q10_3.png
+    tikz_path: tikz/tex/5900_q10_3.tex
     caption: option C: 3D bar chart, axis from 46
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Option C: 3D bar chart with the axis starting at 46 and dotted gridlines hidden behind the bars. Front faces are stippled, top faces light grey and side faces house grey, with the floor slant line. The depth offset was widened in the fix round to match. The remaining colour is stipple only. Rules 1,2,3,4,5,5a,7.
   figure 5900_q10_4.png
     page: 5
     bbox: [292, 390, 466, 568]
     png_path: figures/5900_q10_4.png
+    tikz_path: tikz/tex/5900_q10_4.tex
     caption: option D: bar chart, axis from 0
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Option D: wide stippled bars at 48 and 52 with the axis from 0. Bar Y was moved to x=312-404 in the fix round. Same frame and fonts as B (rule 7). The low redraw score comes from stipple dots and a y axis about 10 px left of the scan's. Rules 1,2,3,4,5,5a,7.
   part -  id 14829
     ordinal: 1
     latex: |
@@ -768,8 +950,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7119
+      confidence: medium
+      reason: Judge misleading features across four graphs: axis, width, 3D
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
 
-## Q11  key -  id 9379
+## Q11  key 2023-Gosford-AT4-STD-Q11  id 9379
   section: I
   question_type: mcq
   marks_total: 1
@@ -778,6 +973,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:12|Investment and loans|Compound interest
+  home_source: computed
   option A
     latex: \$138.38 less than Lily
     is_correct: 1
@@ -852,8 +1049,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6979
+      confidence: high
+      reason: Compute simple and compound interest values and compare
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q12  key -  id 9380
+## Q12  key doc38-Q4  id 9380
   section: I
   question_type: mcq
   marks_total: 1
@@ -862,6 +1072,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:12|Investment and loans|Depreciation
+  home_source: computed
   option A
     latex: \$952
     is_correct: 0
@@ -910,8 +1122,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7116
+      confidence: high
+      reason: Identical to HSC declining-balance substitution question
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q13  key -  id 9381
+## Q13  key 2023-Gosford-AT4-STD-Q13  id 9381
   section: I
   question_type: mcq
   marks_total: 1
@@ -920,6 +1145,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: special:removed
+  home_source: computed
   option A
     latex: $0.04\%$
     is_correct: 0
@@ -964,8 +1191,21 @@ document
       is_primary: 0
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7172
+      confidence: high
+      reason: Absolute error half unit, then percentage error
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q14  key -  id 9382
+## Q14  key 2023-Gosford-AT4-STD-Q14  id 9382
   section: I
   question_type: mcq
   marks_total: 1
@@ -974,6 +1214,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:11|Networks, paths and trees|Network concepts
+  home_source: computed
   option A
     latex: AB and BE
     is_correct: 1
@@ -1017,7 +1259,11 @@ document
     page: 6
     bbox: [192, 431, 403, 601]
     png_path: figures/5900_q14_1.png
+    tikz_path: tikz/tex/5900_q14_1.tex
     caption: network of lookouts A to F
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Network drawn as 6 circled vertices A-F in maths italic and 10 curved edges (AC, AB, AF, BC, CE, CD, BE, BF, EF, DF), giving degrees A3 B4 C4 D2 E3 F4. Round 2 enlarged the circles and used \small letters to clear the label check. The scores are low only because the scan's lines are very faint grey and barely register as ink; the overlay shows every edge and vertex in place. Rules 1,3,19,11.
   part -  id 14833
     ordinal: 1
     latex: |
@@ -1058,8 +1304,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 6968
+      confidence: medium
+      reason: Reason about vertex degrees and connectivity across four options
+      area: Y11_Networks_paths_and_trees
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: shifted
 
-## Q15  key -  id 9383
+## Q15  key 2023-Gosford-AT4-STD-Q15  id 9383
   section: I
   question_type: mcq
   marks_total: 1
@@ -1068,6 +1327,8 @@ document
   needs_review: 0
   review_status: unreviewed
   options_layout: text
+  home_topic: sub:12|Trigonometry|Area of a triangle
+  home_source: computed
   option A
     latex: $3$ cm
     is_correct: 0
@@ -1099,7 +1360,11 @@ document
     page: 7
     bbox: [88, 64, 441, 157]
     png_path: figures/5900_q15_1.png
+    tikz_path: tikz/tex/5900_q15_1.tex
     caption: triangle with sides x and 2x, angle 150 degrees
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Obtuse triangle at the crop's vertices with labels x cm, 150° (no arc, as in the crop), 2x cm and Not to scale. Lines are 0.6pt instead of the scan's heavy strokes, which accounts for the remaining red. Rules 1,2,3,11.
   part -  id 14834
     ordinal: 1
     latex: |
@@ -1126,8 +1391,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7053
+      confidence: medium
+      reason: Area sine formula in reverse with algebraic sides x and 2x
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
 
-## Q16  key -  id 9384
+## Q16  key 2023-Gosford-AT4-STD-Q16  id 9384
   section: II
   question_type: short
   marks_total: 1
@@ -1135,24 +1413,30 @@ document
   page_end: 8
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Relative frequency and probability|Relative and expected frequency
+  home_source: computed
   solution 14301
     source: extracted
     latex: |
       The sample space is the total number of trials.
       $$\begin{aligned} \text{Total} &= 5+4+4+7 \\ &= 20 \end{aligned}$$
       The theoretical probability of each suit is $\dfrac{1}{4}$, since each suit has the same number of cards.
-      $$\begin{aligned} P(\text{hearts}) &= \dfrac{5}{20} = \dfrac{1}{4} \\ P(\text{diamonds}) &= \dfrac{4}{20} = \dfrac{1}{5} \\ P(\text{spades}) &= \dfrac{4}{20} = \dfrac{1}{5} \\ P(\text{clubs}) &= \dfrac{7}{25} \end{aligned}$$
+      $$\begin{aligned} P(\text{hearts}) &= \dfrac{5}{20} = \dfrac{1}{4} \\ P(\text{diamonds}) &= \dfrac{4}{20} = \dfrac{1}{5} \\ P(\text{spades}) &= \dfrac{4}{20} = \dfrac{1}{5} \\ P(\text{clubs}) &= \dfrac{7}{20} \end{aligned}$$
       $\therefore$ hearts is the suit whose experimental probability equals the theoretical probability.
     marks_breakdown: 1: correct solution
     source_document_id: 5900
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {"format_note": "Added a line stating the theoretical probability is 1/4 (each suit equally likely).", "source_flag": "Source writes $P(\\text{clubs}) = \\dfrac{7}{25}$, but the sample space is 20, so it should be $\\dfrac{7}{20}$. The conclusion is unaffected."}
+    meta_json: {"corrected": "Corrected from source: $P(\\text{clubs})$ was written $\\dfrac{7}{25}$; it is $\\dfrac{7}{20}$ (answer unchanged).", "format_note": "Added a line stating the theoretical probability is 1/4 (each suit equally likely).", "overwritten_from_source": "Corrected from source: $P(\\text{clubs})$ was written $\\dfrac{7}{25}$; it is $\\dfrac{7}{20}$ (answer unchanged).", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "The sample space is the total number of trials.\n$$\\begin{aligned} \\text{Total} &= 5+4+4+7 \\\\ &= 20 \\end{aligned}$$\nThe theoretical probability of each suit is $\\dfrac{1}{4}$, since each suit has the same number of cards.\n$$\\begin{aligned} P(\\text{hearts}) &= \\dfrac{5}{20} = \\dfrac{1}{4} \\\\ P(\\text{diamonds}) &= \\dfrac{4}{20} = \\dfrac{1}{5} \\\\ P(\\text{spades}) &= \\dfrac{4}{20} = \\dfrac{1}{5} \\\\ P(\\text{clubs}) &= \\dfrac{7}{25} \\end{aligned}$$\n$\\therefore$ hearts is the suit whose experimental probability equals the theoretical probability."}}
   figure 5900_q16_1.png
     page: 8
     bbox: [160, 331, 434, 465]
     png_path: figures/5900_q16_1.png
     caption: table of suit counts: hearts 5, diamonds 4, spades 4, clubs 7
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Transcribed as a table with suit-symbol cells; there is no header row. The scan's filled suit symbols are written as the standard \heartsuit etc. Rule 8.
+    redraw_table_id: Tf6033
   part -  id 14835
     ordinal: 1
     latex: |
@@ -1199,8 +1483,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9565
+      confidence: high
+      reason: Compare simple relative frequencies with one quarter
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q17  key -  id 9385
+## Q17  key 2023-Gosford-AT4-STD-Q17  id 9385
   section: II
   question_type: short
   marks_total: 2
@@ -1208,6 +1505,8 @@ document
   page_end: 8
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Data analysis|Outliers
+  home_source: computed
   solution 14302
     source: extracted
     latex: |
@@ -1257,8 +1556,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9673
+      confidence: medium
+      reason: Outlier rule used in reverse to find threshold value
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
 
-## Q18  key -  id 9386
+## Q18  key 2023-Gosford-AT4-STD-Q18  id 9386
   section: II
   question_type: short
   marks_total: 2
@@ -1266,6 +1578,8 @@ document
   page_end: 9
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Investment and loans|Depreciation
+  home_source: computed
   solution 14303
     source: extracted
     latex: |
@@ -1281,7 +1595,11 @@ document
     page: 9
     bbox: [152, 89, 442, 340]
     png_path: figures/5900_q18_1.png
+    tikz_path: tikz/tex/5900_q18_1.tex
     caption: laptop value vs age, line from (0,2500) to (30,0)
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Light grey grid every 3 months and every $250. Axes have arrows, ticks are labelled $500-$2500 and 6-30, and the line from (0,2500) to (30,0) is 0.9pt. The boxed title is centred and the axis title reads Age (months). Labels use the house serif font instead of the scan's sans (rule 19), and round 2 reduced them to \footnotesize. Rules 1,2,3,4,9,13,19,20.
   part -  id 14837
     ordinal: 1
     latex: |
@@ -1340,8 +1658,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9687
+      confidence: medium
+      reason: Compute gradient from graph and interpret it in context
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
 
-## Q19  key -  id 9387
+## Q19  key 2023-Gosford-AT4-STD-Q19  id 9387
   section: II
   question_type: short
   marks_total: 2
@@ -1349,6 +1680,8 @@ document
   page_end: 9
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Rates
+  home_source: computed
   solution 14304
     source: extracted
     latex: |
@@ -1397,8 +1730,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7130
+      confidence: high
+      reason: Two unit conversions then a rate division
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q20(a)  key -  id 9388
+## Q20(a)  key 2023-Gosford-AT4-STD-Q20a  id 9388
   section: II
   question_type: short
   marks_total: 1
@@ -1406,6 +1752,8 @@ document
   page_end: 10
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Relative frequency and probability|Probability basics
+  home_source: computed
   part -  id 14839
     ordinal: 1
     latex: |
@@ -1444,8 +1792,21 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9610
+      confidence: medium
+      reason: Must notice the omitted outcome of exactly 100 points
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
 
-## Q20(b)  key -  id 9648
+## Q20(b)  key 2023-Gosford-AT4-STD-Q20b  id 9648
   section: II
   question_type: short
   marks_total: 1
@@ -1453,6 +1814,8 @@ document
   page_end: 10
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Relative frequency and probability|Multistage events
+  home_source: computed
   part -  id 14840
     ordinal: 2
     latex: Arabella plays two games of bowling. What is the probability that she scores more than 100 points in the first game and then again in the second game?
@@ -1485,8 +1848,21 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {"format_note": "Removed the source's event notation 'scores 100' from the working because it does not match the question wording.", "source_flag": "Source writes $P(\\text{scores }100\\cap\\text{scores }100)$ rather than 'more than 100'; the value $\\frac{21}{30}\\times\\frac{21}{30}=\\frac{49}{100}$ is correct."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7032
+      confidence: medium
+      reason: Multiply the probabilities for two independent events.
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q21  key -  id 9389
+## Q21  key 2023-Gosford-AT4-STD-Q21  id 9389
   section: II
   question_type: short
   marks_total: 2
@@ -1494,6 +1870,8 @@ document
   page_end: 10
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Data analysis|Measures of centre and spread
+  home_source: computed
   solution 14307
     source: extracted
     latex: |
@@ -1515,7 +1893,11 @@ document
     page: 10
     bbox: [99, 551, 436, 625]
     png_path: figures/5900_q21_1.png
+    tikz_path: tikz/tex/5900_q21_1.tex
     caption: five boxes labelled Box 1 to Box 5
+    redraw_status: approx
+    redraw_class: other
+    redraw_notes: Five clip-art cardboard boxes redrawn as identical oblique boxes (front face black!30, side black!40, top black!18) with the white tape strip over the top and down the front (H shape) and the small white label on the side; 'Box 1'..'Box 5' centred above each in \small. Shape is approximate because the original is grainy clip art; the low original-coverage score is the scan's grey speckle texture, not misplaced lines. Rules 1, 3, 5 (light grey tone instead of heavy scan grey), 6.
   part -  id 14841
     ordinal: 1
     latex: |
@@ -1574,8 +1956,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9688
+      confidence: medium
+      reason: Combine mode, median, range, mean to reconstruct dataset
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
 
-## Q22  key -  id 9390
+## Q22  key 2023-Gosford-AT4-STD-Q22  id 9390
   section: II
   question_type: short
   marks_total: 3
@@ -1583,6 +1978,8 @@ document
   page_end: 11
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Ratios
+  home_source: computed
   solution 14308
     source: extracted
     latex: |
@@ -1634,8 +2031,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7127
+      confidence: medium
+      reason: Capture-recapture estimate then reverse percentage; two ideas combined
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
 
-## Q23  key -  id 9391
+## Q23  key 2023-Gosford-AT4-STD-Q23  id 9391
   section: II
   question_type: short
   marks_total: 3
@@ -1643,6 +2053,8 @@ document
   page_end: 11
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Applications of measurement|Perimeter, area and volume
+  home_source: computed
   solution 14309
     source: extracted
     latex: |
@@ -1651,20 +2063,24 @@ document
       By the markings, the radius of the quadrant is also 8.
 
       The arc length of the quadrant:
-      $$\begin{aligned} l &= \dfrac{\theta}{360} \times 2\pi r \\ &= \dfrac{90}{360} \times 2 \times \pi \times 8 \\ &\approx 12.57 \text{ m} \end{aligned}$$
+      $$\begin{aligned} l &= \dfrac{\theta}{360} \times 2\pi r \\ &= \dfrac{90}{360} \times 2 \times \pi \times 8 \\ &\approx 12.57 \text{ cm} \end{aligned}$$
       The perimeter:
-      $$\begin{aligned} P &= 10 + 6 + 8 + 12.57 \\ &= 36.57 \text{ m} \end{aligned}$$
-      $$\therefore\ P \approx 36.6 \text{ m}$$
+      $$\begin{aligned} P &= 10 + 6 + 8 + 12.57 \\ &= 36.57 \text{ cm} \end{aligned}$$
+      $$\therefore\ P \approx 36.6 \text{ cm}$$
     marks_breakdown: 3: full working with no errors and correct perimeter; 2: almost all correct, only one error; 1: using Pythagoras to find the radius of the quadrant
     source_document_id: 5900
     prompt_version: parse-v1
     criteria_json: [[3, "Correct answer"], [2, "Almost all correct, only one error, or equivalent merit"], [1, "Uses Pythagoras to find the radius of the quadrant, or equivalent merit"]]
-    meta_json: {"format_note": "Source stopped at 36.57 m; the question asks for one decimal place, so 36.6 m is stated."}
+    meta_json: {"corrected": "Corrected from source: the working gave the lengths in metres; the figure is in centimetres ($36.6$ cm).", "format_note": "Source stopped at 36.57 m; the question asks for one decimal place, so 36.6 m is stated.", "overwritten_from_source": "Corrected from source: the working gave the lengths in metres; the figure is in centimetres ($36.6$ cm).", "source_original": {"criteria": [[3, "Correct answer"], [2, "Almost all correct, only one error, or equivalent merit"], [1, "Uses Pythagoras to find the radius of the quadrant, or equivalent merit"]], "latex": "Find the short side of the right-angled triangle by Pythagoras' theorem.\n$$\\begin{aligned} a &= \\sqrt{10^2 - 6^2} \\\\ &= 8 \\end{aligned}$$\nBy the markings, the radius of the quadrant is also 8.\n\nThe arc length of the quadrant:\n$$\\begin{aligned} l &= \\dfrac{\\theta}{360} \\times 2\\pi r \\\\ &= \\dfrac{90}{360} \\times 2 \\times \\pi \\times 8 \\\\ &\\approx 12.57 \\text{ m} \\end{aligned}$$\nThe perimeter:\n$$\\begin{aligned} P &= 10 + 6 + 8 + 12.57 \\\\ &= 36.57 \\text{ m} \\end{aligned}$$\n$$\\therefore\\ P \\approx 36.6 \\text{ m}$$"}}
   figure 5900_q23_1.png
     page: 11
     bbox: [206, 451, 348, 589]
     png_path: figures/5900_q23_1.png
+    tikz_path: tikz/tex/5900_q23_1.tex
     caption: quadrant joined to right-angled triangle with 6 cm and 10 cm sides
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Quadrant (true circular arc, radius equal to both equal-tick radii) joined to right-angled triangle; dashed common radius, right-angle mark, equal-length ticks, 6 cm dotted dimension arrow with end caps (filled latex heads), 10 cm and NOT TO SCALE at crop size. '6 cm' moved just left of the dimension line so it does not touch it (6a/11). Rules 1, 2, 3, 4, 11, 22.
   part -  id 14843
     ordinal: 1
     latex: |
@@ -1707,8 +2123,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7151
+      confidence: medium
+      reason: Pythagoras, then quadrant arc length, then sum composite perimeter
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
 
-## Q24  key -  id 9392
+## Q24  key 2023-Gosford-AT4-STD-Q24  id 9392
   section: II
   question_type: short
   marks_total: 2
@@ -1716,6 +2145,8 @@ document
   page_end: 12
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Investment and loans|Shares and dividends
+  home_source: computed
   solution 14310
     source: extracted
     latex: |
@@ -1774,8 +2205,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7066
+      confidence: high
+      reason: Share profit with brokerage and dividend; several routine steps
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q25  key -  id 9393
+## Q25  key 2024-Pymble-AT4-STD-Q18  id 9393
   section: II
   question_type: short
   marks_total: 2
@@ -1783,6 +2227,8 @@ document
   page_end: 12
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Rates
+  home_source: computed
   solution 14311
     source: extracted
     latex: |
@@ -1831,8 +2277,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6966
+      confidence: high
+      reason: Convert watts to kW, find annual kWh, multiply by rate
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q26  key -  id 9394
+## Q26  key 2023-Gosford-AT4-STD-Q26  id 9394
   section: II
   question_type: short
   marks_total: 2
@@ -1840,6 +2299,8 @@ document
   page_end: 12
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Formulas and equations|Dosage
+  home_source: computed
   solution 14312
     source: extracted
     latex: |
@@ -1878,8 +2339,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6977
+      confidence: high
+      reason: Substitute into given formula then simple division
+      area: Y11_Formulas_and_equations
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
 
-## Q27  key -  id 9395
+## Q27  key 2023-Gosford-AT4-STD-Q27  id 9395
   section: II
   question_type: short
   marks_total: 2
@@ -1887,6 +2361,8 @@ document
   page_end: 13
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Formulas and equations|Stopping distance
+  home_source: computed
   solution 14313
     source: extracted
     latex: |
@@ -1922,8 +2398,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6988
+      confidence: high
+      reason: Convert km/h to m/s, reaction distance plus braking
+      area: Y11_Formulas_and_equations
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q28  key -  id 9396
+## Q28  key 2023-Gosford-AT4-STD-Q28  id 9396
   section: II
   question_type: short
   marks_total: 2
@@ -1931,6 +2420,8 @@ document
   page_end: 13
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Network flow|Increase/decrease problems
+  home_source: computed
   solution 14314
     source: extracted
     latex: Increase the weight of $A \to C$ by 10 and increase the weight of $D \to T$ by 10.
@@ -1943,12 +2434,20 @@ document
     page: 13
     bbox: [41, 258, 272, 363]
     png_path: figures/5900_q28_1.png
+    tikz_path: tikz/tex/5900_q28_1.tex
     caption: flow network with minimum cut drawn
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Flow network S,A,B,C,D,T with mid-edge filled arrowheads, weights 30,20,50,50,15,50,25 and the minimum-cut curve (smooth, 0.9pt instead of the heavy marker stroke) crossing AC, BC and DT. '15' nudged off edge BC (label check). Remaining colour is the thick hand-drawn cut stroke and grey scan lines. Rules 3, 4, 9, 10, 11.
   figure 5900_q28_2.png
     page: 13
     bbox: [36, 412, 258, 533]
     png_path: figures/5900_q28_2.png
+    tikz_path: tikz/tex/5900_q28_2.tex
     caption: blank network diagram to re-label
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Blank copy of the network (no weights) at the crop's layout, mid-edge filled arrowheads, italic vertex labels. Scores below 0.85 due to scan stroke thickness/grey blur and slight node offsets of a few px. Rules 1, 3, 4, 19.
   part -  id 14848
     ordinal: 1
     latex: |
@@ -1987,8 +2486,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7101
+      confidence: medium
+      reason: Choose two edge changes so all cuts reach 80; non-routine
+      area: Y12_Network_flow
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 5
+      wm_ai: PR
+      source: shifted
 
-## Q29  key -  id 9397
+## Q29  key 2023-Gosford-AT4-STD-Q29  id 9397
   section: II
   question_type: short
   marks_total: 3
@@ -1996,6 +2508,8 @@ document
   page_end: 13
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Earning money|Ways of earning
+  home_source: computed
   solution 14315
     source: extracted
     latex: |
@@ -2052,8 +2566,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9693
+      confidence: high
+      reason: Weekly pay from salary, then leave loading and total
+      area: Y11_Earning_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q30  key -  id 9398
+## Q30  key 2023-Gosford-AT4-STD-Q30  id 9398
   section: II
   question_type: short
   marks_total: 3
@@ -2061,6 +2588,8 @@ document
   page_end: 14
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:11|Applications of measurement|Perimeter, area and volume
+  home_source: computed
   solution 14316
     source: extracted
     latex: |
@@ -2113,8 +2642,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9560
+      confidence: high
+      reason: Sphere surface area formula, then a percentage and scientific notation.
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q31  key -  id 9399
+## Q31  key 2023-Gosford-AT4-STD-Q31  id 9399
   section: II
   question_type: short
   marks_total: 3
@@ -2122,6 +2664,8 @@ document
   page_end: 14
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Trigonometry|Sine rule
+  home_source: computed
   solution 14317
     source: extracted
     latex: |
@@ -2138,7 +2682,11 @@ document
     page: 14
     bbox: [118, 332, 410, 496]
     png_path: figures/5900_q31_1.png
+    tikz_path: tikz/tex/5900_q31_1.tex
     caption: triangle ABC, angle A 26 degrees, AC 15 cm, BC 7 cm
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Obtuse triangle ABC drawn level (BC horizontal), labels A,B,C italic, 26°, 15 cm, 7 cm and NOT TO SCALE at crop positions; 26° and 15 now in the house maths font instead of the crop's mixed sans. No angle arc added since the crop has none. Rules 1, 2, 11, 19.
   part -  id 14851
     ordinal: 1
     latex: |
@@ -2163,8 +2711,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7161
+      confidence: high
+      reason: Sine rule for an angle, then the obtuse (ambiguous) case.
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
 
-## Q32  key -  id 9400
+## Q32  key 2023-Gosford-AT4-STD-Q32  id 9400
   section: II
   question_type: short
   marks_total: 3
@@ -2172,6 +2733,8 @@ document
   page_end: 15
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Algebraic relationships|Simultaneous linear equations
+  home_source: computed
   solution 14318
     source: extracted
     latex: |
@@ -2187,12 +2750,20 @@ document
     page: 15
     bbox: [59, 245, 515, 710]
     png_path: figures/5900_q32_1.png
+    tikz_path: tikz/tex/5900_q32_1.tex
     caption: blank grid for graphing
+    redraw_status: ok
+    redraw_class: blank_axes
+    redraw_notes: Blank answer grid x -4..4, y -1..9: major grey grid every unit, faint dotted minor grid every 0.2, black axes with filled arrowheads, tick numbers -3..3 below the axis and 1..8 left of the y-axis, 0 at origin. Dropped the scan's stray ruler-tick band near y=7.2 (scan artefact). Low redraw score is only the faint grey grid (the scan's grid is too faint to register). Round 1 was a compile error. Rules 1, 3, 4, 17.
   figure 5900_q32_s1.png
     page: 44
     bbox: [189, 120, 432, 386]
     png_path: figures/5900_q32_s1.png
+    tikz_path: tikz/tex/5900_q32_s1.tex
     caption: solution sketch: graph of y=2x+7 and x-2y+8=0 meeting at (-2,3)
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Desmos solution graph redrawn in black: y=2x+7 (red in crop) and x-2y+8=0 (blue in crop) as 0.9pt black lines over light minor grid (0.5) and darker major grid (2), axes without arrows as in the crop, intersection dot at the computed point (-2,3). Tick labels \scriptsize; '4' lifted just above its grid line to clear the line y=x/2+4 (label check). Low redraw score is the light grey grid only. Rules 6, 9, 11, 16.
   part -  id 14852
     ordinal: 1
     latex: |
@@ -2237,8 +2808,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7029
+      confidence: medium
+      reason: Graph two lines, one in general form, and read the intersection.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q33  key -  id 9401
+## Q33  key 2023-Gosford-AT4-STD-Q33  id 9401
   section: II
   question_type: extended
   stem_latex: |
@@ -2250,11 +2834,17 @@ document
   page_end: 16
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Ratios
+  home_source: computed
   figure 5900_q33_1.png
     page: 16
     bbox: [140, 79, 533, 447]
     png_path: figures/5900_q33_1.png
+    tikz_path: tikz/tex/5900_q33_1.tex
     caption: floor plan with rumpus room and bathroom, dimensions in mm
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Floor plan redrawn to scale in crop pixels: thick walls are solid fills, windows are thin outlined rectangles, the bathroom has a door arc, basin, toilet and a shower with an X, and the stair treads have an arrow. A-B is a dashed line with a filled -latex arrowhead at each end. All dimension chains keep their slash ticks and the vertical labels stay rotated as in the crop. N arrow and the measurements note are included. Text is in the house serif font, not the crop's sans. Round 1 failed to compile because of a foreach body; round 2 moved B up off the wall (label check now passes). Rules 1, 3, 4, 6a, 11, 19 applied.
   part a  id 14853
     ordinal: 1
     latex: Use the plan, the to find the dimensions of the bathroom, in millimetres?
@@ -2284,6 +2874,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9684
+      confidence: high
+      reason: Read the dimensions directly from the plan.
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
   part b  id 14854
     ordinal: 2
     latex: Use the plan to find the length of $AB$, the internal length of the rumpus room, in millimetres
@@ -2315,6 +2918,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9606
+      confidence: medium
+      reason: Add the room lengths and wall thicknesses read from the plan.
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part c  id 14855
     ordinal: 3
     latex: Calculate the scale of the plan. There are three identical windows to be purchased for this rumpus room. Use the scale of the plan to find the width of the windows to be purchased. Give your answer in millimetres.
@@ -2359,8 +2975,21 @@ document
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Correct scale but not correct width, or equivalent merit"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9606
+      confidence: low
+      reason: Find the scale from the plan, then apply it to a measured window.
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q34  key -  id 9402
+## Q34  key 2023-Gosford-AT4-STD-Q34  id 9402
   section: II
   question_type: extended
   stem_latex: |
@@ -2378,11 +3007,17 @@ document
   page_end: 17
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Algebraic relationships|Quadratic relationships
+  home_source: computed
   figure 5900_q34_1.png
     page: 17
     bbox: [106, 180, 417, 480]
     png_path: figures/5900_q34_1.png
+    tikz_path: tikz/tex/5900_q34_1.tex
     caption: income vs increase in ticket price, parabola
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Parabola drawn from I=(8+x)(200-10x) at 0.9pt; it meets the axis at x=20 and peaks at (6,1960), matching the crop. Light grey grid: minor lines every 0.4 by 40, major every 2 by 200. Tick labels and axis titles as in the crop; the x tick labels moved down in round 2. The redraw score is low only because the faint grey grid differs from the scan's dotted minor grid. Rules 1, 3, 9, 3a, 4, 13 applied.
   part a  id 14856
     ordinal: 1
     latex: What ticket price should be charged to maximise the income from a movie session?
@@ -2430,6 +3065,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7025
+      confidence: medium
+      reason: Read the maximum from the graph, then convert the increase to a price.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part b  id 14857
     ordinal: 2
     latex: What is the number of tickets sold when the income is maximised?
@@ -2461,6 +3109,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7157
+      confidence: high
+      reason: One substitution into the tickets-sold relationship.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
   part c  id 14858
     ordinal: 3
     latex: The cost to the theatre owners of running each session is \$500 plus \$2 per ticket sold. Calculate the profit earned by the theatre owners when the income earned from a session is maximised.
@@ -2509,8 +3170,21 @@ document
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Finds either the correct cost or a wrong profit, or an incorrect cost but correct profit, or equivalent merit"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7029
+      confidence: medium
+      reason: Calculate the cost, then profit as income minus cost.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q35  key -  id 9403
+## Q35  key 2023-Gosford-AT4-STD-Q35  id 9403
   section: II
   question_type: extended
   stem_latex: |
@@ -2525,11 +3199,17 @@ document
   needs_review: 1
   review_status: unreviewed
   review_note: Printed total is 4 marks but part marks are 1+1+1 = 3; section total of 85 only works with 3; MARKS_MISMATCH
+  home_topic: sub:12|The normal distribution|Calculating z-scores
+  home_source: computed
   figure 5900_q35_1.png
     page: 18
     bbox: [153, 118, 442, 326]
     png_path: figures/5900_q35_1.png
+    tikz_path: tikz/tex/5900_q35_1.tex
     caption: dot plot of marks out of 10
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Dot plot with 30 dots (0:7, 1:2, 2:2, 3:2, 4:2, 8:1, 9:6, 10:8), axes with filled arrowheads, and tick marks and labels as in the crop. Round 2 enlarged the dots and moved the y-axis title to match. The original-side score of 0.82 comes only from small differences in the label font. Rules 1, 3, 4, 19 applied.
   part a  id 14859
     ordinal: 1
     latex: Find the standard deviation, correct to two decimal places.
@@ -2577,6 +3257,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9672
+      confidence: medium
+      reason: Calculator standard deviation from a dot plot of 30 scores.
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part b  id 14860
     ordinal: 2
     latex: The mean test mark is 5.4. Using the dot plot, calculate the percentage of the marks which lie within one standard deviation of the mean.
@@ -2626,6 +3319,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7129
+      confidence: medium
+      reason: Find the interval mean plus or minus SD, count the dots, convert to a percentage.
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part c  id 14861
     ordinal: 3
     latex: Amanda states that for any data set, $68\%$ of the scores should lie within one standard deviation of the mean. With reference to the dot plot, explain why the Amanda’s statement is NOT relevant in this context.
@@ -2687,8 +3393,21 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Mentions that the data set is not normally distributed"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9633
+      confidence: medium
+      reason: Explain that the 68% rule needs normality, using the dot plot.
+      area: Y12_The_normal_distribution
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
 
-## Q36  key -  id 9404
+## Q36  key 2023-Gosford-AT4-STD-Q36  id 9404
   section: II
   question_type: short
   stem_latex: |
@@ -2700,6 +3419,8 @@ document
   page_end: 19
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|The normal distribution|Calculating z-scores
+  home_source: computed
   data_table 5900_q36_t1
     header_rows: 1
     label_col: 1
@@ -2740,6 +3461,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[2, "Correctly finds the $z$-scores and identifies that she is incorrect in her statement"], [1, "Correctly finds a $z$-score but does not correctly identify that she is incorrect, or only identifies that she is incorrect without relevant working, or equivalent merit"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7175
+      confidence: high
+      reason: Compare two z-scores to judge relative performance.
+      area: Y12_The_normal_distribution
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part b  id 14863
     ordinal: 2
     latex: If 150 students sat Test 2, how many students would you expect to have scored less than 64?
@@ -2798,9 +3532,26 @@ document
       page: 51
       bbox: [74, 160, 537, 305]
       png_path: figures/5900_q36_s1.png
+      tikz_path: tikz/tex/5900_q36_s1.tex
       caption: solution sketch: normal curve shaded below 64
+      redraw_status: ok
+      redraw_class: graph
+      redraw_notes: Normal curve N(58, 6^2) drawn from its formula at the crop's scale, at 0.9pt. The area below x=64 is shaded flat grey instead of the crop's pink, and the crop's blue strip at 64 becomes a thin black boundary line. Axes and tick labels (0.00 to 0.08, 40 to 80) match the crop, with no arrows, as in the crop. Rules 6, 10, 9, 5 applied.
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9701
+      confidence: high
+      reason: z equals 1, then the empirical rule gives 84%, times 150.
+      area: Y12_The_normal_distribution
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q37  key -  id 9405
+## Q37  key 2023-Gosford-AT4-STD-Q37  id 9405
   section: II
   question_type: extended
   stem_latex: |
@@ -2814,11 +3565,17 @@ document
   page_end: 20
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Algebraic relationships|Simultaneous linear equations
+  home_source: computed
   figure 5900_q37_1.png
     page: 20
     bbox: [122, 131, 526, 368]
     png_path: figures/5900_q37_1.png
+    tikz_path: tikz/tex/5900_q37_1.tex
     caption: cost and income graphs, I=20N and C=60000+5N
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Lines I=20N and C=60000+5N drawn true to scale at 0.9pt with arrowheads. They cross at break-even (4000, 80000), and N=6000 sits where the crop puts it. Light grey horizontal grid lines every 20000. Dashed guides at N and at C=90000 meet exactly on the lines. Labels are in the house font with maths-italic I, C and N. Round 1 had the wrong vertical scale; this was fixed in round 2. The remaining difference is the crop's heavy black grid lines, which are grey here. Rules 1, 9, 12, 4, 19 applied.
   part a  id 14864
     ordinal: 1
     latex: At the break even point, how many parts are sold?
@@ -2851,6 +3608,19 @@ document
       prompt_version: gen-v2
       criteria_json: [[2, "Correct answer"], [1, "Sets $20N = 60\\,000 + 5N$, or equivalent merit"]]
       meta_json: {"confidence": 0.95, "generated_note": "Written from the equations on the graph.", "self_check": "At N=4000, I=C=80000, which agrees with the graph intersection at 80 000."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7029
+      confidence: high
+      reason: Set income equal to cost and solve a linear equation.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part b  id 14865
     ordinal: 2
     latex: What profit is made per part, when $N$ parts are sold?
@@ -2893,8 +3663,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[3, "Correct answer"], [2, "Finds the total profit $\\$30\\,000$, or equivalent merit"], [1, "Finds $N = 6000$, or reads income and cost at $N$ from the graph, or equivalent merit"]]
       meta_json: {"confidence": 0.8, "generated_note": "Interpreted 'profit per part when N parts are sold' using the N shown on the graph (income $120 000).", "self_check": "N=6000 from 20N=120000; C=90000 matches dashed line; 30000/6000=5."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9589
+      confidence: medium
+      reason: Find N from the graph, then total profit, then profit per part.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
 
-## Q38  key -  id 9406
+## Q38  key 2023-Gosford-AT4-STD-Q38  id 9406
   section: II
   question_type: extended
   stem_latex: |
@@ -2908,16 +3691,26 @@ document
   page_end: 22
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|The normal distribution|Calculating z-scores
+  home_source: computed
   figure 5900_q38_1.png
     page: 21
     bbox: [92, 111, 503, 390]
     png_path: figures/5900_q38_1.png
     caption: standard normal cumulative probability table
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Standard normal cumulative table, z = 0.0 to 2.0 by 0.01, transcribed as a table.
+    redraw_table_id: Tf6045
   figure 5900_q38_2.png
     page: 21
     bbox: [180, 413, 415, 515]
     png_path: figures/5900_q38_2.png
+    tikz_path: tikz/tex/5900_q38_2.tex
     caption: normal curve shaded to the left of z
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Normal curve drawn from the formula (rule 10) at 0.9pt, with the same peak height, centre and z position as the crop. Area left of z shaded flat grey, dashed line at 0, solid line at z, and the x-axis has an arrowhead at each end; labels 0 and z sit below the axis. The low scores are expected: the scan's curve has heavier tails than a true normal curve and its strokes are blurred, so the redraw deliberately does not trace it. Rules 10, 5, 9, 4 applied.
   part a  id 14866
     ordinal: 1
     latex: Using the table, find $P(z < 1.16)$
@@ -2953,6 +3746,23 @@ document
       bbox: [213, 512, 408, 623]
       png_path: figures/5900_q38_s1.png
       caption: solution sketch: z-table with 0.8770 circled
+      redraw_status: table
+      redraw_class: table
+      redraw_notes: Standard normal z-table (rows 0.0–1.1, columns 0.00–0.06), transcribed (rule 8). The red circle around 0.8770 in the crop is shown as \boxed{0.8770}, in black (rule 6).
+      redraw_table_id: Tf6204
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7017
+      confidence: medium
+      reason: Read one probability directly from the z table.
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
   part b  id 14867
     ordinal: 2
     latex: |
@@ -2989,6 +3799,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9570
+      confidence: high
+      reason: Substitute directly into the z-score formula.
+      area: Y12_The_normal_distribution
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
   part c  id 14868
     ordinal: 3
     latex: Determine how many of the residents are expected to have an arm span less than 1.4832 metres.
@@ -3006,8 +3829,32 @@ document
       is_primary: 0
       tag_source: agreed
       prompt_version: tag-v2.2
+    solution 14740
+      source: generated
+      latex: |
+        From part (b), Alexa's $z$-score is $-0.82$. By symmetry and the table:
+        $$\begin{aligned} P(z<-0.82) &= 1-P(z<0.82) \\ &= 1-0.7939 \\ &= 0.2061 \end{aligned}$$
+        $$\begin{aligned} \text{Number of residents} &= 0.2061\times 10\,000 \\ &= 2061 \end{aligned}$$
+        $$\therefore\ \text{about } 2061 \text{ residents}$$
+      model: claude-opus-5-5
+      prompt_version: by-hand-s18
+      criteria_json: [[2, "Correct answer"], [1, "Finds $P(z<-0.82)=0.2061$, or equivalent merit"]]
+      meta_json: {"generated_note": "Written by hand on 30 Nov: the part had no solution after the import."}
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6992
+      confidence: medium
+      reason: Negative z needs symmetry with the table, then scale to 10000 residents.
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
 
-## Q39  key -  id 9407
+## Q39  key 2023-Gosford-AT4-STD-Q39  id 9407
   section: II
   question_type: short
   marks_total: 2
@@ -3015,6 +3862,8 @@ document
   page_end: 23
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Critical path analysis|Network from a precedence table
+  home_source: computed
   solution 14332
     source: extracted
     latex: \extable{Ts14332_1}
@@ -3032,12 +3881,20 @@ document
     page: 23
     bbox: [129, 88, 449, 204]
     png_path: figures/5900_q39_1.png
+    tikz_path: tikz/tex/5900_q39_1.tex
     caption: activity network with dummy activity
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Activity network drawn at the crop's positions: 7 nodes, edges A–H and a dashed dummy edge (aux style). Edge arrows are filled Latex heads at mid-edge instead of the crop's open chevrons (rule 4). Lines are 0.6pt where the scan's are thick grey (rule 3). The crop's upright 'E, 9' is set in maths italic like the other labels (rule 19). Original-side score 0.74 is lower only because of the scan's thick grey strokes. Label check passes.
   figure 5900_q39_2.png
     page: 23
     bbox: [158, 248, 437, 528]
     png_path: figures/5900_q39_2.png
     caption: activity table to complete (activity, duration, immediate predecessor)
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Activity table to complete, transcribed (rule 8). Blank cells are kept, and the 'Immediate predecessor' header wraps as on the paper.
+    redraw_table_id: Tf6048
   part -  id 14869
     ordinal: 1
     latex: |
@@ -3066,8 +3923,21 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9616
+      confidence: high
+      reason: Read the immediate prerequisites from the network into a table.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q40  key -  id 9408
+## Q40  key 2023-Gosford-AT4-STD-Q40  id 9408
   section: II
   question_type: extended
   marks_total: 5
@@ -3075,11 +3945,17 @@ document
   page_end: 24
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Trigonometry|Cosine rule
+  home_source: computed
   figure 5900_q40_1.png
     page: 24
     bbox: [41, 88, 334, 261]
     png_path: figures/5900_q40_1.png
+    tikz_path: tikz/tex/5900_q40_1.tex
     caption: sector OXY with chord XY
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Sector OXY with a dashed chord XY, equal-length tick marks on both radii, rotated '1200 mm' labels, 50° at O and 'NOT TO SCALE'. The arc matches the crop's sketched bulge rather than the true arc centred at O, because the figure is NOT TO SCALE (rule 1). In round 2 the labels and NOT TO SCALE were moved to the crop's positions. Remaining colour in the overlay is the scan's stroke weight and serif glyph differences. Label check passes.
   part -  id 14870
     ordinal: 1
     latex: |
@@ -3134,7 +4010,7 @@ document
         The arc $XY$ has radius $r = 1200$ mm and angle $\theta = 50^\circ$.
         $$\begin{aligned} \text{Arc} &= \dfrac{50}{360}\times 2\pi\times 1200 \\ &\approx 1047.20 \text{ mm} \end{aligned}$$
         Triangle $OXY$ is isosceles with $OX = OY = 1200$ mm, so use the cosine rule for the chord $XY$.
-        $$\begin{aligned} XY^2 &= 1200^2 + 1200^2 - 2\times 1200\times 1200\cos 50^\circ \\ &\approx 1\,028\,837 \\ XY &\approx 1014.28 \text{ mm} \end{aligned}$$
+        $$\begin{aligned} XY^2 &= 1200^2 + 1200^2 - 2\times 1200\times 1200\cos 50^\circ \\ &\approx 1\,028\,772 \\ XY &\approx 1014.28 \text{ mm} \end{aligned}$$
         The difference is
         $$\begin{aligned} 1047.20 - 1014.28 &\approx 32.9 \\ &\approx 33 \text{ mm} \end{aligned}$$
         $$\therefore\ \text{the arc } XY \text{ is about } 33 \text{ mm longer than the interval } XY.$$
@@ -3142,9 +4018,22 @@ document
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[5, "Correct answer"], [4, "Finds both lengths correctly but makes a rounding error, or equivalent merit"], [3, "Finds the arc length and sets up the cosine rule or equivalent for $XY$"], [2, "Finds the arc length"], [1, "Substitutes into the arc length formula, or equivalent merit"]]
-      meta_json: {"confidence": 0.95, "generated_note": "Cosine rule used for the chord; 2400 sin 25° gives the same value.", "self_check": "Numerically: arc 1047.1976, chord 2400 sin25 = 1014.284, difference 32.91."}
+      meta_json: {"confidence": 0.95, "corrected": "Corrected from source: $XY^2$ was written $1\\,028\\,837$; it is $1\\,028\\,771.7\\ldots$, which gives the stated $XY\\approx1014.28$ mm (answer unchanged).", "generated_note": "Cosine rule used for the chord; 2400 sin 25° gives the same value.", "overwritten_from_source": "Corrected from source: $XY^2$ was written $1\\,028\\,837$; it is $1\\,028\\,771.7\\ldots$, which gives the stated $XY\\approx1014.28$ mm (answer unchanged).", "self_check": "Numerically: arc 1047.1976, chord 2400 sin25 = 1014.284, difference 32.91.", "source_original": {"criteria": [[5, "Correct answer"], [4, "Finds both lengths correctly but makes a rounding error, or equivalent merit"], [3, "Finds the arc length and sets up the cosine rule or equivalent for $XY$"], [2, "Finds the arc length"], [1, "Substitutes into the arc length formula, or equivalent merit"]], "latex": "The arc $XY$ has radius $r = 1200$ mm and angle $\\theta = 50^\\circ$.\n$$\\begin{aligned} \\text{Arc} &= \\dfrac{50}{360}\\times 2\\pi\\times 1200 \\\\ &\\approx 1047.20 \\text{ mm} \\end{aligned}$$\nTriangle $OXY$ is isosceles with $OX = OY = 1200$ mm, so use the cosine rule for the chord $XY$.\n$$\\begin{aligned} XY^2 &= 1200^2 + 1200^2 - 2\\times 1200\\times 1200\\cos 50^\\circ \\\\ &\\approx 1\\,028\\,837 \\\\ XY &\\approx 1014.28 \\text{ mm} \\end{aligned}$$\nThe difference is\n$$\\begin{aligned} 1047.20 - 1014.28 &\\approx 32.9 \\\\ &\\approx 33 \\text{ mm} \\end{aligned}$$\n$$\\therefore\\ \\text{the arc } XY \\text{ is about } 33 \\text{ mm longer than the interval } XY.$$"}}
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7151
+      confidence: medium
+      reason: Arc length plus the cosine rule for the chord, then subtract.
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
 
-## Q41  key -  id 9409
+## Q41  key 2023-Gosford-AT4-STD-Q41  id 9409
   section: II
   question_type: extended
   stem_latex: A house has a roof area of $216\text{ m}^2$. All the rain that falls onto this roof is diverted into a cylindrical water tank which has a diameter of 3.6m. During a storm, 35 mm of rain falls onto the roof.
@@ -3153,6 +4042,8 @@ document
   page_end: 25
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Ratios
+  home_source: computed
   part a  id 14871
     ordinal: 1
     latex: Calculate the volume of water that fell onto the roof. Give your answer in $\text{m}^3$.
@@ -3187,6 +4078,19 @@ document
       prompt_version: gen-v2
       criteria_json: [[2, "Correct answer"], [1, "Converts $35$ mm to $0.035$ m, or equivalent merit"]]
       meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "216*0.035 = 7.56."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7130
+      confidence: high
+      reason: Convert mm to m, then area times depth.
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part b  id 14872
     ordinal: 2
     latex: |
@@ -3240,8 +4144,21 @@ document
       prompt_version: gen-v2
       criteria_json: [[3, "Correct answer"], [2, "Substitutes $V = 7.56$ and $r = 1.8$ into $V = \\pi r^2 h$, or equivalent merit"], [1, "Finds the radius $1.8$ m, or equivalent merit"]]
       meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "7.56/(pi*3.24)=0.74274."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7128
+      confidence: high
+      reason: Use the given cylinder formula in reverse to solve for height.
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
 
-## Q42  key -  id 9410
+## Q42  key 2023-Gosford-AT4-STD-Q42  id 9410
   section: II
   question_type: extended
   stem_latex: |
@@ -3255,6 +4172,8 @@ document
   page_end: 26
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Bivariate data analysis|Line of best fit
+  home_source: computed
   data_table 5900_q42_t1
     header_rows: 0
     label_col: 1
@@ -3293,6 +4212,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Correct values for $a$ and $b$ in the wrong position, or equivalent merit"]]
       meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9568
+      confidence: high
+      reason: Calculator least-squares regression from tabulated data.
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: shifted
   part b  id 14874
     ordinal: 2
     latex: By calculating Pearson’s correlation coefficient for the data, correct to three decimal places, justify whether the data confirms the association between weight and vertical jump.
@@ -3339,8 +4271,21 @@ document
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Correct correlation coefficient to 3 decimal places, or justification using either positive or weak correlation, or equivalent merit"]]
       meta_json: {}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9631
+      confidence: medium
+      reason: Calculate r, then interpret its sign and strength against the coach's claim.
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
 
-## Q43  key -  id 9411
+## Q43  key 2023-Gosford-AT4-STD-Q43  id 9411
   section: II
   question_type: extended
   stem_latex: |
@@ -3352,11 +4297,17 @@ document
   page_end: 27
   needs_review: 0
   review_status: unreviewed
+  home_topic: sub:12|Critical path analysis|Minimum completion time
+  home_source: computed
   figure 5900_q43_1.png
     page: 27
     bbox: [41, 127, 548, 353]
     png_path: figures/5900_q43_1.png
+    tikz_path: tikz/tex/5900_q43_1.tex
     caption: project network with empty EST/LST boxes
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Project network with 9 nodes, edges A–K and 9 split EST/LST boxes (Start box 0 | 0) at the crop's positions. The F edge is drawn solid where the scan has gaps. 'D. 3' is corrected to 'D, 3' (rule 17). Arrows are filled Latex heads (rule 4). Label check passes.
   part a  id 14875
     ordinal: 1
     latex: Calculate, on the diagram above, the earliest starting time (EST) and latest starting time (LST) for each activity.
@@ -3385,12 +4336,29 @@ document
       source_document_id: 5900
       prompt_version: parse-v1
       criteria_json: [[4, "Correct answer"], [3, "One error, or equivalent merit"], [2, "Two errors, or equivalent merit"], [1, "Three errors, or equivalent merit"]]
-      meta_json: {"marker_note": "4 marks in total: 1 lost for each error."}
+      meta_json: {"corrected": "Corrected from source: the school\\'s network gave the node after $A$ as EST $3$ / LST $3$; its latest start time is $14-7=7$ (the redrawn network shows $3$ / $7$).", "marker_note": "4 marks in total: 1 lost for each error.", "overwritten_from_source": "Corrected from source: the school\\'s network gave the node after $A$ as EST $3$ / LST $3$; its latest start time is $14-7=7$ (the redrawn network shows $3$ / $7$).", "source_original": {"criteria": [[4, "Correct answer"], [3, "One error, or equivalent merit"], [2, "Two errors, or equivalent merit"], [1, "Three errors, or equivalent merit"]], "latex": "\\exfigure{5900_q43_s1}"}}
     figure 5900_q43_s1.png
       page: 60
       bbox: [80, 352, 541, 560]
       png_path: figures/5900_q43_s1.png
+      tikz_path: tikz/tex/5900_q43_s1.tex
       caption: solution sketch: network with EST and LST boxes completed
+      redraw_status: ok
+      redraw_class: other
+      redraw_notes: Same network as 5900_q43_1, laid out like this crop, with the completed EST|LST boxes: 0|0, 3|3, 2|2, 6|6, 9|9, 14|14, 16|16, 20|20, 23|23. The red handwritten numbers are redrawn in black and centred in their cells (rules 6, 17). 'D. 3' is written 'D, 3'. Label check passes.
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7202
+      confidence: medium
+      reason: Forward and backward scans for EST and LST over the whole network.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: shifted
   part b  id 14876
     ordinal: 2
     latex: What is minimum completion time for the project?
@@ -3420,6 +4388,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7059
+      confidence: medium
+      reason: Read the finish time from the completed EST/LST diagram.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
   part c  id 14877
     ordinal: 3
     latex: What is the critical path for the project?
@@ -3449,6 +4430,19 @@ document
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
       meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7201
+      confidence: medium
+      reason: Identify the zero-float activities forming a seven-activity critical path.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
   part d  id 14878
     ordinal: 4
     latex: What is the float time of activity E?
@@ -3470,3 +4464,26 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    solution 14741
+      source: generated
+      latex: |
+        Activity $E$ (5 days) starts at the node with earliest start time $2$ and ends at the node with latest start time $14$.
+        $$\begin{aligned} \text{Float} &= 14-2-5 \\ &= 7 \text{ days} \end{aligned}$$
+        $$\therefore\ \text{the float time of } E \text{ is } 7 \text{ days}$$
+      model: claude-opus-5-5
+      prompt_version: by-hand-s18
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"generated_note": "Written by hand on 30 Nov: the part had no solution after the import."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9574
+      confidence: medium
+      reason: Float is LST minus EST, read from the diagram.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
