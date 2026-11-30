@@ -3923,6 +3923,25 @@ async function trig1125(browser, base, seed) {
     assert(r.n === 0 && r.wait === 1 && r.tag === '', `a paper whose only item is a diagram sent to Claude: ${JSON.stringify(r)}`);
     return `doc ${r.doc}: nothing left for the checker, 1 waiting on Claude, no tag`;
   });
+  // owner 30 Nov: "fix stem and leaf plots, stop producing them as tables" and "make it so that this stays at the top even when you scroll down"
+  await check('stem-and-leaf: a Stem | Leaf table, LaTeX-spaced leaves and a back-to-back plot all render as plots; Why this is here sticks', page, async () => {
+    const r = await page.evaluate(() => {
+      const T = {a: {cap: null, hr: 1, lc: 0, rows: [['\\text{Stem}', '\\text{Leaf}'], ['1', '2\\;3\\;5'], ['2', '\\text{0 4}']]},
+        b: {cap: 'stem-and-leaf plot of wages', hr: 0, lc: 1, rows: [['4', '0\\ 0\\ 2'], ['5', '1']]},
+        c: {cap: 'back-to-back stem-and-leaf plot', hr: 1, lc: 0, rows: [['11 A', 'Stem', '11 B'], ['8 7 5', '5', '9'], ['', '6', '4 4']]},
+        d: {cap: null, hr: 1, lc: 1, rows: [['x', '1', '2'], ['P(X=x)', '0.5', '0.5']]}};
+      const out = {}; for (const [k, t] of Object.entries(T)) { B.tables['__slp_' + k] = t; const d = document.createElement('div'); d.innerHTML = dtHTML('__slp_' + k);
+        const tb = d.querySelector('table'); out[k] = {slp: tb.classList.contains('slp'), two: tb.classList.contains('slp2'), text: [...d.querySelectorAll('th,td')].map(c => c.textContent.trim()).filter(Boolean).join(' '), head: !!d.querySelector('thead')}; delete B.tables['__slp_' + k] }
+      const why = document.createElement('div'); why.className = 'why decide'; why.textContent = 'x'; const ro = document.getElementById('rout'); ro.prepend(why);
+      out.sticky = innerWidth >= 900 ? getComputedStyle(why).position : 'sticky'; why.remove();
+      return out });
+    assert(r.a.slp && r.a.head && !/\\/.test(r.a.text) && /Stem Leaf 1 2 3 5 2 0 4/.test(r.a.text), `Stem | Leaf table: ${JSON.stringify(r.a)}`);
+    assert(r.b.slp && !r.b.head && r.b.text === '4 0 0 2 5 1', `spaced leaves: ${JSON.stringify(r.b)}`);
+    assert(r.c.slp && r.c.two && /11 A/.test(r.c.text) && /11 B/.test(r.c.text), `back-to-back: ${JSON.stringify(r.c)}`);
+    assert(!r.d.slp, `an ordinary table stays a table: ${JSON.stringify(r.d)}`);
+    assert(r.sticky === 'sticky', `Why this is here is not sticky: ${r.sticky}`);
+    return 'three plot shapes render as plots, a probability table stays a table, the Why box sticks';
+  });
   // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade"
   await check('review: a call the checker flagged waits on Claude: no "Still to do", paper not cleared; once fixed it is his again', page, async () => {
     const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && inFilter(q, 'decide') && !callOpen(q)); if (!q) return {none: true};

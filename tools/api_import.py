@@ -321,6 +321,10 @@ What the bank's current parse outputs also carry (follow them exactly; they are 
   {{"id": "<doc>_q<n>_t<k>", "question": "<n>", "part": null | "b.ii", "caption": null | "...", "header_rows": 0, "label_column": true | false,
   "rows": [["$x$", "1", "2"], ["$f(x)$", "3", "5"]], "spans": [[row, col, colspan, rowspan], ...]}}. Cells are maths (wrap words in \\text{{}}, write \\%).
   A table drawn as a picture can be cropped as a figure instead.
+  A stem-and-leaf plot (owner 30 Nov: "fix stem and leaf plots, stop producing them as tables"): caption "stem-and-leaf plot of ...",
+  header_rows 0 (no Stem / Leaf heading row), label_column true, rows [stem, "leaves separated by plain spaces"] with no LaTeX spacing
+  (never "1\\ 2" or "\\text{{1 2}}"). Back-to-back: caption "back-to-back stem-and-leaf plot of ...", header_rows 1 with the two group names
+  ["<left group>", "Stem", "<right group>"], rows [left leaves, stem, right leaves].
 - solutions: {{"question": "<n>", "part": null | "a" | "b.ii", "latex", "marks_breakdown": "2: ...; 1: ..." | null, "source": "extracted"}}.
 - solution figures (sketches or diagrams in the guidelines): "solution_figures": [{{"id": "<doc>_q<n>_s<k>", "source_pdf": "<file id>", "page",
   "bbox", "question": "<n>", "part": null | "b", "caption"}}], cropped with crop_figure from that file, and \\exfigure{{<id>}} in the solution's latex.

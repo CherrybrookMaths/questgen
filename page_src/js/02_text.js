@@ -39,11 +39,29 @@ function cell(c){c=String(c??'').trim(); if(!c) return ''; const L=c.split('\\\\
 function diagSplit(c){c=String(c||'').trim(); if(!c.startsWith('\\diag{')) return null; const g=[]; let i=5;
   while(g.length<2&&c[i]==='{'){let d=0,j=i; for(;j<c.length;j++){if(c[j]==='{')d++; else if(c[j]==='}'){d--; if(!d)break}} g.push(c.slice(i+1,j)); i=j+1}
   return g.length===2?g:null}
+// owner 30 Nov: "fix stem and leaf plots, stop producing them as tables" (checker's pictures: a gridded "Stem | Leaf" table is bad; the
+//   printed back-to-back plot, labels over each side, a rule under them and one either side of the stems, is better). A table is a plot when
+//   its caption says stem-and-leaf OR its heading row reads Stem | Leaf (or Leaf | Stem | Leaf, back-to-back), whatever the import stored:
+//   the heading becomes labels over the plot, never a stem row; leaves lose LaTeX spacing (\ , \; , \text{}) and print as spaced digits;
+//   a leaf that is maths (x, \boxed{A}) is typeset. The 12 Nov rule stands: no grid, one rule between stem and leaves.
+const _slpT=c=>String(c??'').replace(/\\text\{([^{}]*)\}/g,'$1').trim();
+function slpLeaves(c,right){const toks=_slpT(c).replace(/\\[ ;:,!]|\\quad|~/g,' ').split(/\s+/).filter(Boolean);
+  return toks.map(x=>/\\|^[a-z]$/i.test(x)?esc('$'+x+'$'):esc(x)).join(' ')}
+function slpHTML(t){const rows=t.rows||[];if(!rows.length)return '';const h0=rows[0].map(c=>_slpT(c).toLowerCase());
+  const head2=h0.length>=2&&h0[0]==='stem'&&h0[1].startsWith('leaf'), mi=h0.indexOf('stem'), head3=h0.length===3&&mi===1;
+  const capOK=/stem.?and.?leaf/i.test(t.cap||'');if(!capOK&&!head2&&!head3)return '';
+  const back=head3||/back.?to.?back/i.test(t.cap||'');
+  const hasHead=head2||head3||(t.hr>0&&rows[0].some(c=>/[a-z]{2}/i.test(_slpT(c))));
+  const body=hasHead?rows.slice(1):rows, lab=hasHead?rows[0].map(_slpT):null;
+  if(back){const hd=lab?`<thead><tr><th class="l">${esc(lab[0]==='Leaf'?'':lab[0])}</th><th class="s"></th><th class="r">${esc(lab[2]==='Leaf'?'':lab[2]||'')}</th></tr></thead>`:'';
+    return `<div class="dtwrap"><table class="slp slp2">${hd}<tbody>${body.map(r=>`<tr><td class="l">${slpLeaves(r[0])}</td><th scope="row" class="s">${esc(_slpT(r[1]))}</th><td class="r">${slpLeaves(r.slice(2).join(' '))}</td></tr>`).join('')}</tbody></table></div>`}
+  const hd=lab?`<thead><tr><th class="s">${esc(lab[0]||'Stem')}</th><th class="r">${esc(lab[1]||'Leaf')}</th></tr></thead>`:'';
+  return `<div class="dtwrap"><table class="slp">${hd}<tbody>${body.map(r=>`<tr><th scope="row">${esc(_slpT(r[0]))}</th><td>${slpLeaves(r.slice(1).filter(x=>_slpT(x)!=='').join(' '))}</td></tr>`).join('')}</tbody></table></div>`}
 function dtHTML(id,opts={}){
   const t=B.tables[id]; if(!t) return `<span class="notes">Missing table ${esc(id)}</span>`;
   // owner 12 Nov: "the stem and leaf is not a table, do it as a stem and leaf plot": no grid, one rule between stem and leaves
   // checker 24 Nov (2020 Cherrybrook AT3 Q4): "Put the rest of the stem and leaf plot": leaves stored one per cell were cut to the first
-  if(/^stem-and-leaf/i.test(t.cap||'')) return `<div class="dtwrap"><table class="slp"><tbody>${t.rows.map(r=>`<tr><th scope="row">${esc(r[0]??'')}</th><td>${esc(r.slice(1).filter(x=>String(x??'').trim()!=='').join(' '))}</td></tr>`).join('')}</tbody></table></div>`;
+  {const sl=slpHTML(t);if(sl)return sl}
   const rows=t.rows, n=Math.max(...rows.map(r=>r.length)), lc=t.lc?1:0, hr=t.hr||0;
   const span={}, rspan={}, covered=new Set(); (t.spans||[]).forEach(([r,c,k,rs])=>{span[r+','+c]=k||1; if(rs>1){rspan[r+','+c]=rs; for(let i=1;i<rs;i++)for(let j=0;j<(k||1);j++)covered.add((r+i)+','+(c+j))}});
   // owner: columns are only forced equal for number tables (x / P(X=x), periods / rates); tables of words size each column to
