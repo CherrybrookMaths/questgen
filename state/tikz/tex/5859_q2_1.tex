@@ -6,7 +6,8 @@
 \coordinate (L) at (238,281); \coordinate (M) at (546,335); \coordinate (P) at (708,236); \coordinate (R) at (792,336);
 \draw (S)--(T)--(F) (S)--(L)--(T)--(M) (L)--(M)--(P)--(R)--(M) (F)--(R);
 \foreach \p in {S,T,F,L,M,P,R} \fill (\p) circle (5.5);
-\draw[aux,rounded corners=10] (78,85) -- (216,297) -- (488,350) -- (713,208) -- (802,320) -- (814,330) -- (754,64);
+\draw[aux,rounded corners=10] (78,85) -- (216,297) -- (488,350) -- (713,208) -- (797,313.8);
+\draw[aux] (797,313.8) .. controls (809.4,329.5) and (823.7,331.3) .. (819,311.9) -- (759,64); % smooth U-turn round R, as the paper
 \foreach \a/\b in {{(137,174)}/{(145,186)},{(350,325)}/{(364,327)},{(596,278)}/{(608,271)},{(746,247)}/{(754,257)},{(792,199)}/{(789,187)}}
   \draw[-{Latex[length=2mm,width=1.3mm]}] \a -- \b;
 \node[font=\large,anchor=base] at (42,72) {start};

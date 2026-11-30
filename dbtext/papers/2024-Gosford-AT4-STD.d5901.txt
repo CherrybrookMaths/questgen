@@ -2011,7 +2011,7 @@ document
     caption: compass radial survey from O with bearings of A, B, C
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Compass radial survey: triangle ABC with radials from O and a north arrow at O. Labels: 72 m, 54 m, 65 m, and the bearings C 321°, A 057°, B 211°. Geometry is copied from the crop (rule 1). The O label is moved from the left of the point to below-right, and 65 m is raised slightly, because otherwise they touch OB/BC or each other (rules 6a/11, 3a: label check must pass). This took two extra label-only passes beyond the 2-round limit, to make the mandatory label check pass. Label check passes.
+    redraw_notes: Moved the 65 m label further left so it sits to the left of line OB, clear of it and of line CB. Rules 6a, 11; geometry unchanged; label_overlap passes.
   part -  id 13944
     ordinal: 1
     latex: |
@@ -3100,7 +3100,7 @@ document
     caption: observers A and B and building DC
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: 3D elevation figure: solid AC, CB, AB; dashed CD, DA, DB (aux); 3D right-angle mark above D; the 32°, 59° and 78° sectors were cyan on the paper and are drawn as flat grey shade with outline arcs (rules 5, 6). Lines 0.6pt (rule 3). Labels at crop positions and clear of lines (6a/11). The remaining red in the overlay is the crop's solid cyan fill, which counts as ink.
+    redraw_notes: Redrew the right-angle marks at D so each box starts at D's corner with its sides lying on DC and on DA (left box) or DB (right box), as in the original. Rules 12, 22; label_overlap passes.
   part -  id 13960
     ordinal: 1
     latex: |
@@ -4154,7 +4154,7 @@ document
   part b  id 13976
     ordinal: 2
     latex: |
-      Shanon's truck uses fuel at the rate of rate of 8.8 L/100 km on average for this trip. The cost of fuel is $\$1.87$/L.
+      Shanon's truck uses fuel at the rate of 8.8 L/100 km on average for this trip. The cost of fuel is $\$1.87$/L.
 
       How much does the shortest path cost her in fuel?
     marks: 2
@@ -4195,7 +4195,7 @@ document
       source_document_id: 5901
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Calculates the amount of fuel, or equivalent merit"]]
-      meta_json: {}
+      meta_json: {"edited_from_original": "Checker 30 Nov (\"fix the questions\"): the paper printed \"at the rate of rate of 8.8 L/100 km\"; now \"at the rate of 8.8 L/100 km\"."}
     difficulty
       band: 3
       wm: UF
@@ -4212,7 +4212,7 @@ document
   part c  id 13977
     ordinal: 3
     latex: |
-      Shanon wants to upgrade to an electric truck to take advantage of the solar panel's that she has on her home.
+      Shanon wants to upgrade to an electric truck to take advantage of the solar panels that she has on her home.
 
       Shanon's current daily electricity usage is 18.5 kWh. Charging the truck would take an extra 22.6 kWh. She has a solar panel system which generates 55 kWh of energy per day, exporting any unused energy to the grid. Shanon's energy retailer charges $\$0.235$ per kWh and pays $\$0.10$ per kWh for energy exported to the grid.
 
@@ -4248,7 +4248,7 @@ document
       source_document_id: 5901
       prompt_version: parse-v1
       criteria_json: [[4, "Correct answer"], [3, "Calculates the cost without solar and the revenue from exporting, or equivalent merit"], [2, "Calculates the cost of daily usage without solar, or equivalent merit"], [1, "Includes the lack of fuel as a financial benefit"]]
-      meta_json: {}
+      meta_json: {"edited_from_original": "Checker 30 Nov (\"fix the questions\"): the paper printed \"the solar panel's that she has\"; now \"the solar panels that she has\"."}
     difficulty
       band: 5
       wm: PR

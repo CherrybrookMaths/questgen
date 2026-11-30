@@ -1667,7 +1667,7 @@ document
     caption: floor plan of a house with room areas and dimensions
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Floor plan traced in crop pixel units: walls, door gaps, front and back doors, all furniture, the grey kitchen floor (house shade, with Kitchen labels in \halo), and dashed dimension lines with both arrowheads and end ticks (2.62, 2.82, 2.83, 1.20, 2.88, 5.44 m). Walls are 0.6pt per rule 3, although the paper draws them heavy, so walls and furniture now have the same weight. This, plus the Times text in the scan being a different font, explains most of the red. Bedroom labels moved 14 px right to clear the wardrobe (rule 11). Label check passes.
+    redraw_notes: The front and back door symbols now run from the end of the top wall to the end of the bottom wall (a swing curve out to the door tip, then a straight leaf back), so each door touches both walls as on the paper. Rules 1, 12.
   part a  id 13700
     ordinal: 1
     latex: |
@@ -2320,11 +2320,13 @@ document
     latex: |
       \exfigure{5847_q24_s1}
 
-      Reading from the cumulative percentage line, the percentage for weather or emergency is approximately $15\%$ (accept $13$ to $15\%$).
+      From the bars, the frequencies are $70$, $40$, $25$, $15$ and $10$, a total of $160$.
+      $$\begin{aligned} \text{Weather or emergency} &= \dfrac{15 + 10}{160} \times 100\% \\ &= 15.625\% \\ &\approx 16\% \end{aligned}$$
+      Reading from the cumulative percentage line instead: it reaches about $84\%$ after Overslept, so weather and emergency make up about $100\% - 84\% = 16\%$ (accept $14$ to $17\%$).
     source_document_id: 5847
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {"format_note": "Rubric written by us."}
+    meta_json: {"format_note": "Rubric written by us.", "overwritten_from_source": "Checker 30 Nov (\"do what you said to add\"): the verifier noted that the bars are 70, 40, 25, 15, 10 (total 160), so weather + emergency = 25/160 = 15.6% (about 16%), and that the paper's \"approximately 15% (accept 13 to 15%)\" leaves out the exact value. Added the working from the bars, the answer is now about 16% and the accept range is 14 to 17%."}
   figure 5847_q24_1.png
     page: 17
     bbox: [109, 145, 496, 348]
@@ -3273,7 +3275,7 @@ document
       caption: solution sketch: compass survey with bearing line drawn from X
       redraw_status: ok
       redraw_class: geometry
-      redraw_notes: Same survey plus the solution's north line from X. It is drawn in black (not purple) with a filled Latex head instead of the open hand-drawn one, and runs parallel to the North box arrow, 32° clockwise from XA. The hand-written rotated 32° is replaced by a true arc between XA and the north line, with the 32° label beside it. Labels were moved clear of lines. The remaining colour in the overlay is the purple hand annotation and scan strokes. Rules 4, 6, 14, 17, 22.
+      redraw_notes: The 32 degree arc is now a true circular arc centred on X that starts on the line XA and ends on the north line, bulging away from X. Rules 12, 22, 11.
     difficulty
       band: 4
       wm: UF
@@ -3828,7 +3830,7 @@ document
     caption: activity network with blank earliest/latest start boxes
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Weighted network at the crop's node positions, with 10 edges and mid-edge filled arrows. The seven blank two-cell answer boxes are flat light grey: the yellow/blue shading of the original is made black-and-white. Grey pointer arrows go to the nodes. Labels are in maths italic. Edges are 0.6pt house weight, not the paper's heavy strokes, and this thickness accounts for most of the red. Rules 3, 4, 5, 6, 19.
+    redraw_notes: The top-right activity label J,9 (on the edge to finish) now reads I,9, since the ten activities are A to J and the other J,9 is the middle edge; it was nudged slightly up-right to stay clear of its edge. Rules 18, 6a/11.
   part a  id 13731
     ordinal: 1
     latex: Important junctions of the project are indicated by the seven red arrows in the diagram. Show their earliest- and latest-starting times in the respective yellow and blue boxes.
@@ -3865,7 +3867,7 @@ document
       caption: solution sketch: network with earliest and latest start times filled in
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Same network as q38_1. The boxes are filled in: EST cell darker grey, LST cell lighter (yellow/blue made grey). Values as in the crop: 0/0, 5/5, 4/5, 15/16, 7/8, 20/20, 29/29. The hand-written purple numbers are now black typeset numerals. The remaining colour in the overlay is stroke thickness and the hand-written digits. Rules 3, 5, 6, 17.
+      redraw_notes: The top-right activity label J,9 (on the edge to finish) now reads I,9, matching the question diagram; nudged slightly up-right to stay clear of its edge. Rules 18, 6a/11.
     difficulty
       band: 3
       wm: UF
@@ -3902,11 +3904,11 @@ document
       prompt_version: tag-v2.2
     solution 13231
       source: extracted
-      latex: $$\therefore\ \text{critical path} = AFJ$$
+      latex: $$\therefore\ \text{critical path} = AFI$$
       source_document_id: 5847
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      meta_json: {"format_note": "Rubric written by us.", "overwritten_from_source": "Checker 30 Nov (\"the top J9 is actually I9\"): the paper labels both 9-day activities J (the I is hidden under the arrowhead); the stem says ten activities, so the top-right one is I. The critical path A-F-(top 9-day activity) is now written AFI (was AFJ)."}
     difficulty
       band: 2
       wm: UF
@@ -4154,19 +4156,19 @@ document
     solution 13235
       source: extracted
       latex: |
-        The monthly rate is
-        $$r = \dfrac{6\%}{12} = 0.5\%$$
-        The number of repayments is
-        $$n = 12 \times 12 = 144$$
-        The table factor is $102.475$, so the monthly repayment is
-        $$x = \dfrac{150\,000}{102.475} = \$1463.77 \text{ (to the nearest cent)}$$
-        $$\begin{aligned} \text{Total repaid} &= \$1463.77 \times 12 \times 12 \\ &= \$210\,782.88 \\ I &= \$210\,782.88 - \$150\,000 \\ &= \$60\,782.88 \end{aligned}$$
-        Alternatively, using $x = 1463.771652$:
-        $$\begin{aligned} \text{Total} &= 144x = \$210\,783.12 \\ \text{Interest} &= \$60\,783.12 \end{aligned}$$
+        After two months she owes $A_2 = \$149\,533.81$ (part (a)). Her first two repayments of $\$1000$ included interest of
+        $$767.50 + 766.31 = \$1533.81$$
+        The new loan is repaid over the rest of the 12 years at $6\%$ per annum:
+        $$r = \dfrac{6\%}{12} = 0.5\%, \qquad n = 12 \times 12 - 2 = 142$$
+        From the table (period $142$, rate $0.5\%$) the factor is $101.497$, so the monthly repayment is
+        $$x = \dfrac{149\,533.81}{101.497} = \$1473.28 \text{ (to the nearest cent)}$$
+        $$\begin{aligned} \text{Total repaid to the new bank} &= 142 \times 1473.28 \\ &= \$209\,205.76 \\ \text{Interest to the new bank} &= 209\,205.76 - 149\,533.81 \\ &= \$59\,671.95 \end{aligned}$$
+        $$\begin{aligned} \text{Total interest} &= 1533.81 + 59\,671.95 \\ &= \$61\,205.76 \end{aligned}$$
+        $$\therefore\ \text{Elena pays } \$61\,205.76 \text{ in interest}$$
       source_document_id: 5847
       prompt_version: parse-v1
-      criteria_json: [[3, "Correct answer"], [2, "Finds the monthly repayment and total repaid, or equivalent merit"], [1, "Finds $r$ and $n$, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us. The factor 102.475 is from the source's calculation."}
+      criteria_json: [[3, "Correct answer"], [2, "Finds the new monthly repayment from the balance $\\$149\\,533.81$ and the factor for $n = 142$, or equivalent merit"], [1, "Uses $r = 0.5\\%$ and $n = 142$, or equivalent merit"]]
+      meta_json: {"format_note": "Rubric written by us. The factor 102.475 is from the source's calculation.", "overwritten_from_source": "Checker 30 Nov (\"make sure hte answer is correct\"): the paper's answer ($60 782.88) used the full $150 000 over 144 months, ignoring that she switches after two months. She owes $149 533.81 after month 2, so the new loan runs 142 months (the table's 142 row, factor 101.497): repayment $1473.28, interest to the new bank $59 671.95, plus $1533.81 interest already paid = $61 205.76. Rubric rows changed to match."}
     difficulty
       band: 4
       wm: UF

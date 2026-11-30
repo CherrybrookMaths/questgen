@@ -2,23 +2,27 @@
 \input{../examstyle.tex}
 \input{../tree_style.tex}
 \begin{document}
+% checker 30 Nov: "keep the rectangles": every outcome and every probability is boxed, as on the paper
+\setlength\fboxrule{0.6pt}
+\newcommand\obox[1]{{\setlength\fboxsep{0.15cm}\fbox{\makebox[2cm]{\rule[-0.35cm]{0pt}{0.85cm}#1}}}}
+\newcommand\pbox[1]{{\setlength\fboxsep{0.22cm}\fbox{#1}}}
 \setlength\treeL{3.8cm}
-\treewidth{1}{red}\treewidth{1}{not red}
-\treewidth{2}{red}\treewidth{2}{not red}
+\treewidth{1}{\obox{red}}\treewidth{1}{\obox{not red}}
+\treewidth{2}{\obox{red}}\treewidth{2}{\obox{not red}}
 \treecolumns{2}
 \begin{tikzpicture}
 \treeroot{S}{0cm}
-\treenode{R}{1}{2.9cm}{red}
-\treenode{N}{1}{-2.9cm}{not red}
-\treenode{RR}{2}{4.65cm}{red}
-\treenode{RN}{2}{1.15cm}{not red}
-\treenode{NR}{2}{-1.15cm}{red}
-\treenode{NN}{2}{-4.65cm}{not red}
-\treebranch{S}{R}{$\dfrac{8}{17}$}
-\treebranch{S}{N}{$\dfrac{9}{17}$}
-\treebranch{R}{RR}{$\dfrac{7}{16}$}
-\treebranch{R}{RN}{$\dfrac{9}{16}$}
-\treebranch{N}{NR}{$\dfrac{8}{16}$}
-\treebranch{N}{NN}{$\dfrac{8}{16}$}
+\treenode{R}{1}{2.9cm}{\obox{red}}
+\treenode{N}{1}{-2.9cm}{\obox{not red}}
+\treenode{RR}{2}{4.65cm}{\obox{red}}
+\treenode{RN}{2}{1.15cm}{\obox{not red}}
+\treenode{NR}{2}{-1.15cm}{\obox{red}}
+\treenode{NN}{2}{-4.65cm}{\obox{not red}}
+\treebranch{S}{R}{\pbox{$\dfrac{8}{17}$}}
+\treebranch{S}{N}{\pbox{$\dfrac{9}{17}$}}
+\treebranch{R}{RR}{\pbox{$\dfrac{7}{16}$}}
+\treebranch{R}{RN}{\pbox{$\dfrac{9}{16}$}}
+\treebranch{N}{NR}{\pbox{$\dfrac{8}{16}$}}
+\treebranch{N}{NN}{\pbox{$\dfrac{8}{16}$}}
 \end{tikzpicture}
 \end{document}

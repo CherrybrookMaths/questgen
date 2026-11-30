@@ -2213,7 +2213,7 @@ document
       caption: solution sketch: completed tree diagram
       redraw_status: ok
       redraw_class: tree
-      redraw_notes: Completed tree drawn with the house tree template (rule 21): horizontal, equal runs, symmetric fans, probabilities centred above up-branches and below down-branches, outcome labels in columns. Answer boxes from the question sheet and the teacher's '= 1/2' working are left out (rule 17), and fractions are stacked (rule 23). Probabilities 8/17, 9/17; 7/16, 9/16; 8/16, 8/16 match the solution (rule 18). The overlay score is low only because of the dropped boxes and the template layout. Round 1 had zero-width columns; fixed by moving \treewidth/\treecolumns outside tikzpicture. Label check passes.
+      redraw_notes: Put the rectangles back around every outcome (red / not red, equal boxes) and every probability, as on the solution page; rules 21, 1, 3.
     difficulty
       band: 3
       wm: UF
@@ -2702,29 +2702,17 @@ document
 
       Mackenzie’s credit card statement for October is shown, with some figures missing.
 
-      \begin{framed}
-
-      Statement period: 1 October to 31 October
-
-      \begin{array}{lll}
-
-      \textbf{Date} & \textbf{Details} & \textbf{Amount (\$)} \\
-
-      \text{1 October} & \text{Opening balance} & \$245.62 \\
-
-      \text{21 October} & \text{Monitor} & \$699.00 \\
-
-      \text{31 October} & \text{Interest charged} & *** \\
-
-      \text{31 October} & \text{Closing balance} & ***
-
-      \end{array}
-
-      \end{framed}
+      \extable{5888_q28_t1}
 
       What is Mackenzie’s closing balance?
     marks: 3
     needs_review: 1
+    data_table 5888_q28_t1
+      caption: \textbf{Statement period:} 1 October to 31 October
+      header_rows: 1
+      label_col: 0
+      rows_json: [["\\text{Date}", "\\text{Details}", "\\text{Amount (\\$)}"], ["\\text{1 October}", "\\text{Opening balance}", "\\$245.62"], ["\\text{21 October}", "\\text{Monitor}", "\\$699.00"], ["\\text{31 October}", "\\text{Interest charged}", "\\text{***}"], ["\\text{31 October}", "\\text{Closing balance}", "\\text{***}"]]
+      spans_json: []
     tag 2024 S2-12-052
       focus_area: Investment and loans
       dot_point: Interpret a credit card statement, examining the implications of only making the minimum payment
@@ -2988,7 +2976,7 @@ document
     caption: mailbox: half cylinder on rectangular prism, 24 cm, 52 cm, 17 cm
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Mailbox drawn as printed (front face, half-cylinder lid with a half-ellipse front arch and the visible quarter of the back arch, top silhouette line). Dashed dimension lines for 24 cm, 52 cm and 17 cm with end bars, using filled Latex heads in place of the crop's open chevrons (rule 4) and house aux dashes (rule 3); NOT TO SCALE. Remaining colour is mainly the crop's long dashes against the house short dashes, plus font glyph differences.
+    redraw_notes: Redrew the lid as a true half cylinder: back end is the front half-ellipse moved along one depth direction, top outline tangent to both ends, all depth edges parallel (no hidden edges, as in the original), 24 cm and 52 cm dimension lines re-fitted; hand-drawn 3D solids rule, rules 1, 3, 4.
   part -  id 13902
     ordinal: 1
     latex: |
@@ -4021,12 +4009,15 @@ document
         $$265 = \dfrac{1}{2} \times 19 \times 28 \times \sin\angle CXB$$
         $$\sin\angle CXB = \dfrac{265}{\frac{1}{2} \times 19 \times 28}$$
         $$\angle CXB \approx 85^\circ$$
+        An angle and its supplement have the same sine, so $\angle CXB$ could also be obtuse:
+        $$\angle CXB \approx 180^\circ - 85^\circ = 95^\circ$$
         Bearing of $C$ from $X$:
-        $$85^\circ + 110^\circ = 195^\circ$$
+        $$85^\circ + 110^\circ = 195^\circ \quad \text{or} \quad 95^\circ + 110^\circ = 205^\circ$$
+        $$\therefore\ \text{the true bearing of } C \text{ from } X \text{ is } 195^\circ \text{ or } 205^\circ$$
       source_document_id: 5888
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Finds $\\angle CXB$, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us (source had none)."}
+      meta_json: {"format_note": "Rubric written by us (source had none).", "overwritten_from_source": "Checker 30 Nov (\"mention the second case\"): the paper gave only the acute angle (85 deg, bearing 195 deg). sin(CXB) = 265/266 also gives the obtuse angle 180 - 85 = 95 deg, bearing 205 deg; both cases are now shown."}
     difficulty
       band: 4
       wm: UF
