@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (82,37); \coordinate (B) at (640,97); \coordinate (C) at (470,443);
+\coordinate (D) at (236,370); \coordinate (O) at (388,212);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw (O) -- (A) (O) -- (B) (O) -- (C) (O) -- (D);
+\draw[->] (O) -- (388,136);
+\fill (O) circle (2pt);
+\node at (390,101) {North};
+\node at (54,38) {$A$}; \node at (56,84) {$300^\circ$};
+\node at (665,98) {$B$}; \node at (664,142) {$051^\circ$};
+\node at (214,380) {$D$}; \node at (214,420) {$224^\circ$};
+\node at (492,458) {$C$}; \node at (493,490) {$160^\circ$};
+\node at (352,234) {$O$};
+\node[rotate=-29.8] at (240,152) {130 m};
+\node[rotate=24.5] at (518,180) {110 m};
+\node[rotate=46] at (290,284) {80 m};
+\node[rotate=-70.5] at (443,306) {90 m};
+\node[align=center] at (827,268) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

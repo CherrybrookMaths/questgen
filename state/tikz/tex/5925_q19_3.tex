@@ -1,34 +1,16 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  \coordinate (A) at (53,137);
-  \coordinate (B) at (376,54);
-  \coordinate (C) at (816,58);
-  \coordinate (E) at (556,204);
-  \coordinate (F) at (229,300);
-  \coordinate (D) at (778,297);
-  \coordinate (G) at (501,524);
-  \draw (A)--(F)--(B)--(C)--(D)--(E)--(F) (B)--(E)--(C);
-  \draw (F)--(G)--(E) (G)--(D);
-  \foreach \p in {A,B,C,D,E,F,G}{\fill (\p) circle (3.2);}
-  \node at (28,122) {$A$};
-  \node at (366,34) {$B$};
-  \node at (838,52) {$C$};
-  \node at (566,241) {$E$};
-  \node at (219,331) {$F$};
-  \node at (786,329) {$D$};
-  \node at (501,556) {$G$};
-  \node at (588,24) {9};
-  \node at (284,157) {5};
-  \node at (460,158) {8};
-  \node at (645,127) {7};
-  \node at (826,185) {1};
-  \node at (104,239) {3};
-  \node at (403,286) {6};
-  \node at (671,285) {2};
-  \node at (495,357) {11};
-  \node at (343,446) {10};
-  \node at (677,425) {12};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\large}]
+\coordinate (A) at (53,137); \coordinate (B) at (376,54); \coordinate (C) at (812,60);
+\coordinate (E) at (556,204); \coordinate (F) at (228,300); \coordinate (D) at (777,297);
+\coordinate (G) at (500,523);
+\draw (A)--(F) (F)--(B) (B)--(C) (B)--(E) (E)--(C) (C)--(D) (E)--(D) (F)--(E) (F)--(G) (E)--(G) (D)--(G);
+\foreach \p in {A,B,C,D,E,F,G} \fill (\p) circle (3.5);
+\node at (28,122) {$A$}; \node at (366,32) {$B$}; \node at (832,57) {$C$};
+\node at (566,240) {$E$}; \node at (220,330) {$F$}; \node at (786,327) {$D$}; \node at (500,553) {$G$};
+\node at (590,25) {9}; \node at (285,158) {5}; \node at (458,154) {8}; \node at (648,128) {7};
+\node at (826,185) {1}; \node at (105,236) {3}; \node at (403,285) {6}; \node at (673,285) {2};
+\node at (500,358) {11}; \node at (338,445) {10}; \node at (680,425) {12};
 \end{tikzpicture}
 \end{document}

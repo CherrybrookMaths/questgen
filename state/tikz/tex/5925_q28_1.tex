@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+\setlength\treeL{2.75cm}
+\treewidth{1}{$F$}\treewidth{1}{$W$}\treewidth{2}{$F$}\treewidth{2}{$W$}
+\treecolumns{2}
+\treeroot{r}{0cm}
+\treenode{f}{1}{2.1cm}{$F$}
+\treenode{w}{1}{-2.1cm}{$W$}
+\treenode{ff}{2}{3.15cm}{$F$}
+\treenode{fw}{2}{1.05cm}{$W$}
+\treenode{wf}{2}{-1.05cm}{$F$}
+\treenode{ww}{2}{-3.15cm}{$W$}
+\treebranch{r}{f}{$\dfrac{8}{18}$}
+\treebranch{r}{w}{}
+\treebranch{f}{ff}{}
+\treebranch{f}{fw}{}
+\treebranch{w}{wf}{}
+\treebranch{w}{ww}{}
+\treehead{1}{4.3cm}{First sock}
+\treehead{2}{4.3cm}{Second sock}
+\end{tikzpicture}
+\end{document}

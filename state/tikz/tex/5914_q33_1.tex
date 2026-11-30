@@ -2,19 +2,19 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
-  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+  fl/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
 \coordinate (S) at (30,187); \coordinate (A) at (147,187); \coordinate (B) at (344,70); \coordinate (C) at (344,187);
 \coordinate (D) at (344,305); \coordinate (E) at (541,187); \coordinate (F) at (699,70); \coordinate (G) at (699,305);
 \coordinate (H) at (818,187); \coordinate (T) at (936,187);
-\foreach \a/\b in {S/A,A/B,A/C,A/D,B/F,B/E,C/E,D/E,D/G,F/E,E/H,E/G,F/H,G/H,H/T} \draw[mid=0.56] (\a)--(\b);
-\foreach \p in {S,A,B,C,D,E,F,G,H,T} \fill (\p) circle (1.5pt);
-\node at (30,163) {$S$}; \node at (140,163) {$A$}; \node at (344,47) {$B$}; \node at (344,163) {$C$};
-\node at (344,335) {$D$}; \node at (541,163) {$E$}; \node at (697,47) {$F$}; \node at (699,330) {$G$};
-\node at (834,165) {$H$}; \node at (936,163) {$T$};
-\node at (88,212) {60}; \node at (235,105) {20}; \node at (245,170) {30}; \node at (237,265) {10};
-\node at (522,50) {10}; \node at (455,108) {10}; \node at (442,170) {20}; \node at (428,228) {10};
-\node at (520,287) {20}; \node at (605,108) {10}; \node at (678,170) {20}; \node at (635,230) {20};
-\node at (778,108) {30}; \node at (738,228) {30}; \node at (877,170) {60};
-\draw[aux] plot[smooth] coordinates {(528,0) (560,50) (578,110) (585,170) (590,240) (603,310) (630,360) (660,385)};
+\foreach \a/\b in {S/A,A/B,A/C,A/D,B/F,B/E,C/E,D/E,D/G,F/E,E/H,E/G,F/H,G/H,H/T} \draw[fl] (\a) -- (\b);
+\foreach \p in {S,A,B,C,D,E,F,G,H,T} \fill (\p) circle (4.5);
+\node at (30,163) {$S$}; \node at (140,163) {$A$}; \node at (344,45) {$B$}; \node at (344,163) {$C$};
+\node at (344,333) {$D$}; \node at (541,161) {$E$}; \node at (699,45) {$F$}; \node at (699,330) {$G$};
+\node at (832,166) {$H$}; \node at (936,163) {$T$};
+\node at (88,212) {60}; \node at (233,105) {20}; \node at (245,168) {30}; \node at (237,266) {10};
+\node at (520,48) {10}; \node at (455,108) {10}; \node at (442,168) {20}; \node at (422,226) {10};
+\node at (520,285) {20}; \node at (605,108) {10}; \node at (676,168) {20}; \node at (648,224) {20};
+\node at (784,108) {30}; \node at (743,233) {30}; \node at (876,168) {60};
+\draw[aux] plot[smooth, tension=0.6] coordinates {(527,2) (562,55) (578,110) (583,180) (590,250) (602,310) (627,352) (660,383)};
 \end{tikzpicture}
 \end{document}

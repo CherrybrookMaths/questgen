@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\Large]
+\coordinate (C) at (82,203); \coordinate (B) at (492,352); \coordinate (A) at (492,585);
+\draw (C)--(B); \draw (C)--(A);
+\draw[->] (A)--(492,230);
+\draw[->] (C)--(82,28);
+\node at (490,198) {N};
+% alpha arc: bearing 0 -> 110 at C
+\draw[domain=0:110,smooth,samples=40] plot ({82+50*sin(\x)},{203-50*cos(\x)});
+\node at (112,160) {$\alpha$};
+% theta arc: 110 -> 133 at C
+\draw[domain=110:133,smooth,samples=20] plot ({82+80*sin(\x)},{203-80*cos(\x)});
+\node at (178,262) {$\theta$};
+% 290 bearing at B
+\draw[->,domain=0:288,smooth,samples=90] plot ({492+46*sin(\x)},{352-46*cos(\x)});
+\node[anchor=west] at (540,388) {$290^\circ$};
+\fill (C) circle (5); \fill (B) circle (5); \fill (A) circle (5);
+\node at (58,175) {$C$}; \node at (462,302) {$B$}; \node at (530,597) {$A$};
+\node[rotate=-20] at (312,248) {76 km};
+\node[rotate=-43] at (225,392) {97 km};
+\node[anchor=west] at (505,480) {40 km};
+\end{tikzpicture}
+\end{document}

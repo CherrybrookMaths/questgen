@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\setlength\treeL{3.0cm}
+\begin{document}
+\begin{tikzpicture}
+\treewidth{1}{$F$}\treewidth{1}{$\overline{F}$}
+\treewidth{2}{$F$}\treewidth{2}{$\overline{F}$}
+\treecolumns{2}
+\treeroot{r}{0cm}
+\treenode{a1}{1}{1.93cm}{$F$}
+\treenode{a2}{1}{-1.93cm}{$\overline{F}$}
+\treenode{b1}{2}{2.88cm}{$F$}
+\treenode{b2}{2}{0.98cm}{$\overline{F}$}
+\treenode{b3}{2}{-0.98cm}{$F$}
+\treenode{b4}{2}{-2.88cm}{$\overline{F}$}
+\treebranch{r}{a1}{}
+\treebranch{r}{a2}{}
+\treebranch{a1}{b1}{}
+\treebranch{a1}{b2}{}
+\treebranch{a2}{b3}{}
+\treebranch{a2}{b4}{}
+% probabilities: centred on the branch midpoint, above an up-branch, below a down-branch
+\node[tree prob,anchor=south] at ($(r-out)!0.5!(a1-in)+(0,0.30cm)$) {0.04};
+\node[tree prob,anchor=north] at ($(r-out)!0.5!(a2-in)+(0,-0.30cm)$) {0.96};
+\node[tree prob,anchor=south] at ($(a1-out)!0.5!(b1-in)+(0,0.20cm)$) {0.02};
+\node[tree prob,anchor=north] at ($(a1-out)!0.5!(b2-in)+(0,-0.20cm)$) {0.98};
+\node[tree prob,anchor=south] at ($(a2-out)!0.5!(b3-in)+(0,0.20cm)$) {0.02};
+\node[tree prob,anchor=north] at ($(a2-out)!0.5!(b4-in)+(0,-0.20cm)$) {0.98};
+\treehead{1}{3.83cm}{Machine A}
+\treehead{2}{3.83cm}{Machine B}
+\end{tikzpicture}
+\end{document}

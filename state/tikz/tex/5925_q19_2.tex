@@ -1,15 +1,14 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  \draw (123,7) rectangle (1351,568);
-  \foreach \p in {(345,213),(664,131),(1097,135),(841,278),(519,373),(1060,371)}{\fill \p circle (3.2);}
-  \node at (328,199) {$A$};
-  \node at (659,111) {$B$};
-  \node at (1117,126) {$C$};
-  \node at (837,312) {$E$};
-  \node at (510,401) {$F$};
-  \node at (1068,400) {$D$};
-  \node[anchor=base west,inner sep=0pt] at (140,545) {Minimum length of spanning tree\ \ $=$ \makebox[157pt]{\dotfill}};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\large}]
+\draw (123,7) rectangle (1352,568);
+\coordinate (A) at (345,213); \coordinate (B) at (664,131); \coordinate (C) at (1097,134);
+\coordinate (E) at (841,278); \coordinate (F) at (519,373); \coordinate (D) at (1060,371);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (3.8);
+\node at (325,198) {$A$}; \node at (659,108) {$B$}; \node at (1121,124) {$C$};
+\node at (837,313) {$E$}; \node at (510,401) {$F$}; \node at (1068,401) {$D$};
+\node[anchor=base west,font=\small] (t) at (140,545) {Minimum length of spanning tree $=$};
+\draw[line width=1pt,line cap=round,dash pattern=on 0pt off 2.4pt] ([xshift=4pt]t.base east) -- (1098,545);
 \end{tikzpicture}
 \end{document}

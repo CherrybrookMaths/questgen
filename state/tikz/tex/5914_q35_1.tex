@@ -2,26 +2,30 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\def\X#1{{262+(#1-100)*18.83}}
-% grid
-\foreach \v in {102,104,106,108,112,114,116,118,122,124,126,128,132,134,136,138,142}
-  \draw[black!30, line width=0.4pt, densely dotted] (\X{\v},35) -- (\X{\v},400);
-\foreach \v in {100,110,120,130,140} \draw[black!40, line width=0.4pt] (\X{\v},35) -- (\X{\v},400);
-% axis with break
-\draw[->] (188,407) -- (205,407) -- (215,397) -- (228,420) -- (238,407) -- (1065,407);
-\draw (188,399) -- (188,415);
-\foreach \v in {100,102,...,140} \draw (\X{\v},402) -- (\X{\v},412);
-\foreach \v in {100,110,...,140} \node[font=\small] at (\X{\v},440) {\v};
-% box plots
+\def\X#1{(262+18.85*(#1-100))}
+\foreach \v in {102,104,...,138,142} {\pgfmathsetmacro\xx{262+18.85*(\v-100)}
+  \ifnum\v=110\else\ifnum\v=120\else\ifnum\v=130\else
+  \draw[black!35, dash pattern=on 1pt off 1.5pt, line width=0.4pt] (\xx,35) -- (\xx,405);\fi\fi\fi}
+\foreach \v in {100,110,120,130,140} {\pgfmathsetmacro\xx{262+18.85*(\v-100)}
+  \draw[black!55, line width=0.4pt] (\xx,35) -- (\xx,405);
+  \node[anchor=north] at (\xx,418) {\v};}
+\draw[->] (190,405) -- (200,405) -- (213,395) -- (228,420) -- (240,405) -- (1062,405);
+\draw (190,395) -- (190,415);
+\foreach \v in {100,102,...,140} {\pgfmathsetmacro\xx{262+18.85*(\v-100)} \draw (\xx,405) -- (\xx,412);}
 \begin{scope}[line width=0.9pt]
-\draw (\X{104},50) rectangle (\X{116},183); \draw (\X{108},50) -- (\X{108},183);
-\draw (\X{102},117) -- (\X{104},117) (\X{116},117) -- (\X{135},117);
-\draw (\X{102},102) -- (\X{102},132) (\X{135},102) -- (\X{135},132);
-\draw (\X{119},213) rectangle (\X{131},345); \draw (\X{129},213) -- (\X{129},345);
-\draw (\X{102},280) -- (\X{119},280) (\X{131},280) -- (\X{135},280);
-\draw (\X{102},265) -- (\X{102},295) (\X{135},265) -- (\X{135},295);
+% trial
+\pgfmathsetmacro\a{262+18.85*2}\pgfmathsetmacro\b{262+18.85*4}\pgfmathsetmacro\m{262+18.85*8}
+\pgfmathsetmacro\c{262+18.85*16}\pgfmathsetmacro\d{262+18.85*35}
+\draw (\b,50) rectangle (\c,183); \draw (\m,50) -- (\m,183);
+\draw (\a,117) -- (\b,117); \draw (\c,117) -- (\d,117);
+\draw (\a,99) -- (\a,135); \draw (\d,99) -- (\d,135);
+% control
+\pgfmathsetmacro\b{262+18.85*19}\pgfmathsetmacro\m{262+18.85*29}\pgfmathsetmacro\c{262+18.85*31}
+\draw (\b,213) rectangle (\c,345); \draw (\m,213) -- (\m,345);
+\draw (\a,280) -- (\b,280); \draw (\c,280) -- (\d,280);
+\draw (\a,262) -- (\a,298); \draw (\d,262) -- (\d,298);
 \end{scope}
-\node[anchor=west] at (12,88) {Trial Group};
-\node[anchor=west] at (8,268) {Control Group};
+\node at (100,88) {Trial Group};
+\node at (110,268) {Control Group};
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,53 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\coordinate (S) at (195,383); \coordinate (N1) at (460,183); \coordinate (N2) at (855,183);
+\coordinate (N3) at (718,380); \coordinate (N4) at (460,580); \coordinate (N5) at (718,580);
+\coordinate (F) at (1118,380);
+\draw[mid=0.53] (S)--(N1);
+\draw[mid=0.53] (S)--(N3);
+\draw[mid=0.57] (S)--(N4);
+\draw[mid=0.42] (N1)--(N2);
+\draw[mid=0.5] (N4)--(N3);
+\draw[mid=0.5] (N4)--(N5);
+\draw[mid=0.52] (N5)--(N3);
+\draw[mid=0.6] (N3)--(N2);
+\draw[mid=0.45] (N2)--(F);
+\draw[mid=0.43] (N3)--(F);
+\foreach \p in {S,N1,N2,N3,N4,N5,F} \node[pt] at (\p) {};
+\newcommand\bx[6]{\fill[black!22] (#1,#2) rectangle ({(#1+#3)/2},#4); \fill[black!8] ({(#1+#3)/2},#2) rectangle (#3,#4);
+  \draw (#1,#2) rectangle (#3,#4);
+  \draw ({(#1+#3)/2},#2)--({(#1+#3)/2},#4);
+  \node[font=\Large] at ({(3*#1+#3)/4},{(#2+#4)/2}) {$#5$}; \node[font=\Large] at ({(#1+3*#3)/4},{(#2+#4)/2}) {$#6$};}
+\bx{353}{13}{539}{127}{5}{5}
+\bx{778}{12}{963}{128}{20}{20}
+\bx{525}{222}{705}{330}{15}{16}
+\bx{15}{425}{195}{540}{0}{0}
+\bx{322}{622}{505}{738}{4}{5}
+\bx{675}{625}{858}{738}{7}{8}
+\bx{1098}{425}{1280}{538}{29}{29}
+\begin{scope}[black!60]
+\draw[->] (445,138)--(456,170);
+\draw[->] (840,138)--(851,170);
+\draw[->] (705,336)--(714,367);
+\draw[->] (152,412)--(184,391);
+\draw[->] (418,607)--(449,588);
+\draw[->] (762,607)--(730,588);
+\draw[->] (1162,416)--(1131,391);
+\end{scope}
+\node[font=\Large] at (617,141) {$F,15$};
+\node[font=\Large] at (295,250) {$A,5$};
+\node[font=\Large] at (457,334) {$B,7$};
+\node[font=\Large] at (370,458) {$C,4$};
+\node[font=\Large] at (540,466) {$D,2$};
+\node[font=\Large] at (572,620) {$E,3$};
+\node[font=\Large] at (768,476) {$H,8$};
+\node[font=\Large] at (760,242) {$G,4$};
+\node[font=\Large] at (985,242) {$J,9$};
+\node[font=\Large] at (888,438) {$J,9$};
+\node[font=\Large] at (100,380) {start};
+\node[font=\Large] at (1210,382) {finish};
+\end{tikzpicture}
+\end{document}

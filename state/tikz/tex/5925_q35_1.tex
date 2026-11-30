@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\large}]
+% prism
+\fill[black!14] (122,140)--(178,85)--(640,85)--(585,140)--cycle;
+\fill[black!24] (122,140) rectangle (585,316);
+\fill[black!34] (585,140)--(640,85)--(640,262)--(585,316)--cycle;
+% cube
+\fill[black!12] (255,316) rectangle (433,490);
+\fill[black!34] (433,316)--(493,316)--(493,435)--(433,490)--cycle;
+\draw (122,140) rectangle (585,316);
+\draw (122,140)--(178,85)--(640,85)--(585,140);
+\draw (640,85)--(640,262)--(585,316);
+\draw (255,316)--(255,490)--(433,490)--(433,316);
+\draw (493,316)--(493,435)--(433,490);
+% dimensions
+\draw[aux,<->] (182,68)--(638,68);
+\node at (330,45) {12cm};
+\draw[aux,<->] (100,146)--(100,310);
+\node[anchor=east] at (94,195) {6cm};
+\draw[aux,<->] (597,320)--(655,266);
+\node[anchor=west] at (655,300) {6cm};
+\draw[aux,<->] (258,515)--(430,515);
+\node at (330,545) {6cm};
+\node[anchor=west] at (745,106) {DIAGRAM NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

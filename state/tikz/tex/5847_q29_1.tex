@@ -1,14 +1,12 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
-  \coordinate (L) at (12,210); \coordinate (T) at (255,14); \coordinate (R) at (497,210);
-  \draw (L) -- (T) -- (R) -- cycle;
-  % equal-side ticks at the midpoints, perpendicular to the sides
-  \draw (127.2,104.2) -- (139.8,119.8);
-  \draw (382.3,104.2) -- (369.7,119.8);
-  \node[font=\large] at (112,189) {$32^\circ$};
-  \node[font=\large] at (252,264) {25 cm};
-  \node[font=\small, align=center] at (517,77) {NOT TO\\SCALE};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (12,210)--(255,15)--(495,210)--cycle;
+\draw (126,103.1)--(141,121.9);
+\draw (382.6,103.2)--(367.4,121.8);
+\node[font=\large] at (108,192) {$32^\circ$};
+\node[font=\large] at (245,258) {25 cm};
+\node[align=center,font=\small] at (517,76) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.18339cm,y=1.27cm]
+\draw[black!40, line width=0.5pt, xstep=2, ystep=0.2] (0,0) grid (50,7);
+\draw (0,7)--(0,0)--(50,0);
+\foreach \y in {0,...,7} {\draw (0,\y)--(-0.55,\y); \pgfmathtruncatemacro\v{20+\y}\node[anchor=east] at (-1.1,\y) {\v};}
+\foreach \x in {0,10,...,50} {\draw (\x,0)--(\x,-0.08); \pgfmathtruncatemacro\v{130+\x}\node at (\x,-0.33) {\v};}
+\foreach \h/\f in {140/22,142/21.5,150/22,151/22.5,152/23,152/24,160/24,168/25}
+  \node[diamond,fill,inner sep=0pt,minimum size=0.21cm] at (\h-130,\f-20) {};
+\draw[aux, line width=0.9pt] (0,0.32)--(50,6.43);
+\node at (21.95,-0.9) {Height, $h$ (cm)};
+\node[rotate=90] at (-8.7,3.5) {Foot length, $f$ (cm)};
+\end{tikzpicture}
+\end{document}

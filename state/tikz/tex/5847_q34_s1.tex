@@ -1,35 +1,33 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large,
-  act/.style={postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{>}}}},
-  bx/.style={draw, minimum width=0.52cm, minimum height=0.42cm, inner sep=0pt, font=\normalsize}]
-  \coordinate (S) at (148,268); \coordinate (T) at (312,122); \coordinate (Bm) at (300,377);
-  \coordinate (M) at (502,260); \coordinate (E) at (770,252);
-  \draw[act] (S) -- (T);
-  \draw[act] (S) -- (M);
-  \draw[act] (S) -- (Bm);
-  \draw[act] (T) -- (M);
-  \draw[act] (T) -- (E);
-  \draw[act] (Bm) -- (M);
-  \draw[act] (M) -- (E);
-  \foreach \p in {S,T,Bm,M,E} \fill (\p) circle (4.5);
-  \node[anchor=east] at (134,270) {Start};
-  \node[anchor=west] at (788,250) {End};
-  % activity labels
-  \node at (188,190) {$A,7$};
-  \node[anchor=west] at (440,203) {$B,10$};
-  \node at (360,232) {$C,14$};
-  \node at (205,352) {$D,6$};
-  \node at (422,348) {$E,9$};
-  \node at (622,302) {$F,5$};
-  \node at (565,160) {$G,12$};
-  % earliest (top) / latest (bottom) start times
-  \newcommand\est[4]{\node[bx] at (#1,#2-16.5) {#3}; \node[bx] at (#1,#2+16.5) {#4};}
-  \est{113}{198}{0}{0}
-  \est{313}{75}{7}{7}
-  \est{313}{445}{6}{8}
-  \est{518}{330}{17}{17}
-  \est{780}{320}{22}{22}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\coordinate (S) at (148,265); \coordinate (P) at (310,122); \coordinate (Q) at (310,377);
+\coordinate (R) at (502,262); \coordinate (E) at (770,262);
+\draw[mid=0.6] (S)--(P);
+\draw[mid=0.6] (S)--(R);
+\draw[mid=0.6] (S)--(Q);
+\draw[mid=0.6] (P)--(R);
+\draw[mid=0.6] (P)--(E);
+\draw[mid=0.6] (Q)--(R);
+\draw[mid=0.6] (R)--(E);
+\foreach \p in {S,P,Q,R,E} \node[pt] at (\p) {};
+\newcommand\bx[4]{\draw (#1-21,#2) rectangle (#1+21,#2+64); \draw (#1-21,#2+32)--(#1+21,#2+32);
+  \node at (#1,#2+16) {$#3$}; \node at (#1,#2+48) {$#4$};}
+\bx{115}{163}{0}{0}
+\bx{310}{38}{7}{7}
+\bx{520}{296}{17}{17}
+\bx{310}{413}{6}{8}
+\bx{782}{292}{22}{22}
+\node[font=\large] at (72,265) {Start};
+\node[font=\large] at (822,252) {End};
+\node[font=\large] at (192,175) {$A,7$};
+\node[font=\large] at (360,232) {$C,14$};
+\node[font=\large] at (195,342) {$D,6$};
+\node[font=\large] at (505,213) {$B,10$};
+\node[font=\large] at (585,165) {$G,12$};
+\node[font=\large] at (445,348) {$E,9$};
+\node[font=\large] at (636,298) {$F,5$};
 \end{tikzpicture}
 \end{document}

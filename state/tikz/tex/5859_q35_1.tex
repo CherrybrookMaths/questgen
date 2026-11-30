@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm,font=\large]
+\coordinate (C) at (83,-203); \coordinate (B) at (493,-353); \coordinate (A) at (493,-592);
+\draw (C)--(B) (C)--(A);
+\draw[->] (A)--(493,-228);
+\node at (491,-200) {N};
+\draw[->] (493,-306) arc[start angle=90,end angle=-200,radius=47];
+\foreach \p in {A,B,C} \fill (\p) circle[radius=0.75mm];
+\node at (62,-177) {$C$}; \node at (463,-305) {$B$}; \node at (530,-597) {$A$};
+\node[rotate=-20.1] at (304,-256) {76 km};
+\node[rotate=-43.5] at (230,-390) {97 km};
+\node[anchor=west] at (500,-483) {40 km};
+\node[anchor=west] at (543,-388) {$290^\circ$};
+\end{tikzpicture}
+\end{document}

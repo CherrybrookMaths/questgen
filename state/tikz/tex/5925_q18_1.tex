@@ -1,26 +1,23 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
-  \coordinate (O) at (513,372);
-  \coordinate (A) at (898,123);
-  \coordinate (B) at (816,645);
-  \coordinate (C) at (320,590);
-  \coordinate (D) at (157,234);
-  \draw (A)--(B)--(C)--(D)--cycle;
-  \draw (O)--(A) (O)--(B) (O)--(C) (O)--(D);
-  \draw[aux,->] (O)--(513,40);
-  \foreach \p in {O,A,B,C,D}{\fill (\p) circle (3.2);}
-  \node[font=\large\bfseries] at (535,22) {N};
-  \node[anchor=west] at (910,107) {$A$ (050$^\circ$)};
-  \node[anchor=east] at (148,217) {$D$ (300$^\circ$)};
-  \node[anchor=west] at (812,676) {$B$ (140$^\circ$)};
-  \node at (298,622) {$C$};
-  \node at (510,410) {$O$};
-  \node at (362,268) {200 m};
-  \node at (735,296) {305 m};
-  \node at (482,492) {245 m};
-  \node at (707,476) {230 m};
-  \node at (577,668) {300 m};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\large}]
+\coordinate (O) at (513,371); \coordinate (A) at (898,123); \coordinate (D) at (156,234);
+\coordinate (C) at (320,590); \coordinate (B) at (815,645);
+\draw (D) -- (A) -- (B) -- (C) -- cycle;
+\draw (O) -- (A) (O) -- (B) (O) -- (C) (O) -- (D);
+\draw[aux,->] (O) -- (513,40);
+\node[font=\Large] at (535,22) {\textbf{N}};
+\foreach \p in {O,A,B,C,D} \fill (\p) circle (3.2);
+\node[anchor=west] at (908,108) {$A$ (050$^\circ$)};
+\node[anchor=east] at (150,218) {$D$ (300$^\circ$)};
+\node at (509,410) {$O$};
+\node at (300,622) {$C$};
+\node[anchor=west] at (810,676) {$B$ (140$^\circ$)};
+\node at (362,268) {200 m};
+\node at (734,296) {305 m};
+\node at (481,492) {245 m};
+\node at (712,472) {230 m};
+\node at (578,667) {300 m};
 \end{tikzpicture}
 \end{document}

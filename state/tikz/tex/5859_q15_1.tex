@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}
+\clip (95,22) rectangle (652,182);
+\fill[shade, even odd rule] (95,22) rectangle (652,182)
+  (95,102) circle[radius=80] (254,102) circle[radius=80] (413,102) circle[radius=80] (572,102) circle[radius=80];
+\end{scope}
+\draw (95,22) -- (652,22) -- (652,182) -- (95,182);
+\foreach \c in {95,254,413,572} \draw (\c,102) circle[radius=80];
+\draw[aux,<->] (705,25) -- (705,182);
+\node[font=\Large] at (778,103) {4\,cm};
+\draw[aux,->] (272,237) -- (15,237);
+\draw[aux,->] (410,237) -- (652,237);
+\node[font=\Large] at (341,235) {16\,cm};
+\end{tikzpicture}
+\end{document}

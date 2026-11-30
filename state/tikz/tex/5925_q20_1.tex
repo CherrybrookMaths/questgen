@@ -1,29 +1,29 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  % gridlines every 10 (frequency)
-  \foreach \f in {10,20,...,120}{\draw[black!15,line width=0.4pt] (108,{530-\f*3.44})--(818,{530-\f*3.44});}
-  % bars
-  \foreach \i/\f in {0/102,1/56,2/20,3/10,4/8,5/4}{
-    \pgfmathsetmacro\c{176+\i*114.6}
-    \draw[fill=black!25] ({\c-46},530) rectangle ({\c+46},{530-\f*3.44});}
-  % axes
-  \draw (108,117)--(108,530)--(818,530)--(818,117);
-  \foreach \f in {0,20,...,120}{\draw (108,{530-\f*3.44})--(101,{530-\f*3.44});
-    \node[anchor=east,font=\scriptsize] at (98,{530-\f*3.44}) {\f};}
-  \foreach \p in {0,10,...,100}{\draw (818,{530-\p*4.128})--(825,{530-\p*4.128});
-    \node[anchor=west,font=\scriptsize] at (827,{530-\p*4.128}) {\p\%};}
-  % cumulative percentage
-  \draw[line width=0.9pt] (176,{530-51*4.128}) -- (290.6,{530-79*4.128}) -- (405.2,{530-89*4.128})
-     -- (519.8,{530-94*4.128}) -- (634.4,{530-98*4.128}) -- (749,{530-100*4.128});
-  \foreach \i/\p in {0/51,1/79,2/89,3/94,4/98,5/100}{\fill ({176+\i*114.6},{530-\p*4.128}) circle (5);}
-  % labels
-  \foreach \i/\t in {0/Stock\\shortage,1/Delivery\\fee,2/Delivery\\time,3/Damaged\\item,4/Returns\\policy,5/Product\\information}{
-    \node[anchor=north,align=center,font=\scriptsize,inner sep=0pt] at ({176+\i*114.6},541) {\t};}
-  \node[font=\footnotesize\bfseries] at (463,83) {Customer complaints};
-  \node[font=\footnotesize] at (463,612) {Type of complaint};
-  \node[font=\footnotesize,rotate=90] at (37,323) {Frequency};
-  \node[font=\footnotesize,rotate=90] at (910,323) {Cumulative percentage};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\scriptsize}]
+% grid every 10 frequency units
+\foreach \k in {1,...,12} \draw[black!20,line width=0.4pt] (108,530-\k*34.4167) -- (820,530-\k*34.4167);
+% bars
+\foreach \c/\h in {176/102,290/56,405/20,520/10,634/8,749/4}
+  \draw[fill=black!25] (\c-46,530) rectangle (\c+46,530-\h*3.44167);
+% axes
+\draw (108,530) -- (108,117);
+\draw (820,530) -- (820,117);
+\draw (108,530) -- (820,530);
+\foreach \k in {0,1,...,6} {\draw (102,530-\k*68.833) -- (108,530-\k*68.833);
+  \pgfmathtruncatemacro\v{20*\k}\node[anchor=east] at (99,530-\k*68.833) {\v};}
+\foreach \k in {0,1,...,10} {\draw (820,530-\k*41.3) -- (826,530-\k*41.3);
+  \pgfmathtruncatemacro\v{10*\k}\node[anchor=west] at (828,530-\k*41.3) {\v\%};}
+% cumulative line
+\draw[line width=0.9pt] (176,530-51*4.13) -- (290,530-79*4.13) -- (405,530-89*4.13) -- (520,530-94*4.13) -- (634,530-98*4.13) -- (749,530-100*4.13);
+\foreach \c/\p in {176/51,290/79,405/89,520/94,634/98,749/100} \fill (\c,530-\p*4.13) circle (5);
+% labels
+\node[font=\small\bfseries] at (464,83) {Customer complaints};
+\node[rotate=90,font=\footnotesize] at (36,313) {Frequency};
+\node[rotate=90,font=\footnotesize] at (910,330) {Cumulative percentage};
+\node[font=\footnotesize] at (476,612) {Type of complaint};
+\foreach \c/\a/\b in {176/Stock/shortage,290/Delivery/fee,405/Delivery/time,520/Damaged/item,634/Returns/policy,749/Product/information}
+  {\node at (\c,550) {\a}; \node at (\c,574) {\b};}
 \end{tikzpicture}
 \end{document}

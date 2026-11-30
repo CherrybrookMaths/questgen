@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}},
+  mid/.default=0.55]
+\newcommand\bx[4]{\draw ({#1-42},{#2-16}) rectangle ({#1+42},{#2+16}); \draw (#1,{#2-16})--(#1,{#2+16});
+  \node at ({#1-21},#2) {#3}; \node at ({#1+21},#2) {#4};}
+\coordinate (n1) at (121,113); \coordinate (n2) at (208,113); \coordinate (n3) at (313,113);
+\coordinate (n4) at (568,113); \coordinate (n5) at (708,113); \coordinate (fin) at (826,113);
+\coordinate (n6) at (455,291); \coordinate (n7) at (673,291);
+\draw[mid] (n1)--(n2); \draw[mid] (n2)--(n3); \draw[mid] (n3)--(n4);
+\draw[mid] (n3) .. controls (350,9) and (531,9) .. (n4);
+\draw[mid] (n4)--(n5); \draw[mid] (n5)--(fin);
+\draw[mid] (n3)--(n6); \draw[mid] (n6)--(n7); \draw[mid] (n7)--(fin);
+\foreach \p in {n1,n2,n3,n4,n5,fin,n6,n7} \fill (\p) circle (2.6);
+\node at (148,92) {$A, 20$};
+\node at (250,92) {$B, 5$};
+\node at (433,55) {$C, 180$};
+\node at (435,93) {$F, 50$};
+\node at (630,93) {$D, 10$};
+\node at (768,136) {$E, 60$};
+\node[anchor=west] at (391,195) {$G, 20$};
+\node at (566,267) {$H, 120$};
+\node[anchor=west] at (756,212) {$I, 50$};
+\node[anchor=west] at (836,113) {Finish};
+\bx{68}{113}{0}{0}
+\bx{151}{184}{20}{20}
+\bx{293}{34}{25}{25}
+\bx{565}{141}{205}{205}
+\bx{712}{86}{215}{215}
+\bx{944}{113}{275}{275}
+\bx{455}{318}{45}{105}
+\bx{673}{318}{165}{225}
+\draw[->] (189,167) to[out=80,in=-95] (207,121);
+\draw[->] (293,51) to[out=-75,in=125] (308,106);
+\end{tikzpicture}
+\end{document}

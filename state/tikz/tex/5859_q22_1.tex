@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{gridl/.style={black!35,line width=0.4pt}}
+\foreach \i in {1,...,5} \draw[gridl] ({145+120*\i},463) -- ({145+120*\i},55);
+\foreach \j in {1,...,10} \draw[gridl] (145,{463-40.8*\j}) -- (745,{463-40.8*\j});
+\draw[->] (145,463) -- (782,463);
+\draw[->] (145,463) -- (145,15);
+\foreach \i in {0,...,5} \node[anchor=north] at ({145+120*\i},470) {$\i$};
+\foreach \j/\l in {0/0,2/20,4/40,6/60,8/80,10/100} \node[anchor=east] at (128,{463-40.8*\j}) {$\l$};
+\node[rotate=90] at (35,265) {amount (\$)};
+\node at (475,543) {number of necklaces ($n$)};
+\draw[line width=0.9pt, black!45] (145,300) -- (769,{463-40.8*9.24});
+\draw[line width=0.9pt] (145,463) -- (769,{463-40.8*10.4});
+\node at (340,203) {costs};
+\node at (440,320) {income};
+\end{tikzpicture}
+\end{document}

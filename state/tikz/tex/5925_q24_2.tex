@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (312,287); \coordinate (B) at (510,58); \coordinate (C) at (762,58);
+\coordinate (D) at (512,237); \coordinate (E) at (762,237); \coordinate (F) at (476,452);
+\draw (50,258) rectangle (104,311); \node[font=\large] at (77,285) {$W$};
+\draw[mid] (115,287) -- (A);
+\draw[mid] (A) -- (B); \draw[mid] (A) -- (D); \draw[mid] (A) -- (F);
+\draw[mid] (B) -- (C); \draw[mid] (C) -- (950,58);
+\draw[mid] (D) -- (B); \draw[mid] (D) -- (E); \draw[mid] (E) -- (C); \draw[mid] (F) -- (E);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle[radius=3.5];
+\foreach \cx/\cy in {572/150,826/159,605/273,349/411,641/397} \draw ({\cx-46},{\cy-27}) rectangle ({\cx+46},{\cy+27});
+\node[font=\large] at (300,256) {$A$}; \node[font=\large] at (504,29) {$B$};
+\node[font=\large] at (762,31) {$C$}; \node[font=\large] at (486,222) {$D$};
+\node[font=\large] at (780,258) {$E$}; \node[font=\large] at (476,479) {$F$};
+\node[font=\large] at (205,324) {400}; \node[font=\large] at (372,145) {190};
+\node[font=\large] at (423,300) {110}; \node[font=\large] at (638,20) {220};
+\node[font=\large] at (858,98) {400};
+\path (0,0) (960,500);
+\end{tikzpicture}
+\end{document}

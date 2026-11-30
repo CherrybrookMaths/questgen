@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (150,103)--(797,103);
+\foreach \x in {150,365,580,797} \draw (\x,94)--(\x,112);
+\node at (257,76) {2 m};
+\node at (472,76) {2 m};
+\node at (688,76) {2 m};
+\draw (150,195)--(150,148)--(797,148)--(797,195);
+\draw[aux] (365,148)--(365,358);
+\draw[aux] (580,148)--(580,452);
+\draw plot[smooth,tension=0.6] coordinates {(150,195)(158,222)(180,258)(212,288)(245,314)(300,332)(365,358)(420,390)(475,410)(525,425)(555,443)(580,452)(625,450)(680,410)(735,378)(764,345)(768,285)(776,252)(792,230)(797,195)};
+\node[anchor=east] at (141,178) {0.5 m};
+\node[anchor=west] at (806,178) {0.5 m};
+\node[anchor=west] at (372,257) {3.9 m};
+\node[anchor=west] at (587,312) {5.5 m};
+\node at (1095,38) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

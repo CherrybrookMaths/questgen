@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\struck}[1]{\ooalign{$#1$\cr\hidewidth$/$\hidewidth\cr}}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={decoration={markings, mark=at position 0.54 with {\arrow{Latex[length=2mm,width=1.3mm]}}}, postaction={decorate}}]
+\coordinate (S) at (87,251); \coordinate (A) at (335,60); \coordinate (B) at (718,58); \coordinate (C) at (551,298);
+\coordinate (D) at (378,458); \coordinate (E) at (718,413); \coordinate (T) at (1020,218);
+\draw[mid] (S)--(A); \draw[mid] (A)--(B); \draw[mid] (B)--(T); \draw[mid] (S)--(C); \draw[mid] (C)--(T);
+\draw[mid] (S)--(D); \draw[mid] (D)--(E); \draw[mid] (E)--(C); \draw[mid] (E)--(T);
+\foreach \p in {S,A,B,C,D,E,T} \fill (\p) circle (11);
+\node at (40,248) {$S$}; \node at (333,25) {$A$}; \node at (717,22) {$B$}; \node at (550,264) {$C$};
+\node at (383,421) {$D$}; \node at (730,453) {$E$}; \node at (1062,220) {$T$};
+% capacities (struck through) and remaining capacities after the flow
+\node at (200,118) {\struck{8}}; \node at (200,72) {3};
+\node at (487,28) {\struck{7}}; \node at (514,10) {2};
+\node at (905,121) {\struck{5}}; \node at (942,140) {0};
+\node at (330,234) {\struck{7}}; \node at (352,193) {1};
+\node at (818,218) {\struck{6}}; \node at (853,203) {0};
+\node at (237,406) {\struck{2}}; \node at (233,454) {0};
+\node at (540,474) {\struck{3}}; \node at (537,515) {1};
+\node at (685,352) {3};
+\node at (889,349) {\struck{5}}; \node at (909,382) {3};
+% Cut 1
+\draw[aux] plot[smooth] coordinates {(650,18) (633,110) (620,200) (606,330) (609,400) (622,450)};
+\node at (625,513) {Cut 1};
+% minimum cut
+\draw[aux] plot[smooth] coordinates {(318,442) (360,402) (420,372) (540,326) (625,285) (720,200) (800,108) (862,48)};
+\node[anchor=west] at (872,40) {Minimum cut};
+\end{tikzpicture}
+\end{document}

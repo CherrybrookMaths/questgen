@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (112,17)--(560,17); \draw (112,208)--(560,208);
+\draw (112,17) arc[start angle=-90,end angle=-270,x radius=96,y radius=-95.5];
+\draw (560,17) arc[start angle=-90,end angle=90,x radius=96,y radius=-95.5];
+\foreach \cx in {112,560}{
+  \draw[aux] (\cx,17) arc[start angle=-90,end angle=-270,x radius=20,y radius=-95.5];
+  \draw (\cx,17) arc[start angle=-90,end angle=90,x radius=20,y radius=-95.5];
+}
+\draw[aux,<->] (280,19)--(280,206);
+\node at (322,105) {$x$ m};
+\draw[aux,<->] (114,230)--(558,230);
+\node at (336,265) {12 m};
+\node[anchor=north west,align=left,inner sep=0pt,font=\small] at (720,72) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

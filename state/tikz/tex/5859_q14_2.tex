@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{11}{13}\selectfont}]
+  \def\ox{128}\def\oy{408}\def\sx{18.88}\def\sy{1.424}
+  \foreach \v in {5,10,...,25} \draw[black!40] ({\ox+\sx*\v},\oy) -- ({\ox+\sx*\v},{\oy-\sy*250});
+  \foreach \v in {50,100,...,250} \draw[black!40] (\ox,{\oy-\sy*\v}) -- ({\ox+\sx*25},{\oy-\sy*\v});
+  \draw[->] (\ox,\oy) -- (\ox,18);
+  \draw[->] (\ox,\oy) -- (627,\oy);
+  \foreach \v in {0,50,...,250} \node[anchor=east] at ({\ox-4},{\oy-\sy*\v}) {$\v$};
+  \foreach \v in {0,5,...,25} \node[anchor=north] at ({\ox+\sx*\v},{\oy+4}) {$\v$};
+  \node[rotate=90] at (50,232) {Number of high-rises};
+  \node at (365,460) {Distance from city centre (km)};
+  \node at (505,80) {$y=-5x+160$};
+  \draw (\ox,{\oy-\sy*160}) -- ({\ox+\sx*25},{\oy-\sy*35});
+  \foreach \a/\b in {0/160,4.3/157,5.6/167,7/149,7.8/109,8.5/92,6.3/74,6.5/65,5.6/22,8.2/51,10/109,11/127,11.4/135,12.4/127,11.5/77,11.8/69,14.4/61,14.7/64,14.7/100,16.4/14,17.4/90,17.7/43,19/57,19.4/54,19.6/27,19.9/112,25/36}
+    \fill ({\ox+\sx*\a},{\oy-\sy*\b}) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{document}

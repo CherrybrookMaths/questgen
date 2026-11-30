@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\def\m{575}\def\s{72}\def\h{238}
+\draw[->] (225,258)--(1000,258);
+\node at (1018,260) {$z$};
+\draw[line width=0.9pt,domain=-4:4,smooth,samples=90] plot ({\m+\s*\x},{258-\h*exp(-\x*\x/2)});
+\foreach \z in {0.524,1.04}{
+  \draw ({\m+\s*\z},258)--({\m+\s*\z},{258-\h*exp(-\z*\z/2)});}
+\draw (\m,258)--(\m,{258-\h});
+\foreach \z/\l in {-3/-3,-2/-2,-1/-1,0/0,1/1,2/2,3/3}{
+  \draw ({\m+\s*\z},258)--({\m+\s*\z},266);
+  \node at ({\m+\s*\z},292) {$\l$};}
+\node[rotate=90,font=\normalsize] at (595,180) {20\%};
+\node[rotate=90,font=\normalsize] at (632,190) {15\%};
+\node[rotate=90,font=\normalsize] at (667,215) {15\%};
+\draw (595,60)--(680,18); \node[anchor=west] at (684,16) {Commendation};
+\draw (632,112)--(695,100); \node[anchor=west] at (699,100) {Distinction};
+\draw (700,236)--(778,192); \node[anchor=west] at (782,186) {Honours};
+\draw[->] (\m,345)--(\m,314); \node at (\m,370) {Emma};
+\draw[->] ({\m+\s*1.04},345)--({\m+\s*1.04},314); \node at (700,370) {Lachlan};
+\end{tikzpicture}
+\end{document}

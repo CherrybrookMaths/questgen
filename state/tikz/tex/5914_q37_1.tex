@@ -1,12 +1,13 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\draw (92,18) -- (92,465) -- (795,465) -- (795,170);
-\draw plot[smooth, tension=0.6] coordinates {(92,18) (120,85) (150,150) (175,185) (200,195) (230,190) (265,173) (300,164) (328,170) (360,205) (400,262) (440,310) (475,337) (505,345) (535,342) (560,335) (620,306) (690,262) (745,215) (795,170)};
-\draw[aux] (328,465) -- (328,170); \draw[aux] (560,465) -- (560,335);
-\node at (45,240) {8 m}; \node at (300,302) {5 m}; \node at (532,410) {2 m}; \node at (768,302) {5 m};
-\node at (175,497) {3.6 m}; \node at (410,497) {3.6 m}; \node at (645,497) {3.6 m};
-\node[align=left, anchor=west] at (1003,320) {NOT TO\\SCALE};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\draw (92,20) -- (92,465) -- (795,465) -- (795,172);
+\draw[line width=0.9pt] plot[smooth, tension=0.7] coordinates {(92,20) (140,130) (200,193) (265,173) (305,165) (328,172) (400,258) (460,328) (500,342) (560,335) (660,282) (795,172)};
+\draw[aux] (328,172) -- (328,465); \draw[aux] (560,335) -- (560,465);
+\node at (52,238) {8 m}; \node[anchor=east] at (320,305) {5 m}; \node[anchor=east] at (552,390) {2 m};
+\node[anchor=east] at (787,305) {5 m};
+\node at (172,498) {3.6 m}; \node at (432,498) {3.6 m}; \node at (697,498) {3.6 m};
+\node[align=left, anchor=west] at (948,321) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}

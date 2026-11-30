@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (35,455)--(785,455);
+\draw (87,455)--(87,145)--(210,145)--(210,455);
+\draw (515,455)--(515,63)--(638,63)--(638,455);
+\coordinate (F) at (210,285);
+\draw[->] (F)--(513,64);
+\draw[->] (F)--(513,454);
+\draw[aux] (F)--(515,285);
+\draw (497,285)--(497,267)--(515,267);
+\draw[aux,<->] (537,65)--(537,453);
+\draw[aux,<->] (163,287)--(163,453);
+% theta at top of Grandview: bearings 180 -> 234
+\draw[domain=180:234,smooth,samples=30] plot ({515+42*sin(\x)},{63-42*cos(\x)});
+\node at ({515+64*sin(206)},{63-64*cos(206)}) {$\theta$};
+% alpha at foot of Grandview: bearings 270 -> 299
+\draw[domain=270:299,smooth,samples=30] plot ({515+62*sin(\x)},{455-62*cos(\x)});
+\node at ({515+86*sin(281)},{455-86*cos(281)}) {$\alpha$};
+\node at (585,258) {40.3}; \node at (595,292) {m};
+\node at (128,387) {$h$ m};
+\node at (190,282) {$F$};
+\node at (148,110) {Belleview};
+\node at (578,28) {Grandview};
+\node at (318,258) {$20^\circ$};
+\node at (318,311) {$17^\circ$};
+\node at (392,354) {$x$ m};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{gridl/.style={black!35,line width=0.4pt}}
+\foreach \i in {1,2,3,5} \draw[gridl] ({95+94.4*\i},378) -- ({95+94.4*\i},20);
+\draw[gridl] (472.6,378) -- (472.6,66); \draw[gridl] (472.6,34) -- (472.6,20);
+\foreach \j in {1,...,5} \draw[gridl] (95,{378-71.6*\j}) -- (567,{378-71.6*\j});
+\draw[->] (95,378) -- (590,378);
+\draw[->] (95,378) -- (95,0);
+\foreach \i/\l in {0/0,1/5,2/10,3/15,4/20,5/25} \node[font=\small,anchor=north] at ({95+94.4*\i},383) {$\l$};
+\foreach \j/\l in {0/0,1/50,2/100,3/150,4/200,5/250} \node[font=\small,anchor=east] at (86,{378-71.6*\j}) {$\l$};
+\node[font=\small,rotate=90] at (18,198) {Number of high-rises};
+\node[font=\small] at (330,438) {Distance from city centre (km)};
+\node[font=\small] at (462,50) {$y=-7.2x+200$};
+\draw (95,92) -- (567,349);
+\foreach \p in {(132,109),(178,204),(218,103),(212,277),(229,290),(237,177),(249,138),(250,244),(255,248),(261,156),(289,118),(289,237),(303,209),(309,227),(311,282),(340,141),(346,237),(358,212),(381,282),(399,282),(414,178),(420,313),(433,274),(443,227),(472,260),(474,359)}
+  \fill \p circle (1.8pt);
+\end{tikzpicture}
+\end{document}

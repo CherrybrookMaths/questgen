@@ -1,30 +1,27 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
-  % cone
-  \draw (206,97) ellipse [x radius=192, y radius=25];
-  \draw (14,97) -- (206,428) -- (398,97);
-  \draw[aux] (14,97) -- (398,97);
-  \draw[aux] (206,97) -- (206,428);
-  % 5 cm radius dimension
-  \draw (206,38) -- (206,58); \draw (398,38) -- (398,58);
-  \draw[aux,<->] (206,48) -- (398,48);
-  \node at (300,22) {5 cm};
-  % 8 cm height dimension
-  \draw (410,97) -- (434,97); \draw (410,428) -- (434,428);
-  \draw[aux,<->] (422,97) -- (422,428);
-  \node[anchor=west] at (430,257) {8 cm};
-  % cylinder
-  \draw (792,100) ellipse [x radius=143, y radius=50];
-  \draw (792,373) ellipse [x radius=143, y radius=50];
-  \draw (649,100) -- (649,373); \draw (935,100) -- (935,373);
-  \draw[aux,<->] (792,100) -- (935,100);
-  \node at (866,81) {2.5 cm};
-  % h dimension
-  \draw (952,72) -- (978,72); \draw (952,423) -- (978,423);
-  \draw[aux,<->] (965,72) -- (965,423);
-  \node at (992,250) {$h$};
-  \node[align=center] at (1157,234) {NOT TO\\SCALE};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% cone
+\draw (205,95) ellipse [x radius=193, y radius=27];
+\draw (12,95)--(205,428)--(398,95);
+\draw[aux] (12,95)--(398,95);
+\draw[aux] (205,95)--(205,428);
+\draw[aux,<->] (205,47)--(397,47);
+\draw (205,37)--(205,57); \draw (397,37)--(397,57);
+\node[font=\normalsize] at (300,20) {5 cm};
+\draw[aux,<->] (422,97)--(422,426);
+\draw (410,97)--(434,97); \draw (410,426)--(434,426);
+\node[font=\normalsize] at (465,264) {8 cm};
+% cylinder
+\draw (793,95) ellipse [x radius=143, y radius=55];
+\draw (793,375) ellipse [x radius=143, y radius=55];
+\draw (650,95)--(650,375); \draw (936,95)--(936,375);
+\draw[aux,<->] (790,100)--(934,100);
+\node[font=\normalsize] at (858,78) {2.5 cm};
+\draw[aux,<->] (965,72)--(965,425);
+\draw (953,72)--(977,72); \draw (953,425)--(977,425);
+\node[font=\normalsize] at (990,258) {$h$};
+\node[align=center,font=\small] at (1168,240) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}

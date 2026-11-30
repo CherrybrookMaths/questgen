@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\normalsize}]
+\coordinate (A) at (201,133); \coordinate (B) at (481,62); \coordinate (C) at (857,66);
+\coordinate (E) at (634,190); \coordinate (F) at (352,272); \coordinate (D) at (826,270);
+\draw (A)--(F) (F)--(B) (F)--(E) (E)--(D) (D)--(C);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (3.2);
+\node at (186,120) {$A$}; \node at (476,45) {$B$}; \node at (877,61) {$C$};
+\node at (634,220) {$E$}; \node at (342,298) {$F$}; \node at (826,298) {$D$};
+\node at (245,220) {3}; \node at (398,150) {5}; \node at (500,260) {6}; \node at (735,262) {2}; \node at (870,175) {1};
+\node[anchor=base west,font=\footnotesize] at (24,400) {Minimum length of spanning tree $= 1+2+3+5+6=17$.};
+\end{tikzpicture}
+\end{document}

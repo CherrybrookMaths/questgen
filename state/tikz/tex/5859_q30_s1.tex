@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\newcommand{\bx}[4]{\draw (#1,#2) rectangle ++(96,48); \draw (#1+48,#2) -- ++(0,48);
+  \node[font=\large] at (#1+24,#2+24) {#3}; \node[font=\large] at (#1+72,#2+24) {#4};}
+\coordinate (S) at (90,225); \coordinate (N1) at (257,95); \coordinate (N2) at (690,76);
+\coordinate (N3) at (587,222); \coordinate (N4) at (257,370); \coordinate (N5) at (507,368);
+\coordinate (N6) at (917,174); \coordinate (Fi) at (1107,175);
+\draw[mid=0.56] (S)--(N1); \draw[mid=0.49] (N1)--(N2); \draw[mid=0.49] (N2)--(N6);
+\draw[mid=0.53] (S)--(N3); \draw[mid=0.49] (N3)--(N6); \draw[mid=0.56] (N6)--(Fi);
+\draw[mid=0.54] (S)--(N4); \draw[mid=0.55] (N4)--(N5); \draw[mid=0.53] (N5)--(N3);
+\draw[mid=0.51] (N5)--(N6);
+\foreach \p in {S,N1,N2,N3,N4,N5,N6,Fi} \fill (\p) circle[radius=1.2mm];
+\bx{8}{150}{0}{0} \bx{207}{30}{3}{3} \bx{643}{10}{9}{9} \bx{540}{157}{8}{9}
+\bx{883}{107}{11}{11} \bx{1066}{107}{18}{18} \bx{207}{390}{4}{5} \bx{459}{388}{6}{7}
+\node at (146,131) {$A$, 3}; \node at (462,55) {$D$, 6}; \node at (797,90) {$H$, 2};
+\node at (338,190) {$B$, 5}; \node at (725,170) {$E$, 2}; \node at (1015,142) {$J$, 7};
+\node at (148,328) {$C$, 4}; \node at (382,407) {$G$, 2}; \node at (494,296) {$F$, 2};
+\node at (707,314) {$I$, 4};
+\node at (40,225) {start}; \node[anchor=west] at (1132,175) {finish};
+\end{tikzpicture}
+\end{document}

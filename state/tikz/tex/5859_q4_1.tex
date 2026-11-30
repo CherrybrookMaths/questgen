@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (38,418) -- (557,418);
+\foreach \x/\n/\l in {106/8/20,202/7/21,298/4/22,394/6/23,490/5/24}{
+  \draw (\x,418) -- (\x,445);
+  \node[font=\LARGE,anchor=base] at (\x,497) {\l};
+  \foreach \k in {1,...,\n} \fill[black!50] (\x,{385-48.5*(\k-1)}) circle (8);
+}
+\end{tikzpicture}
+\end{document}

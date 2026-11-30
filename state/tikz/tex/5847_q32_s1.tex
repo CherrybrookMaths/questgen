@@ -1,30 +1,28 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
-  \coordinate (X) at (206,305); \coordinate (A) at (206,98);
-  \coordinate (C) at (47,372); \coordinate (B) at (392,452);
-  \draw (206,38) -- (X);
-  \draw (X) -- ($(X)!1.25!(C)$);
-  \draw (X) -- ($(X)!1.2!(B)$);
-  \draw (A) -- (C) -- (B) -- cycle;
-  % solution: true-north line from X, 32 degrees clockwise from XA
-  \draw[->] (X) -- ++(-58:200);
-  \draw ($(X)+(-90:40)$) arc[start angle=-90, end angle=-58, radius=40];
-  \node[rotate=58] at (234,232) {$32^\circ$};
-  \node at (215,20) {$328^\circ$};
-  \node at (462,506) {$110^\circ$};
-  \node at (187,88) {$A$};
-  \node at (237,300) {$X$};
-  \node at (46,399) {$C$};
-  \node at (410,440) {$B$};
-  \node at (183,219) {25};
-  \node at (128,318) {19};
-  \node at (256,372) {28};
-  % north indicator
-  \draw (517,12) rectangle (665,157);
-  \node at (590,44) {North};
-  \draw[->] (565,145) -- (616,62);
-  \node[align=center] at (600,260) {NOT TO\\SCALE};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (205,97); \coordinate (X) at (205,303);
+\coordinate (C) at (48,370); \coordinate (B) at (390,450);
+\draw (205,36)--(X);
+\draw (5,388)--(X)--(432,487);
+\draw (C)--(A)--(B)--cycle;
+% north line from X (parallel to the North arrow, 32 deg from XA)
+\draw[->] (X)--(311.0,133.4);
+\draw (205,248) arc[start angle=90, end angle=58, radius=55];
+\node[font=\small] at (229,200) {$32^\circ$};
+\node[font=\normalsize] at (208,16) {$328^\circ$};
+\node[font=\normalsize] at (462,512) {$110^\circ$};
+\node[font=\normalsize] at (189,88) {$A$};
+\node[font=\normalsize] at (238,302) {$X$};
+\node[font=\normalsize] at (42,397) {$C$};
+\node[font=\normalsize] at (414,438) {$B$};
+\node[font=\normalsize] at (184,218) {$25$};
+\node[font=\normalsize] at (126,314) {$19$};
+\node[font=\normalsize] at (256,372) {$28$};
+\draw (518,10) rectangle (664,157);
+\draw[->] (565,145)--(617,62);
+\node[font=\normalsize] at (590,40) {North};
+\node[align=center,font=\normalsize] at (600,264) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}

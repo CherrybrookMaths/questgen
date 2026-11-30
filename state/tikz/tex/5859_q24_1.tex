@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (78,255); \coordinate (A) at (325,65); \coordinate (B) at (708,65);
+\coordinate (C) at (540,300); \coordinate (T) at (1010,225); \coordinate (D) at (368,462); \coordinate (E) at (707,420);
+\tikzset{edge/.style={decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}},postaction=decorate}}
+\draw[edge=0.5] (S) -- (A);
+\draw[edge=0.52] (A) -- (B);
+\draw[edge=0.5] (B) -- (T);
+\draw[edge=0.53] (S) -- (C);
+\draw[edge=0.52] (C) -- (T);
+\draw[edge=0.55] (E) -- (C);
+\draw[edge=0.52] (E) -- (T);
+\draw[edge=0.53] (S) -- (D);
+\draw[edge=0.5] (D) -- (E);
+\foreach \n in {S,A,B,C,T,D,E} \fill (\n) circle (3.6pt);
+\node at (30,255) {$S$}; \node at (1048,225) {$T$};
+\node at (322,30) {$A$}; \node at (706,30) {$B$}; \node at (536,266) {$C$};
+\node at (368,428) {$D$}; \node at (712,462) {$E$};
+\node at (190,128) {$8$}; \node at (478,35) {$7$}; \node at (900,128) {$5$};
+\node at (320,245) {$7$}; \node at (805,228) {$6$}; \node at (676,355) {$3$};
+\node at (880,350) {$5$}; \node at (226,410) {$2$}; \node at (527,478) {$3$};
+\draw[aux] (632,22) .. controls (612,140) and (585,330) .. (607,455);
+\node at (612,515) {Cut 1};
+\end{tikzpicture}
+\end{document}

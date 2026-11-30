@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(135,712)}]
+\begin{scope}[x=0.7658cm,y=0.13106cm,shift={(-10,-130)}]
+\foreach \i in {11,...,20} \draw[black!25] (\i,130)--(\i,190);
+\foreach \j in {135,140,...,190} \draw[black!25] (10,\j)--(20,\j);
+\draw (10,130)--(10,190); \draw (10,130)--(20,130);
+\foreach \j in {130,140,...,190} {\draw (10,\j)--(9.85,\j); \node[anchor=east,font=\small] at (9.75,\j) {\j};}
+\foreach \i in {10,12,...,20} {\draw (\i,130)--(\i,129.2); \node[font=\small] at (\i,126.5) {\i};}
+\draw[line width=0.9pt,dotted] plot[smooth] coordinates {(10,134.5)(11,139.5)(12,144.5)(13,151)(14,159)(15,165)(16,168.5)(17,170.5)(18,171.3)(19,171.8)(20,172)};
+\draw[line width=0.9pt] plot[smooth] coordinates {(10,138.5)(11,143.5)(12,149)(13,156)(14,164)(15,170)(16,173.5)(17,175.2)(18,176.1)(19,176.5)(20,176.8)};
+\draw[line width=0.9pt,aux] plot[smooth] coordinates {(10,143)(11,148.5)(12,154)(13,161.5)(14,169.5)(15,175)(16,178.3)(17,180)(18,180.8)(19,181.3)(20,181.7)};
+% reading the quartiles at age 15
+\draw (15,130)--(15,175);
+\draw[->] (15,175)--(10,175);
+\draw[->] (15,165)--(10,165);
+\fill (15,175) circle[radius=0.9mm]; \fill (15,165) circle[radius=0.9mm];
+\end{scope}\end{scope}
+\node[font=\large] at (436,37) {BOYS - HEIGHT FOR AGE};
+\node[font=\small] at (437,797) {Age (years)};
+\node[font=\small,rotate=90] at (35,402) {Height (cm)};
+\draw[line width=0.9pt,dotted] (797,403)--(865,403); \node[anchor=west,font=\small] at (873,403) {lower quartile};
+\draw[line width=0.9pt] (797,456)--(865,456); \node[anchor=west,font=\small] at (873,456) {median};
+\draw[line width=0.9pt,aux] (797,510)--(865,510); \node[anchor=west,font=\small] at (873,510) {upper quartile};
+\end{tikzpicture}
+\end{document}
