@@ -1,0 +1,81 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% kitchen floor (flat grey)
+\path[shade, even odd rule] (608,67) -- (768,67) -- (768,120) -- (900,120) -- (900,248) -- (950,248) -- (950,322) -- (608,322) -- cycle
+  (620,70) rectangle (752,90)
+  (642,153) rectangle (722,265)
+  (665,132) rectangle (700,153) (665,265) rectangle (700,286)
+  (622,165) rectangle (642,200) (622,213) rectangle (642,250)
+  (722,165) rectangle (742,200) (722,213) rectangle (742,250);
+% walls
+\begin{scope}[line width=0.9pt]
+\draw (175,325) -- (175,67) -- (950,67) -- (950,325);
+\draw (175,400) -- (175,678) -- (950,678) -- (950,400);
+\draw (387,67) -- (387,150); \draw (387,210) -- (387,320);
+\draw (175,320) -- (455,320); \draw (540,320) -- (608,320);
+\draw (608,67) -- (608,322);
+\draw (175,403) -- (300,403); \draw (413,403) -- (550,403);
+\draw (550,403) -- (550,678);
+\end{scope}
+% doors
+\draw (175,325) .. controls (195,326) and (208,330) .. (215,337) -- (175,395);
+\draw (950,325) .. controls (930,326) and (917,330) .. (910,337) -- (950,395);
+% laundry
+\draw (175,125) -- (387,125);
+\draw (333,72) rectangle (383,122); \draw (340,79) rectangle (376,115); \draw (340,79)--(376,115) (376,79)--(340,115);
+\draw (178,265) rectangle (287,318); \draw (232,265) -- (232,318);
+% bathroom
+\draw (390,70) rectangle (452,132); \draw (390,70)--(452,132) (452,70)--(390,132);
+\draw (387,133) -- (605,133);
+\draw[rounded corners=6pt] (463,78) rectangle (590,122);
+\draw (390,240) rectangle (430,318);
+\draw (575,280) ellipse [x radius=7.2pt, y radius=5.4pt];
+\draw (592,255) rectangle (605,302);
+% kitchen
+\draw (620,70) rectangle (752,90);
+\draw (768,67) -- (768,120) -- (900,120) -- (900,248) -- (950,248);
+\draw (800,78) rectangle (895,112); \draw (805,82) rectangle (843,108); \draw (805,82)--(843,108) (843,82)--(805,108);
+\foreach \y in {86,92,98,104} \draw (852,\y)--(890,\y);
+\draw (905,158) rectangle (945,208);
+\foreach \p in {(915,172),(935,172),(915,194),(935,194)} \draw \p circle (2.5pt);
+\draw (642,153) rectangle (722,265);
+\draw (665,132) rectangle (700,153) (665,265) rectangle (700,286);
+\draw (622,165) rectangle (642,200) (622,213) rectangle (642,250);
+\draw (722,165) rectangle (742,200) (722,213) rectangle (742,250);
+% bedroom
+\draw (178,440) rectangle (238,645);
+\draw (382,490) rectangle (550,640);
+\draw (500,490) -- (500,640);
+\draw (512,500) rectangle (540,558); \draw (512,572) rectangle (540,630);
+\draw (487,413) rectangle (545,466);
+% living room
+\draw (555,405) -- (765,405) -- (765,475) -- (752,475);
+\draw (555,405) -- (555,665) -- (630,665);
+\draw (568,418) rectangle (752,478);
+\draw (568,478) rectangle (630,665);
+\draw (630,418)--(630,478) (690,418)--(690,478);
+\draw (568,540)--(630,540) (568,603)--(630,603);
+\draw (752,405)--(752,418);
+\draw (908,470) rectangle (948,612);
+% dimensions
+\draw[aux,<->] (175,45) -- (387,45); \draw (175,35)--(175,55) (387,35)--(387,55);
+\draw[aux,<->] (608,45) -- (950,45); \draw (608,35)--(608,55) (950,35)--(950,55);
+\draw[aux,<->] (980,67) -- (980,322); \draw[aux,<->] (980,322) -- (980,400); \draw[aux,<->] (980,400) -- (980,678);
+\foreach \y in {67,322,400,678} \draw (970,\y)--(990,\y);
+\draw[aux,<->] (175,698) -- (550,698); \draw[aux,<->] (550,698) -- (950,698);
+\foreach \x in {175,550,950} \draw (\x,688)--(\x,708);
+\node at (280,18) {2.62 m}; \node at (780,18) {2.82 m};
+\node at (1033,195) {2.83 m}; \node at (1030,362) {1.20 m}; \node at (1033,540) {2.88 m};
+\node at (390,727) {3.61 m}; \node at (780,727) {5.44 m};
+% room labels
+\node at (283,186) {Laundry}; \node at (283,236) {5.1 m$^2$};
+\node at (502,186) {Bathroom}; \node at (502,236) {4.2 m$^2$};
+\node at (822,186) {Kitchen}; \node at (822,236) {14.8 m$^2$};
+\node at (565,362) {Hallway}; \node at (85,362) {Front door};
+\node at (310,522) {Bedroom}; \node at (310,572) {9.7 m$^2$};
+\node at (750,524) {Living room}; \node at (750,574) {21.6 m$^2$};
+\node[align=center] at (1183,365) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

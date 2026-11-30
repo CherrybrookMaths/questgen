@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (5,573) -- (895,573);
+\draw[->] (270,637) -- (270,62);
+\node at (918,577) {$x$};
+\node at (266,20) {$y$};
+\draw[line width=0.9pt,<->,domain=-1.19:4.8,smooth,samples=90] plot ({270+82*\x},{573-212*exp(-\x*ln(2))});
+\fill (188,149) circle (6);
+\fill (270,361) circle (6);
+\fill (352,467) circle (6);
+\node[anchor=east] at (176,158) {$(-1,\ 8)$};
+\node[anchor=east] at (257,374) {$(0,4)$};
+\node[anchor=west] at (368,447) {$(1,2)$};
+\end{tikzpicture}
+\end{document}

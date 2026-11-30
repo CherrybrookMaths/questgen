@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\tf{\fontsize{8}{9}\selectfont}
+  \foreach \k in {1,...,6} {
+    \draw[black!20, line width=0.4pt] ({40+126*\k},43) -- ({40+126*\k},813);
+    \draw[black!20, line width=0.4pt] (40,{813-125.67*\k}) -- (813,{813-125.67*\k});
+    \node[font=\tf] at ({40+126*\k},836) {\k};
+    \node[font=\tf] at (20,{813-125.67*\k}) {\k};}
+  \node[font=\tf] at (20,836) {0};
+  \draw[->] (40,850) -- (40,30);
+  \draw[->] (40,813) -- (830,813);
+  \node[font=\large] at (42,12) {$y$};
+  \node[font=\large] at (845,813) {$x$};
+  \draw[line width=0.9pt] (40,561) -- (713,58);
+  \foreach \x/\y in {40/561, 170/491, 293/436, 420/256, 545/148, 553/225, 671/58} \fill (\x,\y) circle (6.5);
+\end{tikzpicture}
+\end{document}

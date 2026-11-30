@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (512,195); \coordinate (P) at (667,77); \coordinate (Q) at (903,75);
+\coordinate (T) at (1099,152); \coordinate (M) at (745,272); \coordinate (N) at (980,271);
+\coordinate (L) at (667,390);
+\draw[mid=0.55] (S)--(P);
+\draw[mid=0.5] (S)--(M);
+\draw[mid=0.6] (S)--(L);
+\draw[mid=0.58] (L)--(M);
+\draw[mid=0.55] (P)--(Q);
+\draw[mid=0.62] (P)--(M);
+\draw[mid=0.53] (P)--(N);
+\draw[mid=0.6] (M)--(N);
+\draw[mid=0.58] (N)--(Q);
+\draw[mid=0.5] (Q)--(T);
+\draw[mid=0.52] (N)--(T);
+\foreach \p in {S,P,Q,T,M,N,L} \fill (\p) circle (1.4pt);
+\node[anchor=east] at (S) {source};
+\node[anchor=west] at (T) {sink};
+\node at (785,50) {5};
+\node at (568,110) {18};
+\node at (627,205) {9};
+\node at (570,315) {7};
+\node at (735,345) {6};
+\node at (690,190) {7};
+\node at (830,148) {18};
+\node at (872,300) {15};
+\node at (968,163) {15};
+\node at (998,90) {22};
+\node at (1052,235) {11};
+\draw[aux] plot[smooth] coordinates {(862,32) (868,85) (900,114) (955,127) (1030,168) (1088,216) (1112,250)};
+\end{tikzpicture}
+\end{document}

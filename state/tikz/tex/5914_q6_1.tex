@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (L) at (32,224); \coordinate (T) at (178,34); \coordinate (R) at (412,224);
+  \draw (L) -- (T) -- (R) -- cycle;
+  \draw (L) ++(-52.5:70) arc[start angle=-52.5, end angle=0, radius=70];
+  \draw (R) ++(180:72) arc[start angle=180, end angle=219.1, radius=72];
+  \node[font=\large] at (80,103) {12};
+  \node[font=\large] at (302,95) {$x$};
+  \node[font=\large, anchor=west] at (96,182) {$53^\circ$};
+  \node[font=\large, anchor=east] at (334,192) {$39^\circ$};
+\end{tikzpicture}
+\end{document}

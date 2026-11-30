@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\u{38.6}
+  \foreach \i in {0,...,20} {
+    \draw[black!35, line width=0.4pt] ({36+\i*\u},22) -- ({36+\i*\u},128);
+    \draw ({36+\i*\u},128) -- ({36+\i*\u},143);
+  }
+  \draw[black!35, line width=0.4pt] (36,22) -- (808,22);
+  \foreach \i in {0,2,...,20} \node[font=\small] at ({36+\i*\u},171) {$\i$};
+  \draw (36,128) -- (808,128);
+  \begin{scope}[line width=0.9pt]
+    \draw ({36+12*\u},35) rectangle ({36+17*\u},118);
+    \draw ({36+16*\u},35) -- ({36+16*\u},118);
+    \draw ({36+7*\u},76) -- ({36+12*\u},76);
+    \draw ({36+17*\u},76) -- ({36+18*\u},76);
+    \draw ({36+7*\u},57) -- ({36+7*\u},96);
+    \draw ({36+18*\u},57) -- ({36+18*\u},96);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

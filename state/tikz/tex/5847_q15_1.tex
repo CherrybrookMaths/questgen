@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.5]
+\coordinate (S) at (110,253); \coordinate (U) at (268,70); \coordinate (T) at (525,47);
+\coordinate (K) at (834,103); \coordinate (M) at (563,259); \coordinate (L) at (272,447); \coordinate (B) at (611,510);
+\draw[mid] (S)--(U); \draw[mid] (S)--(L); \draw[mid] (U)--(T); \draw[mid] (T)--(K);
+\draw[mid] (M)--(U); \draw[mid] (M)--(K); \draw[mid=0.45] (L)--(M); \draw[mid] (L)--(B); \draw[mid=0.4] (B)--(K);
+\foreach \p in {S,U,T,K,M,L,B} \fill (\p) circle (5.5);
+\draw[aux] (481,2) .. controls (470,120) and (479,240) .. (479,310) .. controls (481,400) and (560,408) .. (610,396) .. controls (660,384) and (710,370) .. (752,381);
+\node at (380,22) {$11$};
+\node at (437,136) {$14$};
+\node at (400,338) {$x$};
+\node at (740,346) {$10$};
+\node[anchor=east,font=\small] at (100,262) {Source};
+\node[font=\small] at (797,72) {Sink};
+\node[font=\small,align=center] at (785,505) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+  \draw[->] (131,601) -- (131,40);
+  \draw[->] (131,601) -- (802,601);
+  \foreach \v in {100,200,300,400,500}{
+    \draw (121,{601-1.0285*\v}) -- (141,{601-1.0285*\v});
+    \node[anchor=east] at (100,{601-1.0285*\v}) {\v};}
+  \foreach \v in {10,20,30,40,50}{
+    \draw ({131+12.16*\v},591) -- ({131+12.16*\v},611);
+    \node at ({131+12.16*\v},638) {\v};}
+  \node at (122,617) {0};
+  \node at (831,604) {$x$};
+  \node at (132,19) {$y$};
+  \draw[line width=0.9pt] (131,601) -- ({131+12.16*50},{601-1.0285*500});
+  \draw[line width=0.9pt] (131,{601-1.0285*240}) -- ({131+12.16*50},{601-1.0285*340});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+% level 1 boxes
+\draw (540,100) rectangle (650,170); \node at (595,135) {red};
+\draw (540,425) rectangle (650,495); \node at (595,460) {not red};
+% level 2 boxes
+\draw (895,21) rectangle (1018,93); \node at (956.5,57) {red};
+\draw (895,177) rectangle (1018,249); \node at (956.5,213) {not red};
+\draw[shade] (895,346) rectangle (1018,418); \node at (956.5,382) {\halo{red}};
+\draw[shade] (895,502) rectangle (1018,574); \node at (956.5,538) {\halo{not red}};
+% branches
+\draw (345,297.5)--(540,135); \draw (345,297.5)--(540,460);
+\draw (650,135)--(895,57); \draw (650,135)--(895,213);
+\draw (650,460)--(895,382); \draw (650,460)--(895,538);
+% answer spaces with probabilities
+\fill[shade] (348,138) rectangle (416,214); \node at (382,176) {\halo{$\dfrac{8}{17}$}};
+\fill[shade] (348,382) rectangle (416,458); \node at (382,420) {\halo{$\dfrac{9}{17}$}};
+\fill[shade] (697,12) rectangle (765,88); \node at (731,50) {\halo{$\dfrac{7}{16}$}};
+\fill[shade] (697,182) rectangle (765,258); \node at (731,220) {\halo{$\dfrac{9}{16}$}};
+\fill[shade] (697,337) rectangle (765,413); \node at (731,375) {\halo{$\dfrac{8}{16}$}};
+\fill[shade] (697,507) rectangle (765,583); \node at (731,545) {\halo{$\dfrac{8}{16}$}};
+\end{tikzpicture}
+\end{document}

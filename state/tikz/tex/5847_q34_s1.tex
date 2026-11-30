@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large,
+  act/.style={postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{>}}}},
+  bx/.style={draw, minimum width=0.52cm, minimum height=0.42cm, inner sep=0pt, font=\normalsize}]
+  \coordinate (S) at (148,268); \coordinate (T) at (312,122); \coordinate (Bm) at (300,377);
+  \coordinate (M) at (502,260); \coordinate (E) at (770,252);
+  \draw[act] (S) -- (T);
+  \draw[act] (S) -- (M);
+  \draw[act] (S) -- (Bm);
+  \draw[act] (T) -- (M);
+  \draw[act] (T) -- (E);
+  \draw[act] (Bm) -- (M);
+  \draw[act] (M) -- (E);
+  \foreach \p in {S,T,Bm,M,E} \fill (\p) circle (4.5);
+  \node[anchor=east] at (134,270) {Start};
+  \node[anchor=west] at (788,250) {End};
+  % activity labels
+  \node at (188,190) {$A,7$};
+  \node[anchor=west] at (440,203) {$B,10$};
+  \node at (360,232) {$C,14$};
+  \node at (205,352) {$D,6$};
+  \node at (422,348) {$E,9$};
+  \node at (622,302) {$F,5$};
+  \node at (565,160) {$G,12$};
+  % earliest (top) / latest (bottom) start times
+  \newcommand\est[4]{\node[bx] at (#1,#2-16.5) {#3}; \node[bx] at (#1,#2+16.5) {#4};}
+  \est{113}{198}{0}{0}
+  \est{313}{75}{7}{7}
+  \est{313}{445}{6}{8}
+  \est{518}{330}{17}{17}
+  \est{780}{320}{22}{22}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\Large,
+  act/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{>}}}}]
+  \coordinate (S) at (195,383); \coordinate (N1) at (460,182); \coordinate (N2) at (855,182);
+  \coordinate (N3) at (718,383); \coordinate (N4) at (460,580); \coordinate (N5) at (718,580);
+  \coordinate (F) at (1118,383);
+  % answer boxes: earliest (left) and latest (right) start time
+  \newcommand\bx[4]{% x0, y0, x1, y1
+    \fill[black!18] (#1,#2) rectangle ({(#1+#3)/2},#4);
+    \fill[black!9] ({(#1+#3)/2},#2) rectangle (#3,#4);
+    \draw (#1,#2) rectangle (#3,#4); \draw ({(#1+#3)/2},#2) -- ({(#1+#3)/2},#4);}
+  \bx{328}{12}{525}{108}
+  \bx{777}{12}{972}{108}
+  \bx{525}{222}{720}{330}
+  \bx{17}{426}{200}{536}
+  \bx{1098}{426}{1280}{536}
+  \bx{322}{622}{505}{730}
+  \bx{675}{622}{855}{730}
+  % pointers from boxes to junctions
+  \draw[->, black!70] (447,138) -- (458,172);
+  \draw[->, black!70] (842,138) -- (853,172);
+  \draw[->, black!70] (706,343) -- (716,373);
+  \draw[->, black!70] (150,410) -- (185,390);
+  \draw[->, black!70] (1162,415) -- (1128,391);
+  \draw[->, black!70] (418,607) -- (450,588);
+  \draw[->, black!70] (762,607) -- (729,588);
+  % activities
+  \draw[act=0.5] (S) -- (N1);
+  \draw[act=0.42] (N1) -- (N2);
+  \draw[act=0.53] (S) -- (N3);
+  \draw[act=0.6] (N3) -- (N2);
+  \draw[act=0.43] (N2) -- (F);
+  \draw[act=0.43] (N3) -- (F);
+  \draw[act=0.55] (S) -- (N4);
+  \draw[act=0.47] (N4) -- (N3);
+  \draw[act=0.45] (N4) -- (N5);
+  \draw[act=0.52] (N5) -- (N3);
+  \foreach \p in {S,N1,N2,N3,N4,N5,F} \fill (\p) circle (5);
+  \node at (296,246) {$A,5$};
+  \node at (640,146) {$F,15$};
+  \node at (478,343) {$B,7$};
+  \node at (755,262) {$G,4$};
+  \node at (1006,268) {$J,9$};
+  \node at (893,442) {$J,9$};
+  \node at (370,462) {$C,4$};
+  \node at (525,468) {$D,2$};
+  \node at (762,470) {$H,8$};
+  \node at (575,617) {$E,3$};
+  \node[anchor=east] at (186,378) {start};
+  \node[anchor=west] at (1126,383) {finish};
+\end{tikzpicture}
+\end{document}

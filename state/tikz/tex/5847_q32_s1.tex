@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (X) at (206,305); \coordinate (A) at (206,98);
+  \coordinate (C) at (47,372); \coordinate (B) at (392,452);
+  \draw (206,38) -- (X);
+  \draw (X) -- ($(X)!1.25!(C)$);
+  \draw (X) -- ($(X)!1.2!(B)$);
+  \draw (A) -- (C) -- (B) -- cycle;
+  % solution: true-north line from X, 32 degrees clockwise from XA
+  \draw[->] (X) -- ++(-58:200);
+  \draw ($(X)+(-90:40)$) arc[start angle=-90, end angle=-58, radius=40];
+  \node[rotate=58] at (234,232) {$32^\circ$};
+  \node at (215,20) {$328^\circ$};
+  \node at (462,506) {$110^\circ$};
+  \node at (187,88) {$A$};
+  \node at (237,300) {$X$};
+  \node at (46,399) {$C$};
+  \node at (410,440) {$B$};
+  \node at (183,219) {25};
+  \node at (128,318) {19};
+  \node at (256,372) {28};
+  % north indicator
+  \draw (517,12) rectangle (665,157);
+  \node at (590,44) {North};
+  \draw[->] (565,145) -- (616,62);
+  \node[align=center] at (600,260) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

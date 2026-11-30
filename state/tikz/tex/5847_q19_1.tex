@@ -1,0 +1,67 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\fill[shade] (568,62) rectangle (882,295);
+% outer and inner walls
+\draw (172,295)--(172,62)--(882,62)--(882,295);
+\draw (172,365)--(172,618)--(882,618)--(882,362);
+\draw (172,293)--(368,293);
+\draw (368,62)--(368,165); \draw (368,218)--(368,293);
+\draw (510,293)--(568,293); \draw (568,62)--(568,296);
+\draw (172,368)--(288,368); \draw (390,368)--(515,368)--(515,618);
+% front and back doors
+\draw (172,297) .. controls (186,308) .. (194,326); \draw (194,338) .. controls (186,352) .. (172,363);
+\draw (882,297) .. controls (866,308) .. (858,326); \draw (858,338) .. controls (866,352) .. (882,363);
+% laundry
+\draw (172,112)--(368,112);
+\draw (318,68) rectangle (362,108); \draw (318,68)--(362,108) (362,68)--(318,108);
+\draw (172,240) rectangle (275,293); \draw (223,240)--(223,293);
+% bathroom
+\draw (373,68) rectangle (430,118); \draw (373,68)--(430,118) (430,68)--(373,118);
+\draw (437,66) rectangle (562,118); \draw[rounded corners=14] (445,73) rectangle (554,111);
+\draw (372,218)--(400,218)--(400,293);
+\draw (540,256) circle (14); \draw (556,234) rectangle (564,278);
+% kitchen
+\draw (578,62) rectangle (705,80);
+\draw (712,62)--(712,108)--(830,108)--(830,225)--(882,225);
+\draw (742,68) rectangle (780,103); \draw (742,68)--(780,103) (780,68)--(742,103);
+\draw (783,68) rectangle (828,103);
+\foreach \yy in {76,84,92} \draw (790,\yy)--(822,\yy);
+\draw (840,140) rectangle (876,190);
+\foreach \xx/\yy in {850/154,866/154,850/176,866/176} \draw (\xx,\yy) circle (5);
+\draw (602,140) rectangle (672,236);
+\draw (620,120) rectangle (652,140); \draw (620,236) rectangle (652,256);
+\draw (582,150) rectangle (602,183); \draw (582,193) rectangle (602,226);
+\draw (672,150) rectangle (692,183); \draw (672,193) rectangle (692,226);
+% bedroom
+\draw (178,400) rectangle (232,592);
+\draw (458,378) rectangle (492,425);
+\draw (362,445) rectangle (510,590);
+\draw (482,456) rectangle (505,515); \draw (482,524) rectangle (505,582);
+% living room
+\draw (522,370)--(710,370)--(710,408)--(556,408)--(556,605)--(522,605)--cycle;
+\draw (532,380)--(698,380)--(698,408); \draw (532,380)--(532,605);
+\draw (588,380)--(588,408) (642,380)--(642,408);
+\draw (532,435)--(556,435) (532,492)--(556,492) (532,550)--(556,550);
+\draw (840,430) rectangle (875,555);
+% room labels
+\node at (270,170) {Laundry}; \node at (270,213) {5.1 m$^2$};
+\node at (470,170) {Bathroom}; \node at (470,213) {4.2 m$^2$};
+\node at (750,168) {\halo{Kitchen}}; \node at (755,210) {\halo{14.8 m$^2$}};
+\node at (540,330) {Hallway};
+\node at (88,328) {Front door};
+\node at (297,475) {Bedroom}; \node at (297,518) {9.7 m$^2$};
+\node at (683,478) {Living room}; \node at (683,520) {21.6 m$^2$};
+\node[align=center] at (1132,309) {NOT TO\\SCALE};
+% dimensions
+\draw[aux,<->] (172,42)--(368,42); \draw (172,34)--(172,50) (368,34)--(368,50);
+\draw[aux,<->] (568,42)--(882,42); \draw (568,34)--(568,50) (882,34)--(882,50);
+\draw[aux,<->] (905,62)--(905,293); \draw[aux,<->] (905,293)--(905,363); \draw[aux,<->] (905,363)--(905,618);
+\foreach \yy in {62,293,363,618} \draw (897,\yy)--(913,\yy);
+\draw[aux,<->] (518,635)--(882,635); \draw (518,627)--(518,643) (882,627)--(882,643);
+\node at (270,15) {2.62 m}; \node at (725,15) {2.82 m};
+\node[anchor=west] at (912,178) {2.83 m}; \node[anchor=west] at (912,328) {1.20 m}; \node[anchor=west] at (912,495) {2.88 m};
+\node at (700,665) {5.44 m};
+\end{tikzpicture}
+\end{document}

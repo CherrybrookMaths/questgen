@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path[shade dots, stipple color=black!30] (15,95) -- (597,95) -- (597,238) .. controls (400,238) and (350,232) .. (305,215) .. controls (250,195) and (200,190) .. (15,190) -- cycle;
+\path[shade hatch reverse] (597,95) -- (745,20) -- (745,167) -- (597,238) -- cycle;
+\draw (15,95) -- (160,20) -- (745,20) -- (597,95);
+\draw (15,95) -- (597,95);
+\draw (15,95) -- (15,190) .. controls (200,190) and (250,195) .. (305,215) .. controls (350,232) and (400,238) .. (597,238) -- (597,95);
+\draw (305,95) -- (305,215);
+\draw[aux] (745,20) -- (745,167) -- (597,238);
+\draw[aux,line width=0.4pt] (15,190) -- (15,296) (305,215) -- (305,296) (597,238) -- (597,296);
+\draw[<->] (15,289) -- (305,289);
+\draw[<->] (305,289) -- (597,289);
+\node[font=\small] at (158,272) {$25$ m};
+\node[font=\small] at (450,272) {$25$ m};
+\node[rotate=27.3,font=\small] at (74,42) {$25$ m};
+\node[font=\small] at (62,136) {\halo{$0.9$ m}};
+\node[font=\small] at (345,150) {\halo{$1.5$ m}};
+\node[font=\small] at (641,166) {\halo{$2.5$ m}};
+\end{tikzpicture}
+\end{document}

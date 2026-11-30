@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{128+2.222*#1}
+\def\Y#1{475-0.1640*#1}
+\draw[->] (128,475) -- (617,475) node[right] {$t$};
+\draw[->] (128,475) -- (128,45) node[above=-1pt] {$V$};
+\foreach \i in {10,20,...,210} \draw ({\X{\i}},471) -- ({\X{\i}},479);
+\foreach \j in {100,200,...,2500} \draw (124,{\Y{\j}}) -- (132,{\Y{\j}});
+\foreach \i in {50,100,150,200} \node[below,font=\small] at ({\X{\i}},481) {$\i$};
+\foreach \j/\l in {500/500,1000/1\,000,1500/1\,500,2000/2\,000,2500/2\,500} \node[left,font=\small] at (120,{\Y{\j}}) {$\l$};
+\draw[line width=0.9pt] (128,{\Y{2000}}) -- ({\X{160}},475);
+\node[rotate=90,font=\small] at (22,300) {Volume (litres)};
+\node[font=\small] at (350,540) {Time (min)};
+\end{tikzpicture}
+\end{document}

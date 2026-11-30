@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (a) at (151,37); \coordinate (b) at (30,137); \coordinate (c) at (12,277);
+\coordinate (d) at (280,281); \coordinate (e) at (254,130); \coordinate (f) at (412,207);
+\draw (a)--(b)--(c)--(d)--(e)--(a); \draw (e)--(f)--(d);
+\foreach \p in {a,b,c,d,e,f} \fill (\p) circle (3);
+\node[font=\large] at (151,12) {$P$};
+\node[font=\large] at (432,212) {$T$};
+\end{tikzpicture}
+\end{document}

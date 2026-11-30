@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+  \draw[->] (197,741) -- (197,58);
+  \draw[->] (197,741) -- (1013,741);
+  \foreach \i/\v in {1/100,2/200,3/300,4/400,5/500}{
+    \draw (186,{741-125.2*\i}) -- (206,{741-125.2*\i});
+    \node[anchor=east] at (160,{741-125.2*\i}) {\v};}
+  \foreach \i/\v in {1/10,2/20,3/30,4/40,5/50}{
+    \draw ({197+148.3*\i},731) -- ({197+148.3*\i},751);
+    \node at ({197+148.3*\i},786) {\v};}
+  \node at (186,760) {0};
+  \node at (1050,744) {$x$};
+  \node at (198,32) {$y$};
+\end{tikzpicture}
+\end{document}

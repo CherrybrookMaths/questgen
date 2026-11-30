@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\foreach \v in {10,20,...,70} \draw[black!40,line width=0.4pt] (137,{545-5.7875*\v}) -- (1005,{545-5.7875*\v});
+\foreach \i/\f in {0/70,1/40,2/25,3/15,4/10}
+  \draw[fill=black!25] ({137+173.6*\i},545) rectangle ({137+173.6*(\i+1)},{545-5.7875*\f});
+\draw (137,82) rectangle (1005,545);
+\foreach \v in {0,10,...,80} {
+  \draw (128,{545-5.7875*\v}) -- (137,{545-5.7875*\v});
+  \node[anchor=east] at (124,{545-5.7875*\v}) {\v};
+}
+\foreach \p in {0,10,...,100} {
+  \draw (1005,{545-4.63*\p}) -- (1014,{545-4.63*\p});
+  \node[anchor=west] at (1018,{545-4.63*\p}) {\p};
+}
+\draw[line width=0.9pt] (223.8,{545-4.63*43.75}) -- (397.4,{545-4.63*68.75}) -- (571,{545-4.63*84.375}) -- (744.6,{545-4.63*93.75}) -- (918.2,{545-4.63*100});
+\foreach \i/\n in {0/Traffic,1/Childcare,2/Overslept,3/Weather,4/Emergency}
+  \node[anchor=base] at ({223.8+173.6*\i},581) {\n};
+\node[rotate=90] at (35,310) {Frequency};
+\node[rotate=-90] at (1110,310) {Culminative percentage (\%)};
+\node[font=\small\bfseries] at (571,22) {Reasons for arriving late to work};
+\end{tikzpicture}
+\end{document}

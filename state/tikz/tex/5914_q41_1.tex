@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (L) at (28,175); \coordinate (T) at (222,131); \coordinate (B) at (320,342);
+  \coordinate (d) at (233,-107);
+  \coordinate (L2) at ($(L)+(d)$); \coordinate (T2) at ($(T)+(d)$); \coordinate (B2) at ($(B)+(d)$);
+  \draw (L) -- (T) -- (B) -- cycle;
+  \draw (L) -- (L2) -- (T2) -- (B2) -- (B);
+  \draw (T) -- (T2);
+  \draw (B) ++(-150.2:62) arc[start angle=-150.2, end angle=-114.9, radius=62];
+  \node at (150,287) {5 cm};
+  \node at (314,230) {4 cm};
+  \node at (254,279) {$60^\circ$};
+  \node at (480,302) {8 cm};
+\end{tikzpicture}
+\end{document}

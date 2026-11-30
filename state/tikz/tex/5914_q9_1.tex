@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+  \coordinate (S) at (141,291); \coordinate (N1) at (374,56); \coordinate (N2) at (764,57);
+  \coordinate (N3) at (368,291); \coordinate (N4) at (609,291); \coordinate (F) at (1075,291);
+  \coordinate (N5) at (363,509);
+  \tikzset{mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{>}}}}}
+  \draw[mid=0.56] (S) -- (N1);
+  \draw[mid=0.49] (N1) -- (N2);
+  \draw[mid=0.55] (N2) -- (F);
+  \draw (N4) -- (N2);
+  \draw[mid=0.6] (S) -- (N3);
+  \draw[mid=0.53] (N3) -- (N4);
+  \draw[mid=0.52] (N4) -- (F);
+  \draw[mid=0.57] (S) -- (N5);
+  \draw[mid=0.46] (N5) -- (F);
+  \foreach \p in {S,N1,N2,N3,N4,F,N5} \node[circle,fill,inner sep=2.2pt] at (\p) {};
+  \node[anchor=east] at (128,291) {Start};
+  \node[anchor=west] at (1088,291) {Finish};
+  \node at (552,27) {$E$, 3};
+  \node at (230,145) {$A$, 6};
+  \node at (940,133) {$I$, 6};
+  \node at (630,166) {$G$, 6};
+  \node at (838,262) {$H$, 8};
+  \node at (274,327) {$B$, 5};
+  \node at (486,327) {$D$, ?};
+  \node at (217,408) {$C$, 4};
+  \node at (700,446) {$F$, 14};
+\end{tikzpicture}
+\end{document}

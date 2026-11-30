@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % cone
+  \draw (206,97) ellipse [x radius=192, y radius=25];
+  \draw (14,97) -- (206,428) -- (398,97);
+  \draw[aux] (14,97) -- (398,97);
+  \draw[aux] (206,97) -- (206,428);
+  % 5 cm radius dimension
+  \draw (206,38) -- (206,58); \draw (398,38) -- (398,58);
+  \draw[aux,<->] (206,48) -- (398,48);
+  \node at (300,22) {5 cm};
+  % 8 cm height dimension
+  \draw (410,97) -- (434,97); \draw (410,428) -- (434,428);
+  \draw[aux,<->] (422,97) -- (422,428);
+  \node[anchor=west] at (430,257) {8 cm};
+  % cylinder
+  \draw (792,100) ellipse [x radius=143, y radius=50];
+  \draw (792,373) ellipse [x radius=143, y radius=50];
+  \draw (649,100) -- (649,373); \draw (935,100) -- (935,373);
+  \draw[aux,<->] (792,100) -- (935,100);
+  \node at (866,81) {2.5 cm};
+  % h dimension
+  \draw (952,72) -- (978,72); \draw (952,423) -- (978,423);
+  \draw[aux,<->] (965,72) -- (965,423);
+  \node at (992,250) {$h$};
+  \node[align=center] at (1157,234) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

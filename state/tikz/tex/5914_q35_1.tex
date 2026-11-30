@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{{262+(#1-100)*18.83}}
+% grid
+\foreach \v in {102,104,106,108,112,114,116,118,122,124,126,128,132,134,136,138,142}
+  \draw[black!30, line width=0.4pt, densely dotted] (\X{\v},35) -- (\X{\v},400);
+\foreach \v in {100,110,120,130,140} \draw[black!40, line width=0.4pt] (\X{\v},35) -- (\X{\v},400);
+% axis with break
+\draw[->] (188,407) -- (205,407) -- (215,397) -- (228,420) -- (238,407) -- (1065,407);
+\draw (188,399) -- (188,415);
+\foreach \v in {100,102,...,140} \draw (\X{\v},402) -- (\X{\v},412);
+\foreach \v in {100,110,...,140} \node[font=\small] at (\X{\v},440) {\v};
+% box plots
+\begin{scope}[line width=0.9pt]
+\draw (\X{104},50) rectangle (\X{116},183); \draw (\X{108},50) -- (\X{108},183);
+\draw (\X{102},117) -- (\X{104},117) (\X{116},117) -- (\X{135},117);
+\draw (\X{102},102) -- (\X{102},132) (\X{135},102) -- (\X{135},132);
+\draw (\X{119},213) rectangle (\X{131},345); \draw (\X{129},213) -- (\X{129},345);
+\draw (\X{102},280) -- (\X{119},280) (\X{131},280) -- (\X{135},280);
+\draw (\X{102},265) -- (\X{102},295) (\X{135},265) -- (\X{135},295);
+\end{scope}
+\node[anchor=west] at (12,88) {Trial Group};
+\node[anchor=west] at (8,268) {Control Group};
+\end{tikzpicture}
+\end{document}

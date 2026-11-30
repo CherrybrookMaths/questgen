@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{208+7*(#1-100)}
+\def\Y#1{398-4.04*#1}
+\foreach \i in {110,120,...,180} \draw[black!40,line width=0.4pt] ({\X{\i}},398) -- ({\X{\i}},12);
+\foreach \j in {20,40,...,80} \draw[black!40,line width=0.4pt] (208,{\Y{\j}}) -- (768,{\Y{\j}});
+\draw (208,12) -- (208,398) -- (768,398);
+\foreach \i in {102,104,...,108,112,114,...,118,122,124,...,128,132,134,...,138,142,144,...,148,152,154,...,158,162,164,...,168,172,174,...,178} \draw ({\X{\i}},398) -- ({\X{\i}},393);
+\foreach \i in {100,110,...,180} \node[below,font=\small] at ({\X{\i}},414) {$\i$};
+\foreach \j in {0,20,...,80} \node[left,font=\small] at (196,{\Y{\j}}) {$\j$};
+\foreach \a/\b in {110/42,118/30,125/39,130/40,131/50,139/78,140/66,150/58,151/59,154/75,155/77,158/80,165/85,175/90}
+  \fill ({\X{\a}},{\Y{\b}}) circle (1.8pt);
+\node[align=center,font=\small] at (76,238) {Lung Space\\(in mL)};
+\node[font=\small] at (488,478) {Height (in cm)};
+\end{tikzpicture}
+\end{document}

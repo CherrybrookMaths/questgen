@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (N) at (320,50); \coordinate (W) at (780,205); \coordinate (C) at (409,270);
+\coordinate (M) at (87,288); \coordinate (S) at (392,400); \coordinate (D) at (605,387); \coordinate (B) at (605,483);
+% highlighted minimum spanning tree (yellow highlighter on the paper -> light grey band)
+\newcommand\hl[2]{\fill[black!22] ($(#1)!4pt!90:(#2)$) -- ($(#2)!4pt!-90:(#1)$) -- ($(#2)!4pt!90:(#1)$) -- ($(#1)!4pt!-90:(#2)$) -- cycle;
+  \fill[black!22] (#1) circle (4pt) (#2) circle (4pt);}
+\hl{N}{M}\hl{M}{S}\hl{S}{C}\hl{C}{D}\hl{D}{W}\hl{D}{B}
+\draw (N)--(M) (N)--(C) (N)--(W) (C)--(W) (M)--(C) (M)--(S) (C)--(S) (C)--(D) (S)--(D) (W)--(D) (S)--(B) (D)--(B);
+\draw[line width=0.9pt] (N)--(M)--(S)--(C)--(D)--(W) (D)--(B);
+\foreach \p in {N,W,C,M,S,D,B} \fill (\p) circle (2.9pt);
+\node at (318,22) {Nombi}; \node at (800,172) {Wingen}; \node at (443,236) {Coolah};
+\node at (90,328) {Merrygoen}; \node at (348,420) {Stubbo}; \node at (662,400) {Denman}; \node at (603,507) {Bylong};
+\node at (570,105) {60}; \node at (387,155) {70}; \node at (180,152) {50}; \node at (570,225) {45};
+\node at (260,255) {40}; \node at (527,310) {15}; \node at (420,342) {10}; \node at (712,318) {40};
+\node at (229,364) {25}; \node at (530,405) {30}; \node at (480,456) {20}; \node at (628,440) {15};
+\end{tikzpicture}
+\end{document}

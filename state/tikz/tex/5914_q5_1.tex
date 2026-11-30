@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (FL) at (213,448); \coordinate (FR) at (548,448);
+  \coordinate (BR) at (698,285); \coordinate (BL) at (363,285);
+  \coordinate (A) at (455.5,17); \coordinate (C) at (455.5,366.5);
+  \draw[aux] (FL) -- (BL) -- (BR);
+  \draw (FL) -- (FR) -- (BR);
+  \draw (A) -- (FL); \draw (A) -- (FR); \draw (A) -- (BR);
+  \draw (A) -- (C);
+  \node[circle,fill,inner sep=2.2pt] at (C) {};
+  \node at (410,212) {9 cm};
+  \node at (387,486) {7 cm};
+  \node at (662,387) {7 cm};
+\end{tikzpicture}
+\end{document}

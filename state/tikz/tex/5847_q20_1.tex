@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+% level 1 boxes
+\draw (205,83) rectangle (318,158); \node at (261.5,120.5) {red};
+\draw (205,404) rectangle (318,479); \node at (261.5,441.5) {not red};
+% level 2 boxes
+\draw (560,21) rectangle (670,87); \node at (615,54) {red};
+\draw (560,153) rectangle (670,219); \node at (615,186) {not red};
+\draw[shade] (560,342) rectangle (670,408);
+\draw[shade] (560,474) rectangle (670,540);
+% branches
+\draw (8,281)--(205,120.5); \draw (8,281)--(205,441.5);
+\draw (318,120.5)--(560,54); \draw (318,120.5)--(560,186);
+\draw (318,441.5)--(560,375); \draw (318,441.5)--(560,507);
+% answer spaces
+\fill[shade] (15,128) rectangle (103,196);
+\fill[shade] (15,368) rectangle (103,436);
+\fill[shade] (362,6) rectangle (450,74);
+\fill[shade] (362,167) rectangle (450,235);
+\fill[shade] (362,327) rectangle (450,395);
+\fill[shade] (362,488) rectangle (450,556);
+\end{tikzpicture}
+\end{document}

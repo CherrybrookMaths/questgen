@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (45,327); \coordinate (O) at (390,327); \coordinate (C) at (690,327);
+\coordinate (B) at ({390+300*cos(73)},{327-300*sin(73)});
+\coordinate (m1) at ({390+150*cos(73)},{327-150*sin(73)});
+\draw (A) -- (C);
+\draw (A) -- (B) -- (O);
+\draw (C) arc[start angle=0,end angle=-73,radius=300];
+% equal-length ticks
+\draw ($(m1)+({8*sin(73)},{8*cos(73)})$) -- ($(m1)-({8*sin(73)},{8*cos(73)})$);
+\draw (540,319) -- (540,335);
+\node[font=\large] at (490,22) {$B$};
+\node[font=\large] at (28,347) {$A$};
+\node[font=\large] at (390,352) {$O$};
+\node[font=\large] at (706,347) {$C$};
+\node[font=\large] at (222,160) {9.5};
+\node[font=\large] at (210,358) {6};
+\node[font=\large] at (540,357) {4.5};
+\node[font=\large] at (362,298) {$107^\circ$};
+\end{tikzpicture}
+\end{document}

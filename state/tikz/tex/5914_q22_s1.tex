@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0990cm,y=0.0984cm]
+% minor grid
+\foreach \x in {-6,-4,-2,2,4,6,8,12,14,16,18,22,24,26} \draw[black!12,line width=0.4pt] (\x,-4.5) -- (\x,45);
+\foreach \y in {-4,-2,2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44} \draw[black!12,line width=0.4pt] (-7.3,\y) -- (26.7,\y);
+% major grid (gaps where tick labels sit)
+\foreach \x in {10,20} {\draw[black!40,line width=0.4pt] (\x,-4.5) -- (\x,-2.3); \draw[black!40,line width=0.4pt] (\x,-0.7) -- (\x,45);}
+\foreach \y in {10,20,30,40} {\draw[black!40,line width=0.4pt] (-7.3,\y) -- (-3.6,\y); \draw[black!40,line width=0.4pt] (-1.9,\y) -- (26.7,\y);}
+% axes
+\draw (-7.3,0) -- (26.7,0);
+\draw (0,-4.5) -- (0,45);
+% labels
+\begin{scope}[every node/.style={font=\fontsize{6}{7}\selectfont, inner sep=0pt}]
+\node at (-1,-1.5) {$0$};
+\node at (10,-1.5) {$10$};
+\node at (20,-1.5) {$20$};
+\foreach \y in {10,20,30,40} \node[anchor=east] at (-2.1,\y) {$\y$};
+\end{scope}
+% curve
+\draw[line width=0.9pt,domain=4:26.7,samples=90,smooth] plot (\x,{180/\x});
+\fill (5,36) circle[radius=1.6pt];
+\fill (10,18) circle[radius=1.6pt];
+\fill (15,12) circle[radius=1.6pt];
+\end{tikzpicture}
+\end{document}

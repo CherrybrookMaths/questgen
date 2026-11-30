@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.017399cm,y=0.0019863cm]
+% graph paper grid
+\foreach \gx in {20,40,...,700} \draw[black!15,line width=0.3pt] (\gx,0)--(\gx,3960);
+\foreach \gy in {100,200,...,3900} \draw[black!15,line width=0.3pt] (0,\gy)--(700,\gy);
+\foreach \gx in {100,200,...,700} \draw[black!40,line width=0.4pt] (\gx,0)--(\gx,3960);
+\foreach \gy in {500,1000,...,3500} \draw[black!40,line width=0.4pt] (0,\gy)--(700,\gy);
+\draw[black!40,line width=0.4pt] (0,3960)--(700,3960);
+% axes
+\draw (0,0)--(700,0); \draw (0,0)--(0,3960);
+\foreach \gy in {500,1000,...,3500} \draw (-6,\gy)--(0,\gy);
+% lines
+\draw[line width=0.9pt] (0,1000)--(610,4050);
+\draw[line width=0.9pt] (0,0)--(570,3990);
+\foreach \px in {0,100,...,600} \fill ({\px},{5*\px+1000}) circle[radius=2pt];
+\foreach \px in {0,100,200,300,400,550} \fill ({\px},{7*\px}) circle[radius=2pt];
+% labels
+\node at (529,4111) {$I = 7x$};
+\node at (723,4156) {$C = 5x + 1000$};
+\foreach \px in {100,200,...,600} \node at (\px,-205) {\px};
+\foreach \gy in {500,1000,...,3500} \node[anchor=east] at (-10,\gy) {\gy};
+\node[rotate=90] at (-120,1854) {Dollars};
+\node at (409,-492) {Number of Travel Kits};
+\end{tikzpicture}
+\end{document}

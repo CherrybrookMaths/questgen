@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\tf{\fontsize{7.5}{9}\selectfont}
+  % grid
+  \foreach \k in {1,...,10} \draw[black!15, line width=0.4pt] (78,{471-39.6*\k}) -- (755,{471-39.6*\k});
+  \foreach \k in {1,...,6} \draw[black!15, line width=0.4pt] (78,{471-66*\k}) -- (755,{471-66*\k});
+  % bars
+  \foreach \xl/\f in {98/102, 208/56, 318/20, 428/10, 538/8, 649/4}
+    \draw[fill=black!25] (\xl,471) rectangle ({\xl+88},{471-3.3*\f});
+  % axes
+  \draw (78,75) -- (78,471) -- (755,471) -- (755,75);
+  \foreach \k in {0,...,6} {\draw (72,{471-66*\k}) -- (78,{471-66*\k});
+    \node[anchor=east, inner sep=1pt, font=\tf] at (70,{471-66*\k}) {\pgfmathparse{int(20*\k)}\pgfmathresult};}
+  \foreach \k in {0,...,10} {\draw (755,{471-39.6*\k}) -- (761,{471-39.6*\k});
+    \node[anchor=west, inner sep=1pt, font=\tf] at (763,{471-39.6*\k}) {\pgfmathparse{int(10*\k)}\pgfmathresult\%};}
+  % cumulative line
+  \draw (141,269) -- (252,158) -- (361,118.6) -- (471,98.8) -- (581,83) -- (693,75);
+  \foreach \x/\y in {141/269, 252/158, 361/118.6, 471/98.8, 581/83, 693/75} \fill (\x,\y) circle (4.5);
+  % 80% solution lines
+  \draw[line width=0.9pt] (267,471) -- (267,154) -- (755,154);
+  % category labels
+  \foreach \x/\a/\b in {141/Stock/shortage, 252/Delivery/fee, 361/Delivery/time, 471/Damaged/item, 581/Returns/policy, 693/Product/information}
+    \node[align=center, font=\fontsize{8}{9.5}\selectfont, anchor=north, inner sep=0pt] at (\x,482) {\a\\[-1pt]\b};
+  \node[font=\fontsize{9.5}{11}\selectfont] at (430,550) {Type of complaint};
+  \node[font=\fontsize{9.5}{11}\selectfont, rotate=90] at (10,262) {Frequency};
+  \node[font=\fontsize{9.5}{11}\selectfont, rotate=90] at (847,275) {Cumulative percentage};
+  \node[font=\fontsize{9}{11}\selectfont\bfseries] at (405,42) {Customer complaints};
+\end{tikzpicture}
+\end{document}

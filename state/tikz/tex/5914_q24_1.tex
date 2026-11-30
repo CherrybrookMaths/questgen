@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\pp(#1,#2,#3){({220+7.1*(#1)-3.333*(#2)},{538-1.43*(#1)-2.83*(#2)-7.3*(#3)})}
+\def\bb(#1,#2,#3){({198+7.1*(#1)-3.333*(#2)},{548-1.43*(#1)-2.83*(#2)-7.3*(#3)})}
+% hidden edges (behind the balls)
+\draw \pp(0,30,0) -- \pp(40,30,0) -- \pp(40,0,0);
+\draw \pp(40,30,0) -- \pp(40,30,50);
+\draw \pp(0,30,0) -- \pp(0,0,0);
+\draw \pp(0,30,0) -- \pp(0,30,50);
+% balls, back to front
+\foreach \a/\b in {0/2,0/1,3/0,2/0,1/0,0/0}
+  \shade[ball color=black!6] \bb({5+10*\a},{5+10*\b},5) circle (39);
+% visible edges
+\draw \pp(0,0,0) -- \pp(40,0,0) -- \pp(40,0,50) -- \pp(0,0,50) -- cycle;
+\draw \pp(0,0,50) -- \pp(0,30,50) -- \pp(40,30,50) -- \pp(40,0,50);
+\node[font=\large] at (62,270) {50 cm};
+\node[font=\large] at (92,506) {30 cm};
+\node[font=\large] at (406,545) {40 cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \f in {10,20,...,80} \draw[black!40,line width=0.4pt] (120,{512-5.55*\f})--(950,{512-5.55*\f});
+\foreach \a/\b/\f in {120/287/70,287/452/40,452/618/25,618/785/15,785/950/10}
+  \draw[fill=black!30] (\a,512) rectangle (\b,{512-5.55*\f});
+\draw (120,68)--(120,512)--(950,512)--(950,68);
+\draw (120,68)--(950,68);
+\foreach \f in {0,10,...,80} {\draw (112,{512-5.55*\f})--(120,{512-5.55*\f});
+  \node[anchor=east] at (113,{512-5.55*\f}) {\f};}
+\foreach \p in {0,10,...,100} {\draw (950,{512-4.44*\p})--(956,{512-4.44*\p});
+  \node[anchor=west] at (955,{512-4.44*\p}) {\p};}
+\foreach \x/\t in {191/Traffic,358/Childcare,523/Overslept,690/Weather,856/Emergency}
+  \node[anchor=base] at (\x,549) {\t};
+\node[anchor=base] at (552,23) {\fontsize{11}{13}\selectfont\textbf{Reasons for arriving late to work}};
+\node[rotate=90] at (22,290) {Frequency};
+\node[rotate=-90] at (1042,290) {Culminative percentage (\%)};
+\draw[line width=0.9pt] (203,317.75)--(370,206.75)--(535,137.4)--(702,95.75)--(868,68);
+\draw[aux] (535,137.4)--(950,137.4);
+\fill (535,137.4) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

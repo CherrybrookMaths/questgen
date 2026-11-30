@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}, fl/.style={text=black!55}]
+\coordinate (S) at (107,188); \coordinate (TL) at (215,120); \coordinate (TR) at (460,120);
+\coordinate (K) at (672,227); \coordinate (ML) at (285,227); \coordinate (MR) at (460,227);
+\coordinate (BL) at (178,333); \coordinate (BR) at (530,333);
+\draw[mid=0.8] (S) -- (TL);
+\draw[mid=0.55] (S) -- (ML);
+\draw[mid=0.53] (S) -- (BL);
+\draw[mid=0.55] (TL) -- (TR);
+\draw[mid=0.54] (TR) -- (K);
+\draw[mid=0.52] (ML) -- (MR);
+\draw[mid=0.52] (MR) -- (K);
+\draw[mid=0.5] (BL) -- (BR);
+\draw[mid=0.56] (BR) -- (K);
+\foreach \p in {S,TL,TR,K,ML,MR,BL,BR} \fill (\p) circle (2.2);
+\draw[aux] plot[smooth] coordinates {(105,330) (160,307) (250,301) (380,296) (440,282) (490,235) (518,170) (540,103)};
+\node[anchor=west] at (8,55) {Maximum flow $= 2 + 4 + 1 = 7$};
+\node[anchor=east,font=\small] at (100,188) {source};
+\node[anchor=west,font=\small] at (678,227) {sink};
+\node at (146,136) {4}; \node[fl] at (167,124) {1};
+\node at (345,95) {3}; \node[fl] at (376,95) {1};
+\node at (577,150) {1}; \node[fl] at (598,157) {1};
+\node at (198,188) {5}; \node[fl] at (227,192) {4};
+\node at (372,210) {6}; \node[fl] at (399,210) {4};
+\node at (565,210) {4}; \node[fl] at (588,210) {4};
+\node at (117,267) {2}; \node[fl] at (128,291) {2};
+\node at (345,357) {3}; \node[fl] at (372,357) {2};
+\node at (612,300) {6}; \node[fl] at (636,300) {2};
+\end{tikzpicture}
+\end{document}
