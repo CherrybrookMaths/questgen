@@ -1338,3 +1338,10 @@ _r = db.execute("select rows_json from data_tables where id='Ts13635_1'").fetcho
 if _r and '557.08' in _r[0]:
     db.execute("update data_tables set rows_json=? where id='Ts13635_1'", (_r[0].replace('21{,}557.08', '21{,}557.05'),))
 db.commit(); print('done C34 (s16)')
+
+# s16 (30 Nov, batch_check blockers before the s16 publish): Ascham 2024 Q39 points to "the standardised z-scores table on page 37"
+# (marked in state/work/ztable.json; IMPORT_PLAYBOOK "Z-score table": the page number is wrong in any exam built from the bank)
+db.execute("update parts set latex=replace(latex, 'standardised z-scores table on page 37', 'standardised z-scores table at the back of this exam') where id=13800")
+# 2025 Barker AT4 Q28 table 5873_q28_t1: the corner cell's words were outside \text{} (render italic)
+db.execute(r"update data_tables set rows_json=replace(rows_json, '\\diag{Period}{Rate}', '\\diag{\\text{Period}}{\\text{Rate}}') where id='5873_q28_t1'")
+db.commit(); print('done s16 blocker fixes')
