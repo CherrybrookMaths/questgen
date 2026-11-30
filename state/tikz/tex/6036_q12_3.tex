@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\node[font=\fontsize{11}{13}\selectfont\bfseries] at (347,25) {Height of students};
+\node[font=\fontsize{6}{7}\selectfont\bfseries, rotate=90] at (15,185) {Frequency};
+\node[font=\fontsize{6}{7}\selectfont\bfseries] at (347,358) {Height (cm)};
+\begin{scope}[shift={(88,302)}, x=0.41021cm, y=0.33160cm]
+\foreach \j in {1,...,9} \draw[black!30, line width=0.4pt] (-0.96,\j)--(17,\j);
+\foreach \j in {0,...,9} \node[font=\fontsize{6.5}{8}\selectfont, anchor=east] at (-1.15,\j) {\j};
+\foreach \f [count=\i from 0] in {3,5,8,6,5,4,4,3,3,2,2,2,1,1,1,1}
+  \draw[fill=black!18] (\i,0) rectangle (\i+1,\f);
+\draw (-0.96,0)--(17,0);
+\draw (-0.96,0)--(-0.96,9);
+\foreach \i in {0,...,16} {\pgfmathtruncatemacro\v{114+\i}
+  \node[font=\fontsize{6.5}{8}\selectfont, rotate=90, anchor=east] at (\i,-0.12) {\v};}
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\draw[->] (68,202)--(332,202);
+\draw[->] (92,236)--(92,16);
+\draw[line width=0.9pt,domain=65:290,smooth,samples=60] plot (\x,{202-12-40*exp(-0.0131*(\x-92))});
+\node[anchor=east] at (87,174) {0.5};
+\node at (75,38) {$y$};
+\node at (308,222) {$x$};
+\node at (20,42) {B.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{93+25.5*#1}
+\def\Y#1{478-4.36*#1}
+\foreach \i in {1,...,10} \draw[black!35,line width=0.4pt] ({\X{\i}},{\Y{0}})--({\X{\i}},{\Y{100}});
+\foreach \j in {20,40,...,100} \draw[black!35,line width=0.4pt] ({\X{0}},{\Y{\j}})--({\X{10}},{\Y{\j}});
+\draw[->] ({\X{0}},{\Y{0}})--(392,{\Y{0}});
+\draw[->] ({\X{0}},{\Y{0}})--({\X{0}},10);
+\foreach \i in {0,...,10} {\draw ({\X{\i}},{\Y{0}})--({\X{\i}},{\Y{0}+5}); \node[anchor=north,font=\small,inner sep=2pt] at ({\X{\i}},{\Y{0}+5}) {\i};}
+\foreach \j in {0,20,...,100} {\draw ({\X{0}},{\Y{\j}})--({\X{0}-5},{\Y{\j}}); \node[anchor=east,font=\small,inner sep=2pt] at ({\X{0}-5},{\Y{\j}}) {\j};}
+\draw[line width=0.9pt] ({\X{0}},{\Y{0}})--({\X{20/3}},{\Y{100}});
+\node[rotate=90,font=\small] at (33,{\Y{50}}) {Income (\$)};
+\node[font=\small] at ({\X{5}},535) {Number of picture frames sold};
+\end{tikzpicture}
+\end{document}

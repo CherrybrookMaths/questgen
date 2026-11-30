@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\grass{(112,333) (130,328) (155,325) (200,328) (250,331) (300,339) (348,348) (400,352) (430,351) (455,343) (480,322) (505,292) (530,266) (555,250) (585,245)}
+  \fill[shade] (112,523) -- plot[smooth] coordinates {\grass} -- (585,523) -- cycle;
+  \draw plot[smooth] coordinates {\grass};
+  \draw (112,523) -- (112,243) arc[start angle=180,end angle=360,radius=236.5] -- (585,523) -- cycle;
+  \draw[aux] (112,243) -- (345,243);
+  \draw[<->] (345,243) -- (585,243);
+  \draw (112,503) -| (132,523);
+  \draw (585,503) -| (565,523);
+  \draw (232,517) -- (232,529);
+  \draw (467,517) -- (467,529);
+  \draw[<->] (92,337) -- (92,523);
+  \draw[<->] (348,348) -- (348,523);
+  \draw[<->] (607,243) -- (607,523);
+  \draw[<->] (112,545) -- (585,545);
+  \node at (460,226) {110 m};
+  \node at (40,435) {135 m};
+  \node at (400,437) {\halo{120 m}};
+  \node at (658,383) {180 m};
+  \node at (340,570) {220 m};
+  \node at (355,127) {lake};
+  \node[align=center] at (228,428) {\halo{grassed}\\[-2pt]\halo{section}};
+  \node[align=left, anchor=west] at (572,93) {DIAGRAM\\NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

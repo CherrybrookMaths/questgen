@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (123,447); \coordinate (B) at (516,447); \coordinate (A) at (123,54); \coordinate (C) at (123,341);
+  \fill[shade] (B) arc[start angle=0,end angle=-90,radius=393] arc[start angle=-90,end angle=90,radius=143.5] -- (O) -- cycle;
+  \draw (B) arc[start angle=0,end angle=-90,radius=393] arc[start angle=-90,end angle=90,radius=143.5] -- (O) -- cycle;
+  \draw[aux] (A) -- (C);
+  \draw (123,427) -- (143,427) -- (143,447);
+  \node at (90,45) {$A$};
+  \node at (95,341) {$C$};
+  \node at (95,460) {$O$};
+  \node at (545,460) {$B$};
+  \node at (63,190) {8 cm};
+  \node at (320,488) {12 cm};
+\end{tikzpicture}
+\end{document}

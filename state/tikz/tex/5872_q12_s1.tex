@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (T) at (210,55);
+\coordinate (P) at (60,183);
+\coordinate (Q) at (210,183);
+\coordinate (B) at (60,238);
+\coordinate (C) at (210,238);
+\draw (B)--(C)--(T)--(P)--cycle;
+\draw[aux] (P)--(Q);
+\draw[aux] (45,55)--(T);
+\pgfmathsetmacro\ang{atan(128/150)}
+\draw (P)++(0:34) arc (0:-\ang:34);
+\node[font=\small] at ($(P)+(-19:64)$) {$73^\circ$};
+\draw (T)++(180:34) arc (180:{180-\ang}:34);
+\node[font=\small] at ($(T)+(164:64)$) {$73^\circ$};
+\draw[<->] (192,64)--(192,180);
+\node at (178,122) {$x$};
+\node[anchor=west] at (218,146) {$h$};
+\node[anchor=west] at (66,211) {$1.6$};
+\node at (140,199) {$8$};
+\node at (135,256) {$8$};
+\end{tikzpicture}
+\end{document}

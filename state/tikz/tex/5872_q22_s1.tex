@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (R) at (48,181);
+\draw (95,70) rectangle (175,114) node[midway] {Red};
+\draw (95,246) rectangle (175,294) node[midway,align=center,font=\normalsize] {Not\\[-3pt]red};
+\draw (272,22) rectangle (382,58) node[midway] {Red};
+\draw (272,126) rectangle (382,162) node[midway] {Not red};
+\draw (272,200) rectangle (382,236) node[midway] {Red};
+\draw (272,304) rectangle (382,340) node[midway] {Not red};
+\draw (95,92)--(R)--(95,270);
+\draw (272,40)--(175,92)--(272,144);
+\draw (272,218)--(175,270)--(272,322);
+\node at (40,112) {$\dfrac{7}{12}$};
+\node at (40,250) {$\dfrac{5}{12}$};
+\node at (210,40) {$\dfrac{6}{11}$};
+\node at (238,148) {$\dfrac{5}{11}$};
+\node at (210,218) {$\dfrac{7}{11}$};
+\node at (238,326) {$\dfrac{4}{11}$};
+\end{tikzpicture}
+\end{document}

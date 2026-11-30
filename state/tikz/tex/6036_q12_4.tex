@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\node[font=\fontsize{6}{7}\selectfont, rotate=90] at (12,140) {Frequency};
+\node[font=\fontsize{6}{7}\selectfont] at (345,335) {SAT score};
+\begin{scope}[shift={(75,269)}, x=0.0127cm, y=0.0010757cm]
+\foreach \f [count=\i from 0] in {35,70,190,365,660,1075,1605,2135,2500,2655,2500,2135,1605,1075,660,365,190,70,35}{
+  \draw[fill=black!18] ({13+29.56*\i-11},0) rectangle ({13+29.56*\i+11},\f);
+  \pgfmathtruncatemacro\v{700+50*\i}
+  \node[font=\fontsize{6}{7}\selectfont, rotate=45, anchor=north east, inner sep=1pt] at ({13+29.56*\i+5},-60) {\v};}
+\draw (0,0)--(557,0);
+\draw (0,0)--(0,3000);
+\foreach \j in {0,1000,2000,3000} \node[font=\fontsize{6.5}{8}\selectfont\bfseries, anchor=east] at (-6,\j) {\j};
+\end{scope}
+\end{tikzpicture}
+\end{document}

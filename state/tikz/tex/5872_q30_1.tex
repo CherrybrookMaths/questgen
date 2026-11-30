@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\def\X#1{112+13.55*#1}
+\def\Y#1{364-10.867*#1}
+\foreach \i in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,40} \draw[black!35,line width=0.4pt] ({112+13.55*\i},364) -- ({112+13.55*\i},38);
+\foreach \k in {1,...,18} \draw[black!35,line width=0.4pt] (112,{364-10.867*\k*30/18}) -- (654,{364-10.867*\k*30/18});
+\foreach \i in {10,20,30} \draw ({112+13.55*\i},364) -- ({112+13.55*\i},38);
+\draw (112,364) -- (654,364);
+\draw (112,364) -- (112,38);
+\foreach \i in {0,2,...,40} \draw ({112+13.55*\i},364) -- ({112+13.55*\i},369);
+\foreach \k in {0,...,18} \draw (112,{364-10.867*\k*30/18}) -- (107,{364-10.867*\k*30/18});
+\foreach \i in {0,10,20,30,40} \node[anchor=north] at ({112+13.55*\i},375) {\i};
+\foreach \j in {0,5,...,30} \node[anchor=east] at (99,{364-10.867*\j}) {\j};
+\node at (677,362) {$x$}; \node at (110,14) {$y$};
+\node at (383,422) {Maths mark (out of 40 marks)};
+\node[rotate=90] at (33,200) {English mark (out of 30)};
+\foreach \a/\b in {20/30,24/25,28/20,30/25,36/20,36/15} \fill ({112+13.55*\a},{364-10.867*\b}) circle (2.6);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  ma/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \coordinate (S) at (203,322); \coordinate (N1) at (487,124); \coordinate (N2) at (522,316); \coordinate (N3) at (425,518);
+  \coordinate (N4) at (778,115); \coordinate (N5) at (740,513); \coordinate (N6) at (987,287); \coordinate (Fi) at (1128,287);
+  \draw[black!18, line width=7pt, line cap=round, line join=round] (S) -- (N3) -- (N5) -- (N6) -- (Fi);
+  \draw[ma=0.63] (S) -- (N1);
+  \draw[ma=0.57] (S) -- (N2);
+  \draw[ma=0.58] (S) -- (N3);
+  \draw[ma=0.68] (N1) -- (N4);
+  \draw[ma=0.45] (N2) -- (N4);
+  \draw[ma=0.52] (N2) -- (N5);
+  \draw[ma=0.42] (N3) -- (N5);
+  \draw[ma=0.53] (N4) -- (N6);
+  \draw[ma=0.50] (N5) -- (N6);
+  \draw[ma=0.60] (N6) -- (Fi);
+  \foreach \p in {S,N1,N2,N3,N4,N5,N6,Fi} \fill (\p) circle (5);
+  \foreach \x/\y/\e/\l in {160/395/0/0, 455/72/6/9, 470/266/4/6, 765/60/15/17, 400/578/8/8, 765/578/14/14, 1012/350/22/22, 1128/350/26/26} {
+    \draw (\x,\y) circle (30); \draw (\x,{\y-30}) -- (\x,{\y+30});
+    \node[font=\small] at ({\x-14},\y) {\e}; \node[font=\small] at ({\x+14},\y) {\l};
+  }
+  \begin{scope}[font=\small]
+  \node at (140,322) {Start};
+  \node[anchor=west] at (1144,287) {Finish};
+  \node at (630,90) {$D$, 8};
+  \node at (322,193) {$A$, 6};
+  \node at (592,208) {$E$, 11};
+  \node at (932,190) {$H$, 5};
+  \node at (370,283) {$B$, 4};
+  \node at (1045,250) {$J$, 4};
+  \node at (655,378) {$F$, 5};
+  \node at (897,420) {$I$, 8};
+  \node at (282,460) {$C$, 8};
+  \node at (548,550) {$G$, 6};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

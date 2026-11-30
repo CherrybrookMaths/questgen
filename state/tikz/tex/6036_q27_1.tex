@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (D) at (394,42); \coordinate (A) at (55,385); \coordinate (F) at (520,385); \coordinate (G) at (712,248);
+  \coordinate (H) at (247,247); \coordinate (C) at (394,316); \coordinate (E) at (616,316); \coordinate (B) at (298,385);
+  \path[shade hatch reverse] (D) -- (F) -- (G) -- cycle;
+  \draw[aux] (G) -- (H) -- (A);
+  \draw[aux] (D) -- (H); \draw[aux] (D) -- (B); \draw[aux] (D) -- (C); \draw[aux] (D) -- (E);
+  \draw[aux] (B) -- (C) -- (E);
+  \draw (D) -- (A) -- (F) -- (G) -- cycle; \draw (D) -- (F);
+  % right angles
+  \draw[aux] ($(B)+(-22,0)$) -- ($(B)+(-4.1,-12.8)$) -- ($(B)+(17.9,-12.8)$);
+  \draw[aux] ($(C)+(-17.9,12.8)$) -- ($(C)+(-17.9,-9.2)$) -- ($(C)+(0,-22)$);
+  \draw ($(E)+(16.3,-11.6)$) -- ($(E)+(3.7,-27.1)$) -- ($(E)+(-12.6,-15.5)$);
+  \foreach \p in {D,A,F,G,C,E,B} \fill (\p) circle (3.5);
+  \begin{scope}[font=\small]
+  \node at (410,22) {$D$};
+  \node at (22,392) {$A$};
+  \node at (300,410) {$B$};
+  \node at (412,340) {$C$};
+  \node at (523,410) {$F$};
+  \node at (630,338) {$E$};
+  \node at (745,238) {$G$};
+  \node[rotate=-51] at (529,160) {\halo{4.7 m}};
+  \node[rotate=35] at (712,298) {3.2 m};
+  \node at (290,450) {7.2 m};
+  \end{scope}
+  \draw[aux, <->] (55,467) -- (520,467);
+  \draw[aux, <->] (628,385) -- (820,252);
+\end{tikzpicture}
+\end{document}

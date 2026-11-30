@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (68,222) -- (332,222);
+  \draw[->] (105,258) -- (105,40);
+  \draw[line width=0.9pt] plot[smooth, samples=90, domain=-35:192] ({105+\x},{222-37.5-9.5*exp(0.01357*\x)});
+  \node[font=\footnotesize] at (86,163) {$0.5$};
+  \node[font=\footnotesize] at (320,240) {$x$};
+  \node[font=\footnotesize] at (89,57) {$y$};
+\end{tikzpicture}
+\end{document}

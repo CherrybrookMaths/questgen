@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% cone
+\draw (128,72) ellipse (117 and 10);
+\draw (11,72) -- (128,272) -- (245,72);
+\draw[aux] (11,72) -- (245,72);
+\draw[aux] (128,72) -- (128,268);
+\draw (128,34) -- (128,52);
+\draw[aux,<->] (128,43) -- (248,43);
+\node[font=\small] at (188,22) {5 cm};
+\draw (250,72) -- (274,72); \draw (250,272) -- (274,272);
+\draw[aux,<->] (262,72) -- (262,272);
+\node[font=\small] at (300,175) {8 cm};
+% cylinder
+\draw (490,77) ellipse (89 and 25);
+\draw (401,77) -- (401,247); \draw (579,77) -- (579,247);
+\draw (490,247) ellipse (89 and 25);
+\draw[aux,<-] (490,77) -- (577,77);
+\node[font=\small] at (530,62) {2.5 cm};
+\draw (585,52) -- (607,52); \draw (585,272) -- (607,272);
+\draw[aux,<->] (596,52) -- (596,272);
+\node at (562,175) {$h$};
+\node[align=left,font=\small] at (712,175) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

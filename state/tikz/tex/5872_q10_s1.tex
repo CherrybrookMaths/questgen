@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\draw[->] (55,131)--(288,131);
+\draw[->] (120,205)--(120,58);
+\draw[line width=0.9pt,domain=100:268,smooth,samples=60] plot (\x,{131-39*exp(-0.019*(\x-120))});
+\node[anchor=west] at (126,72) {1.5};
+\end{tikzpicture}
+\end{document}

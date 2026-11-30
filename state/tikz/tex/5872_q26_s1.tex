@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (B) at (158,42); \coordinate (A) at (60,95); \coordinate (D) at (60,165); \coordinate (C) at (240,190);
+\draw (A)--(B)--(C)--(D)--cycle; \draw (A)--(C);
+\draw ($(B)!11!(A)$) -- ($(B)!11!(A)+(B)!11!(C)-(B)$) -- ($(B)!11!(C)$);
+\draw ($(D)!11!(A)$) -- ($(D)!11!(A)+(D)!11!(C)-(D)$) -- ($(D)!11!(C)$);
+\node at (158,24) {$B$}; \node at (45,95) {$A$}; \node at (45,168) {$D$}; \node at (256,196) {$C$};
+\node at (82,93) {$\theta$};
+\node at (100,58) {5.7}; \node at (34,130) {3.5}; \node at (150,193) {8};
+\node[rotate=-23] at (167,128) {$8.732\ldots$};
+\end{tikzpicture}
+\end{document}

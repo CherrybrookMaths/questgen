@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\node[font=\fontsize{10}{12}\selectfont] at (143,22) {$C/I$};
+\node[font=\fontsize{10}{12}\selectfont, rotate=90] at (22,575) {Cost/Income};
+\node[font=\fontsize{10}{12}\selectfont] at (603,1165) {Number of Units Sold};
+\begin{scope}[shift={(130,1103)}, x=0.29464cm, y=0.0109cm]
+\foreach \i in {1,...,80} \draw[black!25, line width=0.3pt] (\i/2,0)--(\i/2,1200);
+\foreach \j in {1,...,120} \draw[black!25, line width=0.3pt] (0,\j*10)--(40,\j*10);
+\foreach \i in {5,10,...,40} \draw[black!50, line width=0.45pt] (\i,0)--(\i,1200);
+\foreach \j in {100,200,...,1200} \draw[black!50, line width=0.45pt] (0,\j)--(40,\j);
+\foreach \i in {1,...,80} \draw[line width=0.4pt] (\i/2,0)--(\i/2,-6);
+\foreach \j in {1,...,120} \draw[line width=0.4pt] (0,\j*10)--(-0.13,\j*10);
+\draw[->] (0,0)--(41.3,0) node[anchor=west, font=\fontsize{11}{13}\selectfont] {$N$};
+\draw[->] (0,0)--(0,1235);
+\foreach \i in {5,10,...,40} \node[font=\fontsize{10}{12}\selectfont, anchor=north] at (\i,-14) {\i};
+\foreach \j/\t in {100/100,200/200,300/300,400/400,500/500,600/600,700/700,800/800,900/900,1000/1\,000,1100/1\,100,1200/1\,200}
+  \node[font=\fontsize{10}{12}\selectfont, anchor=east] at (-0.45,\j) {\t};
+\draw[->, line width=0.9pt] (0,0)--(40.9,1227);
+\node[font=\fontsize{11}{13}\selectfont, rotate=48] at (19.0,640) {\halo{$I=30N$}};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}, mid/.default=0.5]
+\coordinate (A) at (203,218); \coordinate (B) at (344,58); \coordinate (C) at (523,58);
+\coordinate (D) at (344,184); \coordinate (E) at (523,184); \coordinate (F) at (319,336);
+\draw (17,200) rectangle (55,236); \node at (36,218) {$W$};
+\draw (652,42) rectangle (684,74); \node at (668,58) {$S$};
+\draw[mid=0.55] (55,218) -- (A);
+\draw[mid] (A) -- (B);
+\draw[mid] (B) -- (C);
+\draw[mid] (D) -- (B);
+\draw[mid] (A) -- (D);
+\draw[mid] (D) -- (E);
+\draw[mid] (E) -- (C);
+\draw[mid] (A) -- (F);
+\draw[mid] (F) -- (E);
+\draw[mid] (C) -- (652,58);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (2.2);
+\node at (195,197) {$A$}; \node at (340,38) {$B$}; \node at (521,38) {$C$};
+\node at (326,172) {$D$}; \node at (537,198) {$E$}; \node at (318,357) {$F$};
+\node at (128,251) {400}; \node at (243,121) {190}; \node at (435,31) {220};
+\node at (373,122) {90}; \node at (488,120) {150}; \node at (280,231) {110};
+\node at (423,216) {130}; \node at (246,305) {80}; \node at (425,292) {220};
+\node at (592,86) {400};
+\end{tikzpicture}
+\end{document}

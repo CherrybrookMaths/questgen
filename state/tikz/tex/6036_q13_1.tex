@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[black!12, even odd rule] (8,12) rectangle (1095,312) (42,75) rectangle (1058,265);
+\draw (8,12) rectangle (1095,312);
+\draw (42,75) rectangle (1058,265);
+\node[font=\fontsize{11.5}{14}\selectfont, anchor=west] at (76,38) {Tyre Pressure};
+\node[font=\fontsize{11.5}{14}\selectfont, anchor=east] at (1034,38) {kPa};
+\draw (57,157)--(1013,157);
+\foreach \k in {0,...,30} {
+  \pgfmathsetmacro\xx{57+\k*31.867}
+  \ifodd\k \draw (\xx,153)--(\xx,161); \else \draw (\xx,150)--(\xx,164);
+  \pgfmathtruncatemacro\v{\k*10}\node[font=\fontsize{8.5}{10}\selectfont, anchor=north] at (\xx,170) {\v}; \fi}
+\filldraw[fill=black!40] (837,75)--(869,75)--(853.7,157)--cycle;
+\end{tikzpicture}
+\end{document}

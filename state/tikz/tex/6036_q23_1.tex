@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \foreach \k in {1,...,8} \draw[black!30, line width=0.5pt] ({73+81.75*\k},397) -- ({73+81.75*\k},17);
+  \foreach \j in {1,...,9} \draw[black!30, line width=0.5pt] (73,{397-42.22*\j}) -- (727,{397-42.22*\j});
+  \draw[black!30, line width=0.5pt] (73,17) -- (73,397);
+  \draw (73,397) -- (727,397);
+  \foreach \k in {0,...,8} \node[font=\scriptsize] at ({73+81.75*\k},422) {\pgfmathparse{int(10*\k)}\pgfmathresult};
+  \foreach \j in {0,...,9} \node[font=\scriptsize, anchor=east] at (57,{397-42.22*\j}) {\pgfmathparse{int(10*\j)}\pgfmathresult};
+  \foreach \a/\h in {10/58,20/57,30/68,40/72,50/72,60/75,70/79}
+    \filldraw[fill=black!70, draw=black, line width=0.5pt] ({73+8.175*\a},{397-4.222*\h}) circle (5);
+  \node[font=\footnotesize] at (400,457) {Age};
+  \node[font=\footnotesize, rotate=90] at (17,207) {Resting Heart Rate};
+\end{tikzpicture}
+\end{document}

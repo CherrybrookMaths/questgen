@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\tiny]
+\fill[shade] (72,88) -- (72,106) -- plot[smooth] coordinates {(72,106) (100,118) (150,141) (185,157) (225,167) (270,178) (316,174) (350,166) (380,157) (405,153) (460,151) (500,149) (522,143) (545,129) (560,111)} -- (560,88) -- cycle;
+\draw (72,88) -- (72,106) plot[smooth] coordinates {(72,106) (100,118) (150,141) (185,157) (225,167) (270,178) (316,174) (350,166) (380,157) (405,153) (460,151) (500,149) (522,143) (545,129) (560,111)} -- (560,88);
+\draw (72,88) -- (560,88);
+\draw[aux] (72,40) -- (72,88); \draw[aux] (560,40) -- (560,88);
+\draw[<->] (72,45) -- (560,45);
+\draw[aux] (316,88) -- (316,174);
+\draw (72,97) -- (81,97) -- (81,88);
+\draw (316,97) -- (325,97) -- (325,88);
+\draw (551,88) -- (551,97) -- (560,97);
+\foreach \x in {202,440} {\draw (\x-2,81) -- (\x-2,95); \draw (\x+2,81) -- (\x+2,95);}
+\node at (318,32) {38.2 m};
+\node[anchor=east] at (66,96) {1.2 m};
+\node[anchor=west] at (318,128) {3.5 m};
+\node[anchor=west] at (563,104) {2.3 m};
+\node[align=left,anchor=west] at (634,90) {NOT TO\\[2pt]SCALE};
+\end{tikzpicture}
+\end{document}

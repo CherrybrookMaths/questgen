@@ -1352,3 +1352,17 @@ _r = db.execute("select latex from solutions where id=12540").fetchone()
 if _r and '\\begin{center}\\end{center}' in _r[0]:
     db.execute("update solutions set latex=? where id=12540", (_r[0].replace('\\begin{center}\\end{center}\n', '').replace('\\begin{center}\\end{center}', ''),))
 db.commit(); print('done QID 8195 center')
+
+# Standard batch s17 (30 Nov): the 2024 papers from the 28 Nov folder scan have no school_formal / task_code, so exam_name.py could not
+# label them; set from each paper's parsed cover (state/out/<doc>.json cover: school_formal, task_code), with the formal names the bank
+# already uses for these schools (Manly = Northern Beaches Secondary College Manly Campus; Riverview = Saint Ignatius' College). Set before
+# the held build, so the question keys come out as <year>-<School>-AT4-STD-Q*.
+for _d, _s in ((5942, 'Killara High School'), (5952, 'Knox Grammar School'), (5956, 'Northern Beaches Secondary College Manly Campus'),
+               (6011, "Saint Ignatius' College"), (6036, 'St George Girls High School'), (6045, 'Sydney Grammar School'),
+               (5872, 'Barker College'), (5961, 'Merewether High School'), (5999, "Pymble Ladies' College")):
+    db.execute("update documents set school_formal=?, task_code='AT4' where id=? and school_formal is null", (_s, _d))
+# 5872, 5961, 5999 came with no short name (documents.school); the other papers of these schools in the inventory use "Barker",
+# "Merewether" and "Pymble", so their keys read 2024-Barker-AT4-STD-Q*, 2024-Merewether-AT4-STD-Q*, 2024-Pymble-AT4-STD-Q*.
+for _d, _s in ((5872, 'Barker'), (5961, 'Merewether'), (5999, 'Pymble')):
+    db.execute("update documents set school=? where id=? and (school is null or school='')", (_s, _d))
+db.commit(); print('done s17 naming')

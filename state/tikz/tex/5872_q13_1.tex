@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=1.6mm,width=1.1mm]}}}}]
+\coordinate (S) at (95,120);
+\coordinate (A) at (170,35);
+\coordinate (B) at (290,22);
+\coordinate (K) at (433,50);
+\coordinate (C) at (307,123);
+\coordinate (D) at (172,210);
+\coordinate (E) at (330,240);
+\draw[mid] (S)--(A);
+\draw[mid] (S)--(D);
+\draw[mid] (A)--(B);
+\draw[mid] (B)--(K);
+\draw[mid] (C)--(A);
+\draw[mid] (D)--(C);
+\draw[mid] (C)--(K);
+\draw[mid] (D)--(E);
+\draw[mid] (E)--(K);
+\foreach \p in {S,A,B,K,C,D,E} \fill (\p) circle (2.2pt);
+\draw[aux] (265,2) .. controls (266,60) and (264,130) .. (272,160) .. controls (282,190) and (320,192) .. (350,183) .. controls (370,177) and (385,176) .. (400,180);
+\node at (232,13) {$11$};
+\node at (250,76) {$14$};
+\node at (233,158) {$x$};
+\node at (395,163) {$10$};
+\node[anchor=east] at (78,120) {Source};
+\node[anchor=west] at (450,50) {Sink};
+\end{tikzpicture}
+\end{document}

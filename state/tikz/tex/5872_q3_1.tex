@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\u{25.9}
+  \foreach \i in {0,...,20} \draw[black!30, line width=0.4pt] ({30+\i*\u},30) -- ({30+\i*\u},103);
+  \draw[black!30, line width=0.4pt] (30,30) -- (548,30);
+  \draw (30,103) -- (548,103);
+  \foreach \i in {0,...,20} \draw ({30+\i*\u},103) -- ({30+\i*\u},110);
+  \foreach \i in {0,2,...,20} \node[font=\small] at ({30+\i*\u},130) {$\i$};
+  \begin{scope}[line width=0.9pt]
+    \draw ({30+12*\u},41) rectangle ({30+17*\u},97);
+    \draw ({30+16*\u},41) -- ({30+16*\u},97);
+    \draw ({30+7*\u},69) -- ({30+12*\u},69);
+    \draw ({30+17*\u},69) -- ({30+18*\u},69);
+    \draw ({30+7*\u},56) -- ({30+7*\u},82);
+    \draw ({30+18*\u},56) -- ({30+18*\u},82);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

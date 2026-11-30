@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},mid/.default=0.55}
+\coordinate (A) at (120,182); \coordinate (B) at (205,85); \coordinate (C) at (308,85);
+\coordinate (D) at (205,163); \coordinate (E) at (310,160); \coordinate (F) at (190,265);
+\node[draw,inner sep=2pt] (W) at (22,183) {$W$};
+\node[draw,inner sep=2pt] (S) at (402,85) {$S$};
+\draw[mid=0.6] (W.east) -- (A);
+\draw[mid=0.6] (A) -- (B);
+\draw[mid=0.6] (A) -- (D);
+\draw[mid=0.5] (A) -- (F);
+\draw[mid=0.55] (B) -- (C);
+\draw[mid=0.6] (C) -- (S.west);
+\draw[mid=0.6] (D) -- (B);
+\draw[mid=0.55] (D) -- (E);
+\draw[mid=0.6] (E) -- (C);
+\draw[mid=0.6] (F) -- (E);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (2);
+\node at (117,166) {$A$}; \node at (205,68) {$B$}; \node at (308,68) {$C$};
+\node at (210,181) {$D$}; \node at (326,180) {$E$}; \node at (192,286) {$F$};
+\node[font=\small] at (55,210) {400}; \node[font=\small] at (143,126) {190};
+\node[font=\small] at (226,127) {90}; \node[font=\small] at (257,67) {220};
+\node[font=\small] at (355,67) {400}; \node[font=\small] at (339,140) {150};
+\node[font=\small] at (262,146) {130}; \node[font=\small] at (166,200) {110};
+\node[font=\small] at (133,243) {80}; \node[font=\small] at (272,240) {220};
+\draw[aux] (238,32) -- (360,170);
+\node[font=\small,align=left] at (395,170) {Minimum\\cut};
+\end{tikzpicture}
+\end{document}
