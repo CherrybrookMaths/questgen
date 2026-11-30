@@ -50,7 +50,8 @@ In short: flaws first, [Certain]/[Likely]/[Guessing], no filler praise.
   stands again until he says otherwise.
 - **4 more Standard batches 30 Nov (afternoon)** (owner: "Can u also begin the import of a few more batches of standard, lets go with 4 more, I've
   added more credits."): lane Batches 23-26 as s16-s19, supervised, through the API, each published as it finishes; the run stops at the
-  first billing error (the API reports no balance). After these 4 the pause stands again until he says otherwise.
+  first billing error (the API reports no balance). Owner: "I added 500 AUD" (on top of about A$50 left from the morning's ~A$200, so
+  about A$550, ~US$350): session stop US$300 for s16-s19. After these 4 the pause stands again until he says otherwise.
 - **src/ holds the exam PDFs**: never move, publish or delete them (untracked; absent in a fresh clone).
 - **Page code only in page_src/**, then `python3 tools/build_page.py`. Never edit site/review.html.
 - **CODE_HEALTH.md every round**: follow its rules, list exceptions in the report, reviewers check the diff against it.
