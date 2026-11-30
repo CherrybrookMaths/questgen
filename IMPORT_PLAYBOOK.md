@@ -588,6 +588,18 @@ bottom, until it is empty. There is no waiting-for-review limit; the early stop 
   Year 12 Advanced: 1-5 = finished b1-b5; 6 on = the owner's import order (page_importq mirror if it has rows, else
   work/importq_seed.json: 132 papers), then current syllabus newest first, then old syllabus. New papers start new batches at
   the end; numbering never reshuffles. `--reset <lane>` only before any of its batches is queued, and tell the owner.
+- **Batch numbers (1 Dec).** Owner 30 Nov, on Review's "Papers to review" going Batch 12 -> Batch 21: "why do the batch numbers not line up
+  straight?"; owner 1 Dec, to the proposal (imported batches first without a gap, then current syllabus, then old syllabus): "lets do fast publish now, and renumbering."
+  "Never reshuffles" is relaxed for this one rule: imported batches are numbered 1..N without a gap. `python3 tools/batches.py
+  --renumber "<course>|<yl>"` reorders WHOLE batches (no paper changes batch; statuses untouched): batches with an imported paper first, in
+  their order, then those with a current-syllabus paper to import, then any other, then the old-syllabus ones; empty batches are dropped.
+  It logs the old -> new map in work/batches.json and writes work/renumber/map.json; then `python3 tools/inventory.py`, `costs.py`,
+  build_bank, bank_split. The page db names queue docs by number ('<course>_<yl>_<n>'): export `queue` and `runs`, run
+  `python3 tools/batches.py --renumber-pagedb <export dir>` and apply work/renumber/pagedb_batch.json (ArtifactData batch). batch_check
+  blocks a lane whose imported batches have a gap (import a batch out of order and it says so). Import RUN ids (s14, b8, t1) are not lane
+  numbers and never change; Costs names a run by the lane batch it imported, with the run id beside it when they differ.
+  Done for Standard on 1 Dec: 21-26 (runs s14-s19) -> 13-18, 27-29 -> 19-21, old syllabus 13-19 -> 22-28 and 30-42 -> 29-41, empty 20
+  dropped. Advanced is already gap-free (its old-syllabus batches sit between current ones, 32-60 / 61-68; not renumbered: not asked).
 - **Swap** (page, db `batches/<lane>`): the paper goes to the end of the lane and every later batch passes its first paper back
   one; batches holding an imported paper are fixed. `batches.apply_swaps` = the page's `swapsApply` (page test).
 - **The queue** (db `queue/<lane>_<n>`, ordered) and **Start the queue** (db `runs` {kind:'queue', status:'requested', stop_early,

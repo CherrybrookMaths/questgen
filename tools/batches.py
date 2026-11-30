@@ -5,6 +5,12 @@ Papers shows each lane as a row of squares, one square per batch of 9).
   python3 tools/batches.py            assign new ready papers, write work/batches.json, print the lanes (tools/inventory.py
                                       calls lanes() too and writes them into site/data/inventory.json as "lanes")
   python3 tools/batches.py --print    print only, write nothing
+  python3 tools/batches.py --renumber standard|12 [--dry-run]
+                                      renumber a lane so its imported batches run 1, 2, 3 ... without a gap (owner 1 Dec, below):
+                                      writes work/batches.json (a log entry with the old -> new map) and work/renumber/map.json
+  python3 tools/batches.py --renumber-pagedb <export dir> [--map work/renumber/map.json]
+                                      the page-db writes the renumber needs (queue docs '<course>_<yl>_<n>', a requested queue run),
+                                      as an ArtifactData batch file work/renumber/pagedb_batch.json for the session to apply
 
 Each ready paper (inventory status ready_current / ready_old) of a lane is put in a numbered batch of 9 ONCE and keeps it:
   - Year 12 Advanced: batches 1-5 are the finished import batches b1-b5 (site/data/progress.json). Batch 6 onward start with the
@@ -12,13 +18,20 @@ Each ready paper (inventory status ready_current / ready_old) of a lane is put i
     work/importq_seed.json), in that order, then every other ready paper: current syllabus first, newest year first, then old
     syllabus (newest first).
   - any other lane (once its course is set up): batch 1 onward, the same order.
-  - papers a later scan finds start NEW batches after the last one; numbering never reshuffles. A batch can end short (the last
+  - papers a later scan finds start NEW batches after the last one; numbering never reshuffles, except by --renumber (below). A batch can end short (the last
     one of an assignment). A paper that stops being ready (imported, or a rule / owner answer moves it) simply drops out of its
     batch on the page and here (lanes() keeps it in the store; the page and tools/import_next.py skip it).
   - Swap (page, editors only) is NOT stored here: it is db collection `batches`, one doc per lane ('advanced_12'): {course, yl,
     swaps: [{id, by, at}]}, applied on top of these batches by apply_swaps() (and by the page's port, 32_papers_q.js swapsApply):
     the swapped paper leaves its batch for the end of the lane, and every later batch passes its first paper back one batch, so
     each batch keeps its size and number. tools/sync_pagedb.py mirrors the collection into page_batches.
+Renumbering (owner 30 Nov, on Review's "Papers to review" going Batch 12 -> Batch 21: "why do the batch numbers not line up straight?";
+owner 1 Dec, to the proposal below: "lets do fast publish now, and renumbering."): a scan appends its papers as new batches at the END of
+the lane, so in Standard the 28 Nov scan's current-syllabus papers (Batches 21-29) came after the never-imported old-syllabus Batches
+13-20, and imports s14-s19 took 21-26: Review jumped 12 -> 21. renumber() reorders WHOLE batches (no paper changes batch, statuses are
+untouched): batches holding an imported paper first (in their order), then batches with a current-syllabus paper still to import, then any
+other non-empty batch, then the old-syllabus ones; an empty batch is dropped. Numbers are positions, so that is the whole renumber; the
+log entry keeps the old -> new map. batch_check blocks a lane whose imported batches are not 1..N without a gap (imported_gaps).
 work/batches.json: {version, made, updated, lanes: {"advanced|12": {first, batches: [[paper ids]], log: [{at, from, to, papers,
 why}]}}}. If it is missing (a new sandbox) it is rebuilt from site/data/inventory.json "lanes" (tracked in git), so the numbering
 survives. --reset starts a lane over (only before any of its batches is queued: say so to the owner first).
@@ -194,8 +207,106 @@ def lanes(inv, write=True, reset=()):
     return out
 
 
+def imported_gaps(lanes_json, stat):
+    """Lane numbers missing from the run of imported batches, per lane: {lane key: [missing numbers]} (empty dict = every lane's imported
+    batches are 1..N). lanes_json: inventory "lanes" (with 'done', the finished batches before 'first'); stat: paper id -> status.
+    owner 1 Dec ("lets do fast publish now, and renumbering"): imported batches run on without a gap (tools/batch_check.py blocks)."""
+    out = {}
+    for L in lanes_json:
+        nums = {d['n'] for d in L.get('done') or []}
+        nums |= {L['first'] + k for k, b in enumerate(L['batches']) if any(stat.get(i) == 'imported' for i in b)}
+        miss = sorted(set(range(1, max(nums) + 1)) - nums) if nums else []
+        if miss: out[L['course'] + '|' + L['yl']] = miss
+    return out
+
+
+def renumber_plan(batches, first, stat):
+    """(new batches, {old number: new number}, [dropped empty old numbers]): whole batches reordered, imported first (module docstring)."""
+    def rank(b):
+        sts = {stat.get(i) for i in b}
+        return 0 if 'imported' in sts else 1 if 'ready_current' in sts else 3 if sts <= {'ready_old'} else 2
+    keep = [(first + k, b) for k, b in enumerate(batches) if b]
+    order = sorted(keep, key=lambda x: (rank(x[1]), x[0]))   # stable: each group keeps its old order
+    return [b for _, b in order], {o: first + k for k, (o, _) in enumerate(order)}, [first + k for k, b in enumerate(batches) if not b]
+
+
+RENUMBER_DIR = P + 'work/renumber/'
+
+
+def renumber(key, dry=False):
+    """owner 1 Dec: "lets do fast publish now, and renumbering." (module docstring). Idempotent: a lane already in order is left alone."""
+    import inventory
+    inv = inventory.build(sqlite3.connect('file:' + inventory.DB + '?mode=ro', uri=True))
+    stat = {p['id']: p['st'] for g in inv['groups'] for p in g['papers']}
+    st = load_store()
+    L = st['lanes'].get(key)
+    if not L: sys.exit(f'no lane {key} in {os.path.relpath(STORE, P)}')
+    new, m, dropped = renumber_plan(L['batches'], L['first'], stat)
+    moved = {o: n for o, n in m.items() if o != n}
+    before = sorted(i for b in L['batches'] for i in b)
+    assert before == sorted(i for b in new for i in b) and len(before) == len(set(before)), 'a paper would change or repeat'
+    print(f'{key}: {len(L["batches"])} batches -> {len(new)}; {len(moved)} renumbered; empty dropped: {dropped or "none"}')
+    for o, n in sorted(m.items(), key=lambda x: x[1]):
+        sts = sorted({stat.get(i) or '?' for i in L['batches'][o - L['first']]})
+        print(f'  Batch {o:>3} -> {n:>3}  ({len(L["batches"][o - L["first"]])} papers: {", ".join(sts)})')
+    if not moved and not dropped: print('already in order: nothing to do'); return m
+    if dry: print('(dry run: nothing written)'); return m
+    now = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
+    L['batches'] = new
+    L.setdefault('log', []).append({'at': now, 'why': 'owner 1 Dec: "lets do fast publish now, and renumbering." (30 Nov: "why do the batch '
+                                    'numbers not line up straight?"): imported batches first without a gap, then current syllabus, then old '
+                                    'syllabus; whole batches move, no paper changes batch', 'renumbered': {str(o): n for o, n in m.items()},
+                                    'dropped_empty': dropped})
+    st['updated'] = now
+    json.dump(st, open(STORE, 'w'), indent=1)
+    os.makedirs(RENUMBER_DIR, exist_ok=True)
+    json.dump({'lane': key, 'at': now, 'map': {str(o): n for o, n in sorted(m.items())}, 'dropped_empty': dropped},
+              open(RENUMBER_DIR + 'map.json', 'w'), indent=1)
+    print(f'-> {os.path.relpath(STORE, P)}, work/renumber/map.json; then python3 tools/inventory.py (the page reads the lanes there)')
+    return m
+
+
+def renumber_pagedb(export, mapfile):
+    """The page-db side of a renumber: queue docs are named and numbered by batch ('<course>_<yl>_<n>' {course, yl, batch, order, ...},
+    34_papers_run.js), and a queue run still 'requested' lists its batches by number. Reads an ArtifactData export folder (queue/, runs/;
+    one JSON per doc) and writes an ArtifactData batch file (set the new doc, delete the old one; runs updated in place). Writes nothing
+    to the page itself."""
+    mp = json.load(open(mapfile))
+    c, yl = mp['lane'].split('|')
+    m = {int(k): v for k, v in mp['map'].items()}
+    def docs(col):
+        out = []
+        for f in sorted(glob.glob(os.path.join(export, col, '*.json'))):
+            d = json.load(open(f))
+            data = d.get('data') if isinstance(d.get('data'), dict) else d
+            out.append((d.get('doc_id') or d.get('id') or os.path.basename(f)[:-5], data, d.get('version') or d.get('_version')))
+        return out
+    ops, notes = [], []
+    for did, d, ver in docs('queue'):
+        if d.get('course') != c or str(d.get('yl')) != yl or not str(d.get('batch', '')).isdigit(): continue
+        o = int(d['batch']); n = m.get(o)
+        if n is None: notes.append(f'queue/{did}: Batch {o} no longer exists (an empty batch dropped): delete it'); ops.append({'op': 'delete', 'collection': 'queue', 'doc_id': did}); continue
+        if n == o: continue
+        nid = f'{c}_{yl}_{n}'
+        ops.append({'op': 'set', 'collection': 'queue', 'doc_id': nid, 'data': {**d, 'batch': n, 'renumbered_from': o}})
+        ops.append({'op': 'delete', 'collection': 'queue', 'doc_id': did, **({'if_version': ver} if ver else {})})
+    for did, d, ver in docs('runs'):
+        if d.get('kind') != 'queue' or d.get('status') not in ('requested', 'running'): continue
+        q = [{**x, 'batch': m.get(int(x['batch']), x['batch'])} if x.get('course') == c and str(x.get('yl')) == yl and str(x.get('batch', '')).isdigit() else x for x in d.get('queue') or []]
+        if q != d.get('queue'): ops.append({'op': 'update', 'collection': 'runs', 'doc_id': did, 'data': {'queue': q}, **({'if_version': ver} if ver else {})})
+    # deletes first: a new name can be another doc's old name (old 27 -> 19 while old 19 -> 28)
+    ops = [o for o in ops if o['op'] == 'delete'] + [o for o in ops if o['op'] != 'delete']
+    os.makedirs(RENUMBER_DIR, exist_ok=True)
+    json.dump({'url': 'https://claude.ai/artifact/MSd3GSrwsAqwzmBX8wSC8f', 'writes': ops, 'notes': notes}, open(RENUMBER_DIR + 'pagedb_batch.json', 'w'), indent=1)
+    print(f'{len(ops)} page-db writes -> work/renumber/pagedb_batch.json' + ''.join('\n  ' + n for n in notes))
+
+
 def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if '--renumber' in sys.argv: renumber(sys.argv[sys.argv.index('--renumber') + 1], dry='--dry-run' in sys.argv); return
+    if '--renumber-pagedb' in sys.argv:
+        mf = sys.argv[sys.argv.index('--map') + 1] if '--map' in sys.argv else RENUMBER_DIR + 'map.json'
+        renumber_pagedb(sys.argv[sys.argv.index('--renumber-pagedb') + 1], mf); return
     import inventory
     db = sqlite3.connect('file:' + inventory.DB + '?mode=ro', uri=True)
     inv = inventory.build(db)

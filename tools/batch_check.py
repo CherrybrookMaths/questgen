@@ -336,6 +336,16 @@ try:
         B(f'lane counts differ from the summary: {len(set(_inl))} ready papers in lane batches, {len(_ready)} ready in the summary: run python3 tools/inventory.py (it assigns new ready papers to batches)')
     else: I(f'lanes: {len(_ready)} ready papers (+{len(_big)} big PDFs for later) in {sum(len(L["batches"]) for L in _iv.get("lanes") or [])} batches; statuses add up to {_iv["totals"]["papers"]} papers')
 except Exception as e: W(f'lanes check failed: {e}')
+# owner 30 Nov, on Review's "Papers to review" going Batch 12 -> Batch 21: "why do the batch numbers not line up straight?"; owner 1 Dec: "lets
+# do fast publish now, and renumbering." Every lane's imported batches are numbered 1..N without a gap (tools/batches.py imported_gaps)
+try:
+    import batches as _BT
+    _gap = _BT.imported_gaps(_iv.get('lanes') or [], {i: s for i, (c, y, s) in _st.items()})
+    for _k, _m in _gap.items():
+        B(f'{_k}: imported batches are not numbered 1..N without a gap (missing {", ".join(map(str, _m[:8]))}): python3 tools/batches.py --renumber "{_k}", '
+          f'python3 tools/inventory.py, then python3 tools/batches.py --renumber-pagedb <queue + runs export> for the page db (IMPORT_PLAYBOOK "Batch numbers")')
+    if not _gap: I(f'lanes: imported batches numbered without a gap in {len(_iv.get("lanes") or [])} lane(s)')
+except Exception as e: W(f'batch-number check failed: {e}')
 # ======== end of the lanes block ========
 # owner 16 Nov: "duplicate exams will never be batched and imported right?" A recorded copy (duplicate_file, "copy of document <id>")
 # is in no paper's files and no lane batch: tools/inventory.py keeps it out; this blocks a build where one got back in.

@@ -67,6 +67,17 @@ def build():
                         'per_paper': round(usd / max(len(papers), 1), 2), 'per_question': round(usd / q, 3) if q else None,
                         'steps': {st: round(v, 2) for st, v in sorted(steps.items(), key=lambda x: -x[1])},
                         'models': sorted({r.get('model') for r in rows if r.get('model')})})
+    # owner 1 Dec ("lets do fast publish now, and renumbering"): a run id (s14) is not the lane batch it imported (Standard Batch 13 since the
+    # renumber; tools/batches.py renumber). 'lane' = the lane batch holding most of the run's papers, by doc id; the page names the batch by
+    # it and shows the run id beside it when they differ
+    try:
+        lanes = json.load(open(paths.S + 'work/batches.json'))['lanes']
+        where = {i: (key.split('|')[0], L['first'] + k) for key, L in lanes.items() for k, b in enumerate(L['batches']) for i in b}
+        for b in batches:
+            got = collections.Counter(where[p['doc']][1] for p in b['papers'] if where.get(p['doc'], ('',))[0] == b['course'])
+            if got: b['lane'] = got.most_common(1)[0][0]
+    except (OSError, ValueError, KeyError):
+        pass
     adv = [b for b in batches if b['course'] == 'advanced']   # the queue estimate is per course: Advanced's from Advanced batches
     pp = [b['per_paper'] for b in adv]
     np_ = sum(len(b['papers']) for b in adv)
