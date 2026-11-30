@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.05556cm,y=0.1505cm]
+\foreach \i in {2,4,...,80} \draw[black!22, line width=0.4pt] (\i,0)--(\i,30);
+\foreach \j in {1,...,30} \draw[black!22, line width=0.4pt] (0,\j)--(80,\j);
+\foreach \i in {20,40,60,80} \draw[black!45, line width=0.5pt] (\i,0)--(\i,30);
+\foreach \j in {10,20,30} \draw[black!45, line width=0.5pt] (0,\j)--(80,\j);
+\draw[->] (0,0)--(86.5,0);
+\draw[->] (0,0)--(0,31.2);
+\draw[line width=0.9pt] (0,15)--(85,23.5);
+\draw[line width=0.9pt] (0,10)--(85,27);
+\foreach \k in {5,10,...,30} \node[anchor=east] at (-1.5,\k) {$\k$};
+\node at (-3.4,-3) {$0$};
+\foreach \k in {20,40,60,80} \node at (\k,-3) {$\k$};
+\node[anchor=west] at (86.8,0) {$x$};
+\node[anchor=south] at (-1,31.2) {$y$};
+\end{tikzpicture}
+\end{document}

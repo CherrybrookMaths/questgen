@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (47,237); \coordinate (TL) at (205,118); \coordinate (T) at (402,80);
+\coordinate (TR) at (601,120); \coordinate (B) at (737,243); \coordinate (C) at (293,207);
+\coordinate (BL) at (205,378); \coordinate (BR) at (537,363);
+\foreach \p/\q in {A/TL,TL/T,T/TR,A/C,C/T,C/TR,C/BL,C/BR,A/BL,BL/BR,BR/TR,TR/B,BR/B}
+  \draw[mid] (\p) -- (\q);
+\foreach \p in {A,TL,T,TR,B,C,BL,BR} \fill (\p) circle (1.8pt);
+\draw[dash pattern=on 5pt off 3pt] (478,25) .. controls (420,140) and (410,300) .. (385,430);
+\node[font=\large] at (492,20) {30};
+\node[font=\large,anchor=east] at (40,240) {$A$};
+\node[font=\large,anchor=west] at (743,245) {$B$};
+\node[font=\large] at (662,150) {15};
+\node[font=\large] at (628,335) {20};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\setlength\treeL{3.6cm}
+\setlength\fboxrule{0.6pt}\setlength\fboxsep{0pt}
+\newcommand\ansbox{\fbox{\rule{0pt}{1.05cm}\hspace{0.78cm}}}
+\begin{document}
+\begin{tikzpicture}
+\treewidth{1}{Red}\treewidth{1}{Blue}\treewidth{2}{Red}\treewidth{2}{Blue}
+\treecolumns{2}
+\treeroot{r}{-4.19cm}
+\treenode{R}{1}{-2.667cm}{Red}
+\treenode{B}{1}{-5.715cm}{Blue}
+\treenode{RR}{2}{-1.842cm}{Red}
+\treenode{RB}{2}{-3.493cm}{Blue}
+\treenode{BR}{2}{-4.890cm}{Red}
+\treenode{BB}{2}{-6.541cm}{Blue}
+\treebranch{r}{R}{$\dfrac{7}{20}$}
+\treebranch{r}{B}{\ansbox}
+\treebranch{R}{RR}{$\dfrac{6}{19}$}
+\treebranch{R}{RB}{$\dfrac{13}{19}$}
+\treebranch{B}{BR}{$\dfrac{7}{19}$}
+\treebranch{B}{BB}{\ansbox}
+\treehead{1}{-0.30cm}{First Draw}
+\treehead{2}{-0.30cm}{Second Draw}
+\end{tikzpicture}
+\end{document}

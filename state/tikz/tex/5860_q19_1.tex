@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\top{(97,8)(140,5)(180,10)(196,24)(200,52)(210,70)(232,72)(260,62)(292,48)(318,53)(340,66)(358,76)}
+\def\bot{(358,320)(340,336)(300,344)(240,346)(180,341)(140,342)(112,350)(97,365)}
+\path[shade hatch reverse] plot[smooth] coordinates {\top} -- plot[smooth] coordinates {\bot} -- cycle;
+\draw plot[smooth] coordinates {\top};
+\draw plot[smooth] coordinates {\bot};
+\draw[postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}] (97,365) -- (97,8);
+\draw[postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}] (358,320) -- (358,76);
+\node at (38,215) {$12\text{ m}$};
+\node at (432,217) {$8\text{ m}$};
+\draw[aux] (97,387) -- (358,387);
+\draw (97,380) -- (97,394);
+\draw (358,380) -- (358,394);
+\node at (228,438) {$8\text{ m}$};
+\end{tikzpicture}
+\end{document}

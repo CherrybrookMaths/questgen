@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (15,25) -- (818,25);
+\draw (115,25) -- (115,178);
+\foreach \y/\s in {50/2,102/3,152/4} \node at (65,\y) {\s};
+\foreach \x/\l in {155/3,245/4,332/9} \node at (\x,50) {\l};
+\foreach \x/\l in {155/1,245/2,332/5,422/7} \node at (\x,102) {\l};
+\foreach \x/\l in {155/1,245/2,332/3,422/3,508/4,598/5,688/6,775/7} \node at (\x,152) {\l};
+\node at (938,56) {Key};
+\draw (920,90) -- (1100,90);
+\draw (1015,90) -- (1015,132);
+\node at (965,111) {2};
+\node at (1068,111) {3};
+\node at (1035,196) {23 secs};
+\end{tikzpicture}
+\end{document}

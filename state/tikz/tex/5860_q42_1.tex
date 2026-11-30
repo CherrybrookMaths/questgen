@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O1) at (117,118); \coordinate (O2) at (228,118);
+\coordinate (T) at (172.5,21.9); \coordinate (Bt) at (172.5,214.1);
+\fill[black!30, even odd rule] (O1) circle (111) (O1)--(T)--(O2)--(Bt)--cycle;
+\fill[black!30, even odd rule] (O2) circle (111) (O1)--(T)--(O2)--(Bt)--cycle;
+\draw (O1) circle (111); \draw (O2) circle (111);
+\draw (O1)--(T)--(O2)--(Bt)--cycle;
+\fill (O1) circle (1.6pt); \fill (O2) circle (1.6pt);
+\node[anchor=east] at (110,128) {\halo{$O_1$}};
+\node[anchor=west] at (234,128) {\halo{$O_2$}};
+\end{tikzpicture}
+\end{document}

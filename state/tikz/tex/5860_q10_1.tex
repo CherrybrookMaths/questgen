@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.2316cm,y=0.1707cm]
+\draw[black!22, line width=0.4pt] (0,0) grid[step=1] (30,30);
+\draw[black!45, line width=0.5pt] (0,0) grid[step=5] (30,30);
+\draw (0,0)--(30.5,0);
+\draw (0,0)--(0,31.8);
+\foreach \k in {1,...,30} {\draw (\k,0)--(\k,-0.45); \draw (0,\k)--(-0.33,\k);}
+\draw[line width=0.9pt] (0,0)--(16,32);
+\draw[line width=0.9pt] (0,5)--(27,32);
+\foreach \k in {5,10,...,30} {\node[anchor=east] at (-0.7,\k) {\k}; \node[anchor=north] at (\k,-1.1) {\k};}
+\node[anchor=south] at (16.6,32.1) {Revenue};
+\node[anchor=south] at (27.9,32.1) {Cost};
+\node[rotate=90] at (-5.2,14.9) {Amount (\$)};
+\node at (14.9,-6.2) {Number of items};
+\end{tikzpicture}
+\end{document}

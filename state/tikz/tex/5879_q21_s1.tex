@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+  \coordinate (A) at (172,78);
+  \coordinate (B) at (880,102);
+  \coordinate (G) at (526,220);
+  \coordinate (C) at (54,387);
+  \coordinate (D) at (998,386);
+  \coordinate (E) at (408,503);
+  \coordinate (F) at (644,503);
+  \draw (A)--(C) (C)--(E) (E)--(G) (E)--(F) (F)--(D) (D)--(B);
+  \foreach \p in {A,B,G,C,D,E,F} \fill (\p) circle[radius=0.12cm];
+  \node at (168,42) {$A$};
+  \node at (879,66) {$B$};
+  \node at (525,184) {$G$};
+  \node at (28,374) {$C$};
+  \node at (1022,372) {$D$};
+  \node at (376,515) {$E$};
+  \node at (669,511) {$F$};
+  \node at (140,235) {$11$};
+  \node at (230,470) {$7$};
+  \node at (442,360) {$6$};
+  \node at (526,483) {$5$};
+  \node at (835,465) {$9$};
+  \node at (970,235) {$12$};
+\end{tikzpicture}
+\end{document}

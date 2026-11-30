@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{(182+(#1-20)*31.2)}
+% axis
+\draw[<->] (165,396) -- (1135,396);
+\foreach \v in {20,...,50} \draw ({182+(\v-20)*31.2},390) -- ({182+(\v-20)*31.2},402);
+\foreach \v in {20,25,...,50} \node[font=\small] at ({182+(\v-20)*31.2},423) {\v};
+% box plot Group A
+\begin{scope}[line width=0.9pt]
+\draw ({182+3*31.2},82) -- ({182+9*31.2},82);
+\draw ({182+21*31.2},82) -- ({182+27*31.2},82);
+\draw ({182+3*31.2},50) -- ({182+3*31.2},115);
+\draw ({182+27*31.2},50) -- ({182+27*31.2},115);
+\draw ({182+9*31.2},18) rectangle ({182+21*31.2},145);
+\draw ({182+15*31.2},18) -- ({182+15*31.2},145);
+\end{scope}
+\node at (90,75) {Group $A$};
+\node at (90,265) {Group $X$};
+\end{tikzpicture}
+\end{document}

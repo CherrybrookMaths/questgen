@@ -2,23 +2,21 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\def\dy{14.333}
-\foreach \k in {1,...,9} \draw[black!30] (110,735-\k*\dy)--(1062,735-\k*\dy);
+\foreach \j in {1,...,8} \draw[black!30] (110,{735-\j*71.667})--(1062,{735-\j*71.667});
 \draw (110,90) rectangle (1062,735);
 % bars
-\def\bw{158.67}
 \foreach \i/\h in {0/41,1/22,2/13,3/11,4/9,5/4}
-  \draw[line width=0.9pt] (110+\i*\bw,735)--(110+\i*\bw,735-\h*\dy)--(110+\i*\bw+\bw,735-\h*\dy)--(110+\i*\bw+\bw,735);
+  \draw[line width=0.9pt] ({110+\i*158.67},735)--({110+\i*158.67},{735-\h*14.333})--({268.67+\i*158.67},{735-\h*14.333})--({268.67+\i*158.67},735);
 % cumulative line
-\draw[line width=0.9pt] (189.3,735-41*6.45) -- (348,735-63*6.45) -- (506.7,735-76*6.45) -- (665.3,735-87*6.45) -- (824,735-96*6.45) -- (982.7,735-100*6.45);
+\draw[line width=0.9pt] (189.3,{735-41*6.45}) -- (348,{735-63*6.45}) -- (506.7,{735-76*6.45}) -- (665.3,{735-87*6.45}) -- (824,{735-96*6.45}) -- (982.7,{735-100*6.45});
 % tick labels
-\foreach \k in {0,...,9}{
-  \pgfmathtruncatemacro\v{5*\k}\pgfmathtruncatemacro\p{10*\k}
-  \node[anchor=east,font=\footnotesize] at (100,735-\k*\dy) {\v};
-  \node[anchor=west,font=\footnotesize] at (1073,735-\k*\dy) {\p\%};}
+\foreach \j/\v/\p in {0/0/0,1/5/10,2/10/20,3/15/30,4/20/40,5/25/50,6/30/60,7/35/70,8/40/80,9/45/90}{
+  \node[anchor=east,font=\small] at (100,{735-\j*71.667}) {\v};}
+\foreach \j/\p in {0/0,1/10,2/20,3/30,4/40,5/50,6/60,7/70,8/80,9/90,10/100}{
+  \node[anchor=west,font=\small] at (1073,{735-\j*64.5}) {\p\%};}
 % categories
 \foreach \i/\t in {0/Late Delivery,1/Transportation Damage,2/Delivery to Wrong Address,3/Failure to Notify of Delivery,4/Damage on Delivery,5/Incorrectly Addressed}
-  \node[rotate=60,anchor=east,font=\small,inner sep=1pt] at (110+\i*\bw+\bw/2+8,756) {\t};
+  \node[rotate=60,anchor=east,font=\normalsize,inner sep=1pt] at ({189.3+\i*158.67+6},756) {\t};
 \node[font=\normalsize\bfseries] at (586,38) {DELIVERY COMPLAINTS};
 \node[rotate=90,font=\normalsize\bfseries] at (32,413) {Number of cases};
 \node[rotate=90,font=\normalsize\bfseries] at (1178,413) {Percentage};

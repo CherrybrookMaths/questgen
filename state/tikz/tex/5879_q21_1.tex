@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+  \coordinate (A) at (266,95);
+  \coordinate (B) at (929,118);
+  \coordinate (G) at (598,229);
+  \coordinate (C) at (156,383);
+  \coordinate (D) at (1039,383);
+  \coordinate (E) at (488,494);
+  \coordinate (F) at (708,494);
+  \draw (A)--(B) (A)--(G) (B)--(G) (A)--(C) (C)--(G) (G)--(D) (B)--(D) (C)--(E) (G)--(E) (E)--(F) (F)--(D);
+  \foreach \p in {A,B,G,C,D,E,F} \fill (\p) circle[radius=0.1cm];
+  \node at (598,85) {14};
+  \node at (433,141) {13};
+  \node at (764,151) {18};
+  \node at (185,240) {11};
+  \node at (1010,250) {12};
+  \node at (376,285) {8};
+  \node at (819,285) {10};
+  \node at (518,361) {6};
+  \node at (303,460) {7};
+  \node at (891,460) {9};
+  \node at (598,516) {5};
+  \node at (266,55) {Atlas HQ};
+  \node at (929,78) {Brightworks};
+  \node at (598,193) {GridPoint};
+  \node[anchor=east] at (144,390) {CloudNine};
+  \node[anchor=west] at (1050,366) {DigiCore};
+  \node[anchor=east] at (476,500) {Echo Systems};
+  \node[anchor=west] at (718,500) {FlexNet};
+\end{tikzpicture}
+\end{document}

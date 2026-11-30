@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, nd/.style={circle,draw,minimum size=1.0cm,inner sep=0pt}]
+\node[nd] (S) at (128,253) {};
+\node[nd] (N1) at (355,88) {};
+\node[nd] (N2) at (408,310) {};
+\node[nd] (N3) at (675,312) {};
+\node[nd] (N4) at (288,530) {};
+\node[nd] (N5) at (853,457) {};
+\node[nd] (N6) at (878,50) {};
+\node[nd] (F) at (1148,300) {};
+\node[anchor=east] at (S.west) {Start};
+\node[anchor=west,xshift=4pt] at (F.east) {Finish};
+\draw[->] (S) -- (N1);
+\draw[->] (S) -- (N2);
+\draw[->] (S) -- (N4);
+\draw[->] (N2) -- (N1);
+\draw[->] (N1) -- (N6);
+\draw[->] (N2) -- (N3);
+\draw[->] (N3) -- (N5);
+\draw[->] (N4) -- (N5);
+\draw[->] (N5) -- (N6);
+\node at (598,42) {G (7)};
+\node at (450,200) {C (14)};
+\node at (145,420) {F (5)};
+\node at (540,550) {J (9)};
+\end{tikzpicture}
+\end{document}

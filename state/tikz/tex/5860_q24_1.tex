@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(147,438)},xscale=2.7075,yscale=-0.08743]
+  \foreach \v in {20,40,...,200} \draw[black!25,line width=0.4pt] (\v,0) -- (\v,4000);
+  \foreach \v in {500,1000,...,4000} \draw[black!25,line width=0.4pt] (0,\v) -- (200,\v);
+  \draw[->] (0,0) -- (212.5,0);
+  \draw[->] (0,0) -- (0,4215);
+  \draw[line width=0.9pt] (0,0) -- (212,4240);
+  \draw[line width=0.9pt] (0,700) -- (212,3244);
+\end{scope}
+\draw (147,438) circle (6);
+\foreach \v in {500,1000,...,4000} \node[anchor=east] at (137,{438-0.08743*\v}) {$\v$};
+\node[anchor=north] at (417,452) {$100$};
+\node[anchor=north] at (688,452) {$200$};
+\node[anchor=west] at (733,60) {Income};
+\node[anchor=west] at (731,153) {Cost};
+\node at (417,16) {\bfseries Planned Income and Cost for the Dance};
+\node at (378,518) {Number of people, $x$};
+\node[rotate=90] at (20,262) {Dollars};
+\end{tikzpicture}
+\end{document}

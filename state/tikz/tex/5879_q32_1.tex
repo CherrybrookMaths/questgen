@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{70}\def\oy{855}\def\ux{193.5}\def\uy{1.9375}
+% minor grid (every 0.2 in t, every 20 in P), skipping major lines
+\foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19}
+  \draw[black!15,line width=0.4pt] ({\ox+\i*0.2*\ux},\oy)--({\ox+\i*0.2*\ux},{\oy-440*\uy});
+\foreach \j in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21}
+  \draw[black!15,line width=0.4pt] (\ox,{\oy-\j*20*\uy})--({\ox+3.88*\ux},{\oy-\j*20*\uy});
+% major grid
+\foreach \i in {1,2,3}
+  \draw[black!45,line width=0.6pt] ({\ox+\i*\ux},\oy)--({\ox+\i*\ux},{\oy-440*\uy});
+\foreach \j in {1,2,3,4}
+  \draw[black!45,line width=0.6pt] (\ox,{\oy-\j*100*\uy})--({\ox+3.88*\ux},{\oy-\j*100*\uy});
+\draw[black!55,line width=0.6pt] (0,{\oy-440*\uy})--({\ox+3.88*\ux},{\oy-440*\uy});
+% axes
+\draw[->] (\ox,\oy)--(832,\oy);
+\draw[->] (\ox,\oy)--(\ox,-14);
+\node[font=\small] at (88,24) {$P$};
+\node[font=\small] at (812,834) {$t$};
+\foreach \j in {1,2,3,4} \node[font=\small,anchor=east] at (60,{\oy-\j*100*\uy}) {\j00};
+\foreach \i in {1,2,3} \node[font=\small] at ({\ox+\i*\ux},883) {\i};
+\node[font=\small] at (42,883) {0};
+\end{tikzpicture}
+\end{document}

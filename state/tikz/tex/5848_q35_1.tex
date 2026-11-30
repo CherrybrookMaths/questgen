@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (75,523); \coordinate (Q) at (75,133); \coordinate (P) at (75,270); \coordinate (T) at (390,445);
+\draw[aux,->] (C) -- (75,15);
+\draw[aux] (Q) -- (T);
+\draw[aux] (P) -- (T);
+\draw[aux,->] (C) -- (T);
+\draw[aux,->] ([shift={(90:1.08cm)}]C) arc[start angle=90, end angle=13.9, radius=1.08cm];
+\node at (103,488) {65$^\circ$};
+\node at (108,25) {$N$};
+\node at (32,133) {$Q$};
+\node at (24,280) {$P$};
+\node at (430,455) {$T$};
+\node at (50,567) {$C$};
+\node at (242,528) {4 km};
+\node[align=center] at (558,203) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

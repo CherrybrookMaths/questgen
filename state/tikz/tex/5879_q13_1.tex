@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8382cm,y=0.17526cm]
+\foreach \a/\f in {1.5/3,2.5/8,3.5/18,4.5/24,5.5/27,6.5/29,7.5/30} \fill[black!30] (\a,0) rectangle (\a+1,\f);
+\foreach \i in {0,0.5,...,10} \draw[black!40,line width=0.3pt] (\i,0)--(\i,30);
+\foreach \j in {1,...,30} \draw[black!40,line width=0.3pt] (0,\j)--(10,\j);
+\foreach \a/\f in {1.5/3,2.5/8,3.5/18,4.5/24,5.5/27,6.5/29,7.5/30} \draw (\a,0) rectangle (\a+1,\f);
+\draw[->] (-0.53,0)--(10.35,0);
+\draw[->] (-0.53,0)--(-0.53,31.8);
+\draw[fill=white,draw=none] (-0.33,-0.6) rectangle (-0.24,0.6);
+\draw (-0.38,-0.7)--(-0.28,0.7); \draw (-0.29,-0.7)--(-0.19,0.7);
+\foreach \j in {1,...,29} {\pgfmathtruncatemacro\m{mod(\j,5)}\ifnum\m=0\else\draw[line width=0.4pt] (-0.53,\j)--(-0.58,\j);\fi}
+\foreach \j in {5,10,...,30} {\draw (-0.53,\j)--(-0.62,\j); \node[anchor=east,inner sep=1pt] at (-0.64,\j) {\j};}
+\foreach \i in {0,...,10} {\draw (\i,0)--(\i,-0.6); \pgfmathtruncatemacro\lab{\i+10}\node[anchor=north,inner sep=1pt] at (\i,-0.9) {\lab};}
+\node at (5.15,-5.0) {Age of student (in years)};
+\node[rotate=90] at (-1.45,15) {Cumulative frequency};
+\end{tikzpicture}
+\end{document}

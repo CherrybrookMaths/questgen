@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\m{318}\def\s{73}\def\H{255}
+\fill[shade] plot[domain=55:428,samples=90,smooth] (\x,{260-\H*exp(-((\x-\m)/\s)*((\x-\m)/\s)/2)}) -- (428,260) -- (55,260) -- cycle;
+\draw[<->] (5,260) -- (640,260);
+\draw[line width=0.9pt] plot[domain=55:581,samples=90,smooth] (\x,{260-\H*exp(-((\x-\m)/\s)*((\x-\m)/\s)/2)});
+\draw (428,260) -- (428,{260-\H*exp(-((428-\m)/\s)*((428-\m)/\s)/2)});
+\node[font=\large] at (428,285) {$a$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (355,232);
+\coordinate (A) at (611,83);
+\coordinate (D) at (295,129);
+\coordinate (C) at (117,232);
+\coordinate (B) at (415,400);
+\fill[shade] (C)--(O)--(B)--cycle;
+\draw (O)--(A) (O)--(D) (O)--(C) (O)--(B);
+\draw (A)--(D)--(C)--(B)--cycle;
+\draw[aux,->] (O)--(355,42);
+\node[font=\footnotesize] at (355,20) {N};
+\node[font=\footnotesize,anchor=west] at (617,76) {$A$ (060$^\circ$)};
+\node[font=\footnotesize] at (250,105) {$D$ (330$^\circ$)};
+\node[font=\footnotesize,anchor=east] at (110,232) {$C$ (270$^\circ$)};
+\node[font=\footnotesize] at (418,424) {$B$};
+\node[font=\footnotesize] at (377,254) {$O$};
+\node[font=\footnotesize] at (235,216) {80 m};
+\node[font=\footnotesize,rotate=-59.8] at (311,191) {40 m};
+\node[font=\footnotesize,rotate=30.2] at (471,140) {100 m};
+\node[font=\footnotesize,rotate=-79.3] at (407,320) {60 m};
+\node[font=\footnotesize] at (283,266) {\halo{$2255.26\ \text{m}^2$}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\small}]
+\coordinate (R) at (236,133); \coordinate (W) at (236,328); \coordinate (C) at (37,492);
+\draw[aux,->] (R) -- (236,30);
+\draw (R)--(W)--(C)--cycle;
+\foreach \p in {R,W,C} \fill (\p) circle (1.6pt);
+\node at (237,12) {N};
+\node at (254,136) {$R$}; \node at (256,336) {$W$}; \node at (15,516) {$C$};
+\node at (196,312) {$130^\circ$};
+\node[align=left] at (423,272) {NOT TO\\[-2pt]SCALE};
+\end{tikzpicture}
+\end{document}

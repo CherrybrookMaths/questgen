@@ -6,8 +6,8 @@
 \foreach \a/\h in {1.5/3,4.5/6,7.5/11,10.5/18,13.5/16,16.5/5,19.5/2}
   \fill[black!30] (\a,0) rectangle (\a+3,\h);
 % grid
-\foreach \x in {0.5,1,...,24} \draw[black!30] (\x,0)--(\x,20);
-\foreach \y in {1,...,20} \draw[black!30] (0,\y)--(24,\y);
+\foreach \x in {1,...,24} \draw[black!40] (\x,0)--(\x,20);
+\foreach \y in {1,...,20} \draw[black!40] (0,\y)--(24,\y);
 % bar outlines
 \foreach \a/\h in {1.5/3,4.5/6,7.5/11,10.5/18,13.5/16,16.5/5,19.5/2}
   \draw[line width=0.9pt] (\a,0) rectangle (\a+3,\h);
@@ -18,7 +18,7 @@
 \foreach \y in {1,...,20} \draw (0,\y)--++(-0.1cm,0);
 \foreach \x in {3,6,...,21} \node[anchor=north,font=\small] at (\x,-0.7) {$\x$};
 \foreach \y in {2,4,...,20} \node[anchor=east,font=\small] at (-0.3,\y) {$\y$};
-\node[rotate=90,font=\large] at (-1.73,9.6) {Frequency};
-\node[font=\large] at (11.5,-2.95) {Class Centre};
+\node[rotate=90,font=\normalsize] at (-1.73,9.6) {Frequency};
+\node[font=\normalsize] at (11.5,-3.0) {Class Centre};
 \end{tikzpicture}
 \end{document}

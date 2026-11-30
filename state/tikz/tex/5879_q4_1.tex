@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (25,63); \coordinate (B) at (167,28); \coordinate (C) at (168,134);
+\coordinate (D) at (447,100); \coordinate (E) at (309,168);
+\draw (A)--(B)--(D)--(E)--(C)--(A); \draw (B)--(C)--(D);
+\draw (150,164) ellipse (42 and 30);
+\foreach \p in {A,B,C,D,E} \fill (\p) circle (1.8pt);
+\end{tikzpicture}
+\end{document}

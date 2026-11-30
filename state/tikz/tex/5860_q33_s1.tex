@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.55]
+\draw (12,8) rectangle (1205,578);
+\coordinate (B) at (833,130); \coordinate (R) at (313,195); \coordinate (C) at (528,290);
+\coordinate (S) at (353,440); \coordinate (M) at (838,462);
+\draw[mid] (B)--(R); \draw[mid] (B)--(C); \draw[mid] (C)--(R); \draw[mid=0.45] (M)--(C);
+\draw[mid] (M)--(B); \draw[mid] (R)--(S); \draw[mid] (C)--(S);
+\foreach \p in {B,R,C,S,M} \fill (\p) circle (2.2pt);
+\node at (812,108) {$B$}; \node at (280,186) {$R$}; \node at (486,291) {$C$};
+\node at (322,447) {$S$}; \node at (862,484) {$M$};
+\node at (560,128) {$15$}; \node at (632,213) {$10$}; \node at (455,234) {$8$};
+\node at (288,323) {$16$}; \node at (468,403) {$25$}; \node at (742,368) {$20$}; \node at (875,288) {$8$};
+\end{tikzpicture}
+\end{document}
