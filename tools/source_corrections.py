@@ -1231,3 +1231,14 @@ for sid, lat, crit, note, extra in C33:
     m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C33 (s15)')
+
+# Standard batch s16 (30 Nov): the 2024/2025 papers from the 28 Nov folder scan have no school_formal / task_code, so exam_name.py could
+# not label them; set from each paper's parsed cover (state/out/<doc>.json cover: school_formal, task_code; all in the NSW school list).
+# Set before the held build this time, so the question keys come out as <year>-<School>-AT4-STD-Q* (s14/s15 had to re-key "-TRIAL-").
+for _d, _s in ((5873, 'Barker College'), (5847, 'Abbotsleigh'), (5859, 'Ascham School'), (5877, 'Blacktown Boys High School'),
+               (5888, 'Caringbah High School'), (5901, 'Gosford High School'), (5908, 'Hornsby Girls High School'),
+               (5914, 'Hunters Hill High School'), (5925, 'Hurlstone Agricultural High School')):
+    db.execute("update documents set school_formal=?, task_code='AT4' where id=? and school_formal is null", (_s, _d))
+# 5873 came with no short name (documents.school); the other Barker papers in the inventory use "Barker", so its keys read 2025-Barker-AT4-STD-Q*.
+db.execute("update documents set school='Barker' where id=5873 and (school is null or school='')")
+db.commit(); print('done s16 naming')

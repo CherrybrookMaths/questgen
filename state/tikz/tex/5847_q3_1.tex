@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{112+37.8*#1}
+\def\Y#1{678-6.21*#1}
+\foreach \i in {1,...,10} \draw[black!45,line width=0.4pt] ({\X{\i}},678) -- ({\X{\i}},{\Y{100}});
+\foreach \j in {20,40,...,100} \draw[black!45,line width=0.4pt] (112,{\Y{\j}}) -- ({\X{10}},{\Y{\j}});
+\draw[->] (112,678) -- (527,678);
+\draw[->] (112,678) -- (112,12);
+\draw[line width=0.9pt] (112,678) -- ({\X{6.6667}},{\Y{100}});
+\foreach \i in {0,...,10} \node[below] at ({\X{\i}},683) {$\i$};
+\foreach \j in {0,20,...,100} \node[left] at (107,{\Y{\j}}) {$\j$};
+\node[rotate=90] at (25,370) {Income (\$)};
+\node at (300,742) {Number of picture frames sold};
+\end{tikzpicture}
+\end{document}

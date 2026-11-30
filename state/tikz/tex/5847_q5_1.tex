@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ux{47.5}\def\uy{100}\def\ox{368}\def\oy{538}
+\begin{scope}[shift={(\ox,\oy)},x=47.5*0.0127cm,y=-100*0.0127cm]
+\draw[<->] (-7.75,0) -- (7.6,0) node[right] {$x$};
+\draw[<->] (0,-2.25) -- (0,5.3) node[above] {$y$};
+\foreach \i in {-7,...,-1,1,2,...,7} {\draw (\i,0.06) -- (\i,-0.06); \node[below] at (\i,-0.06) {$\i$};}
+\foreach \j in {-2,-1,1,2,...,5} {\draw (0.12,\j) -- (-0.12,\j); \node[right] at (0.12,\j) {$\j$};}
+\draw[<->] (-7.45,-0.725) -- (5.1,5.55);
+\draw[<->] (7.45,-0.725) -- (-5.1,5.55);
+\draw[<->] (-2.6,-2.2) -- (-1.1,5.2) ;
+\end{scope}
+\end{tikzpicture}
+\end{document}
