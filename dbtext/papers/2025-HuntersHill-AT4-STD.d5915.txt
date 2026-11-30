@@ -636,33 +636,35 @@ document
   option A
     latex: 
     is_correct: 0
-    key_source: extracted
+    key_source: corrected
     figure_key: 5915_q8_1
   option B
     latex: 
-    is_correct: 0
-    key_source: extracted
+    is_correct: 1
+    key_source: corrected
     figure_key: 5915_q8_2
   option C
     latex: 
-    is_correct: 1
-    key_source: extracted
+    is_correct: 0
+    key_source: corrected
     figure_key: 5915_q8_3
   option D
     latex: 
     is_correct: 0
-    key_source: extracted
+    key_source: corrected
     figure_key: 5915_q8_4
   solution 12798
     source: extracted
     latex: |
-      A correlation coefficient from $-0.75$ to $-0.99$ is a strong negative correlation.
+      A correlation coefficient from $-0.75$ to $-0.99$ is a strong negative correlation, so the points lie close to a straight line that slopes down, with some scatter.
 
-      So $r=-0.87$ is the diagram showing a strong negative relationship, option C.
+      Option C has every point exactly on a line, which is a perfect negative correlation ($r=-1$). Option B shows a strong negative relationship with some scatter, which fits $r=-0.87$.
+
+      This is option B.
     source_document_id: 5915
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {}
+    meta_json: {"edited_from_original": "Checker 30 Nov (\"make the answer to be b\"): the paper keyed option C, whose points all lie on one straight line (r = -1); r = -0.87 is strong negative with some scatter, which is option B. Key changed to B."}
   figure 5915_q8_1.png
     page: 4
     bbox: [107, 113, 280, 255]
@@ -1150,13 +1152,15 @@ document
     latex: |
       \exfigure{5915_q13_s1}
 
-      The bearing of $O$ from Barry is $130^\circ$.
+      Triangle $OAB$ is isosceles ($OA=OB=2$ km) with $\angle OAB=50^\circ$ (alternate angles with the north line at $O$), so $\angle OBA=50^\circ$ and $\angle AOB=80^\circ$.
+
+      The bearing of Barry from $O$ is $50^\circ+80^\circ=130^\circ$.
 
       This is option B.
     source_document_id: 5915
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {}
+    meta_json: {"edited_from_original": "Checker 30 Nov (\"make it so that the answer is correct\"): the paper asked \"What is the bearing of O from Barry?\", which is 310 degrees (not an option), but keyed 130 degrees, the bearing of Barry from O. Reworded to \"What is the bearing of Barry from O?\"; answer B (130 degrees) unchanged."}
   figure 5915_q13_s1.png
     page: 35
     bbox: [208, 410, 325, 552]
@@ -1173,7 +1177,7 @@ document
 
       Albert walks 2 km on a bearing of $50^\circ$. Barry also walks for 2 km and stops due South of where Albert has stopped.
 
-      What is the bearing of $O$ from Barry?
+      What is the bearing of Barry from $O$?
     marks: 1
     needs_review: 0
     tag 2024 S2-12-069
@@ -1896,12 +1900,11 @@ document
     From the top of a 12 m tall building, the angles of depression of the top and foot of a lamp post are $30^\circ$ and $60^\circ$, respectively.
 
     All measurements of length are in metres.
-  marks_total: 3
+  marks_total: 4
   page_start: 12
   page_end: 12
   needs_review: 1
   review_status: unreviewed
-  review_note: Question marked (3 marks) but part marks (2 + 2) sum to 4; MARKS_MISMATCH
   home_topic: sub:12|Trigonometry|Right angled trigonometry
   home_source: computed
   part a  id 13324
@@ -2323,7 +2326,7 @@ document
       caption: partially completed tree diagram of two phone draws
       redraw_status: ok
       redraw_class: tree
-      redraw_notes: Drawn on the house tree template (rule 21): horizontal, equal branch runs, symmetric fans, and level-2 gap 1.75cm so the dfrac probabilities fit. Only the probabilities the question prints (30/90 and 29/89) are shown, centred above their branches; the rest are left blank for students to complete. Column headings are centred over their columns. Round 2 fixed the level-1 labels, which had overlapped the branches (label widths were measured inside the tikzpicture, where TikZ uses a null font). The overlay is low because the template, not the crop's layout, sets the positions, and the scan font differs. Label check passes.
+      redraw_notes: The first-level Apple and Huawei labels are now centred in their column (they were left-aligned, leaving a gap before their branches) (checker: centre the first Huawei and Apple). Branches, probabilities and headings unchanged.
     figure 5915_q23_s1.png
       page: 38
       bbox: [89, 36, 391, 334]
@@ -2332,7 +2335,7 @@ document
       caption: solution sketch: completed probability tree diagram
       redraw_status: ok
       redraw_class: tree
-      redraw_notes: Completed tree on the house template (rule 21), with all 12 probabilities as \dfrac (rule 23) exactly as the solution gives them. Probabilities sit above up-going and horizontal branches and below down-going ones. The headings 'First mobile phone' and 'Second mobile phone' are centred over their columns. Round 2 fixed the level-1 labels, which had overlapped the branches. The crop's border lines were dropped. The overlay is low only because of the template layout and the font; the content matches. Label check passes.
+      redraw_notes: The first-level Apple and Huawei labels are now centred in their column, matching 5915_q23_1 (checker: centre the first Huawei and Apple). Branches, all 12 probabilities and headings unchanged.
     difficulty
       band: 3
       wm: UF
@@ -2509,12 +2512,11 @@ document
   section: II
   question_type: extended
   stem_latex: A rectangular room was measured to be 5.4 m long by 3.2 m wide.
-  marks_total: 6
+  marks_total: 5
   page_start: 17
   page_end: 17
   needs_review: 1
   review_status: unreviewed
-  review_note: Question marked (6 marks) but part marks (1 + 2 + 2) sum to 5; MARKS_MISMATCH
   home_topic: sub:11|Applications of measurement|Perimeter, area and volume
   home_source: computed
   part a  id 13334
@@ -3102,7 +3104,7 @@ document
     caption: square-based pyramid with height 20 cm and slant height 32 cm
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Square-based pyramid drawn as the crop shows: solid front edges, dashed hidden back edges, solid height line from the apex and dashed slant height to the midpoint of the right face's base edge. Labels '20 cm' (rotated 90) and '32 cm' (rotated along the slant) are both placed clear of the lines. One extra tiny compile only to move '32 cm' off the edge so the label check passes (rule 3a). Rules 1,3,6a,11.
+    redraw_notes: Added the missing left edge of the base (back-left corner to front-left corner) as a dashed hidden edge, like the other hidden base edges (checker: add the left bottom line on the base). Everything else stayed the same.
   part -  id 13344
     ordinal: 1
     latex: |
@@ -3715,12 +3717,11 @@ document
   section: II
   question_type: extended
   stem_latex: A plumber needs to fix a system of pipes. The sink ($t$) is connected to the water source ($S$) by an interconnected series of one-directional pipes. The capacity of each pipe is shown below.
-  marks_total: 4
+  marks_total: 5
   page_start: 27
   page_end: 28
   needs_review: 1
   review_status: unreviewed
-  review_note: Question marked (4 marks) but part marks (1 + 2 + 2) sum to 5; MARKS_MISMATCH
   home_topic: sub:12|Network flow|Max flow min cut
   home_source: computed
   part a  id 13354
@@ -3934,12 +3935,11 @@ document
   section: II
   question_type: extended
   stem_latex: Tickets to a concert cost \$5 for children and \$14 for adults. Altogether, 650 people attended the concert and ticket sales totaled \$5824. Let $a$ be the number of adults and $c$ be the number of children.
-  marks_total: 4
+  marks_total: 3
   page_start: 29
   page_end: 29
   needs_review: 1
   review_status: unreviewed
-  review_note: Question marked (4 marks) but part marks (1 + 2) sum to 3; MARKS_MISMATCH
   home_topic: sub:12|Algebraic relationships|Simultaneous linear equations
   home_source: computed
   part a  id 13357
@@ -4156,7 +4156,7 @@ document
     caption: rectangular picnic area ABCD with lake on the right edge, measurements in metres
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Rectangle ABCD with right-angle marks at B and C. The lake is two smooth curves meeting at a point on AD. Dimension arrows 14, 14, 30, 20, 22 and 18 are split around their labels, and the text NOT TO SCALE / All measurements are in metres is kept. The scanned rectangle leans slightly; under rule 1 (draw level) I drew it as a true rectangle, so the right side differs from the slanted scan line. A, B, C, D are maths italic (rule 19). Most of the remaining overlay colour is the sans-serif scan text against house serif text, plus the lean. In round 2 I fixed the bottom of the rectangle (it was misplaced at first) and moved the 22 arrow off the edge. Label check passed.
+    redraw_notes: The 30 dimension arrows and their label moved right so they sit on the same vertical line as the 20 arrows and label (checker: move the left 30 label in line with the 20 line and label). Rectangle, lake and every other label unchanged; label check passed.
   part a  id 13360
     ordinal: 1
     latex: Use two applications of the Trapezoidal Rule to approximate the area of the lake's surface.

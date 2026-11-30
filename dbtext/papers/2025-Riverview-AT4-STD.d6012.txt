@@ -932,7 +932,7 @@ document
 
       He caught and marked $75$ seals and released them back into the waters. A month later, $200$ seals were caught at random and $30$ of these $200$ seals had been tagged.
 
-      The estimated population of seals in 2023 was $12\%$ less than the estimated population for 2020.
+      The estimated population of seals in 2020 was $12\%$ more than the estimated population for 2023.
 
       What was the estimated population for 2020?
     marks: 1
@@ -974,15 +974,16 @@ document
       latex: |
         Use the capture-recapture method. The proportion tagged in the second sample equals the proportion tagged in the whole population $P_{2023}$:
         $$\begin{aligned} \dfrac{30}{200} &= \dfrac{75}{P_{2023}} \\ P_{2023} &= \dfrac{75\times 200}{30} \\ &= 500 \end{aligned}$$
-        The 2023 population is $12\%$ less than the 2020 population, so it is $88\%$ of it:
-        $$\begin{aligned} P_{2020} &= \dfrac{500}{0.88} \\ &\approx 568 \end{aligned}$$
-        The closest option is $560$ (the keyed value is $500\times 1.12 = 560$).
-        $$\therefore\ \text{the estimated population for 2020 was about } 560$$
+        The 2020 population is $12\%$ more than the 2023 population, so it is $112\%$ of it:
+        $$\begin{aligned} P_{2020} &= 500\times 1.12 \\ &= 560 \end{aligned}$$
+        $$\therefore\ \text{the estimated population for 2020 was } 560$$
+
+        This is option B.
       source_document_id: 6012
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"confidence": 0.6, "generated_note": "Source key B (560) is obtained from 500 x 1.12. Strictly, 12% less than the 2020 value gives 500/0.88 = 568.2, which is not an option; 560 is the nearest option. Possible source error: the question may need review by the owner.", "self_check": "Python: 75*200/30 = 500; 500/0.88 = 568.2; 500*1.12 = 560."}
+      meta_json: {"edited_from_original": "Checker 30 Nov (\"fix so that the answer is correct\"): the paper said the 2023 estimate was \"12% less than\" the 2020 one, which gives 500 / 0.88 = 568 (not an option), but keyed 560 = 500 x 1.12. Reworded to \"the 2020 estimate was 12% more than the 2023 one\"; answer B (560) unchanged.", "self_check": "Python: 75*200/30 = 500; 500/0.88 = 568.2; 500*1.12 = 560."}
     difficulty
       band: 4
       wm: UF
@@ -1319,7 +1320,7 @@ document
     caption: ramp with ball, height h and horizontal distance d
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Ramp triangle with light grey `shade` and a solid ball resting on the hypotenuse. The dashed guides (house `aux` style) meet exactly on the ramp below the ball (rule 12). h has an up arrow and d has a split double arrow, both with filled Latex heads. Labels are in maths italic rather than the crop's sans serif (rule 19).
+    redraw_notes: The ball now rests on the ramp exactly at the corner where the two dashed guide lines meet (checker: ball sitting on the corner). Ball size, ramp, dashed guides, h and d arrows stayed the same.
   part -  id 13436
     ordinal: 1
     latex: |
@@ -3493,11 +3494,11 @@ document
     solution 12930
       source: extracted
       latex: $$\begin{aligned} \text{Maximum flow} &= 80 + 40 + 50 + 15 + 45 \\ &= 230 \text{ L/min} \end{aligned}$$
-      marks_breakdown: 2: correct answer; 1: showing a correct calculation for 240 L/min
+      marks_breakdown: 2: correct answer; 1: showing a correct calculation for 230 L/min
       source_document_id: 6012
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct answer"], [1, "Shows a correct calculation for $240$ L/min, or equivalent merit"]]
-      meta_json: {"source_flag": "Source rubric's 1-mark row refers to a calculation for 240 L/min, but the answer is 230 L/min; check against the network."}
+      criteria_json: [[2, "Correct answer"], [1, "Shows a correct calculation for $230$ L/min, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Checker 30 Nov (\"fix the marks in part b\"): the 1-mark criterion referred to a calculation for 240 L/min; the maximum flow is 230 L/min, so it now says 230 L/min."}
     difficulty
       band: 3
       wm: UF
@@ -4730,7 +4731,7 @@ document
     caption: enclosure against an existing wall with sides x, x and y
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Existing-wall rectangle and the dashed fence (house aux dashes) on three sides, labelled x, x and y, with 'Fenced Enclosure' inside. Round 2 moved the wall text to match the crop. Rules 2, 3.
+    redraw_notes: The y label now sits centred under the bottom fence (checker: move the y into the centre of the fence). Wall, fence and the other labels unchanged; label check passed.
   part a  id 13492
     ordinal: 1
     latex: |

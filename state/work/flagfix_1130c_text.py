@@ -77,3 +77,21 @@ m.pop('source_flag', None); db.execute('update solutions set meta_json=? where i
 done.append('Riverview Q33b criteria 230')
 
 db.commit(); print('\n'.join(done))
+
+# 9. 2021 William Clarke AT4 D6 (7329): the four graphs become the answer choices (checker: "the whole diagram highlighted like the other
+#    questions"). 3300_qD6_1 (was all four panels) is now panel A; 3300_qD6_2.._4 are B..D; 3300_qD6_s1 is panel D with its intercepts.
+db = sqlite3.connect(paths.DBS)
+W = [82, 142, 480, 470]; fr = {1: [0.0644, 0.0094, 0.4678, 0.4737], 2: [0.5744, 0.0094, 0.9778, 0.4737], 3: [0.0656, 0.5142, 0.4689, 0.9784], 4: [0.5767, 0.5142, 0.9800, 0.9784]}
+bb = lambda f: json.dumps([round(W[0] + f[0]*(W[2]-W[0])), round(W[1] + f[1]*(W[3]-W[1])), round(W[0] + f[2]*(W[2]-W[0])), round(W[1] + f[3]*(W[3]-W[1]))])
+for i, L in zip((1, 2, 3, 4), 'ABCD'):
+    png = f'figures/3300_qD6_{i}.png'; cap = f'option {L}: two straight lines on a number plane'
+    if db.execute('select 1 from figures where png_path=?', (png,)).fetchone():
+        db.execute('update figures set bbox=?, caption=? where png_path=?', (bb(fr[i]), cap, png))
+    else:
+        db.execute("insert into figures(question_id,page,bbox,png_path,tikz_path,caption,redraw_status,redraw_class) values (7329,28,?,?,?,?,'ok','graph')",
+                   (bb(fr[i]), png, f'tikz/tex/3300_qD6_{i}.tex', cap))
+    db.execute("update mcq_options set latex='', figure_key=? where question_id=7329 and label=?", (f'3300_qD6_{i}', L))
+db.execute("update figures set bbox=?, caption='solution sketch: option D with the y-intercepts 6 and -5 marked' where png_path='figures/3300_qD6_s1.png'", (bb(fr[4]),))
+db.execute("update questions set options_layout='graph' where id=7329")
+rep('parts', 'latex', 11644, 'Which diagram did she draw?\n\n\\exfigure{3300_qD6_1}', 'Which diagram did she draw?')
+db.commit(); print('WC D6 graphs as options')

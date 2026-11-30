@@ -1154,11 +1154,9 @@ document
 
       $$\mathit{BAC}_{\mathit{female}} = \dfrac{(10N - 7.5H)}{5.5M}$$
 
-      where $N$ is the number of standard drinks consumed
+      where
 
-      $H$ is the number of hours drinking
-
-      $M$ is the person’s weight in kilograms
+      $$\begin{aligned} N &\text{ is the number of standard drinks consumed} \\ H &\text{ is the number of hours drinking} \\ M &\text{ is the person’s weight in kilograms} \end{aligned}$$
     marks: 1
     needs_review: 0
     tag 2024 S11-004
@@ -1495,7 +1493,7 @@ document
     caption: cylinder radius 2.7 m height 4 m, diagram not to scale
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Cylinder: two ellipses and side lines, radius arrow with the 2.7 m label, 4 m dimension line with end bars and two arrowheads, and the bold 'Diagram not to scale' box. The crop's heavy top ellipse is drawn at the house 0.6pt (rule 3). The original-side score of 0.78 comes from the scan's thicker strokes and the bold font's weight; positions match.
+    redraw_notes: The 2.7 m radius arrow is lengthened along the same direction so its tip touches the top ellipse (checker: arrow end touches the top circle). Cylinder, label and dimension line unchanged.
   part -  id 13385
     ordinal: 1
     latex: |
@@ -3055,7 +3053,7 @@ document
 
     $$C = 2000 + 6x$$
 
-    The centre charges \$12 per person. Its income $I$, in dollars, is given by:
+    The centre charges \$10 per person. Its income $I$, in dollars, is given by:
 
     $$I = 10x$$
   marks_total: 4
@@ -3189,7 +3187,7 @@ document
       source_document_id: 5943
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Finds the income at $x=600$ or at the break-even point, or equivalent merit"]]
-      meta_json: {"corrected": "Corrected from source: the working said \"which the guideline gives as $(500, 5000)$\" instead of solving $10x=2000+6x$.", "overwritten_from_source": "Corrected from source: the working said \"which the guideline gives as $(500, 5000)$\" instead of solving $10x=2000+6x$.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Finds the income at $x=600$ or at the break-even point, or equivalent merit"]], "latex": "Break-even is where $I = C$, which the guideline gives as $(500, 5000)$.\n\nIncome at $x = 600$:\n$$\\begin{aligned} I &= 600 \\times 10 \\\\ &= 6000 \\end{aligned}$$\n$$\\begin{aligned} 6000 - 5000 &= 1000 \\end{aligned}$$\n$$\\therefore\\ \\text{the income is } \\$1000 \\text{ more}$$"}}
+      meta_json: {"corrected": "Corrected from source: the working said \"which the guideline gives as $(500, 5000)$\" instead of solving $10x=2000+6x$.", "edited_from_original": "Checker 30 Nov (\"fix the part where it says they charge 12 dollars per person into 10 dollars per person\"): the paper said \"$12 per person\" but gave I = 10x; now \"$10 per person\". Answers unchanged.", "overwritten_from_source": "Corrected from source: the working said \"which the guideline gives as $(500, 5000)$\" instead of solving $10x=2000+6x$.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Finds the income at $x=600$ or at the break-even point, or equivalent merit"]], "latex": "Break-even is where $I = C$, which the guideline gives as $(500, 5000)$.\n\nIncome at $x = 600$:\n$$\\begin{aligned} I &= 600 \\times 10 \\\\ &= 6000 \\end{aligned}$$\n$$\\begin{aligned} 6000 - 5000 &= 1000 \\end{aligned}$$\n$$\\therefore\\ \\text{the income is } \\$1000 \\text{ more}$$"}}
     difficulty
       band: 3
       wm: UF
@@ -4191,12 +4189,12 @@ document
       Volume of the cap, with $r = 2.5$:
       $$\begin{aligned} V &= \dfrac{\pi(0.66987\ldots)^2}{3}\left(3(2.5) - 0.66987\ldots\right) \\ &= 3.2095\ldots \text{ cm}^3 \end{aligned}$$
       The trophy is the cylinder plus the sphere, less the cap.
-      $$\begin{aligned} \text{Total volume} &= \pi(2.5)^2(11) + \dfrac{4\pi}{3}(5)^3 - 3.2095 \\ &= 736 \cdot \ldots \\ &\approx 737 \text{ cm}^3 \end{aligned}$$
+      $$\begin{aligned} \text{Total volume} &= \pi(2.5)^2(11) + \dfrac{4\pi}{3}(5)^3 - 3.2095\ldots \\ &= 736.3737\ldots \\ &\approx 736 \text{ cm}^3 \end{aligned}$$
     marks_breakdown: 4: finding the volume of the figure with clear, logical working; 3: finding the volume of the sphere AND the volume of the cylinder, OR the sphere AND the spherical cap; 2: finding the volume of the sphere AND the other side lengths of the triangle; 1: finding the volume of the sphere OR the other side lengths of the triangle
     source_document_id: 5943
     prompt_version: parse-v1
     criteria_json: [[4, "Correct answer"], [3, "Finds the volume of the sphere and the volume of the cylinder, or the sphere and the spherical cap, or equivalent merit"], [2, "Finds the volume of the sphere and the other side lengths of the triangle, or equivalent merit"], [1, "Finds the volume of the sphere or the other side lengths of the triangle, or equivalent merit"]]
-    meta_json: {"source_flag": "Source total is shown as 736.… but the answer given is 737 cm^3; the rounding is inconsistent (736.… rounds to 736 or 737 depending on the unseen digits)."}
+    meta_json: {"edited_from_original": "Checker 30 Nov (\"keep the unseen digits and the final answer should be 736\"): the paper wrote the total as \"736.…\" and the answer as 737 cm^3; 215.984… + 523.598… − 3.209… = 736.373…, so the digits are shown and the answer is 736 cm^3."}
   figure 5943_q40_1.png
     page: 32
     bbox: [74, 128, 505, 448]
@@ -4205,7 +4203,7 @@ document
     caption: trophy: sphere radius 5 cm on cylinder, spherical cap height h
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Both trophy views and the 'Diagrams not to scale' box drawn at the crop's proportions. Left view: sphere on a rectangle with the dashed radius, vertical and chord, the 30 degree arc with a filled arrow, and h and 11 cm dimension bars. Right view: sphere with the equator and cap ellipses (hidden halves dashed), the 5 cm radius, the right-angle mark, the h double arrow, and the cap shaded flat light grey (rule 5). The h label was moved clear of the dashed ellipse. The small stray dotted arc at the right of the cap ellipse is left out. Label check passes.
+    redraw_notes: The right-hand sphere is now a true circle (radius 302 crop px through the cap rim) instead of a slightly tall ellipse; the equator ellipse widened to meet it and the h arrow now ends at the sphere's bottom (checker: make the sphere more spherical). Left view, cap shading, labels and dimension bars stay the same; label check passes.
   part -  id 13421
     ordinal: 1
     latex: |
