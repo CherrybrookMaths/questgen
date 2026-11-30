@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (B) at (28,17); \coordinate (C) at (395,85); \coordinate (A) at (150,240);
+\draw (A)--(B)--(C)--cycle;
+\draw ($(A)!0.071!(B)$) -- ($(A)!0.071!(B)+(A)!0.062!(C)-(A)$) -- ($(A)!0.062!(C)$);
+\node[anchor=east] at (22,14) {$B$};
+\node[anchor=west] at (403,88) {$C$};
+\node at (130,255) {$A$};
+\node at (225,32) {26 m};
+\node at (100,58) {$28^\circ$};
+\node at (297,170) {$x$};
+\node[align=center] at (590,160) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

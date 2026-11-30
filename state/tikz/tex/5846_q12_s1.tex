@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}}]
+\coordinate (S) at (107,178); \coordinate (T) at (318,20); \coordinate (M1) at (318,180);
+\coordinate (M2) at (526,180); \coordinate (R) at (780,180); \coordinate (Fi) at (968,180);
+\coordinate (L) at (318,365); \coordinate (LR) at (664,322);
+\draw[mid] (S)--(T); \draw[mid] (T)--(M2); \draw[mid] (S)--(M1); \draw[mid] (M1)--(M2);
+\draw[mid] (M2)--(R); \draw[mid] (R)--(Fi); \draw[mid] (S)--(L); \draw[mid] (L)--(LR);
+\draw[mid] (M1)--(LR); \draw[mid] (LR)--(R);
+\foreach \p in {S,T,M1,M2,R,Fi,L,LR} \fill (\p) circle (1.5pt);
+\begin{scope}[font=\small]
+\node at (183,68) {$A$};
+\node at (433,78) {$D$};
+\node at (212,157) {$B$};
+\node at (420,157) {$E$};
+\node at (652,155) {$H$};
+\node at (873,158) {$J$};
+\node at (198,298) {$C$};
+\node at (495,372) {$G$};
+\node at (483,272) {$F$};
+\node at (742,268) {$I$};
+\node[anchor=east] at (99,178) {Start};
+\node[anchor=west] at (978,180) {Finish};
+\end{scope}
+\draw (656,162) ellipse [x radius=55, y radius=32];
+\draw (870,164) ellipse [x radius=55, y radius=32];
+\draw (730,262) ellipse [x radius=60, y radius=30];
+\end{tikzpicture}
+\end{document}

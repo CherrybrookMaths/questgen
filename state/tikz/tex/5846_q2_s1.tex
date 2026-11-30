@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (18,193)--(598,193);
+\draw[line width=0.9pt] plot[smooth,domain=25:591,samples=90] (\x,{193-123*exp(-0.5*((\x-308)/120)^2)});
+\draw (308,20)--(308,300);
+\draw (428,128)--(428,228);
+\begin{scope}[font=\Large]
+\node at (245,162) {$50\%$};
+\node at (368,162) {$34\%$};
+\node at (308,335) {$75$};
+\node at (428,265) {$85$};
+\node[anchor=west] at (620,95) {$16\%$};
+\end{scope}
+\draw[->] (618,103) .. controls (530,120) and (480,150) .. (455,180);
+\end{tikzpicture}
+\end{document}

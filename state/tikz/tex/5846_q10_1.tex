@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (18,440)--(760,440);
+\draw[->] (18,440)--(18,18);
+\node[anchor=west] at (762,440) {$x$};
+\node[anchor=east] at (16,18) {$y$};
+\foreach \x/\y in {30/395,35/318,78/343,98/415,130/390,210/278,246/328,299/210,343/297,452/239,484/118,500/88,532/189,565/118,592/46,604/46,616/67,700/89,708/110,728/77}
+  \fill (\x,\y) circle (1.6pt);
+\end{tikzpicture}
+\end{document}
