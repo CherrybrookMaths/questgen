@@ -11,10 +11,10 @@
 \draw[->] (O)--(783,261);
 \draw[->] (O)--(579,649);
 \draw[->] (O)--(142,635);
-\draw[->] (O)--(430,290);
+\draw[->] (O)--(430,237);
 \fill (O) circle[radius=1.8pt];
-\node at (430,276) {N};
-\node at (405,375) {$O$};
+\node at (411,242) {N};
+\node at (426,395) {$O$};
 \node at (232,118) {$319^\circ$};
 \node at (768,240) {$069^\circ$};
 \node at (602,617) {$145^\circ$};
@@ -25,25 +25,28 @@
 \node at (160,658) {$D$};
 \node at (335,237) {49 m};
 \node at (568,300) {55 m};
-\node at (272,462) {43 m};
-\node at (570,488) {37 m};
+\node at (246,489) {43 m};
+\node at (553,516) {37 m};
 \def\arcp#1#2#3{plot[domain=#1:#2,samples=60,smooth] ({430+#3*cos(\x)},{375-#3*sin(\x)})}
-\draw[->] \arcp{90}{17.9}{30};
-\draw[->] \arcp{90}{-61.5}{40};
-\draw[->] \arcp{90}{-138}{50};
-\draw[->] \arcp{90}{-224.1}{60};
-\node at ({430+92*cos(55)},{375-92*sin(55)}) {$69^\circ$};
-\node at ({430+99*cos(-24)},{375-99*sin(-24)}) {$145^\circ$};
-\node at ({430+92*cos(-100)},{375-92*sin(-100)}) {$221^\circ$};
-\node at ({430+100*cos(180)},{375-100*sin(180)}) {$319^\circ$};
-\draw \arcp{90}{135.9}{60};
-\node at ({430+42*cos(113)},{375-42*sin(113)}) {$\theta$};
-\node at ({430+84*cos(114)},{375-84*sin(114)}) {$41^\circ$};
-\draw \arcp{135.9}{222}{140};
-\node at ({430+165*cos(172)},{375-165*sin(172)}) {$98^\circ$};
-\draw \arcp{17.9}{-61.5}{140};
-\node at ({430+170*cos(-3)},{375-170*sin(-3)}) {$76^\circ$};
-\draw \arcp{-61.5}{-138}{140};
-\node at ({430+165*cos(-100)},{375-165*sin(-100)}) {$76^\circ$};
+% bearing arcs: one track each (radius 92/104/116/128), every value written inside its own arc in the sector where that arc ends
+\draw[->] \arcp{90}{17.9}{92};
+\draw[->] \arcp{90}{-61.5}{104};
+\draw[->] \arcp{90}{-138}{116};
+\draw[->] \arcp{90}{-224.1}{128};
+\node at ({430+55*cos(48)},{375-55*sin(48)}) {$69^\circ$};
+\node at ({430+58*cos(-21.8)},{375-58*sin(-21.8)}) {$145^\circ$};
+\node at ({430+60*cos(-99.75)},{375-60*sin(-99.75)}) {$221^\circ$};
+\node at ({430+62*cos(179)},{375-62*sin(179)}) {$319^\circ$};
+% theta between N and OA
+\draw \arcp{90}{135.9}{55};
+\node at ({430+36*cos(113)},{375-36*sin(113)}) {$\theta$};
+\node at ({430+85*cos(113)},{375-85*sin(113)}) {$41^\circ$};
+% angles between the rays at O
+\draw \arcp{135.9}{222}{148};
+\node at ({430+173*cos(179)},{375-173*sin(179)}) {$98^\circ$};
+\draw \arcp{17.9}{-61.5}{148};
+\node at ({430+173*cos(-22)},{375-173*sin(-22)}) {$76^\circ$};
+\draw \arcp{-61.5}{-138}{148};
+\node at ({430+173*cos(-99.75)},{375-173*sin(-99.75)}) {$76^\circ$};
 \end{tikzpicture}
 \end{document}

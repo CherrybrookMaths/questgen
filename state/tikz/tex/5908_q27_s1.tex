@@ -1,5 +1,6 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
+\usetikzlibrary{bending}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \coordinate (A) at (118,157); \coordinate (B) at (688,157); \coordinate (S) at (285,388);
@@ -8,13 +9,13 @@
 \draw[->] (285,480)--(285,296); \draw (190,388)--(378,388);
 \draw (A)--(S)--(B);
 % bearing at A: 150 deg (N clockwise to AS)
-\draw[->] ([shift={(-90:28)}]A) arc[start angle=-90,end angle=54.1,radius=28];
+\draw[-{Latex[length=2mm,width=1.3mm,bend]}] ([shift={(-90:28)}]A) arc[start angle=-90,end angle=54.1,radius=28];
 \node at (178,100) {$150^\circ$};
 % 30 deg at A between south and AS
 \draw ([shift={(54.1:52)}]A) arc[start angle=54.1,end angle=90,radius=52];
 \node at (150,246) {$30^\circ$};
 % bearing at B: 240 deg
-\draw[->] ([shift={(-90:24)}]B) arc[start angle=-90,end angle=150.2,radius=24];
+\draw[-{Latex[length=2mm,width=1.3mm,bend]}] ([shift={(-90:24)}]B) arc[start angle=-90,end angle=150.2,radius=24];
 \node at (748,192) {$240^\circ$};
 % 60 at B between south and BS
 \draw ([shift={(90:48)}]B) arc[start angle=90,end angle=150.2,radius=48];

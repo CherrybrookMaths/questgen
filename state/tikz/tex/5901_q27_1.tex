@@ -16,7 +16,9 @@
   % dashed
   \draw[aux] (C) -- (D) -- (A); \draw[aux] (D) -- (B);
   % right-angle mark
-  \draw (199,232) -- (199,247) -- (215,257) -- (232,247) -- (232,228);
+  % sides of each box lie on DA, DC and DB (28 units along each from D)
+  \draw ($(D)!0.3556cm!(A)$) -- ++(0,28) -- ($(D)!0.3556cm!(C)$);
+  \draw ($(D)!0.3556cm!(B)$) -- ++(0,28) -- ($(D)!0.3556cm!(C)$);
   % labels
   \node at (215,430) {$C$};
   \node at (237,295) {$h$};
