@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  e/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\small}]
+  \coordinate (S) at (120,173); \coordinate (a) at (245,173); \coordinate (b) at (372,47);
+  \coordinate (e) at (562,47); \coordinate (c) at (498,237); \coordinate (j) at (687,173);
+  \coordinate (d) at (312,363); \coordinate (f) at (625,363); \coordinate (Fi) at (877,173);
+  \draw[e] (S)--(a); \draw[e] (a)--(b); \draw[e] (b)--(e); \draw[e] (e)--(Fi); \draw[e] (e)--(j);
+  \draw[e] (a)--(c); \draw[e] (c)--(j); \draw[e] (j)--(Fi); \draw[e] (a)--(d); \draw[e] (d)--(f);
+  \draw[e] (f)--(j); \draw[e] (f)--(Fi);
+  \foreach \p in {S,a,b,e,c,j,d,f,Fi} \fill (\p) circle (4.5);
+  \node[lab,anchor=east] at (112,175) {Start};
+  \node[lab,anchor=west] at (885,175) {Finish};
+  \node[lab] at (186,199) {$A$, 3};
+  \node[lab] at (277,88) {$B$, 4};
+  \node[lab] at (452,24) {$E$, 4};
+  \node[lab] at (580,128) {$J$, 4};
+  \node[lab] at (732,88) {$I$, 5};
+  \node[lab] at (575,176) {$G$, 10};
+  \node[lab] at (340,227) {$C$, 6};
+  \node[lab] at (782,199) {$L$, 3};
+  \node[lab] at (244,288) {$D$, 9};
+  \node[lab] at (625,262) {$H$, 6};
+  \node[lab] at (762,300) {$K$, 7};
+  \node[lab] at (468,386) {$F$, 3};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\pgfdeclareradialshading{exsphere}{\pgfpoint{8bp}{8bp}}{color(0bp)=(white); color(6bp)=(black!20); color(18bp)=(black!55); color(30bp)=(black!80); color(40bp)=(black!97); color(46bp)=(black); color(100bp)=(black)}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \path (0,0) rectangle (520,440);
+  \shade[shading=exsphere] (262,216) circle (188);
+\end{tikzpicture}
+\end{document}

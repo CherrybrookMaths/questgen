@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\newcommand\scanbox[2]{\draw (#1,#2) rectangle ++(60,105); \draw (#1,#2+52.5) -- ++(60,0);}
+\coordinate (S) at (123,525); \coordinate (P) at (420,347); \coordinate (T) at (704,178);
+\coordinate (M) at (630,619); \coordinate (Q) at (330,797); \coordinate (R) at (641,892);
+\coordinate (K) at (913,447); \coordinate (Fi) at (1253,447);
+\draw[mid=0.53] (S) -- (P);
+\draw[mid=0.55] (P) -- (T);
+\draw[mid=0.52] (T) -- (K);
+\draw[mid=0.5] (P) -- (M);
+\draw[mid=0.47] (M) -- (K);
+\draw[mid=0.52] (S) -- (Q);
+\draw[mid=0.51] (Q) -- (M);
+\draw[mid=0.53] (Q) -- (R);
+\draw[mid=0.5] (R) -- (K);
+\draw[mid=0.52] (K) -- (Fi);
+\foreach \p in {S,P,T,M,Q,R,K,Fi} \fill (\p) circle[radius=2.3pt];
+\scanbox{36}{387} \scanbox{385}{211} \scanbox{688}{38} \scanbox{610}{483}
+\scanbox{906}{316} \scanbox{1231}{310} \scanbox{279}{831} \scanbox{620}{919}
+\node at (212,430) {$A$}; \node at (308,383) {4};
+\node at (518,248) {$C$}; \node at (600,210) {8};
+\node at (790,238) {$G$}; \node at (850,320) {7};
+\node at (458,445) {$D$}; \node at (530,528) {6};
+\node at (718,595) {$H$}; \node at (808,538) {1};
+\node at (420,713) {$E$}; \node at (518,660) {5};
+\node at (437,867) {$F$}; \node at (528,888) {3};
+\node at (735,772) {$J$}; \node at (822,638) {4};
+\node at (165,640) {$B$}; \node at (235,727) {7};
+\node at (1024,472) {$K$}; \node at (1148,472) {2};
+\node at (57,520) {Start}; \node at (1345,447) {Finish};
+\end{tikzpicture}
+\end{document}

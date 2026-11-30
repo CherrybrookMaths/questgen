@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % X(x)=140+103.4x, Y(A)=673-11.3A
+  \foreach \i in {1,...,22} \draw[black!15, line width=0.4pt] ({140+51.7*\i},673)--({140+51.7*\i},85);
+  \foreach \i in {1,...,26} \draw[black!15, line width=0.4pt] (140,{673-22.6*\i})--(1278,{673-22.6*\i});
+  \foreach \i in {2,4,...,22} \draw[black!35, line width=0.4pt] ({140+51.7*\i},673)--({140+51.7*\i},85);
+  \foreach \i in {5,10,...,25} \draw[black!35, line width=0.4pt] (140,{673-22.6*\i})--(1278,{673-22.6*\i});
+  \draw[->] (140,673)--(1305,673); \draw[->] (140,673)--(140,65);
+  \foreach \i in {1,...,44} \draw ({140+25.85*\i},673)--({140+25.85*\i},679);
+  \foreach \i in {1,...,26} \draw (140,{673-22.6*\i})--(132,{673-22.6*\i});
+  \foreach \i in {2,4,...,10} \node[font=\small] at ({140+103.4*\i},706) {\i};
+  \foreach \a in {10,20,...,50} \node[font=\small, anchor=east] at (128,{673-11.3*\a}) {\a};
+  \node[anchor=west, font=\small] at (1309,673) {$x$};
+  \node[font=\small] at (140,44) {$A$};
+  \draw[line width=0.9pt, ->] plot[domain=0:10, samples=90, smooth] ({140+103.4*\x},{673-11.3*(20*\x-2*\x*\x)});
+  \draw[fill=black!12] (833,65) rectangle (1028,135);
+  \node[font=\small] at (930,100) {$A=20x-2x^2$};
+  % solution marks: A = 32 read at x = 2 and x = 8; maximum at (5,50)
+  \draw[aux] (140,{673-11.3*32})--({140+103.4*8},{673-11.3*32});
+  \fill ({140+103.4*2},{673-11.3*32}) circle (5.5);
+  \fill ({140+103.4*8},{673-11.3*32}) circle (5.5);
+  \fill ({140+103.4*5},{673-11.3*50}) circle (5.5);
+  \node[font=\small, anchor=east] at (88,{673-11.3*32}) {32};
+  \draw[->] (98,{673-11.3*32})--(136,{673-11.3*32});
+  \node[font=\small] at (765,40) {Max};
+  \draw[->] (730,52)--({140+103.4*5+8},{673-11.3*50-9});
+\end{tikzpicture}
+\end{document}

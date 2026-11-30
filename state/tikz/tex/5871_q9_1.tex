@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+  \draw[->] (25,353) -- (375,353);
+  \draw[->] (57,390) -- (57,45);
+  \node[anchor=west] at (377,355) {$x$};
+  \node[anchor=south] at (53,44) {$y$};
+  \draw[line width=0.9pt] plot[smooth, tension=0.7] coordinates {(126,124) (215,89) (304,80)};
+  \foreach \p in {(126,124),(215,89),(304,80)} \fill \p circle (8);
+  \node at (110,90) {$(2,10)$};
+  \node at (211,57) {$(5,13)$};
+  \node at (306,47) {$(8,14)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \n in {1,...,12} \draw[black!30,line width=0.3pt] ({117+45.83*\n},75)--({117+45.83*\n},650);
+\foreach \k in {1,...,28} \draw[black!30,line width=0.3pt] (117,{650-20.536*\k})--(667,{650-20.536*\k});
+\foreach \k in {1,...,28} \draw (111,{650-20.536*\k})--(117,{650-20.536*\k});
+\foreach \n in {1,...,12} \draw ({117+45.83*\n},650)--({117+45.83*\n},656);
+\draw[->] (117,650)--(117,22);
+\draw[->] (117,650)--(735,650);
+\foreach \v in {20,40,...,140} \node[anchor=east,inner sep=1pt,font=\large] at (105,{650-4.107*\v}) {\v};
+\node[anchor=east,inner sep=1pt,font=\large] at (110,658) {0};
+\foreach \v in {2,4,...,12} \node[anchor=north,inner sep=1pt,font=\large] at ({117+45.83*\v},668) {\v};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0:13.14,variable=\t] ({117+45.83*\t},{650-4.107*40*1.1^\t});
+\node at (430,735) {Number of months, $n$};
+\node[anchor=west] at (132,40) {Number of weeds, $w$};
+\end{tikzpicture}
+\end{document}

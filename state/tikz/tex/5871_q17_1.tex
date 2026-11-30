@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.295cm, y=1.29cm]
+\foreach \i in {1,...,6} {\draw[black!25, line width=0.4pt] (\i,0)--(\i,6.15); \draw[black!25, line width=0.4pt] (0,\i)--(6.2,\i);}
+\draw[->] (0,0)--(6.3,0) node[right] {$x$};
+\draw[->] (0,0)--(0,6.25) node[above] {$y$};
+\foreach \x in {1,...,6} \node[font=\footnotesize, anchor=north, inner sep=1.5pt] at (\x,-0.06) {$\x$};
+\node[font=\footnotesize, anchor=north east, inner sep=1.5pt] at (-0.04,-0.06) {$0$};
+\foreach \y in {1,...,6} \node[font=\footnotesize, anchor=east, inner sep=1.5pt] at (-0.06,\y) {$\y$};
+\draw[line width=0.9pt] (0,2)--(5.33,6);
+\foreach \p in {(0,2),(1.03,2.56),(2,3),(3.01,4.43),(4,5.3),(4.07,4.69),(5,6.01)} \fill \p circle (0.055);
+\end{tikzpicture}
+\end{document}

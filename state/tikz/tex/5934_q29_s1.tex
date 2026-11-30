@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\bx}[3]{\draw (#1) ++(-39.5,-15.5) rectangle ++(79,31); \draw (#1) ++(0,-15.5) -- ++(0,31);
+  \node[inner sep=0pt] at ($(#1)+(-19.75,1)$) {#2}; \node[inner sep=0pt] at ($(#1)+(19.75,1)$) {#3};}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.6]
+\coordinate (S) at (120,295); \coordinate (A) at (260,295); \coordinate (T) at (473,82);
+\coordinate (M) at (473,295); \coordinate (L) at (473,506); \coordinate (N) at (686,401);
+\coordinate (P) at (898,295); \coordinate (Fi) at (1040,295);
+\draw[mid] (S)--(A); \draw[mid] (A)--(T); \draw[mid] (A)--(M); \draw[mid] (A)--(L);
+\draw[mid] (T)--(P); \draw[mid] (M)--(N); \draw[mid] (L)--(N); \draw[mid] (N)--(P); \draw[mid] (P)--(Fi);
+\foreach \p in {S,A,T,M,L,N,P,Fi} \node[pt,inner sep=1.4pt] at (\p) {};
+\node[anchor=east] at (108,295) {Start}; \node[anchor=west] at (1052,295) {Finish};
+\node at (190,268) {$A$, 8}; \node at (322,163) {$B$, 18}; \node at (368,322) {$C$, 12};
+\node at (328,420) {$D$, 10}; \node at (730,163) {$E$, 21}; \node at (612,327) {$F$, 9};
+\node at (617,476) {$G$, 13}; \node at (830,372) {$H$, 5}; \node at (1005,268) {$I$, 3};
+\bx{59,348}{0}{0} \bx{219,348}{8}{8} \bx{472,35}{26}{26} \bx{472,250}{20}{33}
+\bx{915,244}{47}{47} \bx{1079,342}{50}{50} \bx{704,450}{31}{42} \bx{472,559}{18}{29}
+\end{tikzpicture}
+\end{document}

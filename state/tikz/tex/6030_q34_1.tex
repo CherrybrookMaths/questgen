@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% truck
+\fill[black!8] (390,368) rectangle (750,430);
+\fill[black!8,even odd rule] (750,168) rectangle (897,430) (788,206) rectangle (880,334);
+\draw (390,368) rectangle (750,430);
+\draw (750,168) rectangle (897,430);
+\draw (788,206) rectangle (880,334);
+\foreach \c in {422,789}{
+  \fill[black!25,even odd rule] (\c,436) circle (31) (\c,436) circle (5);
+  \draw (\c,436) circle (31); \draw (\c,436) circle (5);}
+% cable
+\draw[black!55] (163,22)--(163,390) arc[start angle=0,end angle=180,radius=9]--(145,378);
+\draw (163,345)--(188,345)--(188,370);
+\draw[aux] (163,370)--(390,370);
+\draw (163,22)--(390,368);
+\draw (163,22)--(750,368);
+\draw (163,22)++(30.5:172) arc[start angle=30.5,end angle=56.7,radius=172];
+\node at (352,233) {3.1 m};
+\node[align=center] at (82,190) {winch\\[-3pt]cable};
+\draw[->] (85,152) .. controls (90,120) and (122,106) .. (160,108);
+\node[align=center] at (697,86) {NOT TO\\[-3pt]SCALE};
+% dimensions
+\draw[<-] (166,395)--(238,395);
+\draw[->] (318,395)--(388,395);
+\node at (278,395) {$x$ m};
+\draw[<-] (393,395)--(505,395);
+\draw[->] (612,395)--(747,395);
+\node at (558,395) {2.3 m};
+\end{tikzpicture}
+\end{document}

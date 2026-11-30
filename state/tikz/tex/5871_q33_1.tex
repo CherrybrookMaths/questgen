@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\coordinate (So) at (125,183); \coordinate (A) at (343,121); \coordinate (B) at (732,99);
+\coordinate (C) at (546,259); \coordinate (D) at (751,211); \coordinate (E) at (946,166);
+\coordinate (F) at (1080,276); \coordinate (Si) at (1247,260);
+\draw[mid=0.35] (So) .. controls (150,120) and (300,70) .. (A);
+\draw[mid=0.5] (So) .. controls (150,215) and (310,210) .. (A);
+\draw[mid=0.5] (So) .. controls (120,275) and (200,297) .. (300,298) .. controls (420,300) and (500,290) .. (C);
+\draw[mid=0.5] (A) .. controls (400,30) and (650,40) .. (B);
+\draw[mid=0.45] (A) -- (C);
+\draw[mid=0.5] (B) -- (D);
+\draw[mid=0.4] (B) -- (E);
+\draw[mid=0.45] (C) .. controls (590,200) and (700,200) .. (D);
+\draw[mid=0.5] (C) .. controls (580,290) and (715,290) .. (D);
+\draw[mid=0.5] (D) .. controls (850,210) and (900,200) .. (E);
+\draw[mid=0.4] (E) .. controls (1000,160) and (1060,230) .. (F);
+\draw[mid=0.4] (D) .. controls (795,320) and (980,290) .. (F);
+\draw[mid=0.5] (F) .. controls (1120,230) and (1230,225) .. (Si);
+\draw[mid=0.5] (F) .. controls (1120,330) and (1240,320) .. (Si);
+\foreach \p in {So,A,B,C,D,E,F,Si} \fill (\p) circle[radius=2.5pt];
+\node at (205,86) {50}; \node at (262,213) {65}; \node at (280,332) {110};
+\node at (535,15) {80}; \node at (470,163) {35}; \node at (772,157) {65};
+\node at (827,97) {40}; \node at (622,182) {95}; \node at (654,316) {25};
+\node at (880,222) {95}; \node at (1055,175) {135}; \node at (897,338) {90};
+\node at (1165,205) {120}; \node at (1185,343) {105};
+\node at (343,92) {$A$}; \node at (732,72) {$B$}; \node at (546,297) {$C$};
+\node at (752,256) {$D$}; \node at (955,138) {$E$}; \node at (1080,316) {$F$};
+\node[anchor=east] at (113,175) {Source}; \node[anchor=west] at (1263,260) {Sink};
+\end{tikzpicture}
+\end{document}

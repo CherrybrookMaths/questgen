@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}},
+  v/.style={circle,draw,minimum size=0.76cm,inner sep=0pt}}
+\node[v] (A) at (43,246) {$A$}; \node[v] (B) at (208,143) {$B$}; \node[v] (C) at (494,52) {$C$};
+\node[v] (D) at (818,167) {$D$}; \node[v] (E) at (211,361) {$E$}; \node[v] (F) at (456,267) {$F$};
+\node[v] (G) at (795,400) {$G$};
+\draw[mid=0.54] (A)--(B); \draw[mid=0.51] (E)--(A); \draw[mid=0.48] (C)--(B);
+\draw[mid=0.42] (C)--(F); \draw[mid=0.56] (D)--(C); \draw[mid=0.45] (B)--(F);
+\draw[mid=0.61] (E)--(B); \draw[mid=0.46] (E)--(F); \draw[mid=0.65] (F)--(D);
+\draw[mid=0.42] (D)--(G); \draw[mid=0.41] (F)--(G); \draw[mid=0.59] (G)--(E);
+\node at (88,183) {3}; \node at (102,318) {5}; \node at (328,80) {6};
+\node at (455,148) {5}; \node at (648,72) {3}; \node at (343,190) {4};
+\node at (234,245) {2}; \node at (325,292) {1}; \node at (630,193) {4};
+\node at (778,270) {1}; \node at (625,302) {6}; \node at (480,404) {4};
+\end{tikzpicture}
+\end{document}

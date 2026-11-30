@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \c in {5,10,...,95}{\draw[black!22,line width=0.4pt] (163,{531-\c*4.73}) -- (1073,{531-\c*4.73});}
+  \foreach \c in {20,40,60,80}{\draw[black!45,line width=0.4pt] (163,{531-\c*4.73}) -- (1073,{531-\c*4.73});}
+  \foreach \s in {40,50,...,120}{\draw[black!45,line width=0.4pt] ({163+(\s-30)*9.522},58) -- ({163+(\s-30)*9.522},531);}
+  \draw[black!60] (163,58) -- (1073,58) -- (1073,531);
+  \draw (163,58) -- (163,531) -- (1073,531);
+  \foreach \s in {30,40,...,120}{\node at ({163+(\s-30)*9.522},564) {\s};}
+  \foreach \c in {0,20,...,100}{\node[anchor=east] at (148,{531-\c*4.73}) {\c};}
+  \node[rotate=90] at (32,300) {Cumulative Frequency};
+  \node at (608,612) {Car speed (km/h)};
+  \draw[line width=0.9pt] plot[smooth,tension=0.55] coordinates {(163,531) (222,531) (258.2,528.8) (305.8,519.2) (353.4,502.6) (401.1,474.2) (448.7,436.4) (496.3,393.8) (543.9,360.7) (591.5,318.2) (639.1,247.2) (686.7,185.7) (734.3,133.7) (781.9,98.2) (829.5,86.4) (877.2,79.3) (924.8,69.8) (972.4,61.3) (1020,58) (1066,58)};
+\end{tikzpicture}
+\end{document}

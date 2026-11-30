@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (L) at (33,151); \coordinate (T) at (262,41); \coordinate (R) at (445,145); \coordinate (B) at (244,263);
+\draw (L)--(T)--(R)--(B)--(L) (T)--(B);
+\foreach \p in {L,T,R,B} \fill (\p) circle (8);
+\end{tikzpicture}
+\end{document}

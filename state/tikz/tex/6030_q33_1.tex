@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \m in {1,...,360} \draw[black!22,line width=0.25pt] ({191+\m*2.9083},115)--({191+\m*2.9083},765);
+\foreach \k in {1,...,20} \draw[black!40,line width=0.3pt] (191,{765-\k*32.5})--(1238,{765-\k*32.5});
+\foreach \m in {0,...,360} \draw ({191+\m*2.9083},765)--({191+\m*2.9083},773);
+\draw (191,115)--(191,765)--(1238,765);
+\foreach \k in {0,...,10} \draw (186,{765-\k*65})--(191,{765-\k*65});
+\foreach \k/\t in {0/{\$0.00},1/{\$100,000.00},2/{\$200,000.00},3/{\$300,000.00},4/{\$400,000.00},5/{\$500,000.00},6/{\$600,000.00},7/{\$700,000.00},8/{\$800,000.00},9/{\$900,000.00},10/{\$1,000,000.00}}
+  \node[anchor=east,font=\scriptsize,inner sep=1pt] at (183,{765-\k*65}) {\t};
+\foreach \k in {0,...,27} \node[anchor=east,rotate=45,font=\scriptsize,inner sep=1pt] at ({191+13*\k*2.9083+4},782) {\pgfmathtruncatemacro\v{13*\k}\v};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0:360,variable=\t] ({191+\t*2.9083},{765-650*(1.21604-0.31604*1.00375^\t)});
+\node[font=\large] at (714.5,67) {Loan Repayments};
+\end{tikzpicture}
+\end{document}

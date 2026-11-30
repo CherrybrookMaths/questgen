@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (120,12) -- (120,213) -- (490,213) -- (490,17);
+  \draw (304,101) -- (304,213);
+  \draw plot[smooth,tension=0.6] coordinates {(120,12) (155,19) (200,26) (228,45) (245,78) (270,94) (304,101) (330,106) (355,101) (378,83) (408,57) (428,28) (452,19) (490,17)};
+  \draw (120,185) rectangle (150,213);
+  \draw (304,185) rectangle (334,213);
+  \draw (460,185) rectangle (490,213);
+  \node[anchor=east] at (108,128) {$20\text{ cm}$};
+  \node[anchor=west] at (310,148) {$10\text{ cm}$};
+  \node[anchor=west] at (497,110) {$20\text{ cm}$};
+  \node at (207,239) {$15\text{ cm}$};
+  \node at (390,239) {$15\text{ cm}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\footnotesize,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \coordinate (S) at (97,170); \coordinate (T1) at (253,48); \coordinate (T2) at (408,48);
+  \coordinate (F) at (568,170); \coordinate (M) at (253,170); \coordinate (Bt) at (410,288);
+  \draw[mid] (S) -- (T1); \draw[mid] (T1) -- (T2); \draw[mid] (T2) -- (F);
+  \draw[mid] (S) -- (M); \draw[mid] (M) -- (Bt); \draw[mid] (Bt) -- (F);
+  \foreach \p in {S,T1,T2,F,M,Bt} \fill (\p) circle (5.5);
+  \node[anchor=east] at (85,171) {Start};
+  \node[anchor=west] at (582,171) {Finish};
+  \node at (133,93) {$P,3$};
+  \node at (328,24) {$R,5$};
+  \node at (518,83) {$T,5$};
+  \node at (166,190) {$Q,4$};
+  \node at (300,252) {$S,6$};
+  \node at (518,256) {$U,8$};
+\end{tikzpicture}
+\end{document}

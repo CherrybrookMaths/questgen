@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw plot[domain=90:380.07, samples=90, smooth] ({233+204*cos(\x)}, {221-204*sin(\x)});
+  \draw (233,17) -- (233,221) -- ({233+204*cos(20.07)}, {221-204*sin(20.07)});
+  \draw plot[domain=20.07:90, samples=40, smooth] ({233+84*cos(\x)}, {221-84*sin(\x)});
+  \fill (233,221) circle[radius=2.2pt];
+  \node at (260,178) {$56^\circ$};
+  \node[rotate=20.07] at (332,213) {15 cm};
+\end{tikzpicture}
+\end{document}

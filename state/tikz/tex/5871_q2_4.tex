@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (8,270) -- (500,270);
+  \draw[aux,<->] (257,512) -- (257,35);
+  \node[anchor=west, font=\small] at (502,272) {$x$};
+  \node[anchor=south, font=\small] at (253,34) {$y$};
+  \draw[line width=0.9pt, <->, domain=265:500, samples=90, smooth] plot (\x, {270-1750/(\x-257)});
+  \draw[line width=0.9pt, <->, domain=10:247, samples=90, smooth] plot (\x, {270-2300/(\x-257)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{>}}}}]
+  \draw (10,5) rectangle (985,232);
+  \draw[mid=0.65] (112,116) -- (353,70);
+  \draw[mid=0.645] (112,116) -- (357,168);
+  \draw[mid=0.52] (353,70) -- (625,116);
+  \draw[mid=0.53] (357,168) -- (625,116);
+  \draw[mid=0.59] (625,116) -- (802,116);
+  \foreach \p in {(112,116),(353,70),(357,168),(625,116),(802,116)} \fill \p circle[radius=2.2pt];
+  \node[anchor=east] at (101,116) {start};
+  \node[anchor=west] at (813,116) {finish};
+  \node at (230,58) {$L$, 5};
+  \node at (232,183) {$M$, 5};
+  \node at (477,58) {$N$, 3};
+  \node at (477,185) {$P$, 6};
+  \node at (722,78) {$Q$, 4};
+\end{tikzpicture}
+\end{document}

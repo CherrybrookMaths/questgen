@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (C) at (38,-287); \coordinate (M) at (292,-155); \coordinate (B) at (487,-377);
+\draw[->] (C) -- (38,-92);
+\draw[->] (M) -- (292,-40);
+\node at (33,-58) {\textbf{N}};
+\node at (290,-10) {\textbf{N}};
+\draw (C) -- (M) -- (B);
+\draw[aux] (C) -- (B);
+\draw (38,-197) arc[start angle=90,end angle=27.46,radius=90];
+\draw (292,-77) arc[start angle=90,end angle=-48.7,radius=78];
+\node at (157,-188) {6 km};
+\node at (262,-148) {$M$};
+\node at (446,-253) {9.2 km};
+\node at (18,-297) {$C$};
+\node at (504,-381) {$B$};
+\end{tikzpicture}
+\end{document}

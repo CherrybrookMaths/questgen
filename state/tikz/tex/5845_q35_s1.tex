@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=8cm,
+  axis lines=left, axis line style={-},
+  xmin=0,xmax=10,ymin=0,ymax=50,
+  xtick={0,2,...,10}, ytick={0,10,...,50},
+  minor x tick num=1, minor y tick num=1,
+  grid=both, major grid style={black!30,line width=0.4pt}, minor grid style={black!14,line width=0.3pt},
+  tick label style={font=\small},
+  xlabel={$E$}, ylabel={$S$}, ylabel style={rotate=-90},
+  clip=false, enlargelimits=false]
+\addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {
+(1,15)(1.4,12.8)(1.5,18)(2.4,22.3)(2.4,16.6)(3.5,28.7)(4,18.8)(4.8,25)(4.9,29.5)(5.5,32.8)(6.5,28.5)(6.6,33.3)(7.4,31.8)(7.4,38.9)(7.5,23.2)(8,30.2)(8.6,40.6)(8.8,35)(8.9,44.8)(9.8,40)(10,42)};
+\addplot[line width=0.9pt, black, domain=1:10, samples=2] {3*x+12};
+\draw[aux] (axis cs:6,0) -- (axis cs:6,30) -- (axis cs:0,30);
+\node[open pt, inner sep=1.6pt] at (axis cs:2,18) {};
+\node[open pt, inner sep=1.6pt] at (axis cs:6,30) {};
+\node[open pt, inner sep=1.6pt] at (axis cs:10,42) {};
+\node[anchor=south east, inner sep=1pt] at (axis cs:1.9,19.6) {$(2,\,18)$};
+\node[anchor=north west, inner sep=1pt] at (axis cs:6.72,28) {$(6,\,30)$};
+\node[anchor=west, inner sep=1pt] at (axis cs:10.18,42) {$(10,\,42)$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

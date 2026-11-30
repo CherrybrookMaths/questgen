@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,25} \draw[line width=0.5pt,black!22] ({143+36.8*\i},1062)--({143+36.8*\i},64);
+\foreach \j in {1,...,31} \draw[line width=0.5pt,black!22] (143,{1062-32.2*\j})--(1093,{1062-32.2*\j});
+\foreach \i in {5,10,...,25} \draw[line width=0.5pt,black!50] ({143+36.8*\i},1062)--({143+36.8*\i},64);
+\foreach \j in {5,10,...,30} \draw[line width=0.5pt,black!50] (143,{1062-32.2*\j})--(1093,{1062-32.2*\j});
+\foreach \i in {1,...,27} \draw ({143+36.8*\i},1066)--({143+36.8*\i},1058);
+\foreach \j in {1,...,31} \draw (139,{1062-32.2*\j})--(147,{1062-32.2*\j});
+\draw[->] (143,1062)--(1104,1062); \draw[->] (143,1062)--(143,56);
+\node[anchor=west] at (1106,1062) {$n$}; \node[anchor=south] at (147,52) {$S$};
+\node[anchor=north] at (124,1074) {0};
+\foreach \k in {1,...,5} \node[anchor=north] at ({143+184*\k},1074) {\k};
+\foreach \k/\t in {1/5\,000,2/10\,000,3/15\,000,4/20\,000,5/25\,000,6/30\,000} \node[anchor=east] at (130,{1062-161*\k}) {\t};
+\draw[line width=0.9pt,->] (143,96)--(1093,594.5);
+\end{tikzpicture}
+\end{document}

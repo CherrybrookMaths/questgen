@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,25} \draw[line width=0.5pt,black!22] ({113+38.96*\i},797)--({113+38.96*\i},72);
+\foreach \j in {1,...,15} \draw[line width=0.5pt,black!22] (113,{797-48.33*\j})--(1090,{797-48.33*\j});
+\foreach \i in {5,10,...,25} \draw[line width=0.5pt,black!50] ({113+38.96*\i},797)--({113+38.96*\i},72);
+\foreach \j in {5,10,15} \draw[line width=0.5pt,black!50] (113,{797-48.33*\j})--(1090,{797-48.33*\j});
+\foreach \i in {1,...,25} \draw ({113+38.96*\i},801)--({113+38.96*\i},793);
+\foreach \j in {1,...,15} \draw (109,{797-48.33*\j})--(117,{797-48.33*\j});
+\draw[->] (113,797)--(1102,797); \draw[->] (113,797)--(113,42);
+\node[anchor=west] at (1104,797) {$n$}; \node[anchor=south] at (117,38) {$S$};
+\foreach \k in {5,...,10} \node[anchor=north] at ({113+194.8*(\k-5)},806) {\k};
+\node[anchor=east] at (104,217) {12\,000};
+\draw[aux] (113,217)--(307.8,217)--(307.8,797);
+\draw[line width=0.9pt,->] plot[domain=0:5,samples=90,smooth] ({113+194.8*\x},{797-725*0.8^\x});
+\end{tikzpicture}
+\end{document}

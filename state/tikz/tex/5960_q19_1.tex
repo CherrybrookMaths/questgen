@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$R$}\treewidth{1}{$B$}\treewidth{1}{$G$}
+  \treewidth{2}{$R$}\treewidth{2}{$B$}\treewidth{2}{$G$}
+  \treecolumns{2}
+  \treeroot{o}{0cm}
+  \treenode{r}{1}{4.3cm}{$R$}\treenode{b}{1}{0cm}{$B$}\treenode{g}{1}{-4.3cm}{$G$}
+  \treebranch{o}{r}{$\dfrac{3}{10}$}\treebranch{o}{b}{$\dfrac{2}{5}$}\treebranch{o}{g}{$\dfrac{3}{10}$}
+  \foreach \p/\y in {r/4.3,b/0,g/-4.3} {
+    \treenode{\p r}{2}{\y cm+1.5cm}{$R$}\treenode{\p b}{2}{\y cm}{$B$}\treenode{\p g}{2}{\y cm-1.5cm}{$G$}
+    \treebranch{\p}{\p r}{}\treebranch{\p}{\p b}{}\treebranch{\p}{\p g}{}}
+  \treehead{1}{5.05cm}{$1st$}
+  \treehead{2}{6.6cm}{$2nd$}
+\end{tikzpicture}
+\end{document}

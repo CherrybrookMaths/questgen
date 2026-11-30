@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,50} \draw[black!30, line width=0.4pt] (90,{963-17.82*\i}) -- (900,{963-17.82*\i});
+  \foreach \i in {1,...,6} \draw[black!30, line width=0.4pt] ({90+135*\i},963) -- ({90+135*\i},72);
+  \draw[->] (90,963) -- (922,963);
+  \draw[->] (90,963) -- (90,50);
+  \foreach \i in {1,...,50} \draw (85,{963-17.82*\i}) -- (90,{963-17.82*\i});
+  \foreach \i in {2,4,...,50} \node[anchor=east, font=\small, inner sep=1pt] at (80,{963-17.82*\i}) {\i};
+  \foreach \i in {1,...,6} {\draw ({90+135*\i},963) -- ({90+135*\i},970);
+    \node[anchor=north, font=\small, inner sep=1pt] at ({90+135*\i},978) {\i};}
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:6.05] plot ({90+135*\x},{963-17.82*48*2^(-\x)});
+  \node[font=\large] at (90,25) {$R$};
+  \node[font=\large, anchor=west] at (924,965) {$t$};
+  \node[font=\small] at (495,1022) {Time (months)};
+  \node[font=\small, rotate=90] at (28,505) {Approval Rating (Percent)};
+\end{tikzpicture}
+\end{document}

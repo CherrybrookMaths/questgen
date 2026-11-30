@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{nd/.style={circle,draw,fill=black!35,minimum size=0.28cm,inner sep=0pt}}
+\node[nd] (s) at (65,98) {};
+\node[nd] (B) at (233,98) {};
+\node[nd] (G) at (403,98) {};
+\node[nd] (I) at (65,270) {};
+\node[nd] (C) at (233,270) {};
+\node[nd] (F) at (403,270) {};
+\node[nd] (t) at (575,270) {};
+\node[nd] (D) at (233,440) {};
+\node[nd] (E) at (403,440) {};
+\foreach \a/\b in {s/B,B/G,s/I,s/C,B/F,G/t,C/F,F/t,C/E,I/D,D/E,E/t}
+  \draw[->] (\a) -- (\b);
+\node at (82,68) {$s$};
+\node at (252,66) {$B$};
+\node at (423,66) {$G$};
+\node at (594,234) {$t$};
+\node at (252,238) {$C$};
+\node at (421,238) {$F$};
+\node at (44,300) {$I$};
+\node at (262,470) {$D$};
+\node at (428,470) {$E$};
+\node at (155,72) {7};
+\node at (330,72) {5};
+\node at (33,190) {4};
+\node at (162,165) {6};
+\node at (338,165) {3};
+\node at (508,165) {5};
+\node at (300,242) {4};
+\node at (490,242) {7};
+\node at (330,330) {2};
+\node at (128,368) {4};
+\node at (510,368) {6};
+\node at (320,468) {4};
+\node[align=center] at (690,102) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.362cm,y=1.362cm]
+  \foreach \i in {1,2,3,4} {
+    \draw[black!30,line width=0.4pt] (\i,0) -- (\i,4.75);
+    \draw[black!30,line width=0.4pt] (0,\i) -- (5,\i);
+  }
+  \path[shade hatch] (0,0) -- plot[smooth,tension=0.6] coordinates {(0,1.99) (0.48,2.28) (1,2.98) (1.42,3.78) (1.79,4.01) (2,4.03) (2.35,3.78) (3,3.01) (3.38,2.64) (3.63,2.42) (3.79,2.52) (4,3.03)} -- (4,0) -- cycle;
+  \draw[->] (0,0) -- (5.05,0);
+  \draw[->] (0,0) -- (0,4.94);
+  \foreach \i in {1,2,3,4} {
+    \draw (\i,0) -- (\i,-0.07) node[below=2pt,font=\scriptsize] {\i};
+    \draw (0,\i) -- (-0.07,\i) node[left=4pt,font=\scriptsize] {\i};
+  }
+  \draw[line width=0.9pt] plot[smooth,tension=0.6] coordinates {(0,1.99) (0.48,2.28) (1,2.98) (1.42,3.78) (1.79,4.01) (2,4.03) (2.35,3.78) (3,3.01) (3.38,2.64) (3.63,2.42) (3.79,2.52) (4,3.03)};
+  \draw[line width=0.9pt] (4,3.03) -- (4,0);
+\end{tikzpicture}
+\end{document}

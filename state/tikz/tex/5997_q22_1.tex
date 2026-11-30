@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % grid
+  \foreach \i in {1,...,16} \draw[black!25, line width=0.4pt] (107,{558-30.5*\i}) -- (615,{558-30.5*\i});
+  \foreach \i in {1,...,8} \draw[black!25, line width=0.4pt] ({107+63.5*\i},558) -- ({107+63.5*\i},70);
+  % axes
+  \draw[->] (107,558) -- (650,558);
+  \draw[->] (107,558) -- (107,38);
+  \foreach \i in {1,...,8} \draw ({107+63.5*\i},558) -- ({107+63.5*\i},566);
+  \foreach \i in {1,...,16} \draw (107,{558-30.5*\i}) -- (99,{558-30.5*\i});
+  \foreach \i in {2,4,6,8} \node at ({107+63.5*\i},597) {$\i$};
+  \foreach \i in {2,4,...,16} \node[anchor=east] at (93,{558-30.5*\i}) {$\i$};
+  \node at (666,556) {$n$};
+  \node at (378,632) {Sandwiches};
+  \node[rotate=90] at (30,300) {Dollars (\$)};
+  % lines
+  \draw[line width=0.9pt] (107,558) -- ({107+63.5*8.7},{558-30.5*17.4});
+  \draw[line width=0.9pt] (107,{558-30.5*3}) -- ({107+63.5*8},{558-30.5*11});
+  \node at (590,25) {Income};
+  \node at (682,224) {Costs};
+\end{tikzpicture}
+\end{document}

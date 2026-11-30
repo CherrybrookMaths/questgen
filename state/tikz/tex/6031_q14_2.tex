@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{>}}}}]
+  \draw (10,5) rectangle (985,230);
+  \draw[mid=0.66] (108,117) -- (260,117);
+  \draw[mid=0.64] (260,117) -- (405,117);
+  \draw[mid=0.57] (405,117) arc[start angle=180, end angle=0, x radius=1.3145cm, y radius=0.5969cm];
+  \draw[mid=0.57] (405,117) arc[start angle=180, end angle=360, x radius=1.3145cm, y radius=0.5969cm];
+  \draw[mid=0.63] (612,117) -- (808,117);
+  \foreach \p in {108,260,405,612,808} \fill (\p,117) circle[radius=2.2pt];
+  \node[anchor=east] at (97,117) {start};
+  \node[anchor=west] at (819,117) {finish};
+  \node at (190,80) {$L$, 5};
+  \node at (333,80) {$M$, 5};
+  \node at (507,33) {$N$, 3};
+  \node at (507,205) {$P$, 6};
+  \node at (705,80) {$Q$, 4};
+\end{tikzpicture}
+\end{document}

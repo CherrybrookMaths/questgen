@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(100,430)},x=0.267335cm,y=0.00072809cm]
+  \foreach \j in {200,400,...,6000} \draw[black!18,line width=0.3pt] (0,\j)--(20,\j);
+  \foreach \i in {1,...,20} \draw[black!40,line width=0.4pt] (\i,0)--(\i,6000);
+  \draw[line width=0.9pt,->] plot[domain=0:13.9,smooth,samples=90] (\x,{5000*exp(0.05985*\x)-5000});
+  \draw[line width=0.9pt,->] (0,0)--(21.85,{200*21.85});
+\end{scope}
+\draw[->] (100,472)--(552,472);
+\foreach \i in {1,...,20} \draw ({100+21.05*\i},472)--++(0,6);
+\draw (100,472)--(100,462);
+\draw[->] (100,450)--(100,48);
+\draw (94,462)--(106,456);
+\draw (94,452)--(106,446);
+\foreach \j in {1,...,30} \draw (100,{430-11.4667*\j})--++(-5,0);
+\foreach \j in {0,...,6} \draw (100,{430-57.333*\j})--++(-10,0);
+\foreach \j/\t in {0/5000,1/6000,2/7000,3/8000,4/9000,5/10000,6/11000} \node[font=\small,anchor=east,inner sep=1pt] at (88,{430-57.333*\j}) {\t};
+\node[font=\small] at (100,504) {0};
+\foreach \i in {5,10,15,20} \node[font=\small] at ({100+21.05*\i},504) {\i};
+\node[font=\small] at (98,20) {$I$};
+\node[font=\small] at (576,477) {$n$};
+\end{tikzpicture}
+\end{document}

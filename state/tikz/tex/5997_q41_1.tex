@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \x in {171,317,462,608,754} \draw[black!40,line width=0.4pt] (\x,613)--(\x,82);
+\foreach \y in {538,462,386,310,234,158,82} \draw[black!40,line width=0.4pt] (22,\y)--(754,\y);
+\draw[->] (22,613)--(790,613); \draw[->] (22,613)--(22,45);
+\foreach \x in {171,317,462,608,754} \draw (\x,606)--(\x,620);
+\foreach \y in {538,462,386,310,234,158,82} \draw (15,\y)--(29,\y);
+\node[anchor=west] at (792,613) {$t$};
+\node[anchor=south] at (22,43) {$s$};
+\end{tikzpicture}
+\end{document}

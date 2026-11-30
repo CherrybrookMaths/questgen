@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (25,358) -- (380,358);
+  \draw[->] (103,358) -- (103,40);
+  \node at (393,358) {$x$};
+  \node at (101,16) {$y$};
+  \draw[->,line width=0.9pt] plot[smooth,samples=90,domain=103:330] (\x,{358-318*((\x-103)/227)^1.75});
+\end{tikzpicture}
+\end{document}

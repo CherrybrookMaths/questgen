@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\draw (100,298) -- (807,298);
+\draw (100,298) -- (100,18);
+\draw (100,18) .. controls (170,20) and (215,55) .. (258,88) .. controls (295,116) and (310,127) .. (335,127)
+  .. controls (420,126) and (520,148) .. (572,151) .. controls (680,160) and (760,230) .. (807,298);
+\draw[aux] (258,88) -- (258,298);
+\draw[aux] (572,151) -- (572,298);
+\foreach \x in {100,258,572} \draw (\x,283) -- (\x+15,283) -- (\x+15,298);
+\node[anchor=east] at (90,160) {3.6 m};
+\node[anchor=east] at (250,192) {2.7 m};
+\node[anchor=east] at (564,228) {1.9 m};
+\draw[aux] (100,338) -- (807,338);
+\foreach \x in {100,258,572,807} \draw[aux] (\x,322) -- (\x,352);
+\node at (179,357) {7 m}; \node at (415,357) {13 m}; \node at (690,357) {10 m};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (20,132) -- (20,378) -- (958,378) -- (958,190);
+  \draw plot[smooth,tension=0.6] coordinates {(20,132) (35,100) (58,83) (85,77) (150,68) (195,61) (255,61) (300,73) (345,85) (380,90) (420,98) (487,108) (520,95) (580,57) (640,20) (672,16) (702,23) (722,38) (760,72) (800,102) (840,136) (880,160) (910,180) (935,191) (958,190)};
+  \draw[<->] (255,61) -- (255,378);
+  \draw[<->] (487,108) -- (487,378);
+  \draw[<->] (722,38) -- (722,378);
+  \foreach \x in {135,377,612,840}{\draw (\x,368) -- (\x,388);}
+  \draw[<->] (20,412) -- (958,412);
+  \node at (490,446) {50 m};
+  \node at (152,218) {206.25 m$^2$};
+  \node at (380,218) {212.5 m$^2$};
+  \node at (600,218) {225 m$^2$};
+  \node[font=\fontsize{9.5}{11}\selectfont] at (50,288) {15 m};
+  \node[font=\fontsize{9.5}{11}\selectfont] at (290,288) {18 m};
+  \node[font=\fontsize{9.5}{11}\selectfont] at (522,288) {16 m};
+  \node[font=\fontsize{9.5}{11}\selectfont] at (757,288) {20 m};
+  \node[font=\fontsize{9.5}{11}\selectfont] at (998,288) {13 m};
+  \node at (925,55) {NOT TO};
+  \node at (925,90) {SCALE};
+\end{tikzpicture}
+\end{document}

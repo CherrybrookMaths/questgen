@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}},
+  v/.style={circle,fill,inner sep=0pt,minimum size=5pt}}
+\coordinate (S) at (137,218); \coordinate (A) at (312,123); \coordinate (B) at (508,56);
+\coordinate (C) at (316,333); \coordinate (D) at (556,247); \coordinate (E) at (753,174);
+\coordinate (F) at (692,368); \coordinate (T) at (903,141);
+\draw[mid=0.59] (S)--(A); \draw[mid=0.52] (S)--(C); \draw[mid=0.65] (A)--(B);
+\draw[mid=0.49] (B)--(T); \draw[mid=0.47] (B)--(D); \draw[mid=0.49] (A)--(D);
+\draw[mid=0.61] (C)--(A); \draw[mid=0.57] (D)--(C); \draw[mid=0.65] (D)--(E);
+\draw[mid=0.51] (E)--(T); \draw[mid=0.53] (F)--(E); \draw[mid=0.54] (F)--(T);
+\draw[mid=0.6] (C)--(F);
+\foreach \p in {S,A,B,C,D,E,F,T} \node[v] at (\p) {};
+% minimum cut
+\draw[line width=0.9pt] plot[smooth,tension=0.6] coordinates {(677,30) (657,62) (646,110) (645,160) (652,215) (670,262) (700,298) (745,325) (790,345) (848,362)};
+\node[anchor=east] at (124,218) {Source}; \node[anchor=west] at (916,141) {Sink};
+\node at (312,94) {$A$}; \node at (505,28) {$B$}; \node at (312,370) {$C$};
+\node at (577,272) {$D$}; \node at (750,148) {$E$}; \node at (692,397) {$F$};
+\node at (203,158) {40}; \node at (205,298) {40}; \node at (405,63) {30};
+\node at (722,70) {20}; \node at (568,145) {15}; \node at (460,175) {30};
+\node at (343,218) {20}; \node at (620,193) {15}; \node at (815,190) {40};
+\node at (679,331) {15}; \node at (828,265) {20}; \node at (462,302) {20};
+\node at (527,385) {40};
+\end{tikzpicture}
+\end{document}

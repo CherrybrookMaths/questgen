@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % grid: X(t)=103+94(t-60), Y(w)=655-58w
+  \foreach \i in {1,...,24} \draw[black!14, line width=0.4pt] ({103+47*\i},75)--({103+47*\i},655);
+  \foreach \i in {1,...,20} \draw[black!14, line width=0.4pt] (103,{655-29*\i})--(1230,{655-29*\i});
+  \foreach \i in {0,4,...,24} \draw[black!32, line width=0.4pt] ({103+47*\i},75)--({103+47*\i},655);
+  \foreach \i in {4,8,...,20} \draw[black!32, line width=0.4pt] (103,{655-29*\i})--(1230,{655-29*\i});
+  % axes
+  \draw[->] (55,655)--(55,45);
+  \draw (55,655)--(70,655); \draw[->] (92,655)--(1260,655);
+  \draw (66,664)--(76,646); \draw (78,664)--(88,646);
+  \foreach \i in {1,...,20} \draw (55,{655-29*\i})--(49,{655-29*\i});
+  \foreach \i in {1,...,24} \draw ({103+47*\i},655)--({103+47*\i},661);
+  \foreach \w in {2,4,6,8,10} \node[anchor=east, font=\small] at (45,{655-58*\w}) {\w};
+  \foreach \t in {60,62,...,72} \node[font=\small] at ({103+94*(\t-60)},687) {\t};
+  \node[font=\small] at (62,20) {Weight};
+  \node[anchor=west, font=\small] at (1264,655) {Tail Length};
+  \foreach \t/\w in {61/2.5,62/3,62.8/4,64/4.5,65.5/5.5,67/6,68/8,68.7/8.3,70/8.8,70.5/9}
+    \fill ({103+94*(\t-60)},{655-58*\w}) circle (7);
+\end{tikzpicture}
+\end{document}

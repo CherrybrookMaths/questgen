@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.01485cm,y=-0.01485cm]
+% dimension line
+\draw (115,130)--(636,130);
+\foreach \x in {115,289,462,636} \draw (\x,123)--(\x,137);
+\node at (196,105) {2 m}; \node at (378,105) {2 m}; \node at (561,105) {2 m};
+\node[anchor=west] at (762,75) {NOT TO SCALE};
+% water surface and sides
+\draw (115,165)--(636,165);
+\draw (115,165)--(115,200);
+\draw (636,165)--(636,200);
+\draw[aux] (289,165)--(289,333);
+\draw[aux] (462,165)--(462,409);
+\node[anchor=east] at (108,186) {0.5 m};
+\node[anchor=west] at (640,188) {0.5 m};
+\node[anchor=west] at (293,250) {3.9 m};
+\node[anchor=west] at (470,296) {5.5 m};
+% river bed
+\draw plot[smooth,tension=0.55] coordinates {(115,200) (122,220) (135,242) (152,260) (170,275) (185,295) (205,304)
+  (235,311) (262,320) (289,333) (312,350) (338,366) (368,379) (395,384) (418,394) (438,405) (462,409) (495,408)
+  (522,395) (542,378) (555,360) (572,353) (592,348) (604,336) (611,315) (609,285) (609,260) (614,244) (628,233)
+  (635,218) (636,200)};
+\end{tikzpicture}
+\end{document}

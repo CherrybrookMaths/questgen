@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.53264cm,y=0.62014cm]
+  \foreach \i in {1,...,16} \draw[black!30, line width=0.4pt] (\i,0)--(\i,12.75);
+  \foreach \j in {1,...,12} \draw[black!30, line width=0.4pt] (0,\j)--(16.3,\j);
+  \draw[->] (0,0)--(16.75,0);
+  \draw[->] (0,0)--(0,12.7);
+  \foreach \i in {1,...,16} \draw (\i,0)--(\i,0.15);
+  \foreach \j in {1,...,12} \draw (0,\j)--(0.17,\j);
+  \foreach \i in {2,4,...,16} \node at (\i,-0.82) {$\i$};
+  \foreach \j in {2,4,...,12} \node at (-0.74,\j) {$\j$};
+  \node at (-0.36,-0.82) {$0$};
+  \node[font=\fontsize{10.5}{12}\selectfont] at (8.32,-1.5) {Number of Toppings};
+  \node[rotate=90, font=\fontsize{10.5}{12}\selectfont] at (-1.76,6.31) {Dollars (\$)};
+  \draw[aux] (3,5)--(3,8)--(6,8);
+  \draw[aux] (0,3)--(4,3)--(4,5);
+  \draw[line width=0.9pt] (0,2)--(10.8,12.8);
+  \draw[line width=0.9pt] (0,3)--(17.5,11.75);
+  \node[font=\fontsize{10.5}{12}\selectfont] at (8.08,11.63) {Income};
+  \node[font=\fontsize{10.5}{12}\selectfont] at (14.88,9.69) {Cost};
+  \node[pt] at (2,4) {};
+  \node at (2.45,6.45) {$3$};
+  \node at (4.5,8.4) {$3$};
+  \node at (4.5,4.0) {$2$};
+  \node at (2.0,2.5) {$4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.013113cm,y=0.0008382cm]
+\foreach \x in {50,100,...,1100} \draw[black!22,line width=0.4pt] (\x,0)--(\x,9000);
+\foreach \y in {500,1000,...,9000} \draw[black!22,line width=0.4pt] (0,\y)--(1100,\y);
+\foreach \x in {200,400,...,1000} \draw[black!45,line width=0.4pt] (\x,0)--(\x,9000);
+\foreach \y in {2000,4000,...,8000} \draw[black!45,line width=0.4pt] (0,\y)--(1100,\y);
+\draw[->] (0,0)--(1125,0);
+\draw[->] (0,0)--(0,9350);
+\foreach \x in {50,100,...,1100} \draw (\x,-76)--(\x,76);
+\foreach \y in {500,1000,...,9000} \draw (-4.8,\y)--(4.8,\y);
+\foreach \x in {200,400,...,1000} \node[font=\small] at (\x,-500) {$\x$};
+\foreach \y in {2000,4000,...,8000} \node[font=\small,anchor=east] at (-19,\y) {$\y$};
+\node at (0,9760) {$R$};
+\node[anchor=west] at (1128,0) {$N$};
+\node[font=\small,rotate=90] at (-131,4530) {Cost/Revenue (\$)};
+\end{tikzpicture}
+\end{document}

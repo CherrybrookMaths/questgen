@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=8cm,scale only axis=false,
+  axis lines=left, axis line style={-},
+  xmin=0,xmax=400,ymin=0,ymax=50,
+  xtick={0,100,200,300,400}, ytick={0,10,20,30,40,50},
+  minor x tick num=4, minor y tick num=4,
+  grid=both, major grid style={black!30,line width=0.4pt}, minor grid style={black!14,line width=0.3pt},
+  tick label style={font=\small},
+  xlabel={$t$ (minutes)}, ylabel={$n$ (tasks)},
+  clip=false, enlargelimits=false]
+\addplot[line width=0.9pt, black, domain=0:400, samples=2] {0.076*x+14.3};
+\node[pt] at (axis cs:0,14.3) {};
+\node[pt] at (axis cs:400,44.7) {};
+\node[anchor=north west, inner sep=1pt] at (axis cs:8,12.6) {$(0,\,14.3)$};
+\node[anchor=south east, inner sep=1pt] at (axis cs:392,46.2) {$(400,\,44.7)$};
+\node[anchor=south east, inner sep=1pt] at (axis cs:190,30.6) {$n=0.076t+14.3$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

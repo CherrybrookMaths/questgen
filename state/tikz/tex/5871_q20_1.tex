@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[black!35] (84,65) rectangle (178,117);
+  \foreach \x in {84,178,273,367,462,557,651,745} \draw (\x,65)--(\x,427);
+  \foreach \y in {65,117,169,220,272,323,375,427} \draw (84,\y)--(745,\y);
+  \foreach \x/\n in {225.5/1,320/2,414.5/3,509.5/4,604/5,698/6} \node[font=\Large] at (\x,91) {$\n$};
+  \foreach \y/\n in {143/1,194.5/2,246/3,297.5/4,349/5,401/6} \node[font=\Large] at (131,\y) {$\n$};
+  \node[font=\Large] at (452,25) {Green die};
+  \node[font=\Large,rotate=90] at (40,272) {Red die};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{1.5cm}
+\treewidth{1}{Pass}\treewidth{1}{Fail}\treewidth{2}{Pass}\treewidth{2}{Fail}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0}
+  \treenode{p}{1}{1.0}{Pass}
+  \treenode{f}{1}{-1.0}{Fail}
+  \treenode{pp}{2}{1.5}{Pass}
+  \treenode{pf}{2}{0.5}{Fail}
+  \treenode{fp}{2}{-0.5}{Pass}
+  \treenode{ff}{2}{-1.5}{Fail}
+  \treebranch{r}{p}{}
+  \treebranch{r}{f}{$0.1$}
+  \treebranch{p}{pp}{}
+  \treebranch{p}{pf}{}
+  \treebranch{f}{fp}{}
+  \treebranch{f}{ff}{$0.15$}
+  \treehead{1}{2.45}{\textit{Mechanical}\\\textit{Test}}
+  \treehead{2}{2.45}{\textit{Paint}\\\textit{Test}}
+\end{tikzpicture}
+\end{document}

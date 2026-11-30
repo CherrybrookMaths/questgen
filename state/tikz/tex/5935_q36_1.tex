@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\def\front{(97,106) .. controls (175,90) and (190,155) .. (240,155)
+  .. controls (270,155) and (285,138) .. (305,141)
+  .. controls (340,146) and (370,200) .. (418,199)
+  .. controls (515,192) and (600,306) .. (698,308)}
+\fill[shade] (97,308) -- \front -- cycle;
+\draw (97,308) -- \front -- cycle;
+\begin{scope}[shift={(136,-66)}]
+\draw \front;
+\end{scope}
+\draw (97,106) -- (233,40) (698,308) -- (834,242);
+\draw[aux] (305,141) -- (441,75) (418,199) -- (554,133);
+\draw[aux] (300,143) -- (300,308) (418,199) -- (418,308);
+\foreach \x in {97,300,418} \draw (\x,298) -- (\x+10,298) -- (\x+10,308);
+\draw[aux] (97,357) -- (698,357) (97,343) -- (97,372) (698,343) -- (698,372);
+\draw[->] (662,138) -- (598,174);
+\node[align=center] at (766,105) {Curved\\[-2pt]surface};
+\node at (50,210) {5 cm}; \node at (247,226) {4.1 cm}; \node at (468,256) {2.7 cm};
+\node at (196,330) {5 cm}; \node at (358,330) {3 cm}; \node at (558,330) {7 cm};
+\node at (393,382) {15 cm}; \node at (812,297) {12 cm};
+\end{tikzpicture}
+\end{document}

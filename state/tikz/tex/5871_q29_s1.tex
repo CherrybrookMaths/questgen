@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\newcommand\valbox[4]{\draw (#1-36,#2-50) rectangle (#1+36,#2+50); \draw (#1-36,#2) -- (#1+36,#2);
+  \node at (#1,#2-25) {#3}; \node at (#1,#2+25) {#4};}
+\coordinate (S) at (133,557); \coordinate (P) at (437,305); \coordinate (T) at (800,205);
+\coordinate (M) at (690,655); \coordinate (Q) at (437,793); \coordinate (R) at (790,866);
+\coordinate (K) at (945,500); \coordinate (Fi) at (1293,447);
+\draw[mid=0.5] (S) -- (P);
+\draw[mid=0.55] (P) -- (T);
+\draw[mid=0.5] (T) -- (K);
+\draw[mid=0.5] (P) -- (M);
+\draw[mid=0.4] (M) -- (K);
+\draw[mid=0.5] (S) -- (Q);
+\draw[mid=0.4] (Q) -- (M);
+\draw[mid=0.6] (Q) -- (R);
+\draw[mid=0.4] (R) -- (K);
+\draw[mid=0.55] (K) -- (Fi);
+\foreach \p in {S,P,T,M,Q,R,K,Fi} \fill (\p) circle[radius=2pt];
+\valbox{96}{490}{0}{0} \valbox{428}{229}{4}{4} \valbox{825}{127}{12}{12} \valbox{715}{556}{12}{18}
+\valbox{1015}{398}{19}{19} \valbox{1397}{389}{21}{21} \valbox{435}{876}{7}{12} \valbox{813}{932}{10}{15}
+\node at (250,378) {$A$, 4};
+\node at (660,180) {$C$, 8};
+\node at (935,320) {$G$, 7};
+\node at (628,470) {$D$, 6};
+\node at (815,622) {$H$, 1};
+\node at (595,752) {$E$, 5};
+\node at (290,768) {$B$, 7};
+\node at (680,898) {$F$, 3};
+\node at (912,715) {$J$, 4};
+\node at (1145,530) {$K$, 2};
+\node at (120,620) {Start};
+\end{tikzpicture}
+\end{document}

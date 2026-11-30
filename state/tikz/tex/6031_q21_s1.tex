@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{v/.style={circle,draw,minimum size=0.94cm,inner sep=0pt}, e/.style={aux,black!45}, t/.style={line width=0.9pt}}
+\begin{scope}[shift={(-2,44)}]
+\node[v] (A) at (50,322) {$A$};
+\node[v] (B) at (274,167) {$B$};
+\node[v] (C) at (595,54) {$C$};
+\node[v] (D) at (805,110) {$D$};
+\node[v] (E) at (281,327) {$E$};
+\node[v] (F) at (568,277) {$F$};
+\node[v] (G) at (987,279) {$G$};
+\node[v] (H) at (506,439) {$H$};
+\node[v] (I) at (808,494) {$I$};
+% outline
+\draw[e] (B)--(C); \draw[e] (C)--(D); \draw[e] (C)--(I); \draw[e] (E)--(F); \draw[e] (F)--(H);
+% minimum spanning tree
+\draw[t] (A)--(B); \draw[t] (A)--(E); \draw[t] (B)--(F); \draw[t] (C)--(F); \draw[t] (D)--(G);
+\draw[t] (H)--(I); \draw[t] (G)--(I);
+\draw[t] (A.252) .. controls (40,520) and (360,520) .. (H.196);
+% new edge AC (part c) and removed edge CF
+\draw[t,dashed] (A.95) .. controls (50,40) and (380,-140) .. (C.165);
+\node at (195,-8) {3}; \node[font=\small,anchor=west] at (300,-60) {new edge $AC$, part (c)};
+\draw (566,105) -- (604,133); \draw (566,133) -- (604,105);
+\node at (230,462) {3};
+\node at (145,215) {2}; \node at (182,303) {1}; \node at (440,75) {6};
+\node at (422,197) {3}; \node at (562,150) {4}; \node at (712,65) {7}; \node at (712,258) {6};
+\node at (897,162) {2}; \node at (403,284) {5}; \node at (520,350) {4}; \node at (648,440) {5};
+\node at (873,383) {3};
+\end{scope}
+\end{tikzpicture}
+\end{document}

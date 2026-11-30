@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ang{39.8}
+\coordinate (O) at (55,358);
+\coordinate (A) at (528,358); \coordinate (C) at (292,358);
+\coordinate (B) at ($(O)+({473*cos(\ang)},{-473*sin(\ang)})$);
+\coordinate (D) at ($(O)+({237*cos(\ang)},{-237*sin(\ang)})$);
+\fill[shade] (C)--(A) arc[start angle=0,end angle=-\ang,radius=473] -- (D) arc[start angle=-\ang,end angle=0,radius=237] -- cycle;
+\draw (O)--(A); \draw (O)--(B);
+\draw (A) arc[start angle=0,end angle=-\ang,radius=473];
+\draw (C) arc[start angle=0,end angle=-\ang,radius=237];
+\draw[<->] ($(O)+(-36.5,-43.9)+({-8*cos(\ang)},{8*sin(\ang)})$) -- node[midway,above,sloped,inner sep=3pt]{4.5\,cm} ($(D)+(-36.5,-43.9)+({14*cos(\ang)},{-14*sin(\ang)})$);
+\draw[<->] (55,437)--(528,437);
+\node at (291,470) {9\,cm};
+\node at (133,335) {$35^\circ$};
+\node at (25,378) {$O$}; \node at (292,384) {$C$}; \node at (542,378) {$A$};
+\node at (220,182) {$D$}; \node at (418,25) {$B$};
+\end{tikzpicture}
+\end{document}

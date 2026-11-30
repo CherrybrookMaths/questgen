@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{v/.style={circle,draw,fill=black!40,minimum size=0.33cm,inner sep=0pt},
+  t/.style={circle,draw,fill=black!8,minimum size=0.5cm,inner sep=0pt}}
+\node[t] (So) at (38,199) {};
+\node[t] (Si) at (1051,97) {};
+\node[v] (n1) at (146,81) {};
+\node[v] (n2) at (277,72) {};
+\node[v] (n3) at (388,77) {};
+\node[v] (n4) at (830,34) {};
+\node[v] (n5) at (416,315) {};
+\node[v] (n6) at (716,192) {};
+\node[v] (n7) at (830,275) {};
+\node[anchor=east] at (So.west) {\textbf{Source}};
+\node[anchor=west] at (Si.east) {\textbf{Sink}};
+\draw[->] (So) -- (n1); \draw[->] (n1) -- (n2); \draw[->] (n2) -- (n3);
+\draw[->] (n3) -- (n4); \draw[->] (n4) -- (Si); \draw[->] (n1) -- (n5);
+\draw[->] (So) -- (n5); \draw[->] (n5) -- (n3); \draw[->] (n6) -- (n3);
+\draw[->] (n5) -- (n6); \draw[->] (n6) -- (n7); \draw[->] (n7) -- (n4);
+\draw[->] (n7) -- (Si);
+\draw[aux] plot[smooth] coordinates {(570,22) (597,55) (608,110) (611,170) (617,240) (638,285) (675,302)};
+\node at (70,126) {17}; \node at (205,33) {6}; \node at (321,27) {3};
+\node at (646,27) {16}; \node at (923,42) {8}; \node at (260,153) {9};
+\node at (180,222) {3}; \node at (424,188) {13}; \node at (559,115) {7};
+\node at (550,234) {$\boldsymbol{X}$}; \node at (786,216) {6}; \node at (850,132) {4};
+\node at (920,176) {9};
+\end{tikzpicture}
+\end{document}

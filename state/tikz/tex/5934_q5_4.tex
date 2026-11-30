@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\tikzset{g/.style={line width=0.5pt, dash pattern=on 0.6pt off 2.2pt}}
+\foreach \x in {84,155,227,298,369} \draw[g] (\x,362)--(\x,8);
+\foreach \y in {295,224,152,80,8} \draw[g] (12,\y)--(369,\y);
+\draw[->] (12,362)--(12,10);
+\draw[->] (12,362)--(364,362);
+\foreach \p in {(54,28),(82,127),(142,120),(217,113),(146,156),(219,191),(67,247),(138,233),(227,227),(315,219),(217,276),(287,262),(231,319),(344,312)} \fill \p circle (4.3);
+\end{tikzpicture}
+\end{document}

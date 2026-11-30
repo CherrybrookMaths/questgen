@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\footnotesize]
+  \def\X#1{142+5.114*(#1)}
+  \def\Y#1{535-1.026*(#1)}
+  % minor dotted grid
+  \foreach \n in {5,10,15,25,30,35,45,50,55,65,70,75,85,90,95,105,110,115,125,130,135}
+    \draw[black!55, line width=0.4pt, densely dotted] ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{500}});
+  \foreach \c in {20,40,60,80,120,140,160,180,220,240,260,280,320,340,360,380,420,440,460,480}
+    \draw[black!55, line width=0.4pt, densely dotted] ({\X{0}},{\Y{\c}}) -- ({\X{140}},{\Y{\c}});
+  % major grid
+  \foreach \n in {20,40,...,140} \draw[black!25, line width=0.6pt] ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{500}});
+  \foreach \c in {100,200,...,500} \draw[black!25, line width=0.6pt] ({\X{0}},{\Y{\c}}) -- ({\X{140}},{\Y{\c}});
+  % axes
+  \draw ({\X{0}},{\Y{500}}) -- ({\X{0}},{\Y{0}}) -- ({\X{140}},{\Y{0}});
+  \foreach \n in {0,20,...,140} {\draw ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{0}+12}); \node[anchor=north] at ({\X{\n}},{\Y{0}+14}) {$\n$};}
+  \foreach \c in {0,100,...,500} {\draw ({\X{0}},{\Y{\c}}) -- ({\X{0}-12},{\Y{\c}}); \node[anchor=east] at ({\X{0}-14},{\Y{\c}}) {$\c$};}
+  % costs
+  \draw[line width=0.9pt] ({\X{0}},{\Y{80}}) -- ({\X{140}},{\Y{360}});
+  \node[anchor=west] at ({\X{140}+8},{\Y{360}+2}) {Costs};
+  \node at (500,612) {Number of Cakes ($n$)};
+  \node[rotate=90] at (40,280) {Cost/Income (\$)};
+\end{tikzpicture}
+\end{document}

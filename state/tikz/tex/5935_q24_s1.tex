@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  \def\X#1{105+3.536*(#1)}
+  \def\Y#1{403-0.71*(#1)}
+  \foreach \n in {5,10,15,25,30,35,45,50,55,65,70,75,85,90,95,105,110,115,125,130,135}
+    \draw[black!55, line width=0.4pt, densely dotted] ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{500}});
+  \foreach \c in {20,40,60,80,120,140,160,180,220,240,260,280,320,340,360,380,420,440,460,480}
+    \draw[black!55, line width=0.4pt, densely dotted] ({\X{0}},{\Y{\c}}) -- ({\X{140}},{\Y{\c}});
+  \foreach \n in {20,40,...,140} \draw[black!25, line width=0.6pt] ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{500}});
+  \foreach \c in {100,200,...,500} \draw[black!25, line width=0.6pt] ({\X{0}},{\Y{\c}}) -- ({\X{140}},{\Y{\c}});
+  \draw ({\X{0}},{\Y{500}}) -- ({\X{0}},{\Y{0}}) -- ({\X{140}},{\Y{0}});
+  \foreach \n in {0,20,...,140} {\draw ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{0}+7}); \node[anchor=base] at ({\X{\n}},{\Y{0}+37}) {$\n$};}
+  \foreach \c in {0,100,...,500} {\draw ({\X{0}},{\Y{\c}}) -- ({\X{0}-7},{\Y{\c}}); \node[anchor=east] at ({\X{0}-8},{\Y{\c}}) {$\c$};}
+  \draw[line width=0.9pt] ({\X{0}},{\Y{80}}) -- ({\X{140}},{\Y{360}});
+  \draw[line width=0.9pt] ({\X{0}},{\Y{0}}) -- ({\X{125}},{\Y{500}});
+  \node[anchor=west] at ({\X{140}+6},{\Y{360}-10}) {$C=2n+80$};
+  \node at (548,28) {$I=4n$};
+  \node[anchor=base] at (352,470) {Number of Cakes ($n$)};
+  \node[rotate=90] at (20,230) {Cost/Income (\$)};
+\end{tikzpicture}
+\end{document}

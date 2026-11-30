@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{11}{13}\selectfont]
+\def\X#1{73+4.8333*(#1)}
+\def\Y#1{551-1.67*(#1)}
+\foreach \n in {5,10,...,125} \draw[black!22,line width=0.4pt] ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{300}});
+\foreach \c in {10,20,...,300} \draw[black!22,line width=0.4pt] ({\X{0}},{\Y{\c}}) -- ({\X{125}},{\Y{\c}});
+\foreach \n in {20,40,...,120} \draw[black!45,line width=0.4pt] ({\X{\n}},{\Y{0}}) -- ({\X{\n}},{\Y{300}});
+\foreach \c in {50,100,...,300} \draw[black!45,line width=0.4pt] ({\X{0}},{\Y{\c}}) -- ({\X{125}},{\Y{\c}});
+\draw ({\X{0}},{\Y{300}}) -- ({\X{0}},{\Y{0}}) -- ({\X{125}},{\Y{0}});
+\foreach \n in {0,20,...,120} \node[anchor=north] at ({\X{\n}},{\Y{0}+6}) {\n};
+\foreach \c in {0,50,...,300} \node[anchor=east] at ({\X{0}-6},{\Y{\c}}) {\c};
+\node[anchor=south west] at (12,{\Y{300}-2}) {Cost (\$$C$)};
+\node[anchor=west] at (692,550) {Number of people ($n$)};
+\draw[->,line width=0.9pt] ({\X{0}},{\Y{0}}) -- ({\X{112.5}},{\Y{300}});
+\draw[->,line width=0.9pt] ({\X{0}},{\Y{150}}) -- ({\X{125}},{\Y{150+125*2/3}});
+\node at (645,20) {Income};
+\node at (718,153) {Cost};
+\end{tikzpicture}
+\end{document}

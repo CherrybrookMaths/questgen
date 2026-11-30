@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\def\treeoutfont{\fontsize{13}{15}\selectfont}
+\def\treeprobfont{\fontsize{13}{15}\selectfont}
+\setlength\treeL{4.9cm}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$C$}\treewidth{2}{$C$}\treecolumns{2}
+  \treeroot{r}{0cm}
+  \treenode{c}{1}{1.1cm}{$C$}
+  \treenode{i}{1}{-1.1cm}{}
+  \treenode{cc}{2}{1.82cm}{}
+  \treenode{ci}{2}{0.38cm}{}
+  \treenode{ic}{2}{-0.38cm}{}
+  \treenode{ii}{2}{-1.82cm}{}
+  \treebranch{r}{c}{$0.8$}
+  \treebranch{r}{i}{}
+  \treebranch{c}{cc}{}
+  \treebranch{c}{ci}{}
+  \treebranch{i}{ic}{}
+  \treebranch{i}{ii}{}
+  \treehead{1}{2.0cm}{1\textsuperscript{st} patient}
+  \treehead{2}{2.6cm}{2\textsuperscript{nd} patient}
+\end{tikzpicture}
+\end{document}

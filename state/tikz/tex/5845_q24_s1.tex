@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  nd/.style={circle,draw,minimum size=0.8cm,inner sep=0pt},
+  lab/.style={inner sep=2pt}]
+\node[nd] (n0) at (0,0) {0};
+\node[nd] (nB) at (2.6,2.2) {4};
+\node[nd] (nC) at (3,0) {10};
+\node[nd] (nA) at (2.6,-2.2) {15};
+\node[nd] (nEX) at (6,2.2) {13};
+\node[nd] (nFD) at (6.4,-2.2) {19};
+\node[nd] (nGH) at (9.6,0.6) {24};
+\node[nd] (nJ) at (10,-2.2) {26};
+\node[nd] (nK) at (9,-4.6) {24};
+\node[nd] (nML) at (12.6,-4.6) {30};
+\node[nd,double,double distance=1.2pt,minimum size=0.9cm] (nEnd) at (14.6,-2.2) {\textbf{35}};
+\draw[->] (n0) -- node[lab,anchor=south east]{$B$, 4} (nB);
+\draw[->] (n0) -- node[lab,anchor=south]{$C$, 10} (nC);
+\draw[->] (n0) -- node[lab,anchor=north east]{$A$, 15} (nA);
+\draw[->] (nB) -- node[lab,anchor=south]{$E$, 5} (nEX);
+\draw[->] (nC) -- node[lab,anchor=south east]{$X$, 3} (nEX);
+\draw[->] (nC) -- node[lab,anchor=south west]{$F$, 9} (nFD);
+\draw[->] (nA) -- node[lab,anchor=north]{$D$, 3} (nFD);
+\draw[->] (nEX) -- node[lab,anchor=south west]{$G$, 9} (nGH);
+\draw[->] (nFD) -- node[lab,anchor=north west]{$H$, 5} (nGH);
+\draw[->] (nFD) -- node[lab,anchor=south]{$J$, 7} (nJ);
+\draw[->] (nFD) -- node[lab,anchor=north east]{$K$, 5} (nK);
+\draw[->] (nJ) -- node[lab,anchor=south]{$N$, 6} (nEnd);
+\draw[->] (nJ) -- node[lab,anchor=south west]{$M$, 4} (nML);
+\draw[->] (nK) -- node[lab,anchor=north]{$L$, 3} (nML);
+\draw[->] (nML) -- node[lab,anchor=north west]{$Q$, 5} (nEnd);
+\draw[->] (nGH) -- node[lab,anchor=south west]{$P$, 10} (nEnd);
+\end{tikzpicture}
+\end{document}

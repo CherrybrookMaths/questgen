@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  fl/.style={postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (W) at (325,43); \coordinate (A) at (188,181); \coordinate (B) at (464,181);
+\coordinate (Z) at (50,318); \coordinate (S) at (325,318); \coordinate (X) at (601,318);
+\coordinate (D) at (188,456); \coordinate (C) at (464,456); \coordinate (Y) at (325,593);
+\foreach \a/\b in {A/W,B/W,A/Z,S/A,S/B,B/X,S/D,D/Z,D/C,C/X,D/Y,C/Y} \draw[fl] (\a)--(\b);
+\foreach \p in {W,A,B,Z,S,X,D,C,Y} \fill (\p) circle (4.5);
+\node at (325,20) {$W$}; \node at (168,162) {$A$}; \node at (487,162) {$B$};
+\node at (27,320) {$Z$}; \node at (335,343) {$S$}; \node at (625,320) {$X$};
+\node at (167,478) {$D$}; \node at (486,478) {$C$}; \node at (325,616) {$Y$};
+\node at (238,92) {5}; \node at (422,92) {10}; \node at (101,230) {5};
+\node at (232,270) {10}; \node at (420,270) {30}; \node at (560,230) {15};
+\node at (232,367) {15}; \node at (101,410) {5}; \node at (560,410) {15};
+\node at (325,478) {20}; \node at (238,546) {5}; \node at (422,546) {10};
+\draw[aux] (470,565) .. controls (390,450) and (300,350) .. (288,300)
+  .. controls (282,275) and (300,272) .. (340,287) .. controls (420,320) and (500,380) .. (565,448);
+\node at (603,463) {Cut};
+\end{tikzpicture}
+\end{document}

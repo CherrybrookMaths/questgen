@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.3741cm,y=0.5927cm]
+\foreach \i in {1,...,18} \draw[black!30,line width=0.4pt] (\i/2,0) -- (\i/2,12);
+\foreach \i in {1,...,12} \draw[black!30,line width=0.4pt] (0,\i) -- (9,\i);
+\foreach \i in {0,...,12} \draw (-0.05,\i) -- (0,\i);
+\draw (0,12) -- (0,0) -- (9,0);
+\foreach \i in {22,...,31} \node[font=\small] at (\i-22,-0.69) {\i};
+\foreach \i in {12,14,...,24} \node[font=\small] at (-0.22,\i-12) {\i};
+\foreach \p in {(2,3),(3,6),(3,4),(4,5),(5,5),(6,9),(6,7),(7,11),(8,10)} \fill \p circle[radius=0.076cm];
+\end{tikzpicture}
+\end{document}

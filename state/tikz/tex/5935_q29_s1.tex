@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\footnotesize, e/.style={densely dotted, line width=0.6pt}, t/.style={line width=0.9pt}]
+  \coordinate (B) at (465,53); \coordinate (C) at (39,267); \coordinate (F) at (323,267); \coordinate (A) at (606,267);
+  \coordinate (H) at (890,267); \coordinate (G) at (606,337); \coordinate (D) at (323,478); \coordinate (E) at (606,478);
+  \foreach \u/\v in {B/C,B/H,F/A,G/H,F/D,G/E,D/E,E/H} \draw[e] (\u) -- (\v);
+  \foreach \u/\v in {B/F,B/A,C/F,A/H,C/D,F/G,F/E} \draw[t] (\u) -- (\v);
+  \foreach \p in {A,B,C,D,E,F,G,H} \fill (\p) circle (5.5);
+  \node at (465,32) {$B$}; \node at (17,268) {$C$}; \node at (300,243) {$F$}; \node at (628,250) {$A$};
+  \node at (914,268) {$H$}; \node at (629,359) {$G$}; \node at (323,500) {$D$}; \node at (606,500) {$E$};
+  \foreach \t/\x/\y in {8/233/140,3/374/140,11/509/183,23/702/140,5/181/245,15/465/245,10/748/245,6/162/395,5/446/323,20/773/323,12/298/375,3/446/395,9/588/408,30/773/395,7/465/502}
+    \node at (\x,\y) {$\t$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{every node/.append style={font=\small}}
+% roads
+\draw plot[smooth] coordinates {(583,206) (600,172) (655,158) (690,118) (800,96) (958,78)};
+\draw plot[smooth] coordinates {(958,78) (945,132) (897,178) (878,222) (870,295)};
+\draw plot[smooth] coordinates {(467,152) (510,186) (583,206)};
+\draw plot[smooth] coordinates {(467,152) (460,188) (437,218) (432,262) (400,301)};
+\draw plot[smooth] coordinates {(583,206) (560,240) (568,282) (561,308)};
+\draw plot[smooth] coordinates {(400,301) (440,305) (482,320) (522,318) (561,308)};
+\draw plot[smooth] coordinates {(561,308) (650,318) (760,302) (870,295)};
+\draw plot[smooth] coordinates {(400,301) (330,312) (290,342) (200,352) (155,356) (125,382)};
+\draw plot[smooth] coordinates {(125,382) (230,415) (330,445) (415,455) (440,472)};
+\draw plot[smooth] coordinates {(870,295) (858,352) (835,422) (818,457) (780,466) (732,481)};
+\draw plot[smooth] coordinates {(732,481) (690,476) (663,468) (640,490) (636,513)};
+\draw plot[smooth] coordinates {(440,472) (510,480) (592,486) (636,513)};
+\draw plot[smooth] coordinates {(440,472) (436,502) (430,542) (415,600) (375,622) (374,680) (355,710) (347,738)};
+\draw plot[smooth] coordinates {(440,472) (460,512) (502,562) (522,612) (562,652) (607,678)};
+\draw plot[smooth] coordinates {(636,513) (641,542) (636,582) (620,622) (607,678)};
+\draw plot[smooth] coordinates {(347,738) (420,712) (520,701) (580,696) (607,678)};
+% towns
+\foreach \p in {(958,78),(467,152),(583,206),(400,301),(561,308),(870,295),(125,382),(440,472),(732,481),(636,513),(607,678),(347,738)}
+  \fill \p circle[radius=4];
+\node at (960,48) {Shepparton};
+\node at (528,128) {Bridgewater};
+\node[anchor=west] at (604,196) {Bendigo};
+\node at (316,275) {Maryborough};
+\node[anchor=west] at (576,290) {Castlemaine};
+\node[anchor=west] at (876,288) {Seymour};
+\node[anchor=east] at (112,383) {Ararat};
+\node[anchor=west] at (450,455) {Ballarat};
+\node[anchor=west] at (747,491) {Sunbury};
+\node[anchor=west] at (640,530) {Bacchus Marsh};
+\node[anchor=west] at (614,682) {Geelong};
+\node at (296,718) {Colac};
+\node at (785,76) {122 km};
+\node at (982,155) {82 km};
+\node at (543,165) {40 km};
+\node at (402,180) {60 km};
+\node at (615,243) {38 km};
+\node at (258,318) {89 km};
+\node at (468,337) {48 km};
+\node at (718,337) {117 km};
+\node at (895,405) {99 km};
+\node at (283,453) {98 km};
+\node at (630,450) {38 km};
+\node at (550,510) {57 km};
+\node at (365,588) {103 km};
+\node at (482,614) {86 km};
+\node at (675,610) {58 km};
+\node at (460,686) {77 km};
+\node[align=center,font=\normalsize] at (946,632) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

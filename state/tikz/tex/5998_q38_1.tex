@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\footnotesize]
+\coordinate (a) at (90,72); \coordinate (b) at (295,28); \coordinate (c) at (387,102); \coordinate (d) at (180,147);
+\coordinate (a2) at (90,362); \coordinate (b2) at (295,318); \coordinate (c2) at (387,392); \coordinate (d2) at (180,437);
+\draw (b)--(b2)--(a2); \draw (b2)--(c2);
+\draw (a)--(a2);
+\foreach \cx/\cy/\r in {270/305/40, 202/326/39, 322/352/40, 140/348/40, 257/366/42, 190/386/42}
+  \shade[ball color=black!20] (\cx,\cy) circle (\r);
+\draw (a)--(b)--(c)--(d)--cycle; \draw (d)--(d2)--(c2)--(c); \draw (a2)--(d2);
+\node[anchor=east] at (86,212) {$40$ cm}; \node at (90,409) {$20$ cm}; \node at (312,439) {$30$ cm};
+\end{tikzpicture}
+\end{document}

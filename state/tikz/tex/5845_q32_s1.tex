@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.15cm,y=1.1cm,
+  nd/.style={circle,draw,minimum size=0.75cm,inner sep=0pt},
+  lab/.style={inner sep=2pt}]
+\node[nd] (1) at (0,0) {1};
+\node[nd] (2) at (3,1.5) {2};
+\node[nd] (3) at (3,-1.5) {3};
+\node[nd] (4) at (6,-1.5) {4};
+\node[nd] (5) at (9,0) {5};
+\node[nd] (6) at (12,0) {6};
+\draw[->] (1) -- node[lab,anchor=south east]{$A$, 12} (2);
+\draw[->] (1) -- node[lab,anchor=north east]{$B$, ?} (3);
+\draw[->,aux] (2) -- node[lab,anchor=west]{0} (3);
+\draw[->] (2) -- node[lab,anchor=south west]{$C$, ?} (5);
+\draw[->] (3) -- node[lab,anchor=north]{$D$, 13} (4);
+\draw[->] (4) -- node[lab,anchor=south east]{$E$, 10} (5);
+\draw[->] (5) -- node[lab,anchor=south]{$F$, ?} (6);
+\draw[->] (4) -- node[lab,anchor=north west]{$G$, ?} (6);
+\end{tikzpicture}
+\end{document}

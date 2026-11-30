@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\coordinate (A) at (110:4.42);
+\coordinate (B) at (-42:6.12);
+\coordinate (C) at (-128:7.055);
+\draw[aux] (A) -- (B) -- (C) -- cycle;
+\draw (O) -- (A) (O) -- (B) (O) -- (C);
+\draw[->] (O) -- (0,5.0) node[above] {$N$};
+\foreach \p in {O,A,B,C} \fill (\p) circle (1.5pt);
+\node[above left] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node at (171:0.3) {$O$};
+% interior angles
+\draw (-42:0.42) arc[start angle=-42, end angle=110, radius=0.42];
+\draw (-128:0.55) arc[start angle=-128, end angle=-42, radius=0.55];
+\draw (110:0.68) arc[start angle=110, end angle=232, radius=0.68];
+\node at (10:0.85) {$152^\circ$};
+\node at (-85:0.95) {$86^\circ$};
+\node at (171:1.15) {$122^\circ$};
+% bearings
+\draw[->] (90:1.65) arc[start angle=90, end angle=-250, radius=1.65];
+\draw[->] (90:2.4) arc[start angle=90, end angle=-128, radius=2.4];
+\draw[->] (90:3.3) arc[start angle=90, end angle=-42, radius=3.3];
+\node at (175:2.15) {$340^\circ$};
+\node at (-105:2.85) {$218^\circ$};
+\node at (25:3.85) {$132^\circ$};
+% lengths
+\node at (-0.81,3.97) {52 m};
+\node at (3.17,-3.66) {72 m};
+\node at (-2.61,-4.31) {83 m};
+\end{tikzpicture}
+\end{document}

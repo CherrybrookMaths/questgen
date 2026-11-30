@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,minimum size=0.43cm,inner sep=0pt},
+  ed/.style={postaction={decorate},decoration={markings,mark=at position 0.82 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lb/.style={font=\fontsize{9}{11}\selectfont}]
+  \node[nd] (n1) at (75,168) {};
+  \node[nd] (n2) at (175,72) {};
+  \node[nd] (n3) at (300,70) {};
+  \node[nd] (n4) at (205,168) {};
+  \node[nd] (n5) at (175,268) {};
+  \node[nd] (n6) at (300,268) {};
+  \node[nd] (n7) at (395,170) {};
+  \node[nd] (n8) at (435,268) {};
+  \node[nd] (n9) at (400,362) {};
+  \node[nd] (n10) at (532,362) {};
+  \node[nd] (n11) at (630,268) {};
+  \draw[ed] (n1) -- (n2); \node[lb] at (100,105) {$B$, 4};
+  \draw[ed] (n2) -- (n3); \node[lb] at (236,47) {$E$, 5};
+  \draw[ed] (n1) -- (n4); \node[lb] at (140,198) {$C$, 10};
+  \draw[ed] (n1) -- (n5); \node[lb] at (93,243) {$A$, 15};
+  \draw[ed] (n4) -- (n3); \node[lb] at (284,142) {$X$, 3};
+  \draw[ed] (n4) -- (n6); \node[lb] at (272,198) {$F$, 9};
+  \draw[ed] (n5) -- (n6); \node[lb] at (238,294) {$D$, 3};
+  \draw[ed] (n3) -- (n7); \node[lb] at (372,105) {$G$, 9};
+  \draw[ed] (n6) -- (n7); \node[lb] at (396,226) {$H$, 5};
+  \draw[ed] (n7) -- (n11); \node[lb] at (527,195) {$P$, 10};
+  \draw[ed] (n6) -- (n8); \node[lb] at (380,294) {$J$, 7};
+  \draw[ed] (n8) -- (n11); \node[lb] at (510,248) {$N$, 6};
+  \draw[ed] (n8) -- (n10); \node[lb] at (504,300) {$M$, 4};
+  \draw[ed] (n6) -- (n9); \node[lb] at (322,340) {$K$, 5};
+  \draw[ed] (n9) -- (n10); \node[lb] at (465,394) {$L$, 3};
+  \draw[ed] (n10) -- (n11); \node[lb] at (600,332) {$Q$, 5};
+  \node at (600,78) {NOT TO};
+  \node at (600,112) {SCALE};
+\end{tikzpicture}
+\end{document}

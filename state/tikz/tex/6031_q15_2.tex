@@ -1,0 +1,50 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\U{121.5}
+  % grid: vertical every 0.2 in t, horizontal every 2 in h
+  \foreach \i in {-6,...,31} {
+    \pgfmathsetmacro\xx{175+\U*\i/5}
+    \draw[black!22, line width=0.4pt] (\xx,845) -- (\xx,56);
+  }
+  \foreach \j in {1,...,23} {
+    \pgfmathsetmacro\yy{845-17.15*2*\j}
+    \draw[black!22, line width=0.4pt] (30,\yy) -- ({175+\U*6.2},\yy);
+  }
+  \foreach \i in {-1,...,6} {
+    \pgfmathsetmacro\xx{175+\U*\i}
+    \draw[black!40, line width=0.4pt] (\xx,845) -- (\xx,56);
+  }
+  \foreach \j in {1,...,4} {
+    \pgfmathsetmacro\yy{845-171.5*\j}
+    \draw[black!40, line width=0.4pt] (30,\yy) -- ({175+\U*6.2},\yy);
+  }
+  % axes
+  \draw[->] (30,845) -- ({175+\U*6.5},845);
+  \draw[->] (175,845) -- (175,40);
+  \node at ({190+\U*6.5},845) {$t$};
+  \node at (175,15) {$h$};
+  % ticks
+  \foreach \i in {-6,...,31} {
+    \pgfmathsetmacro\xx{175+\U*\i/5}
+    \ifnum\i=0\else\draw (\xx,840) -- (\xx,850);\fi
+  }
+  \foreach \j in {1,...,23} {
+    \pgfmathsetmacro\yy{845-17.15*2*\j}
+    \draw (170,\yy) -- (180,\yy);
+  }
+  \foreach \i in {-1,1,2,3,4,5,6} {
+    \pgfmathsetmacro\xx{175+\U*\i}
+    \node at (\xx,883) {$\i$};
+  }
+  \node at (180,883) {$0$};
+  \foreach \v in {10,20,30,40} {
+    \pgfmathsetmacro\yy{845-17.15*\v}
+    \node[anchor=east] at (162,\yy) {$\v$};
+  }
+  % h = -5t^2 + 28t + 5.8
+  \draw[line width=0.9pt] plot[domain=-0.2:5.8, samples=90, smooth]
+    ({175+\U*\x}, {845-17.15*(-5*\x*\x+28*\x+5.8)});
+\end{tikzpicture}
+\end{document}

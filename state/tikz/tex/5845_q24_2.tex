@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,minimum size=1.397cm,inner sep=0pt},
+  ed/.style={postaction={decorate},decoration={markings,mark=at position 0.8 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \node[nd] (a) at (107,258) {};
+  \node[nd] (b) at (255,75) {};
+  \node[nd] (c) at (485,70) {};
+  \node[nd] (d) at (335,253) {};
+  \node[nd] (e) at (268,420) {};
+  \node[nd] (f) at (483,435) {};
+  \node[nd] (g) at (647,248) {};
+  \node[nd] (h) at (708,433) {};
+  \node[nd] (i) at (645,595) {};
+  \node[nd] (j) at (862,597) {};
+  \node[nd] (k) at (1027,415) {};
+  \draw[ed] (a) -- (b);
+  \draw[ed] (162,257) -- (280,257);
+  \draw[ed] (a) -- (e);
+  \draw[ed] (309,93) -- (431,93);
+  \draw[ed] (d) -- (c);
+  \draw[ed] (d) -- (f);
+  \draw[ed] (323,421) -- (428,421);
+  \draw[ed] (c) -- (g);
+  \draw[ed] (f) -- (g);
+  \draw[ed] (g) -- (k);
+  \draw[ed] (538,421) -- (653,421);
+  \draw[ed] (763,421) -- (972,421);
+  \draw[ed] (h) -- (j);
+  \draw[ed] (f) -- (i);
+  \draw[ed] (700,588) -- (808,588);
+  \draw[ed] (j) -- (k);
+\end{tikzpicture}
+\end{document}

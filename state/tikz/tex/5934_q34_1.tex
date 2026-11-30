@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[dotted] (183,17) -- (970,17);
+  \foreach \v in {10,20,...,110} \draw[dotted] ({183+7.87*(\v-10)},17) -- ({183+7.87*(\v-10)},285);
+  \draw[<->] (183,285) -- (970,285);
+  \foreach \v in {20,30,...,100} \node[font=\fontsize{10}{12}\selectfont] at ({183+7.87*(\v-10)},314) {$\v$};
+  \node[font=\fontsize{10}{12}\selectfont] at (577,356) {Team's Score};
+  \node[font=\fontsize{10}{12}\selectfont, anchor=east, inner sep=0pt] at (172,97) {Home games};
+  \node[font=\fontsize{10}{12}\selectfont, anchor=east, inner sep=0pt] at (172,208) {Away games};
+  \begin{scope}[line width=0.9pt]
+    % home: 25 35 65 80 95
+    \draw ({183+7.87*15},96) -- ({183+7.87*25},96);
+    \draw ({183+7.87*70},96) -- ({183+7.87*85},96);
+    \draw ({183+7.87*15},64) -- ({183+7.87*15},128);
+    \draw ({183+7.87*85},64) -- ({183+7.87*85},128);
+    \draw ({183+7.87*25},64) rectangle ({183+7.87*70},128);
+    \draw ({183+7.87*55},64) -- ({183+7.87*55},128);
+    % away: 20 25 35 60 80
+    \draw ({183+7.87*10},207) -- ({183+7.87*15},207);
+    \draw ({183+7.87*50},207) -- ({183+7.87*70},207);
+    \draw ({183+7.87*10},175) -- ({183+7.87*10},238);
+    \draw ({183+7.87*70},175) -- ({183+7.87*70},238);
+    \draw ({183+7.87*15},175) rectangle ({183+7.87*50},238);
+    \draw ({183+7.87*25},175) -- ({183+7.87*25},238);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

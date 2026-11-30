@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\cx[1]{\sbox0{#1}\ooalign{#1\cr\hidewidth\resizebox{1.05\wd0}{1.2\ht0}{$\diagup$}\hidewidth\cr}}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small},
+  fl/.style={postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (W) at (335,39); \coordinate (A) at (197,177); \coordinate (B) at (472,177);
+\coordinate (Z) at (60,314); \coordinate (S) at (335,314); \coordinate (X) at (610,314);
+\coordinate (D) at (197,452); \coordinate (C) at (472,452); \coordinate (Y) at (335,588);
+\foreach \a/\b in {A/W,B/W,A/Z,S/A,S/B,B/X,S/D,D/Z,D/C,C/X,D/Y,C/Y} \draw[fl] (\a)--(\b);
+\foreach \p in {W,A,B,Z,S,X,D,C,Y} \fill (\p) circle (4.5);
+\node at (335,17) {$W$}; \node at (177,158) {$A$}; \node at (495,158) {$B$};
+\node at (37,316) {$Z$}; \node at (339,337) {$S$}; \node at (634,316) {$X$};
+\node at (177,474) {$D$}; \node at (494,474) {$C$}; \node at (335,611) {$Y$};
+\node at (240,87) {0 \cx{5}}; \node at (434,87) {\cx{10} 0};
+\node at (101,224) {0 \cx{5}}; \node at (220,270) {0 \cx{5} \cx{10}};
+\node at (455,270) {\cx{30} \cx{20} 5}; \node at (572,224) {\cx{15} 0};
+\node at (205,361) {0 \cx{5} \cx{10} \cx{15}}; \node at (101,408) {0 \cx{5}};
+\node at (586,408) {\cx{15} 10}; \node at (335,474) {\cx{20} 15};
+\node at (240,546) {0 \cx{5}}; \node at (448,546) {\cx{10} 10};
+\end{tikzpicture}
+\end{document}

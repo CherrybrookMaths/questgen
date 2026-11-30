@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$R$}\treewidth{1}{$B$}\treewidth{1}{$G$}
+  \treewidth{2}{$R$}\treewidth{2}{$B$}\treewidth{2}{$G$}
+  \treecolumns{2}
+  \treeroot{o}{0cm}
+  \treenode{r}{1}{5.2cm}{$R$}\treenode{b}{1}{0cm}{$B$}\treenode{g}{1}{-5.2cm}{$G$}
+  \treebranch{o}{r}{$\dfrac{3}{10}$}\treebranch{o}{b}{$\dfrac{2}{5}$}\treebranch{o}{g}{$\dfrac{3}{10}$}
+  \treenode{rr}{2}{7.3cm}{$R$}\treenode{rb}{2}{5.2cm}{$B$}\treenode{rg}{2}{3.1cm}{$G$}
+  \treebranch{r}{rr}{$\dfrac{2}{9}$}\treebranch{r}{rb}{$\dfrac{4}{9}$}\treebranch{r}{rg}{$\dfrac{1}{3}$}
+  \treenode{br}{2}{2.1cm}{$R$}\treenode{bb}{2}{0cm}{$B$}\treenode{bg}{2}{-2.1cm}{$G$}
+  \treebranch{b}{br}{$\dfrac{1}{3}$}\treebranch{b}{bb}{$\dfrac{1}{3}$}\treebranch{b}{bg}{$\dfrac{1}{3}$}
+  \treenode{gr}{2}{-3.1cm}{$R$}\treenode{gb}{2}{-5.2cm}{$B$}\treenode{gg}{2}{-7.3cm}{$G$}
+  \treebranch{g}{gr}{$\dfrac{1}{3}$}\treebranch{g}{gb}{$\dfrac{4}{9}$}\treebranch{g}{gg}{$\dfrac{2}{9}$}
+  \treehead{1}{6.0cm}{$1st$}
+  \treehead{2}{8.2cm}{$2nd$}
+\end{tikzpicture}
+\end{document}

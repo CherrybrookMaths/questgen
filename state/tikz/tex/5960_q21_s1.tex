@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (U) at (92,-408); \coordinate (V) at (470,-157); \coordinate (W) at (718,-605);
+  \draw[aux,->] (U) -- (92,-218);
+  \draw[aux,->] (V) -- (470,-28);
+  \draw[aux] (V) -- (470,-320);
+  \draw[aux,->] (W) -- (718,-300);
+  \draw[aux] (U) ++(90:145) arc[start angle=90, end angle=33.6, radius=145];
+  \draw[aux] (V) ++(90:118) arc[start angle=90, end angle=-61.0, radius=118];
+  \draw (V) ++(213.6:42) arc[start angle=213.6, end angle=270, radius=42];
+  \draw (V) ++(270:50) arc[start angle=270, end angle=299, radius=50];
+  \draw (W) ++(90:72) arc[start angle=90, end angle=119, radius=72];
+  \draw (W) ++(119:55) arc[start angle=119, end angle=162.5, radius=55];
+  \draw[->] (W) ++(90:40) arc[start angle=90, end angle=-197.5, radius=40];
+  \draw (U) -- node[midway, sloped, above, inner sep=2pt] {70 km} (V);
+  \draw (V) -- node[pos=0.42, sloped, above, inner sep=2pt] {82 km} (W);
+  \draw (W) -- (U);
+  \fill (U) circle (2.2); \fill (V) circle (2.2); \fill (W) circle (2.2);
+  \node at (77,-318) {N};
+  \node at (145,-312) {$55^\circ$};
+  \node at (450,-95) {N};
+  \node at (528,-140) {$150^\circ$};
+  \node at (433,-222) {$55^\circ$};
+  \node at (501,-284) {$30^\circ$};
+  \node at (700,-282) {N};
+  \node at (690,-490) {$30^\circ$};
+  \node at (640,-560) {$\theta$};
+  \node[font=\Large] at (440,-140) {$V$};
+  \node[font=\Large] at (42,-435) {$U$};
+  \node[font=\Large] at (792,-598) {$W$};
+\end{tikzpicture}
+\end{document}

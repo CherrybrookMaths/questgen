@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\coordinate (H) at (88,222); \coordinate (A) at (205,145); \coordinate (B) at (278,58);
+\coordinate (C) at (403,160); \coordinate (S) at (638,121); \coordinate (D) at (560,224); \coordinate (E) at (175,270);
+\draw (H) .. controls (78,192) and (76,156) .. (112,152) .. controls (150,148) and (182,150) .. (A);
+\draw (A) .. controls (208,92) and (238,58) .. (B);
+\draw (B) .. controls (380,40) and (470,42) .. (S);
+\draw (E) .. controls (240,275) and (286,280) .. (290,240) .. controls (295,190) and (350,165) .. (C);
+\draw (H) .. controls (110,245) and (140,265) .. (E);
+\draw (E) .. controls (235,312) and (505,315) .. (D);
+\draw (A) -- (C) (B) -- (C) (C) -- (S) (C) -- (D) (D) -- (S) (A) -- (E);
+\foreach \p in {H,A,B,C,S,D,E} \fill (\p) circle (6);
+\node[anchor=east] at (80,222) {Home};
+\node[anchor=west] at (646,121) {School};
+\node at (135,130) {6}; \node at (212,68) {2}; \node at (483,42) {8}; \node at (358,90) {2};
+\node at (293,130) {3}; \node at (503,122) {7}; \node at (213,212) {2}; \node at (310,225) {8};
+\node at (462,212) {4}; \node at (618,196) {2}; \node at (120,272) {3}; \node at (388,312) {13};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\footnotesize]
+  \draw[<->] (0,60) -- (858,60);
+  \foreach \i/\t/\b in {0/600/-3s,1/602/-2s,2/604/-s,3/606/\bar{x},4/608/s,5/610/2s,6/612/3s}{
+    \pgfmathsetmacro\xx{70+118.2*\i}
+    \draw (\xx,49) -- (\xx,71);
+    \node[anchor=base] at (\xx,38) {$\t$};
+    \node[anchor=base] at (\xx,98) {$\b$};
+  }
+\end{tikzpicture}
+\end{document}

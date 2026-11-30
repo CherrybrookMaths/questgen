@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (62,145); \coordinate (D) at (340,183); \coordinate (E) at (340,24);
+\coordinate (F) at (580,103); \coordinate (C) at (580,398); \coordinate (B) at (295,354);
+\draw[line width=0.9pt] (A)--(D)--(E) (D)--(C)--(F) (B)--(C);
+\foreach \p in {A,B,C,D,E,F} \node[pt] at (\p) {};
+\node[font=\Large] at (18,145) {$A$};
+\node[font=\Large] at (372,14) {$E$};
+\node[font=\Large] at (378,166) {$D$};
+\node[font=\Large] at (620,100) {$F$};
+\node[font=\Large] at (607,418) {$C$};
+\node[font=\Large] at (283,395) {$B$};
+\node[font=\large] at (190,131) {$39$};
+\node[font=\large] at (375,96) {$36$};
+\node[font=\large,rotate=-42] at (400,270) {$40$};
+\node[font=\large] at (612,235) {$31$};
+\node[font=\large] at (433,407) {$42$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.53,
+  v/.style={circle,fill,inner sep=1.5pt}, cc/.style={circle,draw,inner sep=1.6pt}]
+\coordinate (S) at (120,107); \coordinate (A) at (283,107); \coordinate (C) at (686,107);
+\coordinate (F) at (930,107); \coordinate (T) at (1092,107); \coordinate (B) at (362,270);
+\coordinate (E) at (686,270); \coordinate (D) at (523,392);
+\draw[mid] (S)--(A); \draw[mid] (A)--(C); \draw[mid] (C)--(F); \draw[mid] (F)--(T);
+\draw[mid] (A)--(B); \draw[mid] (C)--(B); \draw[mid] (C)--(E); \draw[mid] (B)--(E);
+\draw[mid] (B)--(D); \draw[mid] (D)--(E); \draw[mid] (E)--(F);
+\foreach \p in {S,A,C,F,T,B,E,D} \node[v] at (\p) {};
+\node at (198,68) {$14$}; \node at (285,82) {$A$}; \node at (485,68) {$8$}; \node at (688,85) {$C$};
+\node[cc] at (806,75) {$2$}; \node at (936,84) {$F$}; \node at (1010,75) {$14$};
+\node[anchor=east] at (99,103) {Start}; \node[anchor=west] at (1109,108) {Finish};
+\node at (282,200) {$6$}; \node at (500,168) {$2$}; \node[cc] at (648,192) {$4$}; \node at (832,226) {$12$};
+\node[cc] at (530,242) {$3$}; \node at (338,282) {$B$}; \node at (712,284) {$E$}; \node[cc] at (428,365) {$2$};
+\node at (628,357) {$5$}; \node at (530,423) {$D$};
+\draw[aux] plot[smooth] coordinates {(773,62) (776,105) (760,150) (722,188) (686,210) (630,240) (570,268) (520,296) (478,358) (440,420) (410,455)};
+\end{tikzpicture}
+\end{document}

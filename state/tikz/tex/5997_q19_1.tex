@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % left building
+  \draw[shade] (15,237) rectangle (167,497);
+  \foreach \r in {0,...,11} \foreach \c in {0,...,6}
+    {\draw[line width=0.5pt] ({31+20.5*\c-4.5},{249+17.2*\r-4.5}) rectangle ++(9,9);}
+  \foreach \c in {0,1,5,6}
+    {\draw[line width=0.5pt] ({31+20.5*\c-4.5},{249+17.2*12-4.5}) rectangle ++(9,9);}
+  \draw (67,450) rectangle (117,497); \draw (85,450) -- (85,497); \draw (99,450) -- (99,497);
+  % right building
+  \draw[shade] (387,14) rectangle (535,497);
+  \foreach \r in {0,...,10} \foreach \c in {0,...,6}
+    {\draw[line width=0.5pt] ({402+20*\c-5},{40+34.6*\r-7.5}) rectangle ++(10,15);}
+  \foreach \c in {0,1,5,6}
+    {\draw[line width=0.5pt] ({402+20*\c-5},{40+34.6*11-7.5}) rectangle ++(10,15);}
+  \draw (437,410) rectangle (487,497); \draw (455,410) -- (455,497); \draw (469,410) -- (469,497);
+  % dashed lines
+  \draw[aux] (167,237) -- (387,14);
+  \draw[aux] (167,237) -- (387,237);
+  \draw (349,237) -- (349,200) -- (387,200);
+  \node at (355,145) {$h$};
+  \draw[<->] (167,496) -- (387,496);
+  \node at (277,524) {7.3 m};
+  \node[align=center] at (733,50) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

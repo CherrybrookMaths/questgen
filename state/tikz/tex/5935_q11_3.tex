@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (87,253) -- (87,32);
+  \draw[->] (87,253) -- (326,253);
+  \node[font=\small] at (42,18) {Value};
+  \node[font=\small] at (326,276) {Time};
+  \draw[line width=0.9pt,smooth] plot[domain=0:1,samples=90,variable=\u] ({87+195*\u},{55+185*(1-exp(-3.2*\u))/(1-exp(-3.2))});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(91,0)}, xscale=44.33]
+\draw (0,292)--(18,292);
+\foreach \a in {0,2,...,18} {\draw (\a,284)--(\a,300); \node at (\a,334) {$\a$};}
+\begin{scope}[line width=0.9pt]
+\draw (0,118)--(2,118) (12,118)--(18,118) (0,108)--(0,128) (18,108)--(18,128);
+\draw (2,91) rectangle (12,145); \draw (6,91)--(6,145);
+\draw (0,218)--(8,218) (16,218)--(18,218) (0,208)--(0,228) (18,208)--(18,228);
+\draw (8,192) rectangle (16,245); \draw (12,192)--(12,245);
+\end{scope}
+\node[font=\small] at (9,25) {Distribution of the ages of children in a town};
+\node at (9,372) {Age (years)};
+\end{scope}
+\node[anchor=east] at (80,120) {2018};
+\node[anchor=east] at (80,218) {2008};
+\end{tikzpicture}
+\end{document}

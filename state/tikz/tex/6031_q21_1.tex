@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{v/.style={circle,draw,minimum size=0.94cm,inner sep=0pt}}
+\node[v] (A) at (50,322) {$A$};
+\node[v] (B) at (274,167) {$B$};
+\node[v] (C) at (595,54) {$C$};
+\node[v] (D) at (805,110) {$D$};
+\node[v] (E) at (281,327) {$E$};
+\node[v] (F) at (568,277) {$F$};
+\node[v] (G) at (987,279) {$G$};
+\node[v] (H) at (506,439) {$H$};
+\node[v] (I) at (808,494) {$I$};
+\draw (A)--(B); \draw (A)--(E); \draw (B)--(C); \draw (B)--(F); \draw (C)--(F); \draw (C)--(D);
+\draw (C)--(I); \draw (D)--(G); \draw (E)--(F); \draw (F)--(H); \draw (H)--(I); \draw (G)--(I);
+\draw (A.252) .. controls (40,520) and (360,520) .. (H.196);
+\node at (230,462) {3};
+\node at (145,215) {2}; \node at (182,303) {1}; \node at (440,75) {6};
+\node at (422,197) {3}; \node at (565,150) {4}; \node at (712,65) {7}; \node at (712,258) {6};
+\node at (897,162) {2}; \node at (403,284) {5}; \node at (520,350) {4}; \node at (648,440) {5};
+\node at (873,383) {3};
+\end{tikzpicture}
+\end{document}

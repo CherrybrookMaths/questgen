@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.16cm, y=1.16cm]
+\draw[black!7, line width=0.3pt] (-5.15,-5.18) grid[step=0.2] (5.15,5.1);
+\draw[black!25, line width=0.4pt] (-5.15,-5.18) grid[step=1] (5.15,5.1);
+\draw (-5.15,0)--(5.15,0); \draw (0,-5.18)--(0,5.1);
+\foreach \x in {-5,-4,-3,-1,1,2,3,4,5} \node[font=\footnotesize, anchor=north, inner sep=1pt] at (\x,-0.1) {$\x$};
+\node[font=\footnotesize, anchor=north, inner sep=1pt] at (-1.9,-0.1) {$-2$};
+\node[font=\footnotesize, anchor=north east, inner sep=1pt] at (-0.1,-0.1) {$0$};
+\foreach \y in {-5,-4,-3,-2,-1,2,3,4,5} \node[font=\footnotesize, anchor=east, inner sep=1pt] at (-0.12,\y) {$\y$};
+\node[font=\footnotesize, anchor=south east, inner sep=1pt] at (-0.08,1.02) {$1$};
+\draw[line width=0.9pt] (-5.15,-1.575)--(5.15,3.575);
+\node[anchor=west] at (-4.75,-1.8) {$y = 0.5x + 1$};
+\end{tikzpicture}
+\end{document}

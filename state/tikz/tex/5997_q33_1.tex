@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\outer{(175,102) -- (513,102) arc[start angle=90,end angle=-90,x radius=156.5,y radius=-156.5] -- (175,415) arc[start angle=270,end angle=90,x radius=156.5,y radius=-156.5] -- cycle}
+\def\inner{(175,181) -- (513,181) arc[start angle=90,end angle=-90,x radius=77,y radius=-77] -- (175,335) arc[start angle=270,end angle=90,x radius=77,y radius=-77] -- cycle}
+\begin{scope}[opacity=0.35]
+\path[shade hatch,even odd rule] \outer \inner;
+\path[shade hatch reverse,even odd rule] \outer \inner;
+\end{scope}
+\draw \outer; \draw \inner;
+% dimensions
+\draw[aux] (22,55)--(22,245) (98,55)--(98,245) (175,55)--(175,102) (513,55)--(513,102);
+\draw[<->] (22,68)--(98,68);
+\draw[<->] (175,68)--(513,68);
+\draw[<->] (175,181)--(175,335);
+\node at (65,25) {2 metres};
+\node at (343,38) {8 metres};
+\node[rotate=90] at (155,258) {4 metres};
+\node at (343,140) {\halo{Path}};
+\node at (350,250) {Pool};
+\node[align=center] at (872,172) {NOT TO\\[3pt]SCALE};
+\end{tikzpicture}
+\end{document}

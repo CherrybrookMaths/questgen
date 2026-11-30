@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (113,343)--(470,343);
+  \draw (113,343)--(113,110);
+  \draw[line width=0.9pt,smooth,samples=90,domain=0:5] plot ({113+61.4*\x},{343-27.44*(-\x*\x+4*\x+5)});
+  \node[pt] at (235.8,96.0) {};
+  \node[font=\large,above=3pt] at (235.8,96.0) {$(2,9)$};
+  \node[font=\large,left=4pt] at (113,205.8) {$5$};
+  \node[font=\large,below=4pt] at (420,343) {$5$};
+\end{tikzpicture}
+\end{document}

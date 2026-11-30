@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.53,
+  v/.style={circle,fill,inner sep=1.5pt}]
+\coordinate (S) at (118,117); \coordinate (A) at (280,117); \coordinate (C) at (685,117);
+\coordinate (F) at (928,117); \coordinate (T) at (1090,117); \coordinate (B) at (360,278);
+\coordinate (E) at (685,278); \coordinate (D) at (522,402);
+\draw[mid] (S)--(A); \draw[mid] (A)--(C); \draw[mid] (C)--(F); \draw[mid] (F)--(T);
+\draw[mid] (A)--(B); \draw[mid] (C)--(B); \draw[mid] (C)--(E); \draw[mid] (B)--(E);
+\draw[mid] (B)--(D); \draw[mid] (D)--(E); \draw[mid] (E)--(F);
+\foreach \p in {S,A,C,F,T,B,E,D} \node[v] at (\p) {};
+% capacities and names
+\node at (198,77) {$14$}; \node at (283,90) {$A$}; \node at (481,77) {$8$}; \node at (686,93) {$C$};
+\node at (805,85) {$2$}; \node at (932,95) {$F$}; \node at (1008,85) {$14$};
+\node[anchor=east] at (97,113) {Start}; \node[anchor=west] at (1107,117) {Finish};
+\node at (278,208) {$6$}; \node at (492,172) {$2$}; \node at (655,198) {$4$}; \node at (833,232) {$12$};
+\node at (528,250) {$3$}; \node at (335,290) {$B$}; \node at (710,292) {$E$}; \node at (428,372) {$2$};
+\node at (622,365) {$5$}; \node at (522,433) {$D$};
+% flows (bold)
+\node at (198,45) {$\mathbf{11}$}; \node at (481,45) {$\mathbf{6}$}; \node at (812,52) {$\mathbf{2}$};
+\node at (1008,52) {$\mathbf{11}$}; \node at (276,240) {$\mathbf{5}$}; \node at (462,172) {$\mathbf{0}$};
+\node at (650,234) {$\mathbf{4}$}; \node at (556,252) {$\mathbf{3}$}; \node at (833,266) {$\mathbf{9}$};
+\node at (452,392) {$\mathbf{2}$}; \node at (648,378) {$\mathbf{2}$};
+% cut
+\draw[aux] plot[smooth] coordinates {(770,70) (764,113) (735,148) (690,164) (630,178) (562,204) (500,240) (445,290) (395,337) (355,382)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \j in {1,...,25} \draw[black!25,line width=0.4pt] (122,{452-16*\j})--(560,{452-16*\j});
+\foreach \i in {1,...,12} \draw[black!25,line width=0.4pt] ({122+36.5*\i},452)--({122+36.5*\i},52);
+\foreach \a/\h in {0.5/4,1.5/10,2.5/17,3.5/22,4.5/24}
+  \draw[fill=black!18] ({122+73*\a},452) rectangle ({122+73*(\a+1)},{452-16*\h});
+\draw[->] (122,452)--(608,452);
+\draw[->] (122,452)--(122,34);
+\foreach \j in {1,...,25} \draw (122,{452-16*\j})--++(-6,0);
+\foreach \j in {1,...,5} \draw (122,{452-80*\j})--++(-11,0);
+\foreach \i in {1,...,12} \draw ({122+36.5*\i},452)--++(0,9);
+\foreach \j in {0,5,10,15,20,25} \node[anchor=east,inner sep=1pt] at (104,{452-16*\j}) {\j};
+\foreach \i in {1,...,6} \node at ({122+73*\i},492) {\i};
+\node[anchor=west,inner sep=0pt] at (10,12) {Cumulative frequency};
+\node at (331,543) {Hours spent each weekday};
+\end{tikzpicture}
+\end{document}

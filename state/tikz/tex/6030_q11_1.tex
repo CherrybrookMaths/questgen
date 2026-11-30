@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\Y#1{619-6.45*#1}
+% minor grid every 1 unit
+\foreach \v in {1,...,79}{\draw[black!25,line width=0.3pt] (87,{619-6.45*\v}) -- (1010,{619-6.45*\v});}
+\foreach \v in {10,20,...,70}{\draw[black!60,line width=0.6pt] (87,{619-6.45*\v}) -- (1010,{619-6.45*\v});}
+% bars
+\foreach \i/\h in {0/60,1/30,2/15,3/10,4/5}{
+  \filldraw[fill=black!12,draw=black,line width=0.6pt] ({87+185*\i},619) rectangle ({87+185*(\i+1)},{619-6.45*\h});}
+% frame
+\draw (87,619) -- (87,103) -- (1010,103) -- (1010,619) -- cycle;
+% left ticks
+\foreach \v in {0,10,...,80}{\draw (80,{619-6.45*\v}) -- (87,{619-6.45*\v});
+  \node[anchor=east,font=\footnotesize] at (76,{619-6.45*\v}) {$\v$};}
+\foreach \v in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58,62,64,66,68,72,74,76,78}{\draw (83,{619-6.45*\v}) -- (87,{619-6.45*\v});}
+% right ticks
+\foreach \p in {0,10,...,100}{\draw (1010,{619-5.16*\p}) -- (1017,{619-5.16*\p});
+  \node[anchor=west,font=\footnotesize] at (1020,{619-5.16*\p}) {$\p\%$};}
+% category ticks
+\foreach \i in {0,...,5}{\draw ({87+185*\i},619) -- ({87+185*\i},626);}
+\foreach \i in {0,...,4}{\draw ({179.5+185*\i},619) -- ({179.5+185*\i},624);}
+\foreach \i/\t in {0/Too much sun,1/Over watered,2/Not fertilised,3/Too shaded,4/Other}{
+  \node[font=\footnotesize] at ({179.5+185*\i},654) {\t};}
+% cumulative line
+\draw[black!60,line width=0.6pt] (179.5,{619-5.16*50}) -- (364.5,{619-5.16*75}) -- (549.5,{619-5.16*87.5}) -- (734.5,{619-5.16*95.8333}) -- (919.5,{619-5.16*100});
+\node at (548.5,52) {Reason for grass not growing};
+\end{tikzpicture}
+\end{document}

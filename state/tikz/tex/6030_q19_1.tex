@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% hemisphere outline
+\draw (20,108) arc[start angle=180,end angle=0,x radius=100,y radius=-93];
+% top ellipse
+\draw (20,108) arc[start angle=180,end angle=360,x radius=100,y radius=-48];
+\draw[aux] (220,108) arc[start angle=0,end angle=180,x radius=100,y radius=-48];
+% cylinder sides
+\draw (20,108)--(20,297); \draw (220,108)--(220,297);
+% bottom ellipse
+\draw (20,297) arc[start angle=180,end angle=360,x radius=100,y radius=-43];
+\draw[aux] (220,297) arc[start angle=0,end angle=180,x radius=100,y radius=-43];
+% radius
+\draw (120,108)--(220,108);
+\node at (160,88) {3 cm};
+% height dimension
+\draw (238,108)--(276,108); \draw (238,297)--(276,297);
+\draw[<-] (257,108)--(257,168);
+\draw[->] (257,224)--(257,297);
+\node at (283,196) {6 cm};
+\node[align=center] at (552,157) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

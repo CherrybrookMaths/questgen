@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (143,228); \coordinate (T) at (400,35); \coordinate (K) at (690,228); \coordinate (B) at (464,420);
+\draw[mid=0.52] (S) -- (T); \draw[mid=0.52] (T) -- (K); \draw[mid=0.53] (S) -- (K);
+\draw[mid=0.56] (S) -- (B); \draw[mid=0.5] (B) -- (K);
+\foreach \p in {S,T,K,B} \fill (\p) circle (2.6pt);
+\node at (246,99) {6}; \node at (569,95) {5}; \node at (418,188) {12};
+\node at (282,359) {4}; \node at (602,355) {9};
+\node at (60,224) {Source}; \node at (745,224) {Sink};
+\node[align=left,anchor=west] at (662,423) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{v/.style={circle,draw,minimum size=0.94cm,inner sep=0pt}, e/.style={aux,black!45}}
+\begin{scope}[shift={(-2,0)}]
+\node[v] (A) at (50,320) {$A$};
+\node[v] (B) at (273,165) {$B$};
+\node[v] (C) at (595,52) {$C$};
+\node[v] (D) at (803,108) {$D$};
+\node[v] (E) at (280,325) {$E$};
+\node[v] (F) at (567,275) {$F$};
+\node[v] (G) at (987,277) {$G$};
+\node[v] (H) at (505,437) {$H$};
+\node[v] (I) at (808,490) {$I$};
+\draw[e] (A)--(B); \draw[e] (A)--(E); \draw[e] (B)--(C); \draw[e] (B)--(F); \draw[e] (C)--(F); \draw[e] (C)--(D);
+\draw[e] (C)--(I); \draw[e] (D)--(G); \draw[e] (E)--(F); \draw[e] (F)--(H); \draw[e] (H)--(I); \draw[e] (G)--(I);
+\draw[e] (A.252) .. controls (45,500) and (350,500) .. (H.196);
+\node at (145,215) {2}; \node at (182,303) {1}; \node at (230,465) {3}; \node at (440,75) {6};
+\node at (422,197) {3}; \node at (565,150) {4}; \node at (712,65) {7}; \node at (712,258) {6};
+\node at (897,162) {2}; \node at (405,290) {5}; \node at (520,350) {4}; \node at (650,450) {5};
+\node at (873,383) {3};
+\end{scope}
+\end{tikzpicture}
+\end{document}

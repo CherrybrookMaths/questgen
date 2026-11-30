@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (248,44); \coordinate (B) at (583,44); \coordinate (C) at (415,145);
+  \coordinate (F) at (48,145); \coordinate (E) at (248,243); \coordinate (D) at (583,243);
+  \foreach \p/\q in {A/B,F/A,F/C,C/B,C/D} \draw[dotted] (\p) -- (\q);
+  \foreach \p/\q in {A/C,B/D} \draw[aux, line width=0.9pt] (\p) -- (\q);
+  \foreach \p/\q in {E/C,E/D,F/E} \draw[line width=0.9pt] (\p) -- (\q);
+  \foreach \p in {A,B,C,D,E,F} \node[pt, inner sep=1.3pt] at (\p) {};
+  \begin{scope}[font=\small]
+  \node at (415,25) {$11$}; \node at (123,72) {$15$};
+  \node at (205,125) {$13$}; \node at (517,116) {$5$};
+  \node at (130,218) {$9$}; \node at (352,218) {$2$}; \node at (480,218) {$4$};
+  \node at (415,267) {$3$};
+  \node at (228,26) {$\boldsymbol{A}$}; \node at (583,24) {$\boldsymbol{B}$};
+  \node at (415,124) {$\boldsymbol{C}$}; \node at (26,145) {$\boldsymbol{F}$};
+  \node at (248,264) {$\boldsymbol{E}$}; \node at (583,264) {$\boldsymbol{D}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

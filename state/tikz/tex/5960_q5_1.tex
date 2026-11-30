@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.72073cm,y=-0.0127cm]
+  % number line
+  \draw[<->] (17.3,313) -- (36.0,313);
+  \foreach \t in {18,20,...,34} {
+    \draw (\t,303) -- (\t,323);
+    \node[font=\fontsize{8.5}{10}\selectfont,anchor=north] at (\t,335) {\t};
+  }
+  \foreach \t in {19,21,...,35} \draw (\t,306) -- (\t,320);
+  \begin{scope}[line width=0.9pt]
+    % Raphael
+    \draw (19,52) -- (19,82); \draw (19,67) -- (20,67);
+    \draw (20,10) rectangle (29,125); \draw (25,10) -- (25,125);
+    \draw (29,67) -- (33,67); \draw (33,52) -- (33,82);
+    % Novac
+    \draw (20,195) -- (20,225); \draw (20,210) -- (22,210);
+    \draw (22,153) rectangle (31,267); \draw (26,153) -- (26,267);
+    \draw (31,210) -- (33,210); \draw (33,195) -- (33,225);
+  \end{scope}
+  \node[font=\fontsize{13}{15}\selectfont] at (35.95,63) {Raphael};
+  \node[font=\fontsize{13}{15}\selectfont] at (35.8,206) {Novac};
+\end{tikzpicture}
+\end{document}

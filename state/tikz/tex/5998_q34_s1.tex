@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.54,
+  v/.style={circle,fill,inner sep=2.1pt}, font=\footnotesize]
+\newcommand\bx[4]{\draw (#1,#2) rectangle ++(94,45); \draw (#1+47,#2)--++(0,45);
+  \node[font=\normalsize] at (#1+23.5,#2+23) {$#3$}; \node[font=\normalsize] at (#1+70.5,#2+23) {$#4$};}
+\coordinate (S) at (118,268); \coordinate (P) at (298,85); \coordinate (N2) at (372,268);
+\coordinate (N3) at (697,268); \coordinate (N4) at (952,268); \coordinate (T) at (1133,268);
+\coordinate (N5) at (443,448); \coordinate (N6) at (627,448); \coordinate (N7) at (805,448);
+% critical path highlight
+\draw[black!18, line width=7pt, line cap=round, line join=round] (S)--(N2)--(N5)--(N6)--(N3)--(N7)--(N4)--(T);
+\draw[mid=0.57] (S)--(P); \draw[mid=0.43] (P)--(N3); \draw[mid] (S)--(N2); \draw[mid=0.49] (N2)--(N3);
+\draw[mid] (N3)--(N4); \draw[mid] (N4)--(T); \draw[mid=0.5] (N2)--(N5); \draw[mid=0.57] (N5)--(N6);
+\draw[mid] (N6)--(N3); \draw[mid=0.57] (N3)--(N7); \draw[mid=0.56] (N7)--(N4);
+\foreach \p in {S,P,N2,N3,N4,T,N5,N6,N7} \node[v] at (\p) {};
+\node[anchor=east] at (103,270) {Start}; \node[anchor=west] at (1150,270) {Finish};
+\node at (195,137) {$A$, $3$}; \node at (490,132) {$F$, $7$}; \node at (517,240) {$E$, $5$};
+\node at (822,240) {$H$, $4$}; \node at (1048,240) {$K$, $3$}; \node at (243,302) {$B$, $2$};
+\node at (370,370) {$C$, $4$}; \node at (685,385) {$G$, $5$}; \node at (777,332) {$I$, $2$};
+\node at (912,350) {$J$, $4$}; \node at (546,480) {$D$, $3$};
+\bx{250}{25}{3}{7} \bx{28}{198}{0}{0} \bx{322}{198}{2}{2} \bx{664}{198}{14}{14}
+\bx{906}{198}{20}{20} \bx{1122}{198}{23}{23} \bx{396}{466}{6}{6} \bx{580}{466}{9}{9} \bx{757}{466}{16}{16}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (25,360) -- (385,360); \node[font=\large] at (398,362) {$x$};
+\draw[->] (104,360) -- (104,38); \node[font=\large] at (104,18) {$y$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-82:203,variable=\t] ({104+\t},{360-62*2^(\t/85.9)});
+\end{tikzpicture}
+\end{document}

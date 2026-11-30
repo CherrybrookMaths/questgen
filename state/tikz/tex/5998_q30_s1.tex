@@ -1,0 +1,52 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (0,0) rectangle (1344,700);
+  \coordinate (P) at (402,287);
+  \coordinate (B) at (255,140);
+  \coordinate (T) at (735,140);
+  \coordinate (W) at (845,470);
+  \coordinate (L) at (438,608);
+  \coordinate (O) at (548,472);
+  \fill[shade] (P)--(W)--(L)--cycle;
+  % compass crosses
+  \draw[->] (402,405)--(402,205);
+  \draw (362,287)--(442,287);
+  \draw[->] (438,668)--(438,505);
+  \draw (382,608)--(508,608);
+  \draw[->] (P)--(B);
+  \draw[->] (P)--(T);
+  \draw[->] (P)--(W);
+  \draw[->] (P)--(L);
+  \draw (L)--(W);
+  \draw[aux] (T)--(W);
+  \draw[->, dash pattern=on 4pt off 1.5pt on 1pt off 1.5pt] (P)--(O);
+  \fill (P) circle[radius=11];
+  % angles at P
+  \draw ($(P)+(225:30)$) arc[start angle=225, end angle=336.2, radius=30];
+  \node at (440,236) {$80^\circ$};
+  \draw ($(P)+(-23.8:42)$) arc[start angle=-23.8, end angle=22.4, radius=42];
+  \node at (492,288) {$85^\circ$};
+  \draw ($(P)+(83.7:95)$) arc[start angle=83.7, end angle=90, radius=95];
+  \node[anchor=east] at (348,376) {$15^\circ$};
+  \draw[->] (350,377)--(404,381);
+  % reflex bearing at L
+  \draw[->] ($(L)+(-90:24)$) arc[start angle=-90, end angle=263.6, radius=24];
+  \node at (370,574) {$345^\circ$};
+  % distances
+  \node[font=\small, rotate=-45, anchor=south, inner sep=2pt] at ($(P)!0.5!(B)$) {$240$ km};
+  \node[font=\small, rotate=23.8, anchor=south, inner sep=2pt] at ($(P)!0.55!(T)$) {$320$ km};
+  \node[font=\small, rotate=-71.6, anchor=south, inner sep=3pt] at ($(T)!0.45!(W)$) {$460$ km};
+  \node[font=\small, rotate=-22.4, anchor=south, inner sep=2pt] at ($(P)!0.55!(W)$) {$360$ km};
+  \node[font=\small, rotate=-83.7, anchor=south, inner sep=3pt] at ($(P)!0.45!(L)$) {$300$ km};
+  \node[font=\small, rotate=-51.7, anchor=south, inner sep=2pt] at ($(P)!0.55!(O)$) {$200$ km};
+  \node[anchor=west] at (750,140) {$T$\ \ $050^\circ$};
+  \node[anchor=west] at (268,125) {$B$\ \ $330^\circ$};
+  \node[anchor=west] at (816,518) {$W$\ \ $135^\circ$};
+  \node[anchor=east] at (426,640) {$L$\ \ $165^\circ$};
+  \node at (553,492) {$O$};
+  \node[anchor=east] at (366,293) {Port $P$};
+  \node[align=center] at (1275,308) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

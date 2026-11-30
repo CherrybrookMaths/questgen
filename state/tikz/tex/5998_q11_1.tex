@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (44,118)--(638,118);
+  \foreach \v in {80,85,...,130} \draw ({44+11.88*(\v-80)},106)--({44+11.88*(\v-80)},130);
+  \foreach \v in {80,90,...,130} \node[font=\large] at ({44+11.88*(\v-80)},158) {$\v$};
+  \begin{scope}[line width=0.9pt]
+    \draw (46,38)--(46,54); \draw (46,46)--(103.4,46);
+    \draw (103.4,25) rectangle (400.4,68);
+    \draw (227,25)--(227,68);
+    \draw (400.4,46)--(578.6,46); \draw (578.6,38)--(578.6,54);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

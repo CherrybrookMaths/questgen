@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,
+  v/.style={circle,draw,minimum size=0.65cm,inner sep=0pt},
+  lab/.style={inner sep=2pt}]
+\node[v] (s) at (0,2) {$s$};
+\node[v] (B) at (3,2) {$B$};
+\node[v] (G) at (6,2) {$G$};
+\node[v] (I) at (0,0) {$I$};
+\node[v] (C) at (3,0) {$C$};
+\node[v] (F) at (6,0) {$F$};
+\node[v] (D) at (1.5,-2) {$D$};
+\node[v] (E) at (4.5,-2) {$E$};
+\node[v] (t) at (9,0) {$t$};
+\draw[->] (s) -- node[lab,anchor=south]{7} (B);
+\draw[->] (s) -- node[lab,anchor=south west]{6} (C);
+\draw[->] (s) -- node[lab,anchor=east]{4} (I);
+\draw[->] (B) -- node[lab,anchor=south]{5} (G);
+\draw[->] (B) -- node[lab,anchor=south west]{3} (F);
+\draw[->] (C) -- node[lab,anchor=south]{4} (F);
+\draw[->] (C) -- node[lab,anchor=south west]{2} (E);
+\draw[->] (I) -- node[lab,anchor=north east]{4} (D);
+\draw[->] (D) -- node[lab,anchor=north]{4} (E);
+\draw[->] (G) -- node[pos=0.35,lab,anchor=south west]{5} (t);
+\draw[->] (F) -- node[pos=0.35,lab,anchor=south]{7} (t);
+\draw[->] (E) -- node[lab,anchor=north west]{6} (t);
+\draw[aux] (7.75,2.8) .. controls (7.45,1) and (7.45,-1) .. (7.75,-2.8);
+\node[anchor=north] at (7.75,-2.9) {cut: $5+7+6=18$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8484cm,y=0.7988cm]
+\draw[black!35,xstep=1,ystep=1] (0,0) grid (9,7);
+\draw[->] (0,0)--(9.6,0);
+\node[anchor=west] at (9.66,0.03) {$t$ (min)};
+\draw[->] (0,0)--(0,7.55);
+\node[anchor=east] at (-0.12,7.8) {$s$ (m/min)};
+\foreach \i in {0,...,9} \node at (\i,-0.59) {\i};
+\foreach \j in {0,...,7} \node at (-0.47,\j) {\j};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=1.92:7.08] (\x,{\x*\x-9*\x+21});
+\end{tikzpicture}
+\end{document}

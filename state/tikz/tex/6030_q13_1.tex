@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\sx{21.2}\def\sy{0.061667}
+% grid
+\foreach \v in {200,400,...,6000}{\draw[black!25,line width=0.3pt,dash pattern=on 1pt off 1pt] (88,{458-\sy*\v}) -- (512,{458-\sy*\v});}
+\foreach \n in {1,...,20}{\draw[black!35,line width=0.4pt] ({88+\sx*\n},458) -- ({88+\sx*\n},88);}
+% axes
+\draw[->] (88,458) -- (545,458);
+\draw[->] (88,458) -- (88,52);
+\node[anchor=west] at (548,462) {$n$};
+\node[anchor=south] at (88,46) {$I$};
+\foreach \v in {200,400,...,6000}{\draw (84,{458-\sy*\v}) -- (88,{458-\sy*\v});}
+\foreach \v in {1000,2000,...,6000}{\draw (80,{458-\sy*\v}) -- (88,{458-\sy*\v});
+  \node[anchor=east,font=\small] at (79,{458-\sy*\v}) {$\v$};}
+\node[anchor=east,font=\small] at (79,458) {$0$};
+\node[font=\small] at (88,487) {$0$};
+\foreach \n in {5,10,15,20}{\node[font=\small] at ({88+\sx*\n},492) {$\n$};}
+% curves
+\draw[->,line width=0.9pt] (88,458) -- ({88+\sx*21.7},{458-\sy*5000*0.06*21.7});
+\draw[->,line width=0.9pt] plot[smooth,samples=90,domain=0:20.9,variable=\t] ({88+\sx*\t},{458-\sy*5000*((1+0.04/12)^(12*\t)-1)});
+\end{tikzpicture}
+\end{document}

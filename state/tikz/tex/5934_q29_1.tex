@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  act/.style={decoration={markings, mark=at position 0.6 with {\arrow{Latex[length=2mm,width=1.3mm]}}}, postaction={decorate}}]
+\coordinate (St) at (165,370); \coordinate (N1) at (322,370); \coordinate (N2) at (557,133);
+\coordinate (N3) at (557,370); \coordinate (N4) at (557,605); \coordinate (N5) at (793,488);
+\coordinate (N6) at (1030,370); \coordinate (F) at (1188,370);
+\foreach \a/\b in {St/N1,N1/N2,N1/N3,N1/N4,N2/N6,N3/N5,N4/N5,N5/N6,N6/F} \draw[act] (\a) -- (\b);
+\foreach \p in {St,N1,N2,N3,N4,N5,N6,F} \fill (\p) circle (5);
+\node[anchor=east] at (154,370) {Start};
+\node[anchor=west] at (1203,370) {Finish};
+\node at (242,346) {$A$, 8}; \node at (397,228) {$B$, 18}; \node at (439,394) {$C$, 12};
+\node at (392,510) {$D$, 10}; \node at (835,228) {$E$, 21}; \node at (711,404) {$F$, 9};
+\node at (717,571) {$G$, 13}; \node at (949,451) {$H$, 5}; \node at (1141,344) {$I$, 3};
+\foreach \x/\y/\v in {513/56/26, 513/293/20, 54/403/0, 232/403/8, 1008/293/47, 1187/403/50, 772/521/31, 513/640/18}{
+  \draw (\x,\y) rectangle (\x+88,\y+45); \draw (\x+44,\y) -- (\x+44,\y+45);
+  \node[inner sep=0pt] at (\x+22,\y+22.5) {\v};}
+\node at (163,13) {Key};
+\draw (120,44) rectangle (208,87); \draw (164,44) -- (164,87);
+\draw[->] (85,134) -- (124,96);
+\draw[->] (242,134) -- (206,96);
+\node[align=center] at (85,193) {Earliest\\[-2pt]Starting\\[-2pt]Time (EST)};
+\node[align=center] at (242,193) {Latest\\[-2pt]Starting\\[-2pt]Time (LST)};
+\end{tikzpicture}
+\end{document}

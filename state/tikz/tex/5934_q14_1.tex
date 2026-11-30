@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small,declare function={g(\x)=190-168*exp(-((\x-243)/53)^2/2);}]
+\fill[shade] (137,208) -- plot[domain=137:349,samples=60,smooth] (\x,{g(\x)}) -- (349,208) -- cycle;
+\draw[aux] (137,208) -- (137,{g(137)});
+\draw[aux] (349,208) -- (349,{g(349)});
+\draw[<->] (30,208) -- (454,208);
+\foreach \t in {84,137,190,243,296,349,402} \draw (\t,200) -- (\t,216);
+\draw[line width=0.9pt] plot[domain=30:450,samples=90,smooth] (\x,{g(\x)});
+\node at (243,122) {95\%};
+\node at (137,240) {32};
+\node at (349,240) {56};
+\end{tikzpicture}
+\end{document}

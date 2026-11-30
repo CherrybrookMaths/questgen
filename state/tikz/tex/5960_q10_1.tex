@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % axes
+  \draw[->] (10,513) -- (630,513) node[right=1pt,font=\small] {$x$};
+  \draw[->] (172,688) -- (172,41) node[above=1pt,font=\small] {$y$};
+  \coordinate (P) at (350,243);
+  % L1 (slope 2 in crop pixels)
+  \draw[<->] (130,688) -- (450,41);
+  % L2, broken behind the callout box (x 367..595, y 276..373)
+  \draw[<-] (250,41) -- (366.3,276);
+  \draw[->] (414.4,373) -- (570,688);
+  \fill (P) circle (4);
+  % callout
+  \draw (356,251) -- (378,276);
+  \draw (367,276) rectangle (595,373);
+  \node[anchor=west,align=left,inner sep=0pt,font=\fontsize{9}{14}\selectfont] at (377,323) {Point of Intersection\\$(2,3)$};
+  % line labels in grey boxes
+  \draw[fill=black!18] (194,43) rectangle (243,108);
+  \node[font=\small] at (218.5,75.5) {$L^2$};
+  \draw[fill=black!18] (460,55) rectangle (510,120);
+  \node[font=\small] at (485,87.5) {$L^1$};
+\end{tikzpicture}
+\end{document}

@@ -1579,3 +1579,107 @@ _r = db.execute("select rows_json from data_tables where id='Tf6089'").fetchone(
 if _r and 'I = Prn' in _r[0]:
     db.execute("update data_tables set rows_json=? where id='Tf6089'", (_r[0].replace('I = Prn', 'I = P r n'),))
 db.commit(); print('done s18 blocker fixes')
+
+# Standard batch s19 (30 Nov): the papers from the 28 Nov folder scan have no school_formal / task_code (and 8 of 9 no short name), so
+# exam_name.py could not label them; set from each paper's parsed cover (state/out/<doc>.json cover: school, task AT4, year), with the formal
+# name as the official NSW school list (site/project/nsw_schools.csv) spells it (Shore's cover: "Sydney Church of England Grammar School"; the
+# list: "SHORE - Sydney Church of England Grammar School"). Short names (documents.school, the key's school) as the inventory already uses
+# for these schools' other papers (Kambala, Shore) or the bank's other papers (Barker, Merewether, Pymble, Abbotsleigh). The run's held build
+# had already given these questions keys doc<id>-Q* / 2021-Abbotsleigh-TRIAL-STD-Q* (no names yet; papers held, never published, no page
+# decision names them): those rows are dropped so the next build assigns 2023-<School>-AT4-STD-Q*.
+for _d, _sh, _s in ((5845, 'Abbotsleigh', 'Abbotsleigh'), (5871, 'Barker', 'Barker College'), (5934, 'Kambala', 'Kambala'), (5935, 'Kambala', 'Kambala'),
+                    (5960, 'Merewether', 'Merewether High School'), (5997, 'Pymble', "Pymble Ladies' College"), (5998, 'Pymble', "Pymble Ladies' College"),
+                    (6030, 'Shore', 'SHORE - Sydney Church of England Grammar School'), (6031, 'Shore', 'SHORE - Sydney Church of England Grammar School')):
+    db.execute("update documents set school=coalesce(school, ?), school_formal=?, task_code='AT4' where id=? and school_formal is null", (_sh, _s, _d))
+db.execute("delete from question_keys where document_id in (5845,5871,5934,5935,5960,5997,5998,6030,6031) and (key like 'doc%' or key like '2021-Abbotsleigh-TRIAL-%')")
+db.commit(); print('done s19 naming')
+
+# Standard batch s19 (30 Nov, found by the API verifier; 2023 Barker, Kambala, Merewether, Pymble, Shore; 2022 Kambala, Pymble, Shore;
+# 2021 Abbotsleigh AT4), checked by hand against the paper. Left for review (triage shows them): Merewether 2023 Q14 (K to P has 14 simple
+# paths; the options are 4, 8, 12, 16, key C 12); Kambala 2023 Q13 (the paper's stem says 347 people, its table totals 581; the parse wrote
+# 581), Q12 ("flat rate" against the key's daily compounding), Q37(b) (the school's "cut 4 = 50" leaves out D to C); Kambala 2022 Q28 and
+# Pymble 2023 Q23 (same question: bought at the start of 2019, five-year life to the end of 2024, value "at the end of 2021" after two
+# years: the dates do not agree); Merewether 2023 Q30(b) ("compounding annually" against the monthly working); Pymble 2022 Q37(a) (struck
+# out in the school's guidelines: "Question removed"; only C precedes G) and Q37(b) (2 marks on the paper, the guideline's criteria go to
+# 3); Pymble 2023 Q5 (the third bar reaches 78%, not 80%); Shore 2022 Q12, Q17, Q34 (the PDF's figures have lost the angle each needs:
+# not solvable as printed), Q20 (the PDF's network is printed twice over itself), Q33 (Bill's curve is missing from the graph; the
+# generated (c) and (d) assume 20 more years of $3270). Shore 2022 and Abbotsleigh 2021 have no solutions in their PDFs: generated.
+C37 = [
+ # Barker 2023 Q14: 52.42 / 10 = 5.242
+ (14755, [(r'10N &= 52.42 \\ N &\approx 5.292', r'10N &= 52.42 \\ N &= 5.242')], [], r'$52.42\div10$ was written $5.292$; it is $5.242$ (key A unchanged)', None),
+ # Kambala 2022 Q4: the only cycle is B-C-E
+ (15057, [(r'The network has one cycle, $BCDE$ or similar,', r'The network has one cycle, the triangle $BCE$ (there is no edge $DE$; $D$ joins only $C$),')], [],
+  r'the working named the cycle $BCDE$; there is no edge $DE$, and the only cycle is $BCE$ (key B unchanged)', None),
+ # Kambala 2022 Q22(a): the intersection is the break-even point
+ (15077, [(r'This means that Fiona will make a profit if she makes and sells more than 60 masks.',
+           r'This is the break-even point: at $60$ masks the cost and the revenue are both $\$600$. Fiona makes a profit if she makes and sells more than $60$ masks.')], [],
+  r'the working did not say what the intersection means: it is the break-even point', None),
+ # Kambala 2022 Q23(a): 0.5% per month
+ (15080, [(r'&= 0.5\% \text{ p.a.} \\', r'&= 0.5\% \text{ per month} \\')], [], r'the monthly rate $0.5\%$ was labelled "p.a."', None),
+ # Kambala 2022 Q27(b): the unrounded daily rate
+ (15088, [(r'&= \$20.14 \end{aligned}$$', r'&= \$20.14 \end{aligned}$$' + '\n\n' + r'(With the unrounded daily rate $\dfrac{0.225}{365}$ the interest is $\$20.03$.)')], [],
+  r'the working used the rounded rate $0.00062$ only; the unrounded rate gives $\$20.03$', None),
+ # Kambala 2022 Q34(c): home Q3 = 80 = away maximum; IQR is spread
+ (15110, [(r'Their top $25\%$ of home scores are more than any away game score.', r'Their top $25\%$ of home scores are at least as high as the highest away game score.'),
+          (r'The interquartile range is higher for home games than away games. This also suggests that home scores are greater than away scores.',
+           r'The interquartile range is larger for home games than away games, so the home scores are more spread out.')], [],
+  r'the top quarter of home scores was called "more than any away score" (the home upper quartile equals the away maximum), and a larger interquartile range was read as higher scores; it shows a wider spread', None),
+ # Merewether 2023 Q17(b): the comparison the question asks for
+ (14892, [(r'$$s_A = 9.04 \text{ (2 d.p.)}$$', r'$$s_A = 9.04 \text{ (2 d.p.)}$$' + '\n\n' + r'The standard deviations are almost equal ($9.04$ and $9.00$), so the two teams\' scores are about equally spread out about their means.')], [],
+  r'the working gave the standard deviation but not the comparison the question asks for', None),
+ # Merewether 2023 Q19(b): 26.6 recurring %
+ (14896, [(r'&= 26 \cdot \dot{6}\%', r'&= 26.\dot{6}\%')], [], r'$26.\dot{6}\%$ was typeset with a centred dot', None),
+ # Merewether 2023 Q24(b): to one decimal place
+ (14906, [(r'&= 306.25 \text{ cm}^2 \end{aligned}', r'&= 306.25 \\ &\approx 306.3 \text{ cm}^2 \end{aligned}'), (r'&= 342.25 \text{ cm}^2 \end{aligned}', r'&= 342.25 \\ &\approx 342.3 \text{ cm}^2 \end{aligned}')], [],
+  r'the bounds were left as $306.25$ and $342.25$ cm$^2$; the question asks for one decimal place', None),
+ # Merewether 2023 Q36(c): the school's sample answer stops mid-sentence
+ (14931, [(r'While this score is outside the range, the correlation suggests a strong negative correlation...',
+           r'Not reliably. A Mathematics score of $85$ is outside the range of the data ($30$ to $80$), so the estimate would be an extrapolation; even with a fairly strong correlation ($r=-0.777$) the pattern may not hold beyond the data.')], [],
+  r'the school\'s sample answer stopped mid-sentence ("the correlation suggests a strong negative correlation...") and gave no conclusion; completed', None),
+ # Pymble 2022 Q33(b): 69.7 / 15 = 4.6466...
+ (15165, [(r'69.7\div15 &= 4.6313\ldots', r'69.7\div15 &= 4.6466\ldots')], [], r'$69.7\div15$ was written $4.6313\ldots$; it is $4.6466\ldots$ (5 bags, $\$175$ unchanged)', None),
+ # Pymble 2023 Q23(b): criterion text
+ (14964, [], [(r'Substitutes $n=5$ (as printed in the guidelines)', r'Substitutes into $S=V_0(1-r)^n$')], r'the 1-mark criterion said "Substitutes $n=5$"; the working (and the answer $\$117\,760$) uses $n=3$', None),
+ # Shore 2023 Q34: whole cans
+ (15045, [(r'&= 8355.63\ldots \\ &\approx 8356 \text{ cans} \end{aligned}$$', r'&= 8355.63\ldots \end{aligned}$$' + '\n' + r'Only whole cans can be filled, so round down:' + '\n' + r'$$\therefore\ 8355 \text{ cans}$$')], [],
+  r'the school rounded $8355.63$ up to $8356$; there is not enough soup for an $8356$th full can, so $8355$', None),
+]
+for sid, lat, crit, note, extra in C37:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Generated solutions (Shore 2022, Abbotsleigh 2021: no solutions in the PDFs) fixed after the verifier; not "from source"
+def _gfix(sid, pairs, why):
+    l, m = db.execute('select latex, meta_json from solutions where id=?', (sid,)).fetchone(); m = json.loads(m or '{}')
+    if m.get('fixed_after_verify'): return
+    for o, n in pairs: assert o in l, (sid, o); l = l.replace(o, n)
+    m['fixed_after_verify'] = why
+    db.execute('update solutions set latex=?, meta_json=? where id=?', (l, json.dumps(m, ensure_ascii=False), sid))
+# Abbotsleigh 2021 Q41(c): B can send 4 to G and 3 to F, so the flow is not forced
+_gfix(15246, [(r'All other edges carry their full capacity. This flow is forced, because the total of $17$ requires every edge from $s$ to be full, and $G\to t$ and $E\to t$ must carry $5$ and $6$.' + '\n' + r'$$\therefore\ \text{the edges not saturated are } B\to F \text{ and } F\to t$$',
+               r'All other edges carry their full capacity.' + '\n\n' + r'The flow is not forced: $B$ receives $7$ and can instead send $4$ to $G$ and $3$ to $F$. Then $B\to F$ and $F\to t$ are full, and $B\to G$ ($4$ of $5$) and $G\to t$ ($4$ of $5$) are not.' + '\n' + r'$$\therefore\ \text{not saturated: } B\to F \text{ and } F\to t \text{ (or, with the other flow, } B\to G \text{ and } G\to t)$$')],
+      'Verifier 30 Nov: the working said the maximum flow is forced; B can split its 7 as 4 + 3 instead, so (c) has two answers.')
+# Shore 2022 Q31(a): 1.236 x 26 - 14.58 = 17.56
+_gfix(15303, [(r'the predicted right hand length is about } 17.5 \text{ cm}', r'the predicted right hand length is about } 17.6 \text{ cm}')],
+      'Verifier 30 Nov: the final line said 17.5 cm against its own 17.6.')
+# Shore 2022 Q28(b): split from 28(a), so the 10 km was not in the part; the paper's "the same distance" is (a)'s 10 km
+db.execute("update parts set latex=replace(latex, 'Hugo cycled the same distance the next day', 'Hugo cycled the same distance ($10$ km) the next day') where id=15743 and latex not like '%(\$10\$ km)%'")
+_l = db.execute('select meta_json from solutions where id=15328').fetchone()
+if _l and 'fixed_after_verify' not in (_l[0] or ''):
+    db.execute('update solutions set latex=?, meta_json=? where id=15328', (r"""Convert the time to hours: $38$ minutes $=\dfrac{38}{60}$ hours.
+$$\begin{aligned} \text{speed} &= \dfrac{\text{distance}}{\text{time}} \\ &= \dfrac{10}{\frac{38}{60}} \\ &= 15.789\ldots \\ &\approx 15.8 \text{ km/h} \end{aligned}$$
+$$\therefore\ \text{Hugo's average speed is about } 15.8 \text{ km/h}$$""",
+        json.dumps({'confidence': 0.95, 'self_check': '10 / (38/60) = 15.789...', 'generated_note': None,
+                    'fixed_after_verify': 'Verifier 30 Nov: the split part had lost the 10 km from (a), so the generated solution had no answer; rewritten.'})))
+db.commit(); print('done C37 (s19)')
+
+# s19 (30 Nov, batch_check blockers): Kambala 2023 Q37(b) and 2022 Q30(a) flow-route tables (Ts14872_1, Ts15096_1) name routes by their
+# vertices ("SAW", "SACBEFT"), which the italics check reads as words; written with spaces between the vertex letters, as the s18 fix
+# I = P r n (renders the same in maths mode)
+for _t in ('Ts14872_1', 'Ts15096_1'):
+    _r = db.execute('select rows_json from data_tables where id=?', (_t,)).fetchone()
+    if _r:
+        _rows = [[(' '.join(c) if re.fullmatch(r'[A-Z]{3,}', str(c)) else c) for c in row] for row in json.loads(_r[0])]
+        db.execute('update data_tables set rows_json=? where id=?', (json.dumps(_rows, ensure_ascii=False), _t))
+db.commit(); print('done s19 blocker fixes')

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (70,292); \coordinate (B) at (362,74); \coordinate (C) at (798,183);
+\coordinate (D) at (507,292); \coordinate (E) at (835,474); \coordinate (F) at (290,547);
+\foreach \a/\b in {A/B,B/D,D/C,D/E,A/F} \draw[black!22,line width=7pt,line cap=round] (\a)--(\b);
+\foreach \a/\b in {A/B,B/C,B/D,B/F,A/F,D/C,D/E,D/F,F/E} \draw (\a)--(\b);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (7);
+\node at (366,40) {$B$}; \node at (822,183) {$C$}; \node at (44,291) {$A$};
+\node at (481,294) {$D$}; \node at (853,480) {$E$}; \node at (281,578) {$F$};
+\node at (197,163) {8}; \node at (580,97) {10}; \node at (461,181) {5}; \node at (687,263) {7};
+\node at (293,290) {14}; \node at (683,358) {9}; \node at (153,440) {7}; \node at (434,425) {10};
+\node at (563,545) {16};
+\end{tikzpicture}
+\end{document}

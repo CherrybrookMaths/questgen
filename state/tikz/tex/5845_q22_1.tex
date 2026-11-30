@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \t in {20,40,...,400}{\draw[black!25,line width=0.5pt] ({169+2.5975*\t},91) -- ({169+2.5975*\t},576);}
+  \foreach \t in {100,200,300,400}{\draw[black!50,line width=0.5pt] ({169+2.5975*\t},91) -- ({169+2.5975*\t},576);}
+  \foreach \n in {5,15,...,45}{\draw[black!25,line width=0.5pt] (169,{576-9.7*\n}) -- (1208,{576-9.7*\n});}
+  \foreach \n in {10,20,...,50}{\draw[black!50,line width=0.5pt] (169,{576-9.7*\n}) -- (1208,{576-9.7*\n});}
+  \draw[->] (155,576) -- (1275,576);
+  \draw[->] (169,590) -- (169,58);
+  \foreach \t in {20,40,...,400}{\draw ({169+2.5975*\t},568) -- ({169+2.5975*\t},584);}
+  \foreach \t in {100,200,300,400}{\draw ({169+2.5975*\t},560) -- ({169+2.5975*\t},584);}
+  \foreach \n in {5,15,...,45}{\draw (161,{576-9.7*\n}) -- (177,{576-9.7*\n});}
+  \foreach \n in {10,20,...,50}{\draw (155,{576-9.7*\n}) -- (186,{576-9.7*\n});}
+  \foreach \t in {0,100,...,400}{\node at ({169+2.5975*\t},626) {\t};}
+  \foreach \n in {0,10,...,50}{\node[anchor=east] at (132,{576-9.7*\n}) {\n};}
+  \node at (162,36) {$n$};
+  \node at (1297,578) {$t$};
+  \node at (698,698) {Time spent (minutes)};
+  \node[rotate=90] at (32,333) {Number of tasks};
+\end{tikzpicture}
+\end{document}

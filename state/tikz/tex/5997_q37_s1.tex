@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\newcommand\ebox[4][55]{\draw ($(#2)+(-#1,-24)$) rectangle ($(#2)+(#1,24)$); \draw ($(#2)+(0,-24)$) -- ($(#2)+(0,24)$);
+  \node at ($(#2)+(-#1/2,0)$) {#3}; \node at ($(#2)+(#1/2,0)$) {#4};}
+\fill[black!15, rounded corners=9pt] (446,72) rectangle (918,102);
+\coordinate (S) at (135,270); \coordinate (N2) at (358,270); \coordinate (T) at (460,87);
+\coordinate (GN) at (677,270); \coordinate (M) at (905,270); \coordinate (TR) at (905,87);
+\coordinate (BL) at (460,458); \coordinate (BR) at (905,458); \coordinate (F) at (1158,270);
+\foreach \a/\b in {S/N2,N2/T,N2/GN,N2/BL,T/TR,BL/BR,GN/M,TR/M,BR/M,TR/F,M/F,BR/F}
+  \draw[->,shorten >=2.5pt] (\a) -- (\b);
+\foreach \p in {S,N2,T,GN,M,TR,BL,BR} \fill (\p) circle[radius=3.2];
+\fill (F) circle[radius=5.5];
+\node at (192,246) {A(5)}; \node at (372,153) {B(4)}; \node at (500,298) {C(7)};
+\node at (356,378) {D(12)}; \node at (672,60) {E(7)}; \node at (672,489) {F(3)};
+\node at (775,296) {G(12)}; \node at (853,177) {J(6)}; \node at (937,355) {H(8)};
+\node at (1058,158) {I(7)}; \node at (1018,298) {L(4)}; \node at (1063,388) {K(7)};
+\node at (80,220) {Start}; \node at (1226,215) {Finish};
+\draw (14,248) rectangle (124,308); \draw (69,248)--(69,308);
+\node at (41.5,278) {0}; \node at (96.5,278) {0};
+\draw (1173,240) rectangle (1292,308); \draw (1232,240)--(1232,308);
+\node at (1202,274) {32}; \node at (1262,274) {32};
+\ebox{227,312}{5}{5} \ebox{463,41}{9}{15} \ebox{676,230}{12}{16} \ebox{905,41}{16}{22}
+\ebox{982,230}{28}{28} \ebox{463,507}{17}{17} \ebox{905,507}{20}{20}
+\end{tikzpicture}
+\end{document}

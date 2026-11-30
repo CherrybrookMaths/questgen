@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{m/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
+\coordinate (S) at (137,218); \coordinate (A) at (312,123); \coordinate (B) at (508,57);
+\coordinate (C) at (317,332); \coordinate (D) at (559,246); \coordinate (E) at (755,174);
+\coordinate (F) at (690,368); \coordinate (T) at (905,142);
+\draw[m=0.6] (S)--(A); \draw[m=0.55] (S)--(C); \draw[m=0.65] (A)--(B); \draw[m=0.5] (B)--(T);
+\draw[m=0.5] (B)--(D); \draw[m=0.5] (A)--(D); \draw[m=0.5] (C)--(A); \draw[m=0.65] (D)--(E);
+\draw[m=0.5] (E)--(T); \draw[m=0.6] (D)--(C); \draw[m=0.6] (C)--(F); \draw[m=0.6] (F)--(E);
+\draw[m=0.5] (F)--(T);
+\foreach \p in {S,A,B,C,D,E,F,T} \fill (\p) circle (7);
+\node at (205,158) {40}; \node at (208,298) {40}; \node at (410,62) {30}; \node at (735,67) {20};
+\node at (556,145) {15}; \node at (462,170) {30}; \node at (345,218) {20}; \node at (640,192) {15};
+\node at (815,193) {40}; \node at (462,304) {20}; \node at (660,280) {15}; \node at (834,265) {20};
+\node at (548,386) {40};
+\node at (503,25) {$B$}; \node at (310,92) {$A$}; \node at (755,147) {$E$}; \node at (552,274) {$D$};
+\node at (312,368) {$C$}; \node[anchor=north] at (690,378) {$F$};
+\node[anchor=east] at (122,218) {Source}; \node[anchor=west] at (918,142) {Sink};
+\end{tikzpicture}
+\end{document}

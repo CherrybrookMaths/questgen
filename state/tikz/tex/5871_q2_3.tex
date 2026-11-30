@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (0,268) -- (470,268);
+  \draw[aux,<->] (108,320) -- (108,30);
+  \node[anchor=west, font=\small] at (472,270) {$x$};
+  \node[anchor=south, font=\small] at (104,29) {$y$};
+  \draw[line width=0.9pt, <->, domain=140:466, samples=90, smooth] plot (\x, {268-7360/(\x-108)});
+\end{tikzpicture}
+\end{document}

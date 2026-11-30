@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.6cm, y=0.6cm]
+% vertices as in the question graph: L, T, R, B ; edges a=LT, b=TR, c=RB, d=BL, e=TB (1 = in the tree)
+\newcommand\tree[7]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \coordinate (L) at (-1,0); \coordinate (T) at (0.1,0.55); \coordinate (R) at (0.95,0.03); \coordinate (B) at (0,-0.55);
+    \ifnum#3=1 \draw (L)--(T);\fi \ifnum#4=1 \draw (T)--(R);\fi \ifnum#5=1 \draw (R)--(B);\fi
+    \ifnum#6=1 \draw (B)--(L);\fi \ifnum#7=1 \draw (T)--(B);\fi
+    \foreach \p in {L,T,R,B} \fill (\p) circle (0.09);
+  \end{scope}}
+\tree{0}{0}{1}{1}{1}{0}{0}     \tree{3}{0}{1}{1}{0}{1}{0}
+\tree{0}{-1.7}{1}{1}{0}{0}{1}  \tree{3}{-1.7}{1}{0}{1}{1}{0}
+\tree{0}{-3.4}{1}{0}{1}{0}{1}  \tree{3}{-3.4}{0}{1}{1}{1}{0}
+\tree{0}{-5.1}{0}{1}{0}{1}{1}  \tree{3}{-5.1}{0}{0}{1}{1}{1}
+\end{tikzpicture}
+\end{document}

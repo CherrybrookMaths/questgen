@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % left platform (stipple) and right tower (horizontal lines)
+  \path[shade dots, stipple color=black!60] (120,388) rectangle (275,427);
+  \draw (120,388) rectangle (275,427);
+  \foreach \yy in {144,151,...,423} \draw[line width=0.4pt] (613,\yy) -- (738,\yy);
+  \draw (613,137) rectangle (738,427);
+  \draw (275,427) -- (613,427);
+  % flight path: parabola through X and Y with maximum at the crop's height
+  \draw plot[domain=217:668, samples=90, smooth] (\x, {22+(0.066279*(\x-505.5))^2});
+  \fill (217,388) circle[radius=2.2pt];
+  \fill (668,138) circle[radius=2.2pt];
+  \node at (190,366) {$X$};
+  \node at (687,115) {$Y$};
+  % dimensions
+  \draw[<->] (100,390) -- (100,425);
+  \node[anchor=east] at (88,408) {6 m};
+  \draw[->] (773,255) -- (773,137);
+  \draw[->] (773,312) -- (773,427);
+  \node at (790,283) {32 m};
+\end{tikzpicture}
+\end{document}

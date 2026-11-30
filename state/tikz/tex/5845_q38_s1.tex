@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{3cm}%
+\treewidth{1}{Apple Watch}\treewidth{1}{Citizen Watch}\treewidth{1}{Tommy Hilfiger}%
+\treewidth{2}{Apple}\treewidth{2}{Citizen}\treewidth{2}{Tommy Hilfiger}%
+\treecolumns{2}%
+\begin{tikzpicture}
+\treeroot{r}{0cm}
+\treenode{a}{1}{5.9cm}{Apple Watch}
+\treenode{c}{1}{0cm}{Citizen Watch}
+\treenode{t}{1}{-5.9cm}{Tommy Hilfiger}
+\treebranch{r}{a}{$\dfrac{32}{60}$}
+\treebranch{r}{c}{$\dfrac{9}{60}$}
+\treebranch{r}{t}{$\dfrac{19}{60}$}
+\treenode{aa}{2}{8.2cm}{Apple}
+\treenode{ac}{2}{5.9cm}{Citizen}
+\treenode{at}{2}{3.6cm}{Tommy Hilfiger}
+\treenode{ca}{2}{2.3cm}{Apple}
+\treenode{cc}{2}{0cm}{Citizen}
+\treenode{ct}{2}{-2.3cm}{Tommy Hilfiger}
+\treenode{ta}{2}{-3.6cm}{Apple}
+\treenode{tc}{2}{-5.9cm}{Citizen}
+\treenode{tt}{2}{-8.2cm}{Tommy Hilfiger}
+\treebranch{a}{aa}{$\dfrac{31}{59}$}
+\treebranch{a}{ac}{$\dfrac{9}{59}$}
+\treebranch{a}{at}{$\dfrac{19}{59}$}
+\treebranch{c}{ca}{$\dfrac{32}{59}$}
+\treebranch{c}{cc}{$\dfrac{8}{59}$}
+\treebranch{c}{ct}{$\dfrac{19}{59}$}
+\treebranch{t}{ta}{$\dfrac{32}{59}$}
+\treebranch{t}{tc}{$\dfrac{9}{59}$}
+\treebranch{t}{tt}{$\dfrac{18}{59}$}
+\treehead{1}{9.3cm}{1st Watch Chosen}
+\treehead{2}{9.3cm}{2nd Watch Chosen}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\begin{scope}[shift={(120,645)}, x=0.40043cm, y=0.050006cm]
+\tikzset{minor/.style={black!45, line width=0.4pt, dash pattern=on 0.5pt off 1.5pt},
+         major/.style={black!30, line width=0.5pt}}
+\foreach \i in {1,...,59}{\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m>0 \draw[minor] ({\i/2},0)--({\i/2},160);\fi}
+\foreach \j in {1,...,79}{\pgfmathtruncatemacro\m{mod(\j,10)}\ifnum\m>0 \draw[minor] (0,{2*\j})--(30,{2*\j});\fi}
+\foreach \i in {1,...,12} \draw[major] ({2.5*\i},0)--({2.5*\i},160);
+\foreach \j in {1,...,8} \draw[major] (0,{20*\j})--(30,{20*\j});
+\draw (0,160)--(0,0)--(30,0);
+\foreach \v in {0,5,...,30}{\draw (\v,0)--++(0pt,-4pt); \node[anchor=north,inner sep=0pt] at ($(\v,0)+(0pt,-6pt)$) {\v};}
+\foreach \v in {60,80,...,220}{\draw (0,{\v-60})--++(-4pt,0pt); \node[anchor=east,inner sep=0pt] at ($(0,{\v-60})+(-6pt,0pt)$) {\v};}
+\draw (9,{81.8-60})--(26,{209.4-60});
+\foreach \x/\y in {9/79,10/80,11/109,11/94,14/131,16/127,17/148,19/152,22/172,26/214}
+  \node[pt,inner sep=1.4pt] at (\x,{\y-60}) {};
+\end{scope}
+\node at (590,716) {Number of parcels ($x$)};
+\node[rotate=90] at (35,330) {Delivery time ($y$ minutes)};
+\end{tikzpicture}
+\end{document}

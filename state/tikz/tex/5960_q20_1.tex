@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,21} \draw[black!25, line width=0.4pt] (55,{390-786*0.02*\i}) -- (693,{390-786*0.02*\i});
+  \foreach \i in {0,...,16} \draw[black!25, line width=0.4pt] ({55+39.875*\i},390) -- ({55+39.875*\i},{390-786*0.42});
+  \fill[shade hatch] (375,390) -- plot[smooth, samples=40, domain=0:1.254] ({375+79.75*\x},{390-786*0.39894*exp(-(\x*\x)/2)}) -- ({375+79.75*1.254},390) -- cycle;
+  \draw[aux] ({375+79.75*1.254},390) -- ({375+79.75*1.254},{390-786*0.39894*exp(-(1.254*1.254)/2)});
+  \draw[<->] (5,390) -- (712,390);
+  \draw[->] (375,390) -- (375,40);
+  \draw[aux, line width=0.9pt, smooth, samples=60, domain=-4.1:0] plot ({375+79.75*\x},{390-786*0.39894*exp(-(\x*\x)/2)});
+  \draw[aux, line width=0.9pt, smooth, samples=60, domain=1.254:4.1] plot ({375+79.75*\x},{390-786*0.39894*exp(-(\x*\x)/2)});
+  \draw[line width=0.9pt, smooth, samples=30, domain=0:1.254] plot ({375+79.75*\x},{390-786*0.39894*exp(-(\x*\x)/2)});
+  \foreach \z in {-4,-2,2,4} \node[anchor=north, font=\footnotesize, inner sep=1pt] at ({375+79.75*\z},398) {$\z$};
+  \node[anchor=north, font=\large, inner sep=1pt] at (375,396) {$0$};
+  \node[anchor=north, font=\large, inner sep=1pt] at ({375+79.75*1.254},396) {$a$};
+  \foreach \d in {0.1,0.2,0.3} \node[anchor=east, font=\footnotesize, inner sep=1pt] at (370,{390-786*\d}) {$\d$};
+  \node[anchor=east, font=\footnotesize, inner sep=1pt] at (340,{390-786*0.4}) {$0.4$};
+  \node[anchor=west, font=\footnotesize] at (712,390) {$x$};
+  \node[anchor=south, font=\footnotesize, inner sep=1pt] at (375,38) {$y$};
+\end{tikzpicture}
+\end{document}

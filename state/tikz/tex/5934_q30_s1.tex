@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\xo}[1]{\ooalign{\hfil#1\hfil\cr\hidewidth$\big/$\hidewidth}}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.6,
+  fl/.style={font=\small}]
+\coordinate (S) at (95,245); \coordinate (A) at (236,245); \coordinate (C) at (590,245); \coordinate (F) at (802,245);
+\coordinate (Fi) at (943,245); \coordinate (B) at (307,385); \coordinate (E) at (590,385); \coordinate (D) at (448,492);
+\foreach \u/\v in {S/A,A/C,C/F,F/Fi,A/B,C/B,C/E,B/E,B/D,D/E,E/F} \draw[mid] (\u)--(\v);
+\foreach \p in {S,A,C,F,Fi,B,E,D} \node[pt] at (\p) {};
+\node[anchor=east] at (85,245) {Start}; \node[anchor=west] at (953,245) {Finish};
+\node at (236,225) {$A$}; \node at (590,225) {$C$}; \node at (802,225) {$F$};
+\node at (288,410) {$B$}; \node at (612,410) {$E$}; \node at (448,516) {$D$};
+\foreach \x in {165,872}{
+  \node[fl] at (\x,42) {3}; \node[fl] at (\x,76.6) {\xo{5}}; \node[fl] at (\x,111) {\xo{6}};
+  \node[fl] at (\x,146) {\xo{8}}; \node[fl] at (\x,180) {\xo{12}}; \node[fl] at (\x,213) {\xo{14}};}
+\node[fl] at (413,111) {0}; \node[fl] at (413,146) {\xo{2}}; \node[fl] at (413,180) {\xo{6}}; \node[fl] at (413,213) {\xo{8}};
+\node[fl] at (703,180) {0}; \node[fl] at (703,213) {\xo{2}};
+\node[fl] at (418,293) {0 \xo{2}}; \node[fl] at (230,343) {3 \xo{5} \xo{6}}; \node[fl] at (626,320) {\xo{4} 0};
+\node[fl] at (764,342) {\xo{12} \xo{8} \xo{6} \xo{5} 3}; \node[fl] at (440,360) {\xo{3} \xo{1} 0};
+\node[fl] at (346,467) {0 \xo{2}}; \node[fl] at (544,467) {\xo{5} 3};
+\end{tikzpicture}
+\end{document}

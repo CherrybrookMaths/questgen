@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\draw[<->] (5,96) -- (860,96);
+\foreach \x/\b in {77/-3s,194.5/-2s,312/-s,429.5/\mu,547/s,664.5/2s,782/3s}{
+  \draw (\x,86) -- (\x,106);
+  \node at (\x,129) {$\b$};
+}
+\foreach \x/\a in {77/104,194.5/124,312/144,429.5/164,547/184,782/224} \node at (\x,65) {\a};
+\node at (667,65) {204};
+\draw[aux] (347,40) -- (347,176) -- (641.5,176) -- (641.5,40);
+\end{tikzpicture}
+\end{document}

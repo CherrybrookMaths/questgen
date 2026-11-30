@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(83,624)}, xscale=150, yscale=-78]
+\foreach \x in {1,...,5} \draw[black!40,line width=0.4pt] (\x,0)--(\x,7);
+\foreach \y in {1,...,7} \draw[black!40,line width=0.4pt] (0,\y)--(5,\y);
+\draw[->] (0,0)--(5.25,0); \draw[->] (0,0)--(0,7.42);
+\foreach \x in {1,...,5} \draw (\x,-0.09)--(\x,0.09);
+\foreach \y in {1,...,7} \draw (-0.05,\y)--(0.05,\y);
+\foreach \x in {1,...,5} \node at (\x,-0.4) {\large $\x$};
+\foreach \y in {1,...,7} \node at (-0.25,\y) {\large $\y$};
+\node[anchor=west] at (5.27,0) {$t$};
+\node[anchor=south] at (0,7.44) {$s$};
+\draw[aux] (2.5,-0.6)--(2.5,7.5);
+\draw[line width=0.9pt, smooth, domain=0:5, samples=90] plot (\x,{\x*\x-5*\x+7});
+\foreach \x/\y in {0/7,1/3,2/1,3/1,4/3,5/7} \node[circle,fill,inner sep=0pt,minimum size=4.4pt] at (\x,\y) {};
+\node[circle,fill,inner sep=0pt,minimum size=3.2pt] at (2.5,0.75) {};
+\draw[->] (2.53,0.55)--(3.3,0.55);
+\node[anchor=west] at (3.37,0.55) {Min point};
+\end{scope}
+\end{tikzpicture}
+\end{document}

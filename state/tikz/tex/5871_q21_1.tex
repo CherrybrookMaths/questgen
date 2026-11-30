@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\compass[2]{%
+ \draw[->] (#1,#2)--(#1,#2-55) node[above,inner sep=1pt,font=\tiny]{$N$};
+ \draw[->] (#1,#2)--(#1,#2+50) node[below,inner sep=1pt,font=\tiny]{$S$};
+ \draw[->] (#1,#2)--(#1+45,#2) node[right,inner sep=1.5pt,font=\tiny]{$E$};
+ \draw[->] (#1,#2)--(#1-48,#2) node[left,inner sep=1.5pt,font=\tiny]{$W$};}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (90,363)--(335,75)--(528,363);
+  \compass{90}{363}\compass{335}{75}\compass{528}{363}
+  \node at (68,386) {$A$};
+  \node at (353,58) {$B$};
+  \node at (548,385) {$C$};
+  \node[rotate=49.6,font=\small] at (232,228) {18\,km};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% vat
+\draw (10,152) -- (148,126) -- (667,126) -- (530,152) -- cycle;
+\draw (10,152) -- (73,408) -- (467,408) -- (530,152);
+\draw (667,126) -- (592,381) -- (467,408);
+\draw (148,126) -- (155.5,152);
+\draw[aux] (155.5,152) -- (222,381) -- (592,381);
+\draw[aux] (73,408) -- (222,381);
+% dimensions
+\draw[<-] (158,88) -- (340,88); \draw[->] (465,88) -- (665,88);
+\node at (402,88) {2.8 m};
+\draw[aux] (677,126) -- (762,126); \draw[aux] (682,386) -- (762,386);
+\draw[->] (718,228) -- (718,126); \draw[->] (718,288) -- (718,386);
+\node at (727,258) {2.1 m};
+\draw[<-] (62,452) -- (195,452); \draw[->] (322,452) -- (452,452);
+\node at (258,455) {2.2 m};
+\node[rotate=12] at (550,414) {1.5 m};
+\node[align=center] at (892,58) {NOT TO\\[-2pt]SCALE};
+% can
+\draw[fill=black!30] (937,210) -- (937,405) arc[start angle=180,end angle=360,x radius=90,y radius=19] -- (1117,210);
+\draw[fill=black!12] (1027,210) ellipse [x radius=90,y radius=19];
+\node[align=center,font=\small\bfseries\itshape] at (1022,322) {Brandon's\\[-2pt]\hspace{1.2em}Soup};
+\draw[<-] (937,158) -- (985,158); \draw[->] (1090,158) -- (1130,158);
+\node at (1036,158) {10 cm};
+\draw[->] (1153,283) -- (1153,205); \draw[->] (1153,335) -- (1153,405);
+\node at (1178,309) {12 cm};
+\end{tikzpicture}
+\end{document}

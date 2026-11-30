@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  e/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\small}]
+  \newcommand\bx[4]{\draw (#1-20,#2) rectangle (#1+20,#2+79); \draw (#1-20,#2+39.5)--(#1+20,#2+39.5);
+    \node[font=\small] at (#1,#2+20) {#3}; \node[font=\small] at (#1,#2+59) {#4};}
+  \coordinate (S) at (90,265); \coordinate (a) at (230,265); \coordinate (b) at (372,125);
+  \coordinate (e) at (585,125); \coordinate (c) at (515,336); \coordinate (j) at (727,265);
+  \coordinate (d) at (300,477); \coordinate (f) at (657,477); \coordinate (Fi) at (940,265);
+  \draw[e] (S)--(a); \draw[e] (a)--(b); \draw[e] (b)--(e); \draw[e] (e)--(Fi); \draw[e] (e)--(j);
+  \draw[e] (a)--(c); \draw[e] (c)--(j); \draw[e] (j)--(Fi); \draw[e] (a)--(d); \draw[e] (d)--(f);
+  \draw[e] (f)--(j); \draw[e] (f)--(Fi);
+  \foreach \p in {S,a,b,e,c,j,d,f,Fi} \fill (\p) circle (4.5);
+  \node[lab] at (53,267) {Start};
+  \node[lab] at (985,267) {Finish};
+  \node[lab] at (162,289) {$A$, 3};
+  \node[lab] at (269,169) {$B$, 4};
+  \node[lab] at (482,100) {$E$, 4};
+  \node[lab] at (610,202) {$J$, 4};
+  \node[lab] at (795,170) {$I$, 5};
+  \node[lab] at (601,268) {$G$, 10};
+  \node[lab] at (326,321) {$C$, 6};
+  \node[lab] at (838,287) {$L$, 3};
+  \node[lab] at (233,393) {$D$, 9};
+  \node[lab] at (648,367) {$H$, 6};
+  \node[lab] at (835,393) {$K$, 7};
+  \node[lab] at (481,499) {$F$, 3};
+  \bx{91}{294}{0}{0}
+  \bx{202}{155}{3}{3}
+  \bx{374}{14}{7}{13}
+  \bx{586}{14}{11}{17}
+  \bx{516}{227}{9}{11}
+  \bx{302}{507}{12}{12}
+  \bx{657}{507}{15}{15}
+  \bx{757}{294}{21}{21}
+  \bx{969}{294}{24}{24}
+\end{tikzpicture}
+\end{document}

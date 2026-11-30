@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (30,187); \coordinate (B) at (188,187); \coordinate (C) at (346,187);
+\coordinate (D) at (346,30); \coordinate (E) at (188,30); \coordinate (F) at (30,30);
+\draw (F)--(E)--(B); \draw (A)--(B)--(C)--(D); \draw (E)--(C);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (4.5);
+\foreach \p in {A,B,C} \node[below=2pt, inner sep=1pt] at (\p) {$\p$};
+\foreach \p in {D,E,F} \node[above=2pt, inner sep=1pt] at (\p) {$\p$};
+\end{tikzpicture}
+\end{document}

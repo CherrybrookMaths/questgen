@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(158,724)},x=0.62442cm,y=0.103692cm]
+% grid (data coordinates: (T-18, N-100))
+\foreach \t in {0,...,24} \draw[black!40] (\t,0) -- (\t,85);
+\foreach \v in {0,5,...,85} \draw[black!40] (0,\v) -- (24,\v);
+\foreach \t in {0,...,24} {\draw[black!40] (\t,0) -- (\t,-0.85);
+  \pgfmathtruncatemacro\lab{\t+18}\node[font=\scriptsize,anchor=north] at (\t,-1.3) {$\lab$};}
+\foreach \v in {0,5,...,85} {\pgfmathtruncatemacro\lab{\v+100}\node[font=\scriptsize,anchor=east] at (-0.22,\v) {$\lab$};}
+\draw (2,13.6) -- (22,80);
+\foreach \a/\b in {20/105,22/135,22/110,22/106,23/118,24/140,24/135,25/148,25/140,26/150,26/144,26/126,26/125,27/162,28/130,28/120,28/112,29/155,29/150,29/115,30/170,30/160,30/130,32/168,32/160,35/155,36/170,38/174,40/180}
+  \fill (\a-18,\b-100) circle[radius=0.09cm];
+\end{scope}
+\node[rotate=90] at (38,365) {Number of ice-creams sold};
+\node at (730,803) {Temperature ($^\circ$C)};
+\end{tikzpicture}
+\end{document}

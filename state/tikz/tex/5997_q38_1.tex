@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{11}{13}\selectfont]
+\begin{scope}[shift={(107,517)}, xscale=5.78, yscale=-10.7]
+\foreach \h in {5,10,15,25,30,35,45,50,55,65,70,75,85,90,95} \draw[black!22,line width=0.4pt] (\h,0)--(\h,40);
+\foreach \d in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38} \draw[black!22,line width=0.4pt] (0,\d)--(100,\d);
+\foreach \h in {20,40,60,80,100} \draw[black!45,line width=0.4pt] (\h,0)--(\h,40);
+\foreach \d in {10,20,30,40} \draw[black!45,line width=0.4pt] (0,\d)--(100,\d);
+\draw[->] (0,0)--(107.5,0); \draw[->] (0,0)--(0,43);
+\foreach \h in {5,10,...,100} \draw (\h,-0.4)--(\h,0.4);
+\foreach \d in {2,4,...,40} \draw (-0.7,\d)--(0.7,\d);
+\foreach \h in {20,40,60,80,100} \node at (\h,-3.9) {\fontsize{12}{14}\selectfont $\h$};
+\foreach \d in {10,20,30,40} \node[anchor=east] at (-2.6,\d) {\fontsize{12}{14}\selectfont $\d$};
+\node[anchor=west] at (108.2,0) {\fontsize{12}{14}\selectfont $h$};
+\node[anchor=south] at (0,43.6) {\fontsize{12}{14}\selectfont $d$};
+\node[rotate=90] at (-13.8,20.3) {Distance (kilometres)};
+\node at (52.8,-7.9) {Height (metres)};
+\draw[line width=0.9pt, smooth, tension=0.6] plot coordinates {(0,-1.6) (2,2.3) (5,5.7) (10,9.9) (20,17.6) (30,22.6) (40,26.2) (60,31.8) (80,36.3) (100,40) (105,41.1)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

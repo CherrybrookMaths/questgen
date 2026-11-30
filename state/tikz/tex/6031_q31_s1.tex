@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}},
+  v/.style={circle,fill,inner sep=0pt,minimum size=5.2pt}}
+\coordinate (S) at (133,200); \coordinate (P) at (347,200); \coordinate (T) at (935,90);
+\coordinate (M) at (765,198); \coordinate (Fi) at (1123,196); \coordinate (E) at (522,325);
+\coordinate (G) at (737,325); \coordinate (I) at (945,328);
+% critical path A, E, F, G, H highlighted (flat grey band)
+\draw[black!15,line width=8pt,line cap=round,line join=round] (S)--(P)--(E)--(G)--(M)--(Fi);
+\draw[mid=0.69] (S)--(P);
+\draw[mid=0.38] (P) .. controls (335,60) and (680,55) .. (T);
+\draw[mid=0.61] (P)--(T); \draw[mid=0.56] (P)--(M); \draw[mid=0.55] (P)--(E);
+\draw[mid=0.64] (E)--(G); \draw[mid=0.5] (G)--(M); \draw[mid=0.5] (M)--(Fi);
+\draw[mid=0.64] (M)--(I); \draw[mid=0.45] (I)--(Fi); \draw[mid=0.74] (T)--(Fi);
+\foreach \p in {S,P,T,M,Fi,E,G,I} \node[v] at (\p) {};
+\node[anchor=east] at (112,200) {Start}; \node[anchor=west] at (1145,200) {Finish};
+\node at (230,178) {$A$, 5}; \node at (555,46) {$B$, 12}; \node at (632,118) {$C$, 10};
+\node at (610,176) {$D$, 4}; \node at (497,250) {$E$, 6}; \node at (600,296) {$F$, 4};
+\node at (700,255) {$G$, 7}; \node at (880,172) {$H$, 8}; \node at (885,245) {$I$, 2};
+\node at (985,247) {$K$, 3}; \node at (1068,128) {$J$, 6};
+% earliest | latest times
+\begin{scope}[font=\large]
+\node at (316,240) {5}; \node at (522,372) {11}; \node at (737,372) {15};
+\node at (748,160) {22}; \node at (945,376) {24};
+\node at (968,52) {$17 \mid 24$}; \node at (1170,150) {$30 \mid 30$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

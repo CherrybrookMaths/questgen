@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\def\treeoutfont{\fontsize{12}{14}\selectfont}
+\def\treeprobfont{\fontsize{12}{14}\selectfont}
+\setlength\treeL{1.7cm}
+\setlength\treeresultsep{1.1cm}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$C$}\treewidth{1}{$I$}\treewidth{2}{$C$}\treewidth{2}{$I$}\treecolumns{2}
+  \treeroot{r}{0cm}
+  \treenode{c}{1}{0.85cm}{$C$}
+  \treenode{i}{1}{-0.85cm}{$I$}
+  \treenode{cc}{2}{1.37cm}{$C$}
+  \treenode{ci}{2}{0.33cm}{$I$}
+  \treenode{ic}{2}{-0.33cm}{$C$}
+  \treenode{ii}{2}{-1.37cm}{$I$}
+  \treebranch{r}{c}{$0.8$}
+  \treebranch{r}{i}{$0.2$}
+  \treebranch{c}{cc}{$0.8$}
+  \treebranch{c}{ci}{$0.2$}
+  \treebranch{i}{ic}{$0.8$}
+  \treebranch{i}{ii}{$0.2$}
+  \treeresult{1.37cm}{$CC\quad 0.64$}
+  \treeresult{0.33cm}{$CI\quad\ 0.16$}
+  \treeresult{-0.33cm}{$IC\quad\ 0.16$}
+  \treeresult{-1.37cm}{$II\quad\ \ 0.04$}
+\end{tikzpicture}
+\end{document}

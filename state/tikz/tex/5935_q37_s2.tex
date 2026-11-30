@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small},
+  fl/.style={postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (W) at (342,44); \coordinate (A) at (204,182); \coordinate (B) at (480,182);
+\coordinate (Z) at (66,319); \coordinate (S) at (342,319); \coordinate (X) at (618,319);
+\coordinate (D) at (204,457); \coordinate (C) at (480,457); \coordinate (Y) at (342,595);
+\foreach \a/\b in {A/W,B/W,A/Z,S/A,S/B,B/X,S/D,D/Z,D/C,C/X,D/Y,C/Y} \draw[fl] (\a)--(\b);
+\foreach \p in {W,A,B,Z,S,X,D,C,Y} \fill (\p) circle (4.5);
+% cuts: each a hairpin of two straight rays with a rounded end beyond S
+\draw[aux] (485,567) -- (329,300) .. controls (298,248) and (267,267) .. (320,295) -- (583,435); % cut 1
+\draw[aux] (500,75) -- (338,340) .. controls (301,400) and (265,366) .. (325,331) -- (587,177);  % cut 2
+\draw[aux] (197,75) -- (352,340) .. controls (388,400) and (422,349) .. (360,316) -- (98,177);   % cut 3
+\draw[aux] (97,464) -- (360,310) .. controls (420,275) and (400,240) .. (363,300) -- (200,567);  % cut 4
+\node at (342,22) {$W$}; \node at (184,162) {$A$}; \node at (502,162) {$B$};
+\node at (44,321) {$Z$}; \node at (345,362) {$S$}; \node at (641,321) {$X$};
+\node at (183,479) {$D$}; \node at (502,479) {$C$}; \node at (342,617) {$Y$};
+\node at (254,92) {5}; \node at (438,92) {10}; \node at (118,230) {5};
+\node at (240,290) {10}; \node at (440,292) {30}; \node at (574,230) {15};
+\node at (245,352) {15}; \node at (118,410) {5}; \node at (574,408) {15};
+\node at (342,479) {20}; \node at (254,546) {5}; \node at (438,546) {10};
+\node at (538,72) {Cut 2}; \node at (58,180) {Cut 3}; \node at (628,465) {Cut 1}; \node at (158,565) {Cut 4};
+\end{tikzpicture}
+\end{document}

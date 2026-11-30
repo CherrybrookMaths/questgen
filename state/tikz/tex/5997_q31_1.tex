@@ -1,0 +1,45 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (120,236); \coordinate (A) at (232,86); \coordinate (B) at (268,385);
+\coordinate (C) at (568,48); \coordinate (D) at (381,273); \coordinate (E) at (792,88);
+\coordinate (F) at (717,348); \coordinate (K) at (903,311);
+\draw[mid=0.55] (S)--(A);
+\draw[mid=0.53] (A)--(C);
+\draw[mid=0.55] (C)--(E);
+\draw[mid=0.55] (A)--(D);
+\draw[mid=0.55] (S)--(B);
+\draw[mid=0.55] (B)--(D);
+\draw[mid=0.55] (C)--(F);
+\draw[mid=0.55] (D)--(F);
+\draw[mid=0.55] (F)--(E);
+\draw[mid=0.55] (E)--(K);
+\draw[mid=0.55] (F)--(K);
+\draw[mid=0.25] (S) .. controls (95,130) and (105,22) .. (160,22) .. controls (200,22) and (222,60) .. (A);
+\draw[mid=0.45] (D) .. controls (390,380) and (470,455) .. (575,457) .. controls (670,459) and (712,410) .. (F);
+\foreach \p in {S,A,B,C,D,E,F,K} \node[pt] at (\p) {};
+\node at (249,68) {$A$};
+\node at (570,26) {$C$};
+\node at (805,70) {$E$};
+\node at (398,256) {$D$};
+\node at (728,373) {$F$};
+\node at (265,412) {$B$};
+\node[anchor=east] at (110,233) {Source};
+\node[anchor=west] at (904,308) {Sink};
+\node at (383,38) {63};
+\node at (698,40) {23};
+\node at (147,80) {48};
+\node at (199,182) {33};
+\node at (335,163) {18};
+\node at (175,345) {93};
+\node at (352,345) {93};
+\node at (600,195) {48};
+\node at (548,285) {78};
+\node at (779,215) {78};
+\node at (882,182) {118};
+\node at (843,352) {73};
+\node at (496,470) {8};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.6]
+\coordinate (S) at (83,50); \coordinate (A) at (218,50); \coordinate (C) at (551,50); \coordinate (F) at (753,50);
+\coordinate (Fi) at (886,50); \coordinate (B) at (285,184); \coordinate (E) at (551,184); \coordinate (D) at (418,284);
+\foreach \u/\v in {S/A,A/C,C/F,F/Fi,A/B,C/B,C/E,B/E,B/D,D/E,E/F} \draw[mid] (\u)--(\v);
+\foreach \p in {S,A,C,F,Fi,B,E,D} \node[pt] at (\p) {};
+\node[anchor=east] at (73,50) {Start}; \node[anchor=west] at (896,50) {Finish};
+\node at (151,30) {14}; \node at (218,30) {$A$}; \node at (385,30) {8}; \node at (551,30) {$C$};
+\node at (652,30) {2}; \node at (753,30) {$F$}; \node at (820,30) {14};
+\node at (233,141) {6}; \node at (400,98) {2}; \node at (532,118) {4}; \node at (680,141) {12};
+\node at (418,159) {3}; \node at (265,208) {$B$}; \node at (575,208) {$E$};
+\node at (333,256) {2}; \node at (505,256) {5}; \node at (418,305) {$D$};
+\end{tikzpicture}
+\end{document}

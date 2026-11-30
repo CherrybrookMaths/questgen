@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,v/.style={circle,draw,minimum size=0.80cm,inner sep=0pt}]
+\node[v] (A) at (51.5,210.5) {$A$};
+\node[v] (B) at (323.5,62.5) {$B$};
+\node[v] (C) at (576.5,56.5) {$C$};
+\node[v] (D) at (845.5,209.5) {$D$};
+\node[v] (E) at (578.5,370.5) {$E$};
+\node[v] (F) at (331.5,370.5) {$F$};
+\draw (A)--(B); \draw (B.east|-C.west)--(C.west); \draw (C)--(D); \draw (B)--(D); \draw (A)--(D);
+\draw (A)--(E); \draw (A)--(F); \draw (F)--(E); \draw (E)--(D);
+\node at (170,115) {6};
+\node at (465,36) {1};
+\node at (716,108) {4};
+\node at (551,151) {3};
+\node at (430,192) {2};
+\node at (366,279) {7};
+\node at (164,326) {1};
+\node at (462,401) {5};
+\node at (731,321) {9};
+\end{tikzpicture}
+\end{document}

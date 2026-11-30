@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\u{156.67}
+  \draw[->] (33,380) -- (1008,380);
+  \foreach \k in {0,...,6} {
+    \draw ({33+\k*\u},374) -- ({33+\k*\u},386);
+    \node[font=\large] at ({33+\k*\u},415) {$\k$};
+  }
+  \begin{scope}[line width=0.9pt]
+    \draw[fill=black!12] ({33+1*\u},20) rectangle ({33+3*\u},172);
+    \draw ({33+2.5*\u},20) -- ({33+2.5*\u},172);
+    \draw (33,97) -- ({33+1*\u},97);
+    \draw ({33+3*\u},97) -- ({33+6*\u},97);
+    \draw (33,60) -- (33,135);
+    \draw ({33+6*\u},60) -- ({33+6*\u},135);
+    \draw[fill=black!22] ({33+1*\u},210) rectangle ({33+3*\u},360);
+    \draw ({33+2*\u},210) -- ({33+2*\u},360);
+    \draw (33,285) -- ({33+1*\u},285);
+    \draw ({33+3*\u},285) -- ({33+4*\u},285);
+    \draw (33,248) -- (33,323);
+    \draw ({33+4*\u},248) -- ({33+4*\u},323);
+  \end{scope}
+  \node at (1052,103) {Girls};
+  \node at (1050,302) {Boys};
+\end{tikzpicture}
+\end{document}

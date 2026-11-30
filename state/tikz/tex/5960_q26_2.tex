@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % X(x)=62+103.3x, Y(A)=652-11.34A
+  \foreach \i in {1,...,22} \draw[black!15, line width=0.4pt] ({62+51.65*\i},652)--({62+51.65*\i},62);
+  \foreach \i in {1,...,26} \draw[black!15, line width=0.4pt] (62,{652-22.68*\i})--(1198,{652-22.68*\i});
+  \foreach \i in {2,4,...,22} \draw[black!35, line width=0.4pt] ({62+51.65*\i},652)--({62+51.65*\i},62);
+  \foreach \i in {5,10,...,25} \draw[black!35, line width=0.4pt] (62,{652-22.68*\i})--(1198,{652-22.68*\i});
+  \draw[->] (62,652)--(1222,652); \draw[->] (62,652)--(62,40);
+  \foreach \i in {1,...,44} \draw ({62+25.825*\i},652)--({62+25.825*\i},658);
+  \foreach \i in {1,...,26} \draw (62,{652-11.34*2*\i})--(54,{652-11.34*2*\i});
+  \foreach \i in {2,4,...,10} \node[font=\small] at ({62+103.3*\i},683) {\i};
+  \foreach \a in {10,20,...,50} \node[font=\small, anchor=east] at (50,{652-11.34*\a}) {\a};
+  \node[anchor=west, font=\small] at (1226,652) {$x$};
+  \node[font=\small] at (62,20) {$A$};
+  \draw[line width=0.9pt, ->] plot[domain=0:10, samples=90, smooth] ({62+103.3*\x},{652-11.34*(20*\x-2*\x*\x)});
+  \draw[fill=black!12] (754,43) rectangle (949,110);
+  \node[font=\small] at (851,77) {$A=20x-2x^2$};
+\end{tikzpicture}
+\end{document}

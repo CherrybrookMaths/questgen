@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (Z) at (0,0); \coordinate (X) at (3.5,3.5); \coordinate (Y) at (9.5,3.5);
+\draw[->] (Z)--(0,5.0) node[above]{$N$};
+\draw[->] (X)--(3.5,5.6) node[above]{$N$};
+\draw (Z)--node[pos=0.58,sloped,above]{3.1 km}(X)--node[midway,above]{3.3 km}(Y);
+\draw (Z)--node[midway,sloped,below]{5.9 km}(Y);
+\node[anchor=east] at (3.3,3.7) {$X$};
+\node[right] at (Y) {$Y$};
+\node[anchor=north east] at (-0.05,-0.05) {$Z$};
+\draw (0,0.9) arc[start angle=90,end angle=45,radius=0.9];
+\node at (67.5:1.45) {$45^\circ$};
+\draw (45:2.3) arc[start angle=45,end angle=20.22,radius=2.3];
+\node at (32.6:2.9) {$23.3^\circ$};
+\draw (0,4.0) arc[start angle=90,end angle=20.22,radius=4.0];
+\node at (74:4.4) {$068^\circ$};
+\draw ($(X)+(-135:0.6)$) arc[start angle=-135,end angle=0,radius=0.6];
+\node at ($(X)+(-60:1.0)$) {$135^\circ$};
+\node[align=center] at (11.3,1.6) {NOT TO\\[-3pt]SCALE};
+\end{tikzpicture}
+\end{document}

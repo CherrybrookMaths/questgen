@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large]
+  \coordinate (A) at (65,285); \coordinate (B) at (355,50); \coordinate (C) at (435,228);
+  \coordinate (D) at (525,180); \coordinate (E) at (660,45); \coordinate (F) at (1085,180);
+  \coordinate (G) at (845,237); \coordinate (H) at (700,372); \coordinate (I) at (543,473);
+  \coordinate (J) at (178,545);
+  \path[shade dots, stipple color=black!55] (A)--(B)--(C)--(I)--(J)--cycle;
+  \path[shade dots, stipple color=black!55] (C)--(D)--(H)--(I)--cycle;
+  \path[shade dots, stipple color=black!55] (D)--(E)--(G)--(H)--cycle;
+  \draw (A)--(B)--(C)--(D)--(E)--(G)--(F);
+  \draw (D)--(H)--(G); \draw (C)--(I)--(H); \draw (A)--(J)--(I);
+  \node at (352,24) {$B$}; \node at (657,19) {$E$}; \node at (514,158) {$D$};
+  \node at (409,246) {$C$}; \node at (40,286) {$A$}; \node at (1106,182) {$F$};
+  \node at (860,266) {$G$}; \node at (712,400) {$H$}; \node at (545,500) {$I$};
+  \node at (180,575) {$J$};
+  \node at (190,148) {21}; \node at (418,128) {15}; \node at (470,184) {8};
+  \node at (576,96) {14}; \node at (777,122) {18}; \node at (995,232) {16};
+  \node at (578,298) {\halo{16}}; \node at (457,352) {\halo{16}}; \node at (792,325) {14};
+  \node at (637,450) {12}; \node at (372,543) {22}; \node at (93,425) {16};
+\end{tikzpicture}
+\end{document}

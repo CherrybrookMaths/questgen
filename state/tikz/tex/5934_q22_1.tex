@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\def\X#1{121+7.08*#1}\def\Y#1{736-0.708*#1}
+\foreach \n in {5,10,...,100} \draw[black!35, line width=0.4pt, dash pattern=on 0.6pt off 1.4pt] ({\X{\n}},28) -- ({\X{\n}},736);
+\foreach \v in {50,100,...,1000} \draw[black!35, line width=0.4pt, dash pattern=on 0.6pt off 1.4pt] (121,{\Y{\v}}) -- (829,{\Y{\v}});
+\draw (121,28) -- (121,736) -- (829,736);
+\foreach \n in {0,10,...,100} {\draw ({\X{\n}},736) -- ({\X{\n}},743); \node[anchor=north] at ({\X{\n}},747) {\n};}
+\foreach \v in {0,100,...,1000} {\draw (114,{\Y{\v}}) -- (121,{\Y{\v}}); \node[anchor=east] at (110,{\Y{\v}}) {\v};}
+\draw[line width=0.9pt] ({\X{0}},{\Y{0}}) -- ({\X{100}},{\Y{1000}});
+\draw[line width=0.9pt] ({\X{0}},{\Y{300}}) -- ({\X{100}},{\Y{800}});
+\node[anchor=west] at (838,28) {Revenue};
+\node[anchor=west] at (838,170) {Cost};
+\node[rotate=90] at (35,382) {Cost / Revenue (\$)};
+\node at (476,800) {Number of masks ($n$)};
+\end{tikzpicture}
+\end{document}

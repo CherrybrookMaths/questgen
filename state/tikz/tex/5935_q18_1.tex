@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (287,45); \coordinate (D) at (287,187); \coordinate (F) at (224,294);
+  \coordinate (E) at (347,294); \coordinate (C) at (101,364); \coordinate (B) at (470,364);
+  \draw (A)--(C)--(B)--cycle; \draw (A)--(D)--(F)--(E)--(D); \draw (F)--(C); \draw (E)--(B);
+  \foreach \p in {A,B,C,D,E,F} \fill (\p) circle (5);
+  \node[font=\small] at (287,22) {$A$};
+  \node[font=\small] at (310,167) {$D$};
+  \node[font=\small] at (201,273) {$F$};
+  \node[font=\small] at (370,273) {$E$};
+  \node[font=\small] at (79,367) {$C$};
+  \node[font=\small] at (492,367) {$B$};
+\end{tikzpicture}
+\end{document}

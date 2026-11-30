@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.186cm,y=1.0795cm]
+\foreach \i in {-5,-4.5,...,5.1} {
+  \draw[black!30] (\i,-5) -- (\i,5);
+  \draw[black!30] (-5,\i) -- (5,\i);
+}
+\draw[<->] (-5.34,0) -- (5.33,0);
+\draw[<->] (0,-5.36) -- (0,5.46);
+\foreach \i in {-4.5,-4,...,4.6} {
+  \ifdim \i pt=0pt \else
+  \draw (\i,-0.094) -- (\i,0.094);
+  \draw (-0.085,\i) -- (0.085,\i);
+  \fi
+}
+\foreach \i in {-4,-2,2,4} {
+  \node[anchor=north] at (\i,-0.26) {$\i$};
+  \node[anchor=east] at (-0.2,\i) {$\i$};
+}
+\node[anchor=west] at (5.38,0) {$x$};
+\node at (0,5.72) {$y$};
+\draw[<->, line width=0.9pt] (-5.31,-4.31) -- (4.43,5.43);
+\end{tikzpicture}
+\end{document}

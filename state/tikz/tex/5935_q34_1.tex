@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (37,261); \coordinate (B) at (195,55); \coordinate (C) at (195,465);
+\coordinate (D) at (352,261); \coordinate (E) at (667,261); \coordinate (F) at (824,55);
+\coordinate (G) at (824,261); \coordinate (H) at (824,465); \coordinate (I) at (982,261);
+\draw (A)--(B)--(D)--(C)--(A) (A)--(D)--(E)--(F)--(I)--(H)--(E)--(G)--(I) (F)--(H);
+\foreach \p in {A,B,C,D,E,F,G,H,I} \fill (\p) circle (5.5);
+\node at (195,33) {$B$}; \node at (15,261) {$A$}; \node at (195,489) {$C$};
+\node at (376,284) {$D$}; \node at (645,284) {$E$}; \node at (824,33) {$F$};
+\node at (847,284) {$G$}; \node at (824,489) {$H$}; \node at (1002,261) {$I$};
+\node at (97,140) {6}; \node at (298,140) {12}; \node at (196,284) {19};
+\node at (97,385) {7}; \node at (298,385) {10}; \node at (510,284) {12};
+\node at (720,140) {10}; \node at (843,160) {4}; \node at (928,140) {10};
+\node at (745,284) {5}; \node at (903,284) {15}; \node at (720,385) {12};
+\node at (843,365) {6}; \node at (922,385) {4};
+\end{tikzpicture}
+\end{document}

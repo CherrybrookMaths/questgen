@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % grid: every 20 votes (5%)
+  \foreach \v in {20,40,...,400} \draw[black!45,line width=0.4pt,dash pattern=on 3pt off 2pt] (128,{636-1.4175*\v}) -- (978,{636-1.4175*\v});
+  % bars
+  \foreach \c/\v in {236/374,342/226,449/200,555/85,661/62,768/32} {
+    \draw[fill=black!15,line width=0.4pt] (\c-42.5,636) rectangle (\c+42.5,{636-1.4175*\v});
+    \node[font=\scriptsize] at (\c,{636-1.4175*\v+17}) {\v};
+    \draw (\c,636) -- (\c,642);
+  }
+  \draw[fill=black!15,line width=0.4pt] (874-42.5,636) rectangle (874+42.5,{636-1.4175*21});
+  \node[font=\scriptsize] at (874,621) {21};
+  \draw (874,636) -- (874,642);
+  \foreach \c/\t in {236/Pizza,342/Hamburgers,449/Fried Chicken,555/Sushi,661/Thai,768/Fish \& Chips,874/Salad}
+    \node[font=\footnotesize,rotate=90,anchor=east] at (\c,650) {\t};
+  % axes
+  \draw (128,636) -- (978,636);
+  \draw (128,636) -- (128,69);
+  \draw (978,636) -- (978,69);
+  \foreach \v in {0,50,...,400} {\draw (128,{636-1.4175*\v}) -- (122,{636-1.4175*\v});
+    \node[font=\footnotesize,anchor=east] at (118,{636-1.4175*\v}) {\v};}
+  \foreach \p in {0,10,...,100} {\draw (978,{636-5.67*\p}) -- (984,{636-5.67*\p});
+    \node[font=\footnotesize,anchor=west] at (988,{636-5.67*\p}) {\p\%};}
+  % cumulative line
+  \draw[line width=0.9pt] (236,{636-5.67*37.4}) -- (342,{636-5.67*60}) -- (449,{636-5.67*80}) -- (555,{636-5.67*88.5})
+     -- (661,{636-5.67*94.7}) -- (768,{636-5.67*97.9}) -- (874,{636-5.67*100});
+  \foreach \c/\p in {236/37.4,342/60,449/80,555/88.5,661/94.7,768/97.9,874/100} \fill (\c,{636-5.67*\p}) circle (4.5);
+  \node[font=\footnotesize\bfseries] at (553,24) {Favourite Take Away Food};
+  \node[font=\footnotesize,rotate=90] at (40,352) {Number of votes};
+  \node[font=\footnotesize,rotate=90] at (1085,352) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

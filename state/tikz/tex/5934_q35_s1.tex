@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{1.5cm}
+\treewidth{1}{Pass}\treewidth{1}{Fail}\treewidth{2}{Pass}\treewidth{2}{Fail}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0}
+  \treenode{p}{1}{1.0}{Pass}
+  \treenode{f}{1}{-1.0}{Fail}
+  \treenode{pp}{2}{1.5}{Pass}
+  \treenode{pf}{2}{0.5}{Fail}
+  \treenode{fp}{2}{-0.5}{Pass}
+  \treenode{ff}{2}{-1.5}{Fail}
+  \treebranch{r}{p}{$0.9$}
+  \treebranch{r}{f}{$0.1$}
+  \treebranch{p}{pp}{$0.85$}
+  \treebranch{p}{pf}{$0.15$}
+  \treebranch{f}{fp}{$0.85$}
+  \treebranch{f}{ff}{$0.15$}
+  \treeresult{1.5}{\makebox[2.4cm][l]{Pass, Pass}$0.9\times 0.85=0.765$}
+  \treeresult{0.5}{\makebox[2.4cm][l]{Pass, Fail}$0.9\times 0.15=0.135$}
+  \treeresult{-0.5}{\makebox[2.4cm][l]{Fail, Pass}$0.1\times 0.85=0.085$}
+  \treeresult{-1.5}{\makebox[2.4cm][l]{Fail, Fail}$0.1\times 0.15=0.015$}
+\end{tikzpicture}
+\end{document}

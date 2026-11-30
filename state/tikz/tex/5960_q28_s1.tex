@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.19275cm,y=0.73533cm]
+\foreach \u in {0,0.5,...,12} \draw[black!22,line width=0.4pt] (\u,0)--(\u,10);
+\foreach \v in {0.5,1,...,10} \draw[black!22,line width=0.4pt] (0,\v)--(12,\v);
+\foreach \u in {0,2,...,12} \draw[black!45,line width=0.4pt] (\u,0)--(\u,10);
+\foreach \v in {2,4,...,10} \draw[black!45,line width=0.4pt] (0,\v)--(12,\v);
+\draw[->] (-0.532,0)--(12.24,0);
+\draw[->] (-0.532,0)--(-0.532,10.45);
+\draw (-0.30,-0.13)--(-0.24,0.13);
+\draw (-0.20,-0.13)--(-0.14,0.13);
+\foreach \u in {0.5,1,...,12} \draw (\u,-0.08)--(\u,0.08);
+\foreach \v in {0.5,1,...,10} \draw (-0.582,\v)--(-0.482,\v);
+\foreach \u/\t in {0/60,2/62,4/64,6/66,8/68,10/70,12/72} \node[font=\small] at (\u,-0.59) {$\t$};
+\foreach \v in {2,4,6,8,10} \node[font=\small,anchor=east] at (-0.66,\v) {$\v$};
+\node[font=\footnotesize] at (-0.532,10.95) {Weight};
+\node[font=\footnotesize,anchor=west] at (12.27,0) {Tail Length};
+\foreach \p/\q in {61/2.5,62/3,62.8/4,64/4.5,65.5/5.5,67/6,68/8,68.7/8.3,70/8.8,70.5/9}
+  \fill (\p-60,\q) circle[radius=0.085cm];
+\draw[line width=0.9pt] (-0.1,1.78)--(11.4,9.83);
+\draw[aux] (-0.532,5)--(4.5,5)--(4.5,0);
+\node[font=\small,anchor=east] at (-0.66,5) {$5$};
+\node[font=\small] at (4.5,-1.12) {$64.5$};
+\end{tikzpicture}
+\end{document}

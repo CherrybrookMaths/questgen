@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\coordinate (C) at (0,0);
+\coordinate (M) at (4.316,4.168);
+\coordinate (B) at (12.202,-0.570);
+\draw[->] (C)--++(0,3.6) node[above]{$N$};
+\draw[->] (M)--++(0,3.6) node[above]{$N$};
+\draw (C)--node[pos=0.27,sloped,below]{6 km}(M)--node[midway,sloped,above]{9.2 km}(B);
+\draw[aux] (C)--(B);
+\node[left] at (C) {$C$};
+\node[anchor=east] at ($(M)+(150:0.25cm)$) {$M$};
+\node[right] at (B) {$B$};
+\draw ($(C)+(90:1.0cm)$) arc[start angle=90,end angle=44,radius=1.0cm];
+\node at ($(C)+(67:1.45cm)$) {$46^\circ$};
+\draw ($(M)+(90:0.7cm)$) arc[start angle=90,end angle=-31,radius=0.7cm];
+\node at ($(M)+(30:1.1cm)$) {$121^\circ$};
+\draw ($(M)+(90:1.7cm)$) arc[start angle=90,end angle=-136,radius=1.7cm];
+\node at ($(M)+(52:2.2cm)$) {$226^\circ$};
+\draw ($(M)+(-31:0.5cm)$) arc[start angle=-31,end angle=-136,radius=0.5cm];
+\node at ($(M)+(-83.5:1.0cm)$) {$105^\circ$};
+\end{tikzpicture}
+\end{document}

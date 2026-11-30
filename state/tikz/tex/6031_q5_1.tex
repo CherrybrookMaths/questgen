@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (D) at (208,84); \coordinate (P) at (626,70); \coordinate (G) at (818,46);
+\coordinate (E) at (47,186); \coordinate (M) at (232,170); \coordinate (T) at (576,196); \coordinate (A) at (816,210);
+\draw (D) -- (P); \draw (D) -- (M); \draw (D) -- (T); \draw (E) -- (M); \draw (P) -- (T);
+\draw (E) .. controls (75,120) and (140,84) .. (D);
+\draw (P) .. controls (700,40) and (770,40) .. (G);
+\draw (P) .. controls (760,80) and (830,150) .. (A);
+\draw (G) .. controls (850,100) and (845,170) .. (A);
+\draw (E) .. controls (20,255) and (650,295) .. (A);
+\foreach \p in {D,P,G,E,M,T,A} \node[pt] at (\p) {};
+\node[font=\large] at (178,58) {$D$}; \node[font=\large] at (606,42) {$P$};
+\node[font=\large] at (842,36) {$G$}; \node[font=\large] at (16,190) {$E$};
+\node[font=\large] at (260,175) {$M$}; \node[font=\large] at (601,202) {$T$};
+\node[font=\large] at (845,218) {$A$};
+\end{tikzpicture}
+\end{document}

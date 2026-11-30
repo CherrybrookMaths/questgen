@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (100,32) rectangle (1152,588);
+  \foreach \z in {-2,...,4} {\draw ({486+139.3*\z},588) -- ({486+139.3*\z},600);
+    \node[anchor=north, font=\small, inner sep=1pt] at ({486+139.3*\z},606) {$\z$};}
+  \foreach \d/\t in {0/0.0,1/0.1,2/0.2,3/0.3,4/0.4} {\draw (100,{565-129.25*\d}) -- (88,{565-129.25*\d});
+    \node[rotate=90, anchor=south, font=\small, inner sep=1pt] at (82,{565-129.25*\d}) {\t};}
+  \draw[dash pattern=on 0.8pt off 1.8pt] ({486-139.3*1.96},32) -- ({486-139.3*1.96},588);
+  \draw[dash pattern=on 0.8pt off 1.8pt] ({486+139.3*1.96},32) -- ({486+139.3*1.96},588);
+  \draw[line width=0.9pt, smooth, samples=90, domain=-2.5:4.5] plot ({486+139.3*\x},{565-1292.5*0.39894*exp(-(\x*\x)/2)});
+  \draw[aux, smooth, samples=90, domain=-2.5:4.5] plot ({486+139.3*\x},{565-1292.5*0.39894*exp(-((\x-1.96)*(\x-1.96))/2)});
+  \node[font=\small] at (627,662) {$z$};
+  \node[rotate=90, font=\small] at (32,311) {Density};
+\end{tikzpicture}
+\end{document}

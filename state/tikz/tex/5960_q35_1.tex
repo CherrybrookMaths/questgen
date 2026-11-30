@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (168,67.1); \coordinate (B) at (415,67.1);
+\coordinate (C) at (538.5,281); \coordinate (D) at (415,494.9);
+\coordinate (E) at (168,494.9); \coordinate (F) at (44.5,281);
+\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw[aux] (A)--(E); \draw[aux] (B)--(D);
+\foreach \p/\q in {A/B,B/C,C/D,D/E,E/F,F/A}{
+  \coordinate (M) at ($(\p)!0.5!(\q)$);
+  \draw ($(M)!0.14cm!90:(\q)$)--($(M)!0.14cm!-90:(\q)$);}
+\node at (157,50) {$A$}; \node at (405,50) {$B$};
+\node at (554,302) {$C$}; \node at (427,514) {$D$};
+\node at (160,514) {$E$}; \node at (26,282) {$F$};
+\node at (291.5,22) {7.5\,cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{nd/.style={circle,draw,minimum size=0.88cm,inner sep=0pt}}
+\node[draw,fill=black!15,minimum width=1.07cm,minimum height=0.52cm,inner sep=1pt] (S) at (54,155) {Start};
+\node[nd] (A) at (201,155) {$A$};
+\node[nd] (B) at (435,86) {$B$};
+\node[nd] (C) at (437,234) {$C$};
+\node[nd] (D) at (708,86) {$D$};
+\node[nd] (E) at (916,167) {$E$};
+\node[draw,fill=black!15,minimum width=1.37cm,minimum height=0.51cm,inner sep=1pt] (F) at (1076,167) {Finish};
+\node[draw,fill=black!10,minimum width=0.8cm,minimum height=0.71cm,inner sep=0pt] at (562,45) {$\boldsymbol{X}$};
+\draw[->] (S) -- (A);
+\draw[->] (A) -- (B);
+\draw[->] (A) -- (C);
+\draw[->] (B) -- (D);
+\draw[->,aux] (C) -- (D);
+\draw[->] (D) -- (E);
+\draw[->] (E) -- (F);
+\node at (130,133) {\textit{1}};
+\node at (310,90) {\textit{2}};
+\node at (300,226) {\textit{7}};
+\node at (822,97) {\textit{2}};
+\end{tikzpicture}
+\end{document}

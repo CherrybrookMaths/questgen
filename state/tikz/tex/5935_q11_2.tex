@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (77,253) -- (77,32);
+  \draw[->] (77,253) -- (314,253);
+  \node[font=\small] at (32,18) {Value};
+  \node[font=\small] at (316,276) {Time};
+  \draw[line width=0.9pt,smooth] plot[domain=0:1,samples=90,variable=\u] ({77+195*\u},{45+195*(0.2*\u+0.8*(1-sqrt(1-0.999*\u*\u)))});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (U) at (75,-388); \coordinate (V) at (454,-138); \coordinate (W) at (702,-585);
+  \draw[aux,->] (U) -- (75,-198);
+  \draw[aux,->] (V) -- (454,-8);
+  \draw[aux] (U) ++(90:145) arc[start angle=90, end angle=33.4, radius=145];
+  \draw[aux] (V) ++(90:115) arc[start angle=90, end angle=-61, radius=115];
+  \draw (U) -- node[midway, sloped, above, inner sep=2pt] {70 km} (V);
+  \draw (V) -- node[pos=0.47, sloped, above, inner sep=2pt] {82 km} (W);
+  \fill (U) circle (2.2); \fill (V) circle (2.2); \fill (W) circle (2.2);
+  \node at (60,-298) {N};
+  \node at (128,-292) {$55^\circ$};
+  \node at (432,-78) {N};
+  \node at (512,-122) {$150^\circ$};
+  \node[font=\Large] at (440,-188) {$V$};
+  \node[font=\Large] at (28,-412) {$U$};
+  \node[font=\Large] at (752,-572) {$W$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+\draw (197,232) circle (160);
+% back halves (grey)
+\draw[black!35, domain=180:360, samples=90, smooth] plot ({197+160*cos(\x)},{232+38*sin(\x)});
+\draw[black!35, domain=180:360, samples=90, smooth] plot ({197+134*cos(\x)},{153+18*sin(\x)});
+% front halves
+\draw[domain=0:180, samples=90, smooth] plot ({197+160*cos(\x)},{232+38*sin(\x)});
+\draw[domain=0:180, samples=90, smooth] plot ({197+134*cos(\x)},{153+18*sin(\x)});
+% meridian
+\draw (168,232) ellipse (86 and 158);
+% grey radii
+\draw[black!35] (85,265)--(197,232)--(250,268);
+\draw[black!35] (197,232)--(248,168);
+\fill (197,232) circle (4.3);
+\fill (90.2,163.9) circle (4.3);
+\draw (258,314)--(345,390);
+\node[align=center] at (197,30) {North\\Pole};
+\node[align=center] at (192,432) {South\\Pole};
+\node[anchor=west] at (328,143) {$53^\circ$N};
+\node[anchor=west] at (356,234) {Equator ($0^\circ$)};
+\node at (72,183) {$X$};
+\node at (183,254) {$65^\circ$};
+\node[anchor=west] at (354,410) {$46^\circ$E};
+\end{tikzpicture}
+\end{document}

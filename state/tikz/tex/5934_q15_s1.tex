@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\coordinate (H) at (95,278); \coordinate (A) at (225,192); \coordinate (B) at (300,97);
+\coordinate (C) at (440,210); \coordinate (S) at (700,166); \coordinate (D) at (613,277); \coordinate (E) at (190,330);
+\draw (H) .. controls (84,242) and (84,210) .. (117,205) .. controls (160,200) and (200,197) .. (A);
+\draw (A) .. controls (228,135) and (260,97) .. (B);
+\draw (B) .. controls (420,76) and (520,78) .. (S);
+\draw (E) .. controls (262,335) and (316,340) .. (318,295) .. controls (322,240) and (380,215) .. (C);
+\draw (H) .. controls (120,305) and (150,325) .. (E);
+\draw (E) .. controls (255,378) and (560,378) .. (D);
+\draw (A) -- (C) (B) -- (C) (C) -- (S) (C) -- (D) (D) -- (S) (A) -- (E);
+\foreach \p in {H,A,B,C,S,D,E} \fill (\p) circle (6);
+\node[anchor=east] at (87,278) {Home};
+\node[anchor=west] at (708,166) {School};
+\node at (233,106) {2}; \node at (528,79) {8}; \node at (390,131) {2}; \node at (147,176) {6};
+\node at (318,177) {3}; \node at (552,167) {7}; \node at (231,262) {2}; \node at (337,279) {8};
+\node at (509,265) {4}; \node at (676,242) {2}; \node at (129,331) {3}; \node at (424,374) {13};
+\foreach \x/\y/\v in {302/49/7, 187/143/5, 701/117/14, 441/258/8, 651/315/12, 166/386/3}{
+  \draw (\x-24,\y-23) rectangle (\x+24,\y+23); \node at (\x,\y) {\v};}
+\end{tikzpicture}
+\end{document}

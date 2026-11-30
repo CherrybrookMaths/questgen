@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\sx{3.4551}\def\sy{0.679}
+\foreach \n in {12,24,...,312} \draw[black!30] (247+\n*\sx,658) -- (247+\n*\sx,47);
+\foreach \b in {100,200,...,900} \draw[black!30] (247,{658-\b*\sy}) -- (1325,{658-\b*\sy});
+\draw (247,47) -- (247,658) -- (1325,658);
+\foreach \n in {0,12,...,312} {\draw (247+\n*\sx,658) -- (247+\n*\sx,666);
+  \node[font=\fontsize{10.3}{12}\selectfont,rotate=90,anchor=east] at (247+\n*\sx,670) {\n};}
+\foreach \b/\l in {0/0.00,1/100{,}000.00,2/200{,}000.00,3/300{,}000.00,4/400{,}000.00,5/500{,}000.00,6/600{,}000.00,7/700{,}000.00,8/800{,}000.00,9/900{,}000.00}
+  {\draw (240,{658-\b*100*\sy}) -- (247,{658-\b*100*\sy});
+   \node[font=\fontsize{10.3}{12}\selectfont,anchor=east] at (234,{658-\b*100*\sy}) {\$\l};}
+\node[rotate=90] at (38,352) {Balance of the loan};
+% balances in $000: Corrie P=840, R=4.95, r=0.004233 ; Kian P=700, R=4.635, r=0.003525
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0:300,variable=\n]
+  ({247+\n*\sx},{658-\sy*max(0,1169.39-329.39*(1.004233)^\n)});
+\draw[line width=0.9pt,densely dotted] plot[smooth,samples=90,domain=0:216,variable=\n]
+  ({247+\n*\sx},{658-\sy*max(0,1314.89-614.89*(1.003525)^\n)});
+\end{tikzpicture}
+\end{document}

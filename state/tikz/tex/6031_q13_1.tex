@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \a/\b/\h in {90/312/80, 312/533/52, 533/757/40, 757/978/16, 978/1200/12}
+    \fill[black!8] (\a,647) rectangle (\b,{647-5.6*\h});
+  \foreach \v in {2,4,...,98} \draw[black!35,line width=0.4pt] (90,{647-5.6*\v}) -- (1200,{647-5.6*\v});
+  \foreach \v in {10,20,...,100} \draw[black!50,line width=0.4pt] (90,{647-5.6*\v}) -- (1200,{647-5.6*\v});
+  \foreach \c in {202,424,646,868,1090} \draw[black!50,line width=0.4pt] (\c,87) -- (\c,647);
+  \foreach \a/\b/\h in {90/312/80, 312/533/52, 533/757/40, 757/978/16, 978/1200/12}
+    \draw (\a,647) rectangle (\b,{647-5.6*\h});
+  \draw (90,87) -- (90,647) -- (1200,647) -- (1200,87);
+  \foreach \v in {0,10,...,100} {
+    \draw (83,{647-5.6*\v}) -- (90,{647-5.6*\v});
+    \draw (1200,{647-5.6*\v}) -- (1207,{647-5.6*\v});
+    \node[anchor=east,font=\footnotesize] at (78,{647-5.6*\v}) {$\v$};
+    \node[anchor=west,font=\footnotesize] at (1212,{647-5.6*\v}) {$\v\%$};
+  }
+  \foreach \c in {90,312,533,757,978,1200} \draw (\c,647) -- (\c,654);
+  \foreach \c/\t in {202/Wrong Colour, 424/Wrong Size, 646/Changed mind, 868/Damaged, 1090/Wrong Product}
+    \node[font=\footnotesize] at (\c,682) {\t};
+  \draw (202,{647-5.6*40}) -- (424,{647-5.6*66}) -- (646,{647-5.6*86}) -- (868,{647-5.6*94}) -- (1090,{647-5.6*100});
+  \foreach \c/\p in {202/40,424/66,646/86,868/94,1090/100} \fill (\c,{647-5.6*\p}) circle (6.5);
+  \node[font=\large] at (645,38) {Reason for Product Return};
+\end{tikzpicture}
+\end{document}
