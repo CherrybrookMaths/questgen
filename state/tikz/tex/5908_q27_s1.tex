@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (118,157); \coordinate (B) at (688,157); \coordinate (S) at (285,388);
+\draw (25,157)--(780,157);
+\draw[->] (118,248)--(118,88); \draw[->] (688,248)--(688,88);
+\draw[->] (285,480)--(285,296); \draw (190,388)--(378,388);
+\draw (A)--(S)--(B);
+% bearing at A: 150 deg (N clockwise to AS)
+\draw[->] ([shift={(-90:28)}]A) arc[start angle=-90,end angle=54.1,radius=28];
+\node at (178,100) {$150^\circ$};
+% 30 deg at A between south and AS
+\draw ([shift={(54.1:52)}]A) arc[start angle=54.1,end angle=90,radius=52];
+\node at (150,246) {$30^\circ$};
+% bearing at B: 240 deg
+\draw[->] ([shift={(-90:24)}]B) arc[start angle=-90,end angle=150.2,radius=24];
+\node at (748,192) {$240^\circ$};
+% 60 at B between south and BS
+\draw ([shift={(90:48)}]B) arc[start angle=90,end angle=150.2,radius=48];
+\node at (652,226) {$60^\circ$};
+% angles at S
+\draw ([shift={(-125.9:45)}]S) arc[start angle=-125.9,end angle=-90,radius=45];
+\node at (249,289) {$30^\circ$};
+\draw ([shift={(-90:32)}]S) arc[start angle=-90,end angle=-29.8,radius=32];
+\node at (318,338) {$60^\circ$};
+\draw ([shift={(-180:32)}]S) arc[start angle=-180,end angle=-125.9,radius=32];
+\node at (230,360) {$60^\circ$};
+\foreach \p in {A,B,S} \node[circle,fill,inner sep=2.2pt] at (\p) {};
+\node at (118,64) {$\mathbf{N}$}; \node at (688,64) {$\mathbf{N}$}; \node at (285,272) {$\mathbf{N}$};
+\node at (97,186) {$A$};
+\node at (665,136) {$B$};
+\node at (302,416) {$S$};
+\node at (140,302) {10 km};
+\node at (545,312) {7 km};
+\node[align=center] at (967,225) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

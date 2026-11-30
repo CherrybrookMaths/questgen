@@ -4,14 +4,14 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \def\X#1{(140+68.5*(#1))}\def\Y#1{(592-17.09*(#1))}
 \foreach \j in {2,6,...,30} \draw[black!30,line width=0.4pt] (140,{\Y{\j}})--(825,{\Y{\j}});
-\foreach \j in {4,8,...,28} \draw[black!60,line width=0.6pt] (140,{\Y{\j}})--(825,{\Y{\j}});
-\foreach \i in {1,...,9} \draw[black!60,line width=0.6pt] ({\X{\i}},45)--({\X{\i}},592);
+\foreach \j in {4,8,...,28} \draw[black!55,line width=0.6pt] (140,{\Y{\j}})--(825,{\Y{\j}});
+\foreach \i in {1,...,9} \draw[black!55,line width=0.6pt] ({\X{\i}},45)--({\X{\i}},592);
 \draw (140,45) rectangle (825,592);
 \draw[aux] ({\X{0}},{\Y{2}})--({\X{9.4}},{\Y{32.08}});
 \foreach \h/\l in {2/9.2,3/12.9,5/17,6/20,9/31.5} \node[pt,inner sep=1.4pt] at ({\X{\h}},{\Y{\l}}) {};
-\foreach \i in {0,...,10} \node[font=\large,anchor=north] at ({\X{\i}},598) {\i};
-\foreach \j in {0,4,...,32} \node[font=\large,anchor=east] at (130,{\Y{\j}}) {\j};
-\node[font=\Large,rotate=90] at (42,318) {Litres of Sunscreen Bought ($L$)};
-\node[font=\Large] at (482,663) {Number of Hours of the Sun ($h$)};
+\foreach \i in {0,...,10} \node[anchor=north,inner sep=1pt] at ({\X{\i}},600) {\i};
+\foreach \j in {0,4,...,32} \node[anchor=east,inner sep=1pt] at (130,{\Y{\j}}) {\j};
+\node[font=\large,rotate=90] at (62,318) {Litres of Sunscreen Bought ($L$)};
+\node[font=\large] at (468,665) {Number of Hours of the Sun ($h$)};
 \end{tikzpicture}
 \end{document}

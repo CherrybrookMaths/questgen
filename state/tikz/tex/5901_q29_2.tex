@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.27cm,y=1.27cm]
+  \fill[shade dots] (0.85,0.35) -- plot[domain=0.85:6.63,samples=90,smooth] (\x,{0.42+3.18*exp(-((\x-4.77)^2)/2)}) -- (6.63,0.35) -- cycle;
+  \draw[<->] (0.40,0.35) -- (9.12,0.35);
+  \draw[line width=0.9pt] plot[domain=0.85:8.65,samples=90,smooth] (\x,{0.42+3.18*exp(-((\x-4.77)^2)/2)});
+  \draw (6.63,0.35) -- (6.63,{0.42+3.18*exp(-((6.63-4.77)^2)/2)});
+  \node[anchor=north] at (6.63,0.30) {$z$};
+\end{tikzpicture}
+\end{document}

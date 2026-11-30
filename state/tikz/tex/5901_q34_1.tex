@@ -1,0 +1,47 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (Sy) at (648,32); \coordinate (Ho) at (265,108); \coordinate (Go) at (480,103);
+  \coordinate (Wo) at (627,224); \coordinate (Ed) at (363,298); \coordinate (Ro) at (178,336);
+  \coordinate (Or) at (446,367); \coordinate (Ba) at (726,391); \coordinate (Tr) at (570,563);
+  \coordinate (Me) at (315,662);
+  \draw (Ho) .. controls (380,40) and (560,5) .. (Sy);
+  \draw (Sy) .. controls (690,60) and (650,150) .. (Wo);
+  \draw (Go) .. controls (515,115) and (590,165) .. (Wo);
+  \draw (Go) .. controls (510,145) and (485,222) .. (Ed);
+  \draw (Wo) .. controls (680,270) and (730,330) .. (Ba);
+  \draw (Ho) .. controls (200,150) and (172,260) .. (Ro);
+  \draw (Ed) .. controls (350,335) and (420,345) .. (Or);
+  \draw (Ro) .. controls (270,350) and (360,440) .. (Or);
+  \draw (Or) .. controls (500,330) and (620,335) .. (Ba);
+  \draw (Ro) .. controls (100,430) and (110,590) .. (Me);
+  \draw (Or) .. controls (370,420) and (300,560) .. (Me);
+  \draw (Ba) .. controls (740,490) and (660,560) .. (Tr);
+  \draw (Tr) .. controls (575,660) and (420,680) .. (Me);
+  \foreach \p in {Sy,Ho,Go,Wo,Ed,Ro,Or,Ba,Tr,Me} \fill (\p) circle (6);
+  \node[anchor=west] at (662,14) {Sydney};
+  \node[anchor=east] at (252,104) {Holbrook};
+  \node[anchor=west] at (486,88) {Goulburn};
+  \node[anchor=west] at (640,224) {Wollongong};
+  \node[anchor=east] at (350,296) {Eden};
+  \node[anchor=east] at (164,336) {Rochester};
+  \node[anchor=east] at (425,368) {Orbost};
+  \node at (632,410) {Bairnsdale};
+  \node[anchor=east] at (556,566) {Traralgon};
+  \node[anchor=east] at (302,666) {Melbourne};
+  \node at (378,32) {489};
+  \node at (690,128) {92};
+  \node at (536,174) {154};
+  \node at (464,262) {348};
+  \node at (744,314) {694};
+  \node at (155,214) {300};
+  \node at (414,320) {185};
+  \node at (274,392) {569};
+  \node at (566,316) {94};
+  \node at (104,510) {196};
+  \node at (304,505) {371};
+  \node at (712,540) {114};
+  \node at (440,640) {165};
+\end{tikzpicture}
+\end{document}

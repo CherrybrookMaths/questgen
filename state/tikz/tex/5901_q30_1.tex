@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.27cm,y=-1.27cm]
+  \draw[->] (0.08,3.18) -- (8.85,3.18);
+  \draw[->] (2.37,4.35) -- (2.37,0.05);
+  \draw[line width=0.9pt] plot[domain=2.37:6.88,samples=90,smooth] (\x,{3.18-2.46*(\x-1.63)*(6.88-\x)/6.8906});
+  \draw[aux] plot[domain=1.066:2.37,samples=30,smooth] (\x,{3.18-2.46*(\x-1.63)*(6.88-\x)/6.8906});
+  \draw[aux] plot[domain=6.88:7.444,samples=20,smooth] (\x,{3.18-2.46*(\x-1.63)*(6.88-\x)/6.8906});
+  \node[pt] at (1.63,3.18) {};
+  \node[pt] at (6.88,3.18) {};
+  \node[pt] at (2.37,1.989) {};
+  \node[anchor=east] at (2.29,0.20) {$\boldsymbol{I}$};
+  \node[anchor=north] at (8.78,3.28) {$x$};
+  \node at (0.90,3.46) {$-20$};
+  \node at (7.38,3.46) {$40$};
+\end{tikzpicture}
+\end{document}

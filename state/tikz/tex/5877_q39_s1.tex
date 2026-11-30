@@ -14,7 +14,7 @@
 \draw[->] (O)--(430,290);
 \fill (O) circle[radius=1.8pt];
 \node at (430,276) {N};
-\node at (414,383) {$O$};
+\node at (405,375) {$O$};
 \node at (232,118) {$319^\circ$};
 \node at (768,240) {$069^\circ$};
 \node at (602,617) {$145^\circ$};
@@ -26,27 +26,24 @@
 \node at (335,237) {49 m};
 \node at (568,300) {55 m};
 \node at (272,462) {43 m};
-\node at (533,468) {37 m};
-% bearing arcs, clockwise from N
+\node at (570,488) {37 m};
 \def\arcp#1#2#3{plot[domain=#1:#2,samples=60,smooth] ({430+#3*cos(\x)},{375-#3*sin(\x)})}
 \draw[->] \arcp{90}{17.9}{30};
-\draw[->] \arcp{90}{-61.5}{42};
-\draw[->] \arcp{90}{-138}{54};
-\draw[->] \arcp{90}{-224.1}{66};
-\node at ({430+88*cos(55)},{375-88*sin(55)}) {$69^\circ$};
-\node at ({430+90*cos(-25)},{375-90*sin(-25)}) {$145^\circ$};
-\node at ({430+90*cos(-100)},{375-90*sin(-100)}) {$221^\circ$};
-\node at ({430+98*cos(180)},{375-98*sin(180)}) {$319^\circ$};
-% theta = 41
-\draw \arcp{90}{135.9}{44};
-\node at ({430+28*cos(113)},{375-28*sin(113)}) {$\theta$};
-\node at ({430+68*cos(116)},{375-68*sin(116)}) {$41^\circ$};
-% angles between radials
+\draw[->] \arcp{90}{-61.5}{40};
+\draw[->] \arcp{90}{-138}{50};
+\draw[->] \arcp{90}{-224.1}{60};
+\node at ({430+92*cos(55)},{375-92*sin(55)}) {$69^\circ$};
+\node at ({430+99*cos(-24)},{375-99*sin(-24)}) {$145^\circ$};
+\node at ({430+92*cos(-100)},{375-92*sin(-100)}) {$221^\circ$};
+\node at ({430+100*cos(180)},{375-100*sin(180)}) {$319^\circ$};
+\draw \arcp{90}{135.9}{60};
+\node at ({430+42*cos(113)},{375-42*sin(113)}) {$\theta$};
+\node at ({430+84*cos(114)},{375-84*sin(114)}) {$41^\circ$};
 \draw \arcp{135.9}{222}{140};
 \node at ({430+165*cos(172)},{375-165*sin(172)}) {$98^\circ$};
-\draw \arcp{17.9}{-61.5}{115};
-\node at ({430+140*cos(-5)},{375-140*sin(-5)}) {$76^\circ$};
-\draw \arcp{-61.5}{-138}{125};
-\node at ({430+148*cos(-100)},{375-148*sin(-100)}) {$76^\circ$};
+\draw \arcp{17.9}{-61.5}{140};
+\node at ({430+170*cos(-3)},{375-170*sin(-3)}) {$76^\circ$};
+\draw \arcp{-61.5}{-138}{140};
+\node at ({430+165*cos(-100)},{375-165*sin(-100)}) {$76^\circ$};
 \end{tikzpicture}
 \end{document}

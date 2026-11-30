@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (A) at (68,55); \coordinate (B) at (450,82);
+  \coordinate (C) at (215,408); \coordinate (D) at (215,228);
+  % shaded angles
+  \fill[shade] (A) -- ++(49.65:62) arc[start angle=49.65,end angle=67.39,radius=62] -- cycle;
+  \fill[shade] (A) -- ++(4.04:58) arc[start angle=4.04,end angle=49.65,radius=58] -- cycle;
+  \fill[shade] (D) -- ++(229.65:32) arc[start angle=229.65,end angle=328.15,radius=32] -- cycle;
+  \draw (A) ++(49.65:62) arc[start angle=49.65,end angle=67.39,radius=62];
+  \draw (A) ++(4.04:58) arc[start angle=4.04,end angle=49.65,radius=58];
+  \draw (D) ++(229.65:32) arc[start angle=229.65,end angle=328.15,radius=32];
+  % solid edges
+  \draw (A) -- (C) -- (B) -- cycle;
+  % dashed
+  \draw[aux] (C) -- (D) -- (A); \draw[aux] (D) -- (B);
+  % right-angle mark
+  \draw (199,232) -- (199,247) -- (215,257) -- (232,247) -- (232,228);
+  % labels
+  \node at (215,430) {$C$};
+  \node at (237,295) {$h$};
+  \node at (168,223) {$D$};
+  \node at (218,166) {$78^\circ$};
+  \node at (38,102) {$32^\circ$};
+  \node at (157,86) {$59^\circ$};
+  \node at (44,47) {$A$};
+  \node at (458,50) {$B$};
+  \node at (258,30) {$300$ m};
+\end{tikzpicture}
+\end{document}

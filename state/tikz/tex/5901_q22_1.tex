@@ -4,16 +4,16 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \node[rotate=90,font=\footnotesize] at (30,285) {Average Attendance};
 \node[font=\footnotesize] at (668,620) {Games Won};
-\begin{scope}[shift={(123,556)},xscale=43.56,yscale=-0.015028]
-  \foreach \x in {1,...,25} \draw[black!20] (\x,0)--(\x,36000);
-  \foreach \y in {2000,4000,...,36000} \draw[black!20] (0,\y)--(25,\y);
+\begin{scope}[shift={(123,556)},xscale=43.56,yscale=-15.028]
+  \foreach \x in {1,...,25} \draw[black!20] (\x,0)--(\x,36);
+  \foreach \y in {2,4,...,36} \draw[black!20] (0,\y)--(25,\y);
   \draw (0,0)--(25,0);
-  \draw (0,0)--(0,36000);
-  \foreach \x in {0,...,25} \node[font=\scriptsize,anchor=north,inner sep=0pt] at (\x,-1300) {\x};
-  \foreach \y in {0,2000,...,36000} \node[font=\scriptsize,anchor=east,inner sep=0pt] at (-0.22,\y) {\y};
-  \draw[line width=0.9pt] (2.9,13800)--(21.1,24800);
-  \foreach \p/\q in {4/15550,5/11800,7/18300,9/25500,9/19500,11/16250,12/19700,12/19100,12/18250,13/22800,13/14850,14/21250,14/14050,16/22650,16/20900,18/33700,18/18800}
-    \fill (\p,\q) circle[radius=0.14];
+  \draw (0,0)--(0,36);
+  \foreach \x in {0,...,25} \node[font=\scriptsize,anchor=north,inner sep=0pt] at (\x,-1.3) {\x};
+  \foreach \y in {0,2,...,36} \node[font=\scriptsize,anchor=east,inner sep=0pt] at (-0.22,\y) {\ifnum\y=0 0\else\y000\fi};
+  \draw[line width=0.9pt] (2.9,13.8)--(21.1,24.8);
+  \foreach \p/\q in {4/15.55,5/11.8,7/18.3,9/25.5,9/19.5,11/16.25,12/19.7,12/19.1,12/18.25,13/22.8,13/14.85,14/21.25,14/14.05,16/22.65,16/20.9,18/33.7,18/18.8}
+    \node[circle,fill,inner sep=0pt,minimum size=4.4pt] at (\p,\q) {};
 \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (118,426); \coordinate (C) at (722,426); \coordinate (B) at (722,38);
+\coordinate (D) at (722,167); \coordinate (E) at (722,297);
+\fill[shade] (A)--(B)--(D)--cycle;
+\fill[shade] (A)--(E)--(C)--cycle;
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(D); \draw (A)--(E);
+\draw (698,426)--(698,402)--(722,402);
+\node at (748,35) {$B$};
+\node at (747,165) {$D$};
+\node at (747,297) {$E$};
+\node at (750,422) {$C$};
+\node at (92,422) {$A$};
+\node at (135,97) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\bx[4]{\draw (#1-37,#2-19) rectangle (#1+37,#2+19); \draw (#1,#2-19) -- (#1,#2+19);
+  \node[font=\small] at (#1-18.5,#2) {$#3$}; \node[font=\small] at (#1+18.5,#2) {$#4$};}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \coordinate (S) at (138,268); \coordinate (N) at (372,268); \coordinate (T) at (500,120);
+  \coordinate (M) at (500,268); \coordinate (Bo) at (500,383); \coordinate (U) at (772,120);
+  \coordinate (L) at (772,383); \coordinate (G) at (865,268); \coordinate (F) at (1050,268);
+  \draw[mid=0.6] (S) -- (N);
+  \draw[mid=0.6] (N) -- (T);
+  \draw[mid=0.6] (N) -- (Bo);
+  \draw[mid=0.6] (T) -- (U);
+  \draw[mid=0.7] (M) -- (U);
+  \draw[mid=0.6] (Bo) -- (L);
+  \draw[mid=0.6] (U) -- (G);
+  \draw[mid=0.6] (L) -- (G);
+  \draw[mid=0.6] (G) -- (F);
+  \draw[mid=0.6] (L) -- (F);
+  \draw[aux,mid=0.68] (T) -- (M);
+  \draw[aux,mid=0.68] (Bo) -- (M);
+  \foreach \p in {S,N,T,M,Bo,U,L,G,F} \fill (\p) circle (5);
+  \node[anchor=east] at (124,268) {Start};
+  \node[anchor=west] at (1064,268) {Finish};
+  \node at (250,234) {$A$, 1};
+  \node at (418,152) {$B$, 3};
+  \node at (390,340) {$C$, 5};
+  \node at (652,87) {$D$, 3};
+  \node at (705,202) {$E$, 4};
+  \node at (645,414) {$F$, 5};
+  \node at (862,184) {$G$, 3};
+  \node at (785,302) {$H$, 4};
+  \node at (966,233) {$I$, 4};
+  \node at (980,338) {$J$, 3};
+  \node at (568,185) {dummy};
+  \node at (568,322) {dummy};
+  \bx{135}{222}{0}{0}
+  \bx{348}{218}{1}{1}
+  \bx{493}{80}{4}{8}
+  \bx{770}{80}{10}{12}
+  \bx{898}{230}{}{}
+  \bx{1088}{220}{}{}
+  \bx{573}{276}{6}{8}
+  \bx{497}{425}{6}{6}
+  \bx{773}{422}{11}{11}
+\end{tikzpicture}
+\end{document}

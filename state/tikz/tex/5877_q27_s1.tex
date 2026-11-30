@@ -1,7 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.4991cm,y=0.05067cm]
+\begin{tikzpicture}[x=0.4991cm,y=0.05067cm,font=\small]
 \foreach \a in {1,...,12} \draw[black!25,line width=0.4pt] (\a,0)--(\a,85);
 \foreach \v in {10,20,...,80} \draw[black!25,line width=0.4pt] (0,\v)--(12.5,\v);
 \draw[black!25,line width=0.4pt] (0,85)--(12.5,85)--(12.5,0);
@@ -11,7 +11,7 @@
 \foreach \v in {0,20,40,60,80} \node[anchor=east] at (-0.3,\v) {\v};
 \node at (6.5,97) {\textbf{Value versus age of cars}};
 \node at (6.1,-16.3) {Age (years)};
-\node[rotate=90] at (-1.78,40) {Value (\$'000)};
+\node[rotate=90] at (-2.0,40) {Value (\$'000)};
 \foreach \px/\py in {328/248,357/195,380/225,392/242,410/178,440/234,441/267,453/285,447/305,470/252,499/254,503/293,529/320,531/252,533/278,557/312,560/276,606/297,604/329,623/358,677/311,704/371,711/340,738/298}
   \fill ({(\px-300)/39.3},{(435-\py)/3.99}) circle[radius=1.3pt];
 \draw[aux] (0,40)--(5,40)--(5,0);

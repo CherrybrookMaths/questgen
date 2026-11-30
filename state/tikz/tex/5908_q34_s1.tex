@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% tables of values
+\foreach \top/\r/\vals in {68/I/{1400,2800,4200,5600,7000,8400}, 222/C/{2000,3000,4000,5000,6000,7000}} {
+  \draw (405,\top) rectangle (1068,\top+116);
+  \draw (405,\top+58) -- (1068,\top+58);
+  \draw (478,\top) -- (478,\top+116);
+  \foreach \i in {1,...,5} \draw ({478+\i*98.33},\top) -- ({478+\i*98.33},\top+116);
+  \node at (441.5,\top+29) {$x$};
+  \node at (441.5,\top+87) {$\r$};
+  \foreach \v [count=\i] in {200,400,600,800,1000,1200} \node at ({478+(\i-0.5)*98.33},\top+29) {$\v$};
+  \foreach \v [count=\i] in \vals \node at ({478+(\i-0.5)*98.33},\top+87) {$\v$};
+}
+% graph
+\begin{scope}[shift={(265,1112)}, xscale=0.4, yscale=-0.078]
+\draw[->] (0,0) -- (1415,0);
+\draw[->] (0,0) -- (0,8150);
+\foreach \k in {200,400,...,1200} {\draw (\k,-60) -- (\k,60); \node[anchor=north, font=\small] at (\k,-180) {$\k$};}
+\foreach \d in {1000,2000,...,7000} {\draw (-12,\d) -- (12,\d); \node[anchor=east, font=\small] at (-25,\d) {$\d$};}
+\draw[line width=0.9pt, ->] (0,0) -- (1100,7700);
+\draw[line width=0.9pt, ->] (0,1000) -- (1360,7800);
+\node[pt] at (500,3500) {};
+\node[anchor=east] at (1035,7450) {Income};
+\node[anchor=west] at (1340,7000) {Cost};
+\node[anchor=west] at (1430,0) {$x$};
+\node[anchor=north east] at (-20,-120) {$O$};
+\end{scope}
+\node at (558,1200) {Travel Kits};
+\node[rotate=90] at (125,850) {Dollars (\$)};
+\end{tikzpicture}
+\end{document}

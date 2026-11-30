@@ -2,8 +2,8 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\begin{scope}
-\clip[even odd rule] (167,37) rectangle (897,732)
+\begin{scope}[even odd rule]
+\clip (167,37) rectangle (897,732)
   (170,732) rectangle (295,65.2) (331,732) rectangle (441,384.5)
   (477,732) rectangle (587,523.5) (622,732) rectangle (732,620.8) (768,732) rectangle (878,676.4);
 \foreach \i in {1,...,19} \draw[black!35,line width=0.4pt] ({167+36.5*\i},37)--({167+36.5*\i},732);
@@ -16,13 +16,13 @@
   \draw (\a,732) rectangle (\b,{732-69.5*\v});}
 \draw (240,{732-6.95*48})--(386,{732-6.95*73})--(532,{732-6.95*88})--(677,{732-6.95*96})--(823,37);
 \foreach \x/\p in {240/48,386/73,532/88,677/96,823/100} \node[pt] at (\x,{732-6.95*\p}) {};
-\node[font=\large,anchor=east] at (157,732) {0};
-\node[font=\large,anchor=east] at (157,662.5) {$A$};
-\foreach \j in {2,...,10} \node[font=\large,anchor=east] at (157,{732-69.5*\j}) {\j$A$};
-\foreach \j in {0,...,10} \node[font=\large,anchor=west] at (905,{732-69.5*\j}) {\the\numexpr\j*10\relax\,\%};
-\node[font=\large,rotate=90] at (75,385) {Song downloads (millions)};
-\node[font=\large,rotate=-90] at (1022,385) {Cumulative percentage};
+\node[anchor=east] at (157,732) {0};
+\node[anchor=east] at (157,662.5) {$A$};
+\foreach \j in {2,...,10} \node[anchor=east] at (157,{732-69.5*\j}) {\j$A$};
+\foreach \j in {0,...,10} \node[anchor=west] at (903,{732-69.5*\j}) {\the\numexpr\j*10\relax\,\%};
+\node[rotate=90] at (65,385) {Song downloads (millions)};
+\node[rotate=-90] at (1015,385) {Cumulative percentage};
 \foreach \x/\t in {240/{Saylor\\Twift},386/{Muno\\Bars},532/{2U\\\strut},677/{Griana\\Arande},823/{The\\Weekdy}}
-  \node[font=\large,align=center,anchor=north] at (\x,740) {\t};
+  \node[align=center,anchor=north,inner sep=2pt] at (\x,738) {\t};
 \end{tikzpicture}
 \end{document}

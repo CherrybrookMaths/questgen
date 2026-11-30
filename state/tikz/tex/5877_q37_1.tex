@@ -4,23 +4,23 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \draw (106,473) ellipse[x radius=66,y radius=18];
 \foreach \cy in {167,290,413}{
-  \filldraw[fill=black!18] (106,\cy) circle[radius=60];
+  \filldraw[fill=black!18] (106,\cy) circle[radius=61];
   \begin{scope}[shift={(106,\cy)}]
-    \clip (0,0) circle[radius=60];
-    \draw (-58,15) .. controls (-40,50) and (-15,40) .. (-5,5) .. controls (5,-30) and (20,-50) .. (40,-46) .. controls (60,-20) and (55,30) .. (28,54);
+    \clip (0,0) circle[radius=61];
+    \draw (-60,10) .. controls (-42,48) and (-15,42) .. (-5,5) .. controls (5,-30) and (20,-52) .. (40,-46) .. controls (62,-20) and (57,30) .. (28,55);
   \end{scope}}
-\draw (40,78)--(40,473);
-\draw (172,78)--(172,473);
-\draw (106,70) ellipse[x radius=66,y radius=19];
-\draw (40,70)--(40,78);
-\draw (172,70)--(172,78);
-\draw plot[domain=0:180,samples=40,smooth] ({106+66*cos(\x)},{78+19*sin(\x)});
-\draw[aux] (106,47)--(106,88);
-\draw[aux] (172,47)--(172,68);
+\draw (40,88)--(40,473);
+\draw (172,88)--(172,473);
+\draw (106,78) ellipse[x radius=66,y radius=21];
+\draw (40,78)--(40,88);
+\draw (172,78)--(172,88);
+\draw plot[domain=0:180,samples=40,smooth] ({106+66*cos(\x)},{88+21*sin(\x)});
+\draw[aux] (106,47)--(106,96);
+\draw[aux] (172,47)--(172,74);
 \draw[aux,<->] (106,47)--(172,47);
-\node at (136,19) {$r = 3.6$ cm};
-\draw[aux,->] (250,247)--(250,92);
-\draw[aux,->] (250,284)--(250,462);
-\node[fill=none] at (260,265) {$h = 21.6$ cm};
+\node[font=\small] at (136,20) {$r = 3.6$ cm};
+\draw[aux,->] (250,250)--(250,92);
+\draw[aux,->] (250,282)--(250,462);
+\node[font=\small] at (256,266) {$h = 21.6$ cm};
 \end{tikzpicture}
 \end{document}
