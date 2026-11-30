@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % bars (left scale: 0 at y=505, 80 at y=62)
+  \foreach \xa/\v in {242/80,376/60,511/40,646/10,781/10}
+    \draw[fill=black!20] (\xa,505) rectangle ({\xa+107},{505-5.5375*\v});
+  % axes
+  \draw (215,505) -- (912,505);
+  \draw (228,505) -- (228,58);
+  \draw (900,505) -- (900,58);
+  \foreach \k in {1,...,16} \draw (221,{505-27.69*\k}) -- (235,{505-27.69*\k});
+  \foreach \k in {1,...,20} \draw (893,{505-22.15*\k}) -- (907,{505-22.15*\k});
+  \foreach \v in {20,40,60,80} \node[anchor=east,font=\scriptsize,inner sep=0pt] at (206,{505-5.5375*\v}) {\v};
+  \foreach \v in {20,40,60,80,100} \node[anchor=west,inner sep=0pt] at (921,{505-4.43*\v}) {\v};
+  \node at (902,31) {\%};
+  % category ticks and labels
+  \foreach \xc/\t in {295/white,430/silver,565/red,700/blue,835/black} {
+    \draw (\xc,505) -- (\xc,514);
+    \node[font=\scriptsize] at (\xc,539) {\t};
+  }
+  % cumulative line
+  \draw (295,328) -- (430,195) -- (565,106) -- (700,84) -- (835,62);
+  \foreach \p in {(295,328),(430,195),(565,106),(700,84),(835,62)} \draw[fill=black!25] \p circle (8);
+  \node at (90,273) {Cars Sold};
+  \node[align=center] at (1083,273) {Cumulative\\Frequency (\%)};
+  \node at (555,587) {Colour};
+\end{tikzpicture}
+\end{document}

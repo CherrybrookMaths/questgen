@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{38.92}
+\begin{scope}[shift={(174,0)},xscale=38.92]
+ \draw (0,262)--(13,262);
+ \foreach \i in {0,1,...,13} \draw (\i,254)--(\i,270);
+ \foreach \i in {0.5,1.5,...,12.5} \draw (\i,258)--(\i,266);
+ \begin{scope}[line width=0.9pt]
+ \draw (4,73)--(7,73) (10,73)--(13,73) (4,50)--(4,96) (13,50)--(13,96);
+ \draw (7,22) rectangle (10,124) (9,22)--(9,124);
+ \draw (1,200)--(4,200) (9,200)--(12,200) (1,177)--(1,223) (12,177)--(12,223);
+ \draw (4,150) rectangle (9,250) (6.5,150)--(6.5,250);
+ \end{scope}
+ \foreach \i in {0,2,...,12} \node[font=\Large] at (\i,300) {\i};
+\end{scope}
+\node[font=\Large] at (98,75) {School $A$};
+\node[font=\Large] at (98,198) {School $B$};
+\end{tikzpicture}
+\end{document}

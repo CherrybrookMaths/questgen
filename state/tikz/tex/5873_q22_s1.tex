@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (195,58);
+  \coordinate (B) at (348,88);
+  \coordinate (C) at (250,180);
+  \coordinate (D) at (113,207);
+  \coordinate (E) at (58,75);
+  \draw (E) -- (D);
+  \draw (E) -- (C);
+  \draw (A) -- (C);
+  \draw (A) .. controls (260,50) and (310,62) .. (B);
+  \foreach \v in {A,B,C,D,E} \node[pt,inner sep=1.3pt] at (\v) {};
+  \node at (172,45) {$A$};
+  \node at (378,92) {$B$};
+  \node at (262,205) {$C$};
+  \node at (100,245) {$D$};
+  \node at (30,68) {$E$};
+  \node at (300,34) {6};
+  \node at (150,97) {2};
+  \node at (247,112) {3};
+  \node at (55,170) {3};
+\end{tikzpicture}
+\end{document}

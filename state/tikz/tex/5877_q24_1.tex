@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % boxes
+  \draw (5,5) rectangle (378,292);
+  \draw (437,5) rectangle (815,292);
+  % wine glass
+  \def\bowl{(47,20) .. controls (38,50) and (30,85) .. (33,115) .. controls (36,160) and (60,190) .. (76,197)
+     -- (88,197) .. controls (104,190) and (128,160) .. (131,115) .. controls (134,85) and (126,50) .. (117,20) -- cycle}
+  \begin{scope}
+    \clip \bowl;
+    \fill[shade] (0,100) rectangle (200,210);
+  \end{scope}
+  \draw (47,20) .. controls (38,50) and (30,85) .. (33,115) .. controls (36,160) and (60,190) .. (76,197)
+     -- (76,258) .. controls (76,268) and (55,271) .. (42,274);
+  \draw (117,20) .. controls (126,50) and (134,85) .. (131,115) .. controls (128,160) and (104,190) .. (88,197)
+     -- (88,258) .. controls (88,268) and (109,271) .. (122,274);
+  \draw (47,20) -- (117,20);
+  \draw (82,277) ellipse (43 and 6);
+  \draw (32,100) .. controls (60,104) and (104,104) .. (132,100);
+  % spirits glass
+  \fill[shade] (463,156) -- (470,207) .. controls (490,210) and (512,210) .. (532,207) -- (539,156) -- cycle;
+  \draw (461,143) -- (470,207) .. controls (490,210) and (512,210) .. (532,207) -- (541,143) -- cycle;
+  \draw (463,156) -- (539,156);
+  % text
+  \node[anchor=base west, align=left] at (146,165) {Wine};
+  \node[anchor=base west] at (146,197) {1.2 standard drinks};
+  \node[anchor=base west] at (556,165) {Spirits};
+  \node[anchor=base west] at (556,197) {1 standard drink};
+\end{tikzpicture}
+\end{document}

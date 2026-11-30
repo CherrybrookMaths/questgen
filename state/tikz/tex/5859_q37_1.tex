@@ -3,11 +3,11 @@
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \draw (112,17)--(560,17); \draw (112,208)--(560,208);
-\draw (112,17) arc[start angle=-90,end angle=-270,x radius=96,y radius=-95.5];
-\draw (560,17) arc[start angle=-90,end angle=90,x radius=96,y radius=-95.5];
+\draw[domain=90:270,smooth,samples=60] plot ({112+96*cos(\x)},{112.5+95.5*sin(\x)});
+\draw[domain=-90:90,smooth,samples=60] plot ({560+96*cos(\x)},{112.5+95.5*sin(\x)});
 \foreach \cx in {112,560}{
-  \draw[aux] (\cx,17) arc[start angle=-90,end angle=-270,x radius=20,y radius=-95.5];
-  \draw (\cx,17) arc[start angle=-90,end angle=90,x radius=20,y radius=-95.5];
+  \draw[aux,domain=90:270,smooth,samples=40] plot ({\cx+20*cos(\x)},{112.5+95.5*sin(\x)});
+  \draw[domain=-90:90,smooth,samples=40] plot ({\cx+20*cos(\x)},{112.5+95.5*sin(\x)});
 }
 \draw[aux,<->] (280,19)--(280,206);
 \node at (322,105) {$x$ m};

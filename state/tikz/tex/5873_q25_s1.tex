@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (100,203) -- (100,20);
+  \draw[->] (45,185) -- (272,185);
+  \node at (100,8) {$P$};
+  \node at (286,185) {$t$};
+  \draw[line width=0.9pt,->,smooth,samples=40,domain=0:4.35] plot ({100+37*\x},{150-90*(1.22^\x-1)});
+  \node[pt] at (137,130.2) {};
+  \node[anchor=east] at (95,150) {$200$};
+  \node[anchor=west] at (148,143) {$(1,244)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (157,57);
+  \coordinate (B) at (490,122);
+  \coordinate (C) at (392,290);
+  \coordinate (D) at (146,305);
+  \coordinate (E) at (58,157);
+  \draw (A) .. controls (110,52) and (62,108) .. (E);
+  \draw (A) .. controls (255,25) and (430,50) .. (B);
+  \draw (A) .. controls (300,100) and (375,200) .. (C);
+  \draw (E) .. controls (200,168) and (320,215) .. (C);
+  \draw (E) .. controls (82,215) and (112,262) .. (D);
+  \draw (D) .. controls (215,338) and (330,332) .. (C);
+  \draw (D) .. controls (175,410) and (280,455) .. (360,450)
+            .. controls (478,442) and (540,362) .. (535,270)
+            .. controls (531,205) and (515,155) .. (B);
+  \foreach \v in {A,B,C,D,E} \node[pt,inner sep=1.3pt] at (\v) {};
+  \node at (138,40) {$A$};
+  \node at (517,102) {$B$};
+  \node at (414,312) {$C$};
+  \node at (120,340) {$D$};
+  \node at (42,190) {$E$};
+  \node at (76,78) {5};
+  \node at (368,38) {6};
+  \node at (305,115) {3};
+  \node at (178,158) {2};
+  \node at (75,240) {3};
+  \node at (280,350) {4};
+  \node at (546,355) {7};
+\end{tikzpicture}
+\end{document}

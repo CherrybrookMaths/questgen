@@ -1,18 +1,18 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{11}{13}\selectfont]
 \draw[->] (82,460)--(705,460);
 \draw[->] (82,460)--(82,5);
 \draw (72,120)--(82,120);
 \draw (225,460)--(225,452); \draw (367,460)--(367,452);
 \draw[line width=0.9pt] (82,120)--(367,460);
 \draw[line width=0.9pt, line cap=round, dash pattern=on 0pt off 3.2pt, domain=82:440, smooth, samples=90]
-  plot (\x,{356.2-236.2*exp(-0.009*(\x-82))});
+  plot (\x,{120+147.8*(1-exp(-0.02*(\x-82)))+0.2216*(\x-82)});
 \node[anchor=east] at (69,120) {1200};
 \node at (82,488) {0}; \node at (225,488) {3}; \node at (367,488) {6};
 \node at (62,18) {$S$};
-\node[anchor=west] at (488,490) {$n$ (time in years)};
+\node[anchor=west] at (478,490) {$n$ (time in years)};
 \node[anchor=north west,align=left,inner sep=0pt] at (722,188) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}

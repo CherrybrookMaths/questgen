@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % string
+  \draw (92,191) -- (342,72);
+  % kite
+  \fill (334,38) -- (358,21) -- (378,46) -- (351,70) -- cycle;
+  \draw[white,line width=1.2pt] (340,34) -- (371,54) (366,28) -- (346,62);
+  \draw (351,70) .. controls (345,76) and (330,74) .. (325,80) (351,70) .. controls (350,78) and (338,80) .. (334,84);
+  % man (simple filled figure)
+  \fill (40,196) ellipse [x radius=8, y radius=9];
+  \fill (37,205) rectangle (43,210);
+  \fill[rounded corners=2] (30,210) -- (50,210) -- (49,238) -- (31,238) -- cycle;
+  % right arm reaching to the string
+  \fill[rounded corners=2] (48,210) -- (74,205) -- (76,212) -- (49,218) -- cycle;
+  \draw[line width=0.6pt] (74,208) -- (92,191);
+  \fill (72,203) rectangle (80,213);
+  % left arm on hip
+  \fill[rounded corners=2] (32,211) -- (18,214) -- (24,228) -- (31,229) -- (31,224) -- (27,223) -- (25,218) -- (33,217) -- cycle;
+  % hips and legs
+  \fill[rounded corners=2] (31,239) -- (49,239) -- (50,248) -- (30,248) -- cycle;
+  \fill[rounded corners=2] (30,249) -- (38,249) -- (37,281) -- (28,283) -- (27,279) -- (30,278) -- cycle;
+  \fill[rounded corners=2] (42,249) -- (50,249) -- (51,278) -- (54,280) -- (53,283) -- (44,281) -- cycle;
+\end{tikzpicture}
+\end{document}

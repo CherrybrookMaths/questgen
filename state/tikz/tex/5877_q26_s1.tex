@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeL{3.1cm}
+  \treewidth{1}{$R$}\treewidth{1}{$W$}\treewidth{2}{$R$}\treewidth{2}{$W$}
+  \treecolumns{2}
+  \treeroot{O}{0cm}
+  \treenode{R}{1}{2.25cm}{$R$}
+  \treenode{W}{1}{-2.25cm}{$W$}
+  \treenode{RR}{2}{3.75cm}{$R$}
+  \treenode{RW}{2}{0.75cm}{$W$}
+  \treenode{WR}{2}{-0.75cm}{$R$}
+  \treenode{WW}{2}{-3.75cm}{$W$}
+  \treebranch{O}{R}{$\dfrac{9}{16}$}
+  \treebranch{O}{W}{$\dfrac{7}{16}$}
+  \treebranch{R}{RR}{$\dfrac{8}{15}$}
+  \treebranch{R}{RW}{$\dfrac{7}{15}$}
+  \treebranch{W}{WR}{$\dfrac{9}{15}$}
+  \treebranch{W}{WW}{$\dfrac{6}{15}$}
+  \treeresult{3.75cm}{$P(RR)=\dfrac{9}{16}\times\dfrac{8}{15}=\dfrac{72}{240}=\dfrac{3}{10}$}
+  \treeresult{0.75cm}{$P(RW)=\dfrac{9}{16}\times\dfrac{7}{15}=\dfrac{63}{240}=\dfrac{21}{80}$}
+  \treeresult{-0.75cm}{$P(WR)=\dfrac{7}{16}\times\dfrac{9}{15}=\dfrac{63}{240}=\dfrac{21}{80}$}
+  \treeresult{-3.75cm}{$P(WW)=\dfrac{7}{16}\times\dfrac{6}{15}=\dfrac{42}{240}=\dfrac{7}{40}$}
+\end{tikzpicture}
+\end{document}

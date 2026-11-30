@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (167,160); \coordinate (P) at (349,65); \coordinate (Q) at (593,43);
+\coordinate (R) at (777,70); \coordinate (B) at (986,98); \coordinate (M) at (443,152);
+\coordinate (S) at (753,159); \coordinate (L) at (338,259); \coordinate (T) at (640,275);
+\draw (A)--(P)--(Q)--(R)--(B); \draw (A)--(M)--(S)--(B); \draw (A)--(L)--(T)--(S);
+\draw (M)--(Q); \draw (M)--(R); \draw (M)--(T);
+\foreach \n in {A,P,Q,R,B,M,S,L,T} \filldraw[fill=black!45] (\n) circle (5.5);
+\begin{scope}[every node/.style={font=\small}]
+\node at (249,90) {$2$}; \node at (470,37) {$1$}; \node at (660,38) {$2$}; \node at (878,68) {$5$};
+\node at (327,140) {$3$}; \node at (511,85) {$3$}; \node at (614,118) {$4$}; \node at (667,145) {$6$};
+\node at (880,143) {$2$}; \node at (247,226) {$1$}; \node at (573,247) {$5$}; \node at (709,255) {$7$};
+\node at (492,282) {$6$};
+\end{scope}
+\node[font=\large] at (92,160) {Town $A$};
+\node[font=\large] at (1065,118) {Town $B$};
+\end{tikzpicture}
+\end{document}

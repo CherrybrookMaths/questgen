@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (65,128); \coordinate (S) at (65,290); \coordinate (B) at (282,356);
+\draw (65,48)--(65,335);
+\draw (0,128)--(155,128) (0,290)--(140,290);
+\draw (A)--(B) (S)--(B);
+\draw (A) ++(0,-38) arc[start angle=-90,end angle=46.4,radius=38];
+\draw (S) ++(0,-38) arc[start angle=-90,end angle=16.9,radius=38];
+\node[font=\Large] at (32,90) {$A$};
+\node[font=\Large] at (315,378) {$B$};
+\node[font=\large] at (128,88) {$160^\circ$};
+\node[font=\large] at (118,240) {$120^\circ$};
+\node[font=\Large] at (210,222) {$x$};
+\node[font=\large] at (168,350) {10 km};
+\end{tikzpicture}
+\end{document}

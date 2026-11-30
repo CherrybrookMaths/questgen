@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{97}\def\oy{288}\def\ux{62.5}\def\uy{2.45}
+\begin{scope}[shift={(\ox,\oy)},xscale=\ux,yscale=-\uy]
+ \foreach \i in {0.5,1,...,8} \draw[black!20,line width=0.4pt] (\i,0)--(\i,120);
+ \foreach \j in {5,10,...,120} \draw[black!20,line width=0.4pt] (0,\j)--(8,\j);
+ \foreach \i in {2,4,6,8} \draw[black!40,line width=0.4pt] (\i,0)--(\i,120);
+ \foreach \j in {20,40,...,120} \draw[black!40,line width=0.4pt] (0,\j)--(8,\j);
+ \foreach \i in {0.5,1,...,8} \draw (\i,0) ++(0,-1.6)--++(0,3.2);
+ \foreach \j in {5,10,...,120} \draw (0,\j) ++(-0.06,0)--++(0.12,0);
+ \draw[->] (0,0)--(8.4,0);
+ \draw[->] (0,0)--(0,128);
+ \draw[aux] (4,80)--(4,0) (6,120)--(6,0);
+ \draw[line width=0.9pt,->] (0,40)--(8.4,124);
+ \draw[line width=0.9pt,->] (0,0)--(6.08,121.6);
+ \foreach \k in {2,4,6,8} \node[font=\scriptsize,below] at (\k,-4) {\k};
+ \foreach \k in {20,40,...,120} \node[font=\scriptsize,left] at (-0.12,\k) {\k};
+ \node[font=\scriptsize,above] at (0,129) {$C$};
+ \node[font=\scriptsize,right] at (8.42,0) {$n$};
+ \node[font=\scriptsize,rotate=90] at (-0.95,60) {\$};
+ \node[font=\scriptsize] at (4,-18) {number of pizzas};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  e/.style={decoration={markings, mark=at position 0.7 with {\arrow{Latex[length=2mm,width=1.3mm]}}}, postaction={decorate}},
+  every node/.append style={inner sep=1.5pt}]
+  \coordinate (S) at (117,175); \coordinate (P) at (272,55); \coordinate (Q) at (272,293);
+  \coordinate (R) at (548,55); \coordinate (T) at (548,293); \coordinate (U) at (706,175); \coordinate (F) at (905,175);
+  \draw[e] (S) -- node[midway,above,sloped] {A, 4} (P);
+  \draw[e] (S) -- node[midway,above,sloped] {B, 3} (Q);
+  \draw[e] (P) -- node[midway,above] {C, 6} (R);
+  \draw[e] (Q) -- node[midway,above] {D, 5} (T);
+  \draw[e] (P) -- node[pos=0.58,above,sloped] {E, 8} (T);
+  \draw[e] (R) -- node[midway,above,sloped] {F, 1} (U);
+  \draw[e] (T) -- node[pos=0.45,above,sloped] {G, 2} (U);
+  \draw[e] (U) -- node[midway,above] {H, 4} (F);
+  \foreach \p in {S,P,Q,R,T,U,F} \fill (\p) circle (4);
+  \node[anchor=east] at (103,169) {Start};
+  \node[anchor=west] at (912,170) {Finish};
+\end{tikzpicture}
+\end{document}

@@ -2,21 +2,21 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
-\coordinate (A) at (262,268); \coordinate (B) at (445,58); \coordinate (C) at (685,58);
-\coordinate (D) at (448,223); \coordinate (E) at (685,223); \coordinate (F) at (408,425);
-\node[font=\large] at (56,268) {$W$};
-\draw[mid] (76,268) -- (A);
+\coordinate (A) at (262,268); \coordinate (B) at (447,56); \coordinate (C) at (685,56);
+\coordinate (D) at (450,223); \coordinate (E) at (685,223); \coordinate (F) at (408,426);
+\node at (38,268) {$W$};
+\draw[mid] (75,268) -- (A);
 \draw[mid] (A) -- (B); \draw[mid] (A) -- (D); \draw[mid] (A) -- (F);
-\draw[mid] (B) -- (C); \draw[mid] (C) -- (838,58);
-\node[font=\large] at (858,58) {$S$};
+\draw[mid] (B) -- (C); \draw[mid] (C) -- (838,56);
+\node at (872,56) {$S$};
 \draw[mid] (D) -- (B); \draw[mid] (D) -- (E); \draw[mid] (E) -- (C); \draw[mid] (F) -- (E);
 \foreach \p in {A,B,C,D,E,F} \fill (\p) circle[radius=3.5];
-\foreach \cx/\cy/\t in {508/172/30,742/180/180,540/268/80,295/370/100,560/380/100} {\draw ({\cx-43},{\cy-22}) rectangle ({\cx+43},{\cy+22}); \node[font=\large] at (\cx,\cy) {\t};}
-\node[font=\large] at (248,243) {$A$}; \node[font=\large] at (440,31) {$B$};
-\node[font=\large] at (685,31) {$C$}; \node[font=\large] at (425,207) {$D$};
-\node[font=\large] at (701,244) {$E$}; \node[font=\large] at (408,452) {$F$};
-\node[font=\large] at (162,305) {400}; \node[font=\large] at (325,138) {190};
-\node[font=\large] at (370,288) {110}; \node[font=\large] at (568,22) {220};
-\node[font=\large] at (785,97) {400};
+\foreach \cx/\cy/\t in {509/142/30,746/150/180,543/262/80,297/391/100,575/376/100} {\draw ({\cx-44},{\cy-25}) rectangle ({\cx+44},{\cy+25}); \node at (\cx,\cy) {\t};}
+\node at (248,240) {$A$}; \node at (442,30) {$B$};
+\node at (682,30) {$C$}; \node at (423,208) {$D$};
+\node at (702,248) {$E$}; \node at (410,450) {$F$};
+\node at (152,305) {400}; \node at (305,136) {190};
+\node at (358,288) {110}; \node at (572,20) {220};
+\node at (773,90) {400};
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% tree (stylised, black and white)
+\draw (93,225) -- (93,295);
+\draw (107,225) -- (107,295);
+\filldraw[fill=black!18] (98,122) ellipse [x radius=45, y radius=108];
+% triangle
+\draw (100,8) -- (527,295) -- (100,295);
+\draw (100,275) -| (120,295);
+\draw ($(527,295)+(-70,0)$) arc[start angle=180, end angle=213.9, radius=70];
+\node[font=\Large] at (20,130) {$h$};
+\node[font=\Large] at (285,325) {$41\ \text{m}$};
+\node[font=\Large] at (412,266) {$35^\circ$};
+\end{tikzpicture}
+\end{document}
