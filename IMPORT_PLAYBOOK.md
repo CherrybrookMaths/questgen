@@ -411,7 +411,10 @@ changes to them only need the review and text checks (the full set still runs ev
   styles and palette, page skeleton) or not mapped runs everything. The night run runs everything.
 - `--jobs N` (prepublish and the night run: 4): the groups run in N worker processes, each with its own browser and port, balanced by the
   last measured unit times (work/page_test/unit_times.json); results merge into the same last_result.json. A check that fails only in
-  parallel goes into SERIAL in page_test.js (it then runs alone after the workers), never dropped.
+  parallel goes into SERIAL in page_test.js (it then runs alone after the workers), never dropped. Each worker runs at most 3 groups at
+  once, longest first (with no limit the kernel killed a renderer for lack of memory), and the longest group (flows, ~285 s, its checks
+  depend on each other's order) gets a worker of its own: it sets the floor. Measured 30 Nov on this 4-core, 16 GB machine: full suite
+  422 s at --jobs 1, 355 s at --jobs 4; CORE 311 s -> 279 s; DATA 45 s -> 42 s.
 - One page test per machine at a time: a lock file in SCRATCH (page_test.lock). A second run prints "waiting: another page test is
   running ..." and waits (30 Nov: three heavy jobs at once made 236 checks time out).
 

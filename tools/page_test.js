@@ -4765,8 +4765,20 @@ function unitList(c) {   // c: {browser, base, seed, seedR, fx}, read only when 
     .filter(x => !ONLY || ONLY.has(x.g));
 }
 // run units: stage 1 together, then stage 2 together (as the single-process run always did); returns {unit id: seconds}
-async function runUnits(us) {
+// In a --jobs worker there is no stage barrier: the longest unit (flows, ~285 s) starts at once instead of after the slowest stage-1 unit
+// (measured 30 Nov at --jobs 1: areas 156 s + flows 285 s ≈ the whole 422 s run); the worker's few units are not the crowd the barrier
+// was for.
+// A worker runs at most POOL units at once, longest first (30 Nov: with no limit, 4 workers at once ran ~28 browser contexts and the
+// kernel killed the flows renderer for lack of memory, "Target crashed").
+const POOL = 3;
+async function runUnits(us, barrier = true) {
   const times = {}, go = async x => { const t = Date.now(); await x.go(); times[x.id] = Math.round((Date.now() - t) / 1000) };
+  if (!barrier) {
+    let tt = {}; try { tt = JSON.parse(fs.readFileSync(TIMES, 'utf8')) } catch (e) {}
+    const q = [...us].sort((a, b) => (tt[b.id] || 60) - (tt[a.id] || 60));
+    await Promise.all(Array.from({length: Math.min(POOL, q.length)}, async () => { while (q.length) await go(q.shift()) }));
+    return times;
+  }
   await Promise.all(us.filter(x => x.st === 1).map(go));
   await Promise.all(us.filter(x => x.st === 2).map(go));
   return times;
@@ -4792,8 +4804,13 @@ async function machineLock() {
 // LPT: the longest units first, each to the least loaded worker (unknown units count 60 s)
 function plan(us, n) {
   let t = {}; try { t = JSON.parse(fs.readFileSync(TIMES, 'utf8')) } catch (e) {}
-  const bins = Array.from({length: n}, () => ({load: 0, ids: []}));
-  for (const x of [...us].sort((a, b) => (t[b.id] || 60) - (t[a.id] || 60))) { const bn = bins.reduce((m, b) => b.load < m.load ? b : m); bn.load += t[x.id] || 60; bn.ids.push(x.id) }
+  const w = x => t[x.id] || 60, avg = us.reduce((a, x) => a + w(x), 0) / n;
+  const bins = Array.from({length: n}, () => ({load: 0, ids: [], own: false}));
+  for (const x of [...us].sort((a, b) => w(b) - w(a))) {
+    const free = bins.filter(b => !b.own), bn = free.reduce((m, b) => b.load < m.load ? b : m, free[0] || bins[0]);
+    bn.load += w(x); bn.ids.push(x.id);
+    if (w(x) >= avg * 0.5 && bn.ids.length === 1 && free.length > 1) bn.own = true;   // the long pole (flows) runs alone
+  }
   return bins.filter(b => b.ids.length);
 }
 
@@ -4813,7 +4830,7 @@ function plan(us, n) {
     const srv = await serve(); ctx.base = `http://127.0.0.1:${srv.address().port}/`;
     ctx.browser = await chromium.launch({headless: !HEADED, args: ['--disable-dev-shm-usage']});
     let fatal = null, times = {};
-    try { times = await runUnits(unitList(ctx).filter(x => UNITS_ARG.has(x.id))) } catch (e) { fatal = String(e && e.stack || e); console.error(`worker ${WORKER} could not finish:`, fatal) }
+    try { times = await runUnits(unitList(ctx).filter(x => UNITS_ARG.has(x.id)), false) } catch (e) { fatal = String(e && e.stack || e); console.error(`worker ${WORKER} could not finish:`, fatal) }
     await ctx.browser.close(); srv.close();
     fs.writeFileSync(path.join(OUT, `worker_${WORKER}.json`), JSON.stringify({checks, outside, fatal, times}));
     process.exit(0);
