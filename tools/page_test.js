@@ -1206,16 +1206,17 @@ async function areas(browser, base, seed) {
       return 'clean exam: no warning; open report: "reported by a teacher"; flag: "sent back to review" and the notice at the top';
     });
     await check('review: fixed flags come back in one list on the Inbox', cp, async () => {
-      const r = await cp.evaluate(() => { const q = B.questions.find(x => !x.dup_of); const keep = reviews['q' + q.id];
+      const r = await cp.evaluate(() => { // 30 Nov: a fig_done entry counts only for a figure the question still shows (doneOpen), so use one of its real figure keys
+        const q = B.questions.find(x => !x.dup_of && figKeys(x).all.length), K = figKeys(q).all[0]; const keep = reviews['q' + q.id];
         reviews['q' + q.id] = {status: 'flagged', note: 'x', fixed: {note: 'Claude: fixed'}}; const a = backQ(q) && inFilter(q, 'back');
-        reviews['q' + q.id] = {fig: {}, fig_done: {k1: 'req -> fixed'}}; const b = backQ(q);
-        reviews['q' + q.id] = {fig: {k1: 'approved'}, fig_done: {k1: 'req -> fixed'}}; const c = !backQ(q);
+        reviews['q' + q.id] = {fig: {}, fig_done: {[K]: 'req -> fixed'}}; const b = backQ(q);
+        reviews['q' + q.id] = {fig: {[K]: 'approved'}, fig_done: {[K]: 'req -> fixed'}}; const c = !backQ(q);
         // owner 17 Nov: the original flag shows beside the fix at the top; an old redraw takes its request from fig_notes
-        reviews['q' + q.id] = {status: 'flagged', note: 'the pi is wrong', fixed: {note: 'Claude 17 Nov: moved it'}, fig: {}, fig_notes: {k2: 'axis label covered'}, fig_done: {k2: '2026-11-12 redraw (fix8)'}};
+        reviews['q' + q.id] = {status: 'flagged', note: 'the pi is wrong', fixed: {note: 'Claude 17 Nov: moved it'}, fig: {}, fig_notes: {[K]: 'axis label covered'}, fig_done: {[K]: '2026-11-12 redraw (fix8)'}};
         // owner 17 Nov: a re-flag (old fix still recorded, or a new change request) leaves "back" and joins "waiting"
         const keepB = reviews['q' + q.id];
-        reviews['q' + q.id] = {status: 'flagged', note: 'again', fixed: null, fig: {}, fig_done: {k2: 'x -> y'}}; const w1 = waitQ(q) && !backQ(q) && inFilter(q, 'waiting');
-        reviews['q' + q.id] = {fig: {k2: 'changes'}, fig_done: {k2: 'x -> y'}, fig_notes: {k2: 'redo it'}}; const w2 = waitQ(q) && !backQ(q) && /redo it/.test(backBoxHTML(q, reviews['q' + q.id]));
+        reviews['q' + q.id] = {status: 'flagged', note: 'again', fixed: null, fig: {}, fig_done: {[K]: 'x -> y'}}; const w1 = waitQ(q) && !backQ(q) && inFilter(q, 'waiting');
+        reviews['q' + q.id] = {fig: {[K]: 'changes'}, fig_done: {[K]: 'x -> y'}, fig_notes: {[K]: 'redo it'}}; const w2 = waitQ(q) && !backQ(q) && /redo it/.test(backBoxHTML(q, reviews['q' + q.id]));
         reviews['q' + q.id] = keepB;
         const box = backBoxHTML(q, reviews['q' + q.id]); const d = /the pi is wrong/.test(box) && /moved it/.test(box) && /axis label covered/.test(box) && /redrawn 2026-11-12/.test(box) && w1 && w2;
         if (keep === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep; return {a, b, c, d} });
@@ -1354,15 +1355,15 @@ async function areas(browser, base, seed) {
     });
     await check('review: a diagram change request holds back the question and its paper', cp, async () => {
       const r = await cp.evaluate(() => {
-        const q = B.questions.find(x => !x.dup_of && (B.figs ? Object.keys(B.figs).some(k => k.startsWith(x.doc + '_q')) : true)); if (!q) return {skip: true};
+        const q = B.questions.find(x => !x.dup_of && figKeys(x).all.length); if (!q) return {skip: true}; const Z = figKeys(q).all[0];   // 30 Nov: a real figure key (doneOpen)
         const keep = reviews['q' + q.id];
-        reviews['q' + q.id] = {status: 'approved', fig: {zz_test: 'approved'}};
+        reviews['q' + q.id] = {status: 'approved', fig: {[Z]: 'approved'}};
         const ok1 = qState(q) === 'approved';
-        reviews['q' + q.id] = {status: 'approved', fig: {zz_test: 'changes'}};
+        reviews['q' + q.id] = {status: 'approved', fig: {[Z]: 'changes'}};
         const held = qState(q) !== 'approved', work = paperWork(q.doc).wait > 0;   // owner 30 Nov: waiting on Claude, not work for the checker
-        reviews['q' + q.id] = {status: 'approved', fig: {}, fig_done: {zz_test: 'req -> redrawn'}};   // redrawn, not yet approved again
+        reviews['q' + q.id] = {status: 'approved', fig: {}, fig_done: {[Z]: 'req -> redrawn'}};   // redrawn, not yet approved again
         const held2 = qState(q) !== 'approved';
-        reviews['q' + q.id] = {status: 'approved', fig: {zz_test: 'approved'}, fig_done: {zz_test: 'req -> redrawn'}};
+        reviews['q' + q.id] = {status: 'approved', fig: {[Z]: 'approved'}, fig_done: {[Z]: 'req -> redrawn'}};
         const ok2 = qState(q) === 'approved';
         if (keep === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep;
         return {ok1, held, work, held2, ok2} });

@@ -1045,3 +1045,103 @@ for sid, lat, crit, note, extra in C31:
     m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C31 (s13)')
+
+# Standard batch s14 (30 Nov): papers from the 28 Nov folder scan arrive with no school_formal / task_code, so exam_name.py could not
+# label them; set from each paper's parsed cover (state/out/<doc>.json cover: school_formal, task_code; all in the NSW school list).
+for _d, _s in ((5879, 'Blacktown Boys High School'), (5902, 'Gosford High School'), (5910, 'Hornsby Girls High School'),
+               (5916, 'Hunters Hill High School'), (5944, 'Killara High School'), (6047, 'Sydney Grammar School'),
+               (5848, 'Abbotsleigh'), (5860, 'Ascham School')):
+    db.execute("update documents set school_formal=?, task_code='AT4' where id=? and school_formal is null", (_s, _d))
+db.commit(); print('done s14 naming')
+
+# Standard batch s14 (30 Nov, found by the API verifier; 2026 Blacktown Boys, Gosford, Hornsby Girls, Hunters Hill, Killara, Sydney
+# Grammar AT4, 2025 Abbotsleigh and Ascham AT4), checked by hand. Left for review (triage shows them): 2025 Abbotsleigh Q24(b) (the table's
+# repayment pays the loan off in 9 years, not 13), Blacktown Boys Q4 (key B, the working gives 3 = C: loop degree), Q25 (each year vs
+# half-yearly payments), Q32(d) (accepted 1.6-1.8; algebra gives 1.5), Gosford Q21 (two odd vertices called Eulerian), Q22 (ogive
+# quartiles), Q42(b) (cut edges), Hornsby Girls Q32 (redrawn arrow direction), Hunters Hill Q4 (figure cannot exist; 330.92 is 331 to
+# 3 s.f.), Q7, Q21 (box plot range and median), Q35 (the paper's table typo), Q38 (network: F after D and E), Killara Q24 (dimension
+# 24.2 mm missing from the redraw), Q31, Q36(b) (old syllabus), Sydney Grammar Q38(c) (crashing: E must also be cut).
+def _mcq(text):
+    return lambda l, c: (text, c)
+C32 = [
+ # Gosford 2026 Q1-Q7: the generated MCQ working stopped after one sentence
+ (12592, [], [], r'the generated working stopped after its first sentence; completed', _mcq(r"""Four weeks of pay is $4\times\$550=\$2200$.
+$$\begin{aligned} \text{Leave loading} &= 17.5\%\times 2200 \\ &= \$385 \\ \text{Total pay} &= 2200+385 \\ &= \$2585 \end{aligned}$$
+$$\therefore\ \$2585 \text{ (option B)}$$""")),
+ (12593, [], [], r'the generated working stopped after its first sentence; completed', _mcq(r"""Sydney is $10-(-5)=15$ hours ahead of New York.
+$$12{:}30\text{ pm Friday} + 15 \text{ h} = 3{:}30\text{ am Saturday}$$
+$$\therefore\ 3{:}30\text{ am Saturday (option C)}$$""")),
+ (12594, [], [], r'the generated working stopped after its first sentence; completed', _mcq(r"""The range is the largest minus the smallest value.
+$$\begin{aligned} 25-5 &= 2x-4 \\ 2x &= 24 \\ x &= 12 \end{aligned}$$
+The data are $5, 7, 10, 12, 12, 19, 25$, so the median is $12$. $Q_1=7$ and $Q_3=19$, so the interquartile range is $19-7=12$.
+$$\therefore\ \text{the median is } 12 \text{ and the IQR is } 12 \text{ (option B)}$$""")),
+ (12595, [], [], r'the generated working stopped after its first sentence; completed', _mcq(r"""The ratio $1:4$ has $1+4=5$ parts.
+$$\begin{aligned} \text{Blue} &= \dfrac{1}{5}\times150=30, & \text{Green} &= \dfrac{4}{5}\times150=120 \end{aligned}$$
+After Timothy eats 5 of each: $25:115$, and dividing by $5$ gives $5:23$.
+$$\therefore\ 5:23 \text{ (option C)}$$""")),
+ (12596, [], [], r'the generated working stopped after its first sentence (which on its own pointed to option A); completed', _mcq(r"""The capacity of any cut is an upper bound on the flow from $A$ to $B$, and the maximum flow equals the capacity of the minimum cut.
+The cut shown has capacity $30$, but it need not be the minimum cut, so the maximum flow cannot exceed $30$.
+$$\therefore\ \text{the maximum flow is } 30 \text{ or less (option C)}$$""")),
+ (12597, [], [], r'the generated working stopped after its first sentence; completed', _mcq(r"""Weight is a measurement, so it is numerical.
+It can take any value in a range (it is measured, not counted), so it is continuous.
+$$\therefore\ \text{continuous numerical (option A)}$$""")),
+ (12598, [], [], r'the generated working stopped after its first sentence; completed', _mcq(r"""Substitute $a=-3.5$ and $b=-4$.
+$$\begin{aligned} a^2-b &= (-3.5)^2-(-4) \\ &= 12.25+4 \\ &= 16.25 \end{aligned}$$
+$$\therefore\ 16.25 \text{ (option D)}$$""")),
+ # Blacktown Boys 2026 Q29(b): interest earned is the balance increase plus the withdrawals
+ (12178, [(r'$$\begin{aligned} 965.77 - (3\times 100) &= \$665.77 \end{aligned}$$', r'$$\begin{aligned} \text{Interest} &= 965.77 + 3\times 100 \\ &= \$1265.77 \end{aligned}$$' + '\n' + r'(Check: $420+421.92+423.85=\$1265.77$.)'),
+          (r'$$\begin{aligned} I &= 70965.77 - 70000 \\ &= \$965.77 \end{aligned}$$', r'The balance rose by' + '\n' + r'$$\begin{aligned} 70965.77 - 70000 &= \$965.77 \end{aligned}$$' + '\n' + r'and $\$300$ was withdrawn as well, so the interest earned is')], [],
+  r'the working subtracted the three \$100 withdrawals ($\$665.77$); interest is the balance increase plus the withdrawals, $965.77+300=\$1265.77$', None),
+ # Blacktown Boys 2026 Q31(a): the lengths were swapped in the text (the product is the same)
+ (12181, [('with $OB = 80$ and $OC = 60$', 'with $OC = 80$ and $OB = 60$')], [], r'the working said $OB=80$, $OC=60$; the diagram has $OC=80$ m and $OB=60$ m (result unchanged)', None),
+ # Blacktown Boys 2026 Q35(b): JM is 2.19 km, not 4.96 km
+ (12190, [], [], r'the working used $JM=4.96$ km; with $\angle JLM=120^\circ$ the cosine rule gives $JM=2.193\ldots$ km, so $\theta=20.82^\circ$ and the bearing is $246^\circ$T, not $234^\circ$T', _mcq(r"""At $L$ the back bearing to $J$ is $285^\circ$ and the bearing to $M$ is $045^\circ$; they differ by $240^\circ$ one way round, so $\angle JLM=360^\circ-240^\circ=120^\circ$.
+$$\begin{aligned} JM^2 &= 0.9^2+1.6^2-2(0.9)(1.6)\cos120^\circ \\ &= 4.81 \\ JM &= 2.193\ldots \text{ km} \end{aligned}$$
+Using the sine rule in triangle $JLM$, with $\theta=\angle JML$:
+$$\begin{aligned} \dfrac{\sin\theta}{0.9} &= \dfrac{\sin 120^\circ}{2.193\ldots} \\ \theta &= 20.82\ldots^\circ \end{aligned}$$
+The bearing of $L$ from $M$ is $045^\circ+180^\circ=225^\circ$, and $J$ is a further $\theta$ clockwise from $ML$:
+$$\text{Bearing} = 225^\circ + 20.82^\circ \approx 246^\circ\text{T}$$""")),
+ # Hunters Hill 2026
+ (12333, [('The flow capacity is the sum of the flows out of the source.', 'The flow capacity is the sum of the flows into the sink $E$ (along $DE$ and $CE$).')], [], r'the working said "the sum of the flows out of the source"; $100+150$ is the flow into the sink $E$', None),
+ (12336, [(r'&\approx 24.47 \text{ cm}', r'&= 24.456\ldots \\ &\approx 24.46 \text{ cm}')], [], r'$\dfrac{30\sin50^\circ}{\sin70^\circ}=24.456\ldots$ was rounded to $24.47$; it is $24.46$ cm', None),
+ (12340, [(r'The bearing of $P$ is $40^\circ$, so', r'The bearing of $P$ is $320^\circ$, so $OP$ is $40^\circ$ west of north and')], [], r'the working said "the bearing of $P$ is $40^\circ$"; $P$ is on a bearing of $320^\circ$ ($40^\circ$ west of north)', None),
+ (12343, [(r'Since $1000 \text{ cm}^3=1$ L, the volume is $205.25$ L.', r'Since $1000 \text{ cm}^3=1$ L, the volume is $205.25\ldots$ L.' + '\n' + r'$$\therefore\ V \approx 205 \text{ L (nearest litre)}$$')], [], r'the answer was left as $205.25$ L; the question asks for the nearest litre, $205$ L', None),
+ (12349, [('It is at $(27,1190)$.', 'It is at $(26,1170)$:' + '\n' + r'$$\begin{aligned} 45x &= 650+20x \\ 25x &= 650 \\ x &= 26 \end{aligned}$$'),
+          (r'$$\begin{aligned} C &= 650+27(20) \\ &= 1190 \end{aligned}$$', r'$$\begin{aligned} C &= 650+26(20) \\ &= 1170 = 45\times26 \end{aligned}$$'),
+          ('more than 27 tickets.', 'more than 26 tickets.')], [], r'the break-even point was given as $(27,1190)$; $45x=650+20x$ gives $x=26$, $(26,1170)$', None),
+ # Killara 2026 Q33: (c) reliability comment missing; (d) the new point is above the line
+ (12392, [(r'$$\therefore\ \text{Shoe size} = 15$$', r'$$\therefore\ \text{Shoe size} = 15$$' + '\n' + r'This is not reliable: shoe size $15$ is far outside the data (shoe sizes about $1$ to $4.5$), so it is extrapolation.')], [], r'the reliability comment the question asks for was missing (extrapolation far outside the data)', None),
+ (12393, [('The extra student has a small shoe size and a vocabulary below the line, so it pulls the line down at the left end.', r'The extra student has a small shoe size and a vocabulary well above the line (the line gives about $73$ words at shoe size $1$), so it pulls the line up at the left end.')], [], r'the working said the new point is below the line; $(1, 4000)$ is well above it (conclusions unchanged)', None),
+ # Sydney Grammar 2026 Q23: a parse note left in the working
+ (12427, [('Lamp (on for 12 hours, standby for the other 12 hours is not counted in the source; the standby term is kept as written):', 'Lamp (on for 12 hours a day, on standby for the other 12 hours):')], [], r'a note from the parse ("not counted in the source") contradicted the standby term the working includes', None),
+ # Ascham 2025 Q41(b): theta is the angle at R (opposite CW)
+ (12524, [(r'Let $\theta = \angle RCW$.', r'Let $\theta = \angle CRW$ (opposite $CW=14$).')], [], r'the working called $\theta$ $\angle RCW$; the angle opposite $CW=14$ is $\angle CRW$ (bearing $037^\circ$ unchanged)', None),
+]
+for sid, lat, crit, note, extra in C32:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Blacktown Boys 2026 Q35(a): no solution after the import (the guideline left it blank)
+if not db.execute('select 1 from solutions where part_id=12690').fetchone():
+    db.execute("insert into solutions(part_id, question_id, source, latex, model, prompt_version, criteria_json, meta_json) values (12690, 7982, 'generated', ?, 'claude-opus-5-5', 'by-hand-s14', ?, ?)",
+               (r"""At $L$ the back bearing to $J$ is $285^\circ$ and the bearing to $M$ is $045^\circ$, so $\angle JLM=360^\circ-240^\circ=120^\circ$.
+$$\begin{aligned} JM^2 &= 0.9^2+1.6^2-2(0.9)(1.6)\cos120^\circ \\ &= 4.81 \\ JM &= 2.193\ldots \text{ km} \end{aligned}$$
+$$\begin{aligned} \text{Total distance} &= 0.9+1.6+2.193\ldots \\ &= 4.693\ldots \\ &\approx 4.69 \text{ km} \end{aligned}$$""",
+                json.dumps([[1, "Finds JM using the cosine rule"], [1, "Correct total distance"]]), json.dumps({'generated_note': 'Written by hand on 30 Nov: the part had no solution after the import.'})))
+db.commit(); print('done C32 (s14)')
+
+# s14 (30 Nov, batch_check blockers before the s14 publish, main session):
+# Tf4969 (2025 Abbotsleigh? fig 4969, QID 7977) cell nested \textit in \text; written as two parts (renders the same)
+_r = db.execute("select rows_json from data_tables where id='Tf4969'").fetchone()
+if _r:
+    _rows = json.loads(_r[0]); _old = r'\text{\textit{Term of loan} (years)}'
+    _rows = [[(r'\textit{Term of loan}\text{ (years)}' if c == _old else c) for c in row] for row in _rows]
+    db.execute("update data_tables set rows_json=? where id='Tf4969'", (json.dumps(_rows, ensure_ascii=False),))
+# 2026 Sydney Grammar AT4 Q33 solution 12446 referenced \extable{6047_q33_s1_t}, which the parse never made (its format_note says so):
+# the source gives t = 0, 1, 2 and P = 500, 650, 845
+if not db.execute("select 1 from data_tables where id='6047_q33_s1_t'").fetchone():
+    db.execute("insert into data_tables(id, owner_table, owner_id, caption, header_rows, label_col, rows_json, source_latex, spans_json) values (?,?,?,?,?,?,?,?,?)",
+               ('6047_q33_s1_t', 'solutions', 12446, None, 0, 1, json.dumps([['t', '0', '1', '2'], ['P', '500', '650', '845']]),
+                r'$$\begin{array}{|c|c|c|c|}\hline t & 0 & 1 & 2\\ \hline P & 500 & 650 & 845\\ \hline\end{array}$$', '[]'))
+db.commit(); print('done s14 table fixes')

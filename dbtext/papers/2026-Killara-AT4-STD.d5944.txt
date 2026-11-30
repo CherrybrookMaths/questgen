@@ -1,0 +1,4312 @@
+# paper 2026-Killara-AT4-STD (document 5944)
+document
+  id: 5944
+  drive_file_id: 1Nw40cZqkXogoWXm-3PHxFeWbKAb94V5J
+  source_path: Killara/Yr 12 Std/Killara Yr12 MST 2026 AT4 w Solutions.pdf
+  size_bytes: 2228281
+  task_type: trial
+  course: standard
+  classification_method: inferred
+  year_level: 12
+  school: Killara
+  year: 2026
+  natural_key: trial|2026|killara|standard
+  provenance_method: filename
+  bundled_solutions: 1
+  syllabus_version: 2017
+  status: parsed
+  failure_reason: non-target course/year (name)
+  ingested_at: 2026-11-28T22:16:01+11:00
+  display_label: 2026 Killara High School AT4
+  school_formal: Killara High School
+  task_code: AT4
+
+## Q1  key 2026-Killara-AT4-STD-Q1  id 8106
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 2
+  page_end: 2
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:11|Data analysis|Measures of centre and spread
+  home_source: computed
+  option A
+    latex: 7.12
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: 8.10
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: 9.11
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: None
+    is_correct: 1
+    key_source: extracted
+  part -  id 12871
+    ordinal: 1
+    latex: The population standard deviation of 30, 20, 28, 24, 11, and 17 is
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-105
+      focus_area: Data analysis
+      dot_point: Calculate the range and population standard deviation sigma of a dataset using a scientific calculator or other digital tools
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Standard deviation
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12607
+      source: generated
+      latex: |
+        The population standard deviation is $\sigma = \sqrt{\dfrac{\sum (x-\bar{x})^2}{n}}$, with $n = 6$.
+        $$\bar{x} = \dfrac{30+20+28+24+11+17}{6} = \dfrac{130}{6} \approx 21.67$$
+        The squared deviations from the mean add to
+        $$\sum (x-\bar{x})^2 \approx 69.44+2.78+40.11+5.44+113.78+21.78 \approx 253.33$$
+        $$\begin{aligned} \sigma &= \sqrt{\dfrac{253.33}{6}} \\ &\approx \sqrt{42.22} \\ &\approx 6.50 \end{aligned}$$
+        This is not $7.12$, $8.10$ or $9.11$, so the correct option is D (None).
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source key is D.", "self_check": "Recomputed the mean, the sum of squared deviations and the standard deviation by hand: 6.50."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7061
+      confidence: medium
+      reason: Population standard deviation by calculator; must pick sigma not sample s
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q2  key 2026-Killara-AT4-STD-Q2  id 8107
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 2
+  page_end: 2
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:11|Networks, paths and trees|Network concepts
+  home_source: computed
+  option A
+    latex: 5
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: 6
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: 7
+    is_correct: 1
+    key_source: extracted
+  option D
+    latex: 8
+    is_correct: 0
+    key_source: extracted
+  figure 5944_q2_1.png
+    page: 2
+    bbox: [216, 343, 408, 495]
+    png_path: figures/5944_q2_1.png
+    tikz_path: tikz/tex/5944_q2_1.tex
+    caption: network with vertices A, B, C, D, a loop at D and a double edge D-C
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Network with a loop at D, edges DA, DB, DC, AB/BC along a vertical line through A, B, C, and a curved second D–C edge. Positions measured from the crop. Lines are 0.6pt instead of the scan's heavy strokes (rule 3). Labels are in maths italic at \large. Rules 1, 2, 3, 6a, 19.
+  part -  id 12872
+    ordinal: 1
+    latex: |
+      In the following network, what is the number of edges?
+
+      \exfigure{5944_q2_1}
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-073
+      focus_area: Networks, paths and trees
+      dot_point: Define and use the network terminology: vertex, edge, degree, directed networks and weighted edges
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Network terminology
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12608
+      source: generated
+      latex: |
+        Count every edge in the network, including the loop and the repeated connection.
+
+        From $D$: the edges $DA$, $DB$ and $DC$, the second (curved) edge $DC$, and the loop at $D$. That is 5 edges.
+
+        On the right: the edges $AB$ and $BC$. That is 2 edges.
+        $$5 + 2 = 7$$
+        So there are 7 edges, which is option C.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Source key is C.", "self_check": "Counted edges from the figure: DA, DB, DC, curved DC, loop at D, AB, BC = 7."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6952
+      confidence: medium
+      reason: Counting edges; loop and repeated edge are easy to miss
+      area: Y11_Networks_paths_and_trees
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q3  key doc300-Q2  id 8108
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 2
+  page_end: 2
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|The normal distribution|Calculating z-scores
+  home_source: computed
+  option A
+    latex: 50%
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: 68%
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: 84%
+    is_correct: 1
+    key_source: extracted
+  option D
+    latex: 97.5%
+    is_correct: 0
+    key_source: extracted
+  part -  id 12873
+    ordinal: 1
+    latex: In a normal distribution, what is the approximate percentage of scores with a z-score less than 1?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-139
+      focus_area: The normal distribution
+      dot_point: Model and apply the empirical rule, where approximately 68% of data will have z-scores between −1 and 1, approximately 95% of data will have z-scores between −2 and 2, and approximately 99.7% of data will have z-scores between −3 and 3
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Empirical rule (68-95-99.7)
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12609
+      source: generated
+      latex: |
+        In a normal distribution, $50\%$ of scores lie below the mean ($z = 0$).
+
+        About $68\%$ of scores lie within one standard deviation of the mean, so $34\%$ lie between $z = 0$ and $z = 1$.
+        $$50\% + 34\% = 84\%$$
+        So about $84\%$ of scores have $z < 1$, which is option C.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "Source key is C.", "self_check": "Empirical rule: 50% + 68%/2 = 84%."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7003
+      confidence: high
+      reason: Same as HSC anchor; 50% plus half of 68% rule
+      area: Y12_The_normal_distribution
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q4  key 2026-Killara-AT4-STD-Q4  id 8109
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 3
+  page_end: 3
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:11|Earning money|Ways of earning
+  home_source: computed
+  option A
+    latex: 3770.00
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: 3322.31
+    is_correct: 1
+    key_source: extracted
+  option C
+    latex: 494.81
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: 2827.50
+    is_correct: 0
+    key_source: extracted
+  solution 12355
+    source: extracted
+    latex: |
+      The weekly pay with holiday loading is $942.50\times 1.175$, for 3 weeks.
+      $$\begin{aligned} \text{Holiday pay} &= 3\times 942.5\times 1.175 \\ &= \$3322.3125 \\ &\approx \$3322.31 \end{aligned}$$
+      This matches option B.
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {}
+  part -  id 12874
+    ordinal: 1
+    latex: |
+      A part-time retail assistant earns \$942.50 per week. Their holiday loading is 17.5% of their normal weekly pay, and they take 3 weeks of annual leave.
+
+      What is their total holiday pay for this leave period?
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-029
+      focus_area: Earning money
+      dot_point: Calculate leave loading by finding a percentage of eligible normal pay
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Holiday pay
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9601
+      confidence: high
+      reason: Direct holiday loading calculation over three weeks
+      area: Y11_Earning_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q5  key 2026-Killara-AT4-STD-Q5  id 8110
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 3
+  page_end: 3
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|Trigonometry|Bearings
+  home_source: computed
+  option A
+    latex: N35°E
+    is_correct: 1
+    key_source: extracted
+  option B
+    latex: N55°W
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: S55°E
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: S35°E
+    is_correct: 0
+    key_source: extracted
+  solution 12356
+    source: extracted
+    latex: |
+      The bearing of $P$ from $Q$ is measured from the north line at $Q$.
+      $$180^\circ - 145^\circ = 35^\circ$$
+      So the bearing is $\text{N}35^\circ\text{E}$, which is option A.
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {"format_note": "Diagram figure 5944_q5_1 is in the question; the solution shows no separate drawing from the guidelines."}
+  figure 5944_q5_1.png
+    page: 3
+    bbox: [224, 330, 400, 477]
+    png_path: figures/5944_q5_1.png
+    tikz_path: tikz/tex/5944_q5_1.tex
+    caption: points P and Q with north lines, 145° at P
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Two north lines with filled arrowheads, segment QP, and an arc at P from north to PQ labelled 145°. Kept the crop's not-to-scale geometry (rule 1). The 145° label moved slightly left so it clears the arc (rules 11/14). Scores fall short mainly because the scan's strokes and arrowheads are heavier and the label was shifted. Rules 1, 3, 4, 11, 14.
+  part -  id 12875
+    ordinal: 1
+    latex: |
+      The following diagram shows the position of points P and Q. Find the compass bearing of point P from point Q.
+
+      \exfigure{5944_q5_1}
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-069
+      focus_area: Trigonometry
+      dot_point: Identify and interpret true bearings and compass bearings and convert between them
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: True and compass bearings
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9548
+      confidence: medium
+      reason: Convert diagram angle to compass bearing from the other point
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q6  key 2026-Killara-AT4-STD-Q6  id 8111
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 3
+  page_end: 3
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|Relative frequency and probability|Relative and expected frequency
+  home_source: computed
+  option A
+    latex: 20
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: 25
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: 30
+    is_correct: 1
+    key_source: extracted
+  option D
+    latex: 35
+    is_correct: 0
+    key_source: extracted
+  solution 12357
+    source: extracted
+    latex: |
+      Number of red marbles picked equals relative frequency times number of trials.
+      $$\begin{aligned} 0.6\times 50 &= 30 \end{aligned}$$
+      So a red marble was picked 30 times, which is option C.
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {}
+  part -  id 12876
+    ordinal: 1
+    latex: A bag contains 5 red marbles, 3 green marbles, and 2 blue marbles. If a marble is picked at random 50 times and the relative frequency of picking a red marble is found to be 0.6, how many times was a red marble picked?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-128
+      focus_area: Relative frequency and probability
+      dot_point: Use relative frequency as an estimate of probability
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Relative frequency
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9565
+      confidence: high
+      reason: One step: relative frequency times number of trials
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q7  key 2026-Killara-AT4-STD-Q7  id 8112
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 4
+  page_end: 4
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|Bivariate data analysis|Bivariate datasets
+  home_source: computed
+  option A
+    latex: $-0.8$
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: $-0.2$
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: $0.2$
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: $0.8$
+    is_correct: 1
+    key_source: extracted
+  figure 5944_q7_1.png
+    page: 4
+    bbox: [118, 201, 507, 461]
+    png_path: figures/5944_q7_1.png
+    tikz_path: tikz/tex/5944_q7_1.tex
+    caption: scatter plot of number of bees against time
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Scatter plot with a light grey half-hour by 10-bee grid, an axis break zigzag, 14 points at the crop's values, and the outer frame. The redraw score is lower because the grid is light grey and thinner than the scan's dark grid (allowed), and serif text differs a little. Rules 1, 2, 3, 4, 6.
+  part -  id 12877
+    ordinal: 1
+    latex: |
+      Over the course of 14 days, researchers tracked and counted how many bees exited a beehive at various times each morning (from 8 am to 12 pm).
+
+      The scatter plot below displays the collected data.
+
+      What is the approximate value of the correlation coefficient for this dataset?
+
+      \exfigure{5944_q7_1}
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-115
+      focus_area: Bivariate data analysis
+      dot_point: Describe the strength of a linear relationship between two variables as strong, moderate or weak, and its direction as positive or negative
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-117
+      focus_area: Bivariate data analysis
+      dot_point: Calculate and interpret Pearson’s correlation coefficient (r) for a bivariate dataset using a scientific calculator to quantify the strength of a linear association between the two variables
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Pearson's correlation coefficient
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12610
+      source: generated
+      latex: |
+        As the time increases the number of bees leaving the hive generally increases, so the correlation is positive. This rules out A and B.
+
+        The points follow the upward trend fairly closely, with a little scatter, so the correlation is strong rather than weak. This rules out C ($0.2$).
+
+        Hence the correlation coefficient is about $0.8$, which is option D.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Source key is D.", "self_check": "Judged direction and strength from the scatter plot."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7004
+      confidence: high
+      reason: Estimate correlation coefficient from scatterplot; same as anchor
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q8  key 2026-Killara-AT4-STD-Q8  id 8113
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 5
+  page_end: 5
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: graph
+  home_topic: sub:12|Critical path analysis|Network from a precedence table
+  home_source: computed
+  option A
+    latex: \exfigure{5944_q8_1}
+    is_correct: 0
+    key_source: extracted
+    figure_key: 5944_q8_1
+  option B
+    latex: \exfigure{5944_q8_2}
+    is_correct: 0
+    key_source: extracted
+    figure_key: 5944_q8_2
+  option C
+    latex: \exfigure{5944_q8_3}
+    is_correct: 0
+    key_source: extracted
+    figure_key: 5944_q8_3
+  option D
+    latex: \exfigure{5944_q8_4}
+    is_correct: 1
+    key_source: extracted
+    figure_key: 5944_q8_4
+  figure 5944_q8_1.png
+    page: 5
+    bbox: [119, 301, 319, 417]
+    png_path: figures/5944_q8_1.png
+    tikz_path: tikz/tex/5944_q8_1.tex
+    caption: option A: network diagram A
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Option A network diagram with filled mid-edge arrowheads at 0.62 along each edge and node dots. Same frame and style as q8_2–q8_4 (rule 7). The original score falls short only because the scan's lines are thicker. Rules 3, 4, 7.
+  figure 5944_q8_2.png
+    page: 5
+    bbox: [119, 419, 339, 523]
+    png_path: figures/5944_q8_2.png
+    tikz_path: tikz/tex/5944_q8_2.tex
+    caption: option B: network diagram B
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Option B network. Moved the G label above beside edge G so it no longer runs into H, matching the crop. Same style as the other options. Rules 4, 7, 11.
+  figure 5944_q8_3.png
+    page: 5
+    bbox: [119, 541, 314, 636]
+    png_path: figures/5944_q8_3.png
+    tikz_path: tikz/tex/5944_q8_3.tex
+    caption: option C: network diagram C
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Option C network. Moved the A, C and F labels to the crop's positions, clear of the edges. Same style as the other options. Rules 4, 7, 11.
+  figure 5944_q8_4.png
+    page: 5
+    bbox: [119, 639, 324, 738]
+    png_path: figures/5944_q8_4.png
+    tikz_path: tikz/tex/5944_q8_4.tex
+    caption: option D: network diagram D
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Option D network. Raised the B label clear of its edge, as in the crop. Same style as the other options. Rules 4, 7, 11.
+  part -  id 12878
+    ordinal: 1
+    latex: |
+      Which of the network diagrams represents the activity chart shown?
+
+      \extable{5944_q8_t1}
+    marks: 1
+    needs_review: 0
+    data_table 5944_q8_t1
+      header_rows: 1
+      label_col: 0
+      rows_json: [["\\text{Activity}", "\\text{Immediate predecessors}"], ["\\text{A}", "\\text{-}"], ["\\text{B}", "\\text{A}"], ["\\text{C}", "\\text{A}"], ["\\text{D}", "\\text{C}"], ["\\text{E}", "\\text{B}"], ["\\text{F}", "\\text{D, E}"], ["\\text{G}", "\\text{F}"], ["\\text{H}", "\\text{G}"]]
+      spans_json: []
+    tag 2024 S2-12-099
+      focus_area: Critical path analysis
+      dot_point: Construct a network diagram from a precedence table or equivalent, including those involving dummy activities, limited to 10 activities
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Activity networks from precedence tables
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12611
+      source: generated
+      latex: |
+        Read the predecessors from the table.
+
+        $A$ has no predecessor, so it starts the network.
+
+        $B$ and $C$ both follow $A$, so they both start at the end of $A$.
+
+        $D$ follows $C$ and $E$ follows $B$.
+
+        $F$ follows both $D$ and $E$, so $D$ and $E$ end at the same node, where $F$ starts.
+
+        $G$ follows $F$, then $H$ follows $G$ in a single line.
+
+        Only diagram D shows this. Diagrams A and C have no activity $H$, and diagram B has $D$ following $B$ and $E$ starting from $A$.
+
+        So the correct option is D.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Source key is D.", "self_check": "Checked each diagram against the predecessor table."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9616
+      confidence: medium
+      reason: Match activity chart prerequisites to correct network diagram
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q9  key 2026-Killara-AT4-STD-Q9  id 8114
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 6
+  page_end: 6
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:11|Data analysis|Measures of centre and spread
+  home_source: computed
+  option A
+    latex: $\text{mean} > \text{mode}$
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: $\text{mode} = \text{median}$
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: $\text{mean} = \text{median}$
+    is_correct: 1
+    key_source: extracted
+  option D
+    latex: $\text{median} > \text{mean}$
+    is_correct: 0
+    key_source: extracted
+  solution 12358
+    source: extracted
+    latex: |
+      From the dot plot, there are $n=20$ games.
+
+      The median is the mean of the 10th and 11th scores.
+      $$\text{median} = 2.5$$
+      $$\text{mode} = 3$$
+      $$\text{mean} = \dfrac{50}{20} = 2.5$$
+      So the mean equals the median, which is option C.
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {}
+  figure 5944_q9_1.png
+    page: 6
+    bbox: [139, 88, 485, 227]
+    png_path: figures/5944_q9_1.png
+    tikz_path: tikz/tex/5944_q9_1.tex
+    caption: dot plot of goals scored per game
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Dot plot with counts 3,3,4,5,2,2,1 for 0–6 goals, with ticks and tick labels. The title is in the house bold serif instead of the crop's bold sans-serif (rule 19), which explains most of the remaining red. The stray scan speck was dropped.
+  part -  id 12879
+    ordinal: 1
+    latex: |
+      The dot plot below shows the number of goals Jessica scored in each lacrosse game last season.
+
+      \exfigure{5944_q9_1}
+
+      Which statement about the dot plot is correct?
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-098
+      focus_area: Data analysis
+      dot_point: Interpret and analyse dot plots, line graphs, sector graphs, stem-and-leaf plots, back-to-back stem-and-leaf plots and divided bar charts related to real-world applications
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-102
+      focus_area: Data analysis
+      dot_point: Describe the mean, median and mode as measures of centre and calculate their values for a dataset in graphical form and tabular form, using a scientific calculator and other digital tools
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Dot plots and stem-and-leaf plots
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Mean
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Median
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Mode
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7061
+      confidence: medium
+      reason: Compute mean, median and mode from dot plot; compare
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q10  key 2026-Killara-AT4-STD-Q10  id 8115
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 6
+  page_end: 6
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:11|Formulas and equations|Change the subject
+  home_source: computed
+  option A
+    latex: $m = \dfrac{C+450}{5}$
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: $m = 5C - 450$
+    is_correct: 1
+    key_source: extracted
+  option C
+    latex: $m = \dfrac{C-450}{5}$
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: $m = 5C + 450$
+    is_correct: 0
+    key_source: extracted
+  part -  id 12880
+    ordinal: 1
+    latex: |
+      Darlington Taxi's calculate the cost of a journey using the formula $C = \dfrac{m+450}{5}$ where $m$ is the number of miles travelled and $C$ is the cost.
+
+      Rearrange the formula to make the number of miles travelled the subject.
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-009
+      focus_area: Formulas and equations
+      dot_point: Change the subject of linear and non-linear formulas limited to quadratics of the form y=ax^2+c to solve problems and make decisions about solutions in the context of the problem
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Changing the subject of a formula
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12612
+      source: generated
+      latex: |
+        Start with the formula.
+        $$C = \dfrac{m+450}{5}$$
+        Multiply both sides by $5$.
+        $$5C = m + 450$$
+        Subtract $450$ from both sides.
+        $$m = 5C - 450$$
+        This is option B.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.98, "generated_note": "Source key is B.", "self_check": "Substituted m = 5C - 450 back into the formula and got C."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6958
+      confidence: medium
+      reason: Two-step rearrangement to change subject of formula
+      area: Y11_Formulas_and_equations
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q11  key 2026-Killara-AT4-STD-Q11  id 8116
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 6
+  page_end: 6
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|Investment and loans|Shares and dividends
+  home_source: computed
+  option A
+    latex: Increase in share price
+    is_correct: 1
+    key_source: extracted
+  option B
+    latex: Decrease in share price
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: Increase in annual dividend
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: None of above
+    is_correct: 0
+    key_source: extracted
+  part -  id 12881
+    ordinal: 1
+    latex: Considering back to the dividend yield formula, which of the following would be a reason for a stock’s dividend yield to decrease (assuming all other variables remained constant)?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-037
+      focus_area: Investment and loans
+      dot_point: Calculate the dividend paid and the dividend yield on shares (excluding franked dividends)
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Dividends and dividend yield
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12613
+      source: generated
+      latex: |
+        The dividend yield formula is
+        $$\text{dividend yield} = \dfrac{\text{annual dividend}}{\text{share price}} \times 100\%$$
+        The share price is in the denominator, so an increase in the share price makes the yield smaller (with the dividend unchanged).
+
+        A decrease in share price, or an increase in the annual dividend, would make the yield larger.
+
+        So the correct option is A.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Formula not printed in this question; the standard dividend yield formula was used.", "self_check": "Checked effect of each variable on the ratio."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9628
+      confidence: medium
+      reason: Conceptual: price in denominator of dividend yield formula
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q12  key 2026-Killara-AT4-STD-Q12  id 8117
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 7
+  page_end: 7
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|Ratios and rates|Rates
+  home_source: computed
+  option A
+    latex: 5.8 L/100 km
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: 6.3 L/100 km
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: 7.5 L/100 km
+    is_correct: 1
+    key_source: extracted
+  option D
+    latex: 8.0 L/100 km
+    is_correct: 0
+    key_source: extracted
+  solution 12359
+    source: extracted
+    latex: |
+      Fuel consumption in L/100 km is litres used divided by distance, times 100.
+      $$\begin{aligned} \dfrac{42}{560}\times 100 &= 7.5 \text{ L/100 km} \end{aligned}$$
+      This is option C.
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {}
+  part -  id 12882
+    ordinal: 1
+    latex: A car travels 560 km on 42 L of fuel. What is the fuel consumption of the car?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-090
+      focus_area: Ratios and rates
+      dot_point: Examine fuel consumption rates to compare the efficiency of vehicles
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Fuel consumption
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9621
+      confidence: high
+      reason: Direct fuel consumption rate in L/100 km
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q13  key 2026-Killara-AT4-STD-Q13  id 8118
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 7
+  page_end: 7
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:12|Ratios and rates|Rates
+  home_source: computed
+  option A
+    latex: \$2571.93
+    is_correct: 1
+    key_source: extracted
+  option B
+    latex: \$1608.00
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: \$5787.93
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: \$2784.93
+    is_correct: 0
+    key_source: extracted
+  figure 5944_q13_1.png
+    page: 7
+    bbox: [90, 270, 315, 434]
+    png_path: figures/5944_q13_1.png
+    caption: spreadsheet of annual car costs
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: A spreadsheet screenshot, so it is transcribed as a table and not drawn (rule 8). The spreadsheet's column letters and row numbers 1-10 are kept, including the empty rows 7, 9 and 10. Bold text is kept. The Column A words are left-aligned with \lcell as on the paper. Column B is centred, because there is no right-align option; on the paper these values are right-aligned.
+    redraw_table_id: Tf5061
+  part -  id 12883
+    ordinal: 1
+    latex: |
+      The following spreadsheet can be used to calculate the annual cost of running a car.
+
+      \exfigure{5944_q13_1}
+
+      What is the value of X, the total annual fuel cost?
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-045
+      focus_area: Managing money
+      dot_point: Examine the ongoing costs of a vehicle
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.65
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-046
+      focus_area: Managing money
+      dot_point: Use a spreadsheet to model the costs of purchasing, running and maintaining a vehicle
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.65
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-090
+      focus_area: Ratios and rates
+      dot_point: Examine fuel consumption rates to compare the efficiency of vehicles
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.65
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Fuel consumption
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Running costs of a vehicle
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12614
+      source: generated
+      latex: |
+        The total is the sum of all the annual costs, so the fuel cost is the total minus the other costs.
+        $$\begin{aligned} \text{other costs} &= 213 + 540 + 675 + 180 \\ &= \$1608.00 \end{aligned}$$
+        $$\begin{aligned} X &= 4179.93 - 1608.00 \\ &= \$2571.93 \end{aligned}$$
+        This is option A.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.98, "generated_note": "Source key is A.", "self_check": "213+540+675+180=1608; 4179.93-1608=2571.93."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9550
+      confidence: high
+      reason: Subtract listed costs from spreadsheet total
+      area: Y11_Managing_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q14  key 2026-Killara-AT4-STD-Q14  id 8119
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 8
+  page_end: 8
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: sub:11|Applications of measurement|Perimeter, area and volume
+  home_source: computed
+  option A
+    latex: $720\ \text{m}^2$
+    is_correct: 1
+    key_source: extracted
+  option B
+    latex: $880\ \text{m}^2$
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: $1140\ \text{m}^2$
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: $1440\ \text{m}^2$
+    is_correct: 0
+    key_source: extracted
+  figure 5944_q14_1.png
+    page: 8
+    bbox: [90, 104, 314, 293]
+    png_path: figures/5944_q14_1.png
+    tikz_path: tikz/tex/5944_q14_1.tex
+    caption: block of land with widths 23 m, 15 m, 19 m and height 40 m
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Grey block of land, bounded on the left by the inner edge of the curved road. The road is two smooth S-curves fitted to the crop. Shown as in the crop: the dashed 15 m width, the right-angle marks, the double equal-ticks, the dotted 40 m dimension line with filled arrowheads and end caps, the rotated 'road' label, and NOT TO SCALE. Remaining overlay colour comes from the scan's road strokes, its lighter grey, and Times versus txfonts glyphs. Rules 1, 2, 3, 4, 5, 6a.
+  part -  id 12884
+    ordinal: 1
+    latex: |
+      The shaded region represents a block of land bounded on one side by a road.
+
+      \exfigure{5944_q14_1}
+
+      What is the approximate area of the block of land, using the Trapezoidal rule.
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-063
+      focus_area: Applications of measurement
+      dot_point: Apply the Trapezoidal rule Aapprox(h)/(2)(d_f+d_l), where A is the area, d_f and d_l are the lengths of the parallel sides of the trapezium, d_f is the first length and d_l is the last length, and h is the perpendicular distance between them, to solve a variety of practical problems involving area, volume and capacity for up to four applications
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Trapezoidal rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12615
+      source: generated
+      latex: |
+        The trapezoidal rule is $A \approx \dfrac{h}{2}\left(d_f + d_l + 2(d_m)\right)$.
+
+        The three parallel widths are $23$, $15$ and $19$ m. The $40$ m side is split into two equal parts, so $h = \dfrac{40}{2} = 20$ m.
+        $$\begin{aligned} A &\approx \dfrac{20}{2}\left(23 + 2\times 15 + 19\right) \\ &= 10 \times 72 \\ &= 720 \text{ m}^2 \end{aligned}$$
+        This is option A.
+      source_document_id: 5944
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "Source key is A.", "self_check": "10*(23+30+19)=720; matches option A."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7124
+      confidence: high
+      reason: Two applications of trapezoidal rule from diagram
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q15  key doc300-Q9  id 8120
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 8
+  page_end: 8
+  needs_review: 0
+  review_status: unreviewed
+  options_layout: text
+  home_topic: special:removed
+  home_source: computed
+  option A
+    latex: $28\ \text{cm}^2$ and $54\ \text{cm}^2$
+    is_correct: 0
+    key_source: extracted
+  option B
+    latex: $36\ \text{cm}^2$ and $42\ \text{cm}^2$
+    is_correct: 0
+    key_source: extracted
+  option C
+    latex: $38.25\ \text{cm}^2$ and $41.25\ \text{cm}^2$
+    is_correct: 0
+    key_source: extracted
+  option D
+    latex: $33.75\ \text{cm}^2$ and $46.75\ \text{cm}^2$
+    is_correct: 1
+    key_source: extracted
+  solution 12360
+    source: extracted
+    latex: |
+      Each measurement is to the nearest cm, so it is accurate to $\pm 0.5$ cm.
+
+      Upper bound uses the largest length and width:
+      $$8.5\times 5.5 = 46.75 \text{ cm}^2$$
+      Lower bound uses the smallest length and width:
+      $$7.5\times 4.5 = 33.75 \text{ cm}^2$$
+      This is option D.
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {}
+  part -  id 12885
+    ordinal: 1
+    latex: |
+      The length and width of a rectangle are measured to be 8 cm and 5 cm respectively, to the nearest centimetre.
+
+      What are the lower and upper bounds for the area of the rectangle?
+    marks: 1
+    needs_review: 0
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MS-M1.1
+      dot_point: Limits of accuracy (upper and lower bounds of a measurement) are not in the 2024 course
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7010
+      confidence: high
+      reason: Identical to HSC anchor; bounds from half-unit measurement limits
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q16  key 2026-Killara-AT4-STD-Q16  id 8121
+  section: II
+  question_type: extended
+  stem_latex: |
+    The table below shows the lengths, in metres, of pathways connecting five activity centres in a training facility.
+
+    \extable{5944_q16_t1}
+  marks_total: 4
+  page_start: 12
+  page_end: 12
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Networks, paths and trees|Shortest paths and spanning trees
+  home_source: computed
+  data_table 5944_q16_t1
+    caption: lengths in metres of pathways between activity centres
+    header_rows: 1
+    label_col: 1
+    rows_json: [["", "A", "B", "C", "D", "E"], ["A", "-", "180", "", "", "310"], ["B", "180", "-", "100", "150", ""], ["C", "", "100", "-", "220", "200"], ["D", "", "150", "220", "-", "350"], ["E", "310", "", "200", "350", "-"]]
+    spans_json: []
+  part a  id 12886
+    ordinal: 1
+    latex: |
+      Draw a weighted graph to represent the training facility.
+
+      \exfigure{5944_q16_1}
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-075
+      focus_area: Networks, paths and trees
+      dot_point: Construct a network diagram to represent information from a given table or map, showing weighted and directed edges
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Drawing networks from tables and maps
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12361
+      source: extracted
+      latex: \exfigure{5944_q16_s1}
+      marks_breakdown: 2: correct response with weights; 1: 1 mistake with correct working and response; 0: 2 or more incorrect paths
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "One mistake, with correct working and response"], [0, "Two or more incorrect paths"]]
+      meta_json: {}
+    figure 5944_q16_1.png
+      page: 12
+      bbox: [85, 302, 324, 439]
+      png_path: figures/5944_q16_1.png
+      tikz_path: tikz/tex/5944_q16_1.tex
+      caption: points A to E for drawing the weighted graph
+      redraw_status: ok
+      redraw_class: other
+      redraw_notes: Five dots A to E with italic labels, at the crop's positions. Rules 1, 2, 19.
+    figure 5944_q16_s1.png
+      page: 34
+      bbox: [53, 315, 204, 400]
+      png_path: figures/5944_q16_s1.png
+      tikz_path: tikz/tex/5944_q16_s1.tex
+      caption: solution sketch: hand-drawn weighted graph
+      redraw_status: approx
+      redraw_class: other
+      redraw_notes: Clean weighted graph replacing the pink hand sketch. The five vertices are at the crop's positions. The 7 edges are AB 180, BC 100, BD 150, CD 220, CE 200, AE 310 and DE 350, read from the handwriting. The question's table was not available to check these weights. Edges are straight except BD, which is curved outward as in the sketch so the 150 and 220 labels have room. Weights sit clear of all edges (label check passes). It took one extra label-only compile to clear the overlap check. The overlay score is low because the original is a wobbly hand sketch with tiny printed letters. Rules 6, 6a, 11, 17, 22.
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7079
+      confidence: high
+      reason: Draw weighted network directly from distance table
+      area: Y11_Networks_paths_and_trees
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 12887
+    ordinal: 2
+    latex: |
+      Draw a weighted minimum spanning tree for the training facility.
+
+      \exfigure{5944_q16_2}
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-078
+      focus_area: Networks, paths and trees
+      dot_point: Determine the minimum spanning tree of a network with weighted edges, using any method
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Minimum spanning trees
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12362
+      source: extracted
+      latex: \exfigure{5944_q16_s2}
+      marks_breakdown: 2: correct response with weights; 1: 1 mistake with correct working and response; 0: 2 or more incorrect paths
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "One mistake, with correct working and response"], [0, "Two or more incorrect paths"]]
+      meta_json: {}
+    figure 5944_q16_2.png
+      page: 12
+      bbox: [85, 495, 324, 632]
+      png_path: figures/5944_q16_2.png
+      tikz_path: tikz/tex/5944_q16_2.tex
+      caption: points A to E for drawing the minimum spanning tree
+      redraw_status: ok
+      redraw_class: other
+      redraw_notes: Same as q16_1: five dots A to E with italic labels at the crop's positions. Identical in style to q16_1. Rules 1, 2, 19.
+    figure 5944_q16_s2.png
+      page: 34
+      bbox: [204, 315, 343, 415]
+      png_path: figures/5944_q16_s2.png
+      tikz_path: tikz/tex/5944_q16_s2.tex
+      caption: solution sketch: hand-drawn minimum spanning tree
+      redraw_status: approx
+      redraw_class: tree
+      redraw_notes: Clean minimum spanning tree: AB, BC 100, BD 150 and CE 200, with the vertices at the crop's positions and straight edges. The sketch's AB weight looks like '160', but the s1 graph clearly says 180. The minimum spanning tree from the s1 weights (BC 100, BD 150, AB 180, CE 200) matches these edges, so 180 is used. Please check this against the question table q16_t1. It took one extra label-only compile to clear the overlap check. The low overlay score is from the hand sketch. Rules 6, 11, 17, 18.
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7080
+      confidence: high
+      reason: Standard minimum spanning tree algorithm applied
+      area: Y11_Networks_paths_and_trees
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q17  key 2023-Oakhill-AT2-STD-Q12  id 8122
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 13
+  page_end: 13
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Rates
+  home_source: computed
+  solution 12363
+    source: extracted
+    latex: |
+      Convert water use to kilolitres.
+      $$9900 \text{ L} = 9.9 \text{ kL}$$
+      Annual energy cost:
+      $$0.42\times 175 = \$73.50$$
+      Annual water cost:
+      $$2.35\times 9.9 = \$23.265$$
+      Total cost:
+      $$\begin{aligned} 73.5 + 23.265 &= \$96.765 \\ &\approx \$96.77 \end{aligned}$$
+      $$\therefore\ \text{annual running cost} = \$96.77$$
+    marks_breakdown: 3: correct response and rounding; 2: substantial progress: 2 correct processes; 1: part progress: 1 correct process
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[3, "Correct answer"], [2, "Two correct processes, or equivalent merit"], [1, "One correct process, or equivalent merit"]]
+    meta_json: {}
+  part -  id 12888
+    ordinal: 1
+    latex: |
+      A new model washing machine has an energy consumption of 175 kWh per year, and uses an average of 9 900 L of water per year.
+
+      Energy is charged at \$0.42/kWh and the cost of water supply is \$2.35/kL.
+
+      What is the annual running cost of the washing machine?
+    marks: 3
+    needs_review: 0
+    tag 2024 S11-047
+      focus_area: Managing money
+      dot_point: Calculate household costs including electricity, water and gas usage from household bills
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-092
+      focus_area: Ratios and rates
+      dot_point: Apply units of energy to calculate kilowatt hours and solve problems involving the consumption of energy
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Energy and power
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Household bills
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6966
+      confidence: medium
+      reason: Two rate costs with litre to kilolitre conversion, summed
+      area: Y11_Managing_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q18  key 2022-Manly-AT4-STD-Q18  id 8123
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 13
+  page_end: 13
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Investment and loans|Credit cards
+  home_source: computed
+  solution 12364
+    source: extracted
+    latex: |
+      Using compound interest with rate $0.052\% = 0.00052$ per day over 21 days:
+      $$\begin{aligned} A &= 480\times(1+0.00052)^{21} \\ &= \$485.26895 \end{aligned}$$
+      Interest is the final amount minus the principal.
+      $$\begin{aligned} I &= 485.26895 - 480 \\ &\approx \$5.27 \end{aligned}$$
+    marks_breakdown: 2: answer question, justified; 1: 1 mistake with correct working and response
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[2, "Correct answer"], [1, "One mistake, with correct working and response"]]
+    meta_json: {}
+  part -  id 12889
+    ordinal: 1
+    latex: |
+      Interest on a particular credit card is charged at 0.052% compound interest per day, on the outstanding balances.
+
+      How much interest will be charged on \$480, outstanding on the credit card for 21 days?
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-053
+      focus_area: Investment and loans
+      dot_point: Calculate the compound interest charged on a purchase, transaction or outstanding balance for a given number of days, with and without using digital tools
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Credit card interest
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7047
+      confidence: high
+      reason: Daily compound interest on credit card, subtract principal
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q19  key 2026-Killara-AT4-STD-Q19  id 8124
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 14
+  page_end: 14
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Formulas and equations|BAC
+  home_source: computed
+  solution 12365
+    source: extracted
+    latex: |
+      \exfigure{5944_q19_s1}
+
+      Total standard drinks, from the table:
+      $$\begin{aligned} N &= 2\times 0.6 + 1.2 + 1\times 2 \\ &= 4.4 \end{aligned}$$
+      Hours drinking, 8:30 pm to 1 am:
+      $$H = 4.5 \text{ h}$$
+      Using the given formula with $M=75$:
+      $$\begin{aligned} BAC &= \dfrac{10\times 4.4 - 7.5\times 4.5}{6.8\times 75} \\ &\approx 0.02 \end{aligned}$$
+      Since $0.02 < 0.05$, Sam is legally safe to drive home.
+    marks_breakdown: 2: answer question, justified; 1: 1 mistake with correct working and response
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[2, "Correct answer"], [1, "One mistake, with correct working and response"]]
+    meta_json: {"format_note": "Source's \\exfigure{5944_q19_s1} kept; the table values (0.6, 1.2, 1 per drink) are as in the source."}
+  figure 5944_q19_s1.png
+    page: 34
+    bbox: [53, 611, 223, 715]
+    png_path: figures/5944_q19_s1.png
+    caption: solution sketch: handwritten working for BAC
+    redraw_status: keep_crop
+    redraw_class: other
+    redraw_notes: Handwritten working on lined paper, not a diagram. Every line of it is already typed into the solution text (N = 4.4, H = 4.5, BAC = 0.02 < 0.05, safe to drive), so the crop is kept and not drawn.
+  part -  id 12890
+    ordinal: 1
+    latex: |
+      The following table shows the number of standard drinks for certain common beverages:
+
+      \extable{5944_q19_t1}
+
+      Sam, who weighs 75kg, goes to a party and drinks two small glasses of beer, a large glass of wine and two small shots of vodka between 8.30pm and 1am. Sam has a full driving licence.
+
+      The legal limit for Blood Alcohol Content in NSW on a full driving licence is under 0.05.
+
+      The formula for blood alcohol content is shown below:
+
+      $$BAC_{\text{Male}} = \dfrac{(10N - 7.5H)}{6.8M}$$
+
+      where $N$ is the number of standard drinks consumed,
+
+      $H$ is the number of hours drinking,
+
+      $M$ is the person's mass in kilograms.
+
+      Sam would like to drive home from the party at 1am. Determine if he is legally safe to drive home. Justify your answer with appropriate calculations.
+    marks: 2
+    needs_review: 0
+    data_table 5944_q19_t1
+      caption: Number of standard drinks
+      header_rows: 3
+      label_col: 0
+      rows_json: [["\\text{Number of standard drinks}", "", "", "", "", ""], ["\\text{wine}", "", "\\text{beer}", "", "\\text{vodka}", ""], ["\\text{small glass}", "\\text{large glass}", "\\text{small glass}", "\\text{large glass}", "\\text{small shot}", "\\text{large shot}"], ["0.8", "1.2", "0.6", "1", "1", "1.8"]]
+      spans_json: [[0, 0, 6, 1], [1, 0, 2, 1], [1, 2, 2, 1], [1, 4, 2, 1]]
+    tag 2024 S11-004
+      focus_area: Formulas and equations
+      dot_point: Apply the formulas BAC_male=(10N-7.5H)/(6.8M) and BAC_female=(10N-7.5H)/(5.5M) to calculate and interpret blood alcohol content (BAC) based on drink consumption and body weight, where N is the number of standard drinks consumed, H is the number of hours of drinking and M is the person’s weight in kilograms
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Blood alcohol content
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6978
+      confidence: medium
+      reason: Read drinks from table, find hours, substitute BAC formula, compare
+      area: Y11_Formulas_and_equations
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q20  key 2026-Killara-AT4-STD-Q20  id 8125
+  section: II
+  question_type: short
+  stem_latex: |
+    The sizes, in square metres, of the 20 shops in a small shopping centre are summarized in the following histogram.
+
+    \exfigure{5944_q20_1}
+  marks_total: 3
+  page_start: 15
+  page_end: 15
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Data analysis|Outliers
+  home_source: computed
+  figure 5944_q20_1.png
+    page: 15
+    bbox: [197, 115, 383, 237]
+    png_path: figures/5944_q20_1.png
+    tikz_path: tikz/tex/5944_q20_1.tex
+    caption: histogram of shop areas
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Histogram with light-grey bars of frequency 4, 6, 1, 7 and 3, centred at 25 to 125, on a true frequency scale. The y labels 1 to 7 have no tick marks, as in the crop. The axis titles are upright text, with Frequency rotated. The crop's open chevron arrowheads are drawn as filled Latex heads (rule 4). Remaining colour is font glyphs (Times versus txfonts) and the arrowheads. Rules 2, 3, 4, 5, 6.
+  part a  id 12891
+    ordinal: 1
+    latex: From the histogram, describe in words the distribution of shop areas.
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-094
+      focus_area: Data analysis
+      dot_point: Represent a numerical dataset as either a frequency distribution table or a cumulative frequency distribution table and graph the associated histogram with polygon, both with and without using digital tools
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-097
+      focus_area: Data analysis
+      dot_point: Identify and describe the shape of the distribution of a dataset as either symmetric, positively skewed or negatively skewed
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Histograms and frequency polygons
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Shape of a distribution
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12366
+      source: extracted
+      latex: |
+        The histogram has two peaks, roughly symmetrical about the centre.
+        $$\therefore\ \text{the distribution is bi-modal or symmetrical}$$
+      marks_breakdown: 1: correct answer with working
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7057
+      confidence: medium
+      reason: Describe shape of histogram in words
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 12892
+    ordinal: 2
+    latex: |
+      The five-number summary of the shop area is given in the following table.
+
+      \extable{5944_q20_t1}
+
+      Determine whether there are any outliers in the data set.
+
+      Support your answer with relevant calculations.
+    marks: 2
+    needs_review: 0
+    data_table 5944_q20_t1
+      caption: five-number summary of shop area
+      header_rows: 1
+      label_col: 0
+      rows_json: [["\\text{Min}", "Q_L", "\\text{Median}", "Q_U", "\\text{Max}"], ["32", "42", "70", "101", "115"]]
+      spans_json: []
+    tag 2024 S11-111
+      focus_area: Data analysis
+      dot_point: Determine the interquartile range (IQR) of datasets
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-118
+      focus_area: Data analysis
+      dot_point: Apply Q_1-1.5times IQR and Q_3+1.5times IQR to formally identify outliers
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Outliers
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12367
+      source: extracted
+      latex: |
+        Interquartile range:
+        $$\begin{aligned} IQR &= 101 - 42 \\ &= 59 \end{aligned}$$
+        Outlier fences use $1.5\times IQR$:
+        $$\begin{aligned} 1.5\times IQR &= 59\times 1.5 \\ &= 88.5 \end{aligned}$$
+        Both $Q_L - 88.5$ is less than the lowest value and $Q_U + 88.5$ is greater than the largest value.
+        $$\therefore\ \text{there are no outliers}$$
+      marks_breakdown: 2: correct answer with working; 1: part progress, IQR
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Finds the IQR, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7129
+      confidence: high
+      reason: Standard outlier test using IQR fences from five-number summary
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q21  key 2026-Killara-AT4-STD-Q21  id 8126
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 16
+  page_end: 16
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Earning money|Taxation
+  home_source: computed
+  solution 12368
+    source: extracted
+    latex: |
+      Gary is in the bracket where tax is $\$3572 + 0.325$ for each dollar over $\$37\,000$.
+      $$3572 + 0.325\times(\text{Income} - 37000) = 19822$$
+      So
+      $$\begin{aligned} 0.325\times(\text{Income} - 37000) &= 16250 \\ \text{Income} - 37000 &= 50000 \\ \text{Income} &= \$87\,000 \end{aligned}$$
+      Medicare levy:
+      $$\begin{aligned} 2\%\times 87000 &= \$1740 \end{aligned}$$
+    marks_breakdown: 3: correct answer with working; 2: part progress, works out taxable income; 1: uses correct row of table
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[3, "Correct answer"], [2, "Finds the taxable income, or equivalent merit"], [1, "Uses the correct row of the table, or equivalent merit"]]
+    meta_json: {"format_note": "Source second line wrote Income - 3700 (typo); corrected to 37000, since the next lines use 37000."}
+  part -  id 12893
+    ordinal: 1
+    latex: |
+      The table below shows that tax rates for various levels of income.
+
+      \extable{5944_q21_t1}
+
+      The Medicare levy is calculated as 2% of a person’s taxable income.
+
+      Gary paid \$19 822 in tax(excluding the Medicare levy) for the past financial year. How much was Gary required to pay for the Medicare levy?
+    marks: 3
+    needs_review: 0
+    data_table 5944_q21_t1
+      caption: tax rates
+      header_rows: 1
+      label_col: 0
+      rows_json: [["\\text{Taxable Income (\\$)}", "\\text{Tax payable}"], ["\\text{\\$0 to \\$18,200}", "\\text{Nil}"], ["\\text{\\$18,201 to \\$37,000}", "\\text{19c for each \\$1 over \\$18,200}"], ["\\text{\\$37,001 to \\$90,000}", "\\text{\\$3,572 plus 32.5c for each \\$1 over \\$37,000}"], ["\\text{\\$90,001 to \\$180,000}", "\\text{\\$20,797 plus 37c for each \\$1 over \\$90,000}"], ["\\text{\\$180,001 and over}", "\\text{\\$54,097 plus 45c for each \\$1 over \\$180,000}"]]
+      spans_json: []
+    tag 2024 S11-032
+      focus_area: Earning money
+      dot_point: Determine tax payable by interpreting and applying information in tax tables
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-034
+      focus_area: Earning money
+      dot_point: Calculate the Medicare levy from taxable income
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Income tax
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9641
+      confidence: medium
+      reason: Work tax table backwards to income, then compute Medicare levy
+      area: Y11_Earning_money
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q22  key 2026-Killara-AT4-STD-Q22  id 8127
+  section: II
+  question_type: extended
+  stem_latex: |
+    Jelena borrows \$24 000 through a reducing balance loan.
+
+    Interest is calculated monthly (with each month considered as $\dfrac{1}{12}$ of a year).
+
+    Repayments of \$800.00 are deducted each month after the interest is added.
+
+    Jelena uses the spreadsheet below, to show the progress of the loan.
+
+    \extable{5944_q22_t1}
+  marks_total: 4
+  page_start: 17
+  page_end: 17
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Investment and loans|Loans
+  home_source: computed
+  data_table 5944_q22_t1
+    caption: loan spreadsheet
+    header_rows: 1
+    label_col: 1
+    rows_json: [["", "A", "B", "C", "D", "E"], ["1", "N", "P", "I", "P+I", "P+I-R"], ["2", "1", "\\$24{,}000.00", "\\$160.00", "\\$24{,}160.00", "\\$23{,}360.00"], ["3", "2", "\\$23{,}360.00", "\\$155.73", "\\$23{,}515.73", "\\$22{,}715.73"], ["4", "3", "\\$22{,}715.73", "\\$151.44", "\\$22{,}867.17", "\\$22{,}067.17"], ["5", "4", "\\$22{,}067.17", "\\$147.11", "\\$22{,}214.29", "\\$21{,}414.29"], ["6", "5", "", "", "", "X"]]
+    spans_json: []
+  part a  id 12894
+    ordinal: 1
+    latex: What is the annual percentage interest rate?
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-045
+      focus_area: Investment and loans
+      dot_point: Model a reducing balance loan as an application of compound interest with periodic repayments in tabular form for up to four time periods, with and without using digital tools
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-046
+      focus_area: Investment and loans
+      dot_point: Use a spreadsheet to model and solve problems involving a reducing balance loan in a variety of contexts
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Reducing balance loan tables
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12369
+      source: extracted
+      latex: |
+        Monthly interest is $160$ on a balance of $\$24\,000$, so annual rate is 12 times the monthly rate.
+        $$\begin{aligned} r &= \dfrac{160}{24000}\times 100\times 12 \\ &= 8\% \end{aligned}$$
+      marks_breakdown: 2: correct answer with working; 1: part progress
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Part progress, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7109
+      confidence: medium
+      reason: Monthly rate from spreadsheet interest, scale to annual rate
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 12895
+    ordinal: 2
+    latex: Complete the next row to find the amount $X$, which would appear in cell E6.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-045
+      focus_area: Investment and loans
+      dot_point: Model a reducing balance loan as an application of compound interest with periodic repayments in tabular form for up to four time periods, with and without using digital tools
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-046
+      focus_area: Investment and loans
+      dot_point: Use a spreadsheet to model and solve problems involving a reducing balance loan in a variety of contexts
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Reducing balance loan tables
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12370
+      source: extracted
+      latex: |
+        The next row of the spreadsheet is:
+        $$21\,414.29 \mid 142.76 \mid 21\,557.05 \mid 20\,757.05$$
+        so $X = 20\,757.05$.
+      marks_breakdown: 2: correct answer with working; 1: part progress, 2 numbers correct
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Two numbers correct, or equivalent merit"]]
+      meta_json: {"format_note": "Row values kept from source; X = 20757.05 is the last cell of the row (assumed to be cell E6)."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 6973
+      confidence: high
+      reason: Complete next reducing-balance spreadsheet row
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q23  key 2026-Killara-AT4-STD-Q23  id 8128
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 18
+  page_end: 18
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: special:removed
+  home_source: computed
+  solution 12371
+    source: extracted
+    latex: |
+      The precision is $0.1$ cm.
+
+      Absolute error is half the precision:
+      $$\dfrac{1}{2}\times 0.1 = 0.05 \text{ cm}$$
+      Percentage error:
+      $$\begin{aligned} \dfrac{0.05}{8.0}\times 100\% &= 0.625\% \end{aligned}$$
+    marks_breakdown: 2: correct answer with working; 1: part progress, eg precision and progress on abs error
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[2, "Correct answer"], [1, "Finds the precision and progress on absolute error, or equivalent merit"]]
+    meta_json: {}
+  part -  id 12896
+    ordinal: 1
+    latex: |
+      A rock is measured to be 8.0 cm in length, correct to one decimal place.
+
+      What is the percentage error in this measurement?
+    marks: 2
+    needs_review: 0
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MS-M1.1
+      dot_point: Percentage error in measurement is not in the 2024 course
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7172
+      confidence: high
+      reason: Absolute error half precision, then percentage error
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q24  key 2026-Killara-AT4-STD-Q24  id 8129
+  section: II
+  question_type: short
+  stem_latex: |
+    The floor plan of a house is shown below. Scale is 1:180.
+
+    \exfigure{5944_q24_1}
+  marks_total: 2
+  page_start: 18
+  page_end: 18
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Ratios and rates|Ratios
+  home_source: computed
+  figure 5944_q24_1.png
+    page: 18
+    bbox: [57, 321, 364, 485]
+    png_path: figures/5944_q24_1.png
+    tikz_path: tikz/tex/5944_q24_1.tex
+    caption: house floor plan with 24.2 mm dimension marked on Bed 2
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Floor plan redrawn on the crop's pixel grid. Same walls, window gaps (windows drawn as outlined rectangles), all 5 door swings (true quarter arcs), and the bath, kitchen and robe fixtures and room labels. Walls 0.9pt, fixtures 0.6pt (rules 3/9). The checkered bath tiles became flat light grey, because the house style has no checker pattern (rules 5, 6). Round 2 shrank the T and WC labels to clear their boxes (rule 11). The caption's 24.2 mm dimension on Bed 2 does not appear in the crop, so it was not added; check the source page if Q24(b) needs it. Remaining red: scan stroke thickness and the grey tile pattern.
+  part a  id 12897
+    ordinal: 1
+    latex: How many doors are in this house?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-080
+      focus_area: Ratios and rates
+      dot_point: Estimate and compare quantities, materials and costs using measurements taken from scale drawings and building plans with commonly used symbols
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Scale drawings and building plans
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12372
+      source: extracted
+      latex: $$5 \text{ doors}$$
+      marks_breakdown: 1: correct answer
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9684
+      confidence: medium
+      reason: Read door symbols from floor plan
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 12898
+    ordinal: 2
+    latex: What is the length of bedroom 2? Answer in metres correct to one decimal place.
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-080
+      focus_area: Ratios and rates
+      dot_point: Estimate and compare quantities, materials and costs using measurements taken from scale drawings and building plans with commonly used symbols
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Scale drawings and building plans
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12373
+      source: extracted
+      latex: |
+        Scale $1:180$, so multiply the plan length by 180.
+        $$\begin{aligned} 24.2\times 180 &= 4356 \text{ mm} \\ &= 4.356 \text{ m} \\ &\approx 4.4 \text{ m} \end{aligned}$$
+      marks_breakdown: 1: correct answer, ignore units
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer, ignore units"]]
+      meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9684
+      confidence: medium
+      reason: Apply scale factor to plan measurement, convert to metres
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q25  key 2026-Killara-AT4-STD-Q25  id 8130
+  section: II
+  question_type: short
+  stem_latex: |
+    A swimming pool is the shape of a trapezoidal prism as shown below.
+
+    \exfigure{5944_q25_1}
+  marks_total: 3
+  page_start: 19
+  page_end: 19
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Applications of measurement|Perimeter, area and volume
+  home_source: computed
+  figure 5944_q25_1.png
+    page: 19
+    bbox: [57, 137, 369, 224]
+    png_path: figures/5944_q25_1.png
+    tikz_path: tikz/tex/5944_q25_1.tex
+    caption: trapezoidal prism pool 38.8 m long, 10.5 m wide, depths 1.5 m and 3.2 m
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Trapezoidal prism pool drawn with the crop's vertices. Faces shaded in grey tones close to the crop (top light, floor seen through the surface mid grey, front and end faces darker, kept below solid black per rule 5). Hidden edges use aux dashes, the two right-angle marks are kept, and the 4 dimension labels sit where the crop has them. Round 2 darkened the greys to match the scan.
+  part a  id 12899
+    ordinal: 1
+    latex: Find the volume of the pool in cubic metres.
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-062
+      focus_area: Applications of measurement
+      dot_point: Solve practical problems involving volume and capacity of prisms, cylinders, spheres, cones, pyramids and composite solids in a variety of contexts
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Volume of prisms and cylinders
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12374
+      source: extracted
+      latex: |
+        Volume is the trapezium cross-section area times the length.
+        $$\begin{aligned} V &= \dfrac{1}{2}(1.5+3.2)\times 38.8\times 10.5 \\ &\approx 957.39 \text{ m}^3 \end{aligned}$$
+      marks_breakdown: 2: correct answer with working; 1: part progress, eg volume but wrong trapezium error
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Correct method with an error in the trapezium, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9560
+      confidence: medium
+      reason: Trapezium cross-section area times length for prism volume
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 12900
+    ordinal: 2
+    latex: Find the capacity of the pool in megalitres correct to 4 significant figures.
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-055
+      focus_area: Applications of measurement
+      dot_point: Identify and convert between units of volume and capacity, using 1 cm^3=1 mL, 1 m^3=1000 L=1 kL and 1000 kL=1 ML
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-057
+      focus_area: Applications of measurement
+      dot_point: Apply scientific notation to represent numbers involving standard prefixes: nano- (n) for 10^-9, micro- (µ) for 10^-6, milli- (m) for 10^-3, centi- (c) for 10^-2, kilo- (k) for 10^3, mega- (M) for 10^6, giga- (G) for 10^9 and tera- (T) for 10^12, with and without a required number of significant figures
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Scientific notation and prefixes
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Units of measurement
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12375
+      source: extracted
+      latex: |
+        Since $1 \text{ m}^3 = 1 \text{ kL}$ and $1000 \text{ kL} = 1 \text{ ML}$:
+        $$\begin{aligned} 957.39 \text{ kL} &= 0.95739 \text{ ML} \\ &\approx 0.9574 \text{ ML} \end{aligned}$$
+        This is to 4 significant figures.
+      marks_breakdown: 1: correct answer with working
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"format_note": "Source wrote Kl; changed to kL."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7118
+      confidence: high
+      reason: Single unit conversion kL to ML with significant-figure rounding.
+      area: Y11_Applications_of_measurement
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q26  key 2026-Killara-AT4-STD-Q26  id 8131
+  section: II
+  question_type: extended
+  stem_latex: |
+    A yacht leaves point P and sails 12 km on a bearing of $055^\circ$ to point $Q$.
+
+    Another yacht leaves point $P$ and sails on a Compass bearing of $80^\circ$ to point $R$.
+
+    The distance between $Q$ and $R$ is 8.5 km.
+
+    \exfigure{5944_q26_1}
+
+    NOT TO SCALE
+  marks_total: 5
+  page_start: 20
+  page_end: 20
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Trigonometry|Bearings
+  home_source: computed
+  figure 5944_q26_1.png
+    page: 20
+    bbox: [57, 160, 272, 330]
+    png_path: figures/5944_q26_1.png
+    tikz_path: tikz/tex/5944_q26_1.tex
+    caption: triangle PQR with bearings and distances
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Bearing diagram NOT TO SCALE, kept at the crop's geometry (rule 1): P, Q, R, both North arrows with filled latex heads, the 055 deg arc and the 100 deg arc exactly as the crop draws them, and the angle QRP sector shaded grey. Blue was changed to black/grey (rule 6). The crop's 100 deg arc runs from South to PR, which matches the crop and the 100 deg bearing written in the solution. Labels are clear of every line (label check passed).
+  part a  id 12901
+    ordinal: 1
+    latex: Show that the obtuse angle $\angle QRP$ is $143^\circ 22'$ to the nearest minute.
+    marks: 3
+    needs_review: 0
+    tag 2024 S2-12-065
+      focus_area: Trigonometry
+      dot_point: Apply the sine rule in a given triangle to find the value of an unknown angle, given that the unknown angle is obtuse
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-069
+      focus_area: Trigonometry
+      dot_point: Identify and interpret true bearings and compass bearings and convert between them
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-071
+      focus_area: Trigonometry
+      dot_point: Solve practical problems involving Pythagoras’ theorem, the trigonometry of right-angled and non-right-angled triangles, angles of elevation and depression, and true bearings and compass bearings
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Sine rule (angle)
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: True and compass bearings
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12376
+      source: extracted
+      latex: |
+        \exfigure{5944_q26_s1}
+
+        Angle $\angle QPR = 80^\circ - 55^\circ = 25^\circ$. Using the sine rule in triangle $PQR$:
+        $$\dfrac{\sin\angle QRP}{12} = \dfrac{\sin 25^\circ}{8.5}$$
+        So
+        $$\sin\angle QRP = \dfrac{12\sin 25^\circ}{8.5}$$
+        $$\angle QRP \approx 36^\circ 38'$$
+        The angle required is obtuse, so
+        $$180^\circ - 36^\circ 38' = 143^\circ 22'$$
+      marks_breakdown: 3: correct answer with working to the nearest minute; 2: substantial progress, incorrect rounding or correct work, wrong answer and correct rounding; 1: attempt sin rule with some correct numbers
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[3, "Correct answer"], [2, "Incorrect rounding, or correct work with wrong answer and correct rounding, or equivalent merit"], [1, "Attempts the sine rule with some correct numbers, or equivalent merit"]]
+      meta_json: {}
+    figure 5944_q26_s1.png
+      page: 36
+      bbox: [73, 36, 237, 130]
+      png_path: figures/5944_q26_s1.png
+      caption: solution sketch: handwritten sine rule working
+      redraw_status: keep_crop
+      redraw_class: other
+      redraw_notes: Not a diagram: handwritten sine-rule working (sin QRP/12 = sin25/8.5, QRP ~ 36 deg 38'). The solution text already contains all of it as typeset maths. Under rule 17 it is teacher working, not something to redraw. Suggest dropping this figure from the solution rather than showing the crop.
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7161
+      confidence: medium
+      reason: Derive angle from bearings, sine rule, then obtuse-angle case in show-that.
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
+  part b  id 12902
+    ordinal: 2
+    latex: Find the bearing of point Q from point R to the nearest degree.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-069
+      focus_area: Trigonometry
+      dot_point: Identify and interpret true bearings and compass bearings and convert between them
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-071
+      focus_area: Trigonometry
+      dot_point: Solve practical problems involving Pythagoras’ theorem, the trigonometry of right-angled and non-right-angled triangles, angles of elevation and depression, and true bearings and compass bearings
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: True and compass bearings
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12377
+      source: extracted
+      latex: |
+        The angle at $P$ is $80^\circ - 55^\circ = 25^\circ$ (source also gives $180-55-100=25$ via co-interior angles).
+
+        Angle sum in triangle $PQR$:
+        $$\angle PQR = 180^\circ - 143^\circ 22' - 25^\circ = 11^\circ 38'$$
+        Back bearing of $P$ from $Q$ is $235^\circ$, so
+        $$360^\circ - 125^\circ - 11^\circ 38' = 223^\circ 22'$$
+        Bearing of $Q$ from $R$:
+        $$223^\circ 22' - 180^\circ = 43^\circ 22' \approx 043^\circ$$
+      marks_breakdown: 2: correct answer with working; 1: part progress, eg 11°38'
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Finds $11^\\circ 38'$, or equivalent merit"]]
+      meta_json: {"format_note": "Source working kept; the final line gives 43°22' and the question asks the nearest degree, so 043° added. Source steps are terse and the bearing derivation is as the guideline wrote it."}
+    difficulty
+      band: 5
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7211
+      confidence: medium
+      reason: Bearing between non-origin points needs angle sum and back-bearing chasing.
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 5
+      wm_ai: PR
+      source: model
+
+## Q27  key 2026-Killara-AT4-STD-Q27  id 8132
+  section: II
+  question_type: extended
+  stem_latex: |
+    Andy and her biology class went to two large city parks and measured the heights of the trees in metres.
+
+    In Central Park there were 25 trees. In East Park there were 35 trees. The data sets were displayed in two box-and-whisker plots.
+
+    \exfigure{5944_q27_1}
+  marks_total: 7
+  page_start: 21
+  page_end: 22
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Data analysis|Outliers
+  home_source: computed
+  figure 5944_q27_1.png
+    page: 21
+    bbox: [57, 145, 470, 319]
+    png_path: figures/5944_q27_1.png
+    tikz_path: tikz/tex/5944_q27_1.tex
+    caption: box-and-whisker plots of tree heights, Central Park and East Park
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Two box plots on the 0 to 22 axis at the crop's scale. Central Park: 4, 4.5, 7, 9.5, 10. East Park: 2, 3, 4, 9.5, 18. Box plots 0.9pt (rule 9), axis 0.6pt, ticks every 2 like the crop, labels at the crop's positions and size.
+  part a  id 12903
+    ordinal: 1
+    latex: In which park is the tallest tree, and how high is it?
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-114
+      focus_area: Data analysis
+      dot_point: Compare and contrast the measures of centre, spread and shape using parallel box plots
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-116
+      focus_area: Data analysis
+      dot_point: Interpret box plots to draw conclusions and make inferences about a dataset
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Box plots
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12378
+      source: extracted
+      latex: $$\text{East Park, } 18 \text{ m}$$
+      marks_breakdown: 2: 2 correct answers; 1: 1 correct answer
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "One correct answer, or equivalent merit"]]
+      meta_json: {"format_note": "Only part (a) of Q27 is given in the source."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7017
+      confidence: high
+      reason: Direct reading of maximum from parallel box plots.
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 12904
+    ordinal: 2
+    latex: What is the median height of trees in Central Park?
+    marks: 1
+    needs_review: 0
+    tag 2024 S11-110
+      focus_area: Data analysis
+      dot_point: Determine the five-number summary from a set of numerical data or graphical representation
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-116
+      focus_area: Data analysis
+      dot_point: Interpret box plots to draw conclusions and make inferences about a dataset
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Box plots
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12379
+      source: extracted
+      latex: $$7 \text{ m}$$
+      marks_breakdown: 1: 1 correct answer
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"format_note": "Source answer is 7 with no unit; metres added from the question context."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7017
+      confidence: high
+      reason: Direct reading of median from a box plot.
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part c  id 12905
+    ordinal: 3
+    latex: Once a tree is 4.5m in height or taller, it is illegal to cut it down without council approval. Which park has more trees above 4.5m, justifying your answer.
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-114
+      focus_area: Data analysis
+      dot_point: Compare and contrast the measures of centre, spread and shape using parallel box plots
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-116
+      focus_area: Data analysis
+      dot_point: Interpret box plots to draw conclusions and make inferences about a dataset
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Box plots
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12380
+      source: extracted
+      latex: |
+        Central Park: the value 4.5 m is the lower quartile $Q_1$ of the box plot, so $\dfrac{3}{4}$ of the 25 trees are above it.
+        $$\dfrac{3}{4}\times 25 = 18.75$$
+        so at least 18 trees are 4.5 m or taller.
+
+        East Park: the median $Q_2$ is 4 m, so half of the 35 trees are above 4 m.
+        $$\dfrac{1}{2}\times 35 = 17.5$$
+        so about 17 trees are above 4 m, and fewer than this are above 4.5 m.
+
+        $$\therefore\ \text{Central Park has more trees above } 4.5 \text{ m}$$
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Correct justification for one park, or equivalent merit"]]
+      meta_json: {"format_note": "Source had no criteria; rubric written by us from the 2-mark allocation. Source wrote $Q_L$ for the lower quartile; shown as $Q_1$. Source states East Park figure as 17 trees above 4 m, kept."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 6982
+      confidence: medium
+      reason: Uses quartile proportions and sample sizes to compare counts above threshold.
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
+  part d  id 12906
+    ordinal: 4
+    latex: Data collectors missed a 16m tree in East Park. How could this impact Quartile 3 being as specific as possible.
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-110
+      focus_area: Data analysis
+      dot_point: Determine the five-number summary from a set of numerical data or graphical representation
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.6
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S11-119
+      focus_area: Data analysis
+      dot_point: Explain the impact of outliers on the measures of centre and spread
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.6
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Outliers
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Quartiles and interquartile range
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12381
+      source: extracted
+      latex: |
+        Positions of the five-number summary for the original data.
+
+        Central Park:
+        $$1\text{st},\ \dfrac{6\text{th}+7\text{th}}{2},\ 13\text{th},\ \dfrac{19\text{th}+20\text{th}}{2},\ 25\text{th}$$
+        East Park:
+        $$1\text{st},\ 9\text{th},\ 18\text{th},\ 27\text{th},\ 35\text{th}$$
+        With the additional 16 m tree there are 36 trees in East Park:
+        $$1\text{st},\ \dfrac{9\text{th}+10\text{th}}{2},\ \dfrac{18\text{th}+19\text{th}}{2},\ \dfrac{27\text{th}+28\text{th}}{2},\ 36\text{th}$$
+        Impact on $Q_3$:
+
+        If the 27th and 28th heights are the same, there is no change in $Q_3$.
+
+        If the 27th and 28th heights are different, $Q_3$ increases by
+        $$\dfrac{27\text{th}+28\text{th}}{2} - 27\text{th}$$
+      marks_breakdown: 2: 2 scenarios correctly indicated; 1: 1 scenario indicated or part progress in terms of 27th/28th tree heights
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Indicates one scenario, or progress in terms of the 27th and 28th tree heights, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 5
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 6963
+      confidence: medium
+      reason: Abstract reasoning on quartile positions when sample size changes parity.
+      area: Y11_Data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 5
+      wm_ai: PR
+      source: model
+
+## Q28  key 2026-Killara-AT4-STD-Q28  id 8133
+  section: II
+  question_type: short
+  stem_latex: |
+    The data is approximately modelled by a quadratic function.
+
+    This graph shows approximately how the fuel economy (litres per 100 km) changes with speed (km/h).
+
+    \exfigure{5944_q28_1}
+  marks_total: 3
+  page_start: 22
+  page_end: 22
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Algebraic relationships|Quadratic relationships
+  home_source: computed
+  figure 5944_q28_1.png
+    page: 22
+    bbox: [57, 288, 396, 493]
+    png_path: figures/5944_q28_1.png
+    tikz_path: tikz/tex/5944_q28_1.tex
+    caption: graph of fuel economy vs speed
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Fuel economy vs speed. Light grey dashed grid, axes with latex arrows, centred bold title (rule 20), rotated y label. One smooth spline goes through the 6 plotted data points, dashed from 0 to 20 and solid from 20 to 120, so the two parts join (rule 12). Curve 0.9pt, blue changed to black (rules 6, 9). The dashed start comes out slightly straighter than the crop's tail.
+  part a  id 12907
+    ordinal: 1
+    latex: Do values of $x < 0$ make sense in this context and why?
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-019
+      focus_area: Algebraic relationships
+      dot_point: Explain the limitations of a model of a quadratic relationship in a practical context and consider the values for x and y for which the quadratic model is valid
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Quadratic models
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12382
+      source: extracted
+      latex: |
+        Speed cannot be negative, so values of $x<0$ do not make sense.
+
+        $$\therefore\ \text{No, since speed is } > 0$$
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "States no, or gives a reason, or equivalent merit"]]
+      meta_json: {"format_note": "Source had no criteria; rubric written by us from the 2-mark allocation."}
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9580
+      confidence: medium
+      reason: Interpret domain restriction of model in context; brief justification.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
+  part b  id 12908
+    ordinal: 2
+    latex: At what speed is the fuel economy optimal (lowest)?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-017
+      focus_area: Algebraic relationships
+      dot_point: Analyse a given graph of a quadratic relationship and use it to solve practical problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-018
+      focus_area: Algebraic relationships
+      dot_point: Interpret the meaning of the intercepts and vertex of a parabola in a variety of contexts
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Features of a parabola
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Quadratic models
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12383
+      source: extracted
+      latex: |
+        Reading the lowest point of the graph, the speed is between 63 and 70 km/h.
+
+        $$\therefore\ \text{Accept any speed from } 63 \text{ to } 70 \text{ km/h}$$
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"format_note": "Source had no criteria; 1-mark rubric written by us."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7024
+      confidence: high
+      reason: Read turning point of graph directly.
+      area: Y12_Algebraic_relationships
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q29  key 2026-Killara-AT4-STD-Q29  id 8134
+  section: II
+  question_type: extended
+  stem_latex: |
+    A carton contains 18 eggs, made up of 12 brown eggs and 6 white eggs.
+
+    Two eggs are selected at random without replacement.
+
+    \exfigure{5944_q29_1}
+  marks_total: 6
+  page_start: 23
+  page_end: 23
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Relative frequency and probability|Multistage events
+  home_source: computed
+  figure 5944_q29_1.png
+    page: 23
+    bbox: [57, 192, 490, 441]
+    png_path: figures/5944_q29_1.png
+    tikz_path: tikz/tex/5944_q29_1.tex
+    caption: egg carton and unfinished probability tree with blank probability boxes
+    redraw_status: approx
+    redraw_class: other
+    redraw_notes: Probability tree with its answer boxes, and the key boxes for brown and white eggs, at the crop's positions. Arrows use filled latex heads. Brown egg icons use the house stipple, and the header boxes are light grey. The photo-style egg carton is simplified to a rounded tray holding 2 rows of 9 eggs (6 grey and 3 white per row). This simplified carton is why the score is low: the grey egg fills and the missing carton cups and feet. The crop's sans-serif text is in the house serif font. Kept the question's own tree layout, not the rule 21 template, because the blank boxes are part of the question. Round 2 reduced the font to the crop's size and cleared the header text from its box.
+  part a  id 12909
+    ordinal: 1
+    latex: Complete the unfinished probability tree above.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-126
+      focus_area: Relative frequency and probability
+      dot_point: Construct and use arrays, tree diagrams and probability trees to determine the outcomes and probabilities for multistage events
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Arrays and tree diagrams
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12384
+      source: extracted
+      latex: \exfigure{5944_q29_s1}
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Completes some of the tree correctly, or equivalent merit"]]
+      meta_json: {"format_note": "Source had no criteria; rubric written by us from the 2-mark allocation. Solution is the guidelines' own drawing."}
+    figure 5944_q29_s1.png
+      page: 37
+      bbox: [53, 36, 235, 132]
+      png_path: figures/5944_q29_s1.png
+      tikz_path: tikz/tex/5944_q29_s1.tex
+      caption: solution sketch: completed probability tree
+      redraw_status: ok
+      redraw_class: tree
+      redraw_notes: Completed tree drawn in the question's layout at the solution crop's size. The handwritten red answers are typeset as stacked fractions (rule 23): 2/3 and 1/3 on the first branches, then 11/17, 6/17 (after brown) and 12/17, 5/17 (after white). The teacher's 12/18 = and 6/18 = working and the blank answer boxes are left out (rule 17). The second-level probabilities sit above upward branches and below downward ones. 6/17 and 12/17 are staggered sideways because the branches between them leave too little room. The low score is from the handwriting and the font being much smaller than the original's sans serif. Text is tiny (6pt) to match the crop's half-size scale.
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7074
+      confidence: high
+      reason: Complete tree diagram with without-replacement probabilities.
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 12910
+    ordinal: 2
+    latex: Find the probability that both eggs chosen are brown.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-126
+      focus_area: Relative frequency and probability
+      dot_point: Construct and use arrays, tree diagrams and probability trees to determine the outcomes and probabilities for multistage events
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-127
+      focus_area: Relative frequency and probability
+      dot_point: Determine the probabilities of outcomes for multistage events using P(A and B)=P(A)times P(B)
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Arrays and tree diagrams
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Multistage events
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12385
+      source: extracted
+      latex: |
+        Multiply along the branches for brown then brown (second pick is without replacement).
+        $$\begin{aligned} P(B,B) &= \dfrac{2}{3}\times\dfrac{11}{17} \\ &= \dfrac{22}{51} \end{aligned}$$
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Correct product of probabilities with one error, or equivalent merit"]]
+      meta_json: {"format_note": "Source had no criteria; rubric written by us from the 2-mark allocation."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7032
+      confidence: high
+      reason: Multiply along branches, without replacement, two steps.
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part c  id 12911
+    ordinal: 3
+    latex: Find the probability that at least one of the eggs chosen is brown.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-125
+      focus_area: Relative frequency and probability
+      dot_point: Apply P(an event does not occur)=1-P(the event does occur) to calculate the probability of the complement of an event
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-127
+      focus_area: Relative frequency and probability
+      dot_point: Determine the probabilities of outcomes for multistage events using P(A and B)=P(A)times P(B)
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Arrays and tree diagrams
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Complementary events
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Multistage events
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12386
+      source: extracted
+      latex: |
+        Use the complement: at least one brown is the opposite of both white.
+        $$\begin{aligned} P(\text{at least one brown}) &= 1 - P(W,W) \\ &= 1 - \dfrac{5}{51} \\ &= \dfrac{46}{51} \end{aligned}$$
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Finds $P(W,W)$, or equivalent merit"]]
+      meta_json: {"format_note": "Source had no criteria; rubric written by us. Source gives $1-\\dfrac{5}{51}$ without showing $P(W,W)=\\dfrac{6}{18}\\times\\dfrac{5}{17}=\\dfrac{5}{51}$; value is consistent."}
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9697
+      confidence: high
+      reason: At-least-one via complement with dependent events.
+      area: Y12_Relative_frequency_and_probability
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
+
+## Q30  key 2026-Killara-AT4-STD-Q30  id 8135
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 24
+  page_end: 24
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Annuities|Present value
+  home_source: computed
+  solution 12387
+    source: extracted
+    latex: |
+      The monthly rate is
+      $$3.6\% \div 12 = 0.3\% = 0.003$$
+      Ten years is $120$ periods at $0.3\%$ per month, and twenty years is $240$ periods.
+
+      Present value of $\$1500$ for the first 10 years:
+      $$\begin{aligned} A_1 &= 1500\times 100.649 \\ &= 150973.5 \end{aligned}$$
+      The $\$900$ withdrawals start after 10 years, so their value is the PV of $\$900$ for 20 years minus the PV of $\$900$ for 10 years:
+      $$\begin{aligned} A_2 &= 900\times 100.649 = 90584.1 \\ A_3 &= 900\times 170.908 = 153817.2 \\ A_3 - A_2 &= 153817.2 - 90584.1 \\ &= 63233.1 \end{aligned}$$
+      Minimum lump sum:
+      $$\begin{aligned} &= 150973.5 + 63233.1 \\ &= 214206.6 \end{aligned}$$
+      Alternative method: the PV of $\$900$ for 20 years plus the PV of an extra $\$600$ for 10 years.
+      $$\begin{aligned} A_1 &= 900\times 170.908 = \$153817.20 \\ A_2 &= 600\times 100.649 = \$60389.40 \\ A_1 + A_2 &= \$214206.60 \end{aligned}$$
+      $$\therefore\ \text{Minimum lump sum} = \$214206.60$$
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[3, "Correct answer"], [2, "Finds the present values of the two sets of withdrawals, or equivalent merit"], [1, "Finds the monthly rate or one present value, or equivalent merit"]]
+    meta_json: {"format_note": "Source had no criteria; rubric written by us from the 3-mark allocation."}
+  figure 5944_q30_1.png
+    page: 24
+    bbox: [57, 188, 409, 342]
+    png_path: figures/5944_q30_1.png
+    caption: present value annuity factor table for rates 0.001 to 0.004 and periods 60 to 300
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Present-value annuity factor table transcribed (rule 8). Corner cell split by a diagonal: Period (n) / Rate (r). The paper prints the rate headers in italics; here they are ordinary numbers.
+    redraw_table_id: Tf5072
+  part -  id 12912
+    ordinal: 1
+    latex: |
+      Twenty years ago, Jordan deposited a single lump sum into a new bank account earning 3.6% interest per annum, compounding monthly.
+
+      Present value interest factors for an annuity of \$1 for various interest rates ((r)) and numbers of periods ((n)) are given in the table.
+
+      \exfigure{5944_q30_1}
+
+      Jordan made the following withdrawals from this account:
+
+      \begin{itemize}
+      \item \$1500 at the end of each month for the first 10 years, beginning at the end of the first month.
+      \item \$900 at the end of each month for the next 10 years, beginning at the end of the 121st month after the account was opened.
+      \end{itemize}
+
+      Calculate the minimum lump sum that Jordan could have deposited in order to make these withdrawals.
+    marks: 3
+    needs_review: 0
+    tag 2024 S2-12-058
+      focus_area: Annuities
+      dot_point: Using a table of interest factors, calculate the future value or present value of an annuity
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-061
+      focus_area: Annuities
+      dot_point: Solve annuity problems involving financial decisions regarding superannuation, savings accounts and loans
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Compound interest
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Present value of an annuity
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 6
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7221
+      confidence: medium
+      reason: Deferred annuity withdrawals; must split PV factors across two periods.
+      area: Y12_Annuities
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 6
+      wm_ai: PR
+      source: model
+
+## Q31  key 2026-Killara-AT4-STD-Q31  id 8136
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 25
+  page_end: 25
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:11|Time and location|Time and time differences
+  home_source: computed
+  solution 12388
+    source: extracted
+    latex: |
+      The time difference between Sydney and Los Angeles is
+      $$10-(-7)=17 \text{ hours}$$
+      Arrival in Sydney time:
+      $$20{:}35 \text{ is } 20{:}20 + 14 \text{ h } 15 \text{ min} = 34{:}35$$
+      So this is $34{:}35 - 24{:}00 = 10{:}35$ am Thursday in Sydney.
+
+      Subtract 17 hours to convert to Los Angeles time:
+      $$\begin{aligned} 10{:}35 - 10{:}00 &= 00{:}35 \text{ am} \\ 00{:}35 - 7 \text{ h} &= 17{:}35 \text{ Wednesday} \end{aligned}$$
+      $$\therefore\ \text{The plane lands at } 5{:}35 \text{ pm on Wednesday}$$
+    marks_breakdown: 3: correct answer from correct working; 2: further progress involving and demonstration 2 calculation; 1: some minor progress like 10+7=17
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[3, "Correct answer"], [2, "Further progress, with two correct calculations, or equivalent merit"], [1, "Some minor progress, e.g. $10+7=17$, or equivalent merit"]]
+    meta_json: {"format_note": "Source line '20:35 is ...' was not in the source; removed from the working would be cleaner, but kept as an explanatory label only."}
+  part -  id 12913
+    ordinal: 1
+    latex: |
+      Sydney is 10 hours ahead of Coordinated Universal Time (UTC +10) and Los Angeles is 7 hours behind Coordinated Universal Time (UTC $-7$).
+
+      Tony travels from Sydney to Los Angeles. His plane leaves Sydney at 8:20 pm on Wednesday local time and flies non-stop to Los Angeles.
+
+      The flight takes 14 hours and 15 minutes.
+
+      What time and day is it in Los Angeles when the plane lands?
+    marks: 3
+    needs_review: 0
+    tag 2024 S11-071
+      focus_area: Time and location
+      dot_point: Solve practical problems involving UTC
+      year_level: 11
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Practical applications of time
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7096
+      confidence: high
+      reason: Flight duration plus time-zone conversion crossing day boundary; several steps.
+      area: Y11_Time_and_location
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
+
+## Q32  key 2026-Killara-AT4-STD-Q32  id 8137
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 25
+  page_end: 25
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Investment and loans|Depreciation
+  home_source: computed
+  solution 12389
+    source: extracted
+    latex: |
+      After 3 years the declining balance value is $5000(1-0.3)^3$, so the depreciation is the original value minus this.
+      $$\begin{aligned} \text{Depreciation} &= 5000 - 5000(1-0.3)^3 \\ &= \$3285.00 \end{aligned}$$
+    marks_breakdown: 2: correct answer with working; 1: found depreciation
+    source_document_id: 5944
+    prompt_version: parse-v1
+    criteria_json: [[2, "Correct answer"], [1, "Finds the depreciated value, or equivalent merit"]]
+    meta_json: {}
+  part -  id 12914
+    ordinal: 1
+    latex: An electrician purchases a set of tools for \$5,000. The tools depreciate using the declining balance method at a rate of 30% per year. Calculate the total amount that the tools depreciate over the first 3 years.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-041
+      focus_area: Investment and loans
+      dot_point: Apply the declining balance method to calculate the depreciation of an asset using the formula S=V_0(1-r)^n where S = salvage value, V_0 = initial value of the asset, r = depreciation rate per time period and n = number of time periods
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Declining balance depreciation
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7131
+      confidence: high
+      reason: Declining-balance formula then subtract from initial value.
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q33  key 2026-Killara-AT4-STD-Q33  id 8138
+  section: II
+  question_type: extended
+  stem_latex: |
+    The following graph shows the relationship between the shoe size of primary school students and the size of their vocabulary.
+
+    \exfigure{5944_q33_1}
+  marks_total: 8
+  page_start: 26
+  page_end: 27
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Bivariate data analysis|Line of best fit
+  home_source: computed
+  figure 5944_q33_1.png
+    page: 26
+    bbox: [62, 126, 496, 376]
+    png_path: figures/5944_q33_1.png
+    tikz_path: tikz/tex/5944_q33_1.tex
+    caption: scatter plot of vocabulary against shoe size with line of best fit
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Scatter plot redrawn in black and grey (rule 6) from the crop's pixel scale: 19 points at their plotted positions, light grid every 0.2 / 500 with darker lines at integers / 2000, dotted residual lines and the line of best fit at 0.9pt (rule 9). The line is fitted to where the crop draws it (meets the axis at about x = 1.04, not 0.976 from y = 2977x - 2904; rule 1). Title centred over the plot area (rule 20). The axis letters x and y are in maths italic (rule 19). The low redraw score comes from the faint grey grid and the different text font. The 10 000 grid line may look slightly darker than the others on screen.
+  part a  id 12915
+    ordinal: 1
+    latex: Describe the strength and direction of the relationship.
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-115
+      focus_area: Bivariate data analysis
+      dot_point: Describe the strength of a linear relationship between two variables as strong, moderate or weak, and its direction as positive or negative
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Scatter plots
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12390
+      source: extracted
+      latex: $$\text{Strong, positive}$$
+      marks_breakdown: 2: correct answer from correct working (as printed in the guidelines; part (a) is worth 1 mark)
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"format_note": "Source criterion was a 2-mark row 'correct answer from correct working' which does not match part (a), worth 1 mark; replaced by a 1-mark Correct answer row."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 9569
+      confidence: high
+      reason: Describe strength and direction from scatterplot.
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 12916
+    ordinal: 2
+    latex: |
+      The line of best fit is given by the equation
+
+      $$y = 2977x - 2904$$
+
+      Explain the meaning of the gradient and y-intercept in context.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-116
+      focus_area: Bivariate data analysis
+      dot_point: Determine and interpret the intercept and gradient of the line of best fit from a given graph to form an equation of the line
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Line of best fit by eye
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12391
+      source: extracted
+      latex: |
+        The gradient is $2977$: for each increase of 1 in shoe size, vocabulary increases by $2977$ words.
+
+        The $y$-intercept is $-2904$: the model predicts a vocabulary of $-2904$ words at shoe size $0$, which is not meaningful.
+      marks_breakdown: 2: correct answers for both gradient and y-intercept; 1: 1 correct answer
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "One correct interpretation, or equivalent merit"]]
+      meta_json: {"format_note": "Source answer only gave the gradient meaning; y-intercept sentence added by us to match the criteria."}
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 9680
+      confidence: medium
+      reason: Interpret gradient and intercept in context, noting intercept meaningless.
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
+  part c  id 12917
+    ordinal: 3
+    latex: Using the equation of the line of best fit calculate the shoe size of an elementary student with a vocabulary of 41751 words and comment on the reliability of your results.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-120
+      focus_area: Bivariate data analysis
+      dot_point: Examine lines of best fit to make predictions and recognise limitations of interpolation and extrapolation for bivariate datasets within a variety of contexts
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Predictions from bivariate data
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12392
+      source: extracted
+      latex: |
+        Substitute a vocabulary of $41751$ into the line of best fit.
+        $$\begin{aligned} 41751 &= 2977x - 2904 \\ 41751 + 2904 &= 2977x \\ 44655 &= 2977x \\ x &= 15 \end{aligned}$$
+        $$\therefore\ \text{Shoe size} = 15$$
+        This is not reliable: shoe size $15$ is far outside the data (shoe sizes about $1$ to $4.5$), so it is extrapolation.
+      marks_breakdown: 2: correct answer; 1: correct substitution
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Correct substitution, or equivalent merit"]]
+      meta_json: {"corrected": "Corrected from source: the reliability comment the question asks for was missing (extrapolation far outside the data).", "format_note": "Source has no comment on reliability, which part (c) asks for; guideline marks only the calculation.", "overwritten_from_source": "Corrected from source: the reliability comment the question asks for was missing (extrapolation far outside the data).", "source_original": {"criteria": [[2, "Correct answer"], [1, "Correct substitution, or equivalent merit"]], "latex": "Substitute a vocabulary of $41751$ into the line of best fit.\n$$\\begin{aligned} 41751 &= 2977x - 2904 \\\\ 41751 + 2904 &= 2977x \\\\ 44655 &= 2977x \\\\ x &= 15 \\end{aligned}$$\n$$\\therefore\\ \\text{Shoe size} = 15$$"}}
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7153
+      confidence: medium
+      reason: Solve regression equation in reverse and comment on extrapolation reliability.
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
+  part d  id 12918
+    ordinal: 4
+    latex: |
+      A new elementary school student was added to the data set with a shoe size of 1.0 and a vocabulary of 4000 words. Explain the impact this would have on the gradient, y-intercept and correlation coefficient of the line of best fit.
+
+      (You are not required to recalculate the gradient, y-intercept or correlation coefficient.)
+    marks: 3
+    needs_review: 0
+    tag 2024 S2-12-116
+      focus_area: Bivariate data analysis
+      dot_point: Determine and interpret the intercept and gradient of the line of best fit from a given graph to form an equation of the line
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.6
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-117
+      focus_area: Bivariate data analysis
+      dot_point: Calculate and interpret Pearson’s correlation coefficient (r) for a bivariate dataset using a scientific calculator to quantify the strength of a linear association between the two variables
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.6
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Line of best fit by eye
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Pearson's correlation coefficient
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12393
+      source: extracted
+      latex: |
+        The extra student has a small shoe size and a vocabulary well above the line (the line gives about $73$ words at shoe size $1$), so it pulls the line up at the left end.
+
+        Gradient: decreased.
+
+        Y-intercept: increased.
+
+        Correlation coefficient $r$: decreased.
+      marks_breakdown: 3: all three correct answers; 2: 2 correct; 1: 1 correct
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[3, "Correct answer"], [2, "Two correct, or equivalent merit"], [1, "One correct, or equivalent merit"]]
+      meta_json: {"corrected": "Corrected from source: the working said the new point is below the line; $(1, 4000)$ is well above it (conclusions unchanged).", "format_note": "Added a one-line reason in the first sentence.", "overwritten_from_source": "Corrected from source: the working said the new point is below the line; $(1, 4000)$ is well above it (conclusions unchanged).", "source_original": {"criteria": [[3, "Correct answer"], [2, "Two correct, or equivalent merit"], [1, "One correct, or equivalent merit"]], "latex": "The extra student has a small shoe size and a vocabulary below the line, so it pulls the line down at the left end.\n\nGradient: decreased.\n\nY-intercept: increased.\n\nCorrelation coefficient $r$: decreased."}}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7146
+      confidence: medium
+      reason: Reason qualitatively about new point's effect on gradient, intercept and r.
+      area: Y12_Bivariate_data_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 5
+      wm_ai: PR
+      source: shifted
+
+## Q34  key 2026-Killara-AT4-STD-Q34  id 8139
+  section: II
+  question_type: extended
+  stem_latex: |
+    A family borrows \$700,000 with a fixed interest of 6% p.a. compounded monthly for 20 years.
+
+    \exfigure{5944_q34_1}
+  marks_total: 5
+  page_start: 27
+  page_end: 28
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Investment and loans|Loans
+  home_source: computed
+  figure 5944_q34_1.png
+    page: 27
+    bbox: [62, 317, 446, 490]
+    png_path: figures/5944_q34_1.png
+    caption: table of monthly loan repayments per $1000 borrowed
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Loan repayment table transcribed (rule 8). The header 'Interest / rate % pa' wraps over two lines as on the paper. The paper's dark header and grey banded rows are not kept in the transcription.
+    redraw_table_id: Tf5074
+  part a  id 12919
+    ordinal: 1
+    latex: How much will they have paid over the life of loan?
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-048
+      focus_area: Investment and loans
+      dot_point: Solve problems involving reducing balance loans including calculating the total amount paid, monthly repayments, amount still owing and the time taken to repay the loan
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Loan repayments and total paid
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12394
+      source: extracted
+      latex: |
+        From the table, at $6\%$ p.a. for 20 years the loan factor is $7.16$ per $\$1000$ borrowed.
+        $$\begin{aligned} \text{Monthly repayment} &= 7.16\times 700 \\ &= \$5012.00 \end{aligned}$$
+        Total paid over 20 years:
+        $$\begin{aligned} 5012\times 12\times 20 &= 1202880 \\ &= \$1{,}202{,}880 \end{aligned}$$
+      marks_breakdown: 2: correct answer from correct working; 1: finding the correct monthly loan factor from the table
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Finds the correct monthly loan factor from the table, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7042
+      confidence: high
+      reason: Table factor gives repayment, then multiply over loan term.
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 12920
+    ordinal: 2
+    latex: The family realise they can pay up to an additional \$900/month. Using the table above, how much earlier could they pay off the loan?
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-047
+      focus_area: Investment and loans
+      dot_point: Examine the effect of changing the repayment frequency, additional repayments or a lump- sum payment on the term and cost of a loan using a graph or by calculation
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-048
+      focus_area: Investment and loans
+      dot_point: Solve problems involving reducing balance loans including calculating the total amount paid, monthly repayments, amount still owing and the time taken to repay the loan
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Loan repayments and total paid
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12395
+      source: extracted
+      latex: |
+        The new monthly repayment is
+        $$5012 + 900 = 5912$$
+        The new loan factor is
+        $$5912\div 700 = 8.4457$$
+        In the table at $6\%$ this factor corresponds to 15 years.
+
+        $$\therefore\ \text{The loan is paid off } 5 \text{ years earlier}$$
+      marks_breakdown: 2: find the correct number of years by looking up the new monthly interest factor; 1: by finding the new monthly repayment calculate the new monthly interest factor
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Finds the new monthly repayment and loan factor, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7110
+      confidence: medium
+      reason: New repayment converted to factor and matched in table in reverse.
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
+  part c  id 12921
+    ordinal: 3
+    latex: Calculate the total savings over the life of the loan if the extra amount per month was paid?
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-047
+      focus_area: Investment and loans
+      dot_point: Examine the effect of changing the repayment frequency, additional repayments or a lump- sum payment on the term and cost of a loan using a graph or by calculation
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-048
+      focus_area: Investment and loans
+      dot_point: Solve problems involving reducing balance loans including calculating the total amount paid, monthly repayments, amount still owing and the time taken to repay the loan
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Loan repayments and total paid
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12396
+      source: extracted
+      latex: |
+        Total paid with the larger repayment:
+        $$5912\times 12\times 15 = 1064160$$
+        Saving:
+        $$\begin{aligned} 1202880 - 1064160 &= \$138\,720 \end{aligned}$$
+        $$\therefore\ \text{Saving} = \$138\,720$$
+      marks_breakdown: 1: subtracting the two values found in a and b to give the savings
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7042
+      confidence: medium
+      reason: Total repaid under new plan and subtract; two straightforward steps.
+      area: Y12_Investment_and_loans
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q35  key 2026-Killara-AT4-STD-Q35  id 8140
+  section: II
+  question_type: extended
+  stem_latex: |
+    A triangular paddock is to be formed that has an area of 600m$^2$. AB is 40m long. From the most southerly corner, the bearing of the other two corners are 355°T and 025°T respectively.
+
+    \exfigure{5944_q35_1}
+  marks_total: 5
+  page_start: 28
+  page_end: 28
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Trigonometry|Cosine rule
+  home_source: computed
+  figure 5944_q35_1.png
+    page: 28
+    bbox: [343, 244, 450, 347]
+    png_path: figures/5944_q35_1.png
+    tikz_path: tikz/tex/5944_q35_1.tex
+    caption: triangle ABC with north arrow at A
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Triangle ABC with a north arrow at A, using the crop's vertex positions (the sketch is not drawn to the 355°T / 025°T bearings; rule 1). All labels are maths italic, including A, which is upright on the crop (rule 19). Filled Latex arrowhead (rule 4). The N label is moved slightly right so it clears the arrowhead (rule 11).
+  part a  id 12922
+    ordinal: 1
+    latex: Show that one of the other sides is 60m.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-068
+      focus_area: Trigonometry
+      dot_point: Apply the formula A=(1)/(2)absin C, where a and b are the sides that form the included angle C in a given triangle ABC, to solve problems in a range of contexts
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-069
+      focus_area: Trigonometry
+      dot_point: Identify and interpret true bearings and compass bearings and convert between them
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-071
+      focus_area: Trigonometry
+      dot_point: Solve practical problems involving Pythagoras’ theorem, the trigonometry of right-angled and non-right-angled triangles, angles of elevation and depression, and true bearings and compass bearings
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area of a triangle (1/2 ab sin C)
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: True and compass bearings
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12397
+      source: extracted
+      latex: |
+        The bearings $355^\circ$T and $025^\circ$T from A differ by
+        $$25^\circ + 5^\circ = 30^\circ$$
+        so $\angle CAB = 30^\circ$.
+
+        Using the area formula with $AB = 40$ and $AC = x$:
+        $$\begin{aligned} A &= \dfrac{1}{2}ab\sin C \\ 600 &= \dfrac{1}{2}\times 40\times x\times\sin 30^\circ \\ 600 &= 10x \\ x &= 60 \end{aligned}$$
+        Alternatively, check:
+        $$\dfrac{1}{2}\times 40\times 60\times\sin 30^\circ = 600$$
+        $$\therefore\ \text{One side is } 60 \text{ m}$$
+      marks_breakdown: 1: finding $\angle CAB = 30^\circ$; 1: using area formula to find/demonstrate that the other side is 60m
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Finds $\\angle CAB = 30^\\circ$, or equivalent merit"]]
+      meta_json: {"format_note": "Added the line explaining the 30 degrees from the bearings."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7039
+      confidence: medium
+      reason: Angle from bearings then area formula solved in reverse; show that.
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
+  part b  id 12923
+    ordinal: 2
+    latex: Hence, find the perimeter of the paddock (To the nearest m).
+    marks: 2
+    needs_review: 0
+    tag 2024 S11-058
+      focus_area: Applications of measurement
+      dot_point: Solve practical problems requiring the calculation of perimeters and areas of triangles, rectangles, parallelograms, trapeziums, circles, sectors of circles and composite shapes in a variety of contexts
+      year_level: 11
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-066
+      focus_area: Trigonometry
+      dot_point: Apply the cosine rule c^2=a^2+b^2-2abcos C in a given triangle ABC to find the value of an unknown side
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 S2-12-071
+      focus_area: Trigonometry
+      dot_point: Solve practical problems involving Pythagoras’ theorem, the trigonometry of right-angled and non-right-angled triangles, angles of elevation and depression, and true bearings and compass bearings
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Cosine rule (side)
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Perimeter
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12398
+      source: extracted
+      latex: |
+        Using the cosine rule in triangle ABC:
+        $$\begin{aligned} BC &= \sqrt{60^2 + 40^2 - 2\times 60\times 40\times\cos 30^\circ} \\ &\approx 32 \text{ m} \end{aligned}$$
+        Perimeter:
+        $$\begin{aligned} P &= 60 + 40 + 32 \\ &= 132 \text{ m} \end{aligned}$$
+      marks_breakdown: 1: using cosine rule to find the unknown side; 2: finding the unknown side to be 32 and finding the perimeter
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Uses the cosine rule to find the unknown side, or equivalent merit"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7210
+      confidence: high
+      reason: Standard cosine rule for third side, then add perimeter.
+      area: Y12_Trigonometry
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part c  id 12924
+    ordinal: 3
+    latex: Calculate the cost of fencing the paddock, given it costs \$5.30 for a 10m roll of wire.
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-088
+      focus_area: Ratios and rates
+      dot_point: Use rates to solve problems in a variety of practical contexts
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.6
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Rates
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12399
+      source: extracted
+      latex: |
+        The fence is $132$ m, so the number of whole 10 m rolls needed is
+        $$132\div 10 = 13.2, \text{ so } 14 \text{ rolls}$$
+        Cost:
+        $$\begin{aligned} 5.30\times 14 &= \$74.20 \end{aligned}$$
+      marks_breakdown: 1: correct answer using a whole number, needs to be correct from previous questions
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7038
+      confidence: medium
+      reason: Round up to whole rolls then multiply cost.
+      area: Y12_Ratios_and_rates
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q36  key 2026-Killara-AT4-STD-Q36  id 8141
+  section: II
+  question_type: extended
+  stem_latex: |
+    For the following questions use the Z-Score table below.
+
+    \exfigure{5944_q36_1}
+  marks_total: 4
+  page_start: 29
+  page_end: 30
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: special:removed
+  home_source: computed
+  figure 5944_q36_1.png
+    page: 29
+    bbox: [62, 111, 505, 698]
+    png_path: figures/5944_q36_1.png
+    caption: standard normal z-score table
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Standard normal z-table transcribed: 35 rows z = 0.0 to 3.4 by 10 columns .00 to .09, checked against the crop. The explanatory sketch above it (shaded normal curve with a 'Table entry' arrow at z) is not reproduced; its sentence is kept as the caption. Grey row banding is dropped. A human may prefer to keep the crop so the curve sketch stays.
+    redraw_table_id: Tf5076
+  part a  id 12925
+    ordinal: 1
+    latex: The run time of a particular type of battery powered power tools are normally distributed with a mean of 1 hr 40 min and a standard deviation of 7 minutes. If a hardware store sells 400 of these power tools how many would be expected to last more than 1 hr 30 min?
+    marks: 3
+    needs_review: 0
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MS-S5
+      dot_point: Normal probability from a z-table (z = -1.43) is not in the 2024 course; only the empirical rule is
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12400
+      source: extracted
+      latex: |
+        The mean is $1\text{ h }40\text{ min} = 100$ min and the standard deviation is $7$ min.
+
+        For $1\text{ h }30\text{ min} = 90$ min:
+        $$\begin{aligned} z &= \dfrac{90-100}{7} \\ &\approx -1.43 \text{ (2 d.p.)} \end{aligned}$$
+        From the table, for $z = 1.43$ the area is $0.9236$.
+
+        Number of tools lasting more than 1 h 30 min:
+        $$\begin{aligned} 0.9236\times 400 &= 369.44 \end{aligned}$$
+        $$\therefore\ \text{About } 369 \text{ tools}$$
+      marks_breakdown: 2: correct number of tools from correct working; 1: finding the correct z-score and looking up the z-score table
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[3, "Correct answer"], [2, "Correct number of tools from correct working, or equivalent merit"], [1, "Finds the correct $z$-score and looks it up in the table, or equivalent merit"]]
+      meta_json: {"format_note": "Criteria rows from source were 2 and 1 only; a 3-mark Correct answer row added to match the 3-mark part."}
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7218
+      confidence: high
+      reason: Time conversion, z-score, table lookup with symmetry, scale to count.
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: model
+  part b  id 12926
+    ordinal: 2
+    latex: Hence, find the number of power tools that would last between 1hr 30min and 1hr 40min.
+    marks: 1
+    needs_review: 0
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MS-S5
+      dot_point: Normal probability between z = -1.43 and 0 needs a z-table, which is not in the 2024 course
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 3
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 6991
+      confidence: medium
+      reason: Hence: subtract half below mean using symmetry of normal curve.
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 3
+      wm_ai: PR
+      source: model
+
+## Q37  key 2026-Killara-AT4-STD-Q37  id 8142
+  section: II
+  question_type: extended
+  stem_latex: |
+    A manufacturing plant has the following process for producing one of its most important products. With each of the processes A-I given their completion time(hours) in the network below.
+
+    \exfigure{5944_q37_1}
+  marks_total: 6
+  page_start: 31
+  page_end: 31
+  needs_review: 0
+  review_status: unreviewed
+  home_topic: sub:12|Critical path analysis|Minimum completion time
+  home_source: computed
+  figure 5944_q37_1.png
+    page: 31
+    bbox: [62, 141, 496, 324]
+    png_path: figures/5944_q37_1.png
+    tikz_path: tikz/tex/5944_q37_1.tex
+    caption: activity network with empty EST/LST boxes, activities A-I
+    redraw_status: ok
+    redraw_class: other
+    redraw_notes: Activity network: 7 empty split boxes and 9 activity edges at the crop's positions. Activity labels are typeset as math (A(8) etc.). Labels H(6), E(15), C(17) and I(1) are moved slightly off their edges, where the crop has them touching (rules 6a/11). Label check passes.
+  part a  id 12927
+    ordinal: 1
+    latex: Complete a forward and backwards scan.
+    marks: 3
+    needs_review: 0
+    tag 2024 S2-12-101
+      focus_area: Critical path analysis
+      dot_point: Apply forward and backward scanning to determine the earliest starting time (EST) and latest starting time (LST) for each activity in a project
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Earliest and latest starting times
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12401
+      source: extracted
+      latex: \exfigure{5944_q37_s1}
+      marks_breakdown: 3: correct answer; 2: all EST correct and 2 other or equiv; 1: 2-8 correct numbers
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[3, "Correct answer"], [2, "All earliest start times correct and two other values correct, or equivalent merit"], [1, "Two to eight correct numbers, or equivalent merit"]]
+      meta_json: {}
+    figure 5944_q37_s1.png
+      page: 38
+      bbox: [53, 584, 333, 703]
+      png_path: figures/5944_q37_s1.png
+      tikz_path: tikz/tex/5944_q37_s1.tex
+      caption: solution sketch: forward and backward scan completed
+      redraw_status: ok
+      redraw_class: other
+      redraw_notes: Same network at the solution crop's size, with the forward/backward scan values typed in black in place of the orange handwriting (rules 6, 17). Values are recomputed: EST/LST Start 0/0, after A 8/8, after D 20/22, after E/B 23/23, after C 17/26, after F 19/28, Finish 29/29. The crop's I-box LST is written ambiguously (looks like 26); the computed 28 is used (rule 18). The stray pen mark at the left is removed. The redraw score is lower because typed digits replace handwriting.
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7202
+      confidence: medium
+      reason: Full forward and backward scan computing EST and LST throughout.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: UF
+      source: shifted
+  part b  id 12928
+    ordinal: 2
+    latex: Name the critical path/s
+    marks: 1
+    needs_review: 0
+    tag 2024 S2-12-103
+      focus_area: Critical path analysis
+      dot_point: Analyse ESTs and LSTs to locate the critical path(s) for the project
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.95
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Critical path and minimum completion time
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12402
+      source: extracted
+      latex: |
+        The critical path is the path where earliest and latest start times agree throughout.
+        $$\therefore\ \text{Critical path: } A-E-H$$
+      marks_breakdown: 1: correct answer
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 7159
+      confidence: high
+      reason: Read critical path where EST equals LST.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part c  id 12929
+    ordinal: 3
+    latex: A systems engineer has found a more efficient way to complete process E. Reducing its completion time by 7 hours. Explain the effect this would have on the minimum completion time, fully justifying your answer.
+    marks: 2
+    needs_review: 0
+    tag 2024 S2-12-106
+      focus_area: Critical path analysis
+      dot_point: Examine the impact of increasing or reducing the duration of an activity on the completion time of the project or task being modelled
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Changing activity durations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 12403
+      source: extracted
+      latex: |
+        \exfigure{5944_q37_s2}
+
+        Reducing process E by 7 hours reduces the minimum completion time by only 2 hours, because another path becomes critical.
+        $$\therefore\ \text{Minimum completion time is reduced by 2 hours; the new critical path is } A-D-G$$
+      marks_breakdown: 2: correct answer with justification; 1: answer only, no reasoning
+      source_document_id: 5944
+      prompt_version: parse-v1
+      criteria_json: [[2, "Correct answer"], [1, "Answer only, no reasoning, or equivalent merit"]]
+      meta_json: {"format_note": "Kept the guidelines' own drawing."}
+    figure 5944_q37_s2.png
+      page: 39
+      bbox: [53, 36, 316, 147]
+      png_path: figures/5944_q37_s2.png
+      tikz_path: tikz/tex/5944_q37_s2.tex
+      caption: solution sketch: network with E reduced to 8 and rescanned
+      redraw_status: ok
+      redraw_class: other
+      redraw_notes: Rescanned network with E reduced by 7 hours to E(8), as the question and caption say. The handwritten '7' and the crossed-out 15 are dropped (rule 17). Values are recomputed (rule 18) and differ from the teacher's handwriting in three boxes: H box EST 16 (crop 15, from E = 7), C box LST 24 (crop 26, not updated) and I box LST 26. Others: 0/0, 8/8, 20/20, H LST 21, Finish 27/27, which agrees with the solution text: completion time reduced by 2, new critical path A-D-G. HUMAN: confirm these corrected values.
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 7046
+      confidence: medium
+      reason: Recognise another path becomes critical, limiting reduction; justify.
+      area: Y12_Critical_path_analysis
+      prompt_version: diff-v1-api
+      rated_at: 2026-11-30
+      band_ai: 4
+      wm_ai: PR
+      source: model
