@@ -263,19 +263,19 @@ document
   option A
     latex: 1
     is_correct: 0
-    key_source: extracted
+    key_source: corrected
   option B
     latex: 2
-    is_correct: 1
-    key_source: extracted
+    is_correct: 0
+    key_source: corrected
   option C
     latex: 3
-    is_correct: 0
-    key_source: extracted
+    is_correct: 1
+    key_source: corrected
   option D
     latex: 4
     is_correct: 0
-    key_source: extracted
+    key_source: corrected
   figure 5879_q4_1.png
     page: 2
     bbox: [113, 46, 281, 121]
@@ -325,7 +325,7 @@ document
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"confidence": 0.6, "generated_note": "Possible source key error: the supplied key is B (2) but with the standard convention that a loop adds 2 to the degree, the answer is 3 (option C). Please check the key against the official answer.", "self_check": "Counted degrees from the figure: 2,3,3,2,6 (loop counted twice). Gives 3 even vertices, option C. The supplied key is B (2), which would only follow if the loop were counted once (degree 5 at C)."}
+      meta_json: {"confidence": 0.6, "generated_note": "Possible source key error: the supplied key is B (2) but with the standard convention that a loop adds 2 to the degree, the answer is 3 (option C). Please check the key against the official answer.", "overwritten_from_source": "Checker 30 Nov (\"change so that the solution is C\"): key B -> C. The school key B (2) counts the loop at the centre vertex once; a loop adds 2 to the degree, so the even vertices are the left, bottom and centre ones: 3 (C). Question, options and working unchanged.", "self_check": "Counted degrees from the figure: 2,3,3,2,6 (loop counted twice). Gives 3 even vertices, option C. The supplied key is B (2), which would only follow if the loop were counted once (degree 5 at C)."}
     difficulty
       band: 3
       wm: UF
@@ -2405,15 +2405,15 @@ document
   solution 12172
     source: extracted
     latex: |
-      The annuity is paid yearly for 2 years, compounded half yearly, so the number of periods and the rate per period are
+      She pays every six months for 2 years at 4\% p.a. compounded half-yearly, so the number of periods and the rate per period are
       $$n = 2\times 2 = 4,\qquad r = \dfrac{4\%}{2} = 2\%$$
-      From the table, the factor is $3.8077$.
+      From the table (period $4$, $2\%$ column), the factor is $3.8077$.
       $$\begin{aligned} PV &= 5500\times 3.8077 \\ &= \$20942.35 \end{aligned}$$
     marks_breakdown: 1: correct n, r and table value; 1: correct present value
     source_document_id: 5879
     prompt_version: parse-v1
     criteria_json: [[2, "Correct answer"], [1, "Correct $n$, $r$ and table value, or equivalent merit"]]
-    meta_json: {}
+    meta_json: {"edited_from_original": "Checker 30 Nov (\"change it to: Grace pays $5500 into an annuity at the end of every six months for 2 years at 4% p.a., compounded half-yearly. What is the present value of her annuity?\"): the paper said \"at the end of each year for 2 years\", which does not fit the half-yearly factor the school answer used (n = 4, r = 2%); now payments are every six months. Answer $20942.35 unchanged (table factor 3.8077)."}
   figure 5879_q25_1.png
     page: 14
     bbox: [150, 581, 413, 675]
@@ -2430,7 +2430,7 @@ document
 
       \exfigure{5879_q25_1}
 
-      Grace pays \$5500 into an annuity at the end of each year for 2 years at 4\% p.a., compounded half yearly. What is the present value of her annuity?
+      Grace pays \$5500 into an annuity at the end of every six months for 2 years at 4\% p.a., compounded half-yearly. What is the present value of her annuity?
     marks: 2
     needs_review: 0
     tag 2024 S2-12-058
@@ -2994,7 +2994,7 @@ document
     caption: compass radial survey with points A, B, C, D around O
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Compass radial survey with vertex positions measured from the crop. Triangle BOC is shaded flat grey (rule 5) and the area label is written with \halo, no box (rule 5b). The dashed N arrow uses aux with a filled latex head (rules 3, 4). Side lengths are rotated along their sides as in the crop (rule 6a). After round 2 I moved the labels O, 100 m and 60 m slightly off their lines so the label check passes (rule 11). This changed no geometry. Most of the remaining red/blue is those label offsets plus the font difference (the crop is Cambria, the redraw uses the house Times).
+    redraw_notes: '60 m' label rotated from -79.3 to -70.3 degrees so it runs parallel to OB (checker: rotate the 60 m label parallel to its line). Position and geometry unchanged.
   part a  id 12681
     ordinal: 1
     latex: Find the bearing of $B$ from $O$ to the nearest degree.
@@ -3354,13 +3354,16 @@ document
     solution 12186
       source: extracted
       latex: |
-        $$t \approx 1.6$$
-        Accept answers between $1.6$ and $1.8$.
+        Read across from $P = 300$ to the curve and down to the $t$-axis:
+        $$t \approx 1.5 \text{ years}$$
+        Check: $200(1.3)^{1.5} \approx 296$ and $200(1.3)^{1.6} \approx 304$, so the population reaches $300$ between $t = 1.5$ and $t = 1.6$ (exactly $t = 1.545\ldots$).
+
+        Accept answers between $1.5$ and $1.7$.
       marks_breakdown: 1: correct estimate
       source_document_id: 5879
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"source_flag": "Exact value is $t = \\dfrac{\\ln 1.5}{\\ln 1.3} = 1.545\\ldots \\approx 1.5$, which lies outside the printed accepted range $1.6$ to $1.8$."}
+      meta_json: {"overwritten_from_source": "Checker 30 Nov (\"change the range to 1.5-1.7\"): the school answer was t ≈ 1.6, accept 1.6 to 1.8; the exact value is 1.545..., so the answer is now t ≈ 1.5, accept 1.5 to 1.7.", "source_flag": "Exact value is $t = \\dfrac{\\ln 1.5}{\\ln 1.3} = 1.545\\ldots \\approx 1.5$, which lies outside the printed accepted range $1.6$ to $1.8$.", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "Read across from $P = 300$ to the curve and down to the $t$-axis:\n$$t \\approx 1.5 \\text{ years}$$\nCheck: $200(1.3)^{1.5} \\approx 296$ and $200(1.3)^{1.6} \\approx 304$, so the population reaches $300$ between $t = 1.5$ and $t = 1.6$ (exactly $t = 1.545\\ldots$).\n\nAccept answers between $1.5$ and $1.7$."}}
     difficulty
       band: 3
       wm: UF

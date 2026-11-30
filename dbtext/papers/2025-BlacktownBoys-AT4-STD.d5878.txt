@@ -1857,7 +1857,7 @@ document
       caption: incomplete probability tree: first-day branches 0.6, 0.3, 0.1 with empty second-day branches
       redraw_status: ok
       redraw_class: tree
-      redraw_notes: Probability tree redrawn with the house tree template (rule 21): horizontal, equal branch run (2.2 cm) at both levels, first-level outcomes in italic as on the paper and left-aligned in one column, first-level gap 1.98 cm as in the crop, nine blank second-level branches (the answer space) in symmetric fans, probabilities 0.6/0.3/0.1 horizontal, centred on the branch midpoints, above the up and across branches and below the down branch. Low overlay because the template evens out the original's unequal branch lengths (rule 21 overrides the crop's layout). Third compile: the template's \treewidth/\tree@prob measure in a box inside tikzpicture, where the font is null, so widths came out 0 and the probabilities disappeared. Fixed by calling \treewidth/\treecolumns before the picture and placing the probabilities as tree-prob nodes at the template's computed positions. Template bug worth fixing in tree_style.tex.
+      redraw_notes: First-level 'On time' label centred in its column (between its branch end and the next fan) instead of left-aligned (checker: move the on time to the center). Other labels, branches and probabilities unchanged.
     figure 5878_q21_s1.png
       page: 29
       bbox: [150, 115, 770, 390]
@@ -1866,7 +1866,7 @@ document
       caption: solution sketch: completed probability tree (second-day branches drawn in pink)
       redraw_status: ok
       redraw_class: tree
-      redraw_notes: Completed two-day tree redrawn on the house tree template (rule 21): horizontal; level 1 On time / Slightly delayed / Heavily delayed with 0.6, 0.3, 0.1; each first-day outcome branches again into the same three outcomes with 0.6, 0.3, 0.1. Left out: the teacher's marking notes ('1 mark some progress…', '2 mark all correct'), the grid paper and the pink/blue colours (rules 6, 17). The template's probability macro drew nothing, so I placed the probabilities with explicit midway nodes in the template's prob font: centred on the branch midpoint, above branches that go up or across, below branches that go down. Level gaps are wide enough that the 0.3 labels clear the fan (rules 11, 14). The overlay score is low because I dropped the marking text and grid and changed the handwriting to type; the layout follows the template, not the sketch. label_overlap passes.
+      redraw_notes: First-level 'On time' label centred in its column (between its branch end and the next fan) instead of left-aligned (checker: move the on time to the center). Other labels, branches and probabilities unchanged; second-level 'On time' labels left as they were.
     difficulty
       band: 3
       wm: UF
