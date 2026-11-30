@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (101,300); \coordinate (A) at (315,130); \coordinate (B) at (385,300);
+\coordinate (C) at (625,88); \coordinate (D) at (810,158); \coordinate (E) at (668,300);
+\coordinate (T) at (952,300); \coordinate (F) at (215,442); \coordinate (G) at (413,485);
+\coordinate (H) at (767,442);
+\draw[flow] (S)--(A); \draw[flow] (S)--(B); \draw[flow] (S)--(F);
+\draw[flow] (A)--(B); \draw[flow] (C)--(A); \draw[flow] (B)--(C);
+\draw[flow] (B)--(E); \draw[flow] (C)--(E); \draw[flow] (C)--(D);
+\draw[flow] (E)--(D); \draw[flow] (D)--(T); \draw[flow] (E)--(T);
+\draw[flow] (E)--(F); \draw[flow] (F)--(G); \draw[flow] (G)--(E);
+\draw[flow] (G)--(H); \draw[flow] (H)--(T);
+\foreach \p in {S,A,B,C,D,E,T,F,G,H} \fill (\p) circle[radius=0.125cm];
+\draw[aux] (607,20) -- (330,540);
+\node at (330,567) {Cut 1};
+\node at (45,322) {Source};
+\node at (993,322) {Sink};
+\node at (189,195) {4}; \node at (243,338) {3}; \node at (139,395) {3};
+\node at (383,195) {4}; \node at (470,75) {5};
+\node[circle,draw,inner sep=2pt] at (487,172) {5};
+\node[circle,draw,inner sep=2pt] at (527,265) {3};
+\node at (627,218) {3}; \node at (737,103) {4};
+\node at (720,208) {3}; \node at (900,210) {2}; \node at (810,265) {4};
+\node at (408,352) {7};
+\node[circle,draw,inner sep=2pt] at (315,500) {3};
+\node at (561,416) {4};
+\node at (610,487) {6}; \node at (880,395) {3};
+\end{tikzpicture}
+\end{document}

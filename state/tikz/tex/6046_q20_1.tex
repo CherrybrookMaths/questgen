@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.19987cm,y=-0.0127cm]
+\draw (0,72)--(80,72);
+\foreach \t in {0,5,...,80} \draw (\t,65)--(\t,79);
+\foreach \t in {0,10,...,80} \node at (\t,113) {$\t$};
+\node[font=\large] at (40,159) {Daily Commute Time (Minutes)};
+\begin{scope}[line width=0.9pt]
+\draw[shade] (20,-4) rectangle (50,42);
+\draw (35,-4)--(35,42);
+\draw (10,17)--(20,17) (50,17)--(75,17);
+\draw (10,10)--(10,24) (75,10)--(75,24);
+\end{scope}
+\end{tikzpicture}
+\end{document}

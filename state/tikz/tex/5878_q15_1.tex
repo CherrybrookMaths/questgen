@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % shaded block
+  \fill[shade] plot[smooth] coordinates {(140,150) (185,220) (215,290) (227,370) (220,450) (205,525) (183,585)}
+     -- (385,585) -- (385,150) -- cycle;
+  % road edges
+  \draw plot[smooth] coordinates {(105,12) (88,60) (100,105) (140,150) (185,220) (215,290) (227,370) (220,450) (205,525) (183,585) (160,625) (138,652)};
+  \draw plot[smooth] coordinates {(45,12) (24,60) (35,110) (70,165) (115,240) (150,320) (163,400) (155,480) (135,550) (105,610) (75,652)};
+  % block edges
+  \draw (140,150) -- (385,150) -- (385,585) -- (183,585);
+  \draw[aux] (227,368) -- (385,368);
+  % right angles
+  \draw (367,150) -- (367,168) -- (385,168);
+  \draw (367,368) -- (367,350) -- (385,350);
+  \draw (367,585) -- (367,567) -- (385,567);
+  % equal ticks
+  \foreach \yy in {258,478} {\draw (373,\yy-3) -- (397,\yy-3); \draw (373,\yy+3) -- (397,\yy+3);}
+  % 40 m dimension
+  \draw (425,150) -- (450,150); \draw (425,585) -- (450,585);
+  \draw[aux,->] (437,343) -- (437,151);
+  \draw[aux,->] (437,393) -- (437,584);
+  \node[font=\large] at (455,368) {40 m};
+  \node[font=\large] at (293,125) {23 m};
+  \node[font=\large] at (293,345) {15 m};
+  \node[font=\large] at (293,612) {19 m};
+  \node[rotate=90,font=\large] at (195,366) {road};
+  \node[font=\Large] at (697,317) {NOT};
+  \node[font=\Large] at (697,367) {TO};
+  \node[font=\Large] at (697,418) {SCALE};
+\end{tikzpicture}
+\end{document}

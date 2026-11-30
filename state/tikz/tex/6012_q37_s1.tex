@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{>}}}}]
+\newcommand\bx[4]{\draw (#1,#2) rectangle ++(100,50); \draw (#1+50,#2)--(#1+50,#2+50); \node at (#1+25,#2+25) {#3}; \node at (#1+75,#2+25) {#4};}
+\coordinate (S) at (155,300); \coordinate (T) at (385,113); \coordinate (F) at (318,330);
+\coordinate (O) at (668,265); \coordinate (J) at (652,450); \coordinate (Kv) at (318,515); \coordinate (Z) at (830,192);
+\draw[mid] (S)--(T); \draw[mid] (T)--(Z); \draw[mid] (S)--(F); \draw[mid] (F)--(O); \draw[mid] (F)--(J);
+\draw[mid] (J)--(Z);
+\begin{scope}[line width=0.9pt]
+\draw[mid] (S)--(Kv); \draw[mid] (Kv)--(J); \draw[mid] (J)--(O); \draw[mid] (O)--(Z);
+\end{scope}
+\bx{312}{45}{5}{12} \bx{578}{200}{19}{19} \bx{294}{252}{4}{5} \bx{45}{318}{0}{0} \bx{835}{237}{28}{28} \bx{666}{452}{15}{15} \bx{262}{528}{8}{8}
+\node at (240,183) {$G$, 5}; \node at (610,118) {$L$, 16}; \node at (240,293) {$F$, 4}; \node at (520,266) {$H$, 6};
+\node at (455,410) {$I$, 10}; \node at (205,428) {$J$, 8}; \node at (425,535) {$K$, 7}; \node at (615,322) {$M$, 4};
+\node at (717,211) {$O$, 9}; \node at (775,343) {$N$, 8};
+\node at (75,293) {Source}; \node[anchor=west] at (836,212) {Sink};
+\end{tikzpicture}
+\end{document}

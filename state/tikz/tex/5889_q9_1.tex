@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\Y#1{646-30*#1}
+  % bar (Dogs = 20)
+  \draw[shade] (140,46) rectangle (236,646);
+  % minor grid (every 0.4 students)
+  \foreach \k in {1,...,49}{ \draw[black!30, line width=0.3pt] (125,{646-12*\k}) -- (140,{646-12*\k}); \draw[black!30, line width=0.3pt] (236,{646-12*\k}) -- (728,{646-12*\k}); }
+  \foreach \xx in {129,133,137,240,244}{ \draw[black!30, line width=0.3pt] (\xx,46) -- (\xx,646); }
+  % major grid
+  \foreach \k in {1,...,9}{ \draw[black!50, line width=0.4pt] (125,{646-60*\k}) -- (140,{646-60*\k}); \draw[black!50, line width=0.4pt] (236,{646-60*\k}) -- (728,{646-60*\k}); }
+  \foreach \xx in {248,308,368,428,488,548,608,668}{ \draw[black!50, line width=0.4pt] (\xx,46) -- (\xx,646); }
+  % frame / axes
+  \draw (125,46) -- (728,46);
+  \draw (125,646) -- (125,46);
+  \draw (728,646) -- (728,46);
+  \draw (125,646) -- (728,646);
+  \foreach \k in {0,...,10}{
+    \pgfmathtruncatemacro\s{2*\k}\pgfmathtruncatemacro\p{10*\k}
+    \draw (118,{646-60*\k}) -- (125,{646-60*\k});
+    \draw (728,{646-60*\k}) -- (737,{646-60*\k});
+    \node[anchor=east, font=\footnotesize] at (108,{646-60*\k}) {\s};
+    \node[anchor=east, font=\footnotesize] at (812,{646-60*\k}) {\p\%};
+  }
+  % cumulative line
+  \draw (188,{\Y{8}}) -- (308,{\Y{13.6}}) -- (428,{\Y{16.8}}) -- (548,{\Y{19.2}}) -- (668,{\Y{20}});
+  \foreach \xx/\v in {188/8,308/13.6,428/16.8,548/19.2,668/20}{ \fill (\xx,{\Y{\v}}) circle[radius=2.6]; }
+  \node[font=\footnotesize, fill=black!18, inner sep=1pt] at (191,438) {40\%};
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at (280,222) {68\%};
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at (398,127) {84\%};
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at (525,52) {96\%};
+  \node[font=\footnotesize] at (663,25) {100\%};
+  % category labels
+  \foreach \xx/\c in {188/Dogs,308/Cats,428/Birds,548/Goats,668/Fish}{ \node[font=\scriptsize\bfseries] at (\xx,676) {\c}; }
+  \node[font=\footnotesize] at (428,725) {Favourite pet};
+  \node[font=\footnotesize, rotate=90] at (22,346) {Students};
+  \node[font=\footnotesize, rotate=90] at (840,346) {Cumulative Percentage};
+\end{tikzpicture}
+\end{document}

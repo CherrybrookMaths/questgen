@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(88,955)},xscale=31.54,yscale=-29.4]
+  \foreach \i in {1,...,24} \draw[black!45,line width=0.4pt] (\i,0)--(\i,30);
+  \foreach \j in {1,...,30} \draw[black!45,line width=0.4pt] (0,\j)--(24,\j);
+  \foreach \i in {1,...,24} \draw (\i,0)--(\i,-0.25);
+  \foreach \j in {1,...,30} \draw (0,\j)--(-0.15,\j);
+  \draw[->] (0,0)--(24.9,0);
+  \draw[->] (0,0)--(0,30.8);
+  \draw[line width=0.9pt,->,domain=0:24.5,smooth,samples=90] plot (\x,{\x*\x/20});
+\end{scope}
+\foreach \k in {2,4,...,24} \node at ({88+31.54*\k},985) {$\k$};
+\node at (72,985) {$0$};
+\foreach \j in {2,4,...,30} \node[anchor=east] at (80,{955-29.4*\j}) {$\j$};
+\node at (888,955) {$S$};
+\node at (88,25) {$D$};
+\node[rotate=90] at (16,430) {Distance (m)};
+\node at (465,1020) {Speed (m/s)};
+\end{tikzpicture}
+\end{document}

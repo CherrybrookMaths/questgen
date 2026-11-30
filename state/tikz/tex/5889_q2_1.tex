@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (20,493) -- (20,46);
+\draw[->] (20,493) -- (442,493);
+\node[anchor=south,inner sep=2pt] at (20,40) {$y$};
+\node[anchor=west,inner sep=2pt] at (446,495) {$x$};
+\draw[line width=0.9pt,->,domain=0:425,smooth,samples=60] plot ({20+\x},{493-345*exp(-0.0067*\x)});
+\end{tikzpicture}
+\end{document}

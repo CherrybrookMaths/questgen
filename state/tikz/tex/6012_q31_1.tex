@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lab/.style={font=\fontsize{12.5}{15}\selectfont,inner sep=1pt}}
+% vertical year lines
+\foreach \k in {1,...,10}{\draw[black!35,line width=0.4pt] ({162+50.1*\k},503) -- ({162+50.1*\k},80);}
+% axes
+\draw[->] (162,503) -- (760,503);
+\draw[->] (162,503) -- (162,28);
+\draw (162,80) -- (154,80);
+\draw (162,503) -- (154,503);
+\node[lab,anchor=east] at (141,80) {50\,000};
+\node[lab,anchor=east] at (145,503) {0};
+\foreach \k in {0,...,10}{\draw ({162+50.1*\k},503) -- ({162+50.1*\k},512);}
+\foreach \t in {0,4,10}{\node[lab,anchor=north] at ({162+50.1*\t},523) {\t};}
+\node[lab] at (412,596) {Number of years};
+\node[lab,rotate=90] at (32,295) {Value of asset (\$)};
+\node[lab,align=center] at (880,238) {NOT TO\\[3pt] SCALE};
+% straight-line depreciation to year 4, then declining balance (shape fitted to the crop: h = 51.1 + 276.9(0.54)^(t-4))
+\draw[line width=0.9pt] (162,80) -- (362.4,175);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=4:10,variable=\t] ({162+50.1*\t},{503-51.1-276.9*0.54^(\t-4)});
+\end{tikzpicture}
+\end{document}

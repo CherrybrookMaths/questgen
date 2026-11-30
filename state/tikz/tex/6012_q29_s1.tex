@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lab/.style={font=\fontsize{11}{13}\selectfont,inner sep=1pt}}
+% true geometry: PQ = 425 km at 40 deg below east, QM on bearing 030, M due east of P (1 km = 1.1 px)
+\coordinate (P) at (150,140);
+\coordinate (Q) at (508.2,440.6);
+\coordinate (M) at (681.6,140);
+% compass lines
+\draw[aux,->] (150,255) -- (150,25);  \node[lab,anchor=south] at (150,19) {N};
+\draw[aux] (35,140) -- (150,140);
+\draw[aux,->] (508.2,550) -- (508.2,325); \node[lab,anchor=south] at (508.2,319) {N};
+\draw[aux] (398,440.6) -- (618,440.6);
+% flight path
+\draw (P) -- (Q) -- (M) -- cycle;
+\foreach \p in {P,Q,M}{\fill (\p) circle (5);}
+\node[lab] at (130,122) {$P$};
+\node[lab] at (532,463) {$Q$};
+\node[lab] at (703,140) {$M$};
+\node[lab] at (360,262) {425 km};
+\node[lab] at (616,301) {$x$};
+% angles at P
+\draw ($(P)+(0:60)$) arc[start angle=0,end angle=40,radius=60];
+\node[lab] at ($(P)+(20:95)$) {$40^\circ$};
+\draw ($(P)+(40:45)$) arc[start angle=40,end angle=90,radius=45];
+\node[lab] at ($(P)+(65:80)$) {$50^\circ$};
+% angles at Q
+\draw[->] ($(Q)+(220:70)$) arc[start angle=220,end angle=180,radius=70];
+\node[lab] at ($(Q)+(200:105)$) {$40^\circ$};
+\draw ($(Q)+(220:58)$) arc[start angle=220,end angle=270,radius=58];
+\node[lab] at ($(Q)+(245:92)$) {$50^\circ$};
+\draw ($(Q)+(270:75)$) arc[start angle=270,end angle=300,radius=75];
+\node[lab] at ($(Q)+(288:112)$) {$30^\circ$};
+% angle at M
+\draw ($(M)+(120:50)$) arc[start angle=120,end angle=180,radius=50];
+\node[lab] at ($(M)+(150:85)$) {$60^\circ$};
+\end{tikzpicture}
+\end{document}

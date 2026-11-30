@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid
+\foreach \i in {1,...,30} \draw[black!30,line width=0.4pt] (165,{494-15.267*\i})--(897,{494-15.267*\i});
+\foreach \i in {10,...,20} \draw[black!40,line width=0.4pt] ({165+73.2*(\i-10)},36)--({165+73.2*(\i-10)},494);
+% bars
+\foreach \a/\h in {11.5/3,12.5/8,13.5/18,14.5/24,15.5/27,16.5/29,17.5/30}
+  \draw[fill=black!45,fill opacity=0.8] ({165+73.2*(\a-10)},494) rectangle ({165+73.2*(\a+1-10)},{494-15.267*\h});
+% axes
+\draw[->] (127,494)--(127,14);
+\foreach \i in {1,...,30} \draw[line width=0.4pt] (123,{494-15.267*\i})--(131,{494-15.267*\i});
+\foreach \i in {5,10,...,30} {\draw (121,{494-15.267*\i})--(133,{494-15.267*\i});
+  \node[anchor=east] at (113,{494-15.267*\i}) {\i};}
+\draw (115,494)--(146,494); \draw[->] (156,494)--(915,494);
+\draw (139,502)--(149,486); \draw (149,502)--(159,486);
+\foreach \i in {10,...,20} {\draw ({165+73.2*(\i-10)},494)--({165+73.2*(\i-10)},502);
+  \node at ({165+73.2*(\i-10)},528) {\i};}
+\node at (540,567) {Age of student (in years)};
+\node[rotate=90] at (44,255) {Cumulative frequency};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}}]
+\coordinate (S) at (133,172); \coordinate (T) at (348,27); \coordinate (M) at (920,172);
+\coordinate (F) at (1203,172); \coordinate (N) at (203,352); \coordinate (E) at (707,387); \coordinate (G) at (420,492);
+\draw[mid] (S)--(T); \draw[mid] (T)--(M); \draw[mid] (M)--(F);
+\draw[mid] (S)--(N); \draw[mid] (N)--(M); \draw[mid] (N)--(E);
+\draw[mid] (N)--(G); \draw[mid] (G)--(E); \draw[mid] (E)--(M);
+\fill (S) circle (4.5); \fill (F) circle (4.5);
+\node[anchor=east] at (118,172) {Start};
+\node[anchor=west] at (1222,174) {Finish};
+\node at (205,76) {$A$, 9};
+\node at (670,68) {$C$, 5};
+\node at (1060,133) {$I$, 8};
+\node at (115,276) {$B$, 3};
+\node at (530,234) {$D$, 6};
+\node at (478,350) {$E$, 7};
+\node at (862,300) {$H$, 5};
+\node at (278,452) {$F$, 1};
+\node at (590,474) {$G$, 2};
+\end{tikzpicture}
+\end{document}

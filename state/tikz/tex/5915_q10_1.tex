@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (T) at (418,27); \coordinate (L) at (72,150); \coordinate (U) at (290,208); \coordinate (R) at (572,212);
+\coordinate (LL) at (128,373); \coordinate (M) at (347,373); \coordinate (B1) at (277,523); \coordinate (BR) at (575,523);
+\draw (L)--(T) (U)--(T) (T)--(R) (L)--(U) (U)--(R) (L)--(LL) (U)--(LL) (U)--(M) (M)--(R) (R)--(BR)
+      (LL)--(M) (LL)--(B1) (M)--(B1) (M)--(BR) (B1)--(BR);
+\foreach \p in {T,L,U,R,LL,M,B1,BR} \fill (\p) circle[radius=9];
+\foreach \x/\y/\t in {232/70/5, 330/112/7, 510/105/4, 198/161/3, 410/186/10, 84/280/6, 193/268/8, 301/308/2,
+  420/285/15, 549/358/18, 230/353/5, 180/465/9, 287/452/8, 474/432/10, 405/503/8}
+  \node at (\x,\y) {$\t$};
+\end{tikzpicture}
+\end{document}

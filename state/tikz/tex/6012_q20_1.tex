@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \node[font=\fontsize{13.5}{16}\selectfont\bfseries] at (165,38) {Before Exercise};
+  \node[font=\fontsize{13.5}{16}\selectfont\bfseries] at (369,38) {Pulse};
+  \node[font=\fontsize{13.5}{16}\selectfont\bfseries] at (369,78) {Rate};
+  \node[font=\fontsize{13.5}{16}\selectfont\bfseries] at (560,38) {After Exercise};
+  \draw (308,128) -- (308,500);
+  \draw (430,128) -- (430,500);
+  \foreach \s [count=\r from 0] in {6,7,8,9,10,11,12,13,14}
+    \node at (369,{145+43*\r}) {$\s$};
+  % before: listed from the stem outwards
+  \foreach \r/\L in {0/{7,7,8,9},1/{0,2,3,3,5,6,7,9},2/{1,2,2,3,5},3/{0},4/{3},5/{1}}
+    \foreach \d [count=\k from 0] in \L
+      \node at ({285-37*\k},{145+43*\r}) {$\d$};
+  \foreach \r/\L in {2/{0,1,1,4,6,7,7,9},3/{2,3,6,8,9},4/{0,3,9},5/{3,4},6/{0},8/{4}}
+    \foreach \d [count=\k from 0] in \L
+      \node at ({452+37*\k},{145+43*\r}) {$\d$};
+\end{tikzpicture}
+\end{document}

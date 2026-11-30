@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (401.5,283) ellipse (308.5 and 35);
+\draw (710,620) arc (0:180:308.5 and 35);
+\draw[aux] (93,620) arc (180:360:308.5 and 35);
+\draw (93,283)--(93,620); \draw (710,283)--(710,620);
+\draw (95.8,278.3)--(401.5,23)--(707.2,278.3);
+\node at (572,130) {$l$};
+% 9 cm
+\draw (40,283)--(70,283); \draw (40,620)--(70,620);
+\draw[<->] (55,283)--(55,620);
+\node[rotate=90,font=\large] at (28,451) {9 cm};
+% 10 cm
+\draw (755,23)--(785,23); \draw (755,283)--(785,283);
+\draw[<->] (770,23)--(770,283);
+\node[rotate=-90,font=\large] at (797,153) {10 cm};
+% 20 cm
+\draw (93,698)--(93,728); \draw (710,698)--(710,728);
+\draw[<->] (93,713)--(710,713);
+\node[font=\large] at (401,694) {20 cm};
+\node[anchor=north west,align=left,font=\bfseries] at (38,8) {Diagram not to\\scale};
+\end{tikzpicture}
+\end{document}

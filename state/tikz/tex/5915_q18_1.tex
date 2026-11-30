@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{152+69.4*#1}\def\Y#1{495-0.176*#1}
+\foreach \k in {1,...,5} \draw[black!45] ({\X{\k}},{\Y{2000}})--({\X{\k}},495);
+\foreach \v in {400,800,1200,1600,2000} \draw[black!45] (152,{\Y{\v}})--({\X{5}},{\Y{\v}});
+\draw[->] (152,495)--(607,495);
+\draw[->] (152,495)--(152,62);
+\draw[line width=0.9pt] ({\X{0}},{\Y{2000}})--({\X{5}},{\Y{0}});
+\draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {({\X{0}},{\Y{2000}}) ({\X{1}},{\Y{1200}}) ({\X{2}},{\Y{800}}) ({\X{3}},{\Y{550}}) ({\X{4}},{\Y{375}}) ({\X{5}},{\Y{256}})};
+\foreach \v in {400,800,1200,1600,2000} \node[anchor=east,font=\footnotesize] at (148,{\Y{\v}}) {\v};
+\foreach \k in {1,...,5} \node[font=\footnotesize] at ({\X{\k}-3},517) {\k};
+\node[font=\footnotesize] at (112,35) {Value (\$)};
+\node[font=\footnotesize] at (585,517) {years};
+\end{tikzpicture}
+\end{document}

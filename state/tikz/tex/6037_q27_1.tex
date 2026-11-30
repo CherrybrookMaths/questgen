@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (32,492)--(1035,492);
+\draw plot[smooth,tension=0.6] coordinates {(32,492) (85,402) (185,282) (265,212) (305,142) (330,65) (355,28) (380,25) (420,48) (470,85) (540,128) (600,170) (660,210) (700,228) (740,232) (790,220) (850,218) (920,220) (970,210) (1000,190) (1035,158)};
+\draw[aux] (365,40)--(365,250); \draw[aux] (365,330)--(365,492);
+\draw[aux] (698,228)--(698,322); \draw[aux] (698,385)--(698,492);
+\draw[aux] (1035,160)--(1035,335); \draw[aux] (1035,398)--(1035,492);
+\foreach \x in {32,365,698,1035} \fill (\x,492) circle (2.2pt);
+\foreach \x in {197,532,865} {\draw (\x-5,476)--(\x-5,508); \draw (\x+5,476)--(\x+5,508);}
+\node[font=\Large] at (377,290) {$140$ m};
+\node[font=\Large] at (712,354) {$80$ m};
+\node[font=\Large] at (1042,367) {$105$ m};
+\draw[aux,->] (450,630)--(32,630);
+\draw[aux,->] (622,630)--(1035,630);
+\node[font=\Large] at (536,632) {$270$ m};
+\end{tikzpicture}
+\end{document}

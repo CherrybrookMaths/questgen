@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.06cm,y=0.06cm]
+\coordinate (A) at (0,0);
+\coordinate (B) at (72.09,50.47);
+\coordinate (C) at (111.94,2.98);
+\draw (A)--(B)--(C)--cycle;
+\draw[->] (A)--(0,42) node[above]{$N$};
+\draw[->] (B)--(72.09,92) node[above]{$N$};
+% bearing 055 at A
+\draw (0,11) arc[start angle=90,end angle=35,radius=11];
+\node at ({17*cos(64)},{17*sin(64)}) {$55^\circ$};
+% angle CAB
+\draw ({24*cos(1.53)},{24*sin(1.53)}) arc[start angle=1.53,end angle=35,radius=24];
+\node at ({30*cos(17)},{30*sin(17)}) {$\theta$};
+% bearing 140 at B
+\draw ($(B)+(0,10)$) arc[start angle=90,end angle=-50,radius=10];
+\node at ($(B)+({18*cos(22)},{18*sin(22)})$) {$140^\circ$};
+% angle ABC
+\draw ($(B)+({7*cos(-145)},{7*sin(-145)})$) arc[start angle=-145,end angle=-50,radius=7];
+\node at ($(B)+({15*cos(-97)},{15*sin(-97)})$) {$95^\circ$};
+\node[anchor=north east] at (A) {$A$};
+\node[anchor=east] at ($(B)+(-2,1.5)$) {$B$};
+\node[anchor=west] at ($(C)+(1,0)$) {$C$};
+\node at ({36.05-0.5736*10},{25.24+0.8192*10}) {$88$ km};
+\node at ({92.0+0.766*10},{26.7+0.6428*10}) {$62$ km};
+\node at (56,-5) {$x$};
+\end{tikzpicture}
+\end{document}

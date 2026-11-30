@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (Da) at (558,62);
+  \coordinate (Ca) at (856,62);
+  \coordinate (Br) at (1008,246);
+  \coordinate (Pe) at (78,353);
+  \coordinate (Cb) at (670,397);
+  \coordinate (Ad) at (410,433);
+  \coordinate (Sy) at (818,469);
+  \coordinate (Me) at (521,545);
+  \coordinate (Ho) at (521,733);
+  \draw (Da)--(Ca)--(Br)--(Sy)--(Cb)--(Br);
+  \draw (Pe)--(Da)--(Cb)--(Ad)--(Pe);
+  \draw (Ad)--(Me)--(Cb);
+  \draw (Me)--(Sy)--(Ho)--(Me);
+  \foreach \p in {Da,Ca,Br,Pe,Cb,Ad,Sy,Me,Ho} \fill (\p) circle (3);
+  \node at (718,30) {$28$};
+  \node at (968,138) {$17$};
+  \node at (297,181) {$40$};
+  \node at (641,211) {$39$};
+  \node at (815,294) {$12$};
+  \node at (942,385) {$9$};
+  \node at (268,372) {$27$};
+  \node at (515,390) {$12$};
+  \node at (775,413) {$3$};
+  \node at (580,466) {$6$};
+  \node at (672,490) {$9$};
+  \node at (455,508) {$7$};
+  \node at (545,650) {$8$};
+  \node at (698,617) {$11$};
+  \node at (548,25) {Darwin};
+  \node at (912,40) {Cairns};
+  \node at (1095,246) {Brisbane};
+  \node at (712,323) {Canberra};
+  \node at (45,390) {Perth};
+  \node at (358,470) {Adelaide};
+  \node at (868,493) {Sydney};
+  \node at (433,568) {Melbourne};
+  \node at (520,762) {Hobart};
+\end{tikzpicture}
+\end{document}

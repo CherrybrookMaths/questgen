@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,35}{\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else
+  \draw[black!15,line width=0.4pt] ({118+\i*16.733},12)--({118+\i*16.733},763);\fi}
+\foreach \j in {1,...,45}{\pgfmathtruncatemacro\r{mod(\j,5)}\ifnum\r=0\else
+  \draw[black!15,line width=0.4pt] (118,{763-\j*16.68})--(710,{763-\j*16.68});\fi}
+\foreach \i in {1,...,7}{\draw[black!50] ({118+\i*83.67},12)--({118+\i*83.67},763);}
+\foreach \j in {1,...,9}{\draw[black!50] (118,{763-\j*83.4})--(710,{763-\j*83.4});}
+\draw[->] (118,763)--(712,763);
+\draw[->] (118,763)--(118,0);
+\node at (148,58) {\Large$y$};
+\node at (680,730) {\Large$x$};
+\node[font=\large\bfseries] at (92,797) {0};
+\foreach \i in {1,...,6}{\node[font=\large\bfseries] at ({118+\i*83.67},797) {\i};}
+\foreach \j in {1,...,8}{\pgfmathtruncatemacro\v{20*\j}\node[font=\large\bfseries,anchor=east] at (106,{763-\j*83.4}) {\v};}
+\end{tikzpicture}
+\end{document}

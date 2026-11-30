@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (322,323);
+\coordinate (A) at ($(O)+(140:297 and -297)$);
+\coordinate (B) at ($(O)+(40:297 and -297)$);
+\draw (A)--(O)--(B);
+\draw (B) arc[start angle=-40, end angle=-140, radius=297];
+\draw ($(O)!0.5!(A)$) ++(50:9 and -9) -- ++(230:18 and -18);
+\draw ($(O)!0.5!(B)$) ++(130:9 and -9) -- ++(310:18 and -18);
+\node at (60,133) {$A$}; \node at (590,133) {$B$}; \node at (322,355) {$O$};
+\node at (330,286) {$155^\circ$};
+\node at (512,262) {8.1 cm};
+\node[align=center] at (740,168) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

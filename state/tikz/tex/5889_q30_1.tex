@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (O) at (222,-213);
+\fill[black!14] (O) -- ++(90:203) arc[start angle=90,end angle=288,radius=203] -- cycle;
+\fill[black!32] (O) -- ++(-72:203) arc[start angle=-72,end angle=18,radius=203] -- cycle;
+\fill[black!48] (O) -- ++(18:203) arc[start angle=18,end angle=90,radius=203] -- cycle;
+\draw (O) circle[radius=203];
+\draw (O) -- ++(90:203) (O) -- ++(18:203) (O) -- ++(-72:203);
+\node at (130,-212) {$A$};
+\node at (334,-268) {$B$};
+\node at (293,-113) {$C$};
+\end{tikzpicture}
+\end{document}

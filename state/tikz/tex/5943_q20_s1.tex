@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \useasboundingbox (0,0) rectangle (900,734);
+  \coordinate (Da) at (442,157);
+  \coordinate (Ca) at (643,157);
+  \coordinate (Br) at (748,284);
+  \coordinate (Pe) at (117,353);
+  \coordinate (Cb) at (517,383);
+  \coordinate (Ad) at (342,408);
+  \coordinate (Sy) at (620,433);
+  \coordinate (Me) at (418,485);
+  \coordinate (Ho) at (418,611);
+  \draw (Da)--(Ca)--(Br)--(Sy)--(Cb)--(Me)--(Ad)--(Pe);
+  \draw (Me)--(Ho);
+  \foreach \p in {Da,Ca,Br,Pe,Cb,Ad,Sy,Me,Ho} \fill (\p) circle (3);
+  \node[font=\footnotesize] at (435,133) {Darwin};
+  \node[font=\footnotesize] at (681,143) {Cairns};
+  \node[font=\footnotesize] at (805,283) {Brisbane};
+  \node[font=\footnotesize] at (545,335) {Canberra};
+  \node[font=\footnotesize] at (93,380) {Perth};
+  \node[font=\footnotesize] at (306,433) {Adelaide};
+  \node[font=\footnotesize] at (655,452) {Sydney};
+  \node[font=\footnotesize] at (352,500) {Melbourne};
+  \node[font=\footnotesize] at (416,632) {Hobart};
+  \node at (542,135) {$28$};
+  \node at (720,190) {$17$};
+  \node at (718,372) {$9$};
+  \node at (573,392) {$3$};
+  \node at (460,413) {$6$};
+  \node at (362,458) {$7$};
+  \node at (440,550) {$8$};
+  \node at (227,358) {$27$};
+  \node[anchor=west,font=\large] at (15,672) {Total length: $10\,500$ km};
+\end{tikzpicture}
+\end{document}

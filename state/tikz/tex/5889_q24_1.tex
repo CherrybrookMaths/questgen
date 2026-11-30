@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\normalsize]
+\begin{scope}[shift={(133,520)},xscale=12.2,yscale=-0.582]
+  \foreach \x in {10,20,...,50} \draw[black!35,line width=0.4pt] (\x,0)--(\x,800);
+  \foreach \y in {100,200,...,800} \draw[black!35,line width=0.4pt] (0,\y)--(50,\y);
+  \draw[->] (0,0)--(54.3,0);
+  \draw[->] (0,0)--(0,876);
+  \foreach \x in {0,10,...,50} \node[anchor=north] at (\x,-18) {\x};
+  \foreach \y in {0,100,...,800} \node[anchor=east] at (-1.2,\y) {\y};
+  \foreach \p in {(9.2,250),(12,300),(15,318),(18,387),(22.8,418),(24,418),(25,512),(26,530),(29.3,600),(29.3,545),(30.8,620),(43.4,750)}
+    \node[pt,inner sep=2.4pt] at \p {};
+\end{scope}
+\node at (430,604) {Fat (g)};
+\node[rotate=90] at (33,285) {Calories};
+\end{tikzpicture}
+\end{document}

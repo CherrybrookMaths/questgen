@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{195}\def\oy{225}
+\draw[->] (18,\oy) -- (388,\oy);
+\draw[->] (\ox,390) -- (\ox,32);
+\foreach \i in {-3,-2,-1,1,2,3} \draw ({\ox+49*\i},{\oy-7}) -- ({\ox+49*\i},{\oy+7});
+\foreach \j in {-4,-3,-2,-1,1,2,3,4} \draw ({\ox-7},{\oy-37*\j}) -- ({\ox+7},{\oy-37*\j});
+\draw[line width=0.9pt] plot[smooth, domain=-3.27:3.5, samples=90] ({\ox+49*\x},{\oy-18.5*pow(2,-\x)});
+\node at (172,45) {$y$};
+\node at (375,262) {$x$};
+\node at (178,245) {0};
+\node at (244,245) {1};
+\node at (177,177) {2};
+\end{tikzpicture}
+\end{document}

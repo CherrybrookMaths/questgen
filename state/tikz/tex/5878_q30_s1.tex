@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (192,720)--(865,720);
+\draw (192,720)--(192,50);
+\node[anchor=west] at (875,720) {\Large$t$};
+\node[anchor=south] at (192,46) {\Large$V$};
+\foreach \k in {1,...,6}{\draw ({192+67.5*\k},708)--({192+67.5*\k},732);
+  \node[font=\Large] at ({192+67.5*\k},770) {\k};}
+\foreach \k in {1,...,8}{\pgfmathtruncatemacro\v{20*\k}\draw (180,{720-66.8*\k})--(204,{720-66.8*\k});
+  \node[font=\Large,anchor=east] at (168,{720-66.8*\k}) {\v};}
+\draw[line width=0.9pt,smooth,samples=60,domain=0:5] plot ({192+67.5*\x},{720-3.34*50*1.2^\x});
+\foreach \t in {0,...,4}{\fill ({192+67.5*\t},{720-3.34*50*1.2^\t}) circle (4);}
+% table of values
+\draw (800,185) rectangle (1485,320);
+\draw (800,252)--(1485,252);
+\foreach \c in {860,985,1110,1235,1360}{\draw (\c,185)--(\c,320);}
+\node[font=\large] at (830,218) {$t$};
+\node[font=\large] at (830,286) {$V$};
+\foreach \c/\a/\b in {922.5/0/50,1047.5/1/60,1172.5/2/72,1297.5/3/86.4,1422.5/4/103.68}{
+  \node[font=\large] at (\c,218) {\a};\node[font=\large] at (\c,286) {\b};}
+\end{tikzpicture}
+\end{document}

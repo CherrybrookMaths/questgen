@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (307,362); \coordinate (A) at (528,143); \coordinate (B) at (528,513);
+\coordinate (C) at (155,622); \coordinate (D) at (88,252);
+\draw[->] (O)--(307,62);
+\node[font=\large\bfseries] at (307,38) {N};
+\draw (A)--(D)--(C)--(B)--cycle; \draw (A)--(B);
+\draw (O)--(A) (O)--(B) (O)--(C) (O)--(D);
+\foreach \p in {O,A,B,C,D} \fill (\p) circle (4.5);
+\node[anchor=west] at (540,140) {$A$ (045\textdegree)};
+\node[anchor=west] at (540,515) {$B$ (124\textdegree)};
+\node[anchor=north] at (215,630) {$C$ (211\textdegree)};
+\node[anchor=east] at (78,248) {$D$};
+\node at (311,395) {$O$};
+\node[rotate=45] at (403,240) {42 m};
+\node[rotate=-26.7] at (203,288) {33 m};
+\node[rotate=-34.3] at (432,413) {36 m};
+\node[rotate=59.7] at (205,495) {40 m};
+\node[rotate=-79.7] at (140,433) {51 m};
+\end{tikzpicture}
+\end{document}

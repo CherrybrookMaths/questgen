@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lab/.style={font=\fontsize{16}{18}\selectfont,inner sep=1pt}}
+% grid: every 0.5 in t, every 20 in F
+\foreach \k in {1,...,10}{\draw[black!22,line width=0.4pt] ({122+57.2*\k},678) -- ({122+57.2*\k},105);}
+\foreach \k in {1,...,10}{\draw[black!22,line width=0.4pt] (122,{678-57.3*\k}) -- (694,{678-57.3*\k});}
+% axes
+\draw[->] (122,678) -- (757,678);
+\draw[->] (122,678) -- (122,48);
+\node[lab,anchor=west] at (760,679) {$t$};
+\node[lab,anchor=south] at (126,36) {$F$};
+\foreach \t in {1,...,5}{\draw ({122+114.4*\t},672) -- ({122+114.4*\t},688);
+  \node[lab,anchor=north] at ({122+114.4*\t},700) {\t};}
+\draw (122,672) -- (122,688);
+\foreach \f in {40,80,120,160,200}{\draw (122,{678-2.865*\f}) -- (110,{678-2.865*\f});
+  \node[lab,anchor=east] at (90,{678-2.865*\f}) {\f};}
+% F = 200(0.5)^t
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0:5.5,variable=\t] ({122+114.4*\t},{678-2.865*200*0.5^\t});
+\end{tikzpicture}
+\end{document}

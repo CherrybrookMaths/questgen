@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (P) at (348,162); \coordinate (Q) at (48,412); \coordinate (R) at (455,412);
+  \draw (P) -- (Q) -- (R) -- cycle;
+  \draw[->] (P) -- (348,55);
+  \node at (348,36) {N};
+  \draw ($(P)+(-90:38)$) arc[start angle=-90,end angle=66.8,radius=38];
+  \draw ($(R)+(180:44)$) arc[start angle=180,end angle=246.8,radius=44];
+  \node at (322,150) {$P$};
+  \node at (25,428) {$Q$};
+  \node at (467,432) {$R$};
+  \node at (433,163) {$165^\circ$};
+  \node at (470,278) {24 km};
+  \node[align=center] at (663,146) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

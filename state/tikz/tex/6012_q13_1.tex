@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % left axis x=92, right axis x=425, baseline y=348; 11 px per order, 3.3 px per %
+  \foreach \x/\h in {118/25,174/9,230/7.5,286/5.2,342/2.5}
+    \draw[shade] (\x,348) rectangle (\x+56,348-11*\h);
+  \draw (92,348) -- (425,348);
+  \draw (92,348) -- (92,18);
+  \draw (425,348) -- (425,18);
+  \foreach \v in {0,5,...,30} {
+    \draw (86,348-11*\v) -- (92,348-11*\v);
+    \node[anchor=east, inner sep=0pt, font=\scriptsize] at (80,348-11*\v) {$\v$};}
+  \foreach \v in {0,10,...,100} {
+    \draw (425,348-3.3*\v) -- (431,348-3.3*\v);
+    \node[anchor=west, inner sep=0pt, font=\scriptsize] at (437,348-3.3*\v) {$\v$};}
+  \foreach \v in {5,15,...,95} \draw (425,348-3.3*\v) -- (429,348-3.3*\v);
+  \foreach \x/\m in {146/Apr,202/May,258/Mar,314/Feb,370/Jan} {
+    \draw (\x,348) -- (\x,354);
+    \node[anchor=north east, rotate=45, inner sep=0pt, font=\scriptsize] at (\x+6,362) {\m};}
+  \draw (146,348-3.3*50) -- (202,348-3.3*68) -- (258,348-3.3*84) -- (314,348-3.3*95.5) -- (370,348-3.3*100);
+  \foreach \x/\c in {146/50,202/68,258/84,314/95.5,370/100} \fill (\x,348-3.3*\c) circle (5);
+  \node[rotate=90, font=\scriptsize] at (36,183) {Orders};
+  \node[rotate=-90, font=\scriptsize] at (500,183) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

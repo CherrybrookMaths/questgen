@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.149225cm,y=0.002921cm]
+\foreach \v in {-8,-6,-4,-2,2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42}
+  \draw[black!35, line width=0.3pt, dash pattern=on 0.8pt off 0.8pt] (\v,-400)--(\v,1700);
+\foreach \v in {-400,-300,-200,-100,100,200,300,400,600,700,800,900,1100,1200,1300,1400,1600,1700}
+  \draw[black!35, line width=0.3pt, dash pattern=on 0.8pt off 0.8pt] (-8,\v)--(42,\v);
+\foreach \v in {10,20,30,40} \draw[black!55, line width=0.4pt] (\v,-400)--(\v,1700);
+\foreach \v in {500,1000,1500} \draw[black!55, line width=0.4pt] (-8,\v)--(42,\v);
+\draw[->] (-8.9,0)--(43.2,0) node[right,font=\small] {$x$};
+\draw[->] (0,-450)--(0,1730) node[left,font=\small] {$y$};
+\foreach \v in {10,20,30,40} \node[font=\scriptsize,anchor=north east,inner sep=1.5pt] at (\v,0) {\v};
+\node[font=\scriptsize,anchor=north west,inner sep=1.5pt] at (0,0) {0};
+\foreach \v in {500,1000,1500} \node[font=\scriptsize,anchor=south east,inner sep=1.5pt] at (0,\v) {\v};
+\draw[line width=0.9pt] (-8,-320)--(40.5,1620) node[above right,font=\small,inner sep=1pt] {$R$};
+\draw[aux, line width=0.9pt] (-8,380)--(40.5,1107.5) node[right,font=\small] {$C$};
+\end{tikzpicture}
+\end{document}

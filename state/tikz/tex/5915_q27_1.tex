@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (0,0) rectangle (890,510);
+\tikzset{gridl/.style={black!25,line width=0.3pt,dash pattern=on 1pt off 1pt}}
+\foreach \v in {5,10,...,40} \draw[gridl] (58,{415-9.075*\v}) -- (818,{415-9.075*\v});
+\foreach \v in {20,40,...,100} \draw[gridl] (58,{415-3.47*\v}) -- (818,{415-3.47*\v});
+\foreach \x in {152,296,440,585,729} \draw[gridl] (\x,35) -- (\x,415);
+\foreach \x/\f in {152/40,296/25,440/15,585/10,729/10} \draw[fill=black!18] (\x-58,415) rectangle (\x+58,{415-9.075*\f});
+\draw (58,35) rectangle (818,415);
+\foreach \v in {0,5,...,40} {\draw (58,{415-9.075*\v}) -- (52,{415-9.075*\v});
+  \node[anchor=east,font=\tiny,inner sep=1pt] at (48,{415-9.075*\v}) {$\v$};}
+\foreach \v in {0,20,...,100} {\draw (818,{415-3.47*\v}) -- (824,{415-3.47*\v});
+  \node[anchor=west,font=\tiny,inner sep=1pt] at (828,{415-3.47*\v}) {$\v$};}
+\foreach \x in {152,296,440,585,729} \draw (\x,415) -- (\x,421);
+\draw[line width=0.9pt] (152,{415-3.47*40}) -- (296,{415-3.47*65}) -- (440,{415-3.47*80}) -- (585,{415-3.47*90}) -- (729,{415-3.47*100});
+\foreach \x/\p in {152/40,296/65,440/80,585/90,729/100} \fill (\x,{415-3.47*\p}) circle[radius=4];
+\node[font=\scriptsize] at (438,18) {Pareto Chart of Customer Complaints};
+\node[rotate=90,font=\tiny] at (18,225) {Frequency};
+\node[rotate=90,font=\tiny] at (868,225) {Cumulative Percentage (\%)};
+\foreach \x/\t in {152/Late delivery,296/Damaged products,440/Wrong item sent,585/Poor customer service,729/Missing items}
+  \node[rotate=30,anchor=north east,font=\tiny,inner sep=1pt] at (\x+45,424) {\t};
+\end{tikzpicture}
+\end{document}

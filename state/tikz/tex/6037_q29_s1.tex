@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (52,313); \coordinate (B) at (145,128); \coordinate (C) at (113,434);
+\coordinate (D) at (325,98); \coordinate (E) at (357,280); \coordinate (F) at (295,434);
+\coordinate (G) at (600,68); \coordinate (H) at (630,220); \coordinate (I) at (875,185);
+\coordinate (J) at (1055,402);
+\foreach \p/\q in {A/B,B/D,D/G,G/I,D/E,A/E,E/H,H/I,I/J,E/J,A/C,C/F,F/E,F/J} \draw[mid] (\p)--(\q);
+\foreach \p in {A,B,C,D,E,F,G,H,I,J} \fill (\p) circle (2.6pt);
+\foreach \p/\x/\y in {A/16/314,B/122/97,C/100/470,D/323/62,E/325/245,F/298/468,G/607/30,H/630/183,I/898/172,J/1088/408}
+  \node[font=\large] at (\x,\y) {$\p$};
+\foreach \w/\x/\y in {185/48/200,120/232/77,50/463/47,35/755/93,50/375/182,120/205/262,250/487/215,120/758/237,205/997/272,160/712/315,145/46/385,120/207/466,80/360/372,65/675/450}
+  \node at (\x,\y) {$\w$};
+\draw[->] plot[smooth,tension=0.6] coordinates {(718,75) (700,100) (650,118) (520,127) (390,138) (305,160) (262,208) (246,290) (243,380) (245,470) (255,545)};
+\end{tikzpicture}
+\end{document}

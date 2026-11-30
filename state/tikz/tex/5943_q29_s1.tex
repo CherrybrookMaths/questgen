@@ -1,0 +1,41 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (0,0) rectangle (873,652);
+% x(v) = 37 + 14.05*(v-40)
+\foreach \v in {42,44,...,92}{
+  \pgfmathsetmacro\xx{37+14.05*(\v-40)}
+  \pgfmathtruncatemacro\m{mod(\v,10)}
+  \ifnum\m=0 \draw[black!35,line width=0.5pt] (\xx,122)--(\xx,470); \else \draw[black!18,line width=0.4pt] (\xx,122)--(\xx,470); \fi}
+\draw[black!35,line width=0.5pt] (37,122)--(37,470);
+\foreach \i in {0,...,19}{
+  \pgfmathsetmacro\yy{122+17.4*\i}
+  \pgfmathtruncatemacro\m{mod(\i,5)}
+  \ifnum\m=0 \draw[black!35,line width=0.5pt] (37,\yy)--(768,\yy); \else \draw[black!18,line width=0.4pt] (37,\yy)--(768,\yy); \fi}
+\draw (8,464)--(8,476);
+\draw[->] (8,470)--(790,470);
+\draw (22,477)--(30,463); \draw (31,477)--(39,463);
+\foreach \v in {42,44,...,92}{
+  \pgfmathsetmacro\xx{37+14.05*(\v-40)}
+  \draw (\xx,466)--(\xx,474);}
+\foreach \v in {40,50,...,90}{
+  \pgfmathsetmacro\xx{37+14.05*(\v-40)}
+  \node[font=\large] at (\xx,498) {\v};}
+\node[font=\large] at (804,472) {$x$};
+\begin{scope}[line width=0.9pt]
+% Group A
+\draw (178,141) rectangle (671,283);
+\draw (430,141)--(430,283);
+\draw (80,212)--(178,212); \draw (671,212)--(733,212);
+\draw (80,177)--(80,247); \draw (733,177)--(733,247);
+% Group B: 52, 62, 76, 86, 90
+\draw (346,317) rectangle (684,457);
+\draw (543,317)--(543,457);
+\draw (206,387)--(346,387); \draw (684,387)--(740,387);
+\draw (206,352)--(206,422); \draw (740,352)--(740,422);
+\end{scope}
+\node[font=\footnotesize\bfseries] at (102,276) {Group A};
+\node[font=\footnotesize\bfseries] at (100,449) {Group B};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (130,86) -- (130,663);
+\draw[<->] (50,598) -- (693,598);
+\node at (130,50) {$b$};
+\node[anchor=west] at (700,598) {$a$};
+\draw (130,598) circle (7);
+\coordinate (P0) at (130,505); \coordinate (P1) at (655,140);
+\draw[<->] ($(P0)!-0.152!(P1)$) -- ($(P0)!1.072!(P1)$);
+\fill (P1) circle (8);
+\node[anchor=east] at (125,490) {$3$};
+\node at (690,172) {$(6{,}15)$};
+\end{tikzpicture}
+\end{document}

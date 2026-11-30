@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\cx{273}\def\rx{204}\def\ry{29}\def\ty{86}\def\by{158}
+  \pgfmathsetmacro\tc{acos(43/204)}
+  % top face (minus removed wedge arc)
+  \draw plot[smooth, samples=90, domain=\tc:360] ({\cx+\rx*cos(\x)},{\ty+\ry*sin(\x)});
+  % bottom front arc (visible)
+  \draw plot[smooth, samples=60, domain=\tc:180] ({\cx+\rx*cos(\x)},{\by+\ry*sin(\x)});
+  % bottom back arc (hidden)
+  \draw[aux] plot[smooth, samples=90, domain=180:360] ({\cx+\rx*cos(\x)},{\by+\ry*sin(\x)});
+  % sides
+  \draw ({\cx-\rx},\ty) -- ({\cx-\rx},\by);
+  \draw ({\cx+\rx},\ty) -- ({\cx+\rx},\by);
+  % cut faces
+  \coordinate (F) at ({\cx+\rx*cos(\tc)},{\ty+\ry*sin(\tc)});
+  \coordinate (Fb) at ({\cx+\rx*cos(\tc)},{\by+\ry*sin(\tc)});
+  \draw (\cx,\ty) -- ({\cx+\rx},\ty);
+  \draw (\cx,\ty) -- (F) -- (Fb);
+  \draw (F |- 0,\by) -- ({\cx+\rx},\by);
+  \draw[aux] (\cx,\by) -- (F |- 0,\by);
+  \draw[aux] (\cx,\by) -- (Fb);
+  % 5 cm dimension
+  \draw (\cx,33) -- (\cx,47); \draw ({\cx+\rx},33) -- ({\cx+\rx},47);
+  \draw[aux, <->] (\cx,40) -- ({\cx+\rx},40);
+  \node[anchor=south, font=\footnotesize] at ({\cx+\rx/2},42) {5 cm};
+  \node[anchor=east, font=\footnotesize] at (58,130) {3 cm};
+\end{tikzpicture}
+\end{document}

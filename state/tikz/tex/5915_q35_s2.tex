@@ -1,0 +1,46 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{nd/.style={ellipse,fill,inner sep=0pt,minimum width=0.22cm,minimum height=0.30cm},
+ sn/.style={ellipse,fill,inner sep=0pt,minimum width=0.18cm,minimum height=0.2cm},
+ lb/.style={font=\small}, fl/.style={font=\large,text=black!55}}
+\node[nd] (S) at (102,240) {};
+\node[sn] (A) at (301,62) {};
+\node[nd] (B) at (485,62) {};
+\node[nd] (M) at (300,230) {};
+\node[nd] (R) at (477,222) {};
+\node[nd] (T) at (655,220) {};
+\node[nd] (D) at (296,418) {};
+\node[nd] (E) at (445,413) {};
+\foreach \a/\b in {S/A,B/A,A/M,M/B,B/T,S/M,R/M,R/T,M/D,S/D,D/R,D/E,E/T} \draw[->] (\a) -- (\b);
+\node[lb] at (237,100) {$7$};
+\node[lb] at (385,33) {$4$};
+\node[lb] at (315,116) {$5$};
+\node[lb] at (427,142) {$3$};
+\node[lb] at (570,104) {$7$};
+\node[lb] at (213,205) {$3$};
+\node[lb] at (377,210) {$2$};
+\node[lb] at (560,192) {$9$};
+\node[lb] at (318,330) {$4$};
+\node[lb] at (203,365) {$6$};
+\node[lb] at (419,313) {$4$};
+\node[lb] at (370,438) {$5$};
+\node[lb] at (558,340) {$7$};
+\node[lb] at (83,215) {$S$};
+\node[lb] at (678,220) {$t$};
+% flow values (red on the original)
+\node[fl] at (192,36) {$4$};
+\node[fl] at (378,84) {$0$};
+\node[fl] at (342,105) {$4$};
+\node[fl] at (414,104) {$3$};
+\node[fl] at (587,73) {$3$};
+\node[fl] at (229,178) {$3$};
+\node[fl] at (402,178) {$0$};
+\node[fl] at (568,165) {$4$};
+\node[fl] at (323,288) {$4$};
+\node[fl] at (450,280) {$4$};
+\node[fl] at (173,409) {$5$};
+\node[fl] at (580,366) {$5$};
+\end{tikzpicture}
+\end{document}

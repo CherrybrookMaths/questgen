@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{142+31.04*#1}\def\Y#1{572-17.5*#1}
+\foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29}{\draw[black!25,line width=0.4pt] ({\X{\i}},{\Y{0}}) -- ({\X{\i}},{\Y{30}});
+  \draw[black!25,line width=0.4pt] ({\X{0}},{\Y{\i}}) -- ({\X{30}},{\Y{\i}});}
+\foreach \i in {5,10,...,30}{\draw[black!55,line width=0.5pt] ({\X{\i}},{\Y{0}}) -- ({\X{\i}},{\Y{30}});
+  \draw[black!55,line width=0.5pt] ({\X{0}},{\Y{\i}}) -- ({\X{30}},{\Y{\i}});
+  \node[font=\large] at ({\X{\i}},620) {\i};
+  \node[anchor=east,font=\large] at ({\X{0}-8},{\Y{\i}}) {\i};}
+\foreach \i in {1,...,30}{\draw ({\X{\i}},{\Y{0}}) -- ({\X{\i}},{\Y{0}+6});
+  \draw ({\X{0}},{\Y{\i}}) -- ({\X{0}-6},{\Y{\i}});}
+\draw[->] ({\X{0}},{\Y{0}}) -- (1112,{\Y{0}});
+\draw[->] ({\X{0}},{\Y{0}}) -- ({\X{0}},18);
+\node[font=\large\sffamily] at (625,655) {Temperature (C)};
+\node[font=\large\sffamily,rotate=90] at (55,310) {Ice-cream sold};
+\draw[line width=0.9pt] ({\X{1.79}},{\Y{0}}) -- ({\X{31.3}},{\Y{25.5}});
+\foreach \a/\b in {175/550,225/496,362/500,389/379,398/423,407/537,457/569,491/569,513/316,563/390,605/380,610/515,610/280,744/354,760/286,838/273,844/344,859/261,871/125,872/234,880/150,934/127,952/349,1008/181,1022/83}
+  \fill[black!80] (\a,\b) circle (3.5);
+\end{tikzpicture}
+\end{document}

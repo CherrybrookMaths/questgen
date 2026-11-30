@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lab/.style={font=\fontsize{11}{13}\selectfont,inner sep=1pt}}
+\coordinate (P) at (120,152);
+\coordinate (Q) at (418,402);
+% compass lines at P
+\draw[aux,->] (120,268) -- (120,36);
+\draw[aux] (8,152) -- (238,152);
+\node[lab,anchor=south] at (120,30) {N};
+% compass lines at Q
+\draw[aux,->] (418,516) -- (418,284);
+\draw[aux] (300,402) -- (535,402);
+\node[lab,anchor=south] at (418,278) {N};
+% PQ (40 degrees below the horizontal)
+\draw (P) -- (Q);
+\fill (P) circle (5);
+\fill (Q) circle (5);
+\node[lab] at (102,134) {$P$};
+\node[lab] at (441,424) {$Q$};
+% 40 degree angle at Q, arc from QP round to the west line (y axis points down: page angle 140 = 220 here)
+\draw[->] ($(Q)+(220:76)$) arc[start angle=220,end angle=180,radius=76];
+\node[lab] at (316,366) {$40^\circ$};
+\end{tikzpicture}
+\end{document}

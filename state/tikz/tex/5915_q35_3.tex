@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{nd/.style={ellipse,fill,inner sep=0pt,minimum width=0.22cm,minimum height=0.30cm},
+ sn/.style={ellipse,fill,inner sep=0pt,minimum width=0.18cm,minimum height=0.2cm},
+ lb/.style={font=\small}}
+\node[nd] (S) at (108,233) {};
+\node[sn] (A) at (321,43) {};
+\node[nd] (B) at (516,43) {};
+\node[nd] (M) at (318,224) {};
+\node[nd] (R) at (507,214) {};
+\node[nd] (T) at (697,212) {};
+\node[nd] (D) at (315,423) {};
+\node[nd] (E) at (472,418) {};
+\foreach \a/\b in {S/A,B/A,A/M,M/B,B/T,S/M,R/M,R/T,M/D,S/D,D/R,D/E,E/T} \draw[->] (\a) -- (\b);
+\node[lb] at (252,84) {$7$};
+\node[lb] at (408,12) {$4$};
+\node[lb] at (333,101) {$5$};
+\node[lb] at (454,128) {$3$};
+\node[lb] at (604,88) {$7$};
+\node[lb] at (227,197) {$3$};
+\node[lb] at (400,200) {$2$};
+\node[lb] at (595,182) {$9$};
+\node[lb] at (338,330) {$4$};
+\node[lb] at (215,365) {$6$};
+\node[lb] at (445,312) {$4$};
+\node[lb] at (392,443) {$5$};
+\node[lb] at (594,338) {$7$};
+\node[lb] at (84,205) {$S$};
+\node[lb] at (720,212) {$t$};
+\end{tikzpicture}
+\end{document}

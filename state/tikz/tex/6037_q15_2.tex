@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (64,520) -- (580,520);
+\draw[->] (64,520) -- (64,40);
+\node[font=\large] at (68,14) {$v$};
+\node[font=\large] at (596,522) {$p$};
+\node[font=\large,rotate=90] at (26,280) {Volume};
+\node[font=\large] at (318,553) {Pressure};
+\draw[line width=0.9pt] plot[smooth,domain=64:437,samples=90] (\x,{60+460*((\x-64)/373)^2});
+\end{tikzpicture}
+\end{document}

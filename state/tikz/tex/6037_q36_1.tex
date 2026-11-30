@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+% px = 96 + 29.6 x ; py = 496 - 19.7 y
+\draw[->] (40,496)--(370,496);
+\draw[->] (96,555)--(96,18);
+\draw (96,64)--(303,64)--(303,496);
+\draw (96,297)--(185,297)--(185,496);
+\foreach \a/\b/\c/\d in {96/64/108/76, 96/297/108/309, 173/484/185/496, 291/484/303/496}
+  \draw[line width=0.5pt] (\a,\d)--(\c,\d)--(\c,\b);
+\draw[<->,line width=0.9pt] ({96+29.6*(-1.55)},{496-19.7*(3*(-1.55)+1)})--({96+29.6*7.7},{496-19.7*(3*7.7+1)});
+\node at (84,26) {$y$};
+\node at (381,497) {$x$};
+\node at (77,66) {$L$};
+\node at (77,298) {$R$};
+\node at (321,80) {$N$};
+\node at (205,304) {$Q$};
+\node at (110,524) {$0$};
+\node at (203,532) {$P(\,3,0)$};
+\node at (318,532) {$M(7,0)$};
+\node[anchor=west,font=\small] at (334,24) {$y=3x+1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.86cm,y=0.873cm]
+\foreach \yy in {-2,...,6} \draw[gray!60,line width=0.5pt] (-2.45,\yy) -- (4.85,\yy);
+\foreach \xx in {-2,...,4} \draw[gray!60,line width=0.5pt] (\xx,-2.6) -- (\xx,7.1);
+\draw[<->] (-2.3,0) -- (4.45,0);
+\draw[<->] (0,-2.45) -- (0,6.45);
+\foreach \xx in {-2,-1,1,2,3,4} {\draw (\xx,-0.08) -- (\xx,0.08); \node[anchor=north,inner sep=2pt] at (\xx,-0.15) {$\xx$};}
+\foreach \yy in {-1,1,3,4,5,6} {\draw (-0.08,\yy) -- (0.08,\yy); \node[anchor=east,inner sep=2pt] at (-0.12,\yy) {$\yy$};}
+\draw (-0.08,2) -- (0.08,2); \node[anchor=north east,inner sep=2pt] at (-0.12,2.0) {$2$};
+\draw (-0.08,-2) -- (0.08,-2); \node[anchor=east,inner sep=2pt] at (-0.25,-1.9) {$-2$};
+\node[anchor=north,inner sep=2pt] at (-0.25,-0.15) {$0$};
+\node[anchor=west,inner sep=2pt] at (4.5,0) {$x$};
+\node[anchor=south,inner sep=2pt] at (0,6.5) {$y$};
+\draw[line width=0.9pt,<->] (-0.4,-2.4) -- (4.33,2.33);
+\draw[line width=0.9pt,<->] (-2.43,3.215) -- (4.35,-0.175);
+\end{tikzpicture}
+\end{document}

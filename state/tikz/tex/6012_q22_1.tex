@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% light uniform grid: every 2 marks / 10 students
+\foreach \m in {2,4,...,98}{\draw[black!22,line width=0.3pt] ({124+5.28*\m},20) -- ({124+5.28*\m},548);}
+\foreach \f in {10,20,...,490}{\draw[black!22,line width=0.3pt] (124,{548-1.056*\f}) -- (652,{548-1.056*\f});}
+\draw[black!22,line width=0.3pt] (124,20) -- (652,20) -- (652,548);
+% axes
+\draw (124,548) -- (652,548);
+\draw (124,548) -- (124,20);
+\foreach \m in {0,10,...,100}{\draw ({124+5.28*\m},548) -- ({124+5.28*\m},554);
+  \node[font=\fontsize{8.5}{10}\selectfont,anchor=north] at ({124+5.28*\m},556) {\m};}
+\foreach \f in {0,100,...,500}{\draw (124,{548-1.056*\f}) -- (118,{548-1.056*\f});
+  \node[font=\fontsize{8.5}{10}\selectfont,anchor=east] at (113,{548-1.056*\f}) {\f};}
+\node[font=\fontsize{8.5}{10}\selectfont] at (397,607) {Marks (\%)};
+\node[font=\fontsize{8.5}{10}\selectfont,rotate=90] at (40,292) {Cumulative frequency};
+% ogive
+\draw[line width=0.9pt] plot[smooth,tension=0.5] coordinates {
+ (124,548) (177,535) (230,519) (282,493) (335,446) (362,410) (388,342) (414,252) (426,190) (438,140) (452,108) (472,80) (494,64) (520,53) (546,45) (599,31) (652,20)};
+\end{tikzpicture}
+\end{document}

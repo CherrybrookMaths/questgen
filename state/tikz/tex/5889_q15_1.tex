@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (47,325) -- (47,46);
+  \draw[->] (47,325) -- (317,325);
+  \node[anchor=base, font=\small] at (47,30) {Depth};
+  \node[anchor=west, font=\small] at (320,326) {Time};
+  % cubic sketch: flat inflection at (178,200)
+  \draw[line width=0.9pt, smooth, samples=90, domain=47:178, variable=\t] plot ({\t},{200+125*((178-\t)/131)^3});
+  \draw[line width=0.9pt, smooth, samples=90, domain=178:305, variable=\t] plot ({\t},{200-152*((\t-178)/127)^3});
+\end{tikzpicture}
+\end{document}

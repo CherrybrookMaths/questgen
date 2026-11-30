@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{>}}}}]
+\newcommand{\bx}[4]{\draw ({#1-35},{#2-18}) rectangle ({#1+35},{#2+18}); \draw (#1,{#2-18})--(#1,{#2+18});
+  \node at ({#1-17.5},#2) {#3}; \node at ({#1+17.5},#2) {#4};}
+\coordinate (S) at (97,148); \coordinate (T) at (238,53); \coordinate (M) at (612,148);
+\coordinate (F) at (795,148); \coordinate (N) at (146,265); \coordinate (E) at (472,290); \coordinate (G) at (286,358);
+\draw[mid] (S)--(T); \draw[mid] (T)--(M); \draw[mid] (M)--(F);
+\draw[mid] (S)--(N); \draw[mid] (N)--(M); \draw[mid] (N)--(E);
+\draw[mid] (N)--(G); \draw[mid] (G)--(E); \draw[mid] (E)--(M);
+\fill (S) circle (3.5); \fill (F) circle (3.5);
+\node[anchor=east] at (88,152) {Start};
+\node[anchor=west] at (808,150) {Finish};
+\node at (150,84) {$A$, 9};
+\node at (452,80) {$C$, 5};
+\node at (705,124) {$I$, 8};
+\node at (80,217) {$B$, 3};
+\node at (355,184) {$D$, 6};
+\node at (328,254) {$E$, 7};
+\node at (575,233) {$H$, 5};
+\node at (194,330) {$F$, 1};
+\node at (397,348) {$G$, 2};
+\bx{47}{114}{0}{0}
+\bx{240}{17}{9}{10}
+\bx{606}{104}{15}{15}
+\bx{817}{200}{23}{23}
+\bx{100}{284}{3}{3}
+\bx{533}{306}{10}{10}
+\bx{286}{386}{4}{8}
+\end{tikzpicture}
+\end{document}

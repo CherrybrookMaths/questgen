@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.1082cm,y=0.0945cm]
+  \foreach \i in {1,...,99}{\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else\draw[black!8,line width=0.3pt] (\i,0) -- (\i,100) (0,\i) -- (100,\i);\fi}
+  \foreach \i in {5,15,...,95}\draw[black!22,line width=0.3pt] (\i,0) -- (\i,100) (0,\i) -- (100,\i);
+  \foreach \i in {10,20,...,100}\draw[black!40,line width=0.4pt] (\i,0) -- (\i,100) (0,\i) -- (100,\i);
+  \draw[->] (0,0) -- (103,0);
+  \draw[->] (0,0) -- (0,104);
+  \foreach \i in {1,...,99}{\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else\draw[line width=0.4pt] (\i,-0.4) -- (\i,0.4) (-0.4,\i) -- (0.4,\i);\fi}
+  \foreach \i in {5,10,...,100}\draw (\i,-0.7) -- (\i,0.7);
+  \foreach \i in {10,20,...,100}\draw (-0.7,\i) -- (0.7,\i);
+  \foreach \i in {15,25,...,95}\draw (-0.7,\i) -- (0.7,\i);
+  \draw (-0.7,5) -- (0.7,5);
+  \node[anchor=west] at (103.3,0.3) {$T$};
+  \node[anchor=south] at (0,104.3) {$S$};
+  \foreach \i in {5,10,...,100}\node[anchor=north,font=\fontsize{10}{12}\selectfont] at (\i,-1.2) {\i};
+  \foreach \j in {10,20,...,100}\node[anchor=east,font=\fontsize{10}{12}\selectfont] at (-1.1,\j) {\j};
+  \node[font=\fontsize{11.5}{13}\selectfont] at (51,-8.8) {Number of Times the Game was\ \ Played};
+  \node[rotate=90,font=\fontsize{11.5}{13}\selectfont] at (-9,49) {Mean Score};
+  \foreach \p in {(20,25),(23,18),(25,14),(27,26),(34,35),(40,29),(42,38),(44,40),(45,41),(53,41),(55,51),(58,51),(60,57),(60,45),(65,55),(68,71),(70,63),(77,66),(81,80),(85,80)}
+    \draw[fill=black!55,line width=0.5pt] \p circle[radius=0.06cm];
+\end{tikzpicture}
+\end{document}

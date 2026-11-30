@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\begin{scope}[shift={(127,585)},xscale=37.25,yscale=-31.56]
+  \foreach \x in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19} \draw[black!30,line width=0.4pt] (\x,0)--(\x,16);
+  \foreach \y in {1,...,15} \draw[black!30,line width=0.4pt] (0,\y)--(20,\y);
+  \foreach \x in {5,10,15,20} \draw[black!60,line width=0.6pt] (\x,0)--(\x,16);
+  \draw[black!60,line width=0.6pt] (0,16)--(20,16);
+  \draw[->] (0,0)--(22.36,0);
+  \draw[->] (0,0)--(0,17.74);
+  \foreach \x in {0,5,...,20} \node[anchor=north] at (\x,-0.35) {\x};
+  \foreach \y in {0,2,...,16} \node[anchor=east] at (-0.25,\y) {\y};
+  \node at (22.0,-1.0) {$x$};
+  \node at (-0.78,17.6) {$y$};
+  \foreach \p in {(2,15),(6,10),(10,6),(17,3)} \node[pt,inner sep=1.5pt] at \p {};
+\end{scope}
+\node at (505,688) {Length of employment (weeks)};
+\node[rotate=90] at (25,330) {Number of times they ask for assistance};
+\end{tikzpicture}
+\end{document}

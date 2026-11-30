@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\begin{scope}[shift={(-743.5,522)},xscale=101,yscale=-9.88]
+  \foreach \h in {9,9.5,...,17} \draw[black!45,line width=0.4pt] (\h,0)--(\h,50);
+  \foreach \v in {5,10,...,45} \draw[black!45,line width=0.4pt] (8.5,\v)--(17.5,\v);
+  \draw (8.5,0) rectangle (17.5,50);
+  \foreach \v in {0,5,...,50} \node[anchor=east] at (8.3,\v) {\v};
+  \foreach \h/\t in {9/9am,10/10am,11/11am,12/12noon,13/1pm,14/2pm,15/3pm,16/4pm,17/5pm} \node at (\h,-3.6) {\t};
+  % Shay
+  \draw[line width=0.9pt,dash pattern=on 0.9pt off 2pt,line cap=round] (9,0)--(10,10)--(11,25)--(12,30)--(13,30)--(14,10)--(15,5)--(16,0);
+  % Mika
+  \draw[line width=0.9pt] (10,0)--(11,25)--(13,45)--(14,45)--(17,0);
+\end{scope}
+\node at (583,600) {Time};
+\node[rotate=90] at (40,275) {Distance from home (km)};
+\draw[line width=0.9pt,dash pattern=on 0.9pt off 2pt,line cap=round] (1062,92)--(1128,92);
+\node[anchor=west] at (1133,92) {Shay};
+\draw[line width=0.9pt] (1062,173)--(1128,173);
+\node[anchor=west] at (1133,173) {Mika};
+\end{tikzpicture}
+\end{document}

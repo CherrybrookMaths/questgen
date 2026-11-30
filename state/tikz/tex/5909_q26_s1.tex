@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (110,243); \coordinate (C) at (327,97); \coordinate (F) at (760,323);
+  \coordinate (B) at (155,551); \coordinate (D) at (475,555); \coordinate (E) at (667,562);
+  \draw (A)--(C)--(F)--(D)--(B)--(A)--(D)--(C);
+  \draw (F)--(E);
+  \foreach \v in {A,B,C,D,E,F} \fill (\v) circle (0.95pt);
+  \node[font=\large] at (340,62) {$C$};
+  \node[font=\large] at (60,235) {$A$};
+  \node[font=\large] at (795,343) {$F$};
+  \node[font=\large] at (117,577) {$B$};
+  \node[font=\large] at (468,597) {$D$};
+  \node[font=\large] at (705,568) {$E$};
+  \node[font=\large] at (195,147) {40};
+  \node[font=\large] at (557,187) {75};
+  \node[font=\large] at (437,340) {75};
+  \node[font=\large] at (297,372) {70};
+  \node[font=\large] at (85,418) {50};
+  \node[font=\large] at (275,580) {35};
+  \node[font=\large] at (582,428) {50};
+  \node[font=\large] at (745,445) {40};
+\end{tikzpicture}
+\end{document}

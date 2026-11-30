@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (10,10) rectangle (1258,840);
+  \foreach \x/\y in {607/75,880/75,1022/246,165/344,710/383,470/417,846/452,572/520,572/695} \fill (\x,\y) circle (3);
+  \node at (597,42) {Darwin};
+  \node at (932,54) {Cairns};
+  \node at (1100,245) {Brisbane};
+  \node at (747,317) {Canberra};
+  \node at (134,380) {Perth};
+  \node at (423,452) {Adelaide};
+  \node at (891,472) {Sydney};
+  \node at (491,541) {Melbourne};
+  \node at (571,720) {Hobart};
+  \node[anchor=base east,font=\bfseries,inner sep=0pt] at (976,810) {Total Length:};
+  \draw (978,815) -- (1245,815);
+\end{tikzpicture}
+\end{document}

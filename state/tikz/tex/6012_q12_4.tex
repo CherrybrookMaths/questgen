@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (186,215); 49 px per x unit, 19 px per y unit
+  \draw[->] (12,215) -- (370,215);
+  \draw[->] (186,392) -- (186,22);
+  \foreach \i in {-3,-2,-1,1,2,3} \draw (186+49*\i,210) -- (186+49*\i,220);
+  \foreach \j in {-4,-3,-2,-1,1,2,3,4} \draw (181,215-38*\j) -- (191,215-38*\j);
+  \draw[line width=0.9pt, domain=-3.08:3.6, samples=90, smooth] plot ({186+49*\x},{215+19*2^(-\x)});
+  \node[anchor=east, inner sep=0pt, font=\small] at (176,177) {$2$};
+  \node[anchor=south west, inner sep=0pt, font=\small] at (195,209) {$0$};
+  \node[anchor=north, inner sep=0pt, font=\small] at (235,228) {$1$};
+  \node[anchor=north, inner sep=0pt] at (360,229) {$x$};
+  \node[anchor=east, inner sep=0pt] at (174,26) {$y$};
+\end{tikzpicture}
+\end{document}

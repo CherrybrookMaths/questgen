@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % ruler (open on the right as in the crop)
+  \draw (636,90) -- (8,90) -- (8,180) -- (636,180);
+  \foreach \i in {0,...,65}{
+    \pgfmathsetmacro\xx{47+\i*8.95}
+    \pgfmathtruncatemacro\m{mod(\i,10)}
+    \pgfmathtruncatemacro\h{mod(\i,5)}
+    \ifnum\m=0 \draw (\xx,90) -- (\xx,121);
+    \else\ifnum\h=0 \draw (\xx,90) -- (\xx,113);
+    \else \draw (\xx,90) -- (\xx,105); \fi\fi
+  }
+  \foreach \i in {1,...,6}{ \node at (47+\i*89.5,149) {\i}; }
+  \node at (48,151) {cm};
+  % pencil
+  \draw[fill=black!35, rounded corners=9] (70,18) -- (46,18) -- (46,72) -- (70,72);
+  \draw (70,18) rectangle (100,72);
+  \foreach \yy in {27,34,41,48,55,62}{ \draw (78,\yy) -- (93,\yy); }
+  \draw (100,18) -- (291,18);
+  \draw (100,72) -- (291,72);
+  \draw (100,38) -- (290,38);
+  \draw (100,55) -- (290,55);
+  \draw (291,18) -- (288,24) -- (292,30) -- (288,36) -- (292,42) -- (288,48) -- (292,54) -- (288,60) -- (292,66) -- (291,72);
+  \draw (291,18) -- (344,45) -- (291,72);
+  \fill (325,35.3) -- (344,45) -- (325,54.7) -- cycle;
+\end{tikzpicture}
+\end{document}

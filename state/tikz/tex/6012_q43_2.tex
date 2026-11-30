@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{108}\def\oy{676}\def\ux{70}\def\uy{16.65}
+  % grid
+  \foreach \k in {1,...,34} \draw[black!22,line width=0.4pt] (\ox,{\oy-\uy*\k}) -- ({\ox+9*\ux},{\oy-\uy*\k});
+  \foreach \k in {1,...,9} \draw[black!22,line width=0.4pt] ({\ox+\ux*\k},\oy) -- ({\ox+\ux*\k},{\oy-\uy*34.4});
+  % axes
+  \draw[->] (\ox,\oy) -- (790,\oy);
+  \draw[->] (\ox,\oy) -- (\ox,52);
+  \foreach \k in {1,...,9} {\draw ({\ox+\ux*\k},\oy-10) -- ({\ox+\ux*\k},\oy+10);
+    \node[font=\small,anchor=north] at ({\ox+\ux*\k},\oy+22) {\k};}
+  \foreach \k in {2,4,...,34} {\draw (\ox-10,{\oy-\uy*\k}) -- (\ox+10,{\oy-\uy*\k});
+    \node[font=\small,anchor=east] at (\ox-14,{\oy-\uy*\k}) {\k};}
+  \foreach \k in {1,3,...,33} \draw (\ox-6,{\oy-\uy*\k}) -- (\ox+6,{\oy-\uy*\k});
+  % curve
+  \draw[line width=0.9pt,smooth,samples=90,domain=0:8] plot ({\ox+\ux*\x},{\oy-\uy*(16*\x-2*\x*\x)});
+  \node at (103,22) {$A$};
+  \node at (825,676) {$x$};
+  \node[font=\small] at (433,756) {Side length (x)};
+  \node[font=\small,rotate=90] at (28,380) {Area};
+\end{tikzpicture}
+\end{document}

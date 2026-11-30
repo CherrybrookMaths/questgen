@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\cw{27.72}
+\foreach \k in {1,...,17}{\pgfmathtruncatemacro\m{mod(\k,5)}\ifnum\m>0 \draw[black!30,line width=0.5pt] ({8+\cw*\k},8) -- ({8+\cw*\k},388);\else \draw[black!65,line width=0.5pt] ({8+\cw*\k},8) -- ({8+\cw*\k},388);\fi}
+\foreach \k in {1,...,19}{\pgfmathtruncatemacro\m{mod(\k,5)}\ifnum\m>0 \draw[black!30,line width=0.5pt] (8,{8+19*\k}) -- (507,{8+19*\k});\else \draw[black!65,line width=0.5pt] (8,{8+19*\k}) -- (507,{8+19*\k});\fi}
+\draw (8,8) rectangle (507,388);
+\draw[line width=0.9pt,dash pattern=on 2pt off 1.5pt] plot[smooth,samples=90,domain=8:507] (\x,{388-190*exp(-((\x-285.2)/(2*\cw))^2/2)});
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=8:507] (\x,{388-380*exp(-((\x-229.8)/\cw)^2/2)});
+\end{tikzpicture}
+\end{document}

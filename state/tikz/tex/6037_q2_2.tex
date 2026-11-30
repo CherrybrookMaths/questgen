@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (t) at (207,25); \coordinate (lu) at (63,130); \coordinate (r) at (373,151); \coordinate (ll) at (50,258);
+\coordinate (m) at (172,228); \coordinate (b) at (240,321);
+\draw (t)--(lu) (lu)--(ll) (ll)--(m) (t)--(r) (r)--(b) (b)--(m);
+\draw (t) to[bend right=9] (m); \draw (t) to[bend left=9] (m);
+\foreach \p in {t,lu,r,ll,m,b} \fill (\p) circle (6.5);
+\end{tikzpicture}
+\end{document}

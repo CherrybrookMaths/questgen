@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lab/.style={font=\fontsize{8}{10}\selectfont,inner sep=1pt}}
+% grid every 1 cm (x: 143..159, y: 150..162)
+\foreach \a in {144,...,159}{\draw[black!35,line width=0.4pt] ({134+39.6*(\a-144)},506) -- ({134+39.6*(\a-144)},25);}
+\foreach \h in {151,...,162}{\draw[black!35,line width=0.4pt] (94.4,{426-40.1*(\h-152)}) -- (728,{426-40.1*(\h-152)});}
+% axes (y-axis at 143, x-axis at 150) with break marks
+\draw[->] (94.4,506) -- (760,506);
+\draw[->] (94.4,506) -- (94.4,5);
+\fill[white] (101,500) rectangle (111,512);
+\draw (101,498) -- (105,514); \draw (107,498) -- (111,514);
+\fill[white] (88,483) rectangle (100,491);
+\draw (86,481) -- (102,485); \draw (86,487) -- (102,491);
+% tick labels
+\foreach \a in {144,146,...,158}{\node[lab,anchor=north] at ({134+39.6*(\a-144)},512) {\a};}
+\foreach \h in {152,154,...,162}{\node[lab,anchor=east] at (62,{426-40.1*(\h-152)}) {\h};}
+\node[lab] at (421,560) {Arm span (cm)};
+\node[lab,rotate=90] at (16,262) {Height (cm)};
+% data
+\foreach \a/\h in {146/152,148/152,150/156,154/158,154/159,156/160,158/162}
+  {\fill ({134+39.6*(\a-144)},{426-40.1*(\h-152)}) circle (4.2);}
+\end{tikzpicture}
+\end{document}

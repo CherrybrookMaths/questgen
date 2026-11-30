@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \fill[shade] (65,10) -- (65,120) -- (358,120) -- cycle;
+  \draw (65,10) -- (65,120) -- (358,120) -- cycle;
+  % dashed guides meet on the ramp at x=195
+  \draw[aux] (65,{10+110*130/293}) -- (195,{10+110*130/293}) -- (195,120);
+  \fill (192,40) circle (16);
+  \draw[->] (42,100) -- (42,58);
+  \node[inner sep=0pt] at (42,119) {$h$};
+  \draw[->] (145,153) -- (65,153);
+  \draw[->] (170,153) -- (192,153);
+  \node[inner sep=0pt] at (157,151) {$d$};
+\end{tikzpicture}
+\end{document}

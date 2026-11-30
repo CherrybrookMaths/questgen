@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (O) at (358,437); \coordinate (Q) at (590,53); \coordinate (P) at (110,160);
+\coordinate (R) at (496.7,591.9); \coordinate (H) at (62,612); \coordinate (T) at (198.2,701.6);
+\draw (P)--(R)--(Q)--(T) (O)--(H);
+\draw[->] (O)--(358,230);
+\draw (O) ++(149.4:176) arc[start angle=149.4, end angle=121.1, radius=176];
+\foreach \p in {P,Q,R,H,T} \node[pt,inner sep=1.5pt] at (\p) {};
+\node at (583,18) {$Q$};
+\node at (100,131) {$P(315^\circ)$};
+\node at (448,180) {320 m};
+\node at (612,333) {412 m};
+\node at (336,232) {N};
+\node at (365,478) {$O$};
+\node at (395,553) {150 m};
+\node at (497,628) {$R$};
+\node at (32,636) {$H$};
+\node at (196,736) {$T$};
+\node at (265,540) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

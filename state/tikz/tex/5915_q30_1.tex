@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (0,0) rectangle (435,435);
+\coordinate (A) at (208,3);
+\coordinate (P) at (4,424);
+\coordinate (Q) at (300,427);
+\coordinate (R) at (420,228);
+\coordinate (S) at (150,225);
+\draw[aux] (A) -- (S) -- (R);
+\draw[aux] (A) -- (360,327.5);
+\draw (A) -- (P) -- (Q) -- (R) -- cycle;
+\draw (A) -- (Q);
+\draw (A) -- (218,280);
+\node[rotate=90,font=\small] at (199,155) {20 cm};
+\node[rotate=-65,font=\small,inner sep=0pt] at (282,118) {32 cm};
+\end{tikzpicture}
+\end{document}

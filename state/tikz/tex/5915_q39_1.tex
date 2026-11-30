@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,25} \draw[black!50,line width=0.4pt] ({97+\i*33.1},87) -- ({97+\i*33.1},771);
+\foreach \j in {1,...,20} \draw[black!50,line width=0.4pt] (97,{771-\j*34.2}) -- (924.5,{771-\j*34.2});
+\draw[->] (97,771) -- (97,48);
+\draw[->] (97,771) -- (972,771);
+\foreach \v in {2,4,6,8} {\draw (86,{771-\v*68.4}) -- (117,{771-\v*68.4});
+  \node[font=\small,anchor=east] at (84,{771-\v*68.4-8}) {$\v$};}
+\foreach \n in {200,400,...,1200} {\draw ({97+\n*0.662},771) -- ({97+\n*0.662},752);
+  \node[font=\small] at ({97+\n*0.662},797) {$\n$};}
+\node[font=\small] at (95,797) {$0$};
+\node at (547,28) {Production costs and revenue};
+\node at (520,852) {Number of bags};
+\node[rotate=90] at (38,407) {Amount (\$'000)};
+\end{tikzpicture}
+\end{document}

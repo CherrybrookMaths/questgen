@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.76835cm,y=0.21501cm]
+\foreach \i in {1,...,10} \draw[black!25] (\i,0)--(\i,30);
+\foreach \j in {2,4,...,30} \draw[black!25] (0,\j)--(10,\j);
+\draw[aux] (0,25)--(5,25)--(5,0);
+\draw[aux] (0,16)--(8,16)--(8,0);
+\draw[aux] (2,16)--(2,0);
+\draw[line width=0.9pt,domain=0:10,samples=90,smooth] plot (\x,{10*\x-\x*\x});
+\draw[->] (0,0)--(10.6,0);
+\draw[->] (0,0)--(0,31.4);
+\foreach \i in {0.5,1.0,...,10.0} \draw (\i,-0.25)--(\i,0.25);
+\foreach \j in {1,...,30} \draw (-0.07,\j)--(0.07,\j);
+\foreach \i in {0,2,...,10} \node[anchor=north,font=\small,inner sep=1pt] at (\i,-0.7) {$\i$};
+\foreach \j in {2,4,...,30} \node[anchor=east,font=\small,inner sep=1pt] at (-0.12,\j) {$\j$};
+\node[anchor=south,inner sep=2pt] at (0,31.4) {$A$};
+\node[anchor=west,inner sep=2pt] at (10.6,0) {$x$};
+\node at (-2.86,17.6) {Area ($A$)};
+\node at (4.41,-5.9) {Side Length ($x$)};
+\node[font=\small] at (8.5,26.9) {$A=10x-x^2$};
+\end{tikzpicture}
+\end{document}

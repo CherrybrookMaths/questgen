@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\u{79.5}
+  \def\xo{177}
+  % axis
+  \draw (58,263) -- (930,263);
+  \foreach \k in {0,...,8} {
+    \draw ({\xo+\k*\u},253) -- ({\xo+\k*\u},273);
+    \node[anchor=base] at ({\xo+\k*\u},309) {$\k$};
+  }
+  \node[anchor=base] at ({\xo+4*\u},352) {Time (hours)};
+  \begin{scope}[line width=0.9pt]
+  % boys: 1,2,5,6,7
+    \draw ({\xo+1*\u},79) -- ({\xo+2*\u},79);
+    \draw ({\xo+1*\u},68) -- ({\xo+1*\u},90);
+    \draw ({\xo+2*\u},50) rectangle ({\xo+6*\u},108);
+    \draw ({\xo+5*\u},50) -- ({\xo+5*\u},108);
+    \draw ({\xo+6*\u},79) -- ({\xo+7*\u},79);
+    \draw ({\xo+7*\u},68) -- ({\xo+7*\u},90);
+  % girls: 0,2,3,5,6
+    \draw ({\xo+0*\u},175) -- ({\xo+2*\u},175);
+    \draw ({\xo+0*\u},164) -- ({\xo+0*\u},186);
+    \draw ({\xo+2*\u},146) rectangle ({\xo+5*\u},204);
+    \draw ({\xo+3*\u},146) -- ({\xo+3*\u},204);
+    \draw ({\xo+5*\u},175) -- ({\xo+6*\u},175);
+    \draw ({\xo+6*\u},164) -- ({\xo+6*\u},186);
+  \end{scope}
+  \node[anchor=west] at (56,79) {Boys};
+  \node[anchor=west] at (56,175) {Girls};
+\end{tikzpicture}
+\end{document}

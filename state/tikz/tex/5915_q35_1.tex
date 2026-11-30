@@ -1,0 +1,47 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,e/.style={->,shorten >=4.2pt,shorten <=4.2pt}]
+\path (0,0) rectangle (640,450);
+\coordinate (S) at (27,213);
+\coordinate (A) at (228,38);
+\coordinate (B) at (412,35);
+\coordinate (C) at (222,207);
+\coordinate (D) at (403,198);
+\coordinate (t) at (580,198);
+\coordinate (E) at (222,395);
+\coordinate (F) at (370,390);
+\draw[e] (S) -- (A);
+\draw[e] (A) -- (B);
+\draw[e] (A) -- (C);
+\draw[e] (C) -- (B);
+\draw[e] (S) -- (C);
+\draw[e] (D) -- (C);
+\draw[e] (D) -- (t);
+\draw[e] (B) -- (t);
+\draw[e] (C) -- (E);
+\draw[e] (S) -- (E);
+\draw[e] (E) -- (D);
+\draw[e] (E) -- (F);
+\draw[e] (F) -- (t);
+\foreach \p in {S,A,B,C,D,t,E,F} \fill (\p) ellipse[x radius=9,y radius=11];
+\draw (65,82) .. controls (338,112) and (338,300) .. (88,325);
+\begin{scope}[every node/.style={font=\small}]
+\node at (163,75) {$7$};
+\node at (307,15) {$4$};
+\node at (240,88) {$5$};
+\node at (352,115) {$3$};
+\node at (138,180) {$3$};
+\node at (302,183) {$2$};
+\node at (485,165) {$9$};
+\node at (497,78) {$7$};
+\node at (242,305) {$4$};
+\node at (126,342) {$6$};
+\node at (345,290) {$4$};
+\node at (296,418) {$5$};
+\node at (485,315) {$7$};
+\node at (25,172) {$S$};
+\node at (603,197) {$t$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

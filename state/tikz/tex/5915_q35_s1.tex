@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{nd/.style={ellipse,fill,inner sep=0pt,minimum width=0.18cm,minimum height=0.25cm},
+ sn/.style={ellipse,fill,inner sep=0pt,minimum width=0.15cm,minimum height=0.16cm},
+ lb/.style={font=\footnotesize}}
+\node[nd] (S) at (87,207) {};
+\node[sn] (A) at (260,60) {};
+\node[nd] (B) at (416,60) {};
+\node[nd] (M) at (257,200) {};
+\node[nd] (R) at (408,190) {};
+\node[nd] (T) at (562,190) {};
+\node[nd] (D) at (254,354) {};
+\node[nd] (E) at (382,351) {};
+\foreach \a/\b in {S/A,B/A,A/M,M/B,B/T,S/M,R/M,R/T,M/D,S/D,D/R,D/E,E/T} \draw[->] (\a) -- (\b);
+\node[lb] at (204,90) {$7$};
+\node[lb] at (331,35) {$4$};
+\node[lb] at (269,103) {$5$};
+\node[lb] at (368,124) {$3$};
+\node[lb] at (487,96) {$7$};
+\node[lb] at (183,178) {$3$};
+\node[lb] at (325,178) {$2$};
+\node[lb] at (481,166) {$9$};
+\node[lb] at (273,283) {$4$};
+\node[lb] at (175,310) {$6$};
+\node[lb] at (361,268) {$4$};
+\node[lb] at (317,372) {$5$};
+\node[lb] at (479,286) {$7$};
+\node[lb] at (67,188) {$S$};
+\node[lb] at (579,188) {$t$};
+% the cut
+\draw plot[smooth] coordinates {(290,12) (318,62) (342,118) (354,175) (352,240) (338,320) (318,410)};
+\end{tikzpicture}
+\end{document}

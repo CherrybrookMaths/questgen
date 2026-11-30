@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.20542cm,y=0.020542cm]
+\foreach \i in {1,...,40} {\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else\draw[black!25,line width=0.3pt] (\i,0)--(\i,400);\fi}
+\foreach \j in {1,...,39} {\pgfmathtruncatemacro\r{mod(\j,5)}\ifnum\r=0\else\draw[black!25,line width=0.3pt] (0,10*\j)--(40.9,10*\j);\fi}
+\foreach \i in {5,10,...,40} \draw[black!75,line width=0.5pt] (\i,0)--(\i,400);
+\foreach \j in {50,100,...,400} \draw[black!75,line width=0.5pt] (0,\j)--(40.9,\j);
+\draw[->] (0,0)--(40.9,0);
+\draw[->] (0,0)--(0,410);
+\foreach \i in {0,5,...,40} \node[below=1pt] at (\i,0) {$\i$};
+\foreach \j in {0,50,...,400} \node[left=1pt] at (0,\j) {$\j$};
+\node[rotate=90] at (-6.6,200) {Sales (units)};
+\node at (20.5,-47.6) {Temp ($^\circ$C)};
+\draw[line width=0.9pt] (10.4,{12.5*10.4-161.82})--(42.2,{12.5*42.2-161.82});
+\foreach \x/\y in {26/162,27/172,29/200,30/202,32/253,33/250,34/274,37/311,39/292,40/354} \fill (\x,\y) circle[radius=0.075cm];
+\end{tikzpicture}
+\end{document}

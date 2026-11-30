@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (T) at (262,14); \coordinate (L) at (15,102); \coordinate (U) at (172,145); \coordinate (R) at (373,147);
+\coordinate (LL) at (55,263); \coordinate (M) at (212,263); \coordinate (B1) at (160,372); \coordinate (BR) at (375,372);
+% minimum spanning tree: grey band under each chosen edge (purple highlight in the crop)
+\foreach \a/\b in {L/T, L/U, U/M, LL/M, T/R, M/B1, B1/BR}
+  \fill[black!25] ($(\a)!1.6pt!90:(\b)$) -- ($(\b)!1.6pt!-90:(\a)$) -- ($(\b)!1.6pt!90:(\a)$) -- ($(\a)!1.6pt!-90:(\b)$) -- cycle;
+\draw (L)--(T) (U)--(T) (T)--(R) (L)--(U) (U)--(R) (L)--(LL) (U)--(LL) (U)--(M) (M)--(R) (R)--(BR)
+      (LL)--(M) (LL)--(B1) (M)--(B1) (M)--(BR) (B1)--(BR);
+\foreach \p in {T,L,U,R,LL,M,B1,BR} \fill (\p) circle[radius=7];
+\foreach \x/\y/\t in {128/44/5, 205/75/7, 330/70/4, 105/112/3, 255/127/10, 22/197/6, 103/185/8, 180/213/2,
+  262/200/15, 354/253/18, 128/244/5, 93/323/9, 168/318/8, 305/306/10, 255/352/8}
+  \node[font=\footnotesize] at (\x,\y) {$\t$};
+\end{tikzpicture}
+\end{document}

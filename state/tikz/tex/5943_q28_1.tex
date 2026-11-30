@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\Large}]
+\draw (30,328)--(305,157);
+\draw (30,328)--(305,500);
+\draw (372,157)--(545,88); \draw (372,157)--(545,225);
+\draw (372,500)--(545,432); \draw (372,500)--(545,568);
+\node[lab] at (334,157) {$R$};
+\node[lab] at (334,500) {$W$};
+\node[lab] at (583,88) {$R$};
+\node[lab] at (583,225) {$W$};
+\node[lab] at (583,432) {$R$};
+\node[lab] at (583,575) {$W$};
+\foreach \x/\y in {131/187, 131/496, 439/48, 439/256, 439/392, 439/600}
+  \draw[aux] (\x-33,\y-30) rectangle (\x+33,\y+30);
+\end{tikzpicture}
+\end{document}

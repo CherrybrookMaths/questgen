@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.07366cm,y=0.0079883cm]
+\foreach \i in {5,10,...,100} \draw[black!25] (\i,0)--(\i,1000);
+\foreach \j in {50,100,...,1000} \draw[black!25] (0,\j)--(100,\j);
+\draw[->] (0,0)--(104,0);
+\draw[->] (0,0)--(0,1030);
+\foreach \i in {2.5,5.0,...,100.0} \draw (\i,-6.4)--(\i,6.4);
+\foreach \j in {25,50,...,1000} \draw (-0.69,\j)--(0.69,\j);
+\foreach \i in {0,10,...,100} \node[anchor=north,font=\small,inner sep=1pt] at (\i,-14) {$\i$};
+\foreach \j in {100,200,...,900} \node[anchor=east,font=\small,inner sep=1pt] at (-1.6,\j) {$\j$};
+\node[anchor=east,font=\small,inner sep=1pt] at (-1.6,1000) {$1\,000$};
+\node[anchor=east,font=\small,inner sep=1pt] at (-1.6,24) {$20$};
+\node[anchor=south,font=\Large,inner sep=2pt] at (0,1035) {$P$};
+\node[anchor=west,font=\Large,inner sep=2pt] at (104,0) {$T$};
+\node[rotate=90,font=\small] at (-16.9,502) {Population};
+\node[font=\small] at (49.1,-94) {Time (years)};
+\draw[line width=0.9pt,domain=0:80.5,samples=90,smooth] plot (\x,{800-0.854*exp(0.085*\x)});
+\draw[line width=0.9pt,->,domain=0:88,samples=90,smooth] plot (\x,{20+1.39*exp(0.075*\x)});
+\node[anchor=west,font=\large] at (13.5,868) {Potoroos};
+\node[anchor=west,font=\large] at (13.5,164) {Feral};
+\node[anchor=west,font=\large] at (13.5,76) {Cats};
+\end{tikzpicture}
+\end{document}

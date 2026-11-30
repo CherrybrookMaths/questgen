@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,40}{\pgfmathsetmacro\c{mod(\i,5)==0?55:22}
+  \draw[black!\c, line width=0.3pt] ({222+19.2*\i},12)--({222+19.2*\i},492);}
+\foreach \j in {0,...,24}{\pgfmathsetmacro\c{mod(\j,5)==0?55:22}
+  \draw[black!\c, line width=0.3pt] (222,{12+19.2*\j})--(990,{12+19.2*\j});}
+\draw (222,12)--(222,492)--(990,492);
+\foreach \v in {0,10,20,30,40} \node[font=\large] at ({222+19.2*\v},528) {\v};
+\node[font=\large] at (606,580) {Marks};
+\node[font=\large,anchor=east] at (206,163) {History};
+\node[font=\large,anchor=east] at (206,355) {Geography};
+\begin{scope}[line width=0.9pt]
+\draw ({222+19.2*10},156)--({222+19.2*16.5},156) ({222+19.2*30},156)--({222+19.2*38},156);
+\draw ({222+19.2*10},140)--({222+19.2*10},172) ({222+19.2*38},140)--({222+19.2*38},172);
+\draw ({222+19.2*16.5},108) rectangle ({222+19.2*30},204);
+\draw ({222+19.2*25},108)--({222+19.2*25},204);
+\draw ({222+19.2*10},348)--({222+19.2*22},348) ({222+19.2*32},348)--({222+19.2*38},348);
+\draw ({222+19.2*10},332)--({222+19.2*10},364) ({222+19.2*38},332)--({222+19.2*38},364);
+\draw ({222+19.2*22},300) rectangle ({222+19.2*32},396);
+\draw ({222+19.2*30},300)--({222+19.2*30},396);
+\end{scope}
+\end{tikzpicture}
+\end{document}

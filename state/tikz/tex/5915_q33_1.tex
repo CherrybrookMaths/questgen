@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (0,0) rectangle (625,510);
+\draw[->] (78,430) -- (78,5);
+\draw[->] (78,430) -- (612,430);
+\draw[line width=0.9pt,smooth,samples=90,domain=105:577] plot (\x,{430-8824/(\x-81.96)-17});
+\draw[aux] (78,362.3) -- (256,362.3) -- (256,430);
+\node[anchor=east] at (68,360) {$6$};
+\node at (62,448) {$0$};
+\node at (256,452) {$60000$};
+\node at (42,18) {$N$};
+\node at (585,458) {$M$};
+\node[rotate=90] at (38,185) {Number of years};
+\node at (285,495) {Money spent (\$)};
+\end{tikzpicture}
+\end{document}

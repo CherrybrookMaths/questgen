@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % grid: verticals every 0.5, horizontals every 0.2 (as the crop), up to h = 5
+  \foreach \i in {1,...,24} \draw[black!35,line width=0.4pt] ({92+64.67*\i/2},433) -- ({92+64.67*\i/2},82);
+  \foreach \j in {1,...,25} \draw[black!35,line width=0.4pt] (92,{433-70.2*\j/5}) -- (868,{433-70.2*\j/5});
+  % ticks
+  \foreach \i in {1,...,24} {\pgfmathtruncatemacro\r{mod(\i,2)}
+    \ifnum\r=0 \draw ({92+64.67*\i/2},427) -- ({92+64.67*\i/2},439);
+    \else \draw ({92+64.67*\i/2},430) -- ({92+64.67*\i/2},436);\fi}
+  \foreach \j in {1,...,25} {\pgfmathtruncatemacro\r{mod(\j,5)}
+    \ifnum\r=0 \draw (86,{433-70.2*\j/5}) -- (98,{433-70.2*\j/5});
+    \else \draw (89,{433-70.2*\j/5}) -- (95,{433-70.2*\j/5});\fi}
+  % axes
+  \draw[->] (92,433) -- (888,433) node[right] {$x$};
+  \draw[->] (92,433) -- (92,64) node[above,inner sep=2pt] {$h$};
+  \foreach \i in {1,...,12} \node[anchor=north] at ({92+64.67*\i},443) {$\i$};
+  \foreach \j in {1,...,5} \node[anchor=east] at (82,{433-70.2*\j}) {$\j$};
+  \node at (490,500) {Distance (metres)};
+  \node[rotate=90] at (30,258) {Height (metres)};
+  % curve
+  \draw[line width=0.9pt,smooth,samples=90,domain=0:10.657,variable=\t]
+    plot ({92+64.67*\t},{433-70.2*(-\t*\t/10+\t+0.7)});
+\end{tikzpicture}
+\end{document}

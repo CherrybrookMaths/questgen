@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{3cm}
+\treewidth{1}{Apple}\treewidth{1}{Samsung}\treewidth{1}{Huawei}
+\treewidth{2}{Apple}\treewidth{2}{Samsung}\treewidth{2}{Huawei}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{A}{1}{5.25cm}{Apple}
+  \treenode{S}{1}{0cm}{Samsung}
+  \treenode{H}{1}{-5.25cm}{Huawei}
+  \treenode{AA}{2}{7cm}{Apple}\treenode{AS}{2}{5.25cm}{Samsung}\treenode{AH}{2}{3.5cm}{Huawei}
+  \treenode{SA}{2}{1.75cm}{Apple}\treenode{SS}{2}{0cm}{Samsung}\treenode{SH}{2}{-1.75cm}{Huawei}
+  \treenode{HA}{2}{-3.5cm}{Apple}\treenode{HS}{2}{-5.25cm}{Samsung}\treenode{HH}{2}{-7cm}{Huawei}
+  \treebranch{r}{A}{$\dfrac{30}{90}$}
+  \treebranch{r}{S}{}
+  \treebranch{r}{H}{}
+  \treebranch{A}{AA}{$\dfrac{29}{89}$}\treebranch{A}{AS}{}\treebranch{A}{AH}{}
+  \treebranch{S}{SA}{}\treebranch{S}{SS}{}\treebranch{S}{SH}{}
+  \treebranch{H}{HA}{}\treebranch{H}{HS}{}\treebranch{H}{HH}{}
+  \treehead{1}{7.6cm}{First mobile phone}
+  \treehead{2}{8.4cm}{Second mobile phone chosen}
+\end{tikzpicture}
+\end{document}

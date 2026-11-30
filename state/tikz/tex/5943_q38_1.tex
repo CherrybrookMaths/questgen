@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(400,822)},xscale=8.44,yscale=-7.26]
+ \foreach \i in {-40,-30,...,70} \draw[black!45,line width=0.4pt] (\i,-10)--(\i,100);
+ \foreach \j in {-10,0,...,100} \draw[black!45,line width=0.4pt] (-40,\j)--(70,\j);
+ \draw[<->] (-43.5,0)--(72.5,0);
+ \draw[<->] (0,-12)--(0,104.5);
+ \draw[line width=0.9pt,<->,smooth,samples=90,domain=-43.5:70.3] plot (\x,{0.014*\x*\x+0.5*\x});
+ \foreach \i in {-40,10,20,30,40,50,60,70} \node[below=2pt] at (\i,0) {$\i$};
+ \foreach \i in {-30,-20,-10} \node[above=1pt] at (\i,0) {$\i$};
+ \foreach \j in {10,20,...,100} \node[anchor=east] at (-1,\j) {\j};
+ \node[anchor=east] at (-1,-9) {$-10$};
+ \fill (50,60) circle[x radius=0.5,y radius=0.58];
+ \node[font=\large,anchor=north west] at (49.5,58) {(50, 60)};
+\end{scope}
+\node[font=\large] at (1028,826) {$s$};
+\node[font=\large] at (400,35) {$d$};
+\end{tikzpicture}
+\end{document}

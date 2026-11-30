@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$B$}\treewidth{1}{$W$}\treewidth{2}{$B$}\treewidth{2}{$W$}
+  \treecolumns{2}
+  \treeroot{r}{0cm}
+  \treenode{b}{1}{2.2cm}{$B$}
+  \treenode{w}{1}{-2.2cm}{$W$}
+  \treenode{bb}{2}{3.95cm}{$B$}
+  \treenode{bw}{2}{0.45cm}{$W$}
+  \treenode{wb}{2}{-0.45cm}{$B$}
+  \treenode{ww}{2}{-3.95cm}{$W$}
+  \treebranch{r}{b}{$\dfrac{5}{12}$}
+  \treebranch{r}{w}{$\dfrac{7}{12}$}
+  \treebranch{b}{bb}{$\dfrac{4}{11}$}
+  \treebranch{b}{bw}{$\dfrac{7}{11}$}
+  \treebranch{w}{wb}{$\dfrac{5}{11}$}
+  \treebranch{w}{ww}{$\dfrac{6}{11}$}
+\end{tikzpicture}
+\end{document}

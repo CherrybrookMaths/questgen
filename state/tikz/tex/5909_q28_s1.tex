@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.12954cm,y=0.05918cm]
+\foreach \i in {2,4,...,100} \draw[black!22] (\i,0)--(\i,180);
+\foreach \j in {5,10,...,180} \draw[black!22] (0,\j)--(100,\j);
+\foreach \i in {10,20,...,100} \draw[black!55] (\i,0)--(\i,180);
+\foreach \j in {50,100,150} \draw[black!55] (0,\j)--(100,\j);
+\draw[->] (0,0)--(103.5,0);
+\draw[->] (0,0)--(0,184);
+\foreach \i in {2,4,...,100} \draw (\i,-0.85)--(\i,0.85);
+\foreach \j in {5,10,...,180} \draw (-0.4,\j)--(0.4,\j);
+\foreach \i in {10,20,...,100} \node[anchor=north,inner sep=1pt] at (\i,-2) {$\i$};
+\foreach \j in {50,100,150} \node[anchor=east,inner sep=1pt] at (-1.2,\j) {$\j$};
+\node[anchor=west,inner sep=2pt] at (103.5,0) {$x$};
+\node[anchor=south,inner sep=2pt] at (0,184) {$y$};
+\draw[line width=0.9pt] (0,190/3)--(95,0);
+\draw[line width=0.9pt] (0,155)--(62,0);
+\node[font=\Large] at (18,155.5) {$5x+2y=310$};
+\end{tikzpicture}
+\end{document}

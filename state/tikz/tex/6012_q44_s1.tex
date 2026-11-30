@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+  \coordinate (P) at (420,130); \coordinate (Q) at (164,337); \coordinate (R) at (509,337);
+  \draw (P) -- (Q) -- (R) -- cycle;
+  \draw[->] (P) -- (420,30);
+  \node at (420,12) {N};
+  \draw (295,130) -- (590,130);
+  \draw (P) -- (420,280);
+  \draw (52,337) -- (Q);
+  \draw (164,268) -- (164,383);
+  % angle arcs
+  \draw ($(P)+(-90:25)$) arc[start angle=-90,end angle=66.7,radius=25];
+  \draw ($(P)+(90:42)$) arc[start angle=90,end angle=141,radius=42];
+  \draw ($(P)+(66.7:85)$) arc[start angle=66.7,end angle=90,radius=85];
+  \draw ($(Q)+(-90:40)$) arc[start angle=-90,end angle=-39,radius=40];
+  \draw ($(Q)+(-39:32)$) arc[start angle=-39,end angle=0,radius=32];
+  \draw ($(R)+(180:38)$) arc[start angle=180,end angle=246.7,radius=38];
+  \node at (482,112) {$165^\circ$};
+  \node at (389,193) {$43^\circ$};
+  \node at (449,264) {$15^\circ$};
+  \node at (193,276) {$43^\circ$};
+  \node at (233,315) {$47^\circ$};
+  \node at (452,300) {$75^\circ$};
+  \node at (398,113) {$P$};
+  \node at (149,355) {$Q$};
+  \node at (521,355) {$R$};
+  \node at (342,362) {$x$};
+  \node at (272,208) {$y$};
+  \node at (524,225) {24 km};
+  \node[align=center] at (684,108) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

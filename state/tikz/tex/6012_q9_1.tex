@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, vtx/.style={circle,draw,minimum size=0.84cm,inner sep=0pt,font=\Large}]
+\node[vtx] (G) at (52,135) {$G$};
+\node[vtx] (H) at (622,170) {$H$};
+\node[vtx] (K) at (375,355) {$K$};
+\node[vtx] (I) at (935,360) {$I$};
+\node[vtx] (J) at (660,530) {$J$};
+\node[vtx] (L) at (90,550) {$L$};
+\draw (G) -- (H); \draw (G) -- (K); \draw (G) -- (L); \draw (H) -- (K); \draw (H) -- (I);
+\draw (K) -- (L); \draw (K) -- (J); \draw (J) -- (I);
+\draw (G.north east) .. controls (170,35) and (480,20) .. (H.north west);
+\draw (L.south east) .. controls (220,625) and (480,630) .. (J.south west);
+\draw plot[smooth, tension=0.7] coordinates {(H.north east) (700,85) (790,28) (836,17) (842,42) (790,100) (720,148) (H.east)};
+\node at (352,18) {20};
+\node at (330,182) {17};
+\node at (825,102) {16};
+\node at (815,240) {18};
+\node at (545,282) {12};
+\node at (276,248) {15};
+\node at (95,355) {28};
+\node at (290,440) {16};
+\node at (548,428) {19};
+\node at (838,465) {17};
+\node at (383,655) {29};
+\end{tikzpicture}
+\end{document}

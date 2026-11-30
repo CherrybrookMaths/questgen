@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \path (0,0) rectangle (130,130);
+  \pgfmathsetmacro\a{asin(18/47)}
+  \pgfmathsetmacro\yj{82-sqrt(47^2-18^2)}
+  \path[shade dense dots] (65,82) circle[radius=45.5];
+  \draw (42,4) -- (47,9) -- (47,\yj);
+  \draw (88,4) -- (83,9) -- (83,\yj);
+  \draw (83,\yj) arc[start angle={\a-90}, end angle={270-\a}, radius=47];
+\end{tikzpicture}
+\end{document}

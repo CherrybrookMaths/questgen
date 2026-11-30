@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (0,0) rectangle (735,370);
+\coordinate (J) at (48,138);
+\coordinate (M) at (618,42);
+\coordinate (L) at (238,297);
+\draw (J) -- (M) -- (L) -- cycle;
+\draw[->] (J) -- (48,15);
+\draw[->] (L) -- (238,175);
+\draw[->,smooth,samples=40,domain=0:129.9] plot ({48+50*sin(\x)},{138-50*cos(\x)});
+\draw[->,smooth,samples=30,domain=0:56.1] plot ({238+75*sin(\x)},{297-75*cos(\x)});
+\node at (115,88) {$105^\circ$};
+\node at (300,200) {$45^\circ$};
+\node at (25,135) {$J$};
+\node at (640,40) {$M$};
+\node at (238,322) {$L$};
+\node at (105,228) {5 km};
+\node at (438,212) {16 km};
+\node[align=left] at (555,270) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

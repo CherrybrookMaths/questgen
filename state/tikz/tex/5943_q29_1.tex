@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% x(v) = 82 + 19.65*(v-40)
+\foreach \v in {42,44,...,92}{
+  \pgfmathsetmacro\xx{82+19.65*(\v-40)}
+  \pgfmathtruncatemacro\m{mod(\v,10)}
+  \ifnum\m=0 \draw[black!40,line width=0.5pt] (\xx,25)--(\xx,517); \else \draw[black!20,line width=0.4pt] (\xx,25)--(\xx,517); \fi}
+\draw[black!40,line width=0.5pt] (82,25)--(82,517);
+\foreach \i in {0,...,19}{
+  \pgfmathsetmacro\yy{25+24.6*\i}
+  \pgfmathtruncatemacro\m{mod(\i,5)}
+  \ifnum\m=0 \draw[black!40,line width=0.5pt] (82,\yy)--(1102,\yy); \else \draw[black!20,line width=0.4pt] (82,\yy)--(1102,\yy); \fi}
+% axis with break
+\draw (25,509)--(25,525);
+\draw[->] (25,517)--(1132,517);
+\draw (52,527)--(64,507); \draw (66,527)--(78,507);
+\foreach \v in {42,44,...,92}{
+  \pgfmathsetmacro\xx{82+19.65*(\v-40)}
+  \draw (\xx,512)--(\xx,522);}
+\foreach \v in {40,50,...,90}{
+  \pgfmathsetmacro\xx{82+19.65*(\v-40)}
+  \node[font=\LARGE] at (\xx,566) {\v};}
+\node[font=\LARGE] at (1153,519) {$x$};
+% Group A box plot
+\begin{scope}[line width=0.9pt]
+\draw (278,49) rectangle (966,245);
+\draw (632,49)--(632,245);
+\draw (141,148)--(278,148); \draw (966,148)--(1044,148);
+\draw (141,98)--(141,197); \draw (1044,98)--(1044,197);
+\end{scope}
+\node[font=\bfseries] at (172,240) {Group A};
+\node[font=\bfseries] at (170,490) {Group B};
+\end{tikzpicture}
+\end{document}

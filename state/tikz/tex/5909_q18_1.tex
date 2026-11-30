@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (395,277) ellipse [x radius=302, y radius=35];
+\draw (93,610) arc[start angle=180,end angle=360,x radius=302,y radius=-35];
+\draw[aux] (93,610) arc[start angle=180,end angle=0,x radius=302,y radius=-35];
+\draw (93,277) -- (93,610) (697,277) -- (697,610);
+\draw (93,277) -- (395,25) -- (697,277);
+\draw[<->] (57,277) -- (57,610);
+\draw (45,277) -- (69,277) (45,610) -- (69,610);
+\node[rotate=90] at (27,443) {9 cm};
+\draw[<->] (762,25) -- (762,277);
+\draw (750,25) -- (774,25) (750,277) -- (774,277);
+\node[rotate=-90] at (787,150) {10 cm};
+\draw[<->] (90,712) -- (697,712);
+\draw (90,700) -- (90,724) (697,700) -- (697,724);
+\node at (395,686) {15 cm};
+\node[anchor=north west,align=left,font=\bfseries] at (36,8) {Diagram not to\\scale};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, v/.style={circle, draw, inner sep=0pt, minimum size=0.52cm}]
+  \node[v] (P) at (28,152) {$P$};
+  \node[v] (Q) at (181,38) {$Q$};
+  \node[v] (R) at (208,272) {$R$};
+  \node[v] (S) at (420,122) {$S$};
+  \node[v] (T) at (527,271) {$T$};
+  \node[v] (U) at (683,173) {$U$};
+  \draw (P) -- (Q); \draw (P) -- (R); \draw (Q) -- (R); \draw (Q) -- (S);
+  \draw (R) -- (S); \draw (S) -- (U); \draw (S) -- (T); \draw (R) -- (T); \draw (T) -- (U);
+  \node at (92,75) {$24$};
+  \node at (95,230) {$25$};
+  \node at (168,140) {$29$};
+  \node at (318,55) {$16$};
+  \node at (295,175) {$10$};
+  \node at (578,114) {$32$};
+  \node at (450,207) {$16$};
+  \node at (365,292) {$30$};
+  \node at (612,243) {$8$};
+\end{tikzpicture}
+\end{document}

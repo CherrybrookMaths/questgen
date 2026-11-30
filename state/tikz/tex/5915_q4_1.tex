@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4267cm,y=0.4267cm]
+  \begin{scope}
+    \clip (-10.55,-9.85) rectangle (12.55,11.3);
+    \draw[black!8, line width=0.3pt, step=0.2] (-10.6,-9.9) grid (12.6,11.4);
+    \draw[black!25, line width=0.4pt, step=1] (-10.6,-9.9) grid (12.6,11.4);
+  \end{scope}
+  \draw[<->] (-10.55,0) -- (12.55,0);
+  \draw[->] (0,-9.85) -- (0,11.3);
+  \node[font=\small] at (12.1,0.55) {$x$};
+  \node[font=\small] at (0.45,10.95) {$y$};
+  \foreach \k in {-10,-8,-4,-2,2,4,6,8,10,12} {
+    \draw (\k,-0.15) -- (\k,0.15);
+    \node[font=\tiny] at (\k,-0.45) {$\k$};
+  }
+  \draw (-6,-0.15) -- (-6,0.15);
+  \node[font=\tiny] at (-6,0.45) {$-6$};
+  \foreach \k in {-8,-6,-4,-2,2,4,6,8,10} {
+    \draw (-0.15,\k) -- (0.15,\k);
+    \node[font=\tiny, anchor=east] at (-0.2,\k) {$\k$};
+  }
+  \node[font=\tiny] at (-0.4,-0.45) {$0$};
+  \draw[line width=0.9pt] (-10.55,1.22) -- (12.55,-8.02);
+\end{tikzpicture}
+\end{document}

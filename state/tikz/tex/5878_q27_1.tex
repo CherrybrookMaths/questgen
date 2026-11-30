@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.53 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (190,546); \coordinate (B) at (648,218); \coordinate (C) at (908,611);
+% compass lines
+\draw (58,546) -- (322,546); \draw[->] (190,677) -- (190,352);
+\draw (516,218) -- (779,218); \draw[->] (648,337) -- (648,82);
+\node[above, inner sep=2pt] at (190,352) {$N$};
+\node[above, inner sep=2pt] at (648,82) {$N$};
+% route
+\draw[mid] (A) -- (B);
+\draw[mid] (B) -- (C);
+% angles
+\draw (A) ++(-90:30) arc[start angle=-90, end angle=-35.6, radius=30];
+\draw (B) ++(-90:34) arc[start angle=-90, end angle=56.5, radius=34];
+\node at (232,492) {$55^\circ$};
+\node at (728,250) {$140^\circ$};
+\node at (425,325) {$88$ km};
+\node at (800,348) {$62$ km};
+% points
+\foreach \P in {A,B,C} \fill (\P) circle (4.5);
+\node at (168,572) {$A$};
+\node at (620,198) {$B$};
+\node at (890,636) {$C$};
+\node[anchor=west] at (905,150) {NOT};
+\node[anchor=west] at (905,204) {TO};
+\node[anchor=west] at (905,258) {SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\path (0,0) rectangle (830,515);
+\coordinate (St) at (97,258);
+\coordinate (N2) at (268,252);
+\coordinate (T) at (343,107);
+\coordinate (TR) at (486,104);
+\coordinate (EE) at (377,250);
+\coordinate (Bo) at (441,389);
+\coordinate (FE) at (483,254);
+\coordinate (HE) at (572,240);
+\coordinate (Fi) at (674,245);
+\draw[mid=0.48] (St) -- (N2);
+\draw[mid=0.53] (N2) -- (T);
+\draw[mid=0.38] (T) -- (TR);
+\draw[mid=0.6] (N2) -- (EE);
+\draw[aux,mid=0.36] (EE) -- (TR);
+\draw[mid=0.5] (N2) -- (Bo);
+\draw[mid=0.6] (Bo) -- (FE);
+\draw[mid=0.4] (FE) -- (HE);
+\draw[mid=0.6] (TR) -- (HE);
+\draw[mid=0.45] (TR) -- (Fi);
+\draw[mid=0.6] (HE) -- (Fi);
+\foreach \p in {St,N2,T,TR,EE,Bo,FE,HE,Fi} \fill (\p) circle[radius=4];
+\foreach \x/\y/\a/\b in {101/213/0/0, 254/302/6/6, 324/69/9/9, 497/65/17/17, 458/219/16/16, 405/287/9/17, 486/410/11/11, 584/291/20/20, 703/300/27/27}
+  {\draw (\x-23,\y-31) rectangle (\x+23,\y+31);
+   \node[font=\scriptsize,inner sep=0pt] at (\x,\y) {$\dfrac{\a}{\b}$};}
+\begin{scope}[every node/.style={font=\scriptsize}]
+\node at (168,278) {$A,6$};
+\node at (278,163) {$B,3$};
+\node at (399,82) {$D,8$};
+\node at (334,228) {$E,3$};
+\node at (322,322) {$C,5$};
+\node at (505,311) {$F,5$};
+\node at (527,268) {$H,4$};
+\node at (500,170) {$G,3$};
+\node at (580,141) {$K,2$};
+\node at (634,262) {$L,7$};
+\node at (52,277) {Start};
+\node at (719,234) {Finish};
+\end{scope}
+\end{tikzpicture}
+\end{document}

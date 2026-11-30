@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{2.2cm}
+\treewidth{1}{\textit{On time}}\treewidth{1}{\textit{Slightly delayed}}\treewidth{1}{\textit{Heavily delayed}}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{a}{1}{1.98cm}{\textit{On time}}
+  \treenode{b}{1}{0cm}{\textit{Slightly delayed}}
+  \treenode{c}{1}{-1.98cm}{\textit{Heavily delayed}}
+  \treebranch{r}{a}{}
+  \treebranch{r}{b}{}
+  \treebranch{r}{c}{}
+  % probabilities (template placement: centred on branch midpoint, lifted clear of the slope)
+  \node[tree prob, anchor=south] at (1.1cm,{0.99cm+8.6pt}) {0.6};
+  \node[tree prob, anchor=south] at (1.1cm,2.5pt) {0.3};
+  \node[tree prob, anchor=north] at (1.1cm,{-0.99cm-8.6pt}) {0.1};
+  \treenode{a1}{2}{2.58cm}{}\treenode{a2}{2}{1.98cm}{}\treenode{a3}{2}{1.38cm}{}
+  \treenode{b1}{2}{0.6cm}{}\treenode{b2}{2}{0cm}{}\treenode{b3}{2}{-0.6cm}{}
+  \treenode{c1}{2}{-1.38cm}{}\treenode{c2}{2}{-1.98cm}{}\treenode{c3}{2}{-2.58cm}{}
+  \treebranch{a}{a1}{}\treebranch{a}{a2}{}\treebranch{a}{a3}{}
+  \treebranch{b}{b1}{}\treebranch{b}{b2}{}\treebranch{b}{b3}{}
+  \treebranch{c}{c1}{}\treebranch{c}{c2}{}\treebranch{c}{c3}{}
+\end{tikzpicture}
+\end{document}

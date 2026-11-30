@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (182,55)--(32,155)--(182,255);
+\draw (182,55)--(290,55);
+\draw (182,255)--(290,255);
+\draw[smooth,samples=60,domain=90:270] plot ({182+26*cos(\x)},{155+100*sin(\x)});
+\draw[aux,smooth,samples=60,domain=-90:90] plot ({182+26*cos(\x)},{155+100*sin(\x)});
+\draw[smooth,samples=60,domain=90:270] plot ({290+26*cos(\x)},{155+100*sin(\x)});
+\draw[aux,smooth,samples=60,domain=-90:90] plot ({290+26*cos(\x)},{155+100*sin(\x)});
+\draw[smooth,samples=80,domain=-90:90] plot ({290+102*cos(\x)},{155+100*sin(\x)});
+\fill (183,155) circle (2.2);
+\fill (290,155) circle (2.2);
+\draw[<->] (32,42)--(395,42);
+\node[font=\footnotesize] at (215,27) {16\,cm};
+\draw[<->] (408,55)--(408,255);
+\node[font=\footnotesize,anchor=west] at (414,155) {6\,cm};
+\draw[<->] (32,270)--(182,270);
+\node[font=\footnotesize] at (105,294) {5\,cm};
+\end{tikzpicture}
+\end{document}

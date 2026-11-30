@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\f(#1){205-190*exp(-0.5*((#1-410)/100)^2)}
+\draw[->] (20,205) -- (800,205);
+\draw[line width=0.9pt, smooth, samples=90, domain=50:770] plot (\x,{\f(\x)});
+\foreach \k/\v in {-3/40,-2/44,-1/48,0/52,1/56,2/60,3/64}{
+  \draw ({410+100*\k},205) -- ({410+100*\k},217);
+  \node[font=\small] at ({410+100*\k},238) {$\v$};}
+\foreach \k in {-2,-1,0,1,2}{
+  \draw[aux] ({410+100*\k},205) -- ({410+100*\k},{\f(410+100*\k)});}
+\node[font=\small] at (360,120) {$34\%$};
+\node[font=\small] at (460,120) {$34\%$};
+\node[font=\small] at (262,187) {$13.5\%$};
+\node[font=\small] at (558,187) {$13.5\%$};
+% tails: labels outside with arrows (rule 26)
+\node[font=\small] (a) at (160,120) {$2.35\%$};
+\draw[->] (a.south) -- (175,196);
+\node[font=\small] (b) at (55,150) {$0.15\%$};
+\draw[->] (b.south) -- (80,201);
+\node[font=\small] (c) at (660,120) {$2.35\%$};
+\draw[->] (c.south) -- (645,196);
+\node[font=\small] (d) at (765,150) {$0.15\%$};
+\draw[->] (d.south) -- (740,201);
+\end{tikzpicture}
+\end{document}

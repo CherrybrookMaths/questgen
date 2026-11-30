@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,25} \draw[black!50,line width=0.4pt] ({58+\i*24.45},75) -- ({58+\i*24.45},577);
+\foreach \j in {1,...,20} \draw[black!50,line width=0.4pt] (58,{577-\j*25}) -- (669,{577-\j*25});
+\draw[->] (58,577) -- (58,48);
+\draw[->] (58,577) -- (692,577);
+\foreach \v in {2,4,6,8} {\draw (52,{577-\v*50}) -- (64,{577-\v*50});
+  \node[font=\footnotesize,anchor=east] at (50,{577-\v*50-4}) {$\v$};}
+\foreach \n in {200,400,...,1200} {\draw ({58+\n*0.489},577) -- ({58+\n*0.489},565);
+  \node[font=\footnotesize] at ({58+\n*0.489},598) {$\n$};}
+\node[font=\footnotesize] at (58,598) {$0$};
+% revenue R = 5n, cost C = 2.5n + 2000 (in $'000)
+\draw[line width=0.9pt] (58,577) -- ({58+1260*0.489},{577-6.3*50});
+\draw[line width=0.9pt] (58,{577-2*50}) -- ({58+1260*0.489},{577-5.15*50});
+\node[font=\footnotesize,rotate=27] at (562,281) {\halo{Revenue}};
+\node[font=\footnotesize,rotate=14.3] at (580,363) {\halo{Cost}};
+\node[font=\footnotesize] at (390,37) {Daily production costs and revenue};
+\node[font=\footnotesize] at (368,640) {Number of bags};
+\node[font=\footnotesize,rotate=90] at (8,355) {Amount (\$'000)};
+\end{tikzpicture}
+\end{document}

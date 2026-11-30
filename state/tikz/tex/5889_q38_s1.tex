@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{92}\def\oy{540}\def\sx{5.122}\def\sy{0.3731}
+\foreach \i in {1,...,9} \draw[black!35, line width=0.4pt] ({\ox+10*\sx*\i},\oy) -- ({\ox+10*\sx*\i},{\oy-1300*\sy});
+\foreach \j in {1,...,13} \draw[black!35, line width=0.4pt] (\ox,{\oy-100*\sy*\j}) -- ({\ox+90*\sx},{\oy-100*\sy*\j});
+\draw[->] (\ox,\oy) -- (600,\oy);
+\draw[->] (\ox,\oy) -- (\ox,18);
+\foreach \i in {0,...,9} {\pgfmathtruncatemacro\v{10*\i}
+  \draw ({\ox+10*\sx*\i},\oy) -- ({\ox+10*\sx*\i},{\oy+5});
+  \node[font=\small] at ({\ox+10*\sx*\i},565) {$\v$};}
+\foreach \j in {0,...,13} {\pgfmathtruncatemacro\v{100*\j}
+  \draw ({\ox-5},{\oy-100*\sy*\j}) -- (\ox,{\oy-100*\sy*\j});
+  \node[font=\small, anchor=east, inner sep=1.5pt] at ({\ox-6},{\oy-100*\sy*\j}) {$\v$};}
+\node at (80,19) {$P$};
+\node at (594,556) {$n$};
+\draw[line width=0.9pt] plot[smooth, samples=91, domain=0:90] ({\ox+\sx*\x},{\oy-\sy*(50*\x-0.5*\x*\x)});
+\foreach \n in {0,20,40,60,80} \node[pt] at ({\ox+\sx*\n},{\oy-\sy*(50*\n-0.5*\n*\n)}) {};
+\end{tikzpicture}
+\end{document}

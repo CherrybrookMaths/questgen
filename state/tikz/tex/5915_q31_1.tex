@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\path (0,0) rectangle (1170,660);
+\coordinate (St) at (115,377);
+\coordinate (N2) at (385,368);
+\coordinate (T) at (505,135);
+\coordinate (TR) at (735,133);
+\coordinate (EE) at (560,363);
+\coordinate (Bo) at (663,585);
+\coordinate (FE) at (730,372);
+\coordinate (HE) at (873,348);
+\coordinate (Fi) at (1035,355);
+\draw[mid=0.47] (St) -- (N2);
+\draw[mid=0.55] (N2) -- (T);
+\draw[mid=0.33] (T) -- (TR);
+\draw[mid=0.6] (N2) -- (EE);
+\draw[aux,mid=0.4] (EE) -- (TR);
+\draw[mid=0.47] (N2) -- (Bo);
+\draw[mid=0.5] (Bo) -- (FE);
+\draw[mid=0.42] (FE) -- (HE);
+\draw[mid=0.65] (TR) -- (HE);
+\draw[mid=0.43] (TR) -- (Fi);
+\draw[mid=0.6] (HE) -- (Fi);
+\foreach \p in {St,N2,T,TR,EE,Bo,FE,HE,Fi} \fill (\p) circle[radius=5.5];
+\foreach \x/\y in {112/310,357/440,488/70,740/55,603/413,687/323,720/613,878/423,1060/280}
+  {\draw (\x-26,\y-45) rectangle (\x+26,\y+45); \draw (\x-26,\y) -- (\x+26,\y);}
+\node at (218,410) {$A,6$};
+\node at (405,228) {$B,3$};
+\node at (575,103) {$D,8$};
+\node at (492,330) {$E,3$};
+\node at (450,465) {$C,5$};
+\node at (742,465) {$F,5$};
+\node at (768,405) {$H,4$};
+\node at (750,240) {$G,3$};
+\node at (877,193) {$K,2$};
+\node at (942,392) {$L,7$};
+\node at (45,412) {Start};
+\node at (1090,342) {Finish};
+\end{tikzpicture}
+\end{document}

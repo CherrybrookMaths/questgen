@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (410,328);
+\coordinate (P) at (506.5,63);
+\coordinate (Q) at (593.2,433.8);
+\coordinate (R) at (104.7,504.3);
+\draw[dash pattern=on 0.6pt off 1.4pt, line width=0.4pt] (O)--(P) (O)--(Q) (O)--(R);
+\draw (P)--(Q)--(R)--cycle;
+\draw[->] (O) -- (410,45);
+\node at (410,22) {$\mathbf{N}$};
+\draw[->] (R) -- (104.7,170);
+\node at (104.7,148) {$\mathbf{N}$};
+\node at (487,38) {$P$};
+\node at (548,40) {$020^\circ$};
+\node at (500,216) {$12\,\mathrm{m}$};
+\node at (436,318) {$O$};
+\node at (522,358) {$9\,\mathrm{m}$};
+\node at (278,445) {$15\,\mathrm{m}$};
+\node at (636,413) {$120^\circ$};
+\node at (620,458) {$Q$};
+\node at (55,484) {$240^\circ$};
+\node at (82,528) {$R$};
+% beta at R: north to RO (bearing 060); screen angle a = coordinate angle -a
+\draw ($(R)+(-90:50)$) arc[start angle=-90,end angle=-30,radius=50];
+\node at ($(R)+(-70:70)$) {$\beta$};
+% theta at R: RO to RQ
+\draw ($(R)+(-30:95)$) arc[start angle=-30,end angle=-8.2,radius=95];
+\node at ($(R)+(-19:118)$) {$\theta$};
+% alpha at O: north anticlockwise to OR
+\draw ($(O)+(-90:28)$) arc[start angle=-90,end angle=-210,radius=28];
+\node at ($(O)+(-150:46)$) {$\alpha$};
+% gamma at O: OR to OQ (below O)
+\draw ($(O)+(-210:28)$) arc[start angle=-210,end angle=-330,radius=28];
+\node at ($(O)+(90:48)$) {$\gamma$};
+\end{tikzpicture}
+\end{document}

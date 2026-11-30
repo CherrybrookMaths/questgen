@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (60,312); \coordinate (B) at (150,128); \coordinate (C) at (120,434);
+\coordinate (D) at (333,98); \coordinate (E) at (363,282); \coordinate (F) at (302,434);
+\coordinate (G) at (605,68); \coordinate (H) at (637,220); \coordinate (I) at (882,186);
+\coordinate (J) at (1062,402);
+\foreach \p/\q in {A/B,B/D,D/G,G/I,D/E,A/E,E/H,H/I,I/J,E/J,A/C,C/F,F/E,F/J} \draw[mid] (\p)--(\q);
+\foreach \p in {A,B,C,D,E,F,G,H,I,J} \fill (\p) circle (2.6pt);
+\foreach \p/\x/\y in {A/24/314,B/128/98,C/112/470,D/333/62,E/332/250,F/305/470,G/612/30,H/636/183,I/906/172,J/1093/408}
+  \node[font=\large] at (\x,\y) {$\p$};
+\foreach \w/\x/\y in {185/64/200,120/240/75,50/470/48,35/757/93,50/382/182,120/210/262,250/490/215,120/768/237,205/1003/275,160/718/315,145/52/385,120/213/467,80/368/372,65/683/452}
+  \node at (\x,\y) {$\w$};
+\end{tikzpicture}
+\end{document}

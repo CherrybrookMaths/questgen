@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\ux{23.067}\def\uy{48.615}
+  % grid
+  \foreach \i in {1,...,15} \draw[black!35, line width=0.4pt] ({118+2*\ux*\i},684) -- ({118+2*\ux*\i},{684-13*\uy});
+  \foreach \j in {1,...,13} \draw[black!35, line width=0.4pt] (118,{684-\uy*\j}) -- ({118+30*\ux},{684-\uy*\j});
+  % axes
+  \draw[->] (118,684) -- (860,684);
+  \draw[->] (118,684) -- (118,8);
+  \foreach \j in {0,...,13} {\draw (112,{684-\uy*\j}) -- (118,{684-\uy*\j});
+    \node[anchor=east, font=\small, inner sep=0pt] at (107,{684-\uy*\j}) {$\j$};}
+  \foreach \i in {0,2,...,30} {\draw ({118+\ux*\i},684) -- ({118+\ux*\i},690);
+    \node[anchor=north, font=\small, inner sep=0pt] at ({118+\ux*\i},698) {$\i$};}
+  \node[font=\small] at (462,765) {Number of songs downloaded};
+  \node[font=\small, rotate=90] at (37,368) {Monthly cost (\$)};
+  % Plan B
+  \draw[line width=0.9pt] (118,684) -- ({118+30*\ux},{684-12*\uy});
+\end{tikzpicture}
+\end{document}

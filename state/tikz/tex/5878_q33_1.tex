@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \n in {2,4,...,50}{\draw[black!35,line width=0.5pt] ({163+16.9*\n},612)--({163+16.9*\n},{612-1.745*340});}
+\foreach \c in {20,40,...,340}{\draw[black!35,line width=0.5pt] (163,{612-1.745*\c})--({163+16.9*50},{612-1.745*\c});}
+\draw[->] (163,612)--(1008,612);
+\draw[->] (163,612)--(163,12);
+\foreach \n in {10,20,30,40}{\draw ({163+16.9*\n},612)--({163+16.9*\n},620);
+  \node[font=\large] at ({163+16.9*\n},652) {\n};}
+\foreach \c in {100,200,300}{\draw (155,{612-1.745*\c})--(163,{612-1.745*\c});
+  \node[font=\large,anchor=east] at (151,{612-1.745*\c}) {\c};}
+\node[font=\large] at (128,612) {0};
+\node[font=\Large] at (588,712) {Number of people};
+\node[font=\large,rotate=90] at (30,315) {Cost (\$)};
+\draw[line width=0.9pt] (163,{612-1.745*50})--({163+16.9*48.5},{612-1.745*341});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\coordinate (A) at (222,335); \coordinate (B) at (393,192); \coordinate (D) at (538,65);
+\coordinate (E) at (692,178); \coordinate (C) at (680,316); \coordinate (F) at (838,308);
+\draw[aux] (330,358) .. controls (520,300) and (558,145) .. (365,92);
+\begin{scope}[shorten >=4.5pt, shorten <=4pt]
+\draw[->] (A)--(B); \draw[->] (B)--(D); \draw[->] (D)--(E); \draw[->] (B)--(E); \draw[->] (C)--(B);
+\draw[->] (C)--(E); \draw[->] (E)--(F); \draw[->] (A)--(C); \draw[->] (C)--(F);
+\end{scope}
+\draw[->, shorten >=4.5pt] (18,345)--(A);
+\draw[->, shorten <=4pt] (F)--(990,300);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle[radius=10];
+\node at (200,365) {$A$}; \node at (370,157) {$B$}; \node at (533,22) {$D$};
+\node at (705,140) {$E$}; \node at (683,344) {$C$}; \node at (853,334) {$F$};
+\node at (100,315) {350}; \node[rotate=39.9] at (286,233) {150}; \node[rotate=41.2] at (457,99) {50};
+\node[rotate=-36.3] at (607,95) {125}; \node at (556,201) {75}; \node[rotate=-23.4] at (502,256) {50};
+\node at (714,262) {100}; \node[rotate=-41.7] at (772,213) {300}; \node at (414,354) {200};
+\node at (755,346) {50}; \node at (905,283) {350};
+\end{tikzpicture}
+\end{document}

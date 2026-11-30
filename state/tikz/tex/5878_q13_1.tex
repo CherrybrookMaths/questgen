@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \h [count=\i from 0] in {258,222,182,142,94,153,182,220,256,294}
+    \draw ({123+23*\i},340) rectangle ({146+23*\i},\h);
+  \draw[->] (78,340) -- (78,28);
+  \draw[->] (78,340) -- (412,340);
+  \node[rotate=90,font=\large] at (42,165) {Frequency};
+  \node[font=\large] at (240,366) {Score};
+\end{tikzpicture}
+\end{document}

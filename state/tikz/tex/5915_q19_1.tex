@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % minor grid
+  \foreach \i in {1,...,45} {\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m=0\else\draw[black!12,line width=0.3pt] ({90+9.8*\i},57) -- ({90+9.8*\i},610);\fi}
+  \foreach \i in {1,...,59} {\pgfmathtruncatemacro\m{mod(\i,4)}\ifnum\m=0\else\draw[black!12,line width=0.3pt] (90,{610-9.375*\i}) -- (531,{610-9.375*\i});\fi}
+  % major grid
+  \foreach \i in {1,...,9} \draw[black!32,line width=0.4pt] ({90+49*\i},57) -- ({90+49*\i},610);
+  \foreach \i in {1,...,14} \draw[black!32,line width=0.4pt] (90,{610-37.5*\i}) -- (531,{610-37.5*\i});
+  % axes
+  \draw[->] (90,645) -- (90,45);
+  \draw[->] (90,610) -- (533,610);
+  % tick labels
+  \foreach \v in {2,4,...,14} \node[anchor=east,font=\small] at (82,{610-37.5*\v}) {$\v$};
+  \foreach \v in {2,4,6,8} \node[font=\small] at ({90+49*\v},630) {$\v$};
+  \node[font=\small] at (70,630) {$0$};
+  \node at (65,33) {$h$};
+  \node at (538,642) {$t$};
+  % curve
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:5.09, variable=\t] plot ({90+49*\t},{610-37.5*(-2*\t*\t+10*\t)});
+  \node[font=\large] at (392,172) {$h=-2t^2+10t$};
+\end{tikzpicture}
+\end{document}

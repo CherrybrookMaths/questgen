@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+% px = 148 + 29.5 x ; py = 490 - 20 y
+\draw[->] (82,490)--(420,490);
+\draw[->] (148,570)--(148,22);
+\draw (148,50)--(354.5,50)--(354.5,490);
+\draw (148,290)--(236.5,290)--(236.5,490);
+\foreach \a/\b/\c/\d in {148/50/160/62, 148/290/160/302, 224.5/478/236.5/490, 342.5/478/354.5/490}
+  \draw[line width=0.5pt] (\a,\d)--(\c,\d)--(\c,\b);
+\draw[<->,line width=0.9pt] ({148+29.5*(-1.85)},{490-20*(3*(-1.85)+1)})--({148+29.5*7.45},{490-20*(3*7.45+1)});
+\draw[aux] (236.5,290)--(354.5,290);
+\node at (128,20) {$y$};
+\node at (432,491) {$x$};
+\node at (130,52) {$L$};
+\node at (130,290) {$R$};
+\node at (374,66) {$N$};
+\node at (254,306) {$Q$};
+\node at (162,512) {$0$};
+\node at (262,532) {$P(\,3,0)$};
+\node at (374,532) {$M(7,0)$};
+\node[anchor=west] at (384,22) {$y=3x+1$};
+\begin{scope}[font=\normalsize]
+\node at (78,56) {$22$};
+\node at (64,290) {$10$};
+\node at (380,178) {$12$};
+\node at (300,274) {$4$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

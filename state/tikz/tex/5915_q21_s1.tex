@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (119,358); \coordinate (B) at (119,45); \coordinate (C) at (643,358);
+  \coordinate (D) at (643,160); \coordinate (E) at (119,160); \coordinate (F) at (643,45);
+  \draw (A) -- (B) -- (D) -- (C) -- (A);
+  \draw (B) -- (C);
+  \draw[aux] (B) -- (F) -- (D) -- (E);
+  % angles of depression (y axis points down, so positive angles turn downwards)
+  \draw (B) ++(0:105) arc[start angle=0,end angle=12.4,radius=105];
+  \draw (B) ++(0:62) arc[start angle=0,end angle=30.8,radius=62];
+  \node[font=\small] at ($(B)+(6.2:190)$) {$30^\circ$};
+  \node[font=\small] at ($(B)+(22:155)$) {$60^\circ$};
+  % labels
+  \node[anchor=east,font=\small] at (110,40) {$B$};
+  \node[anchor=east,font=\small] at (110,160) {$E$};
+  \node[anchor=east,font=\small] at (110,362) {$A$};
+  \node[anchor=west,font=\small] at (652,52) {$F$};
+  \node[anchor=west,font=\small] at (652,155) {$D$};
+  \node[anchor=west,font=\small] at (652,366) {$C$};
+  \node[font=\large] at (381,420) {$y$};
+  \node[rotate=90,font=\small] at (36,235) {$AB$: Building};
+  \node[rotate=90,font=\small] at (70,225) {12 m};
+  \node[font=\small] at (786,250) {$CD$: Lamp Post};
+\end{tikzpicture}
+\end{document}

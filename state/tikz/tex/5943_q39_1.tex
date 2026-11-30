@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\fill[shade dots] (32,235) -- plot[smooth,samples=60,domain=32:385] (\x,{235-200*exp(-((\x-313)/60)^2/2)}) -- (385,235) -- cycle;
+\draw[<->] (20,235)--(606,235);
+\draw[line width=0.9pt,smooth,samples=90,domain=32:594] plot (\x,{235-200*exp(-((\x-313)/60)^2/2)});
+\draw (385,241)--(385,{235-200*exp(-((385-313)/60)^2/2)});
+\draw (313,235)--(313,241);
+\node[anchor=north] at (313,244) {0};
+\node[anchor=north] at (385,244) {$z$};
+\end{tikzpicture}
+\end{document}

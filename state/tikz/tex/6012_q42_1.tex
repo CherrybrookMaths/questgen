@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \draw (10,10) rectangle (1333,806);
+  \coordinate (S) at (68,410); \coordinate (a) at (394,138); \coordinate (b) at (419,646);
+  \coordinate (c) at (899,135); \coordinate (d) at (895,644); \coordinate (F) at (1214,412);
+  \draw[mid] (S) -- (a);
+  \draw[mid] (S) -- (b);
+  \foreach \p in {S,F} \fill (\p) circle (9);
+  \foreach \p in {a,b,c,d} \fill (\p) circle (8);
+  \node at (197,256) {$A,3$};
+  \node at (218,563) {$B,4$};
+  \node at (64,455) {Start};
+  \node at (1253,460) {Finish};
+\end{tikzpicture}
+\end{document}

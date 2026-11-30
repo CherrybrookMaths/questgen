@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\begin{scope}[shift={(102,952)},xscale=31.9,yscale=-29.33]
+  \foreach \i in {1,...,24} \draw[black!45,line width=0.4pt] (\i,0)--(\i,30);
+  \foreach \j in {1,...,30} \draw[black!45,line width=0.4pt] (0,\j)--(24,\j);
+  \foreach \i in {1,...,24} \draw (\i,0)--(\i,-0.25);
+  \foreach \j in {1,...,30} \draw (0,\j)--(-0.15,\j);
+  \draw[->] (0,0)--(24.9,0);
+  \draw[->] (0,0)--(0,30.8);
+  \draw[line width=0.9pt,->,domain=0:24.5,smooth,samples=90] plot (\x,{\x*\x/20});
+  \draw[aux,mid=0.35,mid=0.75] (11,0)--(11,6.05);
+  \draw[aux,mid=0.3,mid=0.65,->] (11,6.05)--(0,6.05);
+  \draw[aux,mid=0.2,mid=0.5,mid=0.8] (15,0)--(15,11.25);
+  \draw[aux,mid=0.25,mid=0.6,->] (15,11.25)--(0,11.25);
+  \node[pt] at (11,6.05) {};
+  \node[pt] at (15,11.25) {};
+\end{scope}
+\foreach \k in {2,4,...,24} \node at ({102+31.9*\k},982) {$\k$};
+\node at (87,982) {$0$};
+\foreach \j in {2,4,...,30} \node[anchor=east] at (94,{952-29.33*\j}) {$\j$};
+\node at (902,952) {$S$};
+\node at (102,25) {$D$};
+\node[rotate=90] at (30,425) {Distance (m)};
+\node at (478,1018) {Speed (m/s)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, vtx/.style={circle,draw,minimum size=0.56cm,inner sep=0pt,font=\normalsize}, w/.style={font=\footnotesize}]
+\node[vtx] (G) at (38,88) {$G$};
+\node[vtx] (H) at (377,103) {$H$};
+\node[vtx] (K) at (228,213) {$K$};
+\node[vtx] (I) at (565,215) {$I$};
+\node[vtx] (L) at (65,325) {$L$};
+\node[vtx] (J) at (402,320) {$J$};
+\draw (G) -- (K); \draw (H) -- (K); \draw (H) -- (I); \draw (K) -- (L); \draw (K) -- (J);
+\draw plot[smooth, tension=0.7] coordinates {(H.north east) (430,55) (490,20) (512,17) (510,42) (460,80) (H.east)};
+\node[w] at (505,76) {16};
+\node[w] at (172,152) {15};
+\node[w] at (330,172) {12};
+\node[w] at (492,148) {18};
+\node[w] at (182,267) {16};
+\node[w] at (333,258) {19};
+\end{tikzpicture}
+\end{document}

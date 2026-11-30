@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{11}{13}\selectfont}]
+  \coordinate (O) at (462,287);
+  \coordinate (A) at (795.4,94.5);
+  \coordinate (D) at (385,153.6);
+  \coordinate (C) at (154,287);
+  \coordinate (B) at (541,504);
+  \fill[shade] (C) -- (O) -- (B) -- cycle;
+  \draw (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw[aux] (O) -- (A) (O) -- (D) (O) -- (C) (O) -- (B);
+  \draw[aux,->] (O) -- (462,45);
+  \node at (462,22) {N};
+  \node[anchor=west] at (808,88) {$A$ (060$^\circ$)};
+  \node at (345,127) {$D$ (330$^\circ$)};
+  \node[anchor=east] at (143,287) {$C$ (270$^\circ$)};
+  \node at (546,528) {$B$};
+  \node at (482,300) {$O$};
+  \node[rotate=30] at (628,213) {100 m};
+  \node[rotate=-60] at (400,212) {40 m};
+  \node at (305,268) {80 m};
+  \node[rotate=-70] at (516,355) {60 m};
+  \node at (372,338) {\halo{2255.26 m$^2$}};
+\end{tikzpicture}
+\end{document}

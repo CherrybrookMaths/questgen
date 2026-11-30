@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (66,77); \coordinate (B) at (330,77); \coordinate (C) at (595,77);
+  \coordinate (F) at (163,332); \coordinate (E) at (426,332); \coordinate (D) at (690,332);
+  \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F);
+  \draw[aux] (B) -- (F);
+  \foreach \p in {A,B,C,D,E,F} \node[pt, inner sep=1.9pt] at (\p) {};
+  \node at (52,36) {$A$}; \node at (328,36) {$B$}; \node at (607,36) {$C$};
+  \node at (150,380) {$F$}; \node at (426,380) {$E$}; \node at (705,380) {$D$};
+  \node[font=\large] at (198,45) {$8$}; \node[font=\large] at (462,45) {$4$};
+  \node[font=\large] at (712,175) {$2$};
+  \node[font=\large] at (292,375) {$6$}; \node[font=\large] at (572,375) {$3$};
+  \node[font=\large] at (228,200) {$x$};
+  \node[anchor=base west, inner sep=0pt] (t) at (0,527) {Minimum length of spanning tree $=$};
+  \coordinate (L) at ([xshift=6pt]t.base east);
+  \draw (L |- 0,530) -- (815,530);
+  \node[anchor=base, font=\large] at (560,521) {$23$};
+\end{tikzpicture}
+\end{document}

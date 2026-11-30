@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lb/.style={font=\small}}
+\draw (139,95) rectangle (462,690);
+% right angles
+\draw (436,95) -- (436,121) -- (462,121);
+\draw (436,690) -- (436,664) -- (462,664);
+% lake
+\draw plot[smooth] coordinates {(139,465) (172,412) (212,360) (268,310) (330,287) (390,279) (432,283) (462,295)};
+\draw plot[smooth] coordinates {(139,465) (178,505) (220,538) (270,559) (340,572) (400,579) (440,576) (462,567)};
+% dimension arrows
+\draw[->] (270,68) -- (125,68); \draw[->] (314,68) -- (455,68); \node[lb] at (292,64) {$14$};
+\draw[->] (276,715) -- (140,715); \draw[->] (322,715) -- (470,715); \node[lb] at (299,707) {$14$};
+\draw[->] (105,245) -- (105,92); \draw[->] (105,292) -- (105,455); \node[lb] at (106,268) {$30$};
+\draw[->] (118,545) -- (118,475); \draw[->] (118,590) -- (118,688); \node[lb] at (118,567) {$20$};
+\draw[->] (481,172) -- (481,92); \draw[->] (481,218) -- (481,290); \node[lb] at (481,195) {$22$};
+\draw[->] (484,595) -- (484,560); \draw[->] (484,640) -- (484,684); \node[lb] at (484,617) {$18$};
+\node[lb] at (100,62) {$A$};
+\node[lb] at (478,55) {$B$};
+\node[lb] at (488,694) {$C$};
+\node[lb] at (105,712) {$D$};
+\node[lb] at (402,418) {Lake};
+\node[font=\footnotesize,align=left,anchor=north west] at (580,280) {NOT TO\\SCALE};
+\node[font=\footnotesize,align=left,anchor=north west] at (580,436) {All\\measurements\\are in metres};
+\end{tikzpicture}
+\end{document}

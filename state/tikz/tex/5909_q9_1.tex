@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.3928cm, y=0.2219cm]
+  \foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29}{
+    \draw[black!25, line width=0.4pt] (\i,0)--(\i,30.6); \draw[black!25, line width=0.4pt] (0,\i)--(30.7,\i);}
+  \draw[black!25, line width=0.4pt] (30.7,0)--(30.7,30.6) (0,30.6)--(30.7,30.6);
+  \foreach \i in {5,10,...,30}{
+    \draw[black!60, line width=0.5pt] (\i,0)--(\i,30.6); \draw[black!60, line width=0.5pt] (0,\i)--(30.7,\i);}
+  \draw[->] (0,0)--(31.3,0); \draw[->] (0,0)--(0,32.3);
+  \foreach \i in {1,...,30}{\draw (\i,0)--(\i,-0.45); \draw (0,\i)--(-0.25,\i);}
+  \foreach \i in {5,10,...,30}{\node[below=5pt, font=\large] at (\i,0) {$\i$}; \node[left=4pt, font=\large] at (0,\i) {$\i$};}
+  \node[font=\large] at (15.5,-4.9) {Temperature (C)};
+  \node[font=\large, rotate=90] at (-3.1,15) {Ice-cream sold};
+  \draw[line width=0.9pt] (1.54,0) -- (31.1,{-1.333+0.867*31.1});
+  \foreach \x/\y in {0.97/1.32, 2.59/4.46, 7.0/4.2, 7.89/11.16, 8.18/8.64, 8.50/2.12, 10.09/0.29, 11.19/0.23,
+    11.87/14.71, 13.5/10.5, 14.87/11.05, 15.0/16.83, 15.0/3.38, 19.4/12.5, 19.88/16.43, 22.41/17.23,
+    22.6/13.11, 23.05/17.92, 23.47/25.64, 23.47/19.40, 23.76/24.21, 25.44/25.53, 26.09/12.82, 27.87/22.44, 28.39/27.99}
+    \fill (\x,\y) circle (1.7pt);
+\end{tikzpicture}
+\end{document}

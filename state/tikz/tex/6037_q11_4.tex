@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,50}{\pgfmathsetmacro\xx{15+\i*11.4}\draw[black!12,line width=0.4pt] (\xx,45) -- (\xx,543);}
+\foreach \i in {1,...,45}{\pgfmathsetmacro\yy{543-\i*11.067}\draw[black!12,line width=0.4pt] (15,\yy) -- (585,\yy);}
+\foreach \i in {1,...,10}{\pgfmathsetmacro\xx{15+\i*57}\draw[black!30,line width=0.4pt] (\xx,45) -- (\xx,543);}
+\foreach \i in {1,...,9}{\pgfmathsetmacro\yy{543-\i*55.33}\draw[black!30,line width=0.4pt] (15,\yy) -- (585,\yy);}
+\draw[->] (15,543) -- (600,543) node[right,inner sep=1pt] {$n$};
+\draw[->] (15,543) -- (15,8) node[above,inner sep=1pt] {$h$};
+\foreach \x/\y in {125/209,149/402,183/375,206/181,264/153,298/320,332/153,355/320,389/292,412/104,469/54,515/197}{\draw[fill=black!55,line width=0.4pt] (\x,\y) circle (6);}
+\end{tikzpicture}
+\end{document}

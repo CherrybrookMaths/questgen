@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{lab/.style={font=\fontsize{11}{13}\selectfont,inner sep=1pt}}
+% curved side (passes through the tops of the five offsets)
+\draw[line width=0.9pt] plot[smooth,tension=0.6] coordinates {
+ (62,138) (90,146) (122,145) (165,128) (206,108) (262,77) (310,48) (352,25) (372,24) (405,40) (450,86) (497,137) (532,153) (568,156) (603,145) (626,125) (640,102)};
+% base
+\draw (62,340) -- (640,340);
+% outer sides (solid), inner offsets (dashed), each broken around its label
+\draw (62,138) -- (62,228); \draw (62,264) -- (62,340);
+\draw (640,102) -- (640,240); \draw (640,277) -- (640,340);
+\draw[aux] (206,108) -- (206,236); \draw[aux] (206,272) -- (206,340);
+\draw[aux] (352,25) -- (352,228); \draw[aux] (352,264) -- (352,340);
+\draw[aux] (497,137) -- (497,233); \draw[aux] (497,269) -- (497,340);
+\node[lab] at (66,246) {4 m};
+\node[lab] at (213,254) {5 m};
+\node[lab] at (360,246) {7 m};
+\node[lab] at (504,251) {4 m};
+\node[lab] at (642,259) {5 m};
+% right-angle marks
+\foreach \x in {62,206,352,497}{\draw (\x,320) -- (\x+20,320) -- (\x+20,340);}
+\draw (640,320) -- (620,320) -- (620,340);
+% equal-spacing ticks
+\foreach \x in {134,279,425,569}{\draw (\x,329) -- (\x,352);}
+% 8 m dimension
+\draw[<-] (62,398) -- (296,398);
+\draw[->] (366,398) -- (640,398);
+\node[lab] at (331,398) {8 m};
+\end{tikzpicture}
+\end{document}

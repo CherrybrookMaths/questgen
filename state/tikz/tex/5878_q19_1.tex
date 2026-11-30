@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+  \draw (8,8) rectangle (1108,558);
+  \draw (8,232) -- (543,232); \draw (640,232) -- (905,232); \draw (988,232) -- (1108,232);
+  \draw (708,8) -- (708,92); \draw (708,168) -- (708,377); \draw (708,450) -- (708,558);
+  \draw (463,232) -- (463,377); \draw (463,450) -- (463,558);
+  \node at (370,113) {Kitchen};
+  \node at (908,110) {Bathroom};
+  \node at (220,357) {Bedroom B};
+  \node at (585,357) {Hallway};
+  \node at (885,357) {Bedroom A};
+  % right dimensions
+  \draw[->] (1122,108) -- (1122,8); \draw[->] (1122,160) -- (1122,232);
+  \node at (1150,133) {1.2 m};
+  \draw[->] (1122,343) -- (1122,232); \draw[->] (1122,397) -- (1122,558);
+  \node at (1152,370) {1.7 m};
+  % bottom dimensions
+  \draw[->] (198,578) -- (8,578); \draw[->] (272,578) -- (463,578);
+  \node at (235,578) {2.2 m};
+  \draw[->] (550,578) -- (463,578); \draw[->] (620,578) -- (708,578);
+  \node at (585,578) {1.0 m};
+  \draw[->] (868,578) -- (708,578); \draw[->] (942,578) -- (1108,578);
+  \node at (905,578) {1.9 m};
+\end{tikzpicture}
+\end{document}

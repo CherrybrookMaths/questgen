@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\yb{692}\def\ys{14.31}\def\ps{6.44}
+\foreach \v in {5,10,...,40}{\draw[black!40] (118,{\yb-\v*\ys}) -- (1070,{\yb-\v*\ys});}
+\draw (118,48) rectangle (1070,692);
+\foreach \v in {0,5,...,45}{\node[left,font=\small,inner sep=2pt] at (108,{\yb-\v*\ys}) {\v};}
+\foreach \p in {0,10,...,100}{\node[right,font=\small,inner sep=2pt] at (1080,{\yb-\p*\ps}) {\p\%};}
+\begin{scope}[line width=0.9pt]
+\draw (118,692) -- (118,{\yb-41*\ys}) -- (277,{\yb-41*\ys}) -- (277,692);
+\draw (277,{\yb-22*\ys}) -- (435,{\yb-22*\ys}) -- (435,692);
+\draw (435,{\yb-13*\ys}) -- (595,{\yb-13*\ys}) -- (595,692);
+\draw (595,{\yb-11*\ys}) -- (753,{\yb-11*\ys}) -- (753,692);
+\draw (753,{\yb-9*\ys}) -- (911,{\yb-9*\ys}) -- (911,692);
+\draw (911,{\yb-4*\ys}) -- (1069,{\yb-4*\ys}) -- (1069,692);
+\draw (200,{\yb-41*\ps}) -- (357,{\yb-63*\ps}) -- (515,{\yb-76*\ps}) -- (675,{\yb-87*\ps}) -- (832,{\yb-96*\ps}) -- (990,{\yb-100*\ps});
+\end{scope}
+\draw[aux] (515,{\yb-76*\ps}) -- (1070,{\yb-76*\ps});
+\draw[aux] (357,{\yb-63*\ps}) -- (1070,{\yb-63*\ps});
+\node[font=\bfseries] at (595,8) {DELIVERY COMPLAINTS};
+\node[rotate=90] at (38,372) {Number of cases};
+\node[rotate=90] at (1182,372) {Percentage};
+\node[font=\large] at (597,1072) {Issue};
+\foreach \x/\t in {200/Late Delivery,357/Transportation Damage,515/Delivery to Wrong Address,675/Failure to Notify of Delivery,832/Damage on Delivery,990/Incorrectly Addressed}{\node[rotate=55,anchor=east,font=\small,inner sep=1pt] at (\x+12,715) {\t};}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  v/.style={circle, draw, minimum size=0.58cm, inner sep=0pt, font=\normalsize}]
+\node[v] (F) at (250,64) {$F$};
+\node[v] (G) at (472,80) {$G$};
+\node[v] (D) at (76,149) {$D$};
+\node[v] (B) at (215,188) {$B$};
+\node[v] (E) at (333,198) {$E$};
+\node[v] (H) at (488,317) {$H$};
+\node[v] (C) at (104,358) {$C$};
+\node[v] (A) at (323,397) {$A$};
+\foreach \u/\w in {F/D,F/G,F/B,F/E,G/E,D/B,D/C,B/C,B/A,E/C,E/A,G/A,E/H,G/H}
+  \draw (\u) -- (\w);
+\foreach \x/\y/\t in {148/80/19, 364/52/10, 205/124/32, 315/118/21, 382/131/13, 142/146/26, 110/232/29,
+  136/265/12, 268/343/18, 204/327/17, 306/288/21, 443/218/27, 432/320/31, 510/198/33}
+  \node at (\x,\y) {$\t$};
+\end{tikzpicture}
+\end{document}

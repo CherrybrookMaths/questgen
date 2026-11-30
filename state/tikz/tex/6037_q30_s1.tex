@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\setlength\treeL{2.7cm}
+\def\treeoutfont{\fontsize{13}{15}\selectfont}
+\def\treeprobfont{\fontsize{12}{14}\selectfont}
+\treewidth{1}{W}\treewidth{1}{L}\treewidth{2}{W}\treewidth{2}{L}
+\treecolumns{2}
+\tikzset{ansbox/.style={draw, line width=0.6pt, minimum width=0.85cm, minimum height=1cm, inner sep=0pt, font=\treeprobfont}}
+\begin{document}
+\begin{tikzpicture}
+\treeroot{r}{0cm}
+\treenode{w}{1}{1.7cm}{W}
+\treenode{l}{1}{-1.7cm}{L}
+\treenode{ww}{2}{2.45cm}{W}
+\treenode{wl}{2}{0.95cm}{L}
+\treenode{lw}{2}{-0.95cm}{W}
+\treenode{ll}{2}{-2.45cm}{L}
+\treebranch{r}{w}{$\dfrac{2}{7}$}
+\treebranch{r}{l}{}
+\treebranch{w}{ww}{$\dfrac{3}{5}$}
+\treebranch{w}{wl}{}
+\treebranch{l}{lw}{}
+\treebranch{l}{ll}{}
+\node[ansbox, anchor=north] at ($(r-out)!0.5!(l-in)+(0,-0.36cm)$) {$\dfrac{5}{7}$};
+\node[ansbox, anchor=north] at ($(w-out)!0.5!(wl-in)+(0,-0.22cm)$) {$\dfrac{2}{5}$};
+\node[ansbox, anchor=south] at ($(l-out)!0.5!(lw-in)+(0,0.22cm)$) {$\dfrac{1}{5}$};
+\node[ansbox, anchor=north] at ($(l-out)!0.5!(ll-in)+(0,-0.22cm)$) {$\dfrac{4}{5}$};
+\end{tikzpicture}
+\end{document}

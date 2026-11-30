@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor horizontal grid (every 0.4 student)
+\foreach \k in {1,...,49}{\pgfmathtruncatemacro\m{mod(\k,5)}\ifnum\m>0 \draw[black!40,line width=0.3pt] (153,{773-14.42*\k}) -- (873,{773-14.42*\k});\fi}
+\foreach \k in {1,...,10}{\draw[black!70,line width=0.4pt] (153,{773-72.1*\k}) -- (873,{773-72.1*\k});}
+\foreach \x in {225,297,...,801}{\draw[black!70,line width=0.4pt] (\x,52) -- (\x,773);}
+\filldraw[fill=black!25,draw=black!50,line width=0.6pt] (166,52) rectangle (281,773);
+\draw (153,52) -- (153,773) -- (873,773) -- (873,52);
+\foreach \k in {0,...,10}{
+  \draw (143,{773-72.1*\k}) -- (153,{773-72.1*\k});
+  \draw (873,{773-72.1*\k}) -- (888,{773-72.1*\k});
+  \pgfmathtruncatemacro\s{2*\k}\pgfmathtruncatemacro\p{10*\k}
+  \node[anchor=east,inner sep=1pt] at (134,{773-72.1*\k}) {\s};
+  \node[anchor=west,inner sep=1pt] at (896,{773-72.1*\k}) {\p\%};
+}
+\draw[line width=0.9pt] plot[smooth,tension=0.4] coordinates {(225,484.6) (369,282.7) (513,167.4) (657,80.9) (801,52)};
+\foreach \x/\y in {225/484.6,369/282.7,513/167.4,657/80.9,801/52}{\fill (\x,\y) circle (2.2);}
+\node at (229,524) {\halo{40\%}};
+\node at (334,251) {\halo{68\%}};
+\node at (476,147) {\halo{84\%}};
+\node at (624,32) {96\%};
+\node at (797,22) {100\%};
+\foreach \x/\t in {225/Dogs,369/Cats,513/Birds,657/Goats,801/Fish}{\node[font=\footnotesize\bfseries] at (\x,808) {\t};}
+\node at (512,870) {Favourite pet};
+\node[rotate=90] at (22,410) {Students};
+\node[rotate=90] at (1005,415) {Cumulative Percentage};
+\end{tikzpicture}
+\end{document}

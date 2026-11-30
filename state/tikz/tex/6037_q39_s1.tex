@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position 0.56 with {\arrow{>}}}}}
+\setlength\arrayrulewidth{0.6pt}\setlength\arraycolsep{2pt}\renewcommand\arraystretch{0.95}
+\newcommand\bx[5]{\node[inner sep=0pt,font=\small] (#1) at (#2) {$\begin{array}{|c|}\hline #3\\\hline #4\\\hline\end{array}$};
+  \node[anchor=west,font=\small,inner sep=0pt] at ([xshift=3pt]#1.east) {$#5$};}
+\coordinate (S) at (14,308); \coordinate (N1) at (240,308); \coordinate (T) at (515,142);
+\coordinate (DE) at (750,142); \coordinate (Bm) at (515,485); \coordinate (GF) at (817,308); \coordinate (Fn) at (1055,308);
+\draw[mid] (S) -- (N1); \draw[mid] (N1) -- (T); \draw[mid] (N1) -- (Bm); \draw[mid] (T) -- (DE);
+\draw[mid] (Bm) -- (DE); \draw[mid] (Bm) -- (GF); \draw[mid] (DE) -- (GF); \draw[mid] (DE) -- (Fn); \draw[mid] (GF) -- (Fn);
+\foreach \p in {S,N1,T,DE,Bm,GF,Fn} \fill (\p) circle (6.5);
+\node at (122,352) {$A, 20$};
+\node at (412,268) {$B, 12$};
+\node at (350,452) {$C, 8$};
+\node at (640,98) {$D, 6$};
+\node at (575,305) {$E, 11$};
+\node at (680,440) {$F, 5$};
+\node at (748,258) {$G, 7$};
+\node at (944,186) {$H, 9$};
+\node at (918,280) {$I, 15$};
+\node at (1150,302) {Finish};
+\bx{bA}{128,425}{0}{0}{0}
+\bx{bB}{385,145}{20}{21}{1}
+\bx{bC}{348,507}{20}{20}{0}
+\bx{bD}{640,28}{32}{33}{1}
+\bx{bE}{625,248}{28}{28}{0}
+\bx{bF}{680,512}{28}{41}{13}
+\bx{bG}{835,241}{39}{39}{0}
+\bx{bH}{932,112}{39}{52}{13}
+\bx{bI}{902,355}{46}{46}{0}
+\node[inner sep=0pt,font=\small] at (1136,382) {$\begin{array}{|c|}\hline 61\\\hline 61\\\hline\end{array}$};
+\end{tikzpicture}
+\end{document}

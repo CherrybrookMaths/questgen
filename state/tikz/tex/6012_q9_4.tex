@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, vtx/.style={circle,draw,minimum size=0.56cm,inner sep=0pt,font=\normalsize}, w/.style={font=\footnotesize}]
+\node[vtx] (G) at (35,30) {$G$};
+\node[vtx] (H) at (372,48) {$H$};
+\node[vtx] (K) at (228,155) {$K$};
+\node[vtx] (I) at (565,158) {$I$};
+\node[vtx] (L) at (60,270) {$L$};
+\node[vtx] (J) at (398,262) {$J$};
+\draw (G) -- (K); \draw (H) -- (K); \draw (H) -- (I); \draw (K) -- (L); \draw (K) -- (J); \draw (J) -- (I);
+\node[w] at (170,98) {15};
+\node[w] at (328,115) {12};
+\node[w] at (490,90) {18};
+\node[w] at (175,212) {16};
+\node[w] at (330,198) {19};
+\node[w] at (505,225) {17};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (O) at (373,438); \coordinate (Q) at (605,55); \coordinate (P) at (123,162);
+\coordinate (R) at (514.2,594); \coordinate (H) at (78,615); \coordinate (T) at (211.9,704);
+\draw (P)--(R)--(Q)--(T) (O)--(H);
+\draw[->] (O)--(373,232);
+% 30 deg arc between OH and OT
+\draw (O) ++(149.0:178) arc[start angle=149.0, end angle=121.2, radius=178];
+% 45 deg (PON) and 17 deg (NOQ)
+\draw (O) ++(227.8:58) arc[start angle=227.8, end angle=270, radius=58];
+\draw (O) ++(270:50) arc[start angle=270, end angle=301.2, radius=50];
+\foreach \p in {P,Q,R,H,T} \node[pt,inner sep=1.5pt] at (\p) {};
+\node at (620,22) {$Q$};
+\node at (148,133) {$P(315^\circ)$};
+\node at (462,175) {$320$ m};
+\node at (622,333) {$412$ m};
+\node at (351,232) {N};
+\node at (380,478) {$O$};
+\node at (414,557) {$150$ m};
+\node at (513,632) {$R$};
+\node at (45,636) {$H$};
+\node at (205,738) {$T$};
+\node at (282,536) {$30^\circ$};
+\node at (336,346) {$45^\circ$};
+\node at (402,340) {$17^\circ$};
+\end{tikzpicture}
+\end{document}

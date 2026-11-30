@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% tank: top face (shaded)
+\fill[shade] (20,35) arc[start angle=180,end angle=0,x radius=157,y radius=43] -- (178,35)
+   arc[start angle=0,end angle=180,x radius=79,y radius=11] -- cycle;
+\draw (20,35) arc[start angle=180,end angle=0,x radius=157,y radius=43] -- (178,35)
+   arc[start angle=0,end angle=180,x radius=79,y radius=11];
+\draw (20,35) -- (20,270);
+\draw (335,35) -- (335,270);
+\draw (20,270) arc[start angle=180,end angle=0,x radius=157,y radius=43];
+\draw[aux] (335,270) -- (178,270) arc[start angle=0,end angle=180,x radius=79,y radius=13];
+\node at (373,165) {$x\,\mathrm{m}$};
+% cross-section
+\fill[shade] (572,35) arc[start angle=180,end angle=0,radius=236] -- (808,35)
+   arc[start angle=0,end angle=180,radius=118] -- cycle;
+\draw (808,35) -- (1044,35) arc[start angle=0,end angle=180,radius=236]
+   arc[start angle=180,end angle=0,radius=118];
+\draw[dash pattern=on 0.6pt off 1.4pt, line width=0.4pt] (572,35) -- (808,35);
+\node at (690,12) {$3\,\mathrm{m}$};
+\node at (925,12) {$3\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

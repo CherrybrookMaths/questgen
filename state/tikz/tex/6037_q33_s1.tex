@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\LARGE]
+\coordinate (C) at (380,87); \coordinate (A) at (115,268); \coordinate (F) at (907,358);
+\coordinate (B) at (168,643); \coordinate (D) at (560,650); \coordinate (E) at (795,650);
+\draw (A)--(C)--(F)--(E)--(D)--(B)--(A)--(D)--(C) (D)--(F);
+\foreach \p in {A,B,C,D,E,F} \node[pt,inner sep=1.2pt] at (\p) {};
+\node at (397,42) {$C$};
+\node at (50,260) {$A$};
+\node at (942,382) {$F$};
+\node at (120,675) {$B$};
+\node at (560,692) {$D$};
+\node at (840,658) {$E$};
+\begin{scope}[font=\Large]
+\node at (190,163) {55};
+\node at (655,197) {70};
+\node at (482,290) {65};
+\node at (340,418) {70};
+\node at (98,470) {60};
+\node at (322,620) {45};
+\node at (718,462) {50};
+\node at (665,618) {95};
+\node at (882,525) {40};
+\end{scope}
+\end{tikzpicture}
+\end{document}

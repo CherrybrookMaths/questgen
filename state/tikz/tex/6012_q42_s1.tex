@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \draw (28,9) rectangle (1146,687);
+  \coordinate (S) at (78,349); \coordinate (a) at (353,117); \coordinate (b) at (376,549);
+  \coordinate (c) at (781,114); \coordinate (d) at (778,547); \coordinate (F) at (1048,349);
+  \draw[mid] (S) -- (a);
+  \draw[mid] (S) -- (b);
+  \draw[mid] (b) -- (a);
+  \draw[mid] (a) -- (c);
+  \draw[mid] (b) -- (c);
+  \draw[mid] (b) -- (d);
+  \draw[mid] (c) -- (F);
+  \draw[mid] (d) -- (F);
+  \foreach \p in {S,a,b,c,d,F} \fill (\p) circle (6);
+  \node at (190,209) {$A,3$};
+  \node at (208,481) {$B,4$};
+  \node at (567,77) {$D,4$};
+  \node at (424,362) {$C,5$};
+  \node at (669,337) {$E,6$};
+  \node at (949,195) {$H,3$};
+  \node at (951,499) {$G,2$};
+  \node at (578,592) {$F,2$};
+  \node[font=\small] at (74,389) {Start};
+  \node[font=\small] at (1087,392) {Finish};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{75}\def\oy{537}\def\sx{5.13}\def\sy{0.3723}
+\foreach \i in {1,...,9} \draw[black!35, line width=0.4pt] ({\ox+10*\sx*\i},\oy) -- ({\ox+10*\sx*\i},{\oy-1300*\sy});
+\foreach \j in {1,...,13} \draw[black!35, line width=0.4pt] (\ox,{\oy-100*\sy*\j}) -- ({\ox+90*\sx},{\oy-100*\sy*\j});
+\draw[->] (\ox,\oy) -- (584,\oy);
+\draw[->] (\ox,\oy) -- (\ox,15);
+\foreach \i in {0,...,9} {\pgfmathtruncatemacro\v{10*\i}
+  \draw ({\ox+10*\sx*\i},\oy) -- ({\ox+10*\sx*\i},{\oy+5});
+  \node[font=\small] at ({\ox+10*\sx*\i},562) {$\v$};}
+\foreach \j in {0,...,13} {\pgfmathtruncatemacro\v{100*\j}
+  \draw ({\ox-5},{\oy-100*\sy*\j}) -- (\ox,{\oy-100*\sy*\j});
+  \node[font=\small, anchor=east, inner sep=1.5pt] at ({\ox-6},{\oy-100*\sy*\j}) {$\v$};}
+\node at (62,16) {$P$};
+\node at (578,553) {$n$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\usetikzlibrary{decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[x=0.2032cm,y=0.02032cm]
+  \foreach \i in {1,...,59}{\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else\draw[black!35,line width=0.3pt] (\i,0) -- (\i,500);\fi}
+  \foreach \j in {10,20,...,490}{\pgfmathtruncatemacro\r{mod(\j,50)}\ifnum\r=0\else\draw[black!35,line width=0.3pt] (0,\j) -- (60,\j);\fi}
+  \foreach \i in {5,10,...,60}\draw[black!75,line width=0.5pt] (\i,0) -- (\i,500);
+  \foreach \j in {50,100,...,500}\draw[black!75,line width=0.5pt] (0,\j) -- (60,\j);
+  \draw[->] (0,0) -- (64,0);
+  \draw[->] (0,0) -- (0,514);
+  \node[anchor=west] at (64.2,-14) {$x$};
+  \node[anchor=south] at (-1.6,510) {$y$};
+  \foreach \i in {0,5,...,60}{\draw (\i,0) -- (\i,-4); \node[anchor=north] at (\i,-12) {\i};}
+  \foreach \j in {0,50,...,500}{\draw (0,\j) -- (-0.4,\j); \node[anchor=east] at (-1.2,\j) {\j};}
+  \node[rotate=90] at (-9.9,250) {Cost, Revenue (\$)};
+  \draw[line width=0.9pt] (0,0) -- (60,480);
+  \draw[line width=0.9pt] (0,150) -- (60,270);
+  \node[anchor=west] at (61,482) {$y = 8x$};
+  \node[anchor=west] at (61,272) {$C = 150 + 2x$};
+  \draw[decorate,decoration={brace,amplitude=7pt}] (50.6,398) -- (50.6,253);
+  \draw (52.1,325.5) -- (61.0,325.5);
+  \node[anchor=west,inner sep=1.5pt] at (61.5,325.5) {150};
+\end{tikzpicture}
+\end{document}

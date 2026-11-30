@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% box
+\draw (428,33) rectangle (676,148);
+\node[font=\bfseries,align=center] at (552,90) {Diagrams not\\to scale};
+% left diagram
+\draw (238,265) circle[radius=168];
+\fill (238,265) circle (4);
+\draw (118,383)--(118,857)--(358,857)--(358,383);
+\draw[aux] (118,383)--(358,383);
+\draw[aux] (238,265)--(118,383);
+\draw[aux] (238,265)--(238,433);
+\draw[->] (238,325) arc[start angle=90,end angle=132,radius=60];
+\node at (150,301) {5 cm};
+\node at (205,358) {30\textdegree};
+\draw (80,383)--(80,432) (68,383)--(92,383) (68,432)--(92,432);
+\node at (36,412) {$h$};
+\draw (435,383)--(435,857) (420,383)--(450,383) (420,857)--(450,857);
+\node at (492,620) {11 cm};
+% right diagram
+\fill[shade] (638,667) arc[start angle=180,end angle=360,x radius=216,y radius=45]
+   arc[start angle=42.2,end angle=137.8,x radius=292,y radius=314] -- cycle;
+\draw (854,456) ellipse[x radius=292,y radius=314];
+\draw (1146,443) arc[start angle=0,end angle=-180,x radius=292,y radius=100];
+\draw[aux] (1146,443) arc[start angle=0,end angle=180,x radius=292,y radius=100];
+\draw (1070,667) arc[start angle=0,end angle=-180,x radius=216,y radius=45];
+\draw[aux] (1070,667) arc[start angle=0,end angle=180,x radius=216,y radius=45];
+\draw[aux] (562,443)--(854,443);
+\draw (854,443)--(854,667) (854,443)--(638,667) (638,667)--(854,667);
+\draw (832,667)--(832,645)--(854,645);
+\draw[<->] (854,668)--(854,769);
+\draw (638,667)--(638,860) (1070,667)--(1070,860);
+\node at (884,736) {$h$};
+\node at (827,514) {30\textdegree};
+\node at (690,557) {5 cm};
+\end{tikzpicture}
+\end{document}

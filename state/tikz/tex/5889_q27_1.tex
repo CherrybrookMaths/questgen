@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={inner sep=0pt, font=\footnotesize}]
+  \draw (22,15) rectangle (610,340);
+  \draw (22,366) rectangle (610,418);
+  \node[anchor=base west] at (40,50) {\textbf{Statement period:} 1 March to 31 March};
+  \node[anchor=base] at (104,119) {Date};
+  \node[anchor=base west] at (193,119) {Details};
+  \node[anchor=base west] at (498,119) {Amount};
+  \node[anchor=base west] at (498,150) {(\$)};
+  \foreach \y/\d/\t/\a in {199/1 March/Opening balance/0.00, 231/19 March/Car repairs/1200.00,
+      263/27 March/Trailer hire/110.00, 294/31 March/Interest charged/***, 326/31 March/Closing balance/***} {
+    \node[anchor=base east] at (158,\y) {\d};
+    \node[anchor=base west] at (193,\y) {\t};
+    \node[anchor=base east] at (592,\y) {\a};
+  }
+  \node[anchor=base west] at (40,400) {\textbf{Minimum payment:}};
+  \node[anchor=base west] at (298,400) {***};
+\end{tikzpicture}
+\end{document}
