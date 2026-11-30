@@ -82,6 +82,26 @@ if nofig: B(f'{len(nofig)} figures have no redraw result, so their questions are
 _st = {r['id']: r.get('status') for r in json.load(open(paths.S + 'tikz/all_results.json'))}
 nosvg = [k for k in allr if _st.get(k) in ('ok', 'approx') and not os.path.exists(P + f'tikz/svg/{k}.svg') and not os.path.exists(P + f'tikz/png/{k}.png')]
 if nosvg: W(f'{len(nosvg)} redraws have no compiled SVG/PNG (tikz_render.sh): {", ".join(sorted(nosvg)[:8])}')
+# 2c. 30 Nov (v375): 21 redraws were handed back as fixed but none went live: their svg packs never carried the new drawings (owner: "how
+# can it show as fixed but the bank not be republishes"). A redraw whose source changed since the last publish must be rendered (tikz/svg
+# newer than its .tex) and in its pack as rendered; then the asset-store check below asks for the pack's re-upload. Blocker in a lane publish.
+try:
+    import subprocess as _sp, base64 as _b64, packs as _pk
+    _last = _sp.run(['git', '-C', P, 'log', '-1', '--format=%H', '--grep=^publish v'], capture_output=True, text=True).stdout.strip()
+    _tex = set(_sp.run(['git', '-C', P, 'diff', '--name-only', _last, '--', 'state/tikz/tex'], capture_output=True, text=True).stdout.split()) if _last else set()
+    _tex |= set(_sp.run(['git', '-C', P, 'ls-files', '--others', '--exclude-standard', 'state/tikz/tex'], capture_output=True, text=True).stdout.split())
+    _stale = []
+    for _t in sorted(_tex):
+        _k = os.path.basename(_t)[:-4]
+        if not _t.endswith('.tex') or not os.path.exists(P + _t) or _st.get(_k) not in ('ok', 'approx'): continue
+        _svg = P + f'tikz/svg/{_k}.svg'
+        if not os.path.exists(_svg) or mt(_svg) < mt(P + _t): _stale.append(f'{_k} (not rendered since its source changed: tools/tikz_render.sh {_k})'); continue
+        _pf = P + f'site/data/svg/{_pk.group_of("svg", _k.split("_")[0])}.json'
+        _v = json.load(open(_pf)).get(_k) if os.path.exists(_pf) else None
+        if os.path.getsize(_svg) <= 3_000_000 and _v != 'data:image/svg+xml;base64,' + _b64.b64encode(open(_svg, 'rb').read()).decode():
+            _stale.append(f'{_k} (its pack holds another drawing: tools/build_bank.py)')
+    if _stale: (B if os.environ.get('QG_LANE_PUBLISH') else W)(f'{len(_stale)} redraw(s) changed since the last publish would not go live: {"; ".join(_stale[:6])}')
+except Exception as _e: W(f'changed-redraw check could not run: {_e}')
 
 # 3. Triage state
 tri = json.load(open(paths.S + 'work/triage.json'))

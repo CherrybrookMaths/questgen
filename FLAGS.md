@@ -93,6 +93,11 @@ Setting it up (a supervised session, once; the tasks cannot be switched in place
      the middle box said "Not kept" for that morning's fixes because this step was missing); when work-in-progress commits hold half-done edits, pass `<id>=<last publish commit>` instead of `--auto` (18 Nov:
      --auto picked a WIP commit and would have shown a half-fixed "Before") (and `asset_upload_plan.py` / upload /
      `asset_manifest.py` for changed svg packs, as in the publish procedure; after that publish, delete each "superseded: <id>" blob it printed).
+     **Always, after any redraw** (30 Nov: v375 published 21 redraws whose svg packs were never rebuilt or re-uploaded, so none went live
+     while all were handed back as fixed): `tools/tikz_render.sh <id>` for each, `python3 tools/build_bank.py` (the packs now hold the new
+     drawings), then `python3 tools/asset_upload_plan.py`, one Artifact upload per pack it lists, `python3 tools/asset_manifest.py`, before
+     the publish. batch_check blocks (in a lane publish) a changed redraw that is not rendered or not in its pack, and a pack whose upload is
+     missing; handback_check.py (step 4) refuses to call it live when the pack's sha256 did not change in that publish.
      After each diagram fix `python3 tools/label_overlap.py <ids>` must exit 0 (DIAGRAM_SPEC 3a; owner 25 Nov via the checker: "MOST of the issues in diagrams come from the label overlapping with the graph or with anotehr label. this SHOULD NOT happen on initial draw, check for this specifically."); a label it names is moved before the hand-back.
    - Text or solution flag: edit the database (copy questions.db into archive/ first; `QG_LANE=flags` for tools that insert rows). Mistakes in
      the paper are fixed (PARSE_SPEC "Mistakes in the paper are fixed"); record the change in the solution meta (`edited_from_original` /

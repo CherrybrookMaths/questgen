@@ -8,8 +8,9 @@ checks the PUBLISHED state, not the database:
   text fixes   every row a flag_edits script changed in questions (stem), parts (latex, marks), mcq_options (latex, key) and solutions
                (latex, criteria; a deleted solution must be gone) must read the same in site/data/bank.json AT THE PUBLISH COMMIT
                (git show <rev>:site/data/bank.json); other tables (tags, difficulty ...) are listed as "not shown in the bank text".
-  diagrams     each redrawn id: tikz/svg/<id>.svg (rendered this run) must be the entry in its svg pack, and that pack must be the one
-               the publish recorded (data/assets.json at the publish commit for asset-store packs, else the published manifest).
+  diagrams     each redrawn id: its pack must have been re-uploaded in that publish (the pack's sha256 in data/assets.json, or the
+               published manifest, differs from the previous publish's; v375 published 21 redraws whose svg packs were never uploaded), and
+               where tikz/svg/<id>.svg is rendered here, the pack must hold that drawing and be the one recorded.
 
   python3 tools/handback_check.py [--commit REV] [--edits FILE ...] [--diagrams ID,ID] [--json OUT]
 REV defaults to the newest "publish v" commit. Exit 0 = everything is live; 1 = something is not: hand those back as
@@ -80,25 +81,35 @@ def text_fixes(bank, ops):
 
 
 def diagrams(rev, ids):
+    """A redraw is live when the pack holding it was re-uploaded/published WITH it. 30 Nov (v375): 21 redraws were published while their svg
+    asset packs were never re-uploaded (only crop g3/g7 were), so none went live. Checked from git alone: the redraw's source changed since
+    the previous publish, so the pack's sha256 in data/assets.json (or the published manifest) must have changed too; and, where this
+    checkout rendered it (tikz/svg/<id>.svg), the pack built here must hold that drawing and be the one recorded at the publish."""
     import packs
-    assets = (at_commit(rev, 'site/data/assets.json') or {}).get('assets', {})
-    man = (at_commit(rev, 'state/work/published_manifest.json') or {}).get('files', {})
+    prev = git('log', '-1', '--format=%H', '--grep=^publish v', f'{rev}^').strip()
+    rec = lambda r: {**(at_commit(r, 'state/work/published_manifest.json') or {}).get('files', {}),
+                     **{k: v.get('sha256') for k, v in (at_commit(r, 'site/data/assets.json') or {}).get('assets', {}).items()}} if r else {}
+    now, before = rec(rev), rec(prev)
     out = []
     for k in ids:
         doc = k.split('_')[0]
-        rel = f'data/svg/g{int(doc) % packs.GROUPS["svg"]}.json'
-        f = P + 'site/' + rel
-        svg = P + f'tikz/svg/{k}.svg'
-        pack = json.load(open(f)) if os.path.exists(f) else {}
+        rel = packs.rel("svg", packs.group_of("svg", doc))
         why = []
-        if k not in pack: why.append(f'{k} is not in {rel}')
-        elif os.path.exists(svg) and os.path.getsize(svg) <= 3_000_000 and \
-                pack[k] != 'data:image/svg+xml;base64,' + base64.b64encode(open(svg, 'rb').read()).decode():
-            why.append(f'{rel} holds an older drawing of {k} than tikz/svg/{k}.svg')
-        h = hashlib.sha256(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else None
-        live = (assets.get(rel) or {}).get('sha256') if rel in assets else man.get(rel)
-        if h and live != h: why.append(f'{rel} as built here was not published at {rev[:8]} (re-upload / publish it)')
-        out.append({'diagram': k, 'live': not why, 'why': '; '.join(why) or 'redraw is in the published pack'})
+        changed = prev and git('diff', '--name-only', prev, rev, '--', f'state/tikz/tex/{k}.tex').strip()
+        if changed and now.get(rel) == before.get(rel):
+            why.append(f'its source changed in this publish but {rel} was not re-uploaded (same sha256 as at the previous publish): run '
+                       'asset_upload_plan.py, upload, asset_manifest.py, publish again')
+        f, svg = P + 'site/' + rel, P + f'tikz/svg/{k}.svg'
+        if os.path.exists(f) and os.path.exists(svg):
+            pack = json.load(open(f))
+            if k not in pack: why.append(f'{k} is not in {rel}')
+            elif os.path.getsize(svg) <= 3_000_000 and pack[k] != 'data:image/svg+xml;base64,' + base64.b64encode(open(svg, 'rb').read()).decode():
+                why.append(f'{rel} holds an older drawing of {k} than tikz/svg/{k}.svg')
+            elif hashlib.sha256(open(f, 'rb').read()).hexdigest() != now.get(rel):
+                why.append(f'{rel} as built here is not the one recorded at {rev[:8]}')
+        elif not changed:
+            why.append(f'cannot tell: {k}\'s source did not change in this publish and tikz/svg/{k}.svg is not rendered here')
+        out.append({'diagram': k, 'live': not why, 'why': '; '.join(why) or f'{rel} re-uploaded with it'})
     return out
 
 

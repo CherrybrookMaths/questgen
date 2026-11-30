@@ -73,13 +73,25 @@ def asset_stale():
                   and (SITE / k).stat().st_mtime < t and hashlib.sha256((SITE / k).read_bytes()).hexdigest() != v.get('sha256'))
 
 
+def was_published(rel):
+    """True when an earlier publish recorded `rel` (git history of the published manifest)."""
+    import subprocess
+    return bool(subprocess.run(['git', '-C', str(paths.ROOT), 'log', '-1', '--format=%H', '-S', json.dumps(rel), '--',
+                                'state/work/published_manifest.json'], capture_output=True, text=True).stdout.strip())
+
+
 def removed_live():
     """Page-image packs held here that the live page no longer has (archived by another session's image_lifecycle run), older than
-    the manifest: the next publish would put them back."""
+    the manifest: the next publish would put them back.
+    30 Nov: after a merge of origin/main (which refreshes the manifest's mtime) this archived the 9 NEW, never-published packs of import
+    batch s16 (docs 5873 5847 5859 5877 5888 5901 5908 5914 5925) and the page test then 404'd. A pack counts as removed only if an earlier
+    publish had it (git history of the manifest); never a pack of a held paper (tools/import_hold.py)."""
     if not MAN.exists(): return []
-    man, t = manifest(), MAN.stat().st_mtime
-    return sorted(str(f.relative_to(SITE)) for d in ('data/img', 'data/check') for f in (SITE / d).glob('*.json')
-                  if str(f.relative_to(SITE)) not in man and f.stat().st_mtime < t)
+    import import_hold
+    man, t, held = manifest(), MAN.stat().st_mtime, import_hold.held_docs()
+    cand = [str(f.relative_to(SITE)) for d in ('data/img', 'data/check') for f in (SITE / d).glob('*.json')
+            if str(f.relative_to(SITE)) not in man and f.stat().st_mtime < t]
+    return sorted(r for r in cand if not (Path(r).stem.isdigit() and int(Path(r).stem) in held) and was_published(r))
 
 
 def mark_synced():
@@ -111,7 +123,37 @@ def figures_from_packs():
     print(f'figures/: wrote {n} approximate crops from the data/img packs (not the originals; see this file\'s docstring)')
 
 
+def test_removed():
+    """--test-removed (30 Nov): a never-published pack (an import batch's new paper), a held paper's pack and a pack an earlier publish had
+    are put under site/ with an mtime older than the manifest; only the last may count as removed. The files are deleted again."""
+    import subprocess, time, import_hold
+    man = manifest()
+    old = None
+    for c in subprocess.run(['git', '-C', str(paths.ROOT), 'log', '--format=%H', '-40', '--', 'state/work/published_manifest.json'],
+                            capture_output=True, text=True).stdout.split()[5::5]:
+        o = json.loads(subprocess.run(['git', '-C', str(paths.ROOT), 'show', f'{c}:state/work/published_manifest.json'], capture_output=True, text=True).stdout or '{}').get('files', {})
+        gone = [k for k in o if k.startswith('data/img/') and k not in man and not (SITE / k).exists()]
+        if gone: old = gone[0]; break
+    held = sorted(import_hold.held_docs())
+    new = next(f'data/img/{d}.json' for d in range(990000, 999999) if not (SITE / f'data/img/{d}.json').exists() and not was_published(f'data/img/{d}.json'))
+    cases = [(new, False, 'never published (a new import)')] + ([(old, True, 'published earlier, gone from the live page')] if old else []) \
+        + ([(f'data/img/{held[0]}.json', False, 'held mid-import')] if held and not (SITE / f'data/img/{held[0]}.json').exists() else [])
+    made, bad = [], []
+    try:
+        for r, _, _ in cases:
+            (SITE / r).write_text('{}'); os.utime(SITE / r, (MAN.stat().st_mtime - 3600,) * 2); made.append(r)
+        got = set(removed_live())
+        for r, want, why in cases:
+            print(f'{"ok  " if (r in got) == want else "FAIL"} {r} ({why}): {"removed" if r in got else "kept"}')
+            if (r in got) != want: bad.append(r)
+    finally:
+        for r in made: (SITE / r).unlink()
+    if not old: print('note: no earlier-published pack found in the last 40 manifests to test the positive case')
+    sys.exit(1 if bad else 0)
+
+
 if __name__ == '__main__':
+    if '--test-removed' in sys.argv: test_removed()
     if '--place' in sys.argv:
         src = sys.argv[sys.argv.index('--place') + 1]; n = 0
         for k in manifest():
