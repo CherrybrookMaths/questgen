@@ -1145,3 +1145,89 @@ if not db.execute("select 1 from data_tables where id='6047_q33_s1_t'").fetchone
                ('6047_q33_s1_t', 'solutions', 12446, None, 0, 1, json.dumps([['t', '0', '1', '2'], ['P', '500', '650', '845']]),
                 r'$$\begin{array}{|c|c|c|c|}\hline t & 0 & 1 & 2\\ \hline P & 500 & 650 & 845\\ \hline\end{array}$$', '[]'))
 db.commit(); print('done s14 table fixes')
+
+# Standard batch s15 (30 Nov): the 2025 papers from the 28 Nov folder scan have no school_formal / task_code, so exam_name.py could not
+# label them; set from each paper's parsed cover (state/out/<doc>.json cover: school_formal, task_code; all in the NSW school list).
+# 6012 is filed under "Riverview": its cover says Saint Ignatius' College (the list's name for Riverview).
+for _d, _s in ((5878, 'Blacktown Boys High School'), (5889, 'Caringbah High School'), (5909, 'Hornsby Girls High School'),
+               (5915, 'Hunters Hill High School'), (5943, 'Killara High School'), (6012, "Saint Ignatius' College"),
+               (6037, 'St George Girls High School'), (6046, 'Sydney Grammar School')):
+    db.execute("update documents set school_formal=?, task_code='AT4' where id=? and school_formal is null", (_s, _d))
+db.commit(); print('done s15 naming')
+
+# Standard batch s15 (30 Nov, found by the API verifier; 2025 Blacktown Boys, Caringbah, Hornsby Girls, Hunters Hill, Killara, Riverview,
+# St George Girls, Sydney Grammar AT4), checked by hand. Left for review (triage shows them): Blacktown Boys Q21(c) ("not heavily delayed
+# on either day": 0.99 or 0.81), Q34(b) (interest during the 2 months with no repayments: $735 or $746); Hunters Hill Q8 (key C is r = -1,
+# B fits r = -0.87), Q11 (max flow 275, no option), Q13 (bearing of O from Barry is 310, no option); Killara Q33 (the paper says $12 per
+# person but I = 10x), Q40 (cap formula with r = 2.5 as the guideline, 736, or the sphere's radius 5, 733; stored 737); Riverview Q11
+# (500/0.88 = 568 is no option; key 560); St George Girls Q25 (PQ must be measured on the printed map).
+C33 = [
+ # Blacktown Boys 2025 Q17: the compound line did not equal its own inputs
+ (12630, [], [], r'the line $2150(1+0.0005616)^{23}=2188.976$ is wrong: it is $2177.95$, so the interest is $\$27.95$, not $\$38.98$', _mcq(r"""Daily interest rate:
+$$\dfrac{20.5\%}{365} = 0.000561643\ldots$$
+Days, counting both 14 April and 6 May: $17 + 6 = 23$.
+$$\begin{aligned} A &= 2150\left(1 + \dfrac{0.205}{365}\right)^{23} \\ &= 2177.945\ldots \end{aligned}$$
+$$\begin{aligned} I &= 2177.945\ldots - 2150 \\ &= 27.945\ldots \\ &\approx \$27.95 \end{aligned}$$
+$$\therefore\ \text{interest paid is } \$27.95$$""")),
+ # Blacktown Boys 2025 Q25(b): summing rounded monthly interest gave 659.73
+ (12645, [], [], r'the monthly interests were rounded before adding ($659.73$, and $I_3$ written $225.64$ against the rounded balances); the balance less the deposits is $659.738\ldots\approx\$659.74$', _mcq(r"""Interest each month is the new balance minus the balance before interest (after the \$600 deposit), with unrounded balances:
+$$\begin{aligned} I_1 &= 30814.20 - (30000 + 600) = 214.20 \\ I_2 &= 31634.0994 - (30814.20 + 600) = 219.8994 \\ I_3 &= 32459.7381\ldots - (31634.0994 + 600) = 225.6387\ldots \end{aligned}$$
+Total interest in the first three months (the balance less everything deposited):
+$$\begin{aligned} I &= 32459.7381\ldots - (30000 + 3\times600) \\ &= 659.738\ldots \\ &\approx \$659.74 \end{aligned}$$""")),
+ # Blacktown Boys 2025 Q34(c): 735 x 46 is 33810; 33804.07 is the unrounded repayment times 46
+ (12669, [(r'735 \times 46 &= \$33804.07201', r'734.871\ldots \times 46 &= \$33804.07201')], [], r'the line read $735\times46=33804.07$; $735\times46=33810$, and $33804.07$ is the unrounded repayment $734.871\ldots\times46$ (answer unchanged)', None),
+ # Blacktown Boys 2025 Q36: the slant height was rounded before the area
+ (12671, [(r'l &= \sqrt{3^2 + 5^2} \\ &\approx 5.83 \end{aligned}', r'l &= \sqrt{3^2 + 5^2} \\ &= \sqrt{34} = 5.830\ldots \end{aligned}'),
+          (r'\pi rl &= \pi \times 3 \times 5.83 \\ &= 17.49\pi \end{aligned}', r'\pi rl &= \pi \times 3 \times \sqrt{34} \\ &= 3\sqrt{34}\,\pi \end{aligned}'),
+          (r'A &= 17.49\pi + 48\pi + 18\pi \\ &\approx 262.29 \text{ cm}^2', r'A &= 3\sqrt{34}\,\pi + 48\pi + 18\pi \\ &= 262.300\ldots \\ &\approx 262.30 \text{ cm}^2')], [],
+  r'the slant height was rounded to $5.83$ before the area, giving $262.29$; with $l=\sqrt{34}$ the area is $262.300\ldots\approx262.30$ cm$^2$', None),
+ (12672, [(r'\dfrac{262.29}{20000} \\ &= 0.0131145 \text{ L} \\ &= 13.11 \text{ mL}', r'\dfrac{262.30}{20000} \\ &= 0.013115 \text{ L} \\ &= 13.115 \text{ mL}')], [], r'carried part (a)\'s $262.29$; with $262.30$ it is $13.115$ mL ($13$ mL unchanged)', None),
+ # Blacktown Boys 2025 Q37(b): the fastest deliveries are the shortest times (lower tail)
+ (12674, [], [], r'the working used $z=+1.1$, which gives the slowest $13.6\%$ ($54.6$ h); the fastest deliveries are the shortest times, $z=-1.1$, $41.4$ h', _mcq(r"""The fastest deliveries are the shortest times, in the lower tail. From the table, $P(Z<1.1)=0.8643$, so by symmetry
+$$\begin{aligned} P(Z<-1.1) &= 1 - 0.8643 \\ &= 0.1357 \\ &= 13.57\% \end{aligned}$$
+which is within the fastest $15\%$. Using the $z$-score of $-1.1$:
+$$\begin{aligned} -1.1 &= \dfrac{x - 48}{6} \\ x &= 48 - 6.6 \\ &= 41.4 \end{aligned}$$
+$$\therefore\ \text{a delivery time of about } 41.4 \text{ hours (or less)}$$
+(With $z=-1.0$, $15.87\%$, the boundary is about $42$ hours.)""")),
+ # Caringbah 2025 Q18(b): (8 - 15.38)/(-0.79) is 9.34
+ (12690, [(r'x &> 9.38', r'x &> 9.34')], [], r'$\dfrac{8-15.38}{-0.79}$ was written $9.38$; it is $9.34$ ($10$ weeks unchanged)', None),
+ # Caringbah 2025 Q38(e): the table gives profit in thousands of dollars
+ (12724, [(r'&= \$1250 \end{aligned}$$', r'&= 1250 \text{ thousand dollars} \\ &= \$1\,250\,000 \end{aligned}$$')], [], r'the answer was $\$1250$, but $P$ is in thousands of dollars (the table: Profit (thousand \$)), so the maximum profit is $\$1\,250\,000$ (the guideline has the same slip)', None),
+ # Hornsby Girls 2025 Q21(c)
+ (12751, [(r'&= 10.19814926\ldots', r'&= 10.19811926\ldots')], [], r'$\dfrac{4.7717}{0.4679}$ was written $10.19814926$; it is $10.19811926$ ($10.20$ unchanged)', None),
+ # Hornsby Girls 2025 Q35: compared with 7/16 instead of (7/16)^2
+ (12777, [(r'= \dfrac{7}{16}\times\dfrac{7}{16}$$', r'= \dfrac{7}{16}\times\dfrac{7}{16} = \dfrac{49}{256}$$'),
+          (r'Since $\dfrac{63}{128} > \dfrac{7}{16}$', r'Since $\dfrac{63}{128} \approx 0.492 > \dfrac{49}{256} \approx 0.191$')], [], r'the comparison used $\dfrac{7}{16}$; both darts shaded is $\left(\dfrac{7}{16}\right)^2=\dfrac{49}{256}$ (conclusion unchanged)', None),
+ # Hornsby Girls 2025 Q36(b): used the area rounded to 3.9 ha
+ (12779, [(r'V &= 3.9 \times 45 \\ &= 175.5 \text{ L}', r'V &= 3.93455 \times 45 \\ &= 177.054\ldots \\ &\approx 177.1 \text{ L}')], [], r'the working used the area rounded to $3.9$ ha ($175.5$ L); with $3.93455$ ha it is $177.1$ L', None),
+ # Hunters Hill 2025 Q38(a): AB is 14 m
+ (12850, [(r'\text{Rectangle} &= 15 \times 50', r'\text{Rectangle} &= 14 \times 50')], [], r'the rectangle was written $15\times50=700$; $AB=14$ m, so $14\times50=700$ (answers unchanged)', None),
+ # Killara 2025 Q33(b): a note about the guideline in place of the working
+ (12881, [(r'Break-even is where $I = C$, which the guideline gives as $(500, 5000)$.', r'Break-even is where $I = C$:' + '\n' + r'$$\begin{aligned} 10x &= 2000 + 6x \\ 4x &= 2000 \\ x &= 500, \quad I = 10(500) = 5000 \end{aligned}$$')], [], r'the working said "which the guideline gives as $(500, 5000)$" instead of solving $10x=2000+6x$', None),
+ # Riverview 2025 Q43(c): a draft note left in the working
+ (12952, [('The perimeter excludes the wall (side $y$ is along the wall? no: the fence is two widths and one length).', 'The fence is two widths and one length (the wall is the fourth side).')], [], r'a draft note ("side $y$ is along the wall? no: ...") was left in the working', None),
+ # St George Girls 2025 Q23: the histogram's marks are 3, 6, ..., 21, not 3, 4, ..., 9
+ (12980, [], [], r'the working read the marks as $3,4,\ldots,9$; the histogram\'s bars are at $3,6,\ldots,21$, so the mean is $12$, not $6$', _mcq(r"""Read the frequency of each mark from the histogram.
+
+$$\begin{array}{c|ccccccc} x & 3 & 6 & 9 & 12 & 15 & 18 & 21 \\ \hline f & 3 & 6 & 11 & 18 & 16 & 5 & 2 \end{array}$$
+The total frequency is $61$ and $\sum fx = 732$.
+$$\begin{aligned} \bar{x} &= \dfrac{732}{61} \\ &= 12 \end{aligned}$$""")),
+ (12981, [], [], r'the marks are $3,6,\ldots,21$, so the median is $12$, not $6$', _mcq(r"""There are $61$ scores, so the median is the $31$st score.
+
+The cumulative frequencies are $3, 9, 20, 38, \dots$, so the $31$st score is $12$.
+$$\therefore\ \text{Median} = 12$$""")),
+ (12982, [], [], r'the marks are $3,6,\ldots,21$, so the mode is $12$, not $6$', _mcq(r"""The mode is the mark with the highest frequency ($18$).
+$$\therefore\ \text{Mode} = 12$$""")),
+ (12983, [], [], r'the marks are $3,6,\ldots,21$, so $Q_1=9$ and $Q_3=15$, not $5$ and $7$', _mcq(r"""With $61$ scores, $Q_1$ is the $16$th score and $Q_3$ is the $46$th score.
+
+The cumulative frequencies are $3, 9, 20, 38, 54, \dots$, so the $16$th score is $9$ and the $46$th score is $15$.
+$$\therefore\ Q_1 = 9 \text{ and } Q_3 = 15$$""")),
+ # Sydney Grammar 2025 Q37(b): the question asks for 1 decimal place
+ (13076, [(r'x &= 100 \div 10.6 \\ &\approx 9.43 \text{ m}', r'x &= 100 \div 10.6028\ldots \\ &= 9.431\ldots \\ &\approx 9.4 \text{ m}')], [], r'the answer was given as $9.43$ m; the question asks for 1 decimal place: $9.4$ m', None),
+]
+for sid, lat, crit, note, extra in C33:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+db.commit(); print('done C33 (s15)')
