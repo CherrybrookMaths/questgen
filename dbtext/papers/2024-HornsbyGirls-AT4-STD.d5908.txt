@@ -2436,12 +2436,18 @@ document
     solution 13503
       source: extracted
       latex: |
-        Use the area formula with $DE=15$, $AE=120.93\ldots$ and included angle $\angle DEA = 105^\circ$.
-        $$\begin{aligned} A &= \dfrac{1}{2}ab\sin C \\ &= \dfrac{1}{2}\times 15\times 120.93\ldots\times\sin 105^\circ \\ &= 876.0985\ldots \\ &\approx 876 \text{ cm}^2 \end{aligned}$$
+        $AC$ is perpendicular to $BC$, so with base $DE = 15$ cm the height of $\triangle DEA$ is $AC = 120$ cm.
+        $$\begin{aligned} A &= \dfrac{1}{2} \times 15 \times 120 \\ &= 900 \text{ cm}^2 \end{aligned}$$
+        The printed angle does not fit the other measurements. In right-angled $\triangle AEC$,
+        $$\tan\angle AEC = \dfrac{120}{15}, \qquad \angle AEC = 82.87\ldots^\circ$$
+        so $\angle DEA = 180^\circ - 82.87\ldots^\circ = 97.12\ldots^\circ$, not $105^\circ$. With this angle the area formula gives the same answer:
+        $$A = \dfrac{1}{2} \times 15 \times 120.93\ldots \times \sin 97.12\ldots^\circ = 900 \text{ cm}^2$$
+        Using the printed $105^\circ$ gives $\dfrac{1}{2} \times 15 \times 120.93\ldots \times \sin 105^\circ \approx 876 \text{ cm}^2$.
+        $$\therefore\ \text{Area of } \triangle DEA = 900 \text{ cm}^2$$
       source_document_id: 5908
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct answer"], [1, "Substitutes correctly into $A=\\dfrac{1}{2}ab\\sin C$, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      criteria_json: [[2, "Correct answer ($900$ cm$^2$; $876$ cm$^2$ from the printed $105^\\circ$ also accepted)"], [1, "Uses base $DE = 15$ with height $AC = 120$, or substitutes correctly into $A=\\dfrac{1}{2}ab\\sin C$, or equivalent merit"]]
+      meta_json: {"format_note": "Rubric written by us.", "overwritten_from_source": "Checker 30 Nov (\"Fxi the solutions so the answer is correct\"): the paper used the printed angle DEA = 105 deg and got 876 cm^2, but with AC = 120 and EC = 15 the angle is really 97.1 deg. The true area is 1/2 x 15 x 120 = 900 cm^2. 876 is still accepted in the rubric because the question prints 105 deg; the stem is unchanged."}
     difficulty
       band: 3
       wm: UF
@@ -2480,12 +2486,13 @@ document
       source: extracted
       latex: |
         The area of the banner is the area of the right-angled $\triangle ABC$.
-        $$\begin{aligned} \text{Percentage} &= \dfrac{876.0985\ldots}{\frac{1}{2}\times 120\times 45}\times 100 \\ &= 32.4\% \text{ (1 d.p.)} \end{aligned}$$
-        $$\therefore\ \text{Percentage} = 32.4\%$$
+        $$\begin{aligned} \text{Percentage} &= \dfrac{900}{\frac{1}{2}\times 120\times 45}\times 100 \\ &= \dfrac{900}{2700}\times 100 \\ &= 33.3\% \text{ (1 d.p.)} \end{aligned}$$
+        (The three sections have equal bases of $15$ cm and the same height $AC$, so each is one third of the flag.)
+        $$\therefore\ \text{Percentage} = 33.3\%$$
       source_document_id: 5908
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Rubric written by us (single row). Area 876.0985... taken from part (b)."}
+      criteria_json: [[1, "Correct answer ($33.3\\%$; $32.4\\%$ from the printed $105^\\circ$ also accepted)"]]
+      meta_json: {"format_note": "Rubric written by us (single row). Area 876.0985... taken from part (b).", "overwritten_from_source": "Checker 30 Nov (\"Fxi the solutions so the answer is correct\"): the paper's 32.4% came from the 876 cm^2 found with the printed 105 deg; with the true area 900 cm^2 the answer is 900/2700 = 33.3%. 32.4% is still accepted in the rubric."}
     difficulty
       band: 3
       wm: UF

@@ -2702,29 +2702,17 @@ document
 
       Mackenzie’s credit card statement for October is shown, with some figures missing.
 
-      \begin{framed}
-
-      Statement period: 1 October to 31 October
-
-      \begin{array}{lll}
-
-      \textbf{Date} & \textbf{Details} & \textbf{Amount (\$)} \\
-
-      \text{1 October} & \text{Opening balance} & \$245.62 \\
-
-      \text{21 October} & \text{Monitor} & \$699.00 \\
-
-      \text{31 October} & \text{Interest charged} & *** \\
-
-      \text{31 October} & \text{Closing balance} & ***
-
-      \end{array}
-
-      \end{framed}
+      \extable{5888_q28_t1}
 
       What is Mackenzie’s closing balance?
     marks: 3
     needs_review: 1
+    data_table 5888_q28_t1
+      caption: \textbf{Statement period:} 1 October to 31 October
+      header_rows: 1
+      label_col: 0
+      rows_json: [["\\text{Date}", "\\text{Details}", "\\text{Amount (\\$)}"], ["\\text{1 October}", "\\text{Opening balance}", "\\$245.62"], ["\\text{21 October}", "\\text{Monitor}", "\\$699.00"], ["\\text{31 October}", "\\text{Interest charged}", "\\text{***}"], ["\\text{31 October}", "\\text{Closing balance}", "\\text{***}"]]
+      spans_json: []
     tag 2024 S2-12-052
       focus_area: Investment and loans
       dot_point: Interpret a credit card statement, examining the implications of only making the minimum payment
@@ -4021,12 +4009,15 @@ document
         $$265 = \dfrac{1}{2} \times 19 \times 28 \times \sin\angle CXB$$
         $$\sin\angle CXB = \dfrac{265}{\frac{1}{2} \times 19 \times 28}$$
         $$\angle CXB \approx 85^\circ$$
+        An angle and its supplement have the same sine, so $\angle CXB$ could also be obtuse:
+        $$\angle CXB \approx 180^\circ - 85^\circ = 95^\circ$$
         Bearing of $C$ from $X$:
-        $$85^\circ + 110^\circ = 195^\circ$$
+        $$85^\circ + 110^\circ = 195^\circ \quad \text{or} \quad 95^\circ + 110^\circ = 205^\circ$$
+        $$\therefore\ \text{the true bearing of } C \text{ from } X \text{ is } 195^\circ \text{ or } 205^\circ$$
       source_document_id: 5888
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Finds $\\angle CXB$, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us (source had none)."}
+      meta_json: {"format_note": "Rubric written by us (source had none).", "overwritten_from_source": "Checker 30 Nov (\"mention the second case\"): the paper gave only the acute angle (85 deg, bearing 195 deg). sin(CXB) = 265/266 also gives the obtuse angle 180 - 85 = 95 deg, bearing 205 deg; both cases are now shown."}
     difficulty
       band: 4
       wm: UF

@@ -3064,12 +3064,14 @@ document
       prompt_version: tag-v2.2
     solution 13558
       source: extracted
-      latex: $$70$$
+      latex: |
+        The dashed cut crosses $BF$, $EH$, $EG$ and $DG$, which all flow from the source side to the sink side. It also crosses $FE$, which flows from the sink side back to the source side, so $FE$ is not counted.
+        $$\begin{aligned} \text{Capacity} &= 10 + 20 + 20 + 20 \\ &= 70 \end{aligned}$$
       marks_breakdown: 1: correct solution provided
       source_document_id: 5914
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {}
+      meta_json: {"overwritten_from_source": "Checker 30 Nov (\"Fix the solutions\"): the paper gave only \"70\"; the edges the cut crosses are now listed and added."}
     difficulty
       band: 2
       wm: UF
@@ -3110,14 +3112,14 @@ document
     solution 13559
       source: extracted
       latex: |
-        The minimum cut is equal to the maximum flow, which is $50$.
-
-        The minimum cut passes through $AB$, $CE$ and $AD$.
+        The minimum cut passes through $AB$, $CE$ and $AD$:
+        $$\begin{aligned} \text{Capacity} &= 20 + 20 + 10 \\ &= 50 \end{aligned}$$
+        The maximum flow of a network equals the capacity of its minimum cut, so the maximum flow is $50$.
       marks_breakdown: 2: correct cut provided in diagram and explanation; 1: one of the above
       source_document_id: 5914
       prompt_version: parse-v1
       criteria_json: [[2, "Correct cut provided in diagram and explanation"], [1, "One of the above, or equivalent merit"]]
-      meta_json: {"format_note": "Source gives no drawing of the cut; the cut crosses edges AB, CE and AD, shown on the question's own network diagram. Guideline drawing not cropped if one exists."}
+      meta_json: {"format_note": "Source gives no drawing of the cut; the cut crosses edges AB, CE and AD, shown on the question's own network diagram. Guideline drawing not cropped if one exists.", "overwritten_from_source": "Checker 30 Nov (\"Fix the solutions\"): the capacity of the minimum cut (20 + 20 + 10 = 50) is now shown with the max-flow min-cut reason."}
     difficulty
       band: 4
       wm: PR
@@ -3168,14 +3170,21 @@ document
     solution 13560
       source: extracted
       latex: |
-        Extend corridor $AD$.
+        Either of two corridors works. Each is in the minimum cut, and increasing it by $10$ raises the maximum flow from $50$ to $60$:
 
-        Its flow can be increased by $10$, that is, from $50$ to $60$.
+        \begin{itemize}
+        \item Extend $AD$ from $10$ to $20$: then $A$ sends $20$, $20$, $20$ along $AB$, $AC$, $AD$, and $D$ sends $10$ along $DE$ and $10$ along $DG$.
+        \item Extend $CE$ from $20$ to $30$: then $A$ sends $20$, $30$, $10$ along $AB$, $AC$, $AD$, and $C$ sends $30$ along $CE$.
+        \end{itemize}
+
+        In both cases $E$ sends $20$ along $EH$ and $20$ along $EG$, $G$ sends $30$ along $GH$, and $F$ sends $10$ along $FH$, so $60$ reaches $T$. A larger increase does not help, because $SA$ and $HT$ carry at most $60$.
+
+        $$\therefore\ \text{extend } AD \text{ or } CE \text{, by } 10$$
       marks_breakdown: 2: correct edge and change in flow provided; 1: one of the above
       source_document_id: 5914
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct edge and change in flow"], [1, "One of the above, or equivalent merit"]]
-      meta_json: {}
+      criteria_json: [[2, "Correct edge ($AD$ or $CE$) and change in flow"], [1, "One of the above, or equivalent merit"]]
+      meta_json: {"overwritten_from_source": "Checker 30 Nov (\"Fix the solutions\"): the paper gave only \"AD, by 10\". Extending CE by 10 also raises the maximum flow from 50 to 60 (checked by computing the maximum flow with each corridor increased), so both are given, each with a flow that reaches 60. Rubric accepts either."}
     difficulty
       band: 4
       wm: PR
