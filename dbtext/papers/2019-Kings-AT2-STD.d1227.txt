@@ -760,7 +760,7 @@ document
     caption: network graph with vertices A-F
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Network with 6 vertices and 9 edges (CB, BD, BA, BE, AE, DE, DF, EF, plus the curved CD arc), measured from the crop. Lines are 0.6pt. Vertex labels are in maths italic (rule 19). The small leftover differences are the arc's shape and the scan's heavier strokes.
+    redraw_notes: Network with 6 vertices and 9 edges (CB, BD, BA, BE, AE, DE, DF, EF, plus the curved CD arc), measured from the crop. Lines are 0.6pt. Vertex labels are in maths italic (rule 19). The small leftover differences are the arc's shape and the scan's heavier strokes. Checker 30 Nov (2019-Kings-AT2-STD-Q6b): "fix the corners as there is line sticking out. make the lines have round ends" -> Every line now has round caps and round joins (line cap=round, line join=round), so no segment overshoots a corner and every end is rounded; geometry and labels unchanged.
   part -  id 12495
     ordinal: 1
     latex: |
@@ -1177,7 +1177,7 @@ document
     caption: weighted network with vertices A-H
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Weighted network A–H redrawn from the crop's measured vertex positions. Edges at 0.6pt (rule 3), vertex names in maths italic (rule 19), weights at the printed size. Round 2 moved the '16' label off edge AG (rules 6a/11). The label check passes.
+    redraw_notes: Weighted network A–H redrawn from the crop's measured vertex positions. Edges at 0.6pt (rule 3), vertex names in maths italic (rule 19), weights at the printed size. Round 2 moved the '16' label off edge AG (rules 6a/11). The label check passes. Checker 30 Nov (2019-Kings-AT2-STD-Q7b): "make sure that hte labels dont overlap the lines" -> Every weight was moved straight out from its own edge and every vertex letter out from its vertex until each label sits at least 3 pt clear of every line (label check passes at 3 pt as well as the 1 pt default); geometry unchanged.
   part i  id 12501
     ordinal: 1
     latex: Find the minimum spanning tree of the network and state its length.
@@ -1232,16 +1232,16 @@ document
       caption: solution sketch: network with spanning tree edges marked and rejected edges crossed out
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Same network as the question, laid out as in the solution scan. The blue highlighted spanning-tree edges (AB, AH, AF, HG, HC, CD, DE) are drawn black at 0.9pt (rules 6, 9). Each rejected edge (25, 16, 33, 37, 40, 57) gets a small clean cross on the edge beside its weight instead of the scribbled cross over the number (rules 11, 17). The 40 and 57 crosses were moved along their edges so they clear the labels. The original score of 0.74 comes from the hand scribbles and blue pen strokes.
+      redraw_notes: Same network as the question, laid out as in the solution scan. The blue highlighted spanning-tree edges (AB, AH, AF, HG, HC, CD, DE) are drawn black at 0.9pt (rules 6, 9). Each rejected edge (25, 16, 33, 37, 40, 57) gets a small clean cross on the edge beside its weight instead of the scribbled cross over the number (rules 11, 17). The 40 and 57 crosses were moved along their edges so they clear the labels. The original score of 0.74 comes from the hand scribbles and blue pen strokes. Checker 30 Nov (2019-Kings-AT2-STD-Q7b): "make sure that hte labels dont overlap the lines" -> Every weight was moved straight out from its own edge and every vertex letter out from its vertex until each label sits at least 3 pt clear of every line and cross mark (label check passes at 3 pt as well as the 1 pt default); geometry, tree edges and crosses unchanged.
     figure 1227_q7_s3.png
       page: 29
       bbox: [100, 375, 520, 625]
       png_path: figures/1227_q7_s3.png
       tikz_path: tikz/tex/1227_q7_s3.tex
       caption: solution sketch: hand-drawn minimum spanning tree and length
-      redraw_status: approx
+      redraw_status: ok
       redraw_class: other
-      redraw_notes: Hand-drawn minimum spanning tree redrawn cleanly. The positions follow the sketch: B above A, F below A, the chain A–H–C–D–E straightened onto one level line, and G below H. Weights sit beside their edges. The 'length = 19+39+11+15+21+30+13 = 148 m' line is typeset. The dotted answer-book ruling and the cut-off question text were dropped (rules 1 straighten, 10, 17). The low score is expected: handwriting and ruled lines against typeset text.
+      redraw_notes: Hand-drawn minimum spanning tree redrawn cleanly. The positions follow the sketch: B above A, F below A, the chain A–H–C–D–E straightened onto one level line, and G below H. Weights sit beside their edges. The 'length = 19+39+11+15+21+30+13 = 148 m' line is typeset. The dotted answer-book ruling and the cut-off question text were dropped (rules 1 straighten, 10, 17). The low score is expected: handwriting and ruled lines against typeset text. Checker 30 Nov (2019-Kings-AT2-STD-Q7b): "make sure that hte labels dont overlap the lines" -> The weights 11, 21, 30, 13 were raised and 19, 39, 15 moved left so each sits clearly off its edge (label check passes at 3 pt as well as the 1 pt default); the tree and the length line unchanged.
     difficulty
       band: 3
       wm: UF
