@@ -154,7 +154,10 @@ const docIds=doc=>(docGroups().get(String(doc))||{ids:[+doc]}).ids;
 const mainDoc=doc=>(docGroups().get(String(doc))||{main:String(doc)}).main;
 // what is left in each step of one paper. The spot-check step also counts "approve the rest" once its sample is clean.
 function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k]=0;total[k]=0});
-  qs.forEach(q=>STEPS.forEach(([k])=>{if(inFilter(q,k)){total[k]++;if(isTodo(q,k))left[k]++}}));
+  // owner 30 Nov (2026 Hornsby Girls AT4 Q35, 2025 Blacktown Boys AT4 Q21: "the stupid STILL TO DO is also broken"): a question with ANY part
+  //   waiting on Claude (the "Waiting for Claude" box, waitR) is wholly waiting: its other drawings or steps come back to the checker
+  //   together when Claude's fix does, so none of them counts as his work meanwhile (it still keeps the paper from counting as cleared)
+  qs.forEach(q=>STEPS.forEach(([k])=>{if(inFilter(q,k)){total[k]++;if(isTodo(q,k)&&!(!q.dup_of&&waitR(reviews['q'+q.id])))left[k]++}}));
   const pc=PCALL.list(ids);total.decide+=pc.length;left.decide+=pc.filter(c=>c.open).length;   // calls on the paper itself count in Your calls
   // owner 17 Nov: a paper is not cleared while any diagram in it waits on a requested change (it used to count as decided)
   // owner 30 Nov (a paper read "Still to do" while its only item was a diagram change sent to Claude): "OK that flag should only appear if
@@ -162,7 +165,7 @@ function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k
   //   from counting as cleared (17 Nov rule above; 32_papers_q.js) but no longer makes the "Still to do" tag, the row highlight or the step badge
   const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r,q)}).length;total.diagrams+=fx;
   // owner 30 Nov (above, isTodo decide): flags waiting on Claude also keep the paper from counting as cleared, without making "Still to do"
-  const fw=qs.filter(q=>!q.dup_of&&waitFlag(reviews['q'+q.id])).length;
+  const fw=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&waitR(r)&&!(r.status!=='flagged'&&openFix(r,q))}).length;   // waiting questions not already counted in fx
   const ready=ids.map(paperReady).filter(Boolean);left.sample+=ready.length;
   const n=STEPS.reduce((a,[k])=>a+left[k],0);
   return {doc:main,ids,left,total,ready,n,wait:fx+fw,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}

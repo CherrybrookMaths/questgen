@@ -3960,6 +3960,20 @@ async function trig1125(browser, base, seed) {
     assert(!r.a.refl.todo && r.a.refl.wait > 0 && r.a.refl.box, `re-flagged after an old fix: still counted as the checker's (QID ${r.id}): ${JSON.stringify(r)}`);
     return `QID ${r.id}: flagged = waiting on Claude; fixed = his again`;
   });
+  // owner 30 Nov: "the stupid STILL TO DO is also broken" (a question waiting on Claude for one drawing, another drawing back for approval)
+  await check('review: a question waiting on Claude for one drawing counts wholly as waiting, not as the checker\'s work', page, async () => {
+    const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length >= 2 && chkFigs(q).length >= 2); if (!q) return {none: true};
+      const [a, b] = chkFigs(q), k = 'q' + q.id, was = reviews[k];
+      const before = paperWork(q.doc);
+      reviews[k] = {...(was || {}), status: 'approved', fig: {[a]: 'changes'}, fig_done: {[b]: 'req -> redrawn'}};
+      const w = paperWork(q.doc), out = {left: w.n, wait: w.wait, beforeLeft: before.n, id: q.id};
+      if (was === undefined) delete reviews[k]; else reviews[k] = was;
+      return out });
+    if (r.none) return 'no question with two checked drawings in the fixture (skipped)';
+    assert(r.wait > 0, `the waiting question must keep the paper uncleared: ${JSON.stringify(r)}`);
+    assert(r.left <= r.beforeLeft, `a waiting question added work for the checker: ${JSON.stringify(r)}`);
+    return `QID ${r.id}: waiting, no added work`;
+  });
   // owner 30 Nov (QID 7356): "this question is not approving": a redraw request answered by removing the diagram must not stay "back"
   await check('review: a fix that removed the diagram leaves nothing "back", and an approved question is not held open by it', page, async () => {
     const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length), k = 'q' + q.id; if (!q) return {none: true};
