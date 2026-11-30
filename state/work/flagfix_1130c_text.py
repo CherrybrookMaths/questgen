@@ -24,11 +24,7 @@ meta_note(s, 'Checker 30 Nov ("make the answer to be b"): the paper keyed option
 done.append('HH Q8 key B')
 
 # 2. (REVERTED in v379: the checker approved Q13 as printed at 3:56 pm) 2025 Hunters Hill Q13 (8393): the paper asks the bearing of O from Barry (310 deg, not an option) but keys 130 deg, the bearing of Barry from O
-rep('parts', 'latex', 13313, 'What is the bearing of $O$ from Barry?', 'What is the bearing of Barry from $O$?')
-s = db.execute('select id from solutions where part_id=13313 or question_id=8393').fetchone()[0]
-rep('solutions', 'latex', s, 'The bearing of $O$ from Barry is $130^\\circ$.', 'Triangle $OAB$ is isosceles ($OA=OB=2$ km) with $\\angle OAB=50^\\circ$ (alternate angles with the north line at $O$), so $\\angle OBA=50^\\circ$ and $\\angle AOB=80^\\circ$.\n\nThe bearing of Barry from $O$ is $50^\\circ+80^\\circ=130^\\circ$.')
-meta_note(s, 'Checker 30 Nov ("make it so that the answer is correct"): the paper asked "What is the bearing of O from Barry?", which is 310 degrees (not an option), but keyed 130 degrees, the bearing of Barry from O. Reworded to "What is the bearing of Barry from O?"; answer B (130 degrees) unchanged.')
-done.append('HH Q13 reworded')
+pass  # not applied: the checker approved Q13 as printed (3:56 pm), so v379 keeps the paper's wording
 
 # 3. Hunters Hill marks totals = sum of the parts (checker: Q21 4, Q24 5, Q35 5, Q36 3)
 for qid, m in ((8401, 4), (8404, 5), (8415, 5), (8416, 3)):
