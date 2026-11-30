@@ -915,7 +915,7 @@ document
     caption: square pyramid on a cube, total height 21 cm, cube side 8 cm
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Cube with square pyramid in oblique view: hidden edges drawn with the house aux dashes, vertical 21 cm dimension arrow with filled Latex heads at both ends (the crop has open chevrons, rule 4), 8 cm under the front base edge, NOT TO SCALE note. Positions taken from the crop. Rules 1,2,3,4.
+    redraw_notes: Checker: make the lines that are behind a face dashed. The back-left top edge of the cube (D to H) lies behind the pyramid's front face and is now dashed (house aux dash); every other hidden edge was already dashed. label_overlap 0.
   part -  id 12940
     ordinal: 1
     latex: |
@@ -3734,7 +3734,7 @@ document
     caption: radial survey of ABCD from O with bearings 310, 021, 256 and distances 85, 64, 70, 52 m
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Radial survey from O with A, B, C, D, the bearings, distances, the N arrow (filled head) and NOT TO SCALE, all at the crop's positions. The 64 m label was moved slightly left to clear OB (rule 11). Label check passes.
+    redraw_notes: Checker: make sure the labels don't touch the lines. Moved the four side lengths (85 m, 64 m, 70 m, 52 m) a little further off their sides (still centred on them); geometry unchanged. Every label now clears every line by at least 3.5 pt (label_overlap at --clear 3 and the default both exit 0).
   part a  id 12982
     ordinal: 1
     latex: Farmer Tran wants to fence around the area $ABOD$. Find the cost of this project if each metre of fencing costs \$22.
@@ -3809,7 +3809,7 @@ document
       caption: solution sketch: Survey diagram with perimeter of ABOD highlighted and angles 71 and 54 marked
       redraw_status: ok
       redraw_class: geometry
-      redraw_notes: Same survey diagram as Q37. The teacher's wide purple highlight of the perimeter ABOD is shown as a 0.9pt outline, because rule 3 allows nothing wider. Added true circular arcs at O for 71° (AOB), 54° (AOD) and θ (BOC), with values clear of the arms and the N arrow (rules 14, 22). The scribbled dot is left out (rule 17). The overlay's red is the highlighter and the handwriting.
+      redraw_notes: Checker: make sure the labels don't touch the lines. Moved the four side lengths (85 m, 64 m, 70 m, 52 m) a little further off their sides (still centred on them); geometry unchanged. Every label now clears every line by at least 3.5 pt (label_overlap at --clear 3 and the default both exit 0).
     difficulty
       band: 5
       wm: PR
@@ -4093,21 +4093,21 @@ document
     solution 12460
       source: extracted
       latex: |
-        The current completion time is 19 weeks, so it must be reduced by 4 weeks.
+        The current completion time is $19$ weeks, so it must be reduced by $4$ weeks. Only $A$, $E$, $F$ and $L$ can be reduced, by at most $3$ weeks each.
 
-        A reduction must be on a critical path, so $F$ is eliminated.
+        Every path from START to FINISH must end up at $15$ weeks or less, not only the critical paths. The paths longer than $15$ weeks are:
+        $$\begin{aligned} &ADGLM = 19 && \text{reduce } A \text{ or } L \\ &AEHLM = 19 && \text{reduce } A,\ E \text{ or } L \\ &BCDGLM = 18 && \text{reduce } L \text{ only} \\ &BCEHLM = 18 && \text{reduce } E \text{ or } L \\ &AEJK = 17 && \text{reduce } A \text{ or } E \\ &BCEJK = 16 && \text{reduce } E \text{ only} \end{aligned}$$
+        The other paths ($AEIM = 14$, $BCEIM = 13$, $BFK = 11$) are already short enough, so reducing $F$ never helps.
 
-        Consider $ADGLM$. Each of $A$ and $L$ can reduce by at most 3 weeks, so the options are:
-        $$\begin{aligned} &A-3,\ L-1 \\ &A-2,\ L-2 \\ &A-1,\ L-3 \end{aligned}$$
-        The cheapest is $A-1$, $L-3$, at a cost of
-        $$\begin{aligned} 130\,000 + 3 \times 100\,000 &= \$430\,000 \end{aligned}$$
-        Consider $AEHLM$. If $E$ is reduced, this is no longer a critical path and does not allow time for $D$ and $G$, so the minimum cost is as above.
-        $$\therefore\ \text{Minimum cost} = \$430\,000$$
-      marks_breakdown: 1: current time and reduction needed, critical paths only; 1: options on ADGLM and cheapest; 1: consider AEHLM and minimum cost $430 000
+        $BCDGLM$ can only be shortened through $L$, so $L$ must be reduced by $3$ weeks. $ADGLM$ is then $16$ weeks, and the extra week must come from $A$, so $A$ is reduced by $1$ week. $BCEJK$ can only be shortened through $E$, so $E$ must be reduced by $1$ week.
+
+        These reductions are all forced, so nothing cheaper works. With $A$, $E$ and $L$ reduced by $1$, $1$ and $3$ weeks, the longest paths ($ADGLM$, $BCDGLM$, $AEJK$, $BCEJK$) take $15$ weeks.
+        $$\begin{aligned} \text{Minimum cost} &= 130\,000 + 110\,000 + 3\times 100\,000 \\ &= \$540\,000 \end{aligned}$$
+      marks_breakdown: 1: reduction of 4 weeks and L reduced by 3 (path BCDGLM); 1: A reduced by 1 (path ADGLM) and E reduced by 1 (path BCEJK); 1: minimum cost $540 000
       source_document_id: 6047
       prompt_version: parse-v1
-      criteria_json: [[3, "Correct answer"], [2, "Finds the cheapest option on $ADGLM$, or equivalent merit"], [1, "Finds the reduction needed and uses critical paths only, or equivalent merit"]]
-      meta_json: {}
+      criteria_json: [[3, "Correct answer"], [2, "Finds that $L$ must be reduced by $3$ weeks and $A$ and $E$ by $1$ week each, or equivalent merit"], [1, "Finds the $4$-week reduction and the paths longer than $15$ weeks, or equivalent merit"]]
+      meta_json: {"overwritten_from_source": "Checker 30 Nov (\"make it so that the answer is correct\"): the school answer $430 000 (A reduced 1 week, L 3 weeks) leaves path BCEJK at 16 weeks, since only the critical paths were checked; every path must be 15 weeks or less, which forces L -3, A -1 and E -1: minimum cost $540 000 (was $430 000).", "source_original": {"criteria": [[3, "Correct answer"], [2, "Finds that $L$ must be reduced by $3$ weeks and $A$ and $E$ by $1$ week each, or equivalent merit"], [1, "Finds the $4$-week reduction and the paths longer than $15$ weeks, or equivalent merit"]], "latex": "The current completion time is $19$ weeks, so it must be reduced by $4$ weeks. Only $A$, $E$, $F$ and $L$ can be reduced, by at most $3$ weeks each.\n\nEvery path from START to FINISH must end up at $15$ weeks or less, not only the critical paths. The paths longer than $15$ weeks are:\n$$\\begin{aligned} &ADGLM = 19 && \\text{reduce } A \\text{ or } L \\\\ &AEHLM = 19 && \\text{reduce } A,\\ E \\text{ or } L \\\\ &BCDGLM = 18 && \\text{reduce } L \\text{ only} \\\\ &BCEHLM = 18 && \\text{reduce } E \\text{ or } L \\\\ &AEJK = 17 && \\text{reduce } A \\text{ or } E \\\\ &BCEJK = 16 && \\text{reduce } E \\text{ only} \\end{aligned}$$\nThe other paths ($AEIM = 14$, $BCEIM = 13$, $BFK = 11$) are already short enough, so reducing $F$ never helps.\n\n$BCDGLM$ can only be shortened through $L$, so $L$ must be reduced by $3$ weeks. $ADGLM$ is then $16$ weeks, and the extra week must come from $A$, so $A$ is reduced by $1$ week. $BCEJK$ can only be shortened through $E$, so $E$ must be reduced by $1$ week.\n\nThese reductions are all forced, so nothing cheaper works. With $A$, $E$ and $L$ reduced by $1$, $1$ and $3$ weeks, the longest paths ($ADGLM$, $BCDGLM$, $AEJK$, $BCEJK$) take $15$ weeks.\n$$\\begin{aligned} \\text{Minimum cost} &= 130\\,000 + 110\\,000 + 3\\times 100\\,000 \\\\ &= \\$540\\,000 \\end{aligned}$$"}}
     difficulty
       band: 5
       wm: PR

@@ -999,19 +999,19 @@ document
   home_topic: sub:11|Time and location|Time and time differences
   home_source: computed
   option A
-    latex: 1{:}30 \text{ pm}
+    latex: 1:30 pm
     is_correct: 1
     key_source: extracted
   option B
-    latex: 2{:}30 \text{ pm}
+    latex: 2:30 pm
     is_correct: 0
     key_source: extracted
   option C
-    latex: 10{:}30 \text{ pm}
+    latex: 10:30 pm
     is_correct: 0
     key_source: extracted
   option D
-    latex: 11{:}30 \text{ pm}
+    latex: 11:30 pm
     is_correct: 0
     key_source: extracted
   solution 12250
@@ -1086,19 +1086,19 @@ document
   home_topic: sub:11|Data analysis|Quartiles and box plots
   home_source: computed
   option A
-    latex: m = 8 \text{ and } n = 5
+    latex: $m = 8$ and $n = 5$
     is_correct: 0
     key_source: extracted
   option B
-    latex: m = 8 \text{ and } n = 6
+    latex: $m = 8$ and $n = 6$
     is_correct: 0
     key_source: extracted
   option C
-    latex: m = 9 \text{ and } n = 5
+    latex: $m = 9$ and $n = 5$
     is_correct: 0
     key_source: extracted
   option D
-    latex: m = 9 \text{ and } n = 6
+    latex: $m = 9$ and $n = 6$
     is_correct: 1
     key_source: extracted
   solution 12251
@@ -1124,9 +1124,10 @@ document
     marks: 1
     needs_review: 0
     data_table Tp12767_1
+      caption: stem-and-leaf plot of the ages of committee members
       header_rows: 1
-      label_col: 0
-      rows_json: [["\\text{Stem}", "\\text{Leaf}"], ["2", "m"], ["3", "2\\ 2\\ 3\\ 7\\ 8\\ 8"], ["4", "3\\ 3\\ 4\\ 5\\ 5\\ 6\\ 7\\ 9"], ["5", "1\\ 1\\ n\\ 6"], ["6", "0\\ 5\\ 8"], ["7", "0\\ 1"]]
+      label_col: 1
+      rows_json: [["\\text{Stem}", "\\text{Leaf}"], ["2", "m"], ["3", "2 2 3 7 8 8"], ["4", "3 3 4 5 5 6 7 9"], ["5", "1 1 n 6"], ["6", "0 5 8"], ["7", "0 1"]]
       source_latex: $$\begin{array}{c|l} \text{Stem} & \text{Leaf} \\ \hline 2 & m \\ 3 & 2\ 2\ 3\ 7\ 8\ 8 \\ 4 & 3\ 3\ 4\ 5\ 5\ 6\ 7\ 9 \\ 5 & 1\ 1\ n\ 6 \\ 6 & 0\ 5\ 8 \\ 7 & 0\ 1 \end{array}$$
     tag 2024 S11-098
       focus_area: Data analysis
@@ -3348,12 +3349,12 @@ document
     solution 12282
       source: extracted
       latex: |
-        Add the capacities of the belts crossing Cut 1.
+        Add the capacities of the belts crossing Cut 1 from the Baggage Claim Hall side to the Arrivals Exit side. The belt between $C$ and $D$ (30) runs from $D$ to $C$, back across the cut, so it is not counted.
         $$\begin{aligned} \text{Capacity of Cut 1} &= 85+60+45 \\ &= 190 \text{ suitcases/min} \end{aligned}$$
       source_document_id: 5910
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Rubric written by us (source had none)."}
+      meta_json: {"format_note": "Rubric written by us (source had none). Claude 30 Nov (checker flag): added why the $D \\to C$ belt (30) is not counted; the redraw 5910_q32_1 showed that belt as $C \\to D$ and was corrected to the paper.", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "Add the capacities of the belts crossing Cut 1.\n$$\\begin{aligned} \\text{Capacity of Cut 1} &= 85+60+45 \\\\ &= 190 \\text{ suitcases/min} \\end{aligned}$$"}}
     figure 5910_q32_1.png
       page: 27
       bbox: [55, 255, 550, 480]
@@ -3362,7 +3363,7 @@ document
       caption: flow network with Cut 1
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Directed flow network: filled Latex arrowheads at each edge midpoint, bold italic node letters, bold source/sink labels, weights as on the paper. Cut 1 is a smooth dashed curve in the thin house aux dash (rule 3), not the heavy dash on the paper. The 30 label was nudged clear of the C–D edge. Rules 3, 4, 11.
+      redraw_notes: Directed flow network: filled Latex arrowheads at each edge midpoint, bold italic node letters, bold source/sink labels, weights as on the paper. Cut 1 is a smooth dashed curve in the thin house aux dash (rule 3), not the heavy dash on the paper. The 30 label was nudged clear of the C–D edge. Rules 3, 4, 11. | 30 Nov flag: belt 30 arrow D->C as the paper prints it
     difficulty
       band: 2
       wm: UF
@@ -3819,8 +3820,8 @@ document
     tikz_path: tikz/tex/5910_q35_s1.tex
     caption: solution sketch: annotated bearing diagram
     redraw_status: ok
-    redraw_class: geometry
-    redraw_notes: Clean version of the annotated solution: true circular arcs for 110° and 70° at G and 70° at H, and the reflex bearing arc at H from north clockwise to HF with an arrowhead, labelled 242° from the solution (rules 18 and 22). '918 km' sits along FH. The H label is moved right so the reflex arc doesn't cross it (rule 11). The low overlay comes from the handwriting being replaced by typeset labels; the geometry matches.
+    redraw_class: bearings
+    redraw_notes: 242 degree arc at H: arrowhead now bends to follow the arc (Latex head with bend, bending library loaded in this file) so it sits centred on the curved line (checker: arrow not centered on the curved line). Arc, radius and geometry unchanged. The question figure 5910_q35_1 has no curved arrow, so it was left unchanged.
   part -  id 12806
     ordinal: 1
     latex: |

@@ -1,5 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
+% egg outline (owner's checker 30 Nov: "fix the eggs"): narrower at the top, broader at the bottom, like the paper's
+\newcommand\egg[4]{plot[variable=\t,domain=0:354,samples=60,smooth cycle] ({#1+#3*cos(\t)*(1+0.13*sin(\t))},{#2+#4*(sin(\t)-0.06)})}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
 \draw[rounded corners=20] (255,22) rectangle (925,192);
@@ -8,23 +10,23 @@
   \pgfmathsetmacro\xa{318+69.6*\i}
   \pgfmathsetmacro\xb{308+71.2*\i}
   \ifnum\i<6 \def\f{black!35}\else\def\f{white}\fi
-  \draw[fill=\f] (\xa,60) ellipse[x radius=32,y radius=42];
-  \draw[fill=\f] (\xb,142) ellipse[x radius=33,y radius=44];
+  \draw[fill=\f] \egg{\xa}{60}{30}{42};
+  \draw[fill=\f] \egg{\xb}{142}{31}{44};
 }
 \draw[rounded corners=4] (5,82) rectangle (220,192);
 \node at (112,110) {Brown eggs (12)};
-\path[draw, shade dots] (110,160) ellipse[x radius=16,y radius=21];
+\path[draw, shade dots, fill=black!25] \egg{110}{160}{15.0}{21};
 \draw[rounded corners=4] (963,82) rectangle (1170,192);
 \node at (1066,110) {White eggs (6)};
-\draw (1065,160) ellipse[x radius=16,y radius=21];
+\draw \egg{1065}{160}{15.0}{21};
 \draw[rounded corners=4, fill=black!8] (200,258) rectangle (445,312);
 \node at (322,285) {First egg chosen};
 \draw[rounded corners=4, fill=black!8] (692,247) rectangle (995,318);
 \node[align=center] at (843,282) {Second egg chosen\\(without replacement)};
 \draw[rounded corners=4] (327,358) rectangle (427,442);
-\path[draw, shade dots] (377,400) ellipse[x radius=21,y radius=30];
+\path[draw, shade dots, fill=black!25] \egg{377}{400}{19.7}{30};
 \draw[rounded corners=4] (327,550) rectangle (427,635);
-\draw (377,592) ellipse[x radius=21,y radius=30];
+\draw \egg{377}{592}{19.7}{30};
 \draw[->] (118,492)--(318,398);
 \draw[->] (118,492)--(318,590);
 \draw[->] (442,404)--(688,368);
@@ -35,10 +37,10 @@
   \draw[rounded corners=4] (697,\y) rectangle (1080,\y+80);
   \node[anchor=west] at (798,\y+40) {\t};
 }
-\path[draw, shade dots] (745,373) ellipse[x radius=21,y radius=27];
-\draw (745,465) ellipse[x radius=21,y radius=27];
-\path[draw, shade dots] (745,557) ellipse[x radius=21,y radius=27];
-\draw (745,648) ellipse[x radius=21,y radius=27];
+\path[draw, shade dots, fill=black!25] \egg{745}{373}{19.7}{27};
+\draw \egg{745}{465}{19.7}{27};
+\path[draw, shade dots, fill=black!25] \egg{745}{557}{19.7}{27};
+\draw \egg{745}{648}{19.7}{27};
 \foreach \a/\b in {162/380, 520/330, 520/442, 520/518, 520/632, 158/575}
   \draw[rounded corners=2] (\a,\b) rectangle (\a+97,\b+38);
 \end{tikzpicture}

@@ -1770,12 +1770,19 @@ document
       prompt_version: tag-v2.2
     solution 12202
       source: extracted
-      latex: $$r = -0.9$$
+      latex: |
+        Enter the nine points from the scatterplot ($x$ = hours exercised, $y$ = blood cholesterol level) in the calculator's statistics mode and read off $r$:
+        $$(0,9),\ (2,8),\ (5,8),\ (6,5),\ (7,5),\ (8,6),\ (8,3),\ (12,3),\ (16,2)$$
+        The calculation behind it, with $n = 9$:
+        $$\textstyle\sum x = 64,\quad \sum y = 49,\quad \sum x^2 = 642,\quad \sum y^2 = 317,\quad \sum xy = 261$$
+        $$\begin{aligned} S_{xy} &= 261 - \dfrac{64\times 49}{9} = -87.444\ldots \\ S_{xx} &= 642 - \dfrac{64^2}{9} = 186.888\ldots \\ S_{yy} &= 317 - \dfrac{49^2}{9} = 50.222\ldots \end{aligned}$$
+        $$\begin{aligned} r &= \dfrac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}} \\ &= \dfrac{-87.444\ldots}{\sqrt{186.888\ldots\times 50.222\ldots}} \\ &= -0.9026\ldots \\ &\approx -0.90 \end{aligned}$$
+        The same points give the least-squares line in part (c), $y = -0.4679x + 8.7717$, which confirms the readings.
       marks_breakdown: 1: correct value
       source_document_id: 5902
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"source_flag": "Part (a) asks for two decimal places but the answer is given as $-0.9$; check the source value."}
+      meta_json: {"overwritten_from_source": "Checker 30 Nov (\"change part a so that r is to two decimal points. add the working out\"): the school answer was r = -0.9 (one decimal place, though the question asks for two); now r = -0.90 (-0.9026...) with the working from the nine plotted points.", "source_flag": "Part (a) asks for two decimal places but the answer is given as $-0.9$; check the source value.", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "Enter the nine points from the scatterplot ($x$ = hours exercised, $y$ = blood cholesterol level) in the calculator's statistics mode and read off $r$:\n$$(0,9),\\ (2,8),\\ (5,8),\\ (6,5),\\ (7,5),\\ (8,6),\\ (8,3),\\ (12,3),\\ (16,2)$$\nThe calculation behind it, with $n = 9$:\n$$\\textstyle\\sum x = 64,\\quad \\sum y = 49,\\quad \\sum x^2 = 642,\\quad \\sum y^2 = 317,\\quad \\sum xy = 261$$\n$$\\begin{aligned} S_{xy} &= 261 - \\dfrac{64\\times 49}{9} = -87.444\\ldots \\\\ S_{xx} &= 642 - \\dfrac{64^2}{9} = 186.888\\ldots \\\\ S_{yy} &= 317 - \\dfrac{49^2}{9} = 50.222\\ldots \\end{aligned}$$\n$$\\begin{aligned} r &= \\dfrac{S_{xy}}{\\sqrt{S_{xx}\\,S_{yy}}} \\\\ &= \\dfrac{-87.444\\ldots}{\\sqrt{186.888\\ldots\\times 50.222\\ldots}} \\\\ &= -0.9026\\ldots \\\\ &\\approx -0.90 \\end{aligned}$$\nThe same points give the least-squares line in part (c), $y = -0.4679x + 8.7717$, which confirms the readings."}}
     difficulty
       band: 2
       wm: UF
@@ -2035,15 +2042,19 @@ document
     latex: |
       \exfigure{5902_q21_s1}
 
-      Count the degree of each vertex:
-      $$\begin{aligned} A &: \text{odd} & B &: \text{even} & C &: \text{even} \\ D &: \text{even} & E &: \text{even} & F &: \text{odd} \end{aligned}$$
-      The graph has exactly 2 odd vertices, so it has an Eulerian path.
-      $$\therefore\ \text{the graph is Eulerian}$$
-    marks_breakdown: 1: correct statement in regards to vertices; 1: identifying Eulerian
+      Count the degree of each vertex (both edges joining $B$ and $F$ count):
+      $$\begin{aligned} A &: 1 & B &: 4 & C &: 2 \\ D &: 2 & E &: 2 & F &: 3 \end{aligned}$$
+      The graph is connected and has exactly two odd vertices, $A$ and $F$, so it has an Eulerian trail that starts at one of them and ends at the other, for example
+      $$A \to B \to F \to B \to C \to D \to E \to F$$
+      (going from $B$ to $F$ along one edge and back along the other).
+
+      It has no Eulerian circuit, since a circuit needs every vertex to have even degree.
+      $$\therefore\ \text{yes, the graph has an Eulerian trail}$$
+    marks_breakdown: 1: degrees of the vertices, exactly two odd; 1: concludes there is an Eulerian trail
     source_document_id: 5902
     prompt_version: parse-v1
     criteria_json: [[2, "Correct answer"], [1, "Correct statement in regards to vertices, or equivalent merit"]]
-    meta_json: {}
+    meta_json: {"edited_from_original": "Checker 30 Nov (\"Fix so that the question is correct\"): the paper asked \"Is this graph Eulerian?\", but the graph has two odd vertices (A and F), so it has an Eulerian trail and is not Eulerian (that needs every degree even); the school answer reasoned from the trail and still said \"Eulerian\". Reworded to \"Does this graph have an Eulerian trail?\"; answer yes.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Correct statement in regards to vertices, or equivalent merit"]], "latex": "\\exfigure{5902_q21_s1}\n\nCount the degree of each vertex (both edges joining $B$ and $F$ count):\n$$\\begin{aligned} A &: 1 & B &: 4 & C &: 2 \\\\ D &: 2 & E &: 2 & F &: 3 \\end{aligned}$$\nThe graph is connected and has exactly two odd vertices, $A$ and $F$, so it has an Eulerian trail that starts at one of them and ends at the other, for example\n$$A \\to B \\to F \\to B \\to C \\to D \\to E \\to F$$\n(going from $B$ to $F$ along one edge and back along the other).\n\nIt has no Eulerian circuit, since a circuit needs every vertex to have even degree.\n$$\\therefore\\ \\text{yes, the graph has an Eulerian trail}$$"}}
   figure 5902_q21_1.png
     page: 11
     bbox: [210, 487, 354, 578]
@@ -2065,7 +2076,7 @@ document
   part -  id 12723
     ordinal: 1
     latex: |
-      Is this graph Eulerian? Justify your answer with mathematical reasoning.
+      Does this graph have an Eulerian trail? Justify your answer with mathematical reasoning.
 
       \exfigure{5902_q21_1}
     marks: 2
@@ -2124,8 +2135,8 @@ document
     tikz_path: tikz/tex/5902_q22_1.tex
     caption: cumulative frequency graph of student weights
     redraw_status: ok
-    redraw_class: statistical
-    redraw_notes: Cumulative-frequency histogram from 40 to 90 kg, bar heights 5, 12, 21, 25, 25. The pink fill becomes light grey (rule 6). The 0.9pt ogive with dots runs through (40,0), (50,5), (60,12), (70,21), (80,25), (90,25) (rule 9). The light grid, the tick values 34.5 to 94.5 and 0 to 30, and the axis titles are kept, with the title centred over the plot (rule 20). Fonts are the house serif, not the crop's sans. A third render moved 'Weight (kg)' clear of the 64.5 tick label so the label check passes. The score is held down by font differences in the tick and axis text.
+    redraw_class: statistics
+    redraw_notes: Axis title 'Weight (kg)' moved down from y=-2.8 to y=-3.6 so it no longer overlaps the 64.5 tick label (checker: labels not overlapped by other labels). Geometry unchanged.
   figure 5902_q22_2.png
     page: 12
     bbox: [48, 661, 520, 727]
@@ -2978,8 +2989,8 @@ document
     tikz_path: tikz/tex/5902_q31_1.tex
     caption: cylinder with hemisphere on top, 7 cm radius, 10 cm height
     redraw_status: ok
-    redraw_class: geometry
-    redraw_notes: Cylinder with hemispherical dome, top and bottom ellipses dashed (house aux) as in the crop, dimension bars 7 cm and 10 cm at the crop positions. Labels use the house font (upright cm), not the crop's bold italic. Remaining red is the crop's heavier blue dashes. Rules 1, 2, 3, 6, 19.
+    redraw_class: solid
+    redraw_notes: Bottom base ellipse split: front (lower) half now solid, back half stays dashed (checker: front part of the bottom base not dashed). Top ellipse and geometry unchanged.
   part -  id 12735
     ordinal: 1
     latex: |
@@ -4343,14 +4354,20 @@ document
       latex: |
         \exfigure{5902_q42_s1}
 
-        By the maximum flow minimum cut theorem, the smallest cut equals the maximum flow.
-        $$\text{Smallest cut} = 3 + 2 + 2 + 5 = 12$$
-        The cut goes through all the zero edges or the edges flowing the wrong way.
+        By the maximum-flow minimum-cut theorem, the capacity of the smallest cut equals the maximum flow.
+
+        The right-hand diagram shows the spare capacity left in each pipe after a flow of $12$: $5$ through the top pipe from $S$ (capacity $7$), $2$ through the middle pipe from $S$ (capacity $3$) and $5$ through the bottom pipe from $S$ (capacity $6$), so $5+2+5 = 12$. No path from $S$ to $t$ has spare capacity in every pipe, so the flow cannot be increased:
+        $$\text{Maximum flow} = 12$$
+        The cut drawn crosses three pipes that flow from the $S$ side to the $t$ side, and all three are full: the $3$ (from the centre up to the top right), the $4$ (from the bottom up to the middle right) and the $5$ (along the bottom).
+        $$\text{Capacity of the cut} = 3 + 4 + 5 = 12$$
+        The other two pipes it crosses (the $4$ along the top and the $2$ in the middle) flow back towards the $S$ side, so they are not counted.
+
+        No cut can be smaller than the maximum flow, and this cut equals it, so $12$ is the smallest cut possible.
       marks_breakdown: 1: maximum flow; 1: drawing the smallest cut
       source_document_id: 5902
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Maximum flow, or drawing the smallest cut, or equivalent merit"]]
-      meta_json: {}
+      meta_json: {"overwritten_from_source": "Checker 30 Nov (\"make it so that the answer is correct\"): the school working added the smallest cut as 3 + 2 + 2 + 5 = 12, which are not the pipes the cut crosses; it crosses the full pipes 3, 4 and 5 from the S side (the 4 along the top and the 2 in the middle flow back and are not counted), so 3 + 4 + 5 = 12. Maximum flow 12 unchanged; the working now shows it.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Maximum flow, or drawing the smallest cut, or equivalent merit"]], "latex": "\\exfigure{5902_q42_s1}\n\nBy the maximum-flow minimum-cut theorem, the capacity of the smallest cut equals the maximum flow.\n\nThe right-hand diagram shows the spare capacity left in each pipe after a flow of $12$: $5$ through the top pipe from $S$ (capacity $7$), $2$ through the middle pipe from $S$ (capacity $3$) and $5$ through the bottom pipe from $S$ (capacity $6$), so $5+2+5 = 12$. No path from $S$ to $t$ has spare capacity in every pipe, so the flow cannot be increased:\n$$\\text{Maximum flow} = 12$$\nThe cut drawn crosses three pipes that flow from the $S$ side to the $t$ side, and all three are full: the $3$ (from the centre up to the top right), the $4$ (from the bottom up to the middle right) and the $5$ (along the bottom).\n$$\\text{Capacity of the cut} = 3 + 4 + 5 = 12$$\nThe other two pipes it crosses (the $4$ along the top and the $2$ in the middle) flow back towards the $S$ side, so they are not counted.\n\nNo cut can be smaller than the maximum flow, and this cut equals it, so $12$ is the smallest cut possible."}}
     figure 5902_q42_2.png
       page: 26
       bbox: [168, 378, 364, 510]

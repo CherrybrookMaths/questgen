@@ -327,11 +327,11 @@ document
     is_correct: 0
     key_source: extracted
   option C
-    latex: $330\text{ cm}^2$
+    latex: $331\text{ cm}^2$
     is_correct: 1
     key_source: extracted
   option D
-    latex: $330.00\text{ cm}^2$
+    latex: $330.91\text{ cm}^2$
     is_correct: 0
     key_source: extracted
   solution 12300
@@ -340,12 +340,13 @@ document
       Using the area formula $A=\dfrac{1}{2}ab\sin C$ for each triangle:
       $$A_1=\dfrac{1}{2}(24)(18)\sin 107^\circ=206.56\ldots$$
       $$A_2=\dfrac{1}{2}(20)(15)\sin 124^\circ=124.3556\ldots$$
-      The total area is $330\text{ cm}^2$ to 3 significant figures, so the answer is option C.
+      $$\begin{aligned} A &= 206.56\ldots+124.36\ldots \\ &= 330.917\ldots \\ &\approx 331\text{ cm}^2 \text{ (3 significant figures)} \end{aligned}$$
+      This is option C.
     marks_breakdown: 1: correct answer
     source_document_id: 5916
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {}
+    meta_json: {"edited_from_original": "Claude 30 Nov (checker flag): the paper printed option C as $330\\text{ cm}^2$ and option D as $330.00\\text{ cm}^2$; the area is $330.917\\ldots$, which is $331\\text{ cm}^2$ to 3 significant figures, so C is now $331\\text{ cm}^2$ (the answer) and D is $330.91\\text{ cm}^2$ (checker 30 Nov: \"change option D to 330.91 and option C to 331\").", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "Using the area formula $A=\\dfrac{1}{2}ab\\sin C$ for each triangle:\n$$A_1=\\dfrac{1}{2}(24)(18)\\sin 107^\\circ=206.56\\ldots$$\n$$A_2=\\dfrac{1}{2}(20)(15)\\sin 124^\\circ=124.3556\\ldots$$\nThe total area is $330\\text{ cm}^2$ to 3 significant figures, so the answer is option C."}}
   figure 5916_q4_1.png
     page: 3
     bbox: [170, 427, 446, 597]
@@ -591,7 +592,7 @@ document
   page_end: 5
   needs_review: 0
   review_status: unreviewed
-  options_layout: table
+  options_layout: graph
   home_topic: sub:11|Networks, paths and trees|Network concepts
   home_source: computed
   option A
@@ -617,14 +618,16 @@ document
   solution 12303
     source: extracted
     latex: |
-      The edge $C$ to $A$ has weight $8$, which eliminates options A and C (as printed in the guidelines).
+      Read each arrow: $A \to B = 7$, $A \to C = 8$, $B \to D = 7$, $C \to A = 9$, $C \to D = 6$ and $D \to C = 5$.
 
-      The edge $C$ to $D$ has weight $6$, which matches option B.
+      Option A has $A \to C = 5$ and $C \to A = 8$; option C has $A \to D = 7$ and $B \to A = 7$, which are not in the network; option D has $C \to A = 6$ and $C \to D = 9$.
+
+      Only option B matches every arrow, so the answer is B.
     marks_breakdown: 1: correct answer
     source_document_id: 5916
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {}
+    meta_json: {"corrected": "Corrected from source: the working said the edge $C$ to $A$ has weight $8$; it is $9$ ($A$ to $C$ is $8$), so the eliminations are rewritten (answer B unchanged).", "overwritten_from_source": "Claude 30 Nov (checker flag): the working said the edge $C$ to $A$ has weight $8$; it is $9$ ($A$ to $C$ is $8$), so the eliminations are rewritten (answer B unchanged).", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "The edge $C$ to $A$ has weight $8$, which eliminates options A and C (as printed in the guidelines).\n\nThe edge $C$ to $D$ has weight $6$, which matches option B."}}
   figure 5916_q7_1.png
     page: 5
     bbox: [180, 78, 428, 230]
@@ -1974,16 +1977,16 @@ document
   solution 12320
     source: extracted
     latex: |
-      Skewness: the trial group is positively skewed, while the control group is negatively skewed. This indicates that the trial group had more participants with lower blood pressure.
+      Skewness: the trial group is positively skewed (its median is close to $Q_1$ and its upper whisker is long), while the control group is negatively skewed (its median is close to $Q_3$ and its lower whisker is long). This indicates that the trial group had more participants with lower blood pressure.
 
-      Spread: the range is $23$ and the IQR is $12$ for both groups, as seen on the graph.
+      Spread: both groups have the same range, $135-102=33$, and the same IQR, $116-104=12$ for the trial group and $131-119=12$ for the control group.
 
-      Central tendency: the median for the control group is about $129$, while the median for the trial group is $118$.
+      Central tendency: the median for the control group is $129$, while the median for the trial group is $108$, so the trial group generally had lower blood pressure.
     marks_breakdown: 1: identifies skewness; 1: identifies spread; 1: identifies central tendency
     source_document_id: 5916
     prompt_version: parse-v1
     criteria_json: [[3, "Correct answer"], [2, "Identifies two of skewness, spread and central tendency, or equivalent merit"], [1, "Identifies one of skewness, spread or central tendency"]]
-    meta_json: {}
+    meta_json: {"corrected": "Corrected from source: the range was given as $23$ (it is $135-102=33$ for both groups) and the trial group median as $118$ (it is $108$); the control median \"about $129$\" is $129$.", "overwritten_from_source": "Claude 30 Nov (checker flag): the range was given as $23$ (it is $135-102=33$ for both groups) and the trial group median as $118$ (it is $108$); the control median \"about $129$\" is $129$.", "source_original": {"criteria": [[3, "Correct answer"], [2, "Identifies two of skewness, spread and central tendency, or equivalent merit"], [1, "Identifies one of skewness, spread or central tendency"]], "latex": "Skewness: the trial group is positively skewed, while the control group is negatively skewed. This indicates that the trial group had more participants with lower blood pressure.\n\nSpread: the range is $23$ and the IQR is $12$ for both groups, as seen on the graph.\n\nCentral tendency: the median for the control group is about $129$, while the median for the trial group is $118$."}}
   figure 5916_q21_1.png
     page: 15
     bbox: [78, 132, 470, 295]
@@ -2886,8 +2889,8 @@ document
       tikz_path: tikz/tex/5916_q28_s1.tex
       caption: solution sketch: directed network with flows
       redraw_status: ok
-      redraw_class: other
-      redraw_notes: Directed network A→B→C, C→D, C→E, D→E. Each edge has a filled latex arrowhead at its middle and its weight (350, 300, 150, 150, 100) beside it, horizontal. Node dots and positions are taken from the sketch. The hand-wobbled curved edges are straightened, and the scan bars are dropped (rules 10, 17). Node letters are in maths italic (rule 19). The overlay is low because of the handwriting and wobbly strokes.
+      redraw_class: network
+      redraw_notes: Label 300 moved lower, from (342,50) to (352,92), closer to edge BC and still clear of it (checker: move the 300 label lower). Geometry unchanged.
     difficulty
       band: 2
       wm: UF
@@ -3117,7 +3120,7 @@ document
     caption: isosceles triangle ADC with interval DB, angles 60 and 20 degrees at D
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Triangle ADC with DB, kept to the crop's NOT TO SCALE geometry. The 60° and 20° arcs at D carry filled arrowheads at the outer arms, as in the crop; the arc radius is slightly larger so the labels clear the lines. There are equal-length ticks at the midpoints of AD and DC, with 30 cm labels. In round 2 the 20° label was moved off DB after label_overlap flagged it. Rules 1, 4, 11, 14.
+    redraw_notes: 20 degree label moved lower into the wedge between DB and DC, from (457,190) to (480,222), clear of both lines (checker: move the 20 degree marker lower). Arc and geometry unchanged.
   figure 5916_q30_s1.png
     page: 46
     bbox: [78, 50, 412, 172]
@@ -3702,7 +3705,7 @@ document
   data_table 5916_q35_t1
     header_rows: 0
     label_col: 1
-    rows_json: [["z", "0.6", "0.7", "0.8", "0.9", "1.0", "1.1", "1.2", "1.3"], ["\\text{Probability}", "0.7275", "0.7580", "0.7881", "0.8159", "0.8413", "0.8643", "0.8849", "0.9032"]]
+    rows_json: [["z", "0.6", "0.7", "0.8", "0.9", "1.0", "1.1", "1.2", "1.3"], ["\\text{Probability}", "0.7257", "0.7580", "0.7881", "0.8159", "0.8413", "0.8643", "0.8849", "0.9032"]]
     spans_json: []
   figure 5916_q35_1.png
     page: 30
@@ -3809,12 +3812,12 @@ document
       latex: |
         The $z$-score of 54 is
         $$z_{54}=\dfrac{54-62}{10}=-0.8$$
-        The score 54 is as far below the mean as 70 is above it, and the distribution is symmetric about the mean. So there is also a $28.81\%$ probability for scores between 54 and 62, which doubles the probability.
+        The score 54 is as far below the mean as 70 is above it, and the distribution is symmetric about the mean. So $28.81\%$ of scores also lie between 54 and 62, and the percentage between 54 and 70 is $2 \times 28.81\% = 57.62\%$, twice the answer to (a).
       marks_breakdown: 1: correct explanation
       source_document_id: 5916
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {}
+      meta_json: {"source_original": {"criteria": [[1, "Correct answer"]], "latex": "The $z$-score of 54 is\n$$z_{54}=\\dfrac{54-62}{10}=-0.8$$\nThe score 54 is as far below the mean as 70 is above it, and the distribution is symmetric about the mean. So there is also a $28.81\\%$ probability for scores between 54 and 62, which doubles the probability."}}
     difficulty
       band: 3
       wm: PR
@@ -3848,14 +3851,14 @@ document
     solution 12346
       source: extracted
       latex: |
-        The top $30\%$ means the area below the score is $70\%$. From the table, $P(z<0.6)=0.7257$ is closest to $0.7$, so use $z=0.6$.
+        The top $30\%$ means the area below the score is $70\%$. From the table, $P(z<0.6)=0.7257$ is the value closest to $0.7$, so use $z \approx 0.6$.
         $$\begin{aligned} 0.6 &= \dfrac{x-62}{10} \\ 6 &= x-62 \\ x &= 68 \end{aligned}$$
         Scores of about 68 or higher will be in the top $30\%$ of candidates.
       marks_breakdown: 1: identifies z-score; 1: substitutes and solves to find score
       source_document_id: 5916
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Identifies the $z$-score, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric rewritten top-down. Reworded the z-selection line; the source jumped to z=0.6.", "source_flag": "The source working quotes the table value as $0.7275$ (giving $1-0.7275=0.2725$). I replaced it with $0.7257$ from memory of the standard normal table, but the table is not shown here, so please check it against the table."}
+      meta_json: {"edited_from_original": "Claude 30 Nov (checker flag): the paper's table printed $0.7275$ for $z=0.6$; the standard normal value is $0.7257$, so the table now shows $0.7257$ (answer $68$ unchanged).", "format_note": "Rubric rewritten top-down. Reworded the z-selection line; the source jumped to z=0.6.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Identifies the $z$-score, or equivalent merit"]], "latex": "The top $30\\%$ means the area below the score is $70\\%$. From the table, $P(z<0.6)=0.7257$ is closest to $0.7$, so use $z=0.6$.\n$$\\begin{aligned} 0.6 &= \\dfrac{x-62}{10} \\\\ 6 &= x-62 \\\\ x &= 68 \\end{aligned}$$\nScores of about 68 or higher will be in the top $30\\%$ of candidates."}}
     difficulty
       band: 4
       wm: UF
