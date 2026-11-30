@@ -18,7 +18,7 @@ def setv(table, col, rid, old_start, new):
     # whole-value replace: the current value must be the new one already, or start with the expected old text
     v = db.execute(f'select {col} from {table} where id=?', (rid,)).fetchone()[0] or ''
     if v == new: return
-    assert v.startswith(old_start), (table, col, rid, v[:60])
+    assert v.startswith(old_start if isinstance(old_start, tuple) else (old_start,)), (table, col, rid, v[:60])
     db.execute(f'update {table} set {col}=? where id=?', (new, rid))
 
 # 1. 2024 Abbotsleigh AT4 Std Q24 (8647): "do what you said to add": the verifier said the exact value is 25/160 = 15.6% (about 16%)
@@ -133,11 +133,11 @@ setv('solutions', 'latex', 13559, 'The minimum cut is equal to the maximum flow,
   "The minimum cut passes through $AB$, $CE$ and $AD$:\n"
   "$$\\begin{aligned} \\text{Capacity} &= 20 + 20 + 10 \\\\ &= 50 \\end{aligned}$$\n"
   "The maximum flow of a network equals the capacity of its minimum cut, so the maximum flow is $50$.")
-setv('solutions', 'latex', 13560, 'Extend corridor $AD$.',
+setv('solutions', 'latex', 13560, ('Extend corridor $AD$.', 'Either of two corridors works.'),
   "Either of two corridors works. Each is in the minimum cut, and increasing it by $10$ raises the maximum flow from $50$ to $60$:\n\n"
   "\\begin{itemize}\n\\item Extend $AD$ from $10$ to $20$: then $A$ sends $20$, $20$, $20$ along $AB$, $AC$, $AD$, and $D$ sends $10$ along $DE$ and $10$ along $DG$.\n"
   "\\item Extend $CE$ from $20$ to $30$: then $A$ sends $20$, $30$, $10$ along $AB$, $AC$, $AD$, and $C$ sends $30$ along $CE$.\n\\end{itemize}\n\n"
-  "In both cases $E$ sends $20$ along $EH$ and $20$ along $EG$, $G$ sends $30$ along $GH$, and $F$ sends $10$ along $FH$, so $60$ reaches $T$. "
+  "In both cases $B$ sends $10$ along $BF$ and $10$ along $BE$, $E$ sends $20$ along $EH$ and $20$ along $EG$, $G$ sends $30$ along $GH$, and $F$ sends $10$ along $FH$, so $60$ reaches $T$. "
   "A larger increase does not help, because $SA$ and $HT$ carry at most $60$.\n\n"
   "$$\\therefore\\ \\text{extend } AD \\text{ or } CE \\text{, by } 10$$")
 setv('solutions', 'criteria_json', 13560, '[[2, "Correct edge and change in flow"]',
