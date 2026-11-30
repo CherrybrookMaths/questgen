@@ -14,10 +14,10 @@
 % axes and ticks
 \draw (\xo,{\yo-120*\uy}) -- (\xo,\yo) -- ({\xo+24*\ux},\yo);
 \foreach \i in {0,2,...,24}{\draw ({\xo+\i*\ux},\yo) -- ({\xo+\i*\ux},{\yo+10});
-  \node[anchor=north,font=\small,inner sep=1pt] at ({\xo+\i*\ux},{\yo+14}) {$\i$};}
+  \node[anchor=north,font=\small,inner sep=1pt] at ({\xo+\i*\ux},{\yo+32}) {$\i$};}
 \foreach \j in {0,15,...,120}{\draw (\xo,{\yo-\j*\uy}) -- ({\xo-10},{\yo-\j*\uy});
-  \node[anchor=east,font=\small,inner sep=1pt] at ({\xo-16},{\yo-\j*\uy}) {$\j$};}
-\node[font=\small] at ({\xo+12*\ux},713) {Average speed (km/h)};
+  \node[anchor=east,font=\small,inner sep=1pt] at ({\xo-22},{\yo-\j*\uy}) {$\j$};}
+\node[font=\small] at ({\xo+12*\ux},738) {Average speed (km/h)};
 \node[font=\small,rotate=90] at (35,{\yo-60*\uy}) {Time (minutes)};
 % t = 720/s, 6 <= s <= 24
 \draw[line width=0.9pt,smooth,samples=90,domain=6:24] plot ({\xo+\x*\ux},{\yo-720/\x*\uy});
