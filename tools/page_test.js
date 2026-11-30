@@ -3923,6 +3923,21 @@ async function trig1125(browser, base, seed) {
     assert(r.n === 0 && r.wait === 1 && r.tag === '', `a paper whose only item is a diagram sent to Claude: ${JSON.stringify(r)}`);
     return `doc ${r.doc}: nothing left for the checker, 1 waiting on Claude, no tag`;
   });
+  // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade"
+  await check('review: a call the checker flagged waits on Claude: no "Still to do", paper not cleared; once fixed it is his again', page, async () => {
+    const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && inFilter(q, 'decide') && !callOpen(q)); if (!q) return {none: true};
+      const k = 'q' + q.id, was = reviews[k];
+      reviews[k] = {...(was || {}), status: 'flagged', note: 'wrong key', fixed: null};
+      const a = {todo: isTodo(q, 'decide'), wait: paperWork(q.doc).wait};
+      reviews[k] = {...reviews[k], fixed: {note: 'Claude: fixed'}};
+      const b = {todo: isTodo(q, 'decide')};
+      if (was === undefined) delete reviews[k]; else reviews[k] = was;
+      return {a, b, id: q.id} });
+    assert(!r.none, 'no decide question without an open call in the fixture');
+    assert(!r.a.todo && r.a.wait > 0, `a flagged call still counted as the checker's (QID ${r.id}): ${JSON.stringify(r)}`);
+    assert(r.b.todo, `a call Claude fixed must come back to the checker (QID ${r.id}): ${JSON.stringify(r)}`);
+    return `QID ${r.id}: flagged = waiting on Claude; fixed = his again`;
+  });
   // owner 30 Nov (QID 7356): "this question is not approving": a redraw request answered by removing the diagram must not stay "back"
   await check('review: a fix that removed the diagram leaves nothing "back", and an approved question is not held open by it', page, async () => {
     const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length), k = 'q' + q.id; if (!q) return {none: true};

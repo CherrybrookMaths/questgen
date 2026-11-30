@@ -1722,3 +1722,5 @@ clarifying, "I want the back page to be empty". Supersedes the 19 Nov rule (exam
   Fit the page … odd pages`, the stacked checks (blank pages aside, the guide starts on an odd page).
 
 **A fix that removes a diagram (30 Nov).** Owner, on QID 7356 (2021 Norwest AT4 Q20, the barrel drawing removed at the checker's request): "this question is not approving". The removed figure's fig_done entry kept the question in "Fixed and back for you" with no diagram left to approve. Only figures the question still shows wait for a decision (08_review.js doneOpen); the removal itself is approved with the question.
+
+**A flagged call waits on Claude (30 Nov).** Owner: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade". The 30 Nov "Still to do" rule covered diagram change requests only; a Your-calls question the checker flagged still counted as an open decision. A flag with no fix yet (08_review.js waitFlag) is now waiting on Claude: no "Still to do", and the paper is not cleared (paperWork wait); when Claude's fix comes back it is the checker's again.

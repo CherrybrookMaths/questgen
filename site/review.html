@@ -3293,6 +3293,7 @@ function approvedAt(q){const r=reviews['q'+q.id];if(r?.status==='approved')retur
 // flags waiting a drop down too so we can see": a question with a flag Claude has not fixed yet, or a diagram change request,
 // is waiting for Claude (waitQ) and is never "back", even when an older fix of it is still recorded.
 const waitR=r=>!!r&&((r.status==='flagged'&&!r.fixed)||Object.values(r.fig||{}).includes('changes'));
+const waitFlag=r=>!!r&&r.status==='flagged'&&!r.fixed;   // a flag the checker sent that Claude has not fixed yet
 function waitQ(q){return !q.dup_of&&waitR(reviews['q'+q.id])}
 function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.push(['Question',r.note||'(no note written)']);
   for(const [k,v] of Object.entries(r.fig||{}))if(v==='changes')rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',r.fig_notes?.[k]||'(no request written)']);
@@ -3301,7 +3302,9 @@ function backQ(q){if(q.dup_of)return false;const r=reviews['q'+q.id];if(!r||wait
   return (r.status==='flagged'&&!!r.fixed)||doneOpen(r,q).length>0}
 function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
 function isTodo(q,f){if(q.dup_of)return false;if(f==='tags')return !reviews['q'+q.id]?.home&&!partsDone(q);   // a hidden copy follows the copy that was reviewed
-  if(f==='decide')return reviews['q'+q.id]?.status!=='approved'||callOpen(q);if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
+  // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade": a call the checker
+  //   FLAGGED waits on Claude (it comes back as fixed), so it is not an open decision for him; once Claude's fix is back it is again
+  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)}if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
 function statusOK(q){const r=reviews['q'+(q.dup_of||q.id)];if(rstatus==='any')return true;if(rstatus==='todo')return isTodo(q,rfilter);return r?.status===rstatus}
 let pendingOpen=null;
 // owner 12 Nov: diagram confidence by type, from first-look flag rates (297 reviewed then). Riskiest first in the Diagrams queue.
@@ -3352,9 +3355,11 @@ function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k
   //   there is something ACTIVE for the checker (which is a he) to do." A diagram waiting on Claude is `wait`, not `left`: it keeps the paper
   //   from counting as cleared (17 Nov rule above; 32_papers_q.js) but no longer makes the "Still to do" tag, the row highlight or the step badge
   const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r,q)}).length;total.diagrams+=fx;
+  // owner 30 Nov (above, isTodo decide): flags waiting on Claude also keep the paper from counting as cleared, without making "Still to do"
+  const fw=qs.filter(q=>!q.dup_of&&waitFlag(reviews['q'+q.id])).length;
   const ready=ids.map(paperReady).filter(Boolean);left.sample+=ready.length;
   const n=STEPS.reduce((a,[k])=>a+left[k],0);
-  return {doc:main,ids,left,total,ready,n,wait:fx,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
+  return {doc:main,ids,left,total,ready,n,wait:fx+fw,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
 // owner 25 Nov: "change the NOT LOOKED AT flag to a 'things still left to do' flag instead. word it in a way which makes sense" (replaces the
 //   24 Nov "Not looked at" tag): a paper with review work left is highlighted, and its tag says what is left, step by step
 // owner 25 Nov: "I'm not approving anything now, its just the checker": the orange "waiting on your call" marker is gone and a call reads as a
@@ -7223,7 +7228,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'5b76e555ada5895d',stale:false,t:null,at:0,
+const FRESH={build:'8b384b6e31e01cad',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
