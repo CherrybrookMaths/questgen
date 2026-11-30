@@ -21,10 +21,11 @@ before; this tool only replaces the agents. Each paper is its own run (or a few 
   python3 tools/api_import.py difficulty-apply <batch>           those files -> part_difficulty (then tools/apply_difficulty_reviews.py)
   python3 tools/api_import.py cost     <batch>                  per step / per paper / per model table -> state/work/api_import/<b>/cost.json
 Options: --docs 1585,1597 (only these papers), --workers N (papers in parallel, default 4), --redo (run chunks that already
-have an output file again).
+have an output file again), --msg-batches (or QG_MSG_BATCHES=1: every turn goes through the Message Batches API at half price, a
+round per turn: run_rounds; IMPORT_PLAYBOOK "Message Batches mode"). QG_RUN_STOP_USD=60: stop the run at that total.
 
 Log: state/work/api_import/<batch>/calls.jsonl, one line per API call {t, step, doc, chunk, model, effort, turn, usage, usd,
-stop}. Transcripts (images and PDFs left out) in work/api_import/<batch>/<step>_<doc>_<k>.json (untracked).
+stop, batch (Message Batches call, half price), cache_1h_tokens (1-hour cache writes, 2 x input)}; rounds.jsonl, one line per batch round. Transcripts (images and PDFs left out) in work/api_import/<batch>/<step>_<doc>_<k>.json (untracked).
 Prices: tools/api_import.py PRICE (US$ per million tokens, Claude API list prices, 17 Nov).
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
@@ -56,10 +57,30 @@ def client():
     return anthropic.Anthropic(api_key=key, max_retries=6, timeout=1800)
 
 
-def usd(model, u):
+# owner 1 Dec: "ALso starting doing the batch mode import trial concurrently." (the Message Batches API: every token at half price, results
+# asynchronous, usually within the hour). Off unless --msg-batches or QG_MSG_BATCHES=1; normal runs are unchanged (IMPORT_PLAYBOOK
+# "Message Batches mode").
+MSG_BATCHES = os.environ.get('QG_MSG_BATCHES') == '1'
+BATCH_FACTOR = 0.5   # Message Batches: 50% of the list price on every token kind (input, cache writes, cache reads, output)
+
+
+def cc():
+    """A cache marker. In Message Batches mode the 1-hour TTL: a round can take longer than 5 minutes, and a 5-minute entry would be gone
+    before the next turn (or the next papers after the primer) read it. Every marker of a request must then be 1h (longer TTLs first)."""
+    return {'type': 'ephemeral', **({'ttl': '1h'} if MSG_BATCHES else {})}
+
+
+def cost_parts(model, u, batch=False, w1h=0):
+    """US$ by kind for one call: a 5-minute cache write is 1.25 x input, a 1-hour write 2 x input; a Message Batches call pays half."""
     pin, pout, pcr = PRICE.get(model, PRICE['claude-opus-5-5'])
-    return round((u['input_tokens'] * pin + u['cache_creation_input_tokens'] * pin * 1.25 + u['cache_read_input_tokens'] * pcr
-                  + u['output_tokens'] * pout) / 1e6, 5)
+    f = BATCH_FACTOR if batch else 1.0
+    cw = u['cache_creation_input_tokens']
+    return {'output': u['output_tokens'] * pout * f / 1e6, 'cache writes': ((cw - w1h) * 1.25 + w1h * 2.0) * pin * f / 1e6,
+            'cache reads': u['cache_read_input_tokens'] * pcr * f / 1e6, 'input': u['input_tokens'] * pin * f / 1e6}
+
+
+def usd(model, u, batch=False, w1h=0):
+    return round(sum(cost_parts(model, u, batch, w1h).values()), 5)
 
 
 def now():   # CLAUDE.md: times are Sydney time, read from the clock
@@ -67,23 +88,24 @@ def now():   # CLAUDE.md: times are Sydney time, read from the clock
     return datetime.datetime.now(ZoneInfo('Australia/Sydney')).isoformat(timespec='seconds')
 
 
-def log_call(batch, rec):
+def log_call(batch, rec, name='calls.jsonl'):
     d = S + f'work/api_import/{batch}/'; os.makedirs(d, exist_ok=True)
-    with LOCK, open(d + 'calls.jsonl', 'a') as f: f.write(json.dumps(rec) + '\n')
+    with LOCK, open(d + name, 'a') as f: f.write(json.dumps(rec) + '\n')
 
 
 # Spend guard (23 Nov). CLAUDE.md: "a batch stops itself before the month passes US$580" (owner: "budget is now 600 monthly",
 # tools/costs.py MONTHLY_LIMIT_USD), and an unattended run stops any one paper that passes US$12 (batches cost US$3-6 a paper).
 # Checked before every API turn, so a run stops within one turn of either line.
+# QG_RUN_STOP_USD (1 Dec, the batch mode trial t1: stop at US$60 for the run): a stop line for the whole run, when set.
 PAPER_STOP_USD = 12.0
-_SPENT = {'at': 0.0, 'month': 0.0, 'paper': {}}
+_SPENT = {'at': 0.0, 'month': 0.0, 'paper': {}, 'run': 0.0}
 
 
-def spend_guard(batch, doc):
+def spend_guard(batch, doc, fresh=False):
     import costs
     with LOCK:
-        if time.time() - _SPENT['at'] > 20:
-            month, paper, ym = 0.0, {}, now()[:7]
+        if fresh or time.time() - _SPENT['at'] > 20:
+            month, paper, total, ym = 0.0, {}, 0.0, now()[:7]
             run = re.sub(r'r$', '', batch)   # b<N>r (a re-verify) counts with batch N, as in costs.py
             for f in glob.glob(S + 'work/api_import/*/calls.jsonl'):
                 same = re.sub(r'r$', '', f.split('/')[-2]) == run
@@ -91,13 +113,25 @@ def spend_guard(batch, doc):
                     try: r = json.loads(line)
                     except ValueError: continue
                     if r.get('t', '')[:7] == ym: month += r.get('usd', 0)
-                    if same: paper[r.get('doc')] = paper.get(r.get('doc'), 0) + r.get('usd', 0)
-            _SPENT.update(at=time.time(), month=month, paper=paper)
-        month, mine = _SPENT['month'], _SPENT['paper'].get(doc, 0)
+                    if same: paper[r.get('doc')] = paper.get(r.get('doc'), 0) + r.get('usd', 0); total += r.get('usd', 0)
+            _SPENT.update(at=time.time(), month=month, paper=paper, run=total)
+        month, mine, total = _SPENT['month'], _SPENT['paper'].get(doc, 0), _SPENT['run']
     if month >= costs.MONTHLY_LIMIT_USD - 20:
         raise RuntimeError(f'BUDGET STOP: the month is at US${month:.2f}, the stop line is US${costs.MONTHLY_LIMIT_USD - 20}')
     if mine >= PAPER_STOP_USD:
         raise RuntimeError(f'PAPER STOP: paper {doc} has cost US${mine:.2f} in {batch}, over US${PAPER_STOP_USD}')
+    stop = float(os.environ.get('QG_RUN_STOP_USD') or 0)
+    if stop and total >= stop:
+        raise RuntimeError(f'RUN STOP: {batch} has cost US${total:.2f}, the stop line is US${stop:.2f}')
+
+
+class BillingStop(SystemExit):
+    """A credit or billing error: stop the whole step at once (no retry, no other paper goes on)."""
+
+
+def billing_error(text):
+    t = str(text).lower()
+    return 'credit balance' in t or 'billing' in t or 'insufficient' in t and 'credit' in t
 
 
 def strip_media(o):
@@ -115,69 +149,146 @@ def dump(x):
 
 class Run:
     """One agent run: a step on one chunk of one paper. Tools are (definition, handler) pairs; the run ends when the
-    submit tool's handler returns done=True, or after MAX_TURNS."""
+    submit tool's handler returns done=True, or after MAX_TURNS. go() runs it turn by turn on the streaming endpoint;
+    in Message Batches mode run_rounds() sends each turn (params()) in a round with the other runs and hands the reply to take()."""
     def __init__(self, batch, step, doc, chunk, system, user, tools, submit):
         self.batch, self.step, self.doc, self.chunk = batch, step, doc, chunk
         self.model, self.effort = MODEL[step], EFFORT[step]
         self.system, self.user, self.tools, self.submit = system, user, tools, submit
         self.primed = threading.Event()   # set after the first reply: the shared instructions are cached from then on
         self.done, self.result, self.cost, self.turns = False, None, 0.0, 0
+        self.msgs, self.nudges, self.stopped, self.fails = [{'role': 'user', 'content': user}], 0, False, 0
+        self.handlers = {t[0]['name']: t[1] for t in tools}
+
+    def more(self):
+        return not self.done and not self.stopped and self.turns < MAX_TURNS.get(self.step, 8)
+
+    def params(self):
+        """The next turn's request: the same for the stream and for a Message Batches request (which takes no betas or fallbacks)."""
+        return dict(model=self.model, max_tokens=64000, system=self.system, tools=[t[0] for t in self.tools], messages=self.msgs,
+                    thinking={'type': 'adaptive'}, output_config={'effort': self.effort},
+                    # owner 18 Nov: "Lets try one more batch with NO batching but with the caching fixed and lets compare
+                    #   costs". Batch 10 paid US$20.18 for cache writes and got US$1.95 of reads back. Single-turn steps
+                    #   no longer mark the whole request (it is never sent again); multi-turn steps keep it for their next turn
+                    **({'cache_control': cc()} if self.step in MULTI_TURN or self.turns > 1 else {}))
+
+    def call(self, api):
+        for attempt in range(5):
+            try:
+                with api.beta.messages.stream(**self.params(), betas=['server-side-fallback-2026-07-01'], fallbacks='default') as s:
+                    return s.get_final_message()
+            except Exception as e:   # the SDK already retried 429/5xx/connection errors 6 times; a few slower retries more
+                if billing_error(e): raise BillingStop(f'BILLING STOP ({self.step} {self.doc}/{self.chunk}): {e}')
+                if attempt == 4 or type(e).__name__ in ('BadRequestError', 'AuthenticationError', 'PermissionDeniedError', 'NotFoundError'): raise
+                time.sleep(30 * (attempt + 1))
+
+    def take(self, m, batch=False):
+        """Log one reply and act on it: run its tool calls, or nudge. Returns 'refused' (nothing appended) for a refusal in batch mode."""
+        u = {k: getattr(m.usage, k, 0) or 0 for k in ('input_tokens', 'output_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens')}
+        w1h = getattr(getattr(m.usage, 'cache_creation', None), 'ephemeral_1h_input_tokens', 0) or 0
+        c = usd(m.model, u, batch, w1h); self.cost += c
+        self.primed.set()
+        log_call(self.batch, {'t': now(), 'step': self.step, 'doc': self.doc, 'chunk': self.chunk, 'model': m.model, 'effort': self.effort,
+                              'turn': self.turns, **u, 'usd': c, 'stop': m.stop_reason,
+                              **({'batch': True} if batch else {}), **({'cache_1h_tokens': w1h} if w1h else {})})
+        if m.stop_reason == 'refusal':
+            if batch: return 'refused'   # a batch request cannot carry fallbacks: run_rounds() repeats this turn on the stream
+            raise RuntimeError(f'refused: {dump(m.stop_details)}')
+        self.msgs.append({'role': 'assistant', 'content': [dump(b) for b in m.content]})
+        uses = [b for b in m.content if b.type == 'tool_use']
+        if m.stop_reason == 'max_tokens' and uses:   # a cut-off tool call cannot be run: ask for a smaller one
+            self.msgs[-1]['content'] = [dump(b) for b in m.content if b.type != 'tool_use']
+            self.msgs.append({'role': 'user', 'content': 'Your last reply was cut off at the output limit before the tool call finished. '
+                                                         'Make the call again with less in it (e.g. submit in parts if the tool allows it).'})
+            return
+        if not uses:
+            self.nudges += 1
+            if self.nudges > 2: self.stopped = True; return
+            self.msgs.append({'role': 'user', 'content': f'Finish by calling {self.submit} with the complete output.'}); return
+        res = []
+        for b in uses:
+            h = self.handlers.get(b.name)
+            try: out, done = h(b.input) if h else (f'unknown tool {b.name}', False)
+            except Exception as e: out, done = f'tool error: {type(e).__name__}: {e}', False
+            if done: self.done = True
+            res.append({'type': 'tool_result', 'tool_use_id': b.id, 'content': out if isinstance(out, list) else str(out)})
+        self.msgs.append({'role': 'user', 'content': res})
 
     def go(self, api):
-        msgs = [{'role': 'user', 'content': self.user}]
-        defs = [t[0] for t in self.tools]; handlers = {t[0]['name']: t[1] for t in self.tools}
-        nudges = 0
-        for turn in range(MAX_TURNS.get(self.step, 8)):
-            self.turns = turn + 1
+        while self.more():
+            self.turns += 1
             spend_guard(self.batch, self.doc)
-            for attempt in range(5):
-                try:
-                    with api.beta.messages.stream(model=self.model, max_tokens=64000, system=self.system, tools=defs, messages=msgs,
-                                                  thinking={'type': 'adaptive'}, output_config={'effort': self.effort},
-                                                  # owner 18 Nov: "Lets try one more batch with NO batching but with the caching fixed and lets compare
-                                                  #   costs". Batch 10 paid US$20.18 for cache writes and got US$1.95 of reads back. Single-turn steps
-                                                  #   no longer mark the whole request (it is never sent again); multi-turn steps keep it for their next turn
-                                                  **({'cache_control': {'type': 'ephemeral'}} if self.step in MULTI_TURN or turn > 0 else {}),
-                                                  betas=['server-side-fallback-2026-07-01'], fallbacks='default') as s:
-                        m = s.get_final_message()
-                    break
-                except Exception as e:   # the SDK already retried 429/5xx/connection errors 6 times; a few slower retries more
-                    if attempt == 4 or type(e).__name__ in ('BadRequestError', 'AuthenticationError', 'PermissionDeniedError', 'NotFoundError'): raise
-                    time.sleep(30 * (attempt + 1))
-            u = {k: getattr(m.usage, k, 0) or 0 for k in ('input_tokens', 'output_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens')}
-            c = usd(m.model, u); self.cost += c
-            self.primed.set()
-            log_call(self.batch, {'t': now(), 'step': self.step, 'doc': self.doc, 'chunk': self.chunk, 'model': m.model, 'effort': self.effort,
-                                  'turn': turn + 1, **u, 'usd': c, 'stop': m.stop_reason})
-            msgs.append({'role': 'assistant', 'content': [dump(b) for b in m.content]})
-            if m.stop_reason == 'refusal': raise RuntimeError(f'refused: {dump(m.stop_details)}')
-            uses = [b for b in m.content if b.type == 'tool_use']
-            if m.stop_reason == 'max_tokens' and uses:   # a cut-off tool call cannot be run: ask for a smaller one
-                msgs[-1]['content'] = [dump(b) for b in m.content if b.type != 'tool_use']
-                msgs.append({'role': 'user', 'content': 'Your last reply was cut off at the output limit before the tool call finished. '
-                                                        'Make the call again with less in it (e.g. submit in parts if the tool allows it).'})
-                continue
-            if not uses:
-                nudges += 1
-                if nudges > 2: break
-                msgs.append({'role': 'user', 'content': f'Finish by calling {self.submit} with the complete output.'}); continue
-            res = []
-            for b in uses:
-                h = handlers.get(b.name)
-                try: out, done = h(b.input) if h else (f'unknown tool {b.name}', False)
-                except Exception as e: out, done = f'tool error: {type(e).__name__}: {e}', False
-                if done: self.done = True
-                res.append({'type': 'tool_result', 'tool_use_id': b.id, 'content': out if isinstance(out, list) else str(out)})
-            msgs.append({'role': 'user', 'content': res})
-            if self.done: break
+            self.take(self.call(api))
+        return self.save()
+
+    def save(self):
         d = P + f'work/api_import/{self.batch}/'; os.makedirs(d, exist_ok=True)
-        json.dump(strip_media(msgs), open(d + f'{self.step}_{self.doc}_{self.chunk}.json', 'w'), ensure_ascii=False, indent=1)
+        json.dump(strip_media(self.msgs), open(d + f'{self.step}_{self.doc}_{self.chunk}.json', 'w'), ensure_ascii=False, indent=1)
         return self
+
+
+def run_rounds(api, jobs):
+    """Message Batches mode (owner 1 Dec: "ALso starting doing the batch mode import trial concurrently."): each turn of every run is one
+    request of a round; a round is one Message Batch, polled until it ends; the replies go to Run.take() (tools run here, as on the
+    stream) and the runs that need another turn make the next round. Multi-turn steps (parse, diagrams, verify, retries) are a round per
+    turn. The first run goes alone in round 1 and the rest join in round 2, so they read the shared instructions from the cache (the
+    18 Nov caching fix; cc() makes the entries last an hour). Before every round: the spend guard for every run in it. A refusal is
+    repeated on the stream with fallbacks (a batch request cannot carry them) and that run finishes there. Each round's timing goes to
+    state/work/api_import/<batch>/rounds.jsonl (queue latency = submitted -> ended)."""
+    from anthropic.types.messages.batch_create_params import Request
+    live, waiting, rnd = jobs[:1], jobs[1:], 0
+    while live or waiting:
+        if rnd and waiting: live, waiting = live + waiting, []
+        rnd += 1
+        go = []
+        for j in live:
+            try: spend_guard(j.batch, j.doc, fresh=True); go.append(j)
+            except RuntimeError as e:
+                if e.args[0].startswith('RUN STOP') or e.args[0].startswith('BUDGET STOP'): raise SystemExit(str(e))
+                print(f'  {j.step} {j.doc}/{j.chunk}: FAILED {e}', flush=True); j.stopped = True; j.save()
+        live = go
+        if not live: continue
+        for j in live: j.turns += 1
+        ids = {f'{j.step}-{j.doc}-{j.chunk}-t{j.turns}': j for j in live}
+        t0 = time.time(); sub = now()
+        try: mb = api.messages.batches.create(requests=[Request(custom_id=k, params=j.params()) for k, j in ids.items()])
+        except Exception as e:
+            if billing_error(e): raise BillingStop(f'BILLING STOP (round {rnd}): {e}')
+            raise
+        print(f'  round {rnd}: {len(ids)} requests, batch {mb.id}', flush=True)
+        while mb.processing_status != 'ended':
+            time.sleep(15)
+            mb = api.messages.batches.retrieve(mb.id)
+        lat = time.time() - t0
+        res = {r.custom_id: r.result for r in api.messages.batches.results(mb.id)}
+        log_call(jobs[0].batch, {'t': now(), 'step': jobs[0].step, 'round': rnd, 'requests': len(ids), 'batch_id': mb.id, 'submitted': sub,
+                                 'latency_s': round(lat), 'counts': dump(mb.request_counts)}, 'rounds.jsonl')
+        nxt = []
+        for k, j in ids.items():
+            r = res.get(k)
+            if r is None or r.type != 'succeeded':
+                err = dump(getattr(r, 'error', None)) if r is not None else 'no result'
+                if billing_error(json.dumps(err)): raise BillingStop(f'BILLING STOP ({k}): {err}')
+                j.turns -= 1; j.fails += 1   # errored / expired / canceled: the same turn again in the next round
+                print(f'  {k}: {getattr(r, "type", "missing")} {json.dumps(err)[:200]}', flush=True)
+                if j.fails > 3: print(f'  {j.step} {j.doc}/{j.chunk}: FAILED after {j.fails} batch errors', flush=True); j.save()
+                else: nxt.append(j)
+                continue
+            if j.take(r.message, batch=True) == 'refused':
+                print(f'  {k}: refused in the batch; this run goes on on the stream with fallbacks', flush=True)
+                try: j.take(j.call(api)); j.go(api); print(f'  {j.step} {j.doc}/{j.chunk}: {"done" if j.done else "NOT DONE"} in {j.turns} turns (stream), US${j.cost:.2f}', flush=True)
+                except BillingStop: raise
+                except Exception as e: print(f'  {j.step} {j.doc}/{j.chunk}: FAILED {type(e).__name__}: {e}', flush=True); j.save()
+                continue
+            if j.more(): nxt.append(j)
+            else: j.save(); print(f'  {j.step} {j.doc}/{j.chunk}: {"done" if j.done else "NOT DONE"} in {j.turns} turns, US${j.cost:.2f}', flush=True)
+        live = nxt
+    return jobs
 
 
 def text_block(s, cache=False):
     b = {'type': 'text', 'text': s}
-    if cache: b['cache_control'] = {'type': 'ephemeral'}
+    if cache: b['cache_control'] = cc()
     return b
 
 
@@ -425,7 +536,7 @@ def run_parse(api, batch, docs):
         desc = '\n'.join(f'- file {f["id"]}: {f["task_type"]}, {f["parse_path"]}, {f["page_count"]} pages, "{os.path.basename(f["source_path"])}"' for f in files)
         system = [text_block(spec('PARSE_SPEC.md') + API_NOTE, cache=True)]
         user = [pdf_block(f['id'], f'file {f["id"]}: {os.path.basename(f["source_path"])}') for f in files]
-        user[-1]['cache_control'] = {'type': 'ephemeral'}
+        user[-1]['cache_control'] = cc()
         user.append(text_block(PARSE_TASK.format(doc=doc, label=r['display_label'] or '', task_type=r['task_type'], parse_path=r['parse_path'], year=r['year'],
                                                  school=r['school_formal'], task=r['task_code'], files=desc)
                               # owner 23 Nov (Standard pilot): PARSE_SPEC is written for Advanced; its old_syllabus / standard_topic rules
@@ -884,7 +995,7 @@ def run_verify(api, batch, docs):
                 f'The paper is attached as a PDF (pages are 0-based in the input: page 0 is the first page; this chunk uses pages {pages}). '
                 'Check every question below by the spec and submit {"group": "%s_%s_%d", "results": [...]} with submit_verify, one result per question_id. '
                 'Use the python tool for the answer checks.\n\n' % (batch, doc, k) + json.dumps(ch, ensure_ascii=False))]
-            content[0]['cache_control'] = {'type': 'ephemeral'}
+            content[0]['cache_control'] = cc()
             for it in ch:
                 # Batch 10 (18 Nov): the verifier was shown the school's crop of a solution sketch, so it reported 4 sketches as wrong that the
                 #   diagram step had already redrawn correctly. The bank shows the redraw: check that one when it exists
@@ -1034,13 +1145,22 @@ def cost(batch):
         print(f'{lab.get(k, str(k))[:43]:44s}' + ''.join(f'{grid[k].get(s, 0):9.2f}' for s in order) + f'{papers[k]["usd"]:9.2f}')
     print(f'{"all papers":44s}' + ''.join(f'{steps.get(s, {}).get("usd", 0):9.2f}' for s in order) + f'{total:9.2f}')
     print(f'US$ per paper: {rep["usd_per_paper"]} over {len(papers)} papers, {len(rows)} calls')
-    # what the money went on (caching fix, 18 Nov): output, cache writes (1.25x input), cache reads (0.1x), plain input
+    # what the money went on (caching fix, 18 Nov): output, cache writes (1.25x input; 2x for the 1-hour entries of Message Batches mode),
+    # cache reads, plain input; batch calls at half price (cost_parts)
     kind = {'output': 0.0, 'cache writes': 0.0, 'cache reads': 0.0, 'input': 0.0}
     for r in rows:
-        pin, pout, pcr = PRICE.get(r['model'], PRICE['claude-opus-5-5'])
-        kind['output'] += r['output_tokens'] * pout / 1e6; kind['cache writes'] += r['cache_creation_input_tokens'] * pin * 1.25 / 1e6
-        kind['cache reads'] += r['cache_read_input_tokens'] * pcr / 1e6; kind['input'] += r['input_tokens'] * pin / 1e6
+        for k, v in cost_parts(r['model'], r, r.get('batch', False), r.get('cache_1h_tokens', 0)).items(): kind[k] += v
     rep['by_kind'] = {k: round(v, 2) for k, v in kind.items()}
+    mb = [r for r in rows if r.get('batch')]
+    rep['msg_batches'] = {'calls': len(mb), 'usd': round(sum(r['usd'] for r in mb), 2), 'by_step': {s: round(sum(r['usd'] for r in v), 2) for s, v in by_doc(mb, lambda r: r['step']).items()}}
+    cr = sum(r['cache_read_input_tokens'] for r in rows); allin = cr + sum(r['cache_creation_input_tokens'] + r['input_tokens'] for r in rows)
+    rep['cache_hit'] = round(cr / allin, 3) if allin else None   # share of input tokens read from the cache
+    rf = S + f'work/api_import/{batch}/rounds.jsonl'   # Message Batches rounds: queue latency per step
+    if os.path.exists(rf):
+        rr = [json.loads(l) for l in open(rf)]
+        rep['rounds'] = {s: {'rounds': len(v), 'latency_s': sum(x['latency_s'] for x in v), 'max_s': max(x['latency_s'] for x in v)} for s, v in by_doc(rr, lambda x: x['step']).items()}
+    if mb: print(f'Message Batches: {len(mb)} of {len(rows)} calls, US${rep["msg_batches"]["usd"]} of US${total}; rounds {rep.get("rounds")}')
+    print(f'cache hit (input tokens read from the cache): {rep["cache_hit"]}')
     json.dump(rep, open(S + f'work/api_import/{batch}/cost.json', 'w'), indent=1)
     print('by kind: ' + ', '.join(f'{k} US${v:.2f}' for k, v in kind.items()))
     import subprocess; subprocess.run([sys.executable, P + 'tools/costs.py'])   # 21 Nov: Processes › Papers › Costs follows every batch
@@ -1049,12 +1169,14 @@ def cost(batch):
 
 # ---------------------------------------------------------------- main
 def main():
-    global args
+    global args, MSG_BATCHES
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument('step'); ap.add_argument('batch'); ap.add_argument('ids', nargs='*', type=int)
     ap.add_argument('--docs', default=''); ap.add_argument('--workers', type=int, default=4); ap.add_argument('--redo', action='store_true')
+    ap.add_argument('--msg-batches', action='store_true', help='send the turns through the Message Batches API (also QG_MSG_BATCHES=1)')
     args = ap.parse_args()
+    MSG_BATCHES = MSG_BATCHES or args.msg_batches   # before the jobs are built: cc() marks their cached blocks
     if args.step == 'cost': cost(args.batch); return
     if args.step == 'difficulty-apply': difficulty_apply(args.batch); return
     docs = [int(x) for x in args.docs.split(',') if x] or args.ids
@@ -1064,7 +1186,7 @@ def main():
     elif args.step == 'split': jobs, split_files = run_split(api, args.batch, docs)
     else: jobs = {'tag': run_tag, 'solfmt': run_solfmt, 'gen': run_gen, 'diagrams': run_diagrams, 'verify': run_verify,
                  'difficulty': run_difficulty}[args.step](api, args.batch, docs)
-    print(f'{args.step}: {len(jobs)} runs ({MODEL[args.step]}, effort {EFFORT[args.step]})', flush=True)
+    print(f'{args.step}: {len(jobs)} runs ({MODEL[args.step]}, effort {EFFORT[args.step]})' + (', Message Batches' if MSG_BATCHES else ''), flush=True)
 
     def one(j):
         t = time.time()
@@ -1072,14 +1194,16 @@ def main():
         except Exception as e: print(f'  {j.step} {j.doc}/{j.chunk}: FAILED {type(e).__name__}: {e}', flush=True); traceback.print_exc()
         j.primed.set()   # a failed first run must not hold the others back
         return j
-    # caching fix (18 Nov): all runs of a step used to start together, so each wrote the same shared instructions to the cache and none
-    # read them. The first run goes alone until its first reply is back; the rest then read the instructions from the cache (0.1x price)
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = []
-        if jobs:
-            futs.append(ex.submit(one, jobs[0])); jobs[0].primed.wait(timeout=900)
-        futs += [ex.submit(one, j) for j in jobs[1:]]
-        done = [f.result() for f in futs]
+    if MSG_BATCHES: done = run_rounds(api, jobs)
+    else:
+        # caching fix (18 Nov): all runs of a step used to start together, so each wrote the same shared instructions to the cache and none
+        # read them. The first run goes alone until its first reply is back; the rest then read the instructions from the cache (0.1x price)
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = []
+            if jobs:
+                futs.append(ex.submit(one, jobs[0])); jobs[0].primed.wait(timeout=900)
+            futs += [ex.submit(one, j) for j in jobs[1:]]
+            done = [f.result() for f in futs]
     if split_files is not None: merge_split(args.batch, split_files)
     print(f'{args.step}: {sum(j.done for j in done)} of {len(done)} runs done, US${sum(j.cost for j in done):.2f}')
     if not all(j.done for j in done): sys.exit(1)

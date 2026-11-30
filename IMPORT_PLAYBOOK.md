@@ -148,10 +148,45 @@ paid more for cache writes than for output (B9 US$15.63 writes / US$1.39 reads /
 every run of a step started at once, so each wrote the same shared instructions and none read them, and single-turn steps marked the
 whole one-off request for caching. api_import.py now runs one paper first until its first reply is back (the rest then read the
 instructions at 0.1x) and marks the whole request only in multi-turn steps (parse, diagrams, verify). `cost` prints the split by kind.
-Batch 11 is the comparison run (no Message Batches).
+Batch 11 is the comparison run (no Message Batches); Message Batches mode: see below ("Message Batches mode", 1 Dec).
 Retired questions (18 Nov). The checker flagged 2022 Baulkham Hills AT4 Q22 (QID 2803, tan^2 x integrated across its asymptote) "delete this
 question"; owner "run flags please". A question is never deleted from the database: state/work/retired.json {key: {question_id, at, by, why}}
 takes it out of the bank (build_bank.py), so out of the Bank and new exams; deleting the entry brings it back.
+
+### Message Batches mode (1 Dec, trial t1; owner: "ALso starting doing the batch mode import trial concurrently.")
+Context: on 30 Nov the owner was told the API's batch mode (Message Batches API: every token at 50% of the list price, results
+asynchronous, usually within an hour, at most 24 h) could roughly halve a Standard batch (s16-s19: US$53.70-58.13 for 9 papers; diagrams
+44-49%, verify 20-23%, parse 15-17%; by kind about half output and 40% cache writes), and that multi-turn steps and single-paper retries
+may not fit it. His 1 Dec message is the go for ONE trial batch (run t1); imports otherwise stay paused.
+- **Switch**: `api_import.py <step> <batch> --msg-batches`, or `QG_MSG_BATCHES=1`, or `run_batch.py ... --msg-batches` (sets it for every
+  model step). Default OFF: without it nothing changes (same streaming calls, 5-minute cache, fallbacks).
+- **Design: a round per turn, for every step.** Every step is a loop of turns (single-turn steps too: a failed submit check is a second
+  turn; gen and verify use the python tool), so one engine serves all: `run_rounds()` sends the next turn of every live run (paper or
+  chunk) as one Message Batch, polls it every 15 s, hands each reply to the same `Run.take()` the stream uses (tool calls run locally:
+  page renders, crops, TikZ compiles, LaTeX checks), and the runs that need another turn make the next round. No step is kept
+  synchronous; the price is wall time: one round's queue latency per turn (smoke test 1 Dec: 61 s a round, measured with the 15 s
+  poll). s18/s19 turns per run, max (mean): parse 10 (7), diagrams 14 (4-5), verify 4 (2), gen 3, the rest 1-2; so a step takes about
+  as many rounds as its longest run has turns, plus the primer round.
+- **Caching**: as the 18 Nov fix, the first run goes alone in round 1 and the others join in round 2, so they read the shared
+  instructions from the cache. A round can outlast the 5-minute cache, so in this mode every marker is the 1-hour TTL (`cc()`: a 1-hour
+  write costs 2x input instead of 1.25x, at half price 1.0x; reads refresh it). Smoke test: the primer wrote 6,657 tokens to the
+  1-hour cache, and the run in the next round (61 s later) read all 6,657.
+- **What cannot go in a batch**: `fallbacks` (the server-side refusal fallback) and streaming. A refusal in a batch is logged (it was
+  billed) and that run repeats the turn on the stream with fallbacks, then finishes there (its later turns at full price). A request
+  that errors, expires or is cancelled goes again in the next round (up to 3 times).
+- **Money**: every call is logged in calls.jsonl exactly as before plus `"batch": true` (priced at 50%) and `cache_1h_tokens` (1-hour
+  writes at 2x); `usd` already holds the discounted price, so costs.py totals stay right. `cost <batch>` adds `msg_batches` (US$ and
+  calls in batch mode, by step), `cache_hit` (share of input tokens read from the cache) and `rounds` (per step: rounds, summed and
+  longest queue latency, from rounds.jsonl). Before every round the spend guard runs for every run in it (monthly cap, US$12 a paper,
+  and `QG_RUN_STOP_USD` for the whole run: US$60 for t1); a credit or billing error, at submit or in a result, stops the step at once.
+- **Trial t1 (1 Dec), not run yet**: the next unimported current-syllabus Standard batch, lane `standard|12` Batch 27 at the time:
+  docs 5856, 6044, 5870, 5933, 5958, 5984, 6029, 5844, 5855 (2021 Ascham, Sydney Grammar, Barker, Kambala, Merewether, Newington,
+  Shore AT4; 2020 Abbotsleigh, Ascham AT4). None of the nine PDFs was in src/ and the trial session had no Drive access, so nothing
+  was imported (smoke test only: run t1smoke, US$0.014). To run it (worktree /home/user/qg-trial, its own database): put the 9 PDFs
+  in src/ (Drive ids in documents.drive_file_id, all under 10 MB), then `export QG_DB=/home/user/questions_trial.db QG_RUN_STOP_USD=60`
+  and `TZ=Australia/Sydney python3 tools/run_batch.py t1 <the 9 doc ids> --msg-batches`, then the steps after verify as s16-s19.
+  Compare `state/work/api_import/t1/cost.json` (by_step, msg_batches, cache_hit, rounds) and work/t1/logs/times.txt with s16-s19.
+  Run name t1 is not b<N>/s<N>, so costs.py lists it under "other API spend".
 
 ## Imports never hold up flag fixes: the import hold (18 Nov)
 Owner 18 Nov: "We have to find a way for imports to be independent of flag checking, it shouldn't stall flagging and checking".
