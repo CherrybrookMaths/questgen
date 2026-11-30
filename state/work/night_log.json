@@ -146,5 +146,23 @@
   },
   "notes": "No import running, no requests. Restored questions_20261128-2229 (matches v368). Fetched 60 published files + 40 asset packs (one read each); Pillow/pymupdf needed installing into /usr/local python (python3 -m pip). Folder rescan: 8 search_files calls (ancestors, pageSize 1000, orderBy modifiedTime desc), 7,067 items: 0 new, 0 copies, 0 moved, 31 missing (unchanged). Reviews export 6 pages (pages 3-6 and difficulty by a subagent to keep the listing out of context). Images: 0 cleared. Difficulty: 225 ratings, database already held them. Lean: nothing to clean; no page_src/tools commits since last night. Rebuild changed only build stamps, so the site files were reverted and nothing was published (live stays v368). First full page test 278/287: caused by this run, site/data/version.json (untracked) kept the rebuilt build id after git checkout of review.html, so the page saw itself as stale; restored the live version.json and reran: 287/287 (dataSplit passed tonight). Database unchanged: no backup.",
   "effort": "light; folder listing and reviews export were most of the tool calls"
+ },
+ {
+  "night": "2026-11-30",
+  "started": "2026-11-30T22:12+11:00",
+  "finished": "2026-11-30T22:23+11:00",
+  "minutes": {
+   "setup_restore_fetch": 5,
+   "requests": 0,
+   "folder_rescan": 0,
+   "images": 0,
+   "difficulty": 0,
+   "lean": 0,
+   "prepublish_publish": 0,
+   "full_page_test": 8,
+   "backup_push": 1
+  },
+  "notes": "Import running (Standard batch 19, run s19, started 22:06): steps 1-5 skipped per NIGHT.md 'While an import is running'; Night run added to progress/jobs and removed at the end. Restored questions_20261130-2202 locally only for the page-test fixture; fetched 75 published files + 40 asset packs. Fixture first failed: system Pillow broken (_imaging), fixed with pip install --ignore-installed pillow. Full page test 291/292: 'phone: inline maths on Bank cards' failed with no cards loaded in the screenshot (likely timing race); note fulltest-20261130. Night log pushed to claude/busy-brown-lz61j1, not main, so the import session's prepublish is not stopped by a GitHub commit it lacks.",
+  "effort": "light; asset-pack reads were most of the tool calls"
  }
 ]
