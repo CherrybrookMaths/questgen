@@ -48,6 +48,9 @@ In short: flaws first, [Certain]/[Likely]/[Guessing], no filler praise.
 - **4 Standard batches 30 Nov** (owner: "Let's run 4 batches of standard, Go."; about A$200 left in the account, so ~US$130 is the
   real limit; session stop at US$120). Supervised, through the API, from the 28 Nov scan's new Standard papers. After these 4 the pause
   stands again until he says otherwise.
+- **4 more Standard batches 30 Nov (afternoon)** (owner: "Can u also begin the import of a few more batches of standard, lets go with 4 more, I've
+  added more credits."): lane Batches 23-26 as s16-s19, supervised, through the API, each published as it finishes; the run stops at the
+  first billing error (the API reports no balance). After these 4 the pause stands again until he says otherwise.
 - **src/ holds the exam PDFs**: never move, publish or delete them (untracked; absent in a fresh clone).
 - **Page code only in page_src/**, then `python3 tools/build_page.py`. Never edit site/review.html.
 - **CODE_HEALTH.md every round**: follow its rules, list exceptions in the report, reviewers check the diff against it.
