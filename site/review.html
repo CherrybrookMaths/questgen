@@ -238,7 +238,7 @@ table.dt th.dg .dgl{position:absolute;inset:0;width:100%;height:100%;pointer-eve
 table.dt th.dg .dgl line{stroke:var(--muted);stroke-width:1.2;vector-effect:non-scaling-stroke}
 table.dt tbody td.shd{background:color-mix(in srgb,var(--muted) 30%,transparent)}   /* checker 23 Nov: shaded box (\shade cell) */
 table.dt td.slc{position:relative}table.dt td.slc .dgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}table.dt td.slc .dgl line{stroke:var(--muted);stroke-width:1.2;vector-effect:non-scaling-stroke}   /* checker 30 Nov: slashed empty box (\slash cell) */
-table.dt tbody td.lft{text-align:left;padding-left:.5em}   /* checker 25 Nov: "move hte dollar signs to the left rather than in the center" (\lcell cell) */
+table.dt tbody td.lft,table.dt thead th.lft{text-align:left;padding-left:.5em}   /* checker 25 Nov: "move hte dollar signs to the left rather than in the center" (\lcell cell); checker 30 Nov: "the heading in the table is not rendering \lcell" (heading cells too) */
 table.dt th.dg .dgtr,table.dt th.dg .dgbl{line-height:1.12}   /* owner 12 Nov: "Period and rate box too tall and wide" */
 /* checker 24 Nov (2026 HSC Std Q27): "Fix the labels as they are touching the slanted line": the two labels sit in opposite
    corners of a 2x2 grid with equal columns, so the corner-to-corner line passes through the empty gap between them */
@@ -2589,6 +2589,9 @@ function dtHTML(id,opts={}){
       // checker 25 Nov (2023 William Clarke AT3 Q9): "move hte dollar signs to the left rather than in the center": a body cell that
       // starts with \lcell is left-aligned, as the paper prints it (only cells marked so; every other table keeps centred cells)
       if(!head&&c>=lc&&/^\\lcell(?![a-zA-Z])/.test(String(r[c]??'').trim())){ out+=`<td class="lft"${at}>${cell(String(r[c]).trim().replace(/^\\lcell\s*/,''))}</td>`; continue }
+      // checker 30 Nov (2026 Blacktown Boys AT4 Q30): "the heading in the table is not rendering \lcell": a heading cell may start with \lcell
+      // too (the title row "Principal and Interest per $1000 borrowed" is left-aligned on the paper)
+      if(head&&/^\\lcell(?![a-zA-Z])/.test(String(r[c]??'').trim())){ out+=`<th scope="col" class="lft"${at}>${cell(String(r[c]).trim().replace(/^\\lcell\s*/,''))}</th>`; continue }
       // checker 23 Nov (2024 HSC Std Q12): "There is a bump in the top left corner": the split is a drawn line (it was a gradient, which stepped at its ends)
       const dg=diagSplit(r[c]); const v=dg?`<svg class="dgl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/></svg><span class="dgw" style="min-height:${(1.15*(String(dg[0]).split('\\\\').length+String(dg[1]).split('\\\\').length)+0.6).toFixed(2)}em"><span class="dgtr">${cell(dg[1])}</span><span class="dgbl">${cell(dg[0])}</span></span>`:cell(r[c]);
       if(dg){ out+=`<th scope="col" class="dg"${at}>${v}</th>`; continue }   // owner: "table needs to look identical with that split down the cell"
@@ -7265,7 +7268,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'f39629f6f0aa45f1',stale:false,t:null,at:0,
+const FRESH={build:'590485d9fe803e6d',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
