@@ -1,7 +1,8 @@
 """Automatic version control for Questgen (stage 1, 15 Nov).
 Owner: "would I have to manage version control? I don't want to have to do that." -> the owner never runs git; this does.
 
-  python3 tools/snapshot.py                     commit everything + tag publish-vNNN (called by batch_check.py --mark-published)
+  python3 tools/snapshot.py [--bundle]          commit everything + tag publish-vNNN (called by batch_check.py --mark-published);
+                                                --bundle also writes the bundle (not by default since 30 Nov: GitHub holds the history)
   python3 tools/snapshot.py --version 205       same, with an explicit version number (default: highest vNNN tag + 1)
   python3 tools/snapshot.py --bundle            write <OUT>/questgen_repo.bundle (git bundle --all) for the Drive sync (OUT: tools/paths.py)
   python3 tools/snapshot.py --rollback TAG      print the rollback plan only (changes nothing)
@@ -82,8 +83,11 @@ def publish():
         sha, made = commit_all(f'publish v{v:03d} {sydney("%Y-%m-%d %H:%M")}')
         git('tag', '-a', tag, '-m', f'published {sydney("%Y-%m-%d %H:%M")}')
         print(f'snapshot: {"committed" if made else "no file changes;"} {sha}, tagged {tag}')
-        try: bundle(quiet=True)
-        except Exception as e: print(f'  WARN    snapshot: bundle not written: {e}')
+        # owner 30 Nov ("add them in, we need to cut publish time down a lot safely", on dropping the 120 MB history copy): GitHub holds the
+        # history (every publish commit is pushed), so the bundle is written only on request: --bundle here or on batch_check --mark-published
+        if '--bundle' in sys.argv:
+            try: bundle(quiet=True)
+            except Exception as e: print(f'  WARN    snapshot: bundle not written: {e}')
     except Exception as e:   # never block a publish
         print(f'  WARN    snapshot failed (the publish itself is fine; fix git later): {e}')
 

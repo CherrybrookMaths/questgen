@@ -2,6 +2,7 @@
 batch's solutions only, then house style, tables, dedup (batch pairs only) and naming check.
 Usage: python3 post_load.py <doc_id> [...]"""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import json, sqlite3, re, sys, subprocess
 P = paths.P
 IDS = [int(a) for a in sys.argv[1:]]
@@ -23,7 +24,7 @@ for d in IDS:
         pid = None
         if sf.get('part'):
             r = db.execute('select id from parts where question_id=? and label=?', (q[0], str(sf['part']).split('.')[-1])).fetchone(); pid = r[0] if r else None
-        db.execute('insert into figures(question_id,part_id,page,bbox,png_path,caption) values (?,?,?,?,?,?)',
+        db.execute('insert into figures(id,question_id,part_id,page,bbox,png_path,caption) values (' + NEW_ID('figures') + ',?,?,?,?,?,?)',
                    (q[0], pid, sf.get('page'), json.dumps(sf.get('bbox')), png, 'solution sketch' + (': ' + sf['caption'] if sf.get('caption') else ''))); n += 1
 # marking criteria for this batch's solutions only (tools/criteria.py)
 from criteria import parse_criteria   # health pass 21 Nov: was exec of a slice of tools/ui_v2_data.py's source

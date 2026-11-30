@@ -6,6 +6,7 @@ Writes, per part: scheme '2024' rows (is_primary 1 = primary, 0 = also assessed;
 scheme 'skill' rows (dot_point = skill name, coverage 'required' | 'can_use'), scheme 'note' (removed_reason),
 replacing the old '2024', 'free', 'note' rows. 2017 rows are kept."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import json, sqlite3, glob, sys
 P = paths.P; W = P + 'work/tag_full/'
 db = sqlite3.connect(paths.DBS)
@@ -36,7 +37,7 @@ for pid, b in B.items():
     big = DP.get(prim(a), {}).get('focus_area') != DP.get(prim(b), {}).get('focus_area') or len(clos(rs(a)) ^ clos(rs(b))) >= 2 or bool(a.get('dot_points')) != bool(b.get('dot_points'))
     if big: dis[pid] = dict(A=a, B=b)
     db.execute("delete from tags where part_id=? and scheme in ('2024','free','note','skill')", (pid,))
-    ins = lambda *v: db.execute("insert into tags(part_id,scheme,focus_area,dot_point,code,year_level,coverage,is_primary,confidence,tag_source,mapping_version,prompt_version) values (?,?,?,?,?,?,?,?,?,?,?,?)", v)
+    ins = lambda *v: db.execute("insert into tags(id,part_id,scheme,focus_area,dot_point,code,year_level,coverage,is_primary,confidence,tag_source,mapping_version,prompt_version) values (" + NEW_ID('tags') + ",?,?,?,?,?,?,?,?,?,?,?,?)", v)
     src = 'checker' if big else ('agreed' if a is b or (prim(a) == prim(b) and clos(rs(a)) == clos(rs(b))) else 'checker')
     for d in b.get('dot_points') or []:
         x = DP.get(d['id'])

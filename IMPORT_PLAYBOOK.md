@@ -78,6 +78,26 @@ the checker can review it. The next batch waits until that publish is pushed: bo
 the whole checkout, so a batch still running would land half-done on main (the night run publishes from main). Cost: about 20 minutes per
 publish added to the run.
 
+### The batch's publish goes through the lanes (30 Nov)
+Owner 30 Nov: "I don't want flags to block this session's publishes and vice versa. There has to be a way for them to run concurrently:
+import, flags and page updates"; to the plan (database backup inside every publish + a "publishing now" marker): "Yeah lets implement
+those." The import session's database is its own copy; flag runs and the night run publish from theirs. So a batch never publishes this
+session's database as it stands:
+1. At the start of the batch the database is copied to archive/ (CLAUDE.md rule); after a lane publish, `publish_lane.py end` leaves that
+   copy for you (work/delta_base.txt). This is the batch's BASE.
+2. When the batch has passed its checks: `import_hold.py release <batch>`, then
+   `python3 tools/db_delta.py export <batch> <doc ids> --base <the base>` -> state/work/import/delta/<batch>.json.gz: every row of the
+   batch's papers with its id, plus every other row the batch changed (copy-check marks on other documents, fingerprints, dupes on older
+   questions) as guarded before/after ops. Commit it.
+3. Publish: CLAUDE.md "Publish procedure" (lanes) with `--lane import --delta state/work/import/delta/<batch>.json.gz`: lock (wait while a
+   flag run publishes), begin (newest backup + every flag script + this delta; a conflict stops with the row named, nothing written),
+   publish, end (backup to Drive, push), release.
+4. The next batch continues on the database begin built (it now holds the flag fixes too); its base is the copy `end` made.
+New ids: load.py, post_load.py, split_batch.py, load_tags_batch.py, apply_text.py, apply_diagrams.py, source_corrections.py (and
+merge_tags_v2.py, reconcile.py) take every new id from `db_delta.new_id_sql(<table>)`: the next id below 50,000,000. Flag fixes use the
+range above it; SQLite's own max(id)+1 would follow one flag row up there and collide. A new tool that inserts rows does the same
+(db_delta export refuses a batch with an id in the reserved range).
+
 ### Copy check before any API spend (24 Nov; owner 23 Nov: "yes I do want c as well.")
 Schools sit commercial trials under their own name, and the API import paid for papers already in the bank: 2022 NEAP AT4 (doc 277,
 Batch 12, US$6.44) is 2022 Knox AT4 (doc 1612, Batch 11); 2021 King's AT4 (doc 1051, Batch 17, US$3.07) is the 2021 PEM trial (doc 1315,
@@ -164,7 +184,9 @@ then its publish. First used for Batch 11 (v258 published the checker's flag fix
 The import's own later steps (homes.js, difficulty) read the bank, so they run on a build that includes the held papers:
 `QG_WITH_HELD=1 python3 tools/build_bank.py && python3 tools/bank_split.py`. Such a bank never goes live: tools/prepublish.sh rebuilds it
 without the held papers before testing (owner 18 Nov: "yeah fix whatever needs fixing first"), and batch_check blocks one that slips
-through. Publishing during an import works in the same session only: each session has its own questions.db.
+through. Publishing during an import works in the same session only: each session has its own questions.db. Since 30 Nov the other
+sessions publish anyway through the lanes (CLAUDE.md "Publish procedure"): they rebuild from the newest Drive backup, which holds no row of
+a held batch until the batch's own publish replays its delta ("The batch's publish goes through the lanes").
 
 ## Big PDFs wait outside the batches (18 Nov)
 Owner 18 Nov: "for Batch 8,9, and future, if the pdf is too big, just move it somewhere else for later (big pdfs)". A ready paper
@@ -271,7 +293,8 @@ Owner, 12 Nov: "I don't have time to check 6000 questions".
 - Keep the bank private. Get copyright advice before sharing.
 - Never send the owner's email to external services.
 - Record every owner ruling in the matching spec, quoting him.
-- Sync to Drive after major changes (include `questgen_repo.bundle`, see "Version control").
+- Sync to Drive after major changes. The `questgen_repo.bundle` only when asked (`batch_check.py --mark-published --bundle`): since 30 Nov
+  GitHub holds the history (owner 30 Nov: "add them in, we need to cut publish time down a lot safely").
 - Import resumed 16 Nov for supervised sessions (owner: "go"); the night run still skips it. Knox AT1 waits for the owner's PC.
 - Your review decisions (approvals, flags, home picks) are stored **only** in the page's database. On every Drive sync, export them to `project/reviews_backup.json` inside project_files.zip. The first backup was made on 12 Nov and holds 1,065 docs.
 
@@ -377,6 +400,23 @@ The store's total quota and file count are not in the capability contract (only 
 them before uploading the full set (UI_SPEC "Data on demand").
 
 **Needs:** `node` with `playwright` and its Chromium (preinstalled in the sandbox; elsewhere run `npm i playwright` and `npx playwright install chromium`), and `python3`. No network is needed.
+
+### Faster page tests (30 Nov)
+Owner 30 Nov: "add them in, we need to cut publish time down a lot safely" and "Yes do 1 and 2." (1: "Run the checks in parallel: today they
+run one at a time in one browser; split across 4 browsers, the full set would take roughly 4–5 minutes instead of 15, every check still
+run"; 2: "Map more files to their own checks: the renderer and the Review styles count as 'shared', so they trigger everything; most
+changes to them only need the review and text checks (the full set still runs every night)").
+- Tiers (tools/prepublish.sh picks): DATA when no page code changed since the last publish (`page_test.js --data`), else CORE plus the
+  groups CORE_MAP lists for each changed page file; a file in SHARED (start-up, core state and data loading, router, MathJax set-up, base
+  styles and palette, page skeleton) or not mapped runs everything. The night run runs everything.
+- `--jobs N` (prepublish and the night run: 4): the groups run in N worker processes, each with its own browser and port, balanced by the
+  last measured unit times (work/page_test/unit_times.json); results merge into the same last_result.json. A check that fails only in
+  parallel goes into SERIAL in page_test.js (it then runs alone after the workers), never dropped. Each worker runs at most 3 groups at
+  once, longest first (with no limit the kernel killed a renderer for lack of memory), and the longest group (flows, ~285 s, its checks
+  depend on each other's order) gets a worker of its own: it sets the floor. Measured 30 Nov on this 4-core, 16 GB machine: full suite
+  422 s at --jobs 1, 355 s at --jobs 4; CORE 311 s -> 279 s; DATA 45 s -> 42 s.
+- One page test per machine at a time: a lock file in SCRATCH (page_test.lock). A second run prints "waiting: another page test is
+  running ..." and waits (30 Nov: three heavy jobs at once made 236 checks time out).
 
 ## Version control (15 Nov)
 Nothing to do by hand. `batch_check.py --mark-published` (after every publish) commits everything and tags `publish-vNNN` via `tools/snapshot.py`; on a Drive sync also upload `/mnt/user-data/outputs/questgen_repo.bundle`. Never `git add -f` anything under src/, work/ or site/data/img: `.gitignore` is an allow-list on purpose. To undo a bad publish: `python3 tools/snapshot.py --rollback publish-vNNN` (plan only), then `--yes`. Details: RESUME.md "Version control".

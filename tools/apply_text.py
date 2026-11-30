@@ -4,6 +4,7 @@ Reads tag/out_<batch>_*.json, work/solfmt_<batch>_*.json, work/<batch>/gen_out_*
 Then: removed parts without a syllabus flag get one (annuity/interest tables -> Standard MST-12-S2-03; Pareto -> old
 syllabus; others listed for a manual call), house_style, coverage report."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
+from db_delta import new_id_sql as NEW_ID   # owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range
 import json, sqlite3, glob, sys, subprocess, re
 P = paths.P; B = sys.argv[1]
 db = sqlite3.connect(paths.DBS)
@@ -27,7 +28,7 @@ for f in sorted(glob.glob(P + f'work/{B}/gen_out_*.json')):
         doc = db.execute('select document_id from questions where id=?', (qid,)).fetchone()[0]
         if pid: db.execute("delete from solutions where source='generated' and part_id=?", (pid,))
         else: db.execute("delete from solutions where source='generated' and question_id=?", (qid,))
-        db.execute('insert into solutions(part_id,question_id,source,latex,source_document_id,model,prompt_version,criteria_json,meta_json) values (?,?,?,?,?,?,?,?,?)',
+        db.execute('insert into solutions(id,part_id,question_id,source,latex,source_document_id,model,prompt_version,criteria_json,meta_json) values (' + NEW_ID('solutions') + ',?,?,?,?,?,?,?,?,?)',
                    (pid, None if pid else qid, 'generated', s['latex'], doc, s.get('model') or d.get('model') or 'claude-opus-5-5', 'gen-v2', json.dumps(s['criteria'], ensure_ascii=False), json.dumps(s.get('meta') or {}, ensure_ascii=False))); g += 1
     for q, k in (d.get('mcq_keys') or {}).items():
         if not db.execute('select 1 from mcq_options where question_id=? and is_correct=1', (int(q),)).fetchone():

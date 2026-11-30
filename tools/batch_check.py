@@ -28,11 +28,11 @@ if '--mark-published' in sys.argv:
     json.dump(dict(at=time.strftime('%Y-%m-%d %H:%M'), files=files), open(MAN, 'w'), indent=0)
     print('recorded', len(files), 'published files')
     open(P + 'work/synced_publish.txt', 'w').write(json.load(open(MAN))['at'])   # this checkout is the live page now (fetch_published.SYNC)
-    # version control (stage 1, 15 Nov; owner: "I don't want to have to do that"): commit everything, tag publish-vNNN,
-    # refresh the Drive bundle. tools/snapshot.py only warns on a git problem; this guard keeps a crash from blocking too.
+    # version control (stage 1, 15 Nov; owner: "I don't want to have to do that"): commit everything, tag publish-vNNN
+    # (the Drive bundle only with --bundle since 30 Nov: "add them in, we need to cut publish time down a lot safely"). tools/snapshot.py only warns on a git problem; this guard keeps a crash from blocking too.
     try:
         import subprocess
-        subprocess.run([sys.executable, P + 'tools/snapshot.py'] + [a for a in sys.argv[1:] if a.startswith('--version') or a.isdigit()], timeout=600)
+        subprocess.run([sys.executable, P + 'tools/snapshot.py'] + [a for a in sys.argv[1:] if a.startswith('--version') or a.isdigit() or a == '--bundle'], timeout=600)
     except Exception as e: print('  WARN    snapshot not taken:', e)
     sys.exit(0)
 
@@ -82,6 +82,26 @@ if nofig: B(f'{len(nofig)} figures have no redraw result, so their questions are
 _st = {r['id']: r.get('status') for r in json.load(open(paths.S + 'tikz/all_results.json'))}
 nosvg = [k for k in allr if _st.get(k) in ('ok', 'approx') and not os.path.exists(P + f'tikz/svg/{k}.svg') and not os.path.exists(P + f'tikz/png/{k}.png')]
 if nosvg: W(f'{len(nosvg)} redraws have no compiled SVG/PNG (tikz_render.sh): {", ".join(sorted(nosvg)[:8])}')
+# 2c. 30 Nov (v375): 21 redraws were handed back as fixed but none went live: their svg packs never carried the new drawings (owner: "how
+# can it show as fixed but the bank not be republishes"). A redraw whose source changed since the last publish must be rendered (tikz/svg
+# newer than its .tex) and in its pack as rendered; then the asset-store check below asks for the pack's re-upload. Blocker in a lane publish.
+try:
+    import subprocess as _sp, base64 as _b64, packs as _pk
+    _last = _sp.run(['git', '-C', P, 'log', '-1', '--format=%H', '--grep=^publish v'], capture_output=True, text=True).stdout.strip()
+    _tex = set(_sp.run(['git', '-C', P, 'diff', '--name-only', _last, '--', 'state/tikz/tex'], capture_output=True, text=True).stdout.split()) if _last else set()
+    _tex |= set(_sp.run(['git', '-C', P, 'ls-files', '--others', '--exclude-standard', 'state/tikz/tex'], capture_output=True, text=True).stdout.split())
+    _stale = []
+    for _t in sorted(_tex):
+        _k = os.path.basename(_t)[:-4]
+        if not _t.endswith('.tex') or not os.path.exists(P + _t) or _st.get(_k) not in ('ok', 'approx'): continue
+        _svg = P + f'tikz/svg/{_k}.svg'
+        if not os.path.exists(_svg) or mt(_svg) < mt(P + _t): _stale.append(f'{_k} (not rendered since its source changed: tools/tikz_render.sh {_k})'); continue
+        _pf = P + f'site/data/svg/{_pk.group_of("svg", _k.split("_")[0])}.json'
+        _v = json.load(open(_pf)).get(_k) if os.path.exists(_pf) else None
+        if os.path.getsize(_svg) <= 3_000_000 and _v != 'data:image/svg+xml;base64,' + _b64.b64encode(open(_svg, 'rb').read()).decode():
+            _stale.append(f'{_k} (its pack holds another drawing: tools/build_bank.py)')
+    if _stale: (B if os.environ.get('QG_LANE_PUBLISH') else W)(f'{len(_stale)} redraw(s) changed since the last publish would not go live: {"; ".join(_stale[:6])}')
+except Exception as _e: W(f'changed-redraw check could not run: {_e}')
 
 # 3. Triage state
 tri = json.load(open(paths.S + 'work/triage.json'))
@@ -100,6 +120,15 @@ if untri: I(f'{len(untri)} questions have no triage entry (pilot questions preda
 # 4. Bank build freshness
 if max(mt(paths.S + 'work/triage.json'), mt(DB), mt(paths.S + 'tikz/all_results.json')) > mt(P + 'site/data/bank.json') + 1:
     W('site/data/bank.json is older than the database / triage / redraws: run tools/build_bank.py')
+# 4a. owner 30 Nov: "ALSO the solutions aren't changed, look at what claude changedand the answer" / "how can it show as fixed but the bank
+# not be republishes": v375 went out with a bank built BEFORE the flag run's database edit. The bank must be built from the database as it
+# is now (sha256 recorded by build_bank.py). In a lane publish (tools/publish_lane.py sets QG_LANE_PUBLISH) that is a blocker.
+import db_backup as _dbb
+_m = _dbb.bank_matches_db()
+if _m is False:
+    (B if os.environ.get('QG_LANE_PUBLISH') else W)('site/data/bank.json was built from another state of the database (it changed after build_bank.py ran): run tools/build_bank.py, then prepublish again')
+elif _m is None and os.environ.get('QG_LANE_PUBLISH'):
+    B('no record of the database site/data/bank.json was built from (work/bank_built_from.txt): run tools/build_bank.py')
 
 # 4z. owner 19 Nov ("fix the second problem you just raised"): the live page was last published by ANOTHER session (the manifest in git is
 # newer than this checkout's last publish or sync), so files here may be older copies of what it changed; publishing would undo its work
@@ -222,6 +251,9 @@ except Exception as e:
 # --- automated page test (hardening action 1, 14 Nov): tools/page_test.js must have passed on THIS build of the page ---
 # Run it with: bash tools/prepublish.sh (build, page test, this check) or node tools/page_test.js. Its result file records the
 # sha256 of the page and data it tested; a failed, partial (--quick), missing or stale result blocks the publish.
+def page_code_changed():
+    import publish_set; return publish_set.page_code_changed()   # one copy, in publish_set.py
+
 try:
     _pt = P + 'work/page_test/last_result.json'
     _page = P + 'site/review.html'
@@ -245,9 +277,13 @@ try:
             B(f'page test is stale: {", ".join("site/review.html" if k == "page" else "site/data/bank/" if k == "index" else f"site/data/{k}.json" for k in _stale)} changed since it ran: run node tools/page_test.js')
         elif mt(_pt) < mt(_page):
             B('page test is older than site/review.html: run node tools/page_test.js')
+        elif _r.get('tier') == 'data' and page_code_changed():
+            # owner 30 Nov ("add them in, we need to cut publish time down a lot safely"): the short DATA tier is only for publishes that
+            # changed no page code; one that did needs the core run
+            B(f'page test ran the DATA tier but page code changed since the last publish ({", ".join(page_code_changed()[:4])}): run bash tools/prepublish.sh (it picks CORE)')
         elif _r.get('core'):
             # owner 25 Nov: "Do you want the core-set-per-publish plus full-suite-at-night setup? yes i want this"
-            W(f'page test passed {_r.get("at", "")[:16]} as a CORE run ({_r.get("passed")} checks in {_r.get("seconds")} s; groups {", ".join(_r["core"])}): the night run runs the full suite')
+            W(f'page test passed {_r.get("at", "")[:16]} as a {(_r.get("tier") or "core").upper()} run ({_r.get("passed")} checks in {_r.get("seconds")} s; groups {", ".join(_r["core"])}): the night run runs the full suite')
         else:
             I(f'page test passed {_r.get("at", "")[:16]}: {_r.get("passed")} checks in {_r.get("seconds")} s')
 except Exception as e:

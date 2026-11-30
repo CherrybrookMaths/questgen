@@ -137,7 +137,8 @@ the default path `<repo>/../questions.db`, or put `export QG_DB=...` in ~/.bashr
    `--place-assets <dir>`. image_lifecycle.py and asset_upload_plan.py refuse to run without them. Tested 14 Nov: 4 read calls, 66 files, 138 MB, a few seconds each.
    Only for diagram work (tikz_render.sh, overlay.py): `python3 tools/fetch_published.py --figures-from-packs` rebuilds 988 of
    the 992 crops in figures/ from the packs: approximations (ink from alpha, at most 900 px wide), not the originals.
-6. `bash tools/prepublish.sh` (about 4 min): build, core page test, batch_check. It must exit 0 before any publish.
+6. `bash tools/prepublish.sh` (about 5-6 min with CORE, ~2 min with the DATA tier; see "Publish procedure" L3): build, page test,
+   batch_check. It must exit 0 before any publish (in a lane publish `publish_lane.py begin` runs it).
    In a fresh clone expect 0 blockers and these warnings: 979 redraws have no compiled SVG/PNG (tikz/ is rebuilt only for
    diagram work: tools/tikz_render.sh per id), the database changed since triage, bank.json older than the database (file
    dates), 8 svg packs changed since the last publish, and the page-db mirror age (export the collections, then
@@ -145,17 +146,51 @@ the default path `<repo>/../questions.db`, or put `export QG_DB=...` in ~/.bashr
 7. Before any page-db write, check the live page: Artifact `list` with `scope: "files"` on the review page also shows the
    stored capabilities.
 
-## Publish procedure
-0. Export `reviews` (ArtifactData `list`, out_dir work/pagedb_export_<date>/) and run `python3 tools/image_lifecycle.py <export>`:
-   papers cleared in Review lose their page scans; crops the page can still show go to data/crop/ (job 3). Then
-   `python3 tools/bank_split.py` (the index marks which papers still have scans, docs[doc].ip).
-1. `bash tools/prepublish.sh` exits 0.
-2. `python3 tools/publish_set.py --json > work/publish_set.json`: the `files` map (published path -> path relative to the repo
-   root, null = remove). Pass it unchanged.
-3. Artifact publish: `url` = the review page, `file_path` = `site/review.html`, `files` = the map. **Omit `capabilities`** to
-   keep what the page has. If a change needs new capabilities, send the whole object; a non-empty one replaces everything. Live
-   since 14 Nov (v214); 17 Nov roles (UI_SPEC "Roles (17 Nov)"): reviews and difficulty writes raised to admin, notes admin,
-   progress written by admin only (read stays view: the page reads progress/import at start for everyone):
+## Publish procedure (lanes, 30 Nov)
+Owner 30 Nov: "I don't want flags to block this session's publishes and vice versa. There has to be a way for them to run
+concurrently: import, flags and page updates"; to the plan (database backup inside every publish + a "publishing now" marker): "Yeah
+lets implement those." Every session has its OWN questions.db (restored from Drive), and a publish rebuilds the whole bank from the
+database it runs on, so no session publishes "its" database: under the lock it restores the newest backup, replays its own changes onto
+it, publishes, and the backup of the result is part of the publish. Lanes work at the same time; only L1-L5 are one at a time.
+**In use since 1 Dec** (owner 1 Dec: "lets do fast publish now, and renumbering. ALso starting doing the batch mode import trial
+concurrently."; merged into main the same morning): EVERY publish goes through L1-L5, from every session: the supervised session, the flag
+runs (scheduled tasks "Questgen flag check" :04 and its :19, :34, :49 copies, FLAGS.md "Scheduled check" step 3) and the night run
+(NIGHT.md). The old one-step procedure (prepublish, publish, --mark-published, push) is retired; a session that cannot take the lock
+waits, it does not publish around it. The first lane publish creates `progress/publish` (`get` answers "not found" = free; `take` then
+writes it without if_version). Imports s16-s19 (30 Nov) predate the lanes: they are in the backup questions_20261201-0820 (sha256 equal
+to the v384 database), so no delta of theirs is needed; every batch from now on exports one at release (IMPORT_PLAYBOOK).
+| Lane | Owns | Carries its changes as |
+|---|---|---|
+| import (one import at a time) | every row of the papers being imported (held by import_hold until released): questions, question_keys, parts, mcq_options, solutions, figures, tags, part_difficulty, related_questions, runs, data_tables; their documents-row fields | `python3 tools/db_delta.py export <batch> <doc ids> --base <work/delta_base.txt, or the archive copy taken before the batch>` at release -> state/work/import/delta/<batch>.json.gz (ids preserved) |
+| flags | edits to existing rows (text/solution fixes; new rows get reserved ids >= 50,000,000), state/tikz sources (git), review hand-backs (page db, live) | `python3 tools/flag_edits.py record <run> --base <archive copy taken before the fixes>` -> state/work/flag_edits/<stamp>_<run>.json |
+| page | code only | git |
+| night | rescan, cover check, difficulty ratings | done INSIDE the lock, after L2 (they are scripted and quick) |
+New rows: every tool that inserts takes its id from tools/db_delta.py (`new_id_sql` / `next_id`), below the reserved range; SQLite's own
+max(id)+1 would follow one flag row into it.
+
+L1. **Lock** (page db doc `progress/publish`; tools/publish_lock.py prints each call): `python3 tools/publish_lock.py me --lane <lane>`
+   (once per session), then `get` (ArtifactData get, out_dir work/publish_lock), `state`, `take` -> make the printed pinned ArtifactData
+   write. Held by another lane: **wait, never fail**: poll get + state every 60 s for up to 45 min; a lock past its `until` (45 min after
+   its last heartbeat) is stale and `take` prints the take-over (say so in the run's result). If the pinned write fails on the version,
+   another session won: get + state again. Heartbeat at each long step: `publish_lock.py step "<step>"`.
+L2. **Newest backup**: Google Drive `search_files` in the folder "HSC Advanced Question Bank" for the newest
+   `questions_*.db.xz.SHA256SUMS.txt` without "superseded". The same name as this database's (`work/db_from.txt`, written by db_backup.py
+   join/split with the database's sha256): pass `--backup-name <name>`. Otherwise download its parts + sums into work/dbdl_<stamp>/
+   and pass `--backup-dir work/dbdl_<stamp>`.
+L3. Export `reviews` (ArtifactData `list`, out_dir work/pagedb_export_<date>/; papers cleared in Review lose their page scans, crops the
+   page can still show go to data/crop/, job 3), then
+   `TZ=Australia/Sydney python3 tools/publish_lane.py begin --lane <lane> --lock-doc work/publish_lock/progress/publish.json
+   --backup-... [--delta state/work/import/delta/<batch>.json.gz] --reviews-export work/pagedb_export_<date>/reviews`:
+   merge origin/main (derived files that conflict take origin's copy; any other conflict stops), restore the backup, replay every flag
+   script and released import delta not yet in it (a conflict stops: nothing is written; redo that fix on the newer row), rebuild
+   (integrity, build_bank, bank_split, inventory, tikz_sources, image_lifecycle), `fetch_published.py --verify`, `prepublish.sh`
+   (exit 0 = 0 blockers; its page test runs the short DATA tier when no page code changed since the last publish, else CORE: owner 30 Nov
+   "add them in, we need to cut publish time down a lot safely"). Exit non-zero = stop, release the lock, report.
+L4. `python3 tools/publish_set.py --json > work/publish_set.json`: the `files` map (published path -> path relative to the repo
+   root, null = remove). Pass it unchanged. Artifact publish: `url` = the review page, `file_path` = `site/review.html`, `files` = the
+   map. **Omit `capabilities`** to keep what the page has. If a change needs new capabilities, send the whole object; a non-empty one
+   replaces everything. Live since 14 Nov (v214); 17 Nov roles (UI_SPEC "Roles (17 Nov)"): reviews and difficulty writes raised to admin,
+   notes admin, progress written by admin only (read stays view: the page reads progress/import at start for everyone):
    ```json
    {"db": {"rules": [
       {"path": "reviews",  "read": "view",  "write": "admin"},
@@ -175,13 +210,18 @@ the default path `<repo>/../questions.db`, or put `export QG_DB=...` in ~/.bashr
    blob `asset_manifest.py` printed as "superseded: <id>" (Artifact `delete`, `path` = the id; owner 25 Nov: "fix the image store issue as
    well": old copies had filled the 1 GB store); `tools/asset_prune.py <listing>` lists any left behind. `"comments": {}` since v309 (owner 23 Nov: "get a way for claude
    to instantly run flags when checker needs them done"): "Fix my flags now" sends the request to Claude (FLAGS.md "Instant runs").
-4. **Every publish, even a capabilities-only one, is followed by** `python3 tools/batch_check.py --mark-published` (16 Nov: an
-   unrecorded settings-only publish made the next record one version behind the live page): records the manifest (state/work/published_manifest.json), commits
-   everything as "publish vNNN <date>", tags publish-vNNN locally, writes `<OUT>/questgen_repo.bundle`.
-5. `git push` the branch to GitHub. Tags cannot be pushed through the session's GitHub proxy, so the version lives in the
-   commit message ("publish vNNN ...").
-6. Drive sync after major changes: zip questions.db, upload to the Drive folder, rename the old copy "(superseded <date>, safe
-   to delete)". Export `reviews` to project/reviews_backup.json (IMPORT_PLAYBOOK "Standing rules").
+L5. `TZ=Australia/Sydney python3 tools/publish_lane.py end`. **Every publish, even a capabilities-only one, is followed by** it (it runs
+   `python3 tools/batch_check.py --mark-published`; 16 Nov: an unrecorded settings-only publish made the next record one version behind
+   the live page): records the manifest (state/work/published_manifest.json), commits everything as "publish vNNN <date>", tags
+   publish-vNNN locally (the `<OUT>/questgen_repo.bundle` only with `--bundle` since 30 Nov: GitHub holds the history; owner 30 Nov "add
+   them in, we need to cut publish time down a lot safely"); then `db_backup.py split`: **the database backup is part of every publish**.
+   Then, still holding the lock: upload every file in work/dbparts/ to the Drive folder (as NIGHT.md step 5) and rename the previous set
+   "<name> (superseded <date>, safe to delete)" (never trash); `git -c push.negotiate=true push origin HEAD:main` (tags cannot be pushed
+   through the session's GitHub proxy, so the version lives in the commit message "publish vNNN ..."); then release the lock
+   (`publish_lock.py release --result "vNNN"`, make the printed call). Upload or push failed: retry, do not release; the next lane
+   still replays every delta and flag script from git, so nothing is lost.
+L6. Export `reviews` to project/reviews_backup.json on a Drive sync (IMPORT_PLAYBOOK "Standing rules").
+Dry run of the whole sequence: `python3 tools/publish_lane.py begin --lane flags --dry-run` / `end --dry-run` (no network, nothing written).
 
 ## First jobs in this session (in order; owner agreed 14 Nov)
 Imports stay paused until 1-4 are done. Tick each off in the page's Next up list (db `notes`) as it lands.
@@ -221,6 +261,9 @@ Imports stay paused until 1-4 are done. Tick each off in the page's Next up list
    (trig_01RNM5jiDb9XPHYLGumuLFRx, trig_01Kc57bbNUQ9MvEe1jaQeE1W, trig_01DBkja1MFEfUo3KJH4zZk8G) beside the original at :04 (one task may not
    fire more than hourly). Each needs Drive added the same way. Instant runs do not work: no session can register a watch on the page
    ("mint_failed", 24 Nov, sessions started by Claude and by Steve); only the session that registered on 23 Nov still hears comments.
+   Since 1 Dec (owner: "lets do fast publish now"): a flag run records its database edits (tools/flag_edits.py record) and publishes through
+   the lanes with `--lane flags` (lock: wait up to 45 min, never fail for it); FLAGS.md "Lanes" and step 3. The tasks' stored prompts need
+   no change (they say "run FLAGS.md Scheduled check"); the standing warm session (FLAGS.md "Standing flag session") is not set up yet.
 
 ## Open items (14 Nov)
 - Details for jobs 2, 3, 5 and 6 above: the reviews migration has 22 ArtifactData batches (1,052 writes: k_<key> and
@@ -231,6 +274,10 @@ Imports stay paused until 1-4 are done. Tick each off in the page's Next up list
 - **API decision** (run imports through the API or in-session): decide after 1-2 weeks of measured nightly runs (tokens,
   minutes and failures per paper; measured costs per paper and batch: tools/costs.py -> Processes › Papers › Costs, 21 Nov).
 - **Review grouped by batch**: a Next up note in the page (db `notes`).
+- **Fast publish lanes (1 Dec)**: live (see "Publish procedure"). Open: the standing flag session (FLAGS.md "Standing flag session",
+  owner's call when to switch the four flag-check tasks over); the batch-mode import trial (owner 1 Dec: "ALso starting doing the batch
+  mode import trial concurrently") runs in its own worktree (branch trial-msgbatch) with its own database: its rows reach the bank only
+  through a delta and a lane publish, like any import.
 - **Paper calls 644 and 377 and Q302**: resolved: all three approved in Review (checked 16 Nov); nothing is waiting there.
 - **Publish manifest vs live**: resolved 16 Nov (v217): the stale project/ copies are gone. publish_set `--live FILE` (one published
   path per line, from Artifact `list` scope "files") also nulls anything the live page holds outside the publish set.

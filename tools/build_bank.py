@@ -227,6 +227,7 @@ _counts = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for (t,) in 
 _counts['_db_mb'] = round(os.path.getsize(paths.DBS) / 2**20, 1)
 out = dict(v=2, built=__import__('datetime').datetime.now().strftime('%Y%m%d%H%M%S'), docs=old['docs'], questions=old['questions'], tables=tables, figs=figs, codes17=codes17, counts=_counts)
 json.dump(out, open(P + 'site/data/bank.json', 'w'), ensure_ascii=False)
+db.commit(); import db_backup; db_backup.record_built()   # owner 30 Nov: "how can it show as fixed but the bank not be republishes"
 print('questions', len(out['questions']), 'tables', len(tables), 'figs', len(figs), 'svg packs', {k: len(v) for k, v in packs.items()},
       'bank KB', os.path.getsize(P + 'site/data/bank.json') // 1024)
 # Fix 1 (owner 14 Nov: "Ok we should run Fix 1 and 2"): the page loads a small index at start and each topic's question text on
