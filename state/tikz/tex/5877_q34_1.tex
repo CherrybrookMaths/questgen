@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.018415cm,y=0.009187cm]
+\foreach \i in {1,...,31}{\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m=0\else\draw[black!15,line width=0.4pt] ({20*\i},0)--({20*\i},1310);\fi}
+\foreach \i in {1,...,32}{\pgfmathtruncatemacro\m{mod(\i,5)}\ifnum\m=0\else\draw[black!15,line width=0.4pt] (0,{40*\i})--(635,{40*\i});\fi}
+\foreach \x in {100,200,...,600} \draw[black!50,line width=0.4pt] (\x,0)--(\x,1310);
+\foreach \y in {200,400,...,1200} \draw[black!50,line width=0.4pt] (0,\y)--(635,\y);
+\draw[->] (0,0)--(641,0);
+\draw[->] (0,0)--(0,1314);
+\foreach \x in {100,200,...,600} \node[anchor=north,font=\scriptsize] at (\x,-16) {\x};
+\foreach \y in {200,400,...,1200} \node[anchor=east,font=\scriptsize] at (-18,\y) {\y};
+\node[anchor=north,font=\scriptsize] at (-14,-16) {0};
+\end{tikzpicture}
+\end{document}

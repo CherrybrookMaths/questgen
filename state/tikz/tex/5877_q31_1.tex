@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (15,248)--(772,248);
+\draw plot[domain=26.3:153.7,samples=90,smooth] ({393.5+422.3*cos(\x)},{435.3-422.3*sin(\x)});
+\draw[aux] (204,248)--(204,57.9);
+\draw[aux] (393.5,248)--(393.5,13);
+\draw[aux] (583,248)--(583,57.9);
+\foreach \x in {204,393.5,583} \draw (\x-21,248)--(\x-21,227)--(\x,227);
+\node at (222,153) {$a$};
+\node at (411,153) {$b$};
+\node at (600,153) {$a$};
+\foreach \x in {110,299,488,677} \node at (\x,278) {$h$};
+\end{tikzpicture}
+\end{document}

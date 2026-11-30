@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\coordinate (X) at (222,316); \coordinate (A) at (222,125);
+\coordinate (B) at (398,448); \coordinate (C) at (78,378);
+\draw (222,75) -- (X);
+\draw (X) -- ($(X)!1.2!(B)$);
+\draw (X) -- ($(X)!1.27!(C)$);
+\draw (A) -- (C) -- (B) -- cycle;
+% north line through X
+\draw[->] (X) -- (440,52);
+\node at (456,38) {$N$};
+% angle marks
+\draw plot[domain=-90:-50.5,samples=20,smooth] ({222+28*cos(\x)},{316+28*sin(\x)});
+\node at (240,268) {$32^\circ$};
+\draw plot[domain=-50.5:36.9,samples=30,smooth] ({222+32*cos(\x)},{316+32*sin(\x)});
+\node at (284,311) {$110^\circ$};
+\node at (222,57) {$328^\circ$};
+\node at (466,496) {$110^\circ$};
+\node at (207,115) {$A$};
+\node at (414,440) {$B$};
+\node at (80,400) {$C$};
+\node at (227,340) {$X$};
+\node at (203,240) {$25$};
+\node at (157,322) {$19$};
+\node at (270,378) {$28$};
+\draw (510,40) rectangle (655,182);
+\node at (580,73) {North};
+\draw[->] (555,165) -- (605,95);
+\node[align=center] at (578,278) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

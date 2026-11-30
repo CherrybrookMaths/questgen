@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\xo{137}\def\yo{643}\def\ux{38.875}\def\uy{5.175}
+% minor grid (0.2 km/h, 1.5 min)
+\foreach \i in {1,...,119}{\pgfmathtruncatemacro\m{mod(\i,10)}\ifnum\m=0\else
+  \draw[black!40,line width=0.3pt,dash pattern=on 0.6pt off 0.6pt] ({\xo+\i*0.2*\ux},\yo) -- ({\xo+\i*0.2*\ux},{\yo-120*\uy});\fi}
+\foreach \i in {1,...,79}{\pgfmathtruncatemacro\m{mod(\i,10)}\ifnum\m=0\else
+  \draw[black!40,line width=0.3pt,dash pattern=on 0.6pt off 0.6pt] (\xo,{\yo-\i*1.5*\uy}) -- ({\xo+24*\ux},{\yo-\i*1.5*\uy});\fi}
+% major grid
+\foreach \i in {2,4,...,24} \draw[black!75,line width=0.6pt] ({\xo+\i*\ux},\yo) -- ({\xo+\i*\ux},{\yo-120*\uy});
+\foreach \j in {15,30,...,120} \draw[black!75,line width=0.6pt] (\xo,{\yo-\j*\uy}) -- ({\xo+24*\ux},{\yo-\j*\uy});
+% axes and ticks
+\draw (\xo,{\yo-120*\uy}) -- (\xo,\yo) -- ({\xo+24*\ux},\yo);
+\foreach \i in {0,2,...,24}{\draw ({\xo+\i*\ux},\yo) -- ({\xo+\i*\ux},{\yo+10});
+  \node[anchor=north,font=\small,inner sep=1pt] at ({\xo+\i*\ux},{\yo+14}) {$\i$};}
+\foreach \j in {0,15,...,120}{\draw (\xo,{\yo-\j*\uy}) -- ({\xo-10},{\yo-\j*\uy});
+  \node[anchor=east,font=\small,inner sep=1pt] at ({\xo-16},{\yo-\j*\uy}) {$\j$};}
+\node[font=\small] at ({\xo+12*\ux},713) {Average speed (km/h)};
+\node[font=\small,rotate=90] at (35,{\yo-60*\uy}) {Time (minutes)};
+% t = 720/s, 6 <= s <= 24
+\draw[line width=0.9pt,smooth,samples=90,domain=6:24] plot ({\xo+\x*\ux},{\yo-720/\x*\uy});
+\foreach \s in {6,8,12,24} \node[pt] at ({\xo+\s*\ux},{\yo-720/\s*\uy}) {};
+\end{tikzpicture}
+\end{document}

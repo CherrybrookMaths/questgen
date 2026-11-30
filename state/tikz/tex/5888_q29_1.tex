@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\foreach \k in {1,...,20} \draw[black!45, line width=0.4pt] (131,{722-33.35*\k}) -- (587,{722-33.35*\k});
+\foreach \k in {1,...,5} \draw[black!45, line width=0.4pt] ({131+91.2*\k},722) -- ({131+91.2*\k},55);
+\draw[->] (131,722) -- (625,722);
+\draw[->] (131,722) -- (131,15);
+\foreach \k in {0,...,4} {\draw (124,{722-166.75*\k}) -- (131,{722-166.75*\k});
+  \node[anchor=east, font=\small] at (121,{722-166.75*\k}) {\pgfmathparse{int(10*\k)}\pgfmathresult};}
+\foreach \k in {0,...,5} {\draw ({131+91.2*\k},722) -- ({131+91.2*\k},729);
+  \node[anchor=north, font=\small] at ({131+91.2*\k},729) {\pgfmathparse{int(2*\k)}\pgfmathresult};}
+\draw[line width=0.9pt, smooth, samples=90, domain=0:4] plot ({131+45.6*\x},{722-16.675*(32+12*\x-5*\x*\x)});
+\node[font=\small] at (358,797) {Time (s)};
+\node[font=\small, rotate=90] at (45,390) {Height (m)};
+\end{tikzpicture}
+\end{document}

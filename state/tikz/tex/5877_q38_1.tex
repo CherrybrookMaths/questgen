@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (52,355); \coordinate (B) at (52,25); \coordinate (C) at (432,355); \coordinate (D) at (662,355);
+\draw (B)--(A)--(D)--(B)--(C);
+\draw (52,330)--(77,330)--(77,355);
+\draw plot[domain=139:180,samples=30,smooth] ({432+88*cos(\x)},{355-88*sin(\x)});
+\draw plot[domain=151.6:180,samples=30,smooth] ({662+70*cos(\x)},{355-70*sin(\x)});
+\foreach \p in {A,B,C,D} \fill (\p) circle[radius=1.6pt];
+\node at (28,25) {$B$};
+\node at (28,357) {$A$};
+\node at (440,382) {$C$};
+\node at (686,357) {$D$};
+\node at (318,330) {$41^\circ$};
+\node at (564,330) {$\theta$};
+\node at (366,152) {95 cm};
+\node[align=center] at (756,166) {NOT TO\\SCALE};
+\draw (52,368)--(52,405);
+\draw (432,368)--(432,405);
+\draw[aux,->] (190,387)--(54,387);
+\draw[aux,->] (296,387)--(430,387);
+\node at (243,387) {37\,cm};
+\end{tikzpicture}
+\end{document}

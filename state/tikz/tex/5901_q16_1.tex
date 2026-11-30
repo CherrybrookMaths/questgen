@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,10} \draw[black!25] ({122+79.5*\i},18) -- ({122+79.5*\i},893);
+\foreach \j in {1,...,10} \draw[black!25] (122,{893-79.4*\j}) -- (998,{893-79.4*\j});
+\draw[->] (122,893) -- (1002,893);
+\draw[->] (122,893) -- (122,14);
+\foreach \i in {1,...,10} \node[font=\large] at ({122+79.5*\i},930) {$\i$};
+\foreach \j [evaluate=\j as \v using int(5*\j)] in {1,...,10} \node[font=\large,anchor=east] at (104,{893-79.4*\j}) {$\v$};
+\node[font=\large] at (560,985) {$t$ (years)};
+\node[font=\large,rotate=90] at (35,440) {value (thousands)};
+\end{tikzpicture}
+\end{document}

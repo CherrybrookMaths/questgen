@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,11} \draw[black!25] ({88+46.9*\i},12) -- ({88+46.9*\i},527);
+\foreach \j in {1,...,10} \draw[black!25] (88,{527-46.9*\j}) -- (605,{527-46.9*\j});
+\draw[->] (88,527) -- (608,527);
+\draw[->] (88,527) -- (88,8);
+\foreach \i in {1,...,10} \node[font=\footnotesize] at ({88+46.9*\i},548) {$\i$};
+\foreach \j [evaluate=\j as \v using int(5*\j)] in {1,...,10} \node[font=\footnotesize,anchor=east] at (74,{527-46.9*\j}) {$\v$};
+\node[font=\footnotesize] at (335,579) {$t$ (years)};
+\node[font=\footnotesize,rotate=90] at (16,260) {value (thousands)};
+\draw[line width=0.9pt] (88,{527-9.38*52}) -- ({88+46.9*4},{527-9.38*44})
+  -- plot[domain=4:10, smooth, samples=60] ({88+46.9*\x},{527-9.38*44*0.82^(\x-4)});
+\end{tikzpicture}
+\end{document}

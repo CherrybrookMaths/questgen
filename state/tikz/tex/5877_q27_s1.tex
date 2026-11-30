@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4991cm,y=0.05067cm]
+\foreach \a in {1,...,12} \draw[black!25,line width=0.4pt] (\a,0)--(\a,85);
+\foreach \v in {10,20,...,80} \draw[black!25,line width=0.4pt] (0,\v)--(12.5,\v);
+\draw[black!25,line width=0.4pt] (0,85)--(12.5,85)--(12.5,0);
+\draw[->] (0,0)--(12.9,0) node[anchor=west] {$A$};
+\draw[->] (0,0)--(0,89) node[anchor=east,xshift=-1pt] {$V$};
+\foreach \a in {2,4,...,12} \node[anchor=north] at (\a,-2.5) {\a};
+\foreach \v in {0,20,40,60,80} \node[anchor=east] at (-0.3,\v) {\v};
+\node at (6.5,97) {\textbf{Value versus age of cars}};
+\node at (6.1,-16.3) {Age (years)};
+\node[rotate=90] at (-1.78,40) {Value (\$'000)};
+\foreach \px/\py in {328/248,357/195,380/225,392/242,410/178,440/234,441/267,453/285,447/305,470/252,499/254,503/293,529/320,531/252,533/278,557/312,560/276,606/297,604/329,623/358,677/311,704/371,711/340,738/298}
+  \fill ({(\px-300)/39.3},{(435-\py)/3.99}) circle[radius=1.3pt];
+\draw[aux] (0,40)--(5,40)--(5,0);
+\draw[aux] (0,20)--(10,20)--(10,0);
+\draw[line width=0.9pt] (0.6,57.6)--(12.1,11.6);
+\fill (5,40) circle[radius=1.8pt];
+\fill (10,20) circle[radius=1.8pt];
+\node at (6.7,63.5) {$(5,\,40\,000)$};
+\draw[->] (6.1,58.6) to[bend left=20] (5.15,42.2);
+\node at (14.5,36.3) {$(10,\,20\,000)$};
+\draw[->] (12.3,32.4) to[bend right=20] (10.2,21.6);
+\end{tikzpicture}
+\end{document}

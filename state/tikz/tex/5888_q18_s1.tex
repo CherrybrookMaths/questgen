@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.028cm,y=0.028cm]
+\coordinate (A) at (0,0); \coordinate (B) at (275.8,0); \coordinate (C) at (106.1,106.0);
+\draw (A) -- (B) -- (C) -- cycle;
+% north lines
+\draw[->] (A) -- (0,170); \node[anchor=south] at (0,172) {$N$};
+\draw[->] (B) -- (275.8,170); \node[anchor=south] at (275.8,172) {$N$};
+% angle marks at A
+\draw plot[domain=45.05:90,samples=30,smooth] ({40*cos(\x)},{40*sin(\x)});
+\node at ({55*cos(67.5)},{55*sin(67.5)}) {$\theta$};
+\draw plot[domain=0:45.05,samples=30,smooth] ({30*cos(\x)},{30*sin(\x)});
+\node at ({82*cos(19)},{82*sin(19)}) {$44^\circ 57'$};
+% angle marks at B
+\draw plot[domain=148:180,samples=30,smooth] ({275.8+55*cos(\x)},{55*sin(\x)});
+\node at ({275.8+82*cos(165)},{82*sin(165)}) {$32^\circ$};
+\draw plot[domain=-212:90,samples=90,smooth] ({275.8+22*cos(\x)},{22*sin(\x)});
+\node at ({275.8+46*cos(-50)},{46*sin(-50)}) {$302^\circ$};
+% sides
+\node[anchor=south west,inner sep=1pt] at (199,66) {$200$};
+\node[anchor=south east,inner sep=1pt] at (53,75) {$150$};
+% points
+\node[anchor=north east] at (-2,-2) {$A$};
+\node[anchor=north west] at (277,-3) {$B$};
+\node[anchor=south] at (106.1,109) {$C$};
+\end{tikzpicture}
+\end{document}

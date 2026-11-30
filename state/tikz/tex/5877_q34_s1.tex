@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.018504cm,y=0.009187cm]
+\foreach \x in {100,200,...,600} \draw[black!30,line width=0.4pt] (\x,0)--(\x,1309);
+\foreach \y in {200,400,...,1200} \draw[black!30,line width=0.4pt] (0,\y)--(640,\y);
+\draw[black!30,line width=0.4pt] (-41,1309)--(640,1309);
+\draw[->] (0,0)--(640,0);
+\draw[->] (0,0)--(0,1312);
+\foreach \x in {100,200,...,600} \node[anchor=north,font=\small] at (\x,-14) {\x};
+\foreach \y in {200,400,...,1200} \node[anchor=east,font=\small] at (-8,\y) {\y};
+\node[anchor=north,font=\small] at (-14,-14) {0};
+\node[rotate=90] at (-78,511) {Dollars (\$)};
+\node at (310,-92) {Number of shirts};
+\node[anchor=west] at (645,0) {$x$};
+\draw[aux] (0,400)--(100,400)--(100,0);
+\draw[aux] (0,300)--(100,300);
+\draw[line width=0.9pt,->] (0,0)--(297,1188);
+\draw[line width=0.9pt,->] (0,100)--(505,1110);
+\foreach \x/\y in {0/0,100/400,200/800,0/100,100/300,200/500,300/700} \fill (\x,\y) circle[radius=1.6pt];
+\node[anchor=west] at (305,1188) {$R=4x$};
+\node[anchor=west] at (515,1100) {$C=2x+100$};
+\begin{scope}[x=0.0127cm,y=-0.0127cm,shift={(-298,-1075)}]
+\foreach \x in {383,465,551,632,714,815} \draw (\x,2)--(\x,108);
+\foreach \y in {2,38,73,108} \draw (383,\y)--(815,\y);
+\foreach \c/\a/\b/\cc/\d [count=\r] in {{$x$}/0/100/200/300,{$C$}/100/300/500/700,{$R$}/0/400/800/1200}{
+  \pgfmathsetmacro\yy{19+36*(\r-1)}
+  \node at (424,\yy) {\c}; \node at (508,\yy) {\a}; \node at (591,\yy) {\b}; \node at (673,\yy) {\cc}; \node at (764,\yy) {\d};}
+\end{scope}
+\end{tikzpicture}
+\end{document}

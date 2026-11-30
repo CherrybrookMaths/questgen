@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+% front face
+\draw (38,232) -- (38,365) -- (210,380) -- (210,243);
+\draw (38,232) -- (210,243) -- (527,148) -- (527,258) -- (210,380);
+% front arch (half ellipse on D--C)
+\draw[smooth, samples=60, domain=0:180] plot ({124+86*cos(\x)}, {237.5+5.5*cos(\x)-132*sin(\x)});
+% back arch (visible quarter)
+\draw[smooth, samples=40, domain=0:90] plot ({430+97*cos(\x)}, {148-112*sin(\x)});
+% top silhouette
+\draw (112,106) -- (430,36);
+% 24 cm
+\draw[aux, <->] (550,37) -- (550,258);
+\draw (537,37) -- (563,37); \draw (537,258) -- (563,258);
+\node[anchor=west] at (568,157) {24\,cm};
+% 52 cm
+\draw[aux, <->] (220,402) -- (538,282);
+\node at (410,372) {52\,cm};
+% 17 cm
+\draw[aux, <->] (38,395) -- (210,408);
+\draw (38,382) -- (38,408); \draw (210,395) -- (210,421);
+\node at (95,438) {17\,cm};
+\node[align=left, anchor=west] at (803,211) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

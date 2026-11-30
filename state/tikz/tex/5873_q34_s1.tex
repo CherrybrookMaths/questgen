@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.00757cm,y=-0.00757cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}},
+  v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=1.6mm},
+  vf/.style={circle,draw,fill=black,inner sep=0pt,minimum size=1.6mm},
+  cp/.style={font=\footnotesize}, fl/.style={font=\small\bfseries}]
+\coordinate (S) at (124,41); \coordinate (A) at (508,41); \coordinate (B) at (985,41);
+\coordinate (C) at (124,281); \coordinate (D) at (338,214); \coordinate (E) at (790,281); \coordinate (F) at (985,281);
+\coordinate (G) at (124,469); \coordinate (H) at (457,469); \coordinate (T) at (985,469);
+\draw[mid=0.56] (S)--(A); \draw[mid=0.55] (A)--(B); \draw[mid=0.57] (S)--(C); \draw[mid=0.56] (A)--(D);
+\draw[mid=0.55] (A)--(E); \draw[mid=0.55] (B)--(E); \draw[mid=0.58] (B)--(F); \draw[mid=0.58] (C)--(D);
+\draw[mid=0.59] (C)--(G); \draw[mid=0.54] (D)--(G); \draw[mid=0.55] (E)--(T); \draw[mid=0.58] (F)--(T);
+\draw[mid=0.56] (G)--(H); \draw[mid=0.54] (H)--(E); \draw[mid=0.54] (H)--(T);
+\draw[aux] (444,-45) .. controls (470,20) and (490,120) .. (505,250) .. controls (515,360) and (530,460) .. (548,540);
+\node[font=\small] at (405,-40) {cut};
+\foreach \n in {A,B,C,D,E,F,G,H} \node[v] at (\n) {};
+\node[vf] at (S) {}; \node[vf] at (T) {};
+\node[cp] at (305,12) {$4$}; \node[cp] at (745,12) {$7$}; \node[cp] at (90,165) {$10$}; \node[cp] at (446,160) {$3$};
+\node[cp] at (614,173) {$6$}; \node[cp] at (856,148) {$5$}; \node[cp] at (1024,174) {$4$}; \node[cp] at (234,210) {$6$};
+\node[cp] at (90,370) {$7$}; \node[cp] at (282,350) {$8$}; \node[cp] at (880,328) {$9$}; \node[cp] at (1024,370) {$2$};
+\node[cp] at (624,342) {$4$}; \node[cp] at (305,500) {$9$}; \node[cp] at (737,500) {$3$};
+\node[fl] at (305,-28) {4}; \node[fl] at (745,-28) {4}; \node[fl] at (45,165) {7}; \node[fl] at (474,160) {0};
+\node[fl] at (583,173) {0}; \node[fl] at (826,148) {2}; \node[fl] at (1062,174) {2}; \node[fl] at (234,172) {0};
+\node[fl] at (45,370) {7}; \node[fl] at (312,350) {0}; \node[fl] at (910,328) {6}; \node[fl] at (1062,370) {2};
+\node[fl] at (624,302) {4}; \node[fl] at (305,540) {7}; \node[fl] at (737,540) {3};
+\node[font=\footnotesize\bfseries] at (50,20) {source};
+\node[font=\footnotesize\bfseries] at (1060,490) {sink};
+\end{tikzpicture}
+\end{document}

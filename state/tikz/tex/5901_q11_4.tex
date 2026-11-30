@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (25,275) -- (380,275);
+\draw[->] (78,332) -- (78,14);
+\node[font=\large] at (365,296) {$x$};
+\node[font=\large] at (58,26) {$y$};
+\node at (64,222) {$5$};
+\draw[line width=0.9pt, domain=33:215, smooth, samples=90] plot (\x, {275-38*exp(0.0139*(\x-78))});
+\end{tikzpicture}
+\end{document}
