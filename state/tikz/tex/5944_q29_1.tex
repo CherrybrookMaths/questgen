@@ -1,28 +1,17 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 % egg outline (owner's checker 30 Nov: "fix the eggs"): narrower at the top, broader at the bottom, like the paper's
-\newcommand\egg[4]{plot[variable=\t,domain=0:354,samples=60,smooth cycle] ({#1+#3*cos(\t)*(1+0.18*sin(\t))},{#2+#4*(sin(\t)-0.08)})}
-% checker 30 Nov (2nd): "Make the eggs look more like the original diagram as it is more realistic." Tray eggs get the paper's
-% darker crescent on the lower right and a white highlight upper left (flat greys, no gradients); outline at house 0.6pt.
-% \realegg{x}{y}{rx}{ry}{body colour}{shadow colour}{highlight colour}
-\newcommand\realegg[7]{%
-  \begin{scope}\clip \egg{#1}{#2}{#3}{#4};
-    \fill[#6] \egg{#1}{#2}{#3}{#4};
-    \fill[#5] \egg{#1-0.2*#3}{#2-0.1*#4}{#3}{#4};
-    \fill[#7, rotate around={-28:(#1-0.42*#3,#2-0.42*#4)}] (#1-0.42*#3,#2-0.42*#4) ellipse[x radius=0.13*#3, y radius=0.36*#4];
-  \end{scope}
-  \draw \egg{#1}{#2}{#3}{#4};}
+\newcommand\egg[4]{plot[variable=\t,domain=0:354,samples=60,smooth cycle] ({#1+#3*cos(\t)*(1+0.13*sin(\t))},{#2+#4*(sin(\t)-0.06)})}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
 \draw[rounded corners=20] (255,22) rectangle (925,192);
 \draw (275,192)--(290,215)--(890,215)--(905,192);
 \foreach \i in {0,...,8} {
   \pgfmathsetmacro\xa{318+69.6*\i}
-  \ifnum\i<6 \realegg{\xa}{60}{30}{42}{black!33}{black!47}{black!12}\else\realegg{\xa}{60}{30}{42}{white}{black!12}{white}\fi
-}
-\foreach \i in {0,...,8} {
   \pgfmathsetmacro\xb{308+71.2*\i}
-  \ifnum\i<6 \realegg{\xb}{142}{31}{44}{black!33}{black!47}{black!12}\else\realegg{\xb}{142}{31}{44}{white}{black!12}{white}\fi
+  \ifnum\i<6 \def\f{black!35}\else\def\f{white}\fi
+  \draw[fill=\f] \egg{\xa}{60}{30}{42};
+  \draw[fill=\f] \egg{\xb}{142}{31}{44};
 }
 \draw[rounded corners=4] (5,82) rectangle (220,192);
 \node at (112,110) {Brown eggs (12)};

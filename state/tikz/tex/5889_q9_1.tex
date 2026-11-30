@@ -6,11 +6,10 @@
   % bar (Dogs = 20)
   \draw[shade] (140,46) rectangle (236,646);
   % minor grid (every 0.4 students)
-  % checker 30 Nov: "Please remove the background/grid lines behind the bar.": no grid in the strips either side of the bar (125-140, 236-248); grid starts at the x=248 line
-  \foreach \k in {1,...,49}{ \draw[black!30, line width=0.3pt] (248,{646-12*\k}) -- (728,{646-12*\k}); }
+  \foreach \k in {1,...,49}{ \draw[black!30, line width=0.3pt] (125,{646-12*\k}) -- (140,{646-12*\k}); \draw[black!30, line width=0.3pt] (236,{646-12*\k}) -- (728,{646-12*\k}); }
   % checker 30 Nov: "remove the extra lines around the bar": the thin vertical grid lines either side of the bar are gone
   % major grid
-  \foreach \k in {1,...,9}{ \draw[black!50, line width=0.4pt] (248,{646-60*\k}) -- (728,{646-60*\k}); }
+  \foreach \k in {1,...,9}{ \draw[black!50, line width=0.4pt] (125,{646-60*\k}) -- (140,{646-60*\k}); \draw[black!50, line width=0.4pt] (236,{646-60*\k}) -- (728,{646-60*\k}); }
   \foreach \xx in {248,308,368,428,488,548,608,668}{ \draw[black!50, line width=0.4pt] (\xx,46) -- (\xx,646); }
   % frame / axes
   \draw (125,46) -- (728,46);

@@ -23,7 +23,7 @@ db.execute('update solutions set latex=? where id=?', (
 meta_note(s, 'Checker 30 Nov ("make the answer to be b"): the paper keyed option C, whose points all lie on one straight line (r = -1); r = -0.87 is strong negative with some scatter, which is option B. Key changed to B.')
 done.append('HH Q8 key B')
 
-# 2. 2025 Hunters Hill Q13 (8393): the paper asks the bearing of O from Barry (310 deg, not an option) but keys 130 deg, the bearing of Barry from O
+# 2. (REVERTED in v379: the checker approved Q13 as printed at 3:56 pm) 2025 Hunters Hill Q13 (8393): the paper asks the bearing of O from Barry (310 deg, not an option) but keys 130 deg, the bearing of Barry from O
 rep('parts', 'latex', 13313, 'What is the bearing of $O$ from Barry?', 'What is the bearing of Barry from $O$?')
 s = db.execute('select id from solutions where part_id=13313 or question_id=8393').fetchone()[0]
 rep('solutions', 'latex', s, 'The bearing of $O$ from Barry is $130^\\circ$.', 'Triangle $OAB$ is isosceles ($OA=OB=2$ km) with $\\angle OAB=50^\\circ$ (alternate angles with the north line at $O$), so $\\angle OBA=50^\\circ$ and $\\angle AOB=80^\\circ$.\n\nThe bearing of Barry from $O$ is $50^\\circ+80^\\circ=130^\\circ$.')

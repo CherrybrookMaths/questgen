@@ -6,17 +6,11 @@
 \treewidth{1}{Apple}\treewidth{1}{Samsung}\treewidth{1}{Huawei}
 \treewidth{2}{Apple}\treewidth{2}{Samsung}\treewidth{2}{Huawei}
 \treecolumns{2}
-% checker 30 Nov: "move the first huawei and apple so they are centered": level-1 labels centred in their column
-\makeatletter
-\newcommand\treenodec[4]{\coordinate (#1-in) at ({\treeX{#2}-\treepad},#3);
-  \tree@kk=#2 \coordinate (#1-out) at (\csname tree@S\the\tree@kk\endcsname,#3);
-  \node[tree outcome, anchor=mid] (#1) at ({\treeX{#2}+0.5*\treeW{#2}},#3) {#4};}
-\makeatother
 \begin{tikzpicture}
   \treeroot{r}{0cm}
-  \treenodec{A}{1}{5.25cm}{Apple}
+  \treenode{A}{1}{5.25cm}{Apple}
   \treenode{S}{1}{0cm}{Samsung}
-  \treenodec{H}{1}{-5.25cm}{Huawei}
+  \treenode{H}{1}{-5.25cm}{Huawei}
   \treenode{AA}{2}{7cm}{Apple}\treenode{AS}{2}{5.25cm}{Samsung}\treenode{AH}{2}{3.5cm}{Huawei}
   \treenode{SA}{2}{1.75cm}{Apple}\treenode{SS}{2}{0cm}{Samsung}\treenode{SH}{2}{-1.75cm}{Huawei}
   \treenode{HA}{2}{-3.5cm}{Apple}\treenode{HS}{2}{-5.25cm}{Samsung}\treenode{HH}{2}{-7cm}{Huawei}
