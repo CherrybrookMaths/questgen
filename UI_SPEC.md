@@ -1720,3 +1720,5 @@ clarifying, "I want the back page to be empty". Supersedes the 19 Nov rule (exam
   before it, none after the last); Word repaginates the rest itself, so its page count on another machine is not guaranteed.
 - Code: 24_exams.js xPreview (blank), 30_word.js. Tests: `print: every exam document has an odd number of pages …` (flows), `worksheets:
   Fit the page … odd pages`, the stacked checks (blank pages aside, the guide starts on an odd page).
+
+**A fix that removes a diagram (30 Nov).** Owner, on QID 7356 (2021 Norwest AT4 Q20, the barrel drawing removed at the checker's request): "this question is not approving". The removed figure's fig_done entry kept the question in "Fixed and back for you" with no diagram left to approve. Only figures the question still shows wait for a decision (08_review.js doneOpen); the removal itself is approved with the question.

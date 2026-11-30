@@ -3922,6 +3922,21 @@ async function trig1125(browser, base, seed) {
     assert(r.n === 0 && r.wait === 1 && r.tag === '', `a paper whose only item is a diagram sent to Claude: ${JSON.stringify(r)}`);
     return `doc ${r.doc}: nothing left for the checker, 1 waiting on Claude, no tag`;
   });
+  // owner 30 Nov (QID 7356): "this question is not approving": a redraw request answered by removing the diagram must not stay "back"
+  await check('review: a fix that removed the diagram leaves nothing "back", and an approved question is not held open by it', page, async () => {
+    const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length), k = 'q' + q.id; if (!q) return {none: true};
+      const was = reviews[k], gone = q.doc + '_q999_gone';
+      reviews[k] = {...(was || {}), status: 'approved', fig: {}, fig_done: {[gone]: 'remove this drawing -> removed'}};
+      const out = {back: backQ(q), open: openFix(reviews[k], q), still: openFix(reviews[k])};
+      reviews[k] = {...reviews[k], fig_done: {[figKeys(q).all[0]]: 'redraw -> redrawn'}};
+      out.liveBack = backQ(q);
+      if (was === undefined) delete reviews[k]; else reviews[k] = was;
+      return {...out, id: q.id} });
+    assert(!r.none, 'no question with a diagram in the fixture');
+    assert(!r.back && !r.open, `a removed diagram kept QID ${r.id} back/open: ${JSON.stringify(r)}`);
+    assert(r.liveBack, `a redrawn diagram the question still shows must stay back for approval: ${JSON.stringify(r)}`);
+    return `QID ${r.id}: removed diagram not back; a live redraw still is`;
+  });
   await check('standard trig: the exam builders list the same six rows; a home in them makes no review work', page, async () => {
     await page.evaluate(() => { location.hash = 'exams' }); await page.waitForFunction(() => view === 'exams', null, {timeout: 15000});
     await page.evaluate(() => EXAS.fresh()); await page.waitForSelector('#exTopics .extile', {timeout: 15000});

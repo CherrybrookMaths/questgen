@@ -3254,10 +3254,14 @@ const RKEY={_g:null,
 // owner 17 Nov: "are the 5 papers in auto approve really ready? what about the flagged checks". A question is still open while it
 // is flagged, has a diagram with changes requested, or has a diagram Claude redrew from a request (fig_done) that the checker has
 // not approved again: the redraw needs its second check before anything in the paper counts as approved.
-const openFix=r=>!!r&&(r.status==='flagged'||Object.values(r.fig||{}).includes('changes')||Object.keys(r.fig_done||{}).some(k=>!(r.fig||{})[k]));
+// owner 30 Nov (QID 7356, "this question is not approving"): a redraw request answered by REMOVING the diagram left a fig_done entry for a
+// figure the question no longer has, so it stayed in "Fixed and back for you" with nothing to approve. Only figures the question still
+// shows can wait for a decision (q given: its figure keys; without q, as before).
+const doneOpen=(r,q)=>Object.keys(r?.fig_done||{}).filter(k=>!(r.fig||{})[k]&&(!q||figKeys(q).all.includes(k)));
+const openFix=(r,q)=>!!r&&(r.status==='flagged'||Object.values(r.fig||{}).includes('changes')||doneOpen(r,q).length>0);
 let _flagMemo=null;
 function flagsIn(doc){if(!_flagMemo){_flagMemo={};setTimeout(()=>{_flagMemo=null},0);
-    for(const q of (B?.questions||[])){if(q.dup_of)continue;const r=reviews['q'+q.id];if(openFix(r))(_flagMemo[q.doc]=_flagMemo[q.doc]||[]).push(q.id)}}
+    for(const q of (B?.questions||[])){if(q.dup_of)continue;const r=reviews['q'+q.id];if(openFix(r,q))(_flagMemo[q.doc]=_flagMemo[q.doc]||[]).push(q.id)}}
   return (typeof RKEY!=='undefined'&&RKEY.docsOf?RKEY.docsOf(String(doc)):[doc]).flatMap(d=>_flagMemo[+d]||[])}
 const paperOK=doc=>reviews['paper_'+doc]?.status==='approved'&&!flagsIn(doc).length;
 const chkFigsAll=q=>q.tri?(q.tri.chk_figs||[]).filter(redrawable):qFigs(q);
@@ -3273,7 +3277,7 @@ let _esc={};function escalated(doc){return doc in _esc?_esc[doc]:_esc[doc]=B.que
 const chkFigs=q=>chkFigsAll(q).filter(k=>figRisk(k)[0]!=='High'||spotSet().has(k)||reviews['q'+q.id]?.fig?.[k]||escalated(q.doc));
 // owner 17 Nov: "exams should never get throug[h] until all flags are fixed": a question with a diagram change request counts as
 // flagged (not approved: out of the tutors' Bank and the exam builder) until the redraw is approved
-function qState(q){const rv=reviews['q'+(q.dup_of||q.id)],r=rv?.status; if(rv&&rv.status!=='flagged'&&openFix(rv)) return 'flagged'; if(r) return r; const t=q.tri?.tier; if(t==='auto'&&paperOK(q.doc)) return 'approved'; return null}
+function qState(q){const rv=reviews['q'+(q.dup_of||q.id)],r=rv?.status; if(rv&&rv.status!=='flagged'&&openFix(rv,q.dup_of?undefined:q)) return 'flagged'; if(r) return r; const t=q.tri?.tier; if(t==='auto'&&paperOK(q.doc)) return 'approved'; return null}
 // a call Claude raised (site/project/open_decisions.json -> q.decide) is always a decision, imported or not (owner 13 Nov:
 // "isn't that the point of your calls? or is your decision different": import notes are raised as calls, never as loose notes)
 function needsDecision(q){if(reviews['q'+q.id]?.status==='flagged'||q.decide)return true;
@@ -3294,7 +3298,7 @@ function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.pus
   for(const [k,v] of Object.entries(r.fig||{}))if(v==='changes')rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',r.fig_notes?.[k]||'(no request written)']);
   return `<div class="backbox wait"><h4>Waiting for Claude: your flag</h4><table><tbody>${rows.map(([w,a])=>`<tr><th>${esc(w)}</th><td>${esc(a)}</td></tr>`).join('')}</tbody></table><div class="help">Claude fixes it on the next request from Steve or a comment sent to Claude; it then moves to "Fixed and back for you".</div></div>`}
 function backQ(q){if(q.dup_of)return false;const r=reviews['q'+q.id];if(!r||waitR(r))return false;
-  return (r.status==='flagged'&&!!r.fixed)||Object.keys(r.fig_done||{}).some(k=>!(r.fig||{})[k])}
+  return (r.status==='flagged'&&!!r.fixed)||doneOpen(r,q).length>0}
 function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
 function isTodo(q,f){if(q.dup_of)return false;if(f==='tags')return !reviews['q'+q.id]?.home&&!partsDone(q);   // a hidden copy follows the copy that was reviewed
   if(f==='decide')return reviews['q'+q.id]?.status!=='approved'||callOpen(q);if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
@@ -3347,7 +3351,7 @@ function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k
   // owner 30 Nov (a paper read "Still to do" while its only item was a diagram change sent to Claude): "OK that flag should only appear if
   //   there is something ACTIVE for the checker (which is a he) to do." A diagram waiting on Claude is `wait`, not `left`: it keeps the paper
   //   from counting as cleared (17 Nov rule above; 32_papers_q.js) but no longer makes the "Still to do" tag, the row highlight or the step badge
-  const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r)}).length;total.diagrams+=fx;
+  const fx=qs.filter(q=>{const r=reviews['q'+q.id];return !q.dup_of&&r&&r.status!=='flagged'&&openFix(r,q)}).length;total.diagrams+=fx;
   const ready=ids.map(paperReady).filter(Boolean);left.sample+=ready.length;
   const n=STEPS.reduce((a,[k])=>a+left[k],0);
   return {doc:main,ids,left,total,ready,n,wait:fx,at:(STEPS.find(([k])=>left[k]>0)||[])[0]||null}}
@@ -3405,7 +3409,7 @@ function renderInbox(){const box=$('#inboxBox');if(!box||!B)return;
   box.innerHTML=`<div class="ihd"><h2>Review</h2><p class="sub">What is waiting for you. Papers are walked one at a time, top to bottom.</p></div>
     ${(()=>{const bq=B.questions.filter(backQ);if(!bq.length)return '';
       const what=q=>{const r=reviews['q'+q.id]||{};if(r.status==='flagged'&&r.fixed)return fixTxt(r.fixed.note);
-        const k=Object.keys(r.fig_done||{}).find(k=>!(r.fig||{})[k]);return k?splitDone(r.fig_done[k],r.fig_notes?.[k]).fix:''};
+        const k=doneOpen(r,q)[0];return k?splitDone(r.fig_done[k],r.fig_notes?.[k]).fix:''};
       const rows=bq.slice(0,6).map(q=>`<li><b>${qid(q)}</b> <span class="muted">${esc(srcLine(q))}</span><span class="rv-bkwhat">${esc(what(q))}</span></li>`).join('');
       return card('back',bq.length,'Fixed and back for you','Claude fixed these after your flag or change request. Check each one and approve it, or flag it again.','#review/list/back','',
         `<ul class="rv-bklist">${rows}</ul>${bq.length>6?`<a class="imore" href="#review/list/back">${bq.length-6} more · Check them all →</a>`:`<a class="imore" href="#review/list/back">Check them now →</a>`}`).replace('class="icard"','class="icard rv-back"')})()}
@@ -3482,7 +3486,7 @@ function doneHTML(done,ask){const d=splitDone(done,ask);
 // redrawn after the approval; the badge says "text approved · redrawn diagram needs your OK" instead of "approved".
 function backBoxHTML(q,r){if(waitR(r)&&!q.dup_of)return waitBoxHTML(r);if(!r||!backQ(q))return '';const rows=[];
   if(r.status==='flagged'&&r.fixed)rows.push(['Question',r.note||'(no note written)',fixTxt(r.fixed.note)]);
-  for(const [k,done] of Object.entries(r.fig_done||{})){if((r.fig||{})[k])continue;const d=splitDone(done,r.fig_notes?.[k]);
+  for(const k of doneOpen(r,q)){const done=r.fig_done[k];const d=splitDone(done,r.fig_notes?.[k]);
     rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',d.ask||'none: redrawn by Claude in a rule sweep',d.fix||'redrawn '+d.when])}
   if(!rows.length)return '';
   return `<div class="backbox"><h4>Back for you: your original flag and what Claude changed</h4><table><thead><tr><th></th><th>Your original flag</th><th>What Claude changed</th></tr></thead><tbody>${rows.map(([w,a,f])=>`<tr><th>${esc(w)}</th><td>${noteTxt(a)}</td><td>${noteTxt(f)}</td></tr>`).join('')}</tbody></table><div class="help">Compare with the source page and, for diagrams, the Before → now pictures below. Approve, or flag it again.</div></div>`}
@@ -3739,7 +3743,7 @@ function renderReview(){RUNDO.render();
   $('#rout').innerHTML=`${backBoxHTML(q,r)}${q.old?`<div class="oldsyl"><b>Old syllabus (2017 only):</b> ${tex(q.old)}</div>`:''}${q.std?`<div class="stdsyl"><b>Mathematics Standard, not ${esc(QG.courseData.short)}:</b> ${esc(q.std)}</div>`:''}
     <div class="row">${d.parse_path?`<span class="badge ${d.parse_path==='scan'?'b-scan':'b-acc'}">${esc(d.parse_path)}</span>`:''}
       ${q.tri?'':`${q.queues.includes('review')?'<span class="badge b-bad">parse flagged</span>':''}`}
-      ${r?.status==='approved'&&openFix(r)?`<span class="badge b-gen" title="The question and solution were approved; a diagram was redrawn after that and needs your OK">text approved · redrawn diagram needs your OK</span>`:r?.status?`<span class="badge ${r.status==='approved'?'b-ok':'b-bad'}">${r.status}</span>`:''}
+      ${r?.status==='approved'&&openFix(r,q)?`<span class="badge b-gen" title="The question and solution were approved; a diagram was redrawn after that and needs your OK">text approved · redrawn diagram needs your OK</span>`:r?.status?`<span class="badge ${r.status==='approved'?'b-ok':'b-bad'}">${r.status}</span>`:''}
       <span class="muted" style="font-size:13px">${esc(docLabel(d))} · Section ${esc(q.section||'–')}${q.marks!=null?' · '+q.marks+(q.marks===1?' mark':' marks'):''}</span></div>
     <h3 style="margin:0;font-size:20px">${qid(q)} <span class="muted" style="font-size:15px;font-weight:400">${esc(srcLine(q))}</span></h3>
     ${rfilter==='sample'?sampleBanner(q.doc):''}${rfilter==='decide'&&RMODE==='paper'?PCALL.html(docIds(q.doc)):''}${whyHTML(q)}
@@ -7219,7 +7223,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'a7d1cf634dcc502c',stale:false,t:null,at:0,
+const FRESH={build:'2e4944da70a9cda7',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
