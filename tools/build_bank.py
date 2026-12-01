@@ -85,10 +85,30 @@ figtab = {os.path.basename(r['png_path'])[:-4]: r['redraw_table_id'] for r in db
 noorig = {os.path.basename(r['png_path'])[:-4] for r in db.execute("select png_path from figures where page=0 and bbox='[]'")}
 ovs = json.load(open(paths.S + 'tikz/overlay_scores.json')) if os.path.exists(paths.S + 'tikz/overlay_scores.json') else {}
 figs, packs = {}, collections.defaultdict(dict)
-_svg_have, _svg_kept = {}, 0   # the diagram packs as they are now (see below: a redraw with no local SVG keeps this copy)
+import sys; sys.path.insert(0, P + 'tools'); import packs as _packs
+_svg_have, _svg_kept = {}, []   # the diagram packs as they are now (see below: a redraw this lane did not change keeps this copy)
 for _g in glob.glob(P + 'site/data/svg/g*.json'):
     try: _svg_have.update(json.load(open(_g)))
     except ValueError: pass
+# owner 1 Dec: "Yeah lets do that, can u make those fixes" (v387: 5 redraws another session had re-drawn and published were rebuilt here
+# from this checkout's older tikz/ outputs). An entry is built from tikz/svg only when the live pack lacks it or this lane changed its
+# source (tools/packs.py build_from_local); otherwise the live copy stays. A pack whose live copy is unknown falls back to the local one.
+_live = _packs.live_entries(('svg',))
+_live_e = {k: h for m in _live.values() if m for k, h in m.items()}
+_live_keys = set(_live_e) | {k for k in _svg_have if _live.get('data/svg/%s.json' % _packs.group_of('svg', k.split('_')[0])) is None}
+_lane = _packs.lane_redraws()
+_svg_off = []   # kept entries that differ from the live copy (batch_check blocks them)
+
+
+def _from_build(k, svg):
+    if os.path.getsize(svg) > 3_000_000:   # (stipple is now real dots, so SVGs stay small)   # pattern fills explode into thousands of SVG paths: ship a 300 dpi PNG instead
+        pdf = P + 'tikz/build/%s.pdf' % k; hi = P + 'tikz/hi/%s' % k
+        os.makedirs(P + 'tikz/hi', exist_ok=True)
+        subprocess.run(['pdftoppm', '-png', '-r', '300', '-singlefile', pdf, hi], check=True)
+        return 'data:image/png;base64,' + base64.b64encode(open(hi + '.png', 'rb').read()).decode()
+    return 'data:image/svg+xml;base64,' + base64.b64encode(open(svg, 'rb').read()).decode()
+
+
 for k, r in res.items():
     c = chk.get(k, {})
     tid = figtab.get(k)
@@ -100,24 +120,27 @@ for k, r in res.items():
                    ov=[ovs[k]['orig_covered'], ovs[k]['redraw_covered']] if k in ovs and 'orig_covered' in ovs[k] else None, v=r.get('version', 1),
                    **({'no': 1} if k in noorig else {}))
     svg = P + 'tikz/svg/%s.svg' % k
-    if r['status'] in ('ok', 'approx') and not os.path.exists(svg) and k in _svg_have:
+    if r['status'] not in ('ok', 'approx'): continue
+    if _packs.build_from_local(k, _live_keys, _lane, svg, paths.S + 'tikz/tex/%s.tex' % k):
+        packs[k.split('_')[0]][k] = _from_build(k, svg)
+    elif k in _svg_have:
         # night runs 19-20 Nov: in a fresh clone tikz/svg/ is empty (build output, not in git), and this loop wrote all 32 diagram
-        # packs as {}; a redraw with no local SVG now keeps the copy the pack already holds (the live one after fetch_published)
-        packs[k.split('_')[0]][k] = _svg_have[k]; _svg_kept += 1
-    elif r['status'] in ('ok', 'approx') and os.path.exists(svg):
-        if os.path.getsize(svg) > 3_000_000:   # (stipple is now real dots, so SVGs stay small)   # pattern fills explode into thousands of SVG paths: ship a 300 dpi PNG instead
-            pdf = P + 'tikz/build/%s.pdf' % k; hi = P + 'tikz/hi/%s' % k
-            os.makedirs(P + 'tikz/hi', exist_ok=True)
-            subprocess.run(['pdftoppm', '-png', '-r', '300', '-singlefile', pdf, hi], check=True)
-            packs[k.split('_')[0]][k] = 'data:image/png;base64,' + base64.b64encode(open(hi + '.png', 'rb').read()).decode()
-        else:
-            packs[k.split('_')[0]][k] = 'data:image/svg+xml;base64,' + base64.b64encode(open(svg, 'rb').read()).decode()
+        # packs as {}; a redraw keeps the copy the pack already holds (the live one after fetch_published)
+        v = _svg_have[k]
+        if k in _live_e and _packs.entry_sha(v) != _live_e[k]:
+            cand = _from_build(k, svg) if os.path.exists(svg) else None   # the local pack was rewritten earlier: the build may be the live copy
+            if cand and _packs.entry_sha(cand) == _live_e[k]: v = cand
+            else: _svg_off.append(k)
+        packs[k.split('_')[0]][k] = v
+        if os.path.exists(svg) and os.path.getsize(svg) <= 3_000_000 and _from_build(k, svg) != v: _svg_kept.append(k)
+    elif os.path.exists(svg):   # the live pack has it but this one lost it: the local build is all there is (batch_check compares)
+        packs[k.split('_')[0]][k] = _from_build(k, svg)
 dbkeys = {os.path.basename(r['png_path'])[:-4] for r in db.execute('select png_path from figures')}
 figs = {k: v for k, v in figs.items() if k in dbkeys or v['status'] != 'keep_crop'}   # photos removed from the database leave the bank too (solution-document figures are not in the figures table, so keep those)
 # owner 15 Nov (via workflow brief): "Lets do ... 4" -> fewer published files: the redraw packs are written as 8 group
 # files data/svg/g<doc % 8>.json, not one per paper (tools/packs.py; the page picks the group in 05_figures.js PACK_G)
-import sys; sys.path.insert(0, P + 'tools'); import packs as _packs
-if _svg_kept: print(f'svg: {_svg_kept} redraw(s) without a local SVG kept from the existing packs (tikz/svg is build output)')
+if _svg_kept: print(f'svg: kept the live copy of {len(_svg_kept)} redraw(s) whose local tikz/ build differs but whose source this lane did not change: {" ".join(sorted(_svg_kept)[:20])}{" ..." if len(_svg_kept) > 20 else ""}')
+if _svg_off: print(f'svg: WARNING {len(_svg_off)} redraw(s) here differ from the live copy and no local build matches it: {" ".join(sorted(_svg_off))}; re-place the live packs (tools/fetch_published.py --place-assets), then build again (batch_check blocks)')
 _packs.write_groups('svg', packs)
 for _f in _packs.leftovers('svg'):   # a per-paper file from an older build would be published for nothing: archive it
     os.makedirs(_packs.ARCH + 'svg', exist_ok=True); os.replace(P + 'site/data/svg/' + _f, _packs.ARCH + 'svg/' + _f)

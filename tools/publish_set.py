@@ -74,13 +74,20 @@ def publishable():
 PAGE_CODE = ('page_src', 'tools/page_test.js', 'tools/build_page.py', 'site/vendor', 'tools/vendor_manifest.json')
 
 
-def page_code_changed():
+def changed_since_publish(*pathspecs):
+    """Files under `pathspecs` that differ from the last "publish vNNN" commit in this checkout's history (committed, staged, unstaged
+    or untracked), i.e. what THIS lane changed: after publish_lane.py begin merged origin/main, that commit is the live publish.
+    ['(no publish commit)'] when there is none. One copy: page_code_changed() and packs.lane_redraws() call it."""
     import subprocess
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     g = lambda *a: subprocess.run(['git', '-C', root, *a], capture_output=True, text=True).stdout.split()
     last = g('log', '-1', '--format=%H', '--grep=^publish v')
     if not last: return ['(no publish commit)']
-    return g('diff', '--name-only', last[0], '--', *PAGE_CODE) + g('ls-files', '--others', '--exclude-standard', '--', *PAGE_CODE)
+    return g('diff', '--name-only', last[0], '--', *pathspecs) + g('ls-files', '--others', '--exclude-standard', '--', *pathspecs)
+
+
+def page_code_changed():
+    return changed_since_publish(*PAGE_CODE)
 
 
 def arg(flag):

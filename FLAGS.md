@@ -101,6 +101,13 @@ Setting it up (a supervised session, once; the tasks cannot be switched in place
      drawings), then `python3 tools/asset_upload_plan.py`, one Artifact upload per pack it lists, `python3 tools/asset_manifest.py`, before
      the publish. batch_check blocks (in a lane publish) a changed redraw that is not rendered or not in its pack, and a pack whose upload is
      missing; handback_check.py (step 4) refuses to call it live when the pack's sha256 did not change in that publish.
+     **Only this lane's redraws are rebuilt** (1 Dec: the v387 lane rebuild put this checkout's 30 Nov tikz/ outputs over 5 redraws a flag run
+     had published in v386; caught by hand; owner: "Yeah lets do that, can u make those fixes"): build_bank.py builds a pack entry from
+     tikz/svg only when the live pack lacks it or its `state/tikz/tex` source changed since the last publish commit AND the render is newer
+     than the source; otherwise it keeps the live copy and prints the ids kept. batch_check blocks any svg/cmp entry that differs from the
+     live copy while its source did not change (tools/packs.py `live_entries`, `build_from_local`, `live_reverts`; the live entries are noted
+     in work/live_packs.json whenever the local pack is the live copy, e.g. after `fetch_published.py --place-assets`). Self-test:
+     `python3 tools/packs.py --test-keep-live`.
      After each diagram fix `python3 tools/label_overlap.py <ids>` must exit 0 (DIAGRAM_SPEC 3a; owner 25 Nov via the checker: "MOST of the issues in diagrams come from the label overlapping with the graph or with anotehr label. this SHOULD NOT happen on initial draw, check for this specifically."); a label it names is moved before the hand-back.
    - Text or solution flag: edit the database (copy questions.db into archive/ first; `QG_LANE=flags` for tools that insert rows). Mistakes in
      the paper are fixed (PARSE_SPEC "Mistakes in the paper are fixed"); record the change in the solution meta (`edited_from_original` /

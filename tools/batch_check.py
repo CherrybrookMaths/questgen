@@ -86,14 +86,11 @@ if nosvg: W(f'{len(nosvg)} redraws have no compiled SVG/PNG (tikz_render.sh): {"
 # can it show as fixed but the bank not be republishes"). A redraw whose source changed since the last publish must be rendered (tikz/svg
 # newer than its .tex) and in its pack as rendered; then the asset-store check below asks for the pack's re-upload. Blocker in a lane publish.
 try:
-    import subprocess as _sp, base64 as _b64, packs as _pk
-    _last = _sp.run(['git', '-C', P, 'log', '-1', '--format=%H', '--grep=^publish v'], capture_output=True, text=True).stdout.strip()
-    _tex = set(_sp.run(['git', '-C', P, 'diff', '--name-only', _last, '--', 'state/tikz/tex'], capture_output=True, text=True).stdout.split()) if _last else set()
-    _tex |= set(_sp.run(['git', '-C', P, 'ls-files', '--others', '--exclude-standard', 'state/tikz/tex'], capture_output=True, text=True).stdout.split())
+    import base64 as _b64, packs as _pk
     _stale = []
-    for _t in sorted(_tex):
-        _k = os.path.basename(_t)[:-4]
-        if not _t.endswith('.tex') or not os.path.exists(P + _t) or _st.get(_k) not in ('ok', 'approx'): continue
+    for _k in sorted(_pk.lane_redraws()):   # the redraw sources this lane changed since the last publish (one copy, in packs.py)
+        _t = f'state/tikz/tex/{_k}.tex'
+        if not os.path.exists(P + _t) or _st.get(_k) not in ('ok', 'approx'): continue
         _svg = P + f'tikz/svg/{_k}.svg'
         if not os.path.exists(_svg) or mt(_svg) < mt(P + _t): _stale.append(f'{_k} (not rendered since its source changed: tools/tikz_render.sh {_k})'); continue
         _pf = P + f'site/data/svg/{_pk.group_of("svg", _k.split("_")[0])}.json'
@@ -243,11 +240,19 @@ try:
     # upload a pack that lost redraws: every redraw the bank lists (status ok/approx) must have its picture in its group
     _bk = json.load(open(P + 'site/data/bank.json'))
     _want = {k for k, f in (_bk.get('figs') or {}).items() if f.get('status') in ('ok', 'approx')}
-    _have = set()
-    for _f in glob.glob(P + 'site/data/svg/g*.json'):
-        _have |= set(json.load(open(_f)))
+    _loc = {os.path.relpath(_f, P + 'site'): json.load(open(_f)) for _f in glob.glob(P + 'site/data/svg/g*.json') + glob.glob(P + 'site/data/cmp/g*.json')}
+    _have = {k for _p, _m in _loc.items() if _p.startswith('data/svg/') for k in _m}
     _lost = sorted(_want - _have)
     if _lost: B(f'packs: {len(_lost)} redrawn diagram(s) missing from the data/svg packs (e.g. {_lost[:3]}): rebuild with the live packs in place (tools/fetch_published.py --place-assets), never upload these')
+    # owner 1 Dec: "Yeah lets do that, can u make those fixes" (v387: a rebuild here put back 5 redraws another session had re-drawn and
+    # published): an svg/cmp pack entry that differs from the LIVE copy while this lane did not change that redraw's source is a revert
+    _rv = _packs.live_reverts(_loc, _packs.live_entries(), _packs.lane_redraws())
+    _unk = sorted(p for p, k in _rv if k is None)
+    _rv = sorted(k for p, k in _rv if k)
+    if _rv: B(f'packs: {len(_rv)} redraw pack entr(ies) differ from the live copy but their source (state/tikz/tex) did not change since the last publish, '
+              f'so publishing would revert another session\'s redraw: {", ".join(_rv[:10])}. Re-place the live packs (tools/fetch_published.py --place-assets), then tools/build_bank.py')
+    if _unk: B(f'packs: {", ".join(_unk[:6])} differ(s) from the live copy, which this checkout has not held since its last upload, so a revert cannot be ruled out: '
+               'fetch and place the live packs (tools/fetch_published.py, then --place-assets / --place), then tools/build_bank.py')
 except Exception as e:
     B(f'packs check could not run: {e}')
 # owner 21 Nov ("This should really be done every night so it stays lean"): tools/lean_check.py findings are warnings here
