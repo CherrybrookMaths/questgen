@@ -146,5 +146,23 @@
   },
   "notes": "No import running, no requests. Restored questions_20261128-2229 (matches v368). Fetched 60 published files + 40 asset packs (one read each); Pillow/pymupdf needed installing into /usr/local python (python3 -m pip). Folder rescan: 8 search_files calls (ancestors, pageSize 1000, orderBy modifiedTime desc), 7,067 items: 0 new, 0 copies, 0 moved, 31 missing (unchanged). Reviews export 6 pages (pages 3-6 and difficulty by a subagent to keep the listing out of context). Images: 0 cleared. Difficulty: 225 ratings, database already held them. Lean: nothing to clean; no page_src/tools commits since last night. Rebuild changed only build stamps, so the site files were reverted and nothing was published (live stays v368). First full page test 278/287: caused by this run, site/data/version.json (untracked) kept the rebuilt build id after git checkout of review.html, so the page saw itself as stale; restored the live version.json and reran: 287/287 (dataSplit passed tonight). Database unchanged: no backup.",
   "effort": "light; folder listing and reviews export were most of the tool calls"
+ },
+ {
+  "night": "2026-12-01",
+  "started": "2026-12-01T22:12+11:00",
+  "finished": "2026-12-01T23:24+11:00",
+  "minutes": {
+   "setup_restore_fetch": 5,
+   "requests": 12,
+   "folder_rescan": 35,
+   "images": 2,
+   "difficulty": 1,
+   "lean": 3,
+   "prepublish_publish": 22,
+   "full_page_test": 6,
+   "backup_push": 2
+  },
+  "notes": "No import running (progress/jobs held a stale Standard batch 19 entry from 30 Nov, >12 h old; overwritten). Lock taken free, released v391. Restored questions_20261201-1644. One flags request (5:18 pm): St George Q31 C4 label 39->49 (TeX installed via apt for the render; that pulled a system Pillow that shadowed the 3.11 one until reinstalled with python3 -m pip), Q12 stem-and-leaf heading row; 3 left for Steve. Rescan by subagent: 74 per-folder pages, 0 new, 31 missing unchanged (the ancestors query of 29 Nov is far quicker: use it). Difficulty: 225, 0 changed. Lean: 9 findings (reviewer agent). First prepublish blocked only on the g20 svg pack re-upload; uploaded, second prepublish 0 blockers. The publish was refused until the live page and 7 data files were read; done by a subagent (the page source is too large for the main context). Published v391 incl. the owner-approved 1 Dec page code. Full test 297 passed.",
+  "effort": "medium-high: the publish view gate and the per-folder Drive walk took most of the time"
  }
 ]
