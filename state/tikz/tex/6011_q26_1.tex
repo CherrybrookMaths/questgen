@@ -14,12 +14,13 @@
 \ev{n6}{1110}{63}{}{}
 \ev{n7}{1110}{513}{}{26}
 \ev{n8}{1395}{272}{31}{31}
-\draw (0,245) rectangle (105,298); \node at (52,272) {Start};
-\draw (1437,247) rectangle (1555,302); \node at (1496,275) {Finish};
+% checker 1 Dec: "The start and finish labels are too close to the circles, move them out more."
+\draw (-40,245) rectangle (65,298); \node at (12,272) {Start};
+\draw (1477,247) rectangle (1595,302); \node at (1536,275) {Finish};
 \draw[->] (n0)--(n1); \draw[->] (n0)--(n2); \draw[->] (n0)--(n3);
-\draw[->] (n1)--(n2); \draw[->] (n3)--(n2); \draw[->] (n1)--(n4);
+\draw[->] (n1)--(n2); \draw[->] (n1)--(n4);
 \draw[->] (n2)--(n5); \draw[->] (n4)--(n6); \draw[aux,->] (n4)--(n7);
-\draw[->] (n5)--(n6); \draw[->] (n5)--(n7); \draw[->] (n6)--(n8); \draw[->] (n7)--(n8);
+\draw[->] (n5)--(n6); \draw[->] (n5)--(n7); \draw[->] (n6)--(n8); 
 \node[font=\small] at (200,158) {$A5$};
 \node[font=\small] at (300,248) {$B9$};
 \node[font=\small] at (252,380) {$C7$};
@@ -32,5 +33,11 @@
 \node[font=\small] at (322,400) {$F$}; \draw (338,374) rectangle (384,424);
 \node[font=\small] at (886,480) {$K$}; \draw (903,445) rectangle (948,502);
 \node[font=\small] at (1218,392) {$M$}; \draw (1237,364) rectangle (1283,420);
+% checker 1 Dec: "for the boxes that lie on top of the lines i.e. F and M, the line on the inside of the box should not be seen":
+% the F and M edges are clipped so they stop at the box edges
+\begin{pgfinterruptboundingbox}\begin{scope}[even odd rule]
+\clip (-100,-100) rectangle (1700,700) (338,374) rectangle (384,424) (1237,364) rectangle (1283,420);
+\draw[->] (n3)--(n2); \draw[->] (n7)--(n8);
+\end{scope}\end{pgfinterruptboundingbox}
 \end{tikzpicture}
 \end{document}

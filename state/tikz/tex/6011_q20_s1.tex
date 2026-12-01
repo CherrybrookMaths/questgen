@@ -14,10 +14,13 @@
 \node at (338,45) {$B$}; \node at (812,45) {$E$}; \node at (76,282) {$A$};
 \node at (578,259) {$D$}; \node at (1044,282) {$F$}; \node at (366,514) {$C$};
 \node at (812,514) {$G$};
-\node at (195,150) {110}; \node at (573,55) {30}; \node at (478,165) {20};
-\node at (684,155) {54}; \node at (936,150) {35}; \node at (335,256) {50};
-\node at (795,262) {60}; \node at (222,402) {60}; \node at (444,372) {38};
-\node at (714,357) {24}; \node at (928,410) {54}; \node at (588,469) {35};
+% checker 1 Dec: "When a value is crossed out, replace it with the value that is next to it ... All values that are crossed out
+% but have no value next to it should be replaced with 0." Remaining capacities after the teacher's flows; CG (35) was not crossed out.
+% DF: the teacher wrote 40, but the teacher's own flows B-D-F 20 and A-D-F 40 fill all 60, so it is 0.
+\node at (195,150) {6}; \node at (573,55) {0}; \node at (478,165) {0};
+\node at (684,155) {0}; \node at (936,150) {5}; \node at (335,256) {10};
+\node at (795,262) {0}; \node at (212,410) {36}; \node at (444,372) {14};
+\node at (714,357) {0}; \node at (928,410) {30}; \node at (588,469) {35};
 % minimum cut through BE, BF, DF, GF: 30 + 54 + 60 + 54 = 198
 \draw[aux] (712,12) -- (1010,400);
 \node[anchor=north west] at (1000,404) {min cut};
