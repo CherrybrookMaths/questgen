@@ -97,6 +97,13 @@ def removed_live():
 def mark_synced():
     SYNC.parent.mkdir(parents=True, exist_ok=True)
     SYNC.write_text(json.load(open(MAN))['at'] if MAN.exists() else '')
+    note_live()
+
+
+def note_live():
+    """owner 1 Dec: "Yeah lets do that, can u make those fixes": note the live svg/cmp pack entries while the local packs ARE the live
+    copies (tools/packs.py live_entries, work/live_packs.json), so build_bank.py keeps them and batch_check can tell a revert."""
+    import packs; packs.live_entries()
 
 
 def batches(ks, sizes=None):
@@ -160,6 +167,7 @@ if __name__ == '__main__':
             a = os.path.join(src, k)
             if os.path.exists(a) and not (SITE / k).exists():
                 (SITE / k).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(a, SITE / k); n += 1
+        note_live()
         print(f'placed {n} files under site/'); sys.exit(0)
     if '--place-assets' in sys.argv:   # DIR holds <asset id>.json files saved by the Artifact read calls
         src = sys.argv[sys.argv.index('--place-assets') + 1]; n = 0; bad = []
@@ -172,6 +180,7 @@ if __name__ == '__main__':
             if hashlib.sha256(open(a, 'rb').read()).hexdigest() != v.get('sha256'): bad.append(k); continue
             (SITE / k).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(a, SITE / k); n += 1
         left = asset_missing()
+        note_live()
         print(f'placed {n} asset-store packs under site/' + (f'; sha256 differs from data/assets.json, not placed: {bad}' if bad else '')
               + (f'; still missing: {[k for k, _ in left]}' if left else ''))
         sys.exit(1 if bad or left else 0)
