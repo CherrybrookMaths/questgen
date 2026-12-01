@@ -2,7 +2,11 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % pond clipped to the Q side of line RP so no grey crosses RP near P (checker 1 Dec)
+  \begin{scope}
+  \clip (40,138) -- ($(40,138)!1.6!(350,32)$) -- (600,400) -- (0,400) -- cycle;
   \fill[shade] plot[smooth cycle] coordinates {(330,36) (360,32) (378,44) (381,90) (372,130) (380,175) (378,222) (370,252) (350,258) (327,250) (309,228) (304,190) (316,150) (324,110) (320,70)};
+  \end{scope}
   \draw (350,32) -- (40,138) -- (350,258);
   \draw[aux] (350,32) -- (350,258);
   \node[font=\scriptsize] at (185,68) {120 m};
