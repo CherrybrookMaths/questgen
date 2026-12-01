@@ -835,13 +835,16 @@ async function flows(browser, base, seed, seedR) {
     errs(); assert(b.lines >= 2 && b.probe < 6, `bullet line ${JSON.stringify(b)} (the marker sits where the probe does)`);
     return `${Object.keys(before).length} parts +1 then −1; the wrapped instruction's bullet is on its first line (${b.lines} lines)`;
   });
-  // 10. "10 multiple-choice questions take 11 pages": short options sit side by side; Section I questions are never split
-  await check('exams: short multiple-choice options sit side by side, no question split', page, async () => {
+  // 10. owner 1 Dec: "MCQ should run down the page. instead of across" ("option 1 is good"): every option on its own line, under the one
+  // before it; Section I questions are never split
+  await check('exams: multiple-choice options run down the page, no question split', page, async () => {
     const r = await page.evaluate(() => { const mc = EX.items.filter(i => xq(i)?.type === 'mcq').length, secs = [...document.querySelectorAll('#xPages section.xq.mc')];
-      return {mc, secs: secs.length, packed: secs.filter(s => s.querySelector('.xol.x2,.xol.x4')).length, ol: secs.filter(s => s.querySelector('.xol')).length} });
+      const ols = secs.map(s => s.querySelector('.xol')).filter(Boolean);
+      const across = ols.filter(ol => { const t = [...ol.children].map(o => Math.round(o.getBoundingClientRect().top)); return t.some((y, i) => i && y <= t[i - 1]) }).length;
+      return {mc, secs: secs.length, ol: ols.length, across} });
     errs(); assert(r.mc && r.secs === r.mc, `${r.mc} multiple-choice questions drawn as ${r.secs} pieces`);
-    assert(r.packed > 0, `no multiple-choice options side by side (${r.ol} option lists)`);
-    return `${r.packed} of ${r.ol} option lists side by side; ${r.mc} questions, none split`;
+    assert(r.ol > 0 && r.across === 0, `${r.across} of ${r.ol} option lists still have options side by side`);
+    return `${r.ol} option lists, every option on its own line; ${r.mc} questions, none split`;
   });
 
   /* ---- Save, My exams, rename, delete ---- */

@@ -568,9 +568,11 @@ Owner, 25 Nov, on the checker's and a review's list (verbatim): **"Besides that,
   its line, so a wrapped instruction's bullet sits at its first line.
 - **Answer lines on every written question** ("Add a more lines to all questions button"): "Answer lines on all N written questions
   − 1 line / + 1 line" in the Questions panel, the same lines the part's own − / + count (0 to 40 a part).
-- **Section I packing** (review: "10 multiple-choice questions take 11 pages ... They could fit 2-4 per page"): short options sit four
-  in a row, or two by two, when every option fits its column (EXSEC.fitOpts), so a multiple-choice question is a few lines shorter and
-  more share a page. Pages still take whole questions in order (no reordering: Fit pages stays removed, owner 19 Nov).
+- **Section I packing** (review: "10 multiple-choice questions take 11 pages ... They could fit 2-4 per page"): ~~short options sit four
+  in a row, or two by two~~ **replaced 1 Dec**: owner: "MCQ should run down the page. instead of across, show me what that would look like
+  before we implement it. It's so students can have working space"; shown three mockups (now / down the page, right side blank / down the
+  left with a marked working area), he chose: "option 1 is good". Every option sits on its own line, as NESA prints them; the space to the
+  right is the working space (EXSEC.fitOpts removed). Section I is about a page longer for 10 short-option questions (known trade-off). Pages still take whole questions in order (no reordering: Fit pages stays removed, owner 19 Nov).
 - **Question count** (review: "gives no way to set a question count; you only get there by setting marks"): Setup has "Size the exam
   by: Total marks | Number of questions" (5 to 40; multiple choice counts in it); by count the generator aims at the count and the marks
   are what the chosen questions carry. The Title box is "Exam name (optional)", hinted "Named from the topics you pick" until topics are
