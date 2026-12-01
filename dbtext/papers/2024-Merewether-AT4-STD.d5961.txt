@@ -53,9 +53,9 @@ document
     png_path: figures/5961_q1_1.png
     tikz_path: tikz/tex/5961_q1_1.tex
     caption: efficiency star rating label
-    redraw_status: approx
+    redraw_status: ok
     redraw_class: other
-    redraw_notes: Star-rating label: frame, two curved guide arcs, four filled stars and a fifth hollow star, and the 3-line caption 'The more stars, the more water efficient.' centred at the printed size (about 6pt). The arc curvature and star positions are estimates from a small scan, so the arcs sit a few px off the originals, which is why the overlay is about 0.7. Stars are drawn upright, not tilted along the arc. Rules 1, 2, 3, 6, 6a/11. Label check passes.
+    redraw_notes: Checker: "The 3rd star is too high up and it overlaps with the line." The third filled star moved down from y=46 to y=56 so it sits in the middle of the band between the two curves, clear of the upper curve. Nothing else changed. Label check passes.
   part -  id 14582
     ordinal: 1
     latex: |
@@ -1659,7 +1659,7 @@ document
       caption: solution sketch: network diagram with minimum cut drawn in red
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Same network as q18_1 with the minimum cut drawn as a smooth black curve (the red is made black, rule 6). The cut follows the crop and crosses the edges labelled 5, 15 and 11. The cut ran through the label of the 15 edge from bottom-right to top, so that label moved to the left side of its edge (rule 11). Overlay is just under 0.85 because the hand-drawn cut is fitted as one Bezier curve and the 'source'/'sink' text is a different font. Label check clean.
+      redraw_notes: Checker: "Move label \"15\" on the inside, further up." The 15 on edge R-Q stays on the inside (left) of its edge and moved up from (620,212) to (608,172), below where the cut crosses the edge. Label check passes.
     difficulty
       band: 3
       wm: UF
@@ -2648,7 +2648,7 @@ document
       caption: solution sketch: cost line C = 10N + 300 drawn in red on the graph
       redraw_status: ok
       redraw_class: graph
-      redraw_notes: Same graph as q26_1 plus the cost line C = 10N + 300 from (0, 300) to (40, 700), drawn black 0.9pt instead of red (rules 6, 9). It crosses I = 30N at (15, 450), as in the solution. The teacher's dots and circles at (0, 300), (20, 500) and (40, 700) are left out (rule 17). I added a label 'C = 10N + 300' below the line so the two black lines can be told apart; the crop has no label here, so the owner should check this. The low score is the scanned grid.
+      redraw_notes: Checker: "Why is there a random equation: C = 10N + 300? It is not on the original graph." The equation is correct (it is the cost formula given in the question, and the line from (0,300) to (40,700) meets I = 30N at N = 15 as in the solution), but the label was added by Claude and is not on the teacher's graph, so it is removed; the line itself stays. Label check passes.
     difficulty
       band: 3
       wm: UF
@@ -4196,7 +4196,7 @@ document
       caption: solution sketch: network with EST and LST values and critical path highlighted
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Same network with the solution's EST/LST pairs typeset at each node (0 0, 4 4, 6 8, 8 14, 11 11, 14 20, 19 19, 23 23) and an 'EST LST' heading. The critical path A1–A3–A6–A9 is drawn at 0.9pt in place of the yellow highlighter (rule 6, black and white). The '0 0' pair moved under the Start label because next to the start node it would touch the A1 branch (rule 11). The hand-written figures are typeset. Rules 4, 6, 9, 11, 12, 17.
+      redraw_notes: Checker: "All labels e.g. 0 0, 6, 8 etc. MUST be in boxes with a line in the middle." Each EST/LST pair (0|0, 4|4, 6|8, 8|14, 11|11, 14|20, 19|19, 23|23) is now written in a box split by a vertical line, EST on the left and LST on the right, with the EST LST heading above the first box. The question drawing 5961_q36_1 has no boxes, so the box style follows the checker's description. The 0|0 box moved slightly left and the 6|8 box left so they clear the A2 label and the A5 edge. Label check passes.
     difficulty
       band: 3
       wm: UF

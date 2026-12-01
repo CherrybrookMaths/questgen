@@ -2340,12 +2340,15 @@ document
       prompt_version: tag-v2.2
     solution 13728
       source: extracted
-      latex: $$P(\text{runs and gyms}) = \dfrac{5}{24}$$
+      latex: |
+        Both run and go to the gym: $12+13+4-24=5$ students. $13$ students run.
+
+        $$P(\text{gym} \mid \text{runs}) = \dfrac{5}{13}$$
       marks_breakdown: 1: provides correct answer as a fraction
       source_document_id: 5956
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {}
+      meta_json: {"overwritten_from_source": "Checker 1 Dec 1:36 pm (k_2024-Manly-AT4-STD-Q25): \"Q(b) should be 5/13 as people who run and gym is 5 and people who only run is 13.\" The source gave 5/24; the question asks for a student who runs, so the 13 runners are the sample space."}
     difficulty
       band: 2
       wm: UF
