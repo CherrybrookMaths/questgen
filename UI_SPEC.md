@@ -1746,7 +1746,7 @@ clarifying, "I want the back page to be empty". Supersedes the 19 Nov rule (exam
 
 **Why this is here stays in view (30 Nov).** Owner: "make it so that this stays at the top even when you scroll down" (the Why this is here / What to check box). On wide screens the box sticks under the page header while the question scrolls beneath it; a long box scrolls inside itself (05_review.css). Phones are unchanged. Owner 30 Nov (checker, 2024 Abbotsleigh AT4 Q23): "the top gets covered when you scroll down": it sticks below the header's measured height (--hdr), not a fixed 120 px.
 
-## Less prose on the page (1 Dec)
+## Less prose on the page (1 Dec) Approved from the before/after pictures: "yeah that's fine, as long as in teh review page, the top is still sticky so checker knows what to look for" (the Why this is here / What to check box stays sticky, page test checks it). The items kept by earlier rulings stay.
 Owner 1 Dec, verbatim (with screenshots of Review): "There's a lot of random prose around the artifact like * Every question from past HSC
 papers and school trials, filed under the 2024 Mathematics Standard 2 syllabus. Pick a topic, or search above * assumed knowledge, may be
 examined and others. we should really cut down. Also this fixed and back to you does not need a list, no one reads that anyways. Do we need
