@@ -573,6 +573,17 @@ Owner, 25 Nov, on the checker's and a review's list (verbatim): **"Besides that,
   before we implement it. It's so students can have working space"; shown three mockups (now / down the page, right side blank / down the
   left with a marked working area), he chose: "option 1 is good". Every option sits on its own line, as NESA prints them; the space to the
   right is the working space (EXSEC.fitOpts removed). Section I is about a page longer for 10 short-option questions (known trade-off). Pages still take whole questions in order (no reordering: Fit pages stays removed, owner 19 Nov).
+- **Questions share a sheet whenever they fit** (owner 1 Dec, a Standard 2 preview with Q17 and Q18, QID 8832 + 6781, two 2-mark
+  questions with 6 answer lines, alone on a page each: "is there a way to optomise space? sometimes you'll get questions like this").
+  Measured: the two are 95.5 mm and 149.8 mm with the 6 mm gap between questions, 251.3 mm in all, and the packer measured them exactly as
+  they print. It sent the second to a new sheet for two reasons: the 6 mm gap under a sheet's LAST question was counted as if another
+  followed, and the page budget was 250 mm while a sheet's body holds 261 mm (297 mm less 16 + 20 mm padding; 260 mm in print).
+  Now the gap counts only between questions and the budget is 255 mm (5 mm spare; the deepest content on a 45-page Standard paper ends
+  268 mm from the sheet top, the body ends at 276 mm in print and the footer starts at about 285 mm). Still whole questions in order, split only when taller
+  than a page, Section II from a new page, odd page counts, MCQ options one per line. Most Standard written questions with their answer
+  lines are 130 to 200 mm, so most still take a sheet each: generated Standard papers (all topics, the same questions before and after)
+  went 27 → 27 pages at 60 marks, 37 → 35 at 80, 41 → 41 at 100, 25 → 25 at 50 (page test "preview: questions share a sheet whenever
+  they fit (no sheet closed early)", flows; `xPreview` / `exMeasure` in 24_exams.js).
 - **Question count** (review: "gives no way to set a question count; you only get there by setting marks"): Setup has "Size the exam
   by: Total marks | Number of questions" (5 to 40; multiple choice counts in it); by count the generator aims at the count and the marks
   are what the chosen questions carry. The Title box is "Exam name (optional)", hinted "Named from the topics you pick" until topics are

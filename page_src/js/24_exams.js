@@ -492,7 +492,10 @@ async function exMeasure(bl,ws){const ck=b=>exCKey(b.q,b.part+(b.part==='answers
   if(ws)WS.widen(bl,meas);   // owner 26 Nov: a question too wide for one column spans both (judged before diagrams are capped to their column)
   $$('img.fig',meas).forEach(im=>{im.style.maxWidth='100%'});
   // 14 Nov: content height 250 mm, not 259: the review pass measured only ~250 mm fitting inside a 297 mm sheet (padding + footer), so full sheets ran past A4 and were cut off in PDF/print.
-  const probe=document.createElement('div');probe.style.height='250mm';meas.appendChild(probe);const H=probe.getBoundingClientRect().height;probe.remove();
+  // owner 1 Dec ("is there a way to optomise space?"): 255 mm. A sheet's body holds 261 mm (297 less 16 + 20 mm padding; 260 mm in print,
+  // where a sheet is 296 mm) and the measured heights match the printed ones to the pixel (measured 1 Dec; page test "preview: questions
+  // share a sheet whenever they fit"), so 250 mm left 11 mm of every sheet unused; 255 mm keeps 5 mm spare
+  const probe=document.createElement('div');probe.style.height='255mm';meas.appendChild(probe);const H=probe.getBoundingClientRect().height;probe.remove();
   return {meas,H}}
 async function xPreview(doc,opts={}){exA();EXV.doc=doc;let ov=$('#xPv');
   if(!ov){ov=document.createElement('div');ov.id='xPv';ov.className='xpv expv';document.body.appendChild(ov)}
@@ -541,9 +544,13 @@ async function xPreview(doc,opts={}){exA();EXV.doc=doc;let ov=$('#xPv');
     if(src)pieces[pieces.length-1].querySelector('section').appendChild(src);el.remove();pieces.forEach(()=>bl2.push({q:bl[i].q,part:bl[i].part,wide:bl[i].wide}));return pieces});
   bl.length=0;bl.push(...bl2);
   const sheets=ws?WS.pack(els,bl,H):[];let cur=null,used=0;const start=b=>{cur=[];cur.part=b.part;sheets.push(cur);used=0};
-  if(!ws)els.forEach((el,i)=>{const b=bl[i],h=el.getBoundingClientRect().height+parseFloat(getComputedStyle(el).marginBottom||0);
+  // owner 1 Dec ("is there a way to optomise space? sometimes you'll get questions like this": two 2-mark questions, 6 lines each, alone on
+  // a page each): a block fits when its own box does; the 6 mm gap under it (.xblk margin) only counts when another block follows on the
+  // sheet. It was counted for the last block too, and with H at 250 mm then, QID 8832 + 6781 (95.5 + 6 + 149.8 = 251.3 mm) took two
+  // sheets; H is 255 mm since (exMeasure)
+  if(!ws)els.forEach((el,i)=>{const b=bl[i],r=el.getBoundingClientRect().height,h=r+parseFloat(getComputedStyle(el).marginBottom||0);
     const nextH=b.sec&&els[i+1]?els[i+1].getBoundingClientRect().height:0,onlyHead=cur&&cur.length===1&&bl[els.indexOf(cur[0])]?.sec;
-    if(!cur||b.cover||b.newpage||(used+h+nextH>H&&cur.length&&!onlyHead))start(b);
+    if(!cur||b.cover||b.newpage||(used+(nextH?h+nextH:r)>H&&cur.length&&!onlyHead))start(b);
     cur.push(el);used+=h;if(b.cover)cur=null});
   // owner 19 Nov: "The exam should always have an odd number of pages so no nothing is printing on the back page, add an intentional
   // blank marked page where needed": an even count gets a marked blank page after the last question page (before the z-score table

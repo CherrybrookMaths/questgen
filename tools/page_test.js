@@ -473,6 +473,41 @@ async function flows(browser, base, seed, seedR) {
     assert(!r.empty, `${r.empty} empty sheet(s)`); assert(mj > 0, 'no typeset maths on the paper');
     return `${r.n} sheets, ${mj} maths`;
   });
+  // owner 1 Dec ("is there a way to optomise space? sometimes you'll get questions like this": Standard 2 Q17 + Q18, QID 8832 + 6781,
+  // two 2-mark questions with 6 answer lines, alone on a page each): pages take whole questions in order, and a question goes on the
+  // sheet before whenever it fits there. Measured on the printed sheets: no sheet is closed while the next block would have fitted under
+  // its content within the packer's 255 mm (exMeasure), and the two written questions of this paper that only just fit one sheet together
+  // share it when they start a sheet
+  await check('preview: questions share a sheet whenever they fit (no sheet closed early)', page, async () => {
+    assert(gen, 'no exam was generated');
+    const shape = () => page.evaluate(() => { const host = document.querySelector('#xPages'), pr = document.createElement('div'); pr.style.cssText = 'height:255mm;width:1px;flex:none'; host.appendChild(pr);
+      const B = pr.getBoundingClientRect().height; pr.remove();
+      return {B, sheets: [...host.querySelectorAll('.sheet')].map(s => { const ks = [...s.querySelector('.sheetbody').children], R = ks.map(k => k.getBoundingClientRect());
+        return {fill: ks.length ? R[R.length - 1].bottom - R[0].top : 0, mb: ks.length ? parseFloat(getComputedStyle(ks[ks.length - 1]).marginBottom) || 0 : 0,
+          blocks: ks.map((k, j) => ({q: +(k.querySelector('section.xq')?.dataset.q || 0), wr: !!k.querySelector('section.xq.wr'), head: !!k.querySelector('.xsechd'), cont: !!k.querySelector('.xqh.cont'), h: R[j].height}))} })} });
+    // every pair of sheets: the next sheet starts with a question (not a section heading, a blank page, the z-score table or a reference
+    // sheet) that would have fitted under this sheet's content (2 px for rounding)
+    const early = S => S.sheets.flatMap((s, i) => { const t = S.sheets[i + 1], f = t && t.blocks[0];
+      return s.blocks.some(b => b.q) && f && f.q && !f.head && s.fill + s.mb + f.h <= S.B - 2 ? [`sheet ${i + 1} (${Math.round(s.fill / S.B * 100)}% full) could take ${f.q} (${Math.round(f.h / S.B * 100)}%)`] : [] });
+    const s0 = await shape(), bad0 = early(s0);
+    assert(!bad0.length, `generated paper: ${bad0.join('; ')}`);
+    // the owner's case: two written questions whose sum just fits (the nearest to a full sheet), after a filler question that keeps the
+    // first of them off the sheet before, so the pair starts a sheet (the generated paper's own heights)
+    const one = new Map(); s0.sheets.forEach(s => s.blocks.forEach(b => { if (b.q && b.wr && !b.cont) one.set(b.q, one.has(b.q) ? -1 : b.h) }));
+    const W = [...one].filter(([, h]) => h > 0), gap = s0.sheets.find(s => s.mb)?.mb || 0, head = s0.sheets.flatMap(s => s.blocks).find(b => b.head && !b.q)?.h || 0;
+    let best = null;
+    for (const [a, ha] of W) for (const [b, hb] of W) { if (a === b) continue; const sum = ha + gap + hb; if (sum > s0.B - 2) continue;
+      for (const [w, hw] of W) { if (w === a || w === b || head + gap + hw > s0.B - 2 || hw + gap + ha <= s0.B + 2) continue;
+        if (!best || sum > best.sum) best = {w, a, b, sum} } }
+    assert(best, `no filler + pair in the paper's ${W.length} written questions (they cannot show the case)`);
+    const keep = await page.evaluate(() => EX.items.slice());
+    await page.evaluate(ids => { EX.items = ids; xsave(); exRelayout() }, [best.w, best.a, best.b]); await waitPv();
+    const s1 = await shape(), at = q => s1.sheets.findIndex(s => s.blocks.some(b => b.q === q)), bad1 = early(s1);
+    await page.evaluate(ids => { EX.items = ids; xsave(); exRelayout() }, keep); await waitPv(); errs();
+    assert(at(best.a) >= 0 && at(best.a) === at(best.b), `${best.a} + ${best.b} (${Math.round(best.sum / s0.B * 100)}% of a sheet together) on sheets ${at(best.a) + 1} and ${at(best.b) + 1}`);
+    assert(!bad1.length, bad1.join('; '));
+    return `${s0.sheets.length} sheets, none closed early · ${best.a} + ${best.b} share sheet ${at(best.a) + 1} (${Math.round(best.sum / s0.B * 100)}% of 255 mm)`;
+  });
   if (!QUICK) {
     await check('export: PDF', page, async () => {
       const n0 = await nDl(); await pvClick(page, '#xPdf'); const d = await waitDl(n0, 120000);
