@@ -312,6 +312,8 @@ Not every grid is a table:
   Owner 1 Dec: "I thought we fixed stem and leaf plots, another onecame through like a table again": Kings 2022 AT3 Q6 (Tp11319_1, imported
   before 30 Nov: no caption, no heading, one leaf per cell) fixed by flag script 20261201-1510_slp_kings_1201; batch_check now BLOCKS any table
   that looks like a plot (increasing whole-number stems, short leaves) but that the page would draw as a grid.
+- Western Mathematics topic booklets ("Western Mathematics/Standard/<topic>.pdf", 18 files, year level unknown): owner 1 Dec: "leave them out".
+  Excluded as not question papers (flag script 20261201-1525_western_out_1201).
 - Display maths laid out on a grid (e.g. four integrals) is an `array`, not a table.
 
 Captions show above tables. Keep only captions printed on the paper. 70 still need a sweep.
