@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (15,240);
+\def\R{235}
+% A at 38 deg above the dashed line, B at 40 deg below (y axis points down)
+\coordinate (A) at ($(O)+({\R*cos(38)},{-\R*sin(38)})$);
+\coordinate (B) at ($(O)+({\R*cos(40)},{\R*sin(40)})$);
+\draw (O) -- (A);
+\draw (O) -- (B);
+\draw (A) arc[start angle=-38, end angle=40, radius=\R];
+\draw[aux] (O) -- ($(O)+(\R,0)$);
+% angle arcs at O
+\draw ($(O)+({48*cos(38)},{-48*sin(38)})$) arc[start angle=-38, end angle=0, radius=48];
+\draw ($(O)+(54,0)$) arc[start angle=0, end angle=40, radius=54];
+\node[font=\large] at ($(O)+({92*cos(19)},{-92*sin(19)})$) {$45^\circ$};
+\node[font=\large] at ($(O)+({90*cos(20)},{90*sin(20)})$) {$\theta$};
+\node[font=\large,anchor=south] at ($(A)+(0,-8)$) {$A$};
+\node[font=\large,anchor=north] at ($(B)+(0,10)$) {$B$};
+\node[font=\large,rotate=38,anchor=south] at ($(O)!0.5!(A)+(-4,-6)$) {$6400$ km};
+\node[font=\large,rotate=-90,anchor=south] at ($(O)+(\R+12,0)$) {$4804$ km};
+\end{tikzpicture}
+\end{document}

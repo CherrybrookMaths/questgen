@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,line width=0.6pt,inner sep=0pt,minimum size=0.28cm},
+  cp/.style={line width=0.9pt},
+  oth/.style={draw=black!45},
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\node[nd] (S) at (145,236) {}; \node[nd] (N1) at (347,76) {}; \node[nd] (N2) at (656,76) {};
+\node[nd] (N3) at (528,236) {}; \node[nd] (N4) at (331,410) {}; \node[nd] (N5) at (782,236) {};
+\node[nd] (N6) at (672,410) {}; \node[nd] (N7) at (911,410) {}; \node[nd] (F) at (1094,236) {};
+\draw[mid,oth] (S) -- (N1); \draw[mid,oth] (S) -- (N3); \draw[mid,cp] (S) -- (N4);
+\draw[mid,oth] (N1) -- (N2); \draw[aux,mid,cp] (N3) -- (N2); \draw[mid,cp] (N4) -- (N3);
+\draw[mid,oth] (N4) -- (N6); \draw[mid,cp] (N2) -- (N5); \draw[mid,oth] (N3) -- (N6);
+\draw[mid,oth] (N5) -- (F); \draw[mid,cp] (N5) -- (N7); \draw[mid,oth] (N6) -- (N7); \draw[mid,cp] (N7) -- (F);
+\node at (218,128) {$A$, $5$}; \node at (351,208) {$B$, $10$}; \node at (208,352) {$C$, $4$};
+\node at (493,47) {$D$, $6$}; \node at (386,314) {$E$, $8$}; \node at (515,433) {$F$, $10$};
+\node at (765,138) {$G$, $9$}; \node at (646,298) {$H$, $10$}; \node at (933,206) {$K$, $13$};
+\node at (884,300) {$I$, $9$}; \node at (779,435) {$J$, $6$}; \node at (1040,348) {$L$, $5$};
+\node at (506,133) {dummy}; \node at (508,176) {activity};
+\node[anchor=east] at (128,236) {\textbf{start}};
+\node[anchor=west] at (1110,236) {\textbf{finish}};
+\end{tikzpicture}
+\end{document}

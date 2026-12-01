@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\fontsize{6}{7}\selectfont]
+\foreach \k in {1,...,35} {\pgfmathtruncatemacro\m{mod(\k,5)}
+  \ifnum\m=0 \draw[black!35] ({49+39.52*\k},77) -- ++(0,757); \else \draw[black!12] ({49+39.52*\k},77) -- ++(0,757); \fi}
+\foreach \j in {0,...,30} {\pgfmathtruncatemacro\m{mod(\j,5)}
+  \ifnum\m=0 \draw[black!35] (49,{834-25.233*\j}) -- (1432,{834-25.233*\j}); \else \draw[black!12] (49,{834-25.233*\j}) -- (1432,{834-25.233*\j}); \fi}
+\draw[->] (49,866) -- (1520,866);
+\draw[->] (49,866) -- (49,30);
+\draw (43,857) -- (55,847); \draw (43,863) -- (55,853);
+\foreach \k in {1,...,35} {\pgfmathtruncatemacro\m{mod(\k,5)}
+  \ifnum\m=0 \draw ({49+39.52*\k},866) -- ++(0,7); \else \draw ({49+39.52*\k},866) -- ++(0,4); \fi}
+\foreach \j in {0,...,30} {\pgfmathtruncatemacro\m{mod(\j,5)}
+  \ifnum\m=0 \draw (49,{834-25.233*\j}) -- ++(-7,0); \else \draw (49,{834-25.233*\j}) -- ++(-4,0); \fi}
+\foreach \n in {0,...,7} \node[anchor=north] at ({49+197.6*\n},876) {\n};
+\foreach \j/\v in {0/5000,5/5500,10/6000,15/6500,20/7000,25/7500,30/8000} \node[anchor=east] at (40,{834-25.233*\j}) {\v};
+\node[anchor=west] at (1522,866) {$n$};
+\node[anchor=south] at (49,30) {Amount};
+\end{tikzpicture}
+\end{document}

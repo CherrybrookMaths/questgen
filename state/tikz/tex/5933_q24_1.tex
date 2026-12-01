@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,29} {\draw[black!10,line width=0.3pt] ({115+113.67*0.2*\i},28)--({115+113.67*0.2*\i},440);}
+  \foreach \j in {1,...,39} {\draw[black!10,line width=0.3pt] (115,{440-20.6*0.5*\j})--(797,{440-20.6*0.5*\j});}
+  \foreach \i in {1,...,5} {\draw[black!30,line width=0.4pt] ({115+113.67*\i},28)--({115+113.67*\i},440);}
+  \foreach \j in {2,4,...,18} {\draw[black!30,line width=0.4pt] (115,{440-20.6*\j})--(797,{440-20.6*\j});}
+  \draw[black!45,line width=0.4pt] (115,28) rectangle (797,440);
+  \foreach \d/\s in {1/18,1.2/17,1.8/16,2.4/15,2.6/14,3.1/12,4.2/11,5/9} {\fill ({115+113.67*\d},{440-20.6*\s}) circle (7);}
+  \begin{scope}[font=\small]
+  \foreach \i in {0,...,6} {\node[anchor=north] at ({115+113.67*\i},452) {\i};}
+  \foreach \j in {0,2,...,20} {\node[anchor=east] at (104,{440-20.6*\j}) {\j};}
+  \end{scope}
+  \node at (455,522) {Distance (m)};
+  \node[rotate=90] at (40,234) {Successful Shots};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (343,30)--(615,30)--(615,432)--(172,432);
+  \draw (300,228)--(615,228);
+  \draw (603,30)--(603,42)--(615,42);
+  \draw (603,228)--(603,240)--(615,240);
+  \draw (603,432)--(603,420)--(615,420);
+  \draw (607,129)--(623,129);
+  \draw (607,330)--(623,330);
+  \draw plot[smooth] coordinates {(343,30)(342,80)(334,130)(318,180)(300,228)(275,280)(240,335)(205,385)(172,432)};
+  \draw plot[smooth] coordinates {(275,30)(282,65)(273,110)(250,160)(208,225)(160,285)(115,345)(87,400)(80,440)};
+  \node[anchor=south,font=\scriptsize] at (475,29) {$0.75$\,km};
+  \node[anchor=south,font=\scriptsize] at (448,227) {$0.90$\,km};
+  \node[anchor=south,font=\scriptsize] at (403,431) {$1.25$\,km};
+  \node[font=\scriptsize] at (664,230) {$1.3$\,km};
+  \draw[->] (662,213)--(662,30);
+  \draw[->] (662,247)--(662,432);
+  \node[font=\scriptsize] at (236,260) {RIVER};
+  \node[font=\scriptsize\bfseries] at (158,110) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

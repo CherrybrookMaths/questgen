@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.889cm,y=0.5156cm]
+  \draw[<->] (-2.41,0)--(5.54,0) node[right]{\large $x$};
+  \draw[<->] (0,-5.84)--(0,8.82) node[above]{\large $y$};
+  \foreach \x in {-2,-1,1,2,3,4,5} \draw (\x,0.2)--(\x,-0.2);
+  \foreach \y in {-5,5,7} \draw (-0.08,\y)--(0.08,\y);
+  \node[anchor=north east] at (-0.03,-0.3) {$0$};
+  \foreach \x in {1,2,5} \node[anchor=north] at (\x,-0.3) {$\x$};
+  \node[anchor=east] at (-0.12,7) {$7$};
+  \node[anchor=east] at (-0.12,5) {$5$};
+  \node[anchor=west] at (0.12,-5) {$-5$};
+  \draw[<->,line width=0.9pt] (-0.9,-5.7)--(3.95,8.85);
+  \draw[<->,line width=0.9pt] (-1.7,10.4)--(6.0,-5);
+  \node at (1.95,10.35) {\Large $y=7-2x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{(176+(#1-50)*17.8)}
+  \def\Y#1{(447-(#1)*1.22)}
+  \foreach \v in {52.5,55,...,90.1} \draw[black!25,line width=0.4pt] ({\X{\v}},{\Y{0}}) -- ({\X{\v}},{\Y{350}});
+  \foreach \f in {50,100,...,350} \draw[black!25,line width=0.4pt] ({\X{50}},{\Y{\f}}) -- ({\X{90}},{\Y{\f}});
+  \foreach \a/\f in {55/10,60/40,65/80,70/130,75/220,80/280,85/300}
+    \draw[fill=black!40,draw=black!15] ({\X{\a}},{\Y{0}}) rectangle ({\X{\a+5}},{\Y{\f}});
+  \draw (165,{\Y{0}}) -- ({\X{90}},{\Y{0}});
+  \draw ({\X{50}},{\Y{0}}) -- ({\X{50}},{\Y{350}});
+  \foreach \f in {0,50,...,350} {
+    \draw ({\X{50}},{\Y{\f}}) -- ++(-10,0);
+    \node at (106,{\Y{\f}}) {$\f$};}
+  \foreach \f in {10,20,30,40,60,70,80,90,110,120,130,140,160,170,180,190,210,220,230,240,260,270,280,290,310,320,330,340}
+    \draw ({\X{50}},{\Y{\f}}) -- ++(-5,0);
+  \foreach \v in {55,60,...,90} \node at ({\X{\v}},487) {$\v$};
+  \node at (545,540) {Vehicle speed (in km/h)};
+  \node[rotate=90] at (26,240) {Cumulative Frequency};
+\end{tikzpicture}
+\end{document}

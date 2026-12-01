@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.16599cm,y=-0.0127cm]
+  % grid
+  \foreach \m in {0,5,...,95} \draw[black!40,line width=0.4pt] (\m,22)--(\m,410);
+  \foreach \y in {22,88,153,218,284,349} \draw[black!40,line width=0.4pt] (0,\y)--(95,\y);
+  % axis
+  \draw[->] (0,410)--(96,410);
+  \foreach \m in {0,5,...,90} \draw (\m,403)--(\m,417);
+  \foreach \m in {0,10,...,90} \node[anchor=north,font=\footnotesize] at (\m,422) {$\m$};
+  \begin{scope}[line width=0.9pt]
+    % train commuters: 19, 26, 35, 50, 75
+    \draw (26,22) rectangle (50,153);
+    \draw (35,22)--(35,153);
+    \draw (19,88)--(26,88) (50,88)--(75,88);
+    \draw (19,73)--(19,103) (75,73)--(75,103);
+    % car commuters: 15, 25, 55, 80, 90
+    \draw (25,218) rectangle (80,349);
+    \draw (55,218)--(55,349);
+    \draw (15,284)--(25,284) (80,284)--(90,284);
+    \draw (15,269)--(15,299) (90,269)--(90,299);
+  \end{scope}
+  \node[anchor=base west,inner sep=0pt] at (3.3,111) {Train};
+  \node[anchor=base west,inner sep=0pt] at (3.3,144) {Commuters};
+  \node[anchor=base west,inner sep=0pt] at (3.3,307) {Car};
+  \node[anchor=base west,inner sep=0pt] at (3.3,340) {Commuters};
+\end{tikzpicture}
+\end{document}

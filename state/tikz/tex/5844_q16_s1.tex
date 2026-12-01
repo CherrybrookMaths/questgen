@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (K) at (532,33); \coordinate (G) at (333,190); \coordinate (J) at (455,268);
+  \coordinate (L) at (693,270); \coordinate (F) at (93,349); \coordinate (H) at (412,387);
+  \coordinate (I) at (412,468);
+  \draw (G)--(L)--(H)--(J);
+  \draw[line width=0.9pt, line join=round] (L)--(K)--(G)--(F)--(H)--(I);
+  \draw[line width=0.9pt] (G)--(J);
+  \foreach \p in {K,G,J,L,F,H,I} \node[pt] at (\p) {};
+  \node at (558,25) {$K$}; \node at (304,179) {$G$}; \node at (478,268) {$J$};
+  \node at (712,271) {$L$}; \node at (76,349) {$F$}; \node at (388,408) {$H$};
+  \node at (390,468) {$I$};
+  \node at (420,100) {$7$}; \node at (628,143) {$8$}; \node at (518,208) {$10$};
+  \node at (203,256) {$5$}; \node at (384,245) {$4$}; \node at (443,336) {$6$};
+  \node at (558,346) {$9$}; \node at (250,396) {$4$}; \node at (432,430) {$2$};
+\end{tikzpicture}
+\end{document}

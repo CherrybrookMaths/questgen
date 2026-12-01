@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{2.2cm}
+\treewidth{1}{iPhone}\treewidth{1}{Android}
+\treewidth{2}{iPhone}\treewidth{2}{Android}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{I}{1}{1.45cm}{iPhone}
+  \treenode{A}{1}{-1.45cm}{Android}
+  \treenode{II}{2}{2.2cm}{iPhone}
+  \treenode{IA}{2}{0.7cm}{Android}
+  \treenode{AI}{2}{-0.7cm}{iPhone}
+  \treenode{AA}{2}{-2.2cm}{Android}
+  \treebranch{r}{I}{$\dfrac{43}{50}$}
+  \treebranch{r}{A}{$\dfrac{7}{50}$}
+  \treebranch{I}{II}{$\dfrac{42}{49}$}
+  \treebranch{I}{IA}{$\dfrac{7}{49}$}
+  \treebranch{A}{AI}{$\dfrac{43}{49}$}
+  \treebranch{A}{AA}{$\dfrac{6}{49}$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (C) at (382,67); \coordinate (G) at (694,62); \coordinate (B) at (126,217);
+  \coordinate (D) at (388,222); \coordinate (F) at (588,214); \coordinate (A) at (129,393); \coordinate (E) at (390,392);
+  \draw (B)--(C)--(G)--(F)--(D)--(B)--(A)--(E)--(D)--(C);
+  \foreach \p in {A,B,C,D,E,F,G} {\node[pt,inner sep=1.6pt] at (\p) {};}
+  \begin{scope}[font=\footnotesize]
+  \node at (237,101) {600\,m};
+  \node at (533,44) {900\,m};
+  \node at (343,152) {200\,m};
+  \node at (279,198) {500\,m};
+  \node at (493,237) {400\,m};
+  \node at (692,143) {600\,m};
+  \node at (75,308) {300\,m};
+  \node[anchor=west] at (396,306) {200\,m};
+  \node at (279,420) {400\,m};
+  \node at (369,47) {$C$};
+  \node at (727,64) {$G$};
+  \node at (98,211) {$B$};
+  \node at (366,199) {$D$};
+  \node at (614,212) {$F$};
+  \node at (96,404) {$A$};
+  \node at (400,414) {$E$};
+  \draw (738,297) rectangle (871,391);
+  \node[align=center] at (804,343) {NOT TO\\SCALE};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

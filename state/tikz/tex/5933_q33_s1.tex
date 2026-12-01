@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\fontsize{14}{16}\selectfont,inner sep=0pt}]
+\newcommand\tbox[4]{\draw (#1-26,#2-45) rectangle (#1+26,#2+45); \draw (#1-26,#2) -- (#1+26,#2);
+  \node[lab] at (#1,#2-22.5) {#3}; \node[lab] at (#1,#2+22.5) {#4};}
+\coordinate (s) at (75,342); \coordinate (a) at (270,342); \coordinate (b) at (378,245);
+\coordinate (c) at (590,135); \coordinate (d) at (720,245); \coordinate (e) at (900,245);
+\coordinate (f) at (1072,120); \coordinate (g) at (1090,400); \coordinate (h) at (1200,245);
+\coordinate (t) at (1420,245);
+\foreach \p/\q in {s/a,a/b,b/c,c/d,b/d,d/e,e/f,e/g,f/g,f/h,g/h,h/t} \draw[mid] (\p) -- (\q);
+\foreach \p in {s,a,b,c,d,e,f,g,h,t} \fill (\p) circle (6);
+\node[lab] at (180,292) {$A$, 2};
+\node[lab] at (335,335) {$B$, 4};
+\node[lab] at (440,180) {$C$, 5};
+\node[lab] at (705,165) {$E$, 3};
+\node[lab] at (590,292) {$D$, 9};
+\node[lab] at (810,292) {$F$, 1};
+\node[lab] at (960,150) {$G$, 4};
+\node[lab] at (1000,382) {$H$, 5};
+\node[lab] at (1035,250) {$I$, 2};
+\node[lab] at (1155,150) {$J$, 4};
+\node[lab] at (1185,350) {$K$, 7};
+\node[lab] at (1310,292) {$L$, 6};
+\node[lab,anchor=south] at (55,318) {start};
+\node[lab,anchor=mid west] at (1438,245) {finish};
+\tbox{110}{420}{0}{0}
+\tbox{282}{420}{2}{2}
+\tbox{430}{320}{6}{6}
+\tbox{600}{62}{11}{12}
+\tbox{725}{320}{15}{15}
+\tbox{897}{320}{16}{16}
+\tbox{1080}{52}{20}{20}
+\tbox{1095}{475}{22}{22}
+\tbox{1238}{180}{29}{29}
+\tbox{1435}{320}{35}{35}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (B) at (42,346); \coordinate (R) at (258,172); \coordinate (H) at (476,422);
+\draw (B)--(R)--(H)--cycle;
+\draw[->] (B)--(42,140); \node[anchor=south,inner sep=1pt] at (42,133) {N};
+\draw[->] (R)--(258,55); \node[anchor=south,inner sep=1pt] at (258,48) {N};
+\draw[->] (H)--(476,218); \node[anchor=south,inner sep=1pt] at (476,211) {N};
+\draw[->] ($(B)+(0,-95)$) arc[start angle=-90,end angle=-38.85,radius=95];
+\draw[->] ($(R)+(0,-80)$) arc[start angle=-90,end angle=48.9,radius=80];
+\node at (70,290) {$50^\circ$};
+\node at (302,165) {$150^\circ$};
+\node[rotate=38.85] at (183,256) {3.8 km};
+\node[rotate=-48.9] at (338,297) {4.2 km};
+\node at (42,380) {$\boldsymbol{B}$};
+\node at (232,160) {$\boldsymbol{R}$};
+\node at (476,466) {$\boldsymbol{H}$};
+\node at (818,430) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

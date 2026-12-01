@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, >={Latex[length=1.4mm,width=1mm]}]
+  \tikzset{nd/.style={circle, draw, minimum size=0.33cm, inner sep=0pt, font=\tiny}}
+  \node[nd] (C) at (62,115) {$C$};
+  \node[nd] (D) at (150,117) {$D$};
+  \node[nd] (E) at (228,38) {$E$};
+  \node[nd] (F) at (466,48) {$F$};
+  \node[nd] (G) at (530,140) {$G$};
+  \node[nd] (H) at (397,222) {$H$};
+  \node[nd] (I) at (243,222) {$I$};
+  \node[font=\tiny, anchor=east] at (48,115) {Source};
+  \node[font=\tiny, anchor=west] at (546,140) {Sink};
+  \draw[->] (C)--(D); \draw[->] (D)--(E); \draw[->] (D)--(I); \draw[->] (D)--(H);
+  \draw[->] (E)--(F); \draw[->] (E)--(G); \draw[->] (E)--(H); \draw[->] (F)--(G);
+  \draw[->] (I)--(H); \draw[->] (H)--(G);
+  \begin{scope}[font=\small]
+    \node at (110,96) {$200$};
+    \node at (207,90) {$40$};
+    \node at (182,186) {$40$};
+    \node at (255,186) {$20$};
+    \node at (368,14) {$20$};
+    \node at (290,135) {$27$};
+    \node at (403,120) {$23$};
+    \node at (530,62) {$43$};
+    \node at (482,198) {$34$};
+    \node at (305,244) {$29$};
+  \end{scope}
+  % minimum cut
+  \draw[aux] (200,18) .. controls (205,50) and (215,80) .. (245,97) .. controls (300,125) and (370,140) .. (420,180) .. controls (445,200) and (455,225) .. (460,250);
+  \node[font=\large, anchor=west] at (476,262) {$\text{cut}=74$};
+\end{tikzpicture}
+\end{document}

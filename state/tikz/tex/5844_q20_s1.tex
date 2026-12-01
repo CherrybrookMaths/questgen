@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \n/\x/\y/\e/\l in {n0/195/357/0/0,n1/328/148/7/9,n2/670/77/12/14,n3/447/545/9/9,n4/535/302/14/16,n5/760/302/17/19,n6/995/304/23/23,n7/820/546/15/15,n8/1190/302/25/25}{
+  \node[circle,draw,minimum size=1.08cm,inner sep=0pt] (\n) at (\x,\y) {};
+  \draw (\n.north)--(\n.south);
+  \node[font=\small] at (\x-20,\y) {\e};
+  \node[font=\small] at (\x+20,\y) {\l};}
+\draw[->] (n0)--(n1); \draw[->,line width=0.9pt] (n0)--(n3);
+\draw[->] (n1)--(n2); \draw[->] (n2)--(n6);
+\draw[->] (n3)--(n4); \draw[->] (n4)--(n5); \draw[->] (n5)--(n6);
+\draw[->,line width=0.9pt] (n3)--(n7); \draw[->,line width=0.9pt] (n7)--(n6); \draw[->,line width=0.9pt] (n6)--(n8);
+\node at (220,260) {$A$, 7};
+\node at (280,466) {$B$, 9};
+\node at (483,84) {$C$, 5};
+\node at (868,148) {$G$, 9};
+\node at (445,418) {$D$, 5};
+\node at (650,281) {$F$, 3};
+\node at (868,280) {$H$, 4};
+\node at (625,570) {$E$, 6};
+\node at (957,440) {$I$, 8};
+\node at (1085,280) {$J$, 2};
+\node[anchor=east] at (134,357) {start 0};
+\node[anchor=west] at (1240,302) {finish};
+\end{tikzpicture}
+\end{document}

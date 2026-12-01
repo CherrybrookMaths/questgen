@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (213,40); \coordinate (B) at (152,213); \coordinate (C) at (378,225);
+  \coordinate (D) at (94,380); \coordinate (E) at (525,390);
+  \draw (A)--(D)--(E)--cycle;
+  \draw (B)--(C);
+  \pic[draw, angle radius=0.38cm] {angle = D--A--E};
+  \fill (171,203) circle (6);
+  \fill (116,368) circle (6);
+  \node[font=\footnotesize] at (334,207) {$\bigstar$};
+  \node[font=\footnotesize] at (487,373) {$\bigstar$};
+  \node[font=\small] at (211,18) {$A$};
+  \node[font=\small] at (132,213) {$B$};
+  \node[font=\small] at (398,226) {$C$};
+  \node[font=\small] at (72,380) {$D$};
+  \node[font=\small] at (545,402) {$E$};
+  \node[font=\small] at (143,125) {6 cm};
+  \node[font=\small] at (336,123) {7.5 cm};
+  \node[font=\small] at (492,286) {6.5 cm};
+  \node[font=\small] at (108,293) {$x$};
+\end{tikzpicture}
+\end{document}

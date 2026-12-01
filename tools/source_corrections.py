@@ -1683,3 +1683,115 @@ for _t in ('Ts14872_1', 'Ts15096_1'):
         _rows = [[(' '.join(c) if re.fullmatch(r'[A-Z]{3,}', str(c)) else c) for c in row] for row in json.loads(_r[0])]
         db.execute('update data_tables set rows_json=? where id=?', (json.dumps(_rows, ensure_ascii=False), _t))
 db.commit(); print('done s19 blocker fixes')
+
+# Standard batch s20 (1 Dec, the Message Batches trial): as s19, the papers have no school_formal / task_code, so exam_name.py could not
+# label them; set from each paper's parsed cover (state/out/<doc>.json: school, AT4 trial, year) BEFORE the held build, so the keys come out
+# <year>-<School>-AT4-STD-Q*. Formal names as the official NSW school list (site/project/nsw_schools.csv) spells them; short names as the
+# bank's other papers of these schools use (Newington is new: "Newington", formal "Newington College").
+for _d, _sh, _s in ((5856, 'Ascham', 'Ascham School'), (5855, 'Ascham', 'Ascham School'), (6044, 'Sydney Grammar', 'Sydney Grammar School'),
+                    (5870, 'Barker', 'Barker College'), (5933, 'Kambala', 'Kambala'), (5958, 'Merewether', 'Merewether High School'),
+                    (5984, 'Newington', 'Newington College'), (6029, 'Shore', 'SHORE - Sydney Church of England Grammar School'),
+                    (5844, 'Abbotsleigh', 'Abbotsleigh')):
+    db.execute("update documents set school=coalesce(school, ?), school_formal=?, task_code='AT4' where id=? and school_formal is null", (_sh, _s, _d))
+db.commit(); print('done s20 naming')
+
+# Standard batch s20 (1 Dec, the Message Batches trial; found by the API verifier; 2021 Ascham, Sydney Grammar, Barker, Kambala,
+# Merewether, Shore AT4; 2020 Abbotsleigh, Ascham AT4), checked by hand against the paper. Left for review (triage shows them): Barker
+# 2021 Q35 (needs a measurement of the printed plan: the guideline's 4.4 cm x 4.5 cm against the verifier's ~4.2 cm); Merewether 2021
+# Q16 (the plot holds 29 scores, 15 F and 14 M, where the stem says 28; and the females' leaves "7 2 4" on stem 5 are out of order: check
+# the parse against the paper), Q42 (labelled TO SCALE: the redraw 5958_q42_1 flattens the peak, so measuring it gives about 1570 m^2
+# against the guideline's 1650: keep the crop or redraw to scale), Q43(c) (the school's "FG, EG or DL by 2" is true but DL can go up by 4,
+# raising the flow to 24: which answer the question wants is a call); Kambala 2021 Q23 (the bar labels sum to 1800 while the left axis
+# puts 100% at 900: corrected to the labels below); Sydney Grammar 2021 Q36 (the guideline's diagram 6044_q36_s1 draws B south of the
+# equator; with theta = -2 it is north). Shore 2021 and Ascham 2020 have no solutions in their PDFs: generated.
+C38 = [
+ # Abbotsleigh 2020 Q18(f): 86.2 + 37.77 is 123.97; with the unrounded heights 124.004...
+ (15745, [(r'&\approx 86.2 \text{ m}', r'&= 86.232\ldots \text{ m}'), (r'&\approx 37.77 \text{ m}', r'&= 37.772\ldots \text{ m}'),
+          (r'X + Y &= 86.2 + 37.77 \\ &= 123.972 \\', r'X + Y &= 86.232\ldots + 37.772\ldots \\ &= 124.004\ldots \\')], [],
+  r'the working added the rounded heights and wrote $86.2+37.77=123.972$ (it is $123.97$); with the unrounded heights the sum is $124.004\ldots$ ($124.0$ m unchanged)', None),
+ # Barker 2021 Q13: Corn Flakes is the step from Muesli to Corn Flakes on the cumulative line
+ (15471, [(r'The Corn Flakes percentage is the step in the cumulative percentage line from Corn Flakes to the next cereal, which is approximately $17\%$.',
+           r'The Corn Flakes percentage is the step in the cumulative percentage line from Muesli (about $70\%$) up to Corn Flakes (about $86\%$), about $16\%$.' + '\n'
+           + r'From the bars: $\dfrac{55}{100+80+60+55+35+12}=\dfrac{55}{342}\approx 16.1\%$, so the closest option is $17\%$.')], [],
+  r'the working took the step from Corn Flakes to the next cereal (that is Porridge\'s share); Corn Flakes\' share is the step from Muesli up to Corn Flakes, $\dfrac{55}{342}\approx16\%$ (key A unchanged)', None),
+ # Barker 2021 Q19: 519.59 is the closing balance, not the interest
+ (15480, [(r'The interest is' + '\n' + r'$$\begin{aligned} \text{Interest} &= 203.99 + 315.60 \\ &= \$519.59 \end{aligned}$$',
+           r'The closing balance is' + '\n' + r'$$\begin{aligned} \text{Balance} &= 203.99 + 315.60 \\ &= \$519.59 \end{aligned}$$' + '\n' + r'(The interest is $519.59-512=\$7.59$.)')], [],
+  r'the working called the closing balance $\$519.59$ "interest"; the interest is $\$7.59$ (minimum payment $\$7.79$ unchanged)', None),
+ # Barker 2021 Q32(a): to the nearest dollar
+ (15506, [(r'&= \$4700.75 \end{aligned}$$', r'&= \$4700.75\ldots \\ &\approx \$4701 \text{ (nearest dollar)} \end{aligned}$$')], [],
+  r'the contribution was left as $\$4700.75$; the question asks for the nearest dollar: $\$4701$', None),
+ (15507, [(r'&= \$12\,394 \end{aligned}$$', r'&= \$12\,394 \end{aligned}$$' + '\n' + r'(With the rounded contribution of $\$4701$: $50\,000-8\times4701=\$12\,392$.)')], [],
+  r'the interest used the unrounded contribution; with part (a)\'s $\$4701$ it is $\$12\,392$', None),
+ # Kambala 2021 Q23: the bar labels add to 1800
+ (15547, [(r'The Pareto chart\'s cumulative percentage reaches $100\%$ at a count of 900.' + '\n' + r'$$\therefore\ \text{Number of customers surveyed} = 900$$',
+           r'Add the counts on the bars:' + '\n' + r'$$810+630+126+108+72+54=1800$$' + '\n' + r'(The cumulative line agrees: $\dfrac{810}{1800}=45\%$ after Overpriced, $80\%$ after Slow Service.)' + '\n' + r'$$\therefore\ \text{Number of customers surveyed} = 1800$$')], [],
+  r'the guideline read $900$ off the left axis where the line reaches $100\%$; the bar counts add to $1800$, and the cumulative percentages match $1800$', None),
+ (15548, [(r'\text{Percentage} &= 89\%-81\% \\ &= 8\%', r'\text{Percentage} &= \dfrac{126}{1800}\times100\% \\ &= 7\%'),
+          (r'$$\therefore\ 8\% \text{ of customers', r'$$\therefore\ 7\% \text{ of customers')], [],
+  r'the guideline read $89\%-81\%=8\%$ off the line; $\dfrac{126}{1800}=7\%$ (the line goes from $80\%$ to $87\%$)', None),
+ # Kambala 2021 Q24(c)(d): two decimal places
+ (15551, [(r'$$\therefore\ s=-2.2d+19.9$$', r'$$\therefore\ s=-2.20d+19.85$$')], [], r'the line was written $s=-2.2d+19.9$; to 2 decimal places it is $s=-2.20d+19.85$', None),
+ (15552, [(r'Substitute $s=10$ into $s=-2.2d+19.9$.', r'Substitute $s=10$ into $s=-2.20d+19.85$.'),
+          (r'10 &= -2.2d+19.9 \\ -9.9 &= -2.2d \\ d &= \dfrac{-9.9}{-2.2} \\ &= 4.5 \end{aligned}$$', r'10 &= -2.20d+19.85 \\ -9.85 &= -2.20d \\ d &= \dfrac{-9.85}{-2.20} \\ &= 4.477\ldots \\ &\approx 4.48 \end{aligned}$$'),
+          (r'from 4.5 metres from the goal.', r'from about 4.48 metres from the goal.')], [],
+  r'part (d) used the line rounded to 1 decimal place; with part (c)\'s $s=-2.20d+19.85$, $d\approx4.48$ m', None),
+ # Kambala 2021 Q25: the division was the wrong way round
+ (15553, [(r'\text{Time} &= (960\div 492.3518) \text{ hours} \\ &\approx 1.9498 \text{ hours} \\ &\approx 116.99 \text{ minutes}',
+           r'\text{Time} &= (492.3518\div 960) \text{ hours} \\ &\approx 0.5129 \text{ hours} \\ &\approx 30.77 \text{ minutes}'),
+          (r'Amanda must swim for 117 minutes.', r'Amanda must swim for 31 minutes.')], [],
+  r'the guideline divided $960\div492.35$; the time is the energy over the rate, $492.35\div960=0.513$ h, about $31$ minutes', None),
+ # Kambala 2021 Q32(b): compound daily, as the stem says
+ (15570, [(r'\text{Payment} &= \$580+14\times\dfrac{0.054}{100}\times\$580 \\ &= \$580+\$4.38 \\ &= \$584.38',
+           r'\text{Payment} &= 580\left(1+\dfrac{0.054}{100}\right)^{14} \\ &= \$584.40'),
+          (r'Shane paid } \$584.38', r'Shane paid } \$584.40')], [],
+  r'the guideline used simple interest ($\$584.38$); the stem says compound interest charged daily: $580\times1.00054^{14}=\$584.40$', None),
+ # Kambala 2021 Q39: 12 x 0.2332 = 2.7984
+ (15587, [(r'\approx 2.7895\%', r'\approx 2.7984\%')], [], r'$12\times0.2332\%$ was written $2.7895\%$; it is $2.7984\%$ ($2.8\%$ unchanged)', None),
+ # Merewether 2021 Q16(d): the male median is 23
+ (15606, [(r'whereas the median of the males is $24$.', r'whereas the median of the males is $\dfrac{22+24}{2}=23$.')], [],
+  r'the male median was written $24$; the $14$ male scores give $\dfrac{22+24}{2}=23$ (conclusion unchanged)', None),
+ # Merewether 2021 Q28(b): 180 - 44 50' = 135 10'
+ (15623, [(r'$$79^\circ 50\' - 35^\circ = 44^\circ 50\'$$' + '\n' + r'Hence' + '\n' + r'$$\text{Bearing} = 135^\circ 50\' \approx 136^\circ\text{T}$$',
+           r'$$79^\circ 50\' - 35^\circ = 44^\circ 50\'$$' + '\n' + r'So $E$ is on a bearing of $360^\circ-44^\circ 50\'=315^\circ 10\'$ from $P$, and the bearing of $P$ from $E$ is the back bearing:' + '\n'
+           + r'$$\text{Bearing} = 315^\circ 10\' - 180^\circ = 135^\circ 10\' \approx 135^\circ\text{T}$$')], [],
+  r'the bearing was written $135^\circ50\'\approx136^\circ$T; $180^\circ-44^\circ50\'=135^\circ10\'\approx135^\circ$T', None),
+ # Merewether 2021 Q38(b): 288/13 = 22.1538...
+ (15642, [(r'b &= 22.16\end{aligned}$$' + '\n' + r'$$\therefore\ M = \dfrac{8}{13}I + 22.16$$', r'b &= \dfrac{288}{13} = 22.153\ldots \approx 22.15\end{aligned}$$' + '\n' + r'$$\therefore\ M = \dfrac{8}{13}I + 22.15$$')], [],
+  r'$b=\dfrac{288}{13}=22.153\ldots$ was rounded to $22.16$; it is $22.15$', None),
+ # Sydney Grammar 2021 Q23(c): the unrounded AB
+ (15424, [(r'Using the cosine rule in $\triangle OAB$ to find $\angle OAB$, with $AB\approx 44$:' + '\n' + r'$$\cos A=\dfrac{35^2+44^2-50^2}{2\times 35\times 44}$$' + '\n' + r'$$A=77.6^\circ\approx 78^\circ$$',
+           r'Using the cosine rule in $\triangle OAB$ to find $\angle OAB$, with the unrounded $AB=\sqrt{1975}$:' + '\n' + r'$$\cos A=\dfrac{35^2+1975-50^2}{2\times 35\times \sqrt{1975}}$$' + '\n' + r'$$A=77.0^\circ\approx 77^\circ$$'),
+          (r'$B$ is $78^\circ$ clockwise of that direction.', r'$B$ is $77^\circ$ clockwise of that direction.'),
+          (r'270^\circ+78^\circ=348^\circ\text{T}', r'270^\circ+77^\circ=347^\circ\text{T}')], [],
+  r'the angle was found with $AB$ rounded to $44$ ($77.6^\circ$, bearing $348^\circ$T); with the unrounded $AB=44.44\ldots$ it is $77.0^\circ$ and the bearing $347^\circ$T', None),
+ # Sydney Grammar 2021 Q30(c): rounded too early
+ (15444, [(r'2.5-0.55=1.95 \text{ m}', r'2.5-0.5499\ldots=1.9500\ldots \text{ m}'),
+          (r'&= \pi\times 3^2\times 1.95 \\ &= 55.1349\ldots \text{ m}^3 \\ &= 55.1349\ldots \text{ kL} \\ &\approx 55\,135 \text{ L}',
+           r'&= \pi\times 3^2\times 2.5-15.55 \\ &= 55.1358\ldots \text{ m}^3 \\ &= 55.1358\ldots \text{ kL} \\ &\approx 55\,136 \text{ L}')], [],
+  r'the working used the depth rounded to $0.55$ m and got $55\,135$ L; unrounded it is $9\pi\times2.5-15.55=55.1358$ m$^3$, $55\,136$ L (the rounded working\'s $55\,135$ may be accepted)', None),
+ # Sydney Grammar 2021 Q36: theta comes out negative
+ (15457, [(r'So the second city is $43^\circ$ from the equator, on the other side from the first city\'s $45^\circ\text{N}$... ',
+           r'So $\theta=43.007\ldots-45\approx-2$: the arc of $43^\circ$ from the first city ($45^\circ$N) stops $2^\circ$ short of the equator, so the second city is north of it (the diagram draws it south, with $\theta$ negative).')], [],
+  r'the working read the $43^\circ$ as "from the equator, on the other side" and broke off with "..."; $\theta=-2$, so the city is $43^\circ$ south of the first, at $2^\circ$N (answer unchanged)', None),
+]
+# the raw strings above write an apostrophe as \' (as the earlier blocks' notes do); the stored LaTeX has a plain '
+C38 = [(sid, [(o.replace("\\'", "'"), n.replace("\\'", "'")) for o, n in lat], crit, note.replace("\\'", "'"), extra) for sid, lat, crit, note, extra in C38]
+for sid, lat, crit, note, extra in C38:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Shore 2021 Q27 (generated; no solutions in the PDF): (2/3) pi 13^3 = 4601.39
+_gfix(15863, [(r'&\approx 4601.47 \text{ cm}^3', r'&\approx 4601.39 \text{ cm}^3'), (r'V &= 38\,088 - 4601.47', r'V &= 38\,088 - 4601.39')],
+      'Verifier 1 Dec: the hemisphere line said 4601.47 against (2/3) pi 13^3 = 4601.39 (the next line used 4601.39).')
+# Barker 2021 Q28(a): the redraw 5870_q28_s1 copied the guidelines' 4/4 at the node after B and the dummy; its latest start is 6 - 1 = 5
+# (state/tikz/tex/5870_q28_s1.tex now 4/5; float of E = 1 unchanged)
+db.commit(); print('done C38 (s20)')
+
+# s20 (1 Dec, batch_check blockers): Merewether 2021 Q21 table 5958_q21_t1 has the share code outside \text{} ("LOL \text{ market price}"),
+# and Barker 2021 Q33's solution table Ts15510_1 the heading "IQR": both read as italic words. Written inside \text{} (renders upright).
+for _t, _o, _n in (('5958_q21_t1', 'LOL \\\\text{ market price}', '\\\\text{LOL market price}'), ('Ts15510_1', '"IQR"', '"\\\\text{IQR}"')):
+    _r = db.execute('select rows_json from data_tables where id=?', (_t,)).fetchone()
+    if _r and _o in _r[0]: db.execute('update data_tables set rows_json=? where id=?', (_r[0].replace(_o, _n), _t))
+db.commit(); print('done s20 blocker fixes')

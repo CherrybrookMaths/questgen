@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (105,401) -- (937,401);
+\foreach \v in {0,2,...,22}{\pgfmathsetmacro\X{144+34.32*\v}
+  \draw (\X,401) -- (\X,409);
+  \node[anchor=north,inner sep=0pt] at (\X,424) {$\v$};}
+\def\bp#1#2#3#4#5#6{%
+  \draw[line width=0.9pt] (#2,#1-19) -- (#2,#1+19) (#2,#1) -- (#3,#1)
+     (#3,#1-23) rectangle (#5,#1+23) (#4,#1-23) -- (#4,#1+23)
+     (#5,#1) -- (#6,#1) (#6,#1-19) -- (#6,#1+19);}
+\bp{46}{196}{263}{373}{539}{644}
+\bp{140}{266}{471}{537}{678}{811}
+\bp{236}{196}{340}{437}{539}{811}
+\bp{332}{196}{230}{370}{437}{539}
+\node at (38,42) {(A)};
+\node at (38,136) {(B)};
+\node at (38,232) {(C)};
+\node at (38,328) {(D)};
+\end{tikzpicture}
+\end{document}

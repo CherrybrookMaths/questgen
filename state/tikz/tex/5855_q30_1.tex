@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+% grid
+\foreach \i in {1,...,10} \draw[black!35, line width=0.4pt] ({203+61.4*\i},80) -- ({203+61.4*\i},436);
+\foreach \j in {20,40,...,200} \draw[black!35, line width=0.4pt] (203,{436-1.78*\j}) -- (817,{436-1.78*\j});
+% axes
+\draw (203,436) -- (817,436);
+\draw (203,436) -- (203,80);
+\foreach \i in {0,...,10} {\draw ({203+61.4*\i},436) -- ({203+61.4*\i},444);
+  \node[anchor=north] at ({203+61.4*\i},448) {$\i$};}
+\foreach \j in {0,40,...,200} {\draw (203,{436-1.78*\j}) -- (195,{436-1.78*\j});
+  \node[anchor=east] at (192,{436-1.78*\j}) {$\j$};}
+% graphs
+\draw[line width=0.9pt] (203,436) -- (817,{436-1.78*200});
+\draw[line width=0.9pt] (203,{436-1.78*40}) -- (817,{436-1.78*140});
+\node[anchor=west] at (823,86) {$I=20x$};
+\node[anchor=west] at (823,188) {$C=40+10x$};
+\node[align=center] at (62,268) {Amount\\(\$)};
+\node at (510,517) {Number of frames ($x$)};
+\node[font=\small\sffamily\bfseries] at (510,32) {Planned income and costs for Ashley's business};
+\end{tikzpicture}
+\end{document}

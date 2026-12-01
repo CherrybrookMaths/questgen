@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\cx{238}\def\cy{207}\def\R{170}
+  \draw (\cx,\cy) circle (\R);
+  \foreach \a in {49.5,121.5,193.5,265.5,337.5}
+    \draw (\cx,\cy) -- ({\cx+\R*cos(\a)},{\cy-\R*sin(\a)});
+  \draw[->] (\cx,\cy) -- (265,333);
+  \node[circle,fill,inner sep=1.8pt] at (\cx,\cy) {};
+  \node[font=\Large] at (125,160) {$1$};
+  \node[font=\Large] at (243,90) {$2$};
+  \node[font=\Large] at (355,182) {$5$};
+  \node[font=\Large] at (165,295) {$4$};
+  \node[font=\Large] at (297,307) {$3$};
+\end{tikzpicture}
+\end{document}

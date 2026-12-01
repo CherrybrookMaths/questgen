@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  mid/.default=0.5,
+  v/.style={circle, draw, minimum size=0.84cm, inner sep=0pt}]
+  \fill[shade] (205,5) rectangle (487,93); \draw (205,5) rectangle (487,93);
+  \node[font=\LARGE] at (346,48) {$T$};
+  \fill[shade, draw] plot[smooth cycle] coordinates {(147,615) (185,596) (245,594) (280,618) (289,660) (288,705) (268,738) (215,746) (150,742) (80,752) (35,764) (12,728) (9,680) (25,640) (80,624) (125,628)};
+  \node[font=\LARGE] at (150,665) {$L$};
+  \node[v] (A) at (118,198) {}; \node[v] (B) at (345,258) {}; \node[v] (C) at (580,195) {};
+  \node[v] (D) at (128,450) {}; \node[v] (E) at (343,510) {}; \node[v] (F) at (573,452) {};
+  \node[v] (G) at (455,688) {};
+  \draw[mid=0.6] (205,93) -- (A);
+  \draw[mid=0.5] (345,93) -- (B);
+  \draw[mid=0.5] (487,93) -- (C);
+  \draw[mid=0.45] (B) -- (D);
+  \draw[mid=0.65] (A) -- (E);
+  \draw[mid=0.5] (C) -- (E);
+  \draw[mid=0.5] (C) -- (F);
+  \draw[mid=0.5] (E) -- (D);
+  \draw[mid=0.55] (D) -- (147,615);
+  \draw[mid=0.45] (E) -- (G);
+  \draw[mid=0.5] (F) -- (G);
+  \draw[mid=0.5] (G) -- (288,686);
+  \draw[aux] plot[smooth] coordinates {(40,295) (200,358) (340,388) (480,388) (740,345)};
+  \node at (40,268) {$\alpha$};
+  \foreach \n/\p in {A/{(72,168)},B/{(290,232)},C/{(527,163)},D/{(68,435)},E/{(302,565)},F/{(520,462)},G/{(510,695)}} \node at \p {$\n$};
+  \node at (158,122) {$9$}; \node at (370,158) {$10$}; \node at (557,124) {$12$};
+  \node at (287,334) {$7$}; \node at (290,400) {$8$}; \node at (484,372) {$12$};
+  \node at (598,320) {$9$}; \node at (237,512) {$5$}; \node at (112,550) {$8$};
+  \node at (410,580) {$6$}; \node at (542,577) {$6$}; \node at (355,716) {$14$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\XL{145}\def\XR{1162}\def\YB{810}\def\S{3.86}\def\YT{38}
+\def\bars{160/190,330/142,500/97,670/30,840/24,1009/16}
+\begin{scope}[even odd rule]
+ \clip (\XL,\YB) rectangle (\XR,\YT)
+   foreach \l/\f in \bars {(\l,\YB) rectangle (\l+137,{\YB-\f*\S})};
+ \foreach \f in {4,8,...,196}{\pgfmathtruncatemacro\m{mod(\f,20)}
+   \ifnum\m=0 \draw[black!45,line width=0.5pt] (\XL,{\YB-\f*\S}) -- (\XR,{\YB-\f*\S});
+   \else \draw[black!30,line width=0.4pt,dash pattern=on 1pt off 1pt] (\XL,{\YB-\f*\S}) -- (\XR,{\YB-\f*\S});\fi}
+ \foreach \k in {0,...,10}{\draw[black!35,line width=0.4pt,dash pattern=on 1pt off 1pt] ({229+84.9*\k},\YB) -- ({229+84.9*\k},\YT);}
+\end{scope}
+\draw (\XL,\YB) rectangle (\XR,\YT);
+\foreach \l/\f in \bars {\draw[shade dense dots] (\l,\YB) rectangle (\l+137,{\YB-\f*\S});}
+\foreach \f in {0,20,...,200}{\node[anchor=east] at (\XL-4,{\YB-\f*\S}) {\f};}
+\foreach \p in {0,10,...,100}{\node[anchor=west] at (\XR+4,{\YB-\p*7.72}) {\p\%};}
+\draw[line width=0.9pt] (229,516) -- (398,296.4) -- (568,146.3) -- (738,99.9) -- (908,62.8) -- (1078,38);
+\foreach \x/\y in {229/516,398/296.4,568/146.3,738/99.9,908/62.8,1078/38}{\node[pt] at (\x,\y) {};}
+\foreach \x/\t in {229/Noisy,398/{Dirty\\Rooms},568/{Room\\temperature},738/{Small\\beds},908/{No free\\Wifi},1078/{Rude\\staff}}{
+  \node[anchor=north,align=center] at (\x,822) {\t};}
+\node[rotate=90] at (28,390) {Frequency};
+\node[rotate=90] at (1270,420) {Cumulative\ \ percentage};
+\node at (655,970) {Guest Complaint};
+\end{tikzpicture}
+\end{document}

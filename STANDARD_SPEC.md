@@ -12,6 +12,9 @@ Owner rulings, verbatim (record new ones here and next to the code, `// owner <d
   kept out of topic lists and exams; never deleted.
 - 23 Nov, reviewer: "same checker". Standard is reviewed by the same checker in the same Review page (per course).
 - 23 Nov, pilot timing: "once setup is done". The pilot runs when the setup list below is finished, not before.
+- 1 Dec, 2021 Newington College AT4 (doc 5984; about 18 questions word for word in 2021 Norwest Christian College AT4, doc 235, the same
+  bought-in paper): "lets  xdrop newington". Dropped from run s20 mid-import and recorded as a partial copy of 235 (IMPORT_PLAYBOOK
+  "Partial copies").
 
 ## Syllabus
 - 2024: "NSW Syllabus - Mathematics Standard (11-12).pdf", CMC Resources shared drive, id 1DDmgXTTwM3owUqKH-45eqCKx1ukqnSdt (read only).

@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \tikzset{nd/.style={circle, draw, minimum size=0.737cm, inner sep=0pt, font=\small}}
+  \node[nd] (C) at (133,246) {$C$};
+  \node[nd] (D) at (333,248) {$D$};
+  \node[nd] (E) at (509,56) {$E$};
+  \node[nd] (F) at (1067,56) {$F$};
+  \node[nd] (G) at (1207,258) {$G$};
+  \node[nd] (H) at (931,456) {$H$};
+  \node[nd] (I) at (571,456) {$I$};
+  \node[font=\small] at (52,246) {Source};
+  \node[font=\small] at (1275,256) {Sink};
+  \draw[->] (C)--(D); \draw[->] (D)--(E); \draw[->] (D)--(I); \draw[->] (D)--(H);
+  \draw[->] (E)--(F); \draw[->] (E)--(G); \draw[->] (E)--(H); \draw[->] (F)--(G);
+  \draw[->] (I)--(H); \draw[->] (H)--(G);
+  \begin{scope}[font=\small]
+    \node at (215,226) {$200$};
+    \node at (442,177) {$40$};
+    \node at (418,370) {$40$};
+    \node at (573,305) {$20$};
+    \node at (760,36) {$20$};
+    \node at (640,219) {$27$};
+    \node at (885,197) {$23$};
+    \node at (1150,130) {$43$};
+    \node at (1095,381) {$34$};
+    \node at (722,478) {$29$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

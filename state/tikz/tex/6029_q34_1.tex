@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{nd/.style={circle,draw,minimum size=0.29cm,inner sep=0pt}}
+  \node[nd] (S) at (140,224) {}; \node[nd,fill=black!25] (A) at (293,108) {};
+  \node[nd,fill=black!25] (B) at (417,42) {}; \node[nd,fill=black!25] (C) at (536,103) {};
+  \node[nd,fill=black!25] (D) at (425,300) {}; \node[nd] (T) at (713,238) {};
+  \draw[->] (S)--(A); \draw[->] (A)--(B); \draw[->] (B)--(C); \draw[->] (C)--(T);
+  \draw[->] (D)--(A); \draw[->] (S)--(D); \draw[->] (D)--(T);
+  \node at (190,152) {16}; \node at (333,57) {5}; \node at (480,47) {4}; \node at (643,162) {6};
+  \node at (385,183) {14}; \node at (235,284) {4}; \node at (565,302) {9};
+  \node[anchor=east] at (112,222) {Source}; \node[anchor=west] at (730,240) {Sink};
+\end{tikzpicture}
+\end{document}

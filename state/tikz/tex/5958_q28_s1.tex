@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \coordinate (P) at (310,367);
+  \coordinate (A) at (434,100);
+  \coordinate (B) at (585,317);
+  \coordinate (C) at (317,544);
+  \coordinate (D) at (147,449);
+  \coordinate (E) at (110,197);
+  \fill[shade] (P)--(C)--(D)--cycle;
+  \draw (E)--(A)--(B)--(C)--(D)--cycle;
+  \draw (P)--(A) (P)--(B) (P)--(C) (P)--(D) (P)--(E);
+  \draw[aux,->] (P)--(310,57);
+  \fill (P) circle (3.5);
+  % alpha: between PE and PA
+  \draw plot[domain=-139.6:-65.1,samples=40,smooth] ({310+68*cos(\x)},{367+68*sin(\x)});
+  \node at ({310+46*cos(-110)},{367+46*sin(-110)}) {$\alpha$};
+  % theta: between PC and PD
+  \draw plot[domain=87.7:153.3,samples=30,smooth] ({310+26*cos(\x)},{367+26*sin(\x)});
+  \node at ({310+46*cos(122)},{367+46*sin(122)}) {\halo{$\theta$}};
+  \node at (219,518) {$x$};
+  \node at (272,32) {North ($N$)};
+  \node at (482,85) {$A$ (035$^\circ$)};
+  \node at (642,322) {$B$ (080$^\circ$)};
+  \node at (367,560) {$C$ (178$^\circ$)};
+  \node at (82,452) {$D$ (250$^\circ$)};
+  \node at (97,195) {$E$};
+  \node at (323,382) {$P$};
+  \node at (262,131) {95};
+  \node at (351,232) {85};
+  \node at (204,253) {60};
+  \node at (447,324) {65};
+  \node at (222,391) {38};
+  \node at (333,450) {40};
+\end{tikzpicture}
+\end{document}

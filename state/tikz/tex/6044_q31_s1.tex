@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{21.16}
+\draw (36,170) -- ({36+45*\u},170);
+\foreach \i in {0,...,45}{
+  \pgfmathtruncatemacro\r{mod(\i,5)}
+  \ifnum\r=0
+    \draw ({36+\i*\u},157) -- ({36+\i*\u},183);
+    \node[font=\small,anchor=north] at ({36+\i*\u},189) {$\i$};
+  \else
+    \draw ({36+\i*\u},165) -- ({36+\i*\u},175);
+  \fi}
+% box plot: min 9, Q1 11, median 21, Q3 27.5, max 42
+\begin{scope}[line width=0.9pt]
+\draw ({36+9*\u},77) -- ({36+11*\u},77);
+\draw ({36+27.5*\u},77) -- ({36+42*\u},77);
+\draw ({36+11*\u},28) rectangle ({36+27.5*\u},128);
+\draw ({36+21*\u},28) -- ({36+21*\u},128);
+\end{scope}
+\fill ({36+9*\u},77) circle (5);
+\fill ({36+42*\u},77) circle (5);
+\end{tikzpicture}
+\end{document}

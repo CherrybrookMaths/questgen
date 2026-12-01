@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{gridl/.style={black!45, line width=0.5pt, dash pattern=on 0.6pt off 0.9pt}}
+\foreach \v/\e in {10/198,20/198,30/198,40/365.2,50/448.8,60/532.4} {\draw[gridl] (140,560-6*\v)--(\e,560-6*\v); \draw[gridl] (616,560-6*\v)--(675,560-6*\v);}
+\draw[gridl] (140,140)--(675,140);
+\foreach \v in {10,20,...,70} \draw (128,560-6*\v)--(140,560-6*\v);
+\foreach \x in {239.8,323.4,407,490.6,574.2} \draw (\x,560)--(\x,570);
+\draw (198,560) rectangle (281.6,380);
+\draw (281.6,560) rectangle (365.2,350);
+\draw (365.2,560) rectangle (448.8,290);
+\draw (448.8,560) rectangle (532.4,230);
+\draw (532.4,560) rectangle (616,200);
+\draw[line width=0.9pt, line join=round] (198,560)--(281.6,380)--(365.2,350)--(448.8,290)--(532.4,230)--(616,200);
+\draw[->] (140,560)--(140,82);
+\draw[->] (128,560)--(735,560);
+\foreach \v in {0,10,...,70} \node[anchor=east] at (122,560-6*\v) {\v};
+\foreach \x/\l in {239.8/145,323.4/155,407/165,490.6/175,574.2/185} \node at (\x,603) {\l};
+\node at (395,655) {Height (cm)};
+\node[rotate=90] at (32,350) {Number of people};
+\node[font=\bfseries] at (408,32) {Heights of visitors at Luna Park};
+\end{tikzpicture}
+\end{document}

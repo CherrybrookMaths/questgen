@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% left cylinder
+\draw (145,160) ellipse[x radius=127,y radius=37];
+\draw (145,386) ellipse[x radius=127,y radius=37];
+\draw (18,160)--(18,386) (272,160)--(272,386);
+\draw[aux] (145,386)--(272,386);
+\node[anchor=base,inner sep=0pt] at (173,382) {13 cm};
+\draw[->] (321,248)--(321,163);
+\draw[->] (321,298)--(321,388);
+\node at (322,275) {30 cm};
+% right cylinder with hemisphere
+\draw (647,159) ellipse[x radius=127,y radius=37];
+\draw (647,385) ellipse[x radius=127,y radius=37];
+\draw (520,159)--(520,385) (774,159)--(774,385);
+\draw (520,159) arc[start angle=180,end angle=360,x radius=127,y radius=109];
+\draw[aux] (647,159)--(774,159);
+\node[anchor=base,inner sep=0pt] at (677,155) {13 cm};
+\draw[->] (822,246)--(822,161);
+\draw[->] (822,296)--(822,385);
+\node at (825,273) {30 cm};
+\end{tikzpicture}
+\end{document}

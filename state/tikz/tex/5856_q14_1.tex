@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (65,229); \coordinate (B) at (250,111); \coordinate (C) at (300,300);
+\coordinate (D) at (507,300); \coordinate (E) at (391,411); \coordinate (F) at (717,300);
+\draw (A)--(B) (A)--(C) (B)--(C) (B)--(D) (C)--(D) (D)--(F) (C)--(E) (E)--(D);
+\draw (B) .. controls (320,20) and (725,-10) .. (F);
+\draw (A) .. controls (-5,290) and (50,425) .. (250,428) .. controls (320,427) and (360,420) .. (E);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle[radius=7];
+\node at (229,96) {B}; \node at (14,325) {A}; \node at (282,328) {C};
+\node at (530,330) {D}; \node at (412,445) {E}; \node at (740,325) {F};
+\begin{scope}[every node/.style={font=\bfseries}]
+\node at (140,152) {5}; \node at (538,97) {13}; \node at (255,215) {6}; \node at (390,188) {9};
+\node at (162,288) {7}; \node at (399,327) {5}; \node at (620,330) {6}; \node at (322,370) {3};
+\node at (458,380) {4}; \node at (180,440) {11};
+\end{scope}
+\node at (658,478) {\bfseries Not to scale};
+\end{tikzpicture}
+\end{document}

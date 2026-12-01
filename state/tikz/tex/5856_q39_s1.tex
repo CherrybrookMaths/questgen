@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{Red}\treewidth{1}{Blue}
+\treewidth{2}{Red}\treewidth{2}{Blue}
+\treecolumns{2}
+\begin{tikzpicture}
+\treeroot{r}{0cm}
+\treenode{R}{1}{1.6cm}{Red}
+\treenode{B}{1}{-1.6cm}{Blue}
+\treenode{RR}{2}{2.4cm}{Red}
+\treenode{RB}{2}{0.8cm}{Blue}
+\treenode{BR}{2}{-0.8cm}{Red}
+\treenode{BB}{2}{-2.4cm}{Blue}
+\treebranch{r}{R}{$\dfrac{4}{10}$}
+\treebranch{r}{B}{$\dfrac{6}{10}$}
+\treebranch{R}{RR}{$\dfrac{3}{9}$}
+\treebranch{R}{RB}{$\dfrac{6}{9}$}
+\treebranch{B}{BR}{$\dfrac{4}{9}$}
+\treebranch{B}{BB}{$\dfrac{5}{9}$}
+\node[anchor=base, font=\treeoutfont] at (1.35cm,3.0cm) {\underline{\textbf{1\textsuperscript{st} Ribbon}}};
+\treehead{2}{3.4cm}{\underline{\textbf{2\textsuperscript{nd} Ribbon}}}
+\end{tikzpicture}
+\end{document}

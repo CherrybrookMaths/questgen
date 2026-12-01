@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (333,548);
+  \coordinate (B) at (28,258);
+  \coordinate (C) at (312,70);
+  \coordinate (D) at (537,50);
+  \coordinate (E) at (898,182);
+  \draw (B) -- (C) -- (A) -- (D) -- (E) -- (B) -- (A) -- (E);
+  \node[anchor=north] at ($(A)+(0,6)$) {$A$};
+  \node[anchor=east] at ($(B)+(-4,-4)$) {$B$};
+  \node[anchor=south] at ($(C)+(3,-6)$) {$C$};
+  \node[anchor=south] at ($(D)+(4,-6)$) {$D$};
+  \node[anchor=west] at ($(E)+(6,0)$) {$E$};
+\end{tikzpicture}
+\end{document}

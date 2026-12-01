@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.016cm,y=0.442cm]
+  \draw[black!30, line width=0.4pt] (-6,-2) grid[xstep=1,ystep=2] (6,24);
+  \draw[<->] (-5.9,0) -- (5.85,0) node[right] {$x$};
+  \draw[<->] (0,-1.87) -- (0,23.56) node[right,xshift=1pt,yshift=-4pt] {$y$};
+  \foreach \x in {-4,-3,-2,-1,1,2,3,4} {\draw (\x,0) ++(0,-3.5pt) -- ++(0,7pt); \node[below=4pt,font=\footnotesize] at (\x,0) {$\x$};}
+  \foreach \y in {2,4,...,22} \draw (0,\y) ++(-3.5pt,0) -- ++(7pt,0);
+  \foreach \y in {2,4,...,16} \node[left=4pt,font=\footnotesize] at (0,\y) {$\y$};
+  \draw[line width=0.9pt,<->] plot[smooth, samples=90, domain=-3.36:5.36] (\x,{\x*\x-2*\x+6});
+  \foreach \x in {-3,...,5} \fill ({\x},{\x*\x-2*\x+6}) circle (1.3pt);
+\end{tikzpicture}
+\end{document}

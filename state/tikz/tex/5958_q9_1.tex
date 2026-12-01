@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (T) at (182,24); \coordinate (R) at (384,118); \coordinate (L) at (68,310);
+  \draw (T)--(R)--(L)--cycle;
+  \pic[draw, angle radius=0.66cm] {angle=L--T--R};
+  \pic[draw, angle radius=0.95cm] {angle=T--R--L};
+  \node at (198,55) {$81^\circ$};
+  \node at (339,122) {$62^\circ$};
+  \node at (80,155) {185 m};
+  \node at (262,238) {200 m};
+  \node[align=center, font=\small] at (487,184) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

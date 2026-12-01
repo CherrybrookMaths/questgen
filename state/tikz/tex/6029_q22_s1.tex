@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[scale=0.3]
+  \coordinate (P) at (0,0); \coordinate (B) at (15,0); \coordinate (A) at (-4.23,19.92);
+  \draw (P)--(B)--(A)--cycle;
+  \node[below left] at (P) {$P$};
+  \node[below right] at (B) {$B$};
+  \node[above] at (A) {$A$};
+  % angle at A: between AP (dir 282) and AB (dir -54.3+...)
+  \draw (A) ++(-78:4.5) arc[start angle=-78,end angle=-46,radius=4.5];
+  \node at ($(A)+(-62:6.3)$) {$32^\circ$};
+  \draw (P) ++(0:2.2) arc[start angle=0,end angle=102,radius=2.2];
+  \node at ($(P)+(51:3.9)$) {$102^\circ$};
+  \draw (B) ++(134:2.8) arc[start angle=134,end angle=180,radius=2.8];
+  \node at ($(B)+(157:4.6)$) {$46^\circ$};
+  \node[below] at (7.5,-0.3) {15 m};
+  \node[above right] at ($(A)!0.5!(B)$) {$AB=?$};
+\end{tikzpicture}
+\end{document}

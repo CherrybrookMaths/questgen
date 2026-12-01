@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.23266cm, y=0.01397cm]
+  % grid
+  \foreach \d in {2,4,...,60} \draw[line width=0.4pt, black!12] (\d,-260)--(\d,260);
+  \foreach \s in {-260,-240,...,260} \draw[line width=0.4pt, black!12] (0,\s)--(60,\s);
+  \foreach \d in {10,20,...,60} \draw[line width=0.4pt, black!32] (\d,-260)--(\d,260);
+  \foreach \s in {-200,-100,100,200} \draw[line width=0.4pt, black!32] (0,\s)--(60,\s);
+  % axes
+  \draw[->] (0,0)--(64,0) node[anchor=west, inner sep=2pt, font=\small] {$d$};
+  \draw[<->] (0,-283)--(0,283) node[anchor=south, inner sep=2pt, font=\small] {$s$};
+  \foreach \d in {2,4,...,58} \draw (\d,-2.5)--(\d,2.5);
+  \foreach \s in {-260,-240,...,-20,20,40,...,260} \draw (-0.15,\s)--(0.15,\s);
+  \foreach \d in {10,20,...,60} \node[anchor=west, font=\tiny, inner sep=0pt] at (\d+0.15,-10.5) {$\d$};
+  \node[anchor=north east, font=\tiny, inner sep=1.5pt] at (0,0) {$0$};
+  \foreach \s in {-200,-100,100,200} \node[anchor=east, font=\tiny, inner sep=2pt] at (-0.3,\s) {$\s$};
+\end{tikzpicture}
+\end{document}

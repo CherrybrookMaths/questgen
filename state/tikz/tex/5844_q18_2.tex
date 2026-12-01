@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grey bands
+\foreach \a/\b in {75/105,137/170,202/233,262/293,330/360}{\fill[black!18] (50,\a) rectangle (277,\b);}
+\foreach \a/\b in {203/235,268/298,333/363}{\fill[black!18] (472,\a) rectangle (635,\b);}
+\foreach \a/\b in {75/105,137/170,202/233,262/293,330/360}{\draw (50,\a)--(277,\a) (50,\b)--(277,\b);}
+\foreach \a/\b in {203/235,268/298,333/363}{\draw (472,\a)--(635,\a) (472,\b)--(635,\b);}
+\draw (50,397)--(50,38)--(277,38)--(277,397);
+\draw (472,397)--(472,170)--(635,170)--(635,397);
+\draw (15,397)--(655,397);
+\draw[aux] (277,38)--(472,170);
+\draw[aux] (277,397)--(472,170);
+\node[font=\fontsize{11.5}{13}\selectfont,inner sep=0pt] at (165,56.5) {Building $M$};
+\node[font=\fontsize{10}{12}\selectfont,inner sep=0pt] at (553,186.5) {Building $X$};
+\node at (300,24) {$B$};
+\node at (492,150) {$A$};
+\node at (272,422) {$C$};
+\node at (372,421) {56 m};
+\node at (482,421) {$D$};
+\end{tikzpicture}
+\end{document}

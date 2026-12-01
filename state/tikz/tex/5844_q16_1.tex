@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (K) at (511,52); \coordinate (G) at (304,217); \coordinate (J) at (428,300);
+  \coordinate (L) at (676,300); \coordinate (F) at (58,382); \coordinate (H) at (387,423);
+  \coordinate (I) at (387,506);
+  \draw (G)--(K)--(L)--(G)--(J)--(H)--(L);
+  \draw (G)--(F)--(H)--(I);
+  \foreach \p in {K,G,J,L,F,H,I} \node[pt,inner sep=1.3pt] at (\p) {};
+  \node at (536,47) {$K$}; \node at (278,207) {$G$}; \node at (448,302) {$J$};
+  \node at (696,303) {$L$}; \node at (40,382) {$F$}; \node at (364,444) {$H$};
+  \node at (364,506) {$I$};
+  \node at (398,123) {$7$}; \node at (606,168) {$8$}; \node at (495,236) {$10$};
+  \node at (168,283) {$5$}; \node at (357,272) {$4$}; \node at (418,368) {$6$};
+  \node at (538,380) {$9$}; \node at (218,430) {$4$}; \node at (408,466) {$2$};
+\end{tikzpicture}
+\end{document}

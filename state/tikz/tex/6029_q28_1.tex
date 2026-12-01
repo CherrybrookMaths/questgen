@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \coordinate (S) at (93,172); \coordinate (N1) at (330,228); \coordinate (N2) at (522,117);
+  \coordinate (N3) at (850,117); \coordinate (N4) at (1000,267); \coordinate (F) at (1128,117);
+  \draw[mid] (S)--(N2); \draw[mid] (S)--(N1); \draw[mid] (N1)--(N2);
+  \draw[mid] (N2)--(N3); \draw[mid] (N2) .. controls (530,250) and (842,250) .. (N3);
+  \draw[mid] (N3)--(F); \draw[mid] (N3)--(N4); \draw[mid] (N4)--(F);
+  \foreach \p in {S,N1,N2,N3,N4,F} \fill (\p) circle[radius=8];
+  % boxes
+  \draw (443,40) rectangle (565,90); \draw (503,40)--(503,90);
+  \node at (473,65) {15}; \node at (534,65) {$\boldsymbol{X}$};
+  \draw (785,40) rectangle (905,90); \draw (845,40)--(845,90);
+  \node at (815,65) {105}; \node at (875,65) {105};
+  \draw[fill=black!15] (1115,40) rectangle (1172,88); \node at (1143,64) {173};
+  \draw[fill=black!15] (15,94) rectangle (70,144); \node at (43,119) {0};
+  \draw (258,255) rectangle (378,305); \draw (318,255)--(318,305);
+  \node at (288,280) {8}; \node at (348,280) {$\boldsymbol{Y}$};
+  \draw (928,300) rectangle (1048,350); \draw (988,300)--(988,350);
+  \node at (958,325) {165}; \node at (1018,325) {165};
+  % labels
+  \node at (296,105) {$A$ (15)}; \node at (195,240) {$B$ (8)}; \node at (452,200) {$C$ (5)};
+  \node at (680,80) {$E$ (60)}; \node at (705,243) {$D$ (90)}; \node at (1025,90) {$H$ (15)};
+  \node at (902,228) {$F$ (60)}; \node at (1112,213) {$G$ (8)};
+  \node[anchor=east] at (78,173) {\textbf{\textit{Start}}};
+  \node[anchor=west] at (1140,119) {\textbf{\textit{Finish}}};
+\end{tikzpicture}
+\end{document}

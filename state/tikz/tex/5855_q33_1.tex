@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (V) at (352,68); \coordinate (W) at (748,68); \coordinate (S) at (55,158);
+\coordinate (Y) at (1022,186); \coordinate (T) at (273,345); \coordinate (X) at (786,303); \coordinate (U) at (470,422);
+\draw (S)--(V)--(W)--(Y)--(X)--(U)--(T)--(S);
+\draw (T)--(V)--(U); \draw (V)--(X)--(W);
+\begin{scope}[every node/.style={font=\large}]
+\node at (350,28) {$V$}; \node at (770,36) {$W$}; \node at (24,158) {$S$};
+\node at (1050,190) {$Y$}; \node at (250,385) {$T$}; \node at (822,320) {$X$}; \node at (488,462) {$U$};
+\node at (175,75) {$30$}; \node at (562,30) {$40$}; \node at (922,95) {$30$};
+\node at (282,180) {$25$}; \node at (603,158) {$50$}; \node at (800,178) {$35$};
+\node at (455,258) {$25$}; \node at (942,255) {$10$}; \node at (152,288) {$35$};
+\node at (355,410) {$20$}; \node at (640,382) {$35$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

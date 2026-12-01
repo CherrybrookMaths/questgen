@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % single chocolate
+  \draw (12,150)--(383,173) .. controls (372,235) and (285,283) .. (193,283)--cycle;
+  \draw (12,150)--(12,207)--(193,340)--(193,283);
+  \draw (383,173)--(383,233) .. controls (372,295) and (285,340) .. (193,340);
+  \draw[aux] (12,207)--(383,233);
+  \draw (138,158) arc[start angle=3.5, end angle=36.3, radius=126];
+  \node at (100,176) {$60^\circ$};
+  \draw[->] (148,121)--(12,113);
+  \draw[->] (296,128)--(372,133);
+  \node at (222,117) {50 mm};
+  \draw[<->] (402,173)--(402,230);
+  \node at (472,203) {4 mm};
+  \node at (190,42) {\textbf{\textit{Single chocolate}}};
+  \node[align=center] at (533,95) {NOT TO\\SCALE};
+  % presentation box
+  \node at (890,25) {\textbf{\textit{Presentation box}}};
+  \draw[->] (800,82)--(680,82); \draw[->] (985,82)--(1090,82);
+  \node at (898,82) {10.4 cm};
+  \def\cx{891}\def\cy{226}\def\rx{199}\def\ry{95}\def\h{60}
+  \draw (\cx,\cy) ellipse[x radius=\rx, y radius=\ry];
+  \draw ({\cx-\rx},\cy)--({\cx-\rx},{\cy+\h}) arc[start angle=180, end angle=0, x radius=\rx, y radius=\ry]--({\cx+\rx},\cy);
+  \draw ({\cx-186},{\cy+38}) arc[start angle=180, end angle=360, x radius=186, y radius=86];
+  \foreach \a in {-24,-83,-133} {
+    \draw ({\cx+\rx*cos(\a)},{\cy+\ry*sin(\a)})--({\cx-\rx*cos(\a)},{\cy-\ry*sin(\a)});
+    \draw ({\cx+186*cos(\a)},{\cy+38+86*sin(\a)})--({\cx-186*cos(\a)},{\cy+38-86*sin(\a)});
+    \draw ({\cx-\rx*cos(\a)},{\cy-\ry*sin(\a)})--({\cx-\rx*cos(\a)},{\cy+\h-\ry*sin(\a)});
+  }
+  \draw[<->] (678,225)--(678,285);
+  \node[anchor=east] at (664,252) {1.2 cm};
+\end{tikzpicture}
+\end{document}

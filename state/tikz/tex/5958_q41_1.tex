@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (62,395) -- (480,395);
+  \node at (494,405) {$X$};
+  \draw[->] (62,395) -- (62,18);
+  \node at (40,22) {$Y$};
+  \draw[line width=0.9pt] plot[smooth, samples=90, domain=78.4:470] (\x,{395-(12994/(\x-45)-9.5)});
+  \pgfmathsetmacro\ya{395-(12994/(124-45)-9.5)}
+  \pgfmathsetmacro\yb{395-(12994/(232-45)-9.5)}
+  \draw[aux] (62,\ya) -- (124,\ya) -- (124,395);
+  \draw[aux] (62,\yb) -- (232,\yb) -- (232,395);
+  \fill (124,\ya) circle (2pt);
+  \fill (232,\yb) circle (2pt);
+  \node[left=4pt] at (62,\ya) {$m$};
+  \node[left=4pt] at (62,\yb) {$42$};
+  \node at (124,414) {$5$};
+  \node at (232,414) {$12$};
+  \node at (55,414) {$0$};
+\end{tikzpicture}
+\end{document}

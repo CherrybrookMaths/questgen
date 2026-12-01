@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.48768cm,y=0.030226cm]
+\foreach \i in {1,...,10} \draw[black!30] (\i,0) -- (\i,164);
+\foreach \v in {50,100,150} \draw[black!30] (0,\v) -- (10,\v);
+\draw (0,0) -- (10.4,0);
+\draw[->] (0,0) -- (0,170);
+\foreach \i in {1,...,10} {\draw (\i,0) -- (\i,-2.5); \node[font=\fontsize{7}{8}\selectfont,anchor=north,inner sep=1pt] at (\i,-3) {\i};}
+\foreach \v in {10,20,...,150} \draw (-0.08,\v) -- (0.08,\v);
+\foreach \v in {50,100,150} \node[font=\fontsize{7}{8}\selectfont,anchor=east,inner sep=1pt] at (-0.15,\v) {\v};
+\node[font=\fontsize{7}{8}\selectfont] at (5,-20.5) {Time (years)};
+\node[font=\fontsize{7}{8}\selectfont,rotate=90] at (-1.35,83) {Salvage Value (in thousands of dollars)};
+\draw[line width=0.9pt] (0,150) -- (6,0);
+\draw[line width=0.9pt,->] plot[smooth,domain=0:10.6,samples=60] (\x,{150*0.74^\x});
+\end{tikzpicture}
+\end{document}

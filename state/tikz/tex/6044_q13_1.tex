@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (18,143) -- (278,143);
+\draw[->] (96,522) -- (96,6);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-1.46:2.5] ({96+53.5*\x},{143+19*\x*\x*\x});
+\node[pt,inner sep=0.9pt] at (203,295) {};
+\node[anchor=west] at (213,297) {$(2,-4)$};
+\node at (75,28) {$y$};
+\node at (266,163) {$x$};
+\end{tikzpicture}
+\end{document}

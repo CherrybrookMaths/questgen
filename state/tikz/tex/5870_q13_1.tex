@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% y(v) = 797 - v*35/6 ; plot area x 137..1245
+\foreach \v in {4,8,...,116} \draw[black!35] (137,{797-\v*35/6})--(1245,{797-\v*35/6});
+\foreach \k in {1,...,11} \draw[black!35] ({137+\k*92.33},97)--({137+\k*92.33},797);
+\foreach \c/\h in {230/100,414/80,598/60,782/55,966/35,1150/12}
+  \draw[fill=black!6] (\c-57,797) rectangle (\c+57,{797-\h*35/6});
+\draw (137,97) rectangle (1245,797);
+\foreach \v in {0,20,...,120} \node[anchor=east,font=\small] at (122,{797-\v*35/6}) {$\v$};
+\foreach \p in {0,10,...,100} \node[anchor=west,font=\small] at (1258,{797-7*\p}) {$\p\%$};
+\draw[line width=0.9pt] plot[smooth,tension=0.45] coordinates {(230,592.4) (414,428.6) (598,305.8) (782,193.2) (966,121.6) (1150,97)};
+\foreach \x/\y in {230/592.4,414/428.6,598/305.8,782/193.2,966/121.6,1150/97} \fill (\x,\y) circle (2.3pt);
+\foreach \c/\n in {230/Weet-bix,414/Coco Pops,598/Muesli,782/Corn Flakes,966/Porridge,1150/Bran Flakes}
+  \node[font=\small] at (\c,838) {\n};
+\node[font=\small] at (690,893) {Cereals};
+\node[font=\small,rotate=90] at (33,447) {Number of students};
+\node[font=\small,rotate=90] at (1355,420) {Cumulative percentage};
+\node[font=\large\bfseries] at (691,42) {Breakfast cereal choices};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}
+\clip (0,0) rectangle (1284,884);
+\foreach \i in {0,...,16} \draw[black!30] ({30.5+74.4*\i},0) -- ++(0,884);
+\foreach \j in {0,...,11} \draw[black!30] (0,{45.5+74.4*\j}) -- ++(1284,0);
+\end{scope}
+\draw (105,120) -- (1140,120);
+\draw (625,120) -- (625,860);
+\draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {(99,20) (102,75) (105,120) (115,250) (135,370) (180,485) (253,625) (327,712) (402,775) (476,818) (550,845) (625,860)};
+\draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {(625,860) (699,815) (773,735) (848,600) (922,455) (997,320) (1071,200) (1140,120) (1180,90) (1220,78) (1275,95)};
+\node[font=\Large] at (70,125) {$X$};
+\node[font=\Large] at (1172,143) {$Y$};
+\end{tikzpicture}
+\end{document}

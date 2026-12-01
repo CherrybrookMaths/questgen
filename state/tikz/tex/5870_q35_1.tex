@@ -1,0 +1,59 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % outer face of walls
+  \draw (27,22)--(390,22)--(390,449)--(725,449)--(725,720)--(27,720)--cycle;
+  % inner faces
+  \draw (275,367)--(43,367)--(43,38)--(376,38)--(376,590)--(390,590)--(390,464)--(709,464)--(709,704)--(43,704)--(43,381)--(275,381)--cycle;
+  % windows
+  \foreach \a/\b/\c/\d in {147/22/232/38, 27/155/43/240, 27/520/43/606, 75/704/330/720, 709/497/725/583}
+    \draw[fill=black!70] (\a,\b) rectangle (\c,\d);
+  \draw[white, line width=0.6pt] (147,30)--(232,30) (35,155)--(35,240) (35,520)--(35,606) (75,712)--(330,712) (717,497)--(717,583);
+  % doors
+  \draw (376,370)--++(141:98);
+  \draw (376,370)++(180:98) arc[start angle=180, end angle=141, radius=98];
+  \draw (382,704)--++(-135:112);
+  \draw (382,704)++(-90:112) arc[start angle=-90, end angle=-135, radius=112];
+  % bed
+  \draw (135,47) rectangle (276,204);
+  \draw (135,53)--(276,53) (135,197)--(276,197);
+  \draw[rounded corners=3pt] (143,57) rectangle (202,82);
+  \draw[rounded corners=3pt] (210,57) rectangle (270,82);
+  \draw (138,108)--(200,88)--(150,122)--cycle;
+  % plant
+  \node[star, star points=12, star point ratio=1.8, draw, fill=black!12, minimum size=0.6cm, inner sep=0pt] at (348,72) {};
+  % bedroom vanity
+  \draw[fill=black!15] (105,358)--(122,345)--(188,345)--(205,358)--cycle;
+  \draw[fill=black!15, rounded corners=2pt] (128,334) rectangle (182,352);
+  \draw (155,340) circle[radius=3];
+  % bath
+  \draw (151,381) rectangle (256,543);
+  \draw (203,455) ellipse[x radius=38, y radius=72];
+  \draw (203,390) circle[radius=5];
+  \fill (203,410) circle[radius=2.5];
+  % shower
+  \draw (45,383)--(133,383)--(133,412)--(85,467)--(45,467);
+  \draw (47,410) rectangle (53,418) (47,432) rectangle (53,440);
+  \draw (53,425)--(62,425);
+  \draw (64,425) circle[radius=3];
+  \fill (90,425) circle[radius=2.5];
+  % toilet
+  \draw (47,537) rectangle (64,583);
+  \draw (91,560) ellipse[x radius=27, y radius=20];
+  % double basin
+  \draw (147,658) rectangle (260,704);
+  \draw (176,684) ellipse[x radius=20, y radius=17];
+  \draw (230,684) ellipse[x radius=20, y radius=17];
+  % WIR
+  \draw[fill=black!25, rounded corners=4pt] (502,465) rectangle (595,497);
+  \draw[fill=black!6] (662,464) rectangle (709,704);
+  \draw[fill=black!12] (486,640) rectangle (622,704);
+  \draw (492,647) rectangle (616,698);
+  \draw[fill=black!12] (540,635) rectangle (560,650);
+  % labels
+  \node[font=\footnotesize] at (210,267) {Master Bedroom};
+  \node[font=\footnotesize] at (205,600) {Ensuite};
+  \node[font=\footnotesize] at (545,565) {WIR};
+\end{tikzpicture}
+\end{document}

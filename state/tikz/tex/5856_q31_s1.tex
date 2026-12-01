@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\m{355}\def\s{93}
+\def\f#1{262-169*exp(-((#1-\m)/\s)^2/2)}
+\path[shade hatch] ({\m+2*\s},262) -- plot[smooth,samples=30,domain={\m+2*\s}:{\m+3.4*\s}] (\x,{\f{\x}}) -- ({\m+3.4*\s},262) -- cycle;
+\draw (40,262) -- (700,262);
+\foreach \k in {-2,-1,1,2}{\draw ({\m+\k*\s},262) -- ({\m+\k*\s},{\f{\m+\k*\s}});}
+\draw[aux] (\m,262) -- (\m,93);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain={\m-3.4*\s}:{\m+3.4*\s}] (\x,{\f{\x}});
+\node at (\m,60) {$95\%$};
+\draw[->] (\m-50,60) -- ({\m-2*\s},60);
+\draw[->] (\m+50,60) -- ({\m+2*\s},60);
+\node[anchor=north] at (\m,270) {$\bar{x}=60$};
+\node[anchor=north] at ({\m+\s},270) {$72$};
+\node[anchor=north] at ({\m+2*\s},270) {$84$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(148,476)}, x=0.15875cm, y=0.0254cm]
+  \foreach \b in {4,8,...,44} \draw[black!30] (\b,0) -- (\b,225);
+  \foreach \d in {25,50,...,225} \draw[black!30] (0,\d) -- (44,\d);
+  \draw[->] (0,0) -- (45.6,0);
+  \draw[->] (0,0) -- (0,233);
+  \foreach \d in {50,100,150,200} {\draw (-0.5,\d) -- (0,\d); \node[anchor=east] at (-0.9,\d) {\d};}
+  \foreach \b in {8,16,20,24,32,40} \node at (\b,-17.5) {\b};
+  \draw[line width=0.9pt] (0,0) -- (44,220);
+  \draw[line width=0.9pt] (0,50) -- (44,160);
+  % break-even and profit annotations
+  \draw[aux] (0,100) -- (20,100);
+  \draw[aux,->] (20,100) -- (20,0);
+  \draw[aux,->] (40,150) -- (40,0);
+  \draw[<->] (40,150) -- (40,200);
+  \node[anchor=west] at (45.5,180) {\$50 profit};
+  \node at (32.2,190.5) {Income};
+  \node[anchor=north west] at (40.8,146) {Costs};
+  \node[anchor=west] at (45.6,232) {$I = 5b$};
+  \node[rotate=90] at (-8.8,100) {\textit{Dollars} (\$)};
+  \node at (21.9,-49.5) {\textit{Number of bottles} ($b$)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

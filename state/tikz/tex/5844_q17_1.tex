@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{(190+(#1)*71.4)}
+  \def\Y#1{(425-(#1)*42.2)}
+  \foreach \x in {-2,...,5} \draw[black!25,line width=0.4pt] ({\X{\x}},{\Y{-5}}) -- ({\X{\x}},{\Y{8}});
+  \foreach \y in {-5,...,8} \draw[black!25,line width=0.4pt] ({\X{-2}},{\Y{\y}}) -- ({\X{5}},{\Y{\y}});
+  \draw[<->] (15,{\Y{0}}) -- (567,{\Y{0}});
+  \draw[<->] ({\X{0}},668) -- ({\X{0}},68);
+  \foreach \x in {-2,-1,1,2,3,4,5} \draw ({\X{\x}},{\Y{0}-6}) -- ({\X{\x}},{\Y{0}+6});
+  \foreach \y in {-5,...,-1,1,2,...,8} \draw ({\X{0}-6},{\Y{\y}}) -- ({\X{0}+6},{\Y{\y}});
+  \draw[<->,line width=0.9pt] ({\X{-0.95}},{\Y{-5.85}}) -- ({\X{3.93}},{\Y{8.79}});
+  \node[anchor=west] at (571,{\Y{0}}) {$x$};
+  \node[anchor=south] at ({\X{0}},60) {$y$};
+  \node[anchor=east,font=\large] at (176,{\Y{5}}) {$5$};
+  \node[font=\large] at (168,463) {$0$};
+  \node[font=\large] at ({\X{5}},462) {$5$};
+  \node[anchor=west,font=\large] at (200,{\Y{-5}}) {$-5$};
+\end{tikzpicture}
+\end{document}

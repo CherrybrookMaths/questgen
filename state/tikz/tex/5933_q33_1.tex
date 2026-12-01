@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  lab/.style={font=\fontsize{9}{11}\selectfont,inner sep=0pt}]
+\coordinate (s) at (97,191); \coordinate (a) at (238,191); \coordinate (b) at (377,141);
+\coordinate (c) at (487,60); \coordinate (d) at (600,141); \coordinate (e) at (712,141);
+\coordinate (f) at (830,60); \coordinate (g) at (855,218); \coordinate (h) at (966,141);
+\coordinate (t) at (1128,141);
+\foreach \p/\q in {s/a,a/b,b/c,c/d,b/d,d/e,e/f,e/g,f/g,f/h,g/h,h/t} \draw[mid] (\p) -- (\q);
+\foreach \p in {s,a,b,c,d,e,f,g,h,t} \fill (\p) circle (9);
+\node[lab] at (157,165) {$A$, 2};
+\node[lab] at (300,138) {$B$, 4};
+\node[lab] at (412,72) {$C$, 5};
+\node[lab] at (556,72) {$E$, 3};
+\node[lab] at (488,166) {$D$, 9};
+\node[lab] at (652,115) {$F$, 1};
+\node[lab] at (750,72) {$G$, 4};
+\node[lab] at (768,200) {$H$, 5};
+\node[lab] at (874,141) {$I$, 2};
+\node[lab] at (890,72) {$J$, 4};
+\node[lab] at (942,197) {$K$, 7};
+\node[lab] at (1068,115) {$L$, 6};
+\node[lab,anchor=mid east] at (76,191) {start};
+\node[lab,anchor=mid west] at (1148,141) {finish};
+\end{tikzpicture}
+\end{document}

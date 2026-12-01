@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (14,422) -- (14,15) -- (340,15) -- (340,422);
+\draw plot[smooth,domain=14:340,samples=50] (\x,{422+2.2*sin(\x*11)});
+\node[font=\fontsize{9.5}{11}\selectfont\bfseries] at (178,45) {BEST\ \ SUPERMAKET};
+\node[font=\fontsize{8.5}{10}\selectfont\bfseries] at (166,75) {Receipt};
+\begin{scope}[every node/.style={font=\fontsize{8}{10}\selectfont, anchor=mid west, inner sep=0pt}]
+\node at (35,118) {Bread};
+\node at (215,118) {\$5.50};
+\node at (25,172) {*Cat food tins};
+\node at (25,228) {*Lolly bags};
+\node at (25,280) {Total for 3 items};
+\node at (213,280) {\$38.50};
+\node at (25,322) {GST included in total\ \ \$3.30};
+\node at (25,366) {*GST of 10\% is included in the};
+\node at (25,396) {price of item.};
+\end{scope}
+\draw (195,163) rectangle (302,203);
+\draw (195,212) rectangle (302,258);
+\node[font=\fontsize{8}{10}\selectfont] at (248,183) {$P$};
+\node[font=\fontsize{8}{10}\selectfont] at (248,235) {$Q$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.193675cm,y=-0.0127cm]
+\foreach \o in {0,291} {
+  \begin{scope}[yshift={-\o*0.0127cm}]
+  \foreach \v in {20,25,...,95} \draw[black!35] (\v,52) -- (\v,280);
+  \foreach \yy in {52,130,205} \draw[black!35] (20,\yy) -- (95,\yy);
+  \draw (20,280) -- (95,280);
+  \foreach \v in {20,30,...,90} \node[font=\fontsize{9}{11}\selectfont] at (\v,308) {\v};
+  \end{scope}}
+\node[font=\fontsize{9}{11}\selectfont\bfseries] at (22.4,90) {8A};
+\node[font=\fontsize{9}{11}\selectfont\bfseries] at (22.4,381) {8B};
+\begin{scope}[line width=0.9pt]
+\draw (30,130) -- (30,205); \draw (90,130) -- (90,205);
+\draw (30,167) -- (40,167); \draw (60,167) -- (90,167);
+\draw (40,93) rectangle (60,243); \draw (55,93) -- (55,243);
+\draw (25,415) -- (25,495); \draw (75,420) -- (75,495);
+\draw (25,455) -- (35,455); \draw (55,455) -- (75,455);
+\draw (35,380) rectangle (55,532); \draw (45,380) -- (45,532);
+\end{scope}
+\end{tikzpicture}
+\end{document}

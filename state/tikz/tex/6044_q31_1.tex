@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{21.18}\def\o{39}
+\draw (\o,47) -- ({\o+45*\u+10},47);
+\foreach \i in {0,...,45}{
+  \pgfmathtruncatemacro\r{mod(\i,5)}
+  \ifnum\r=0
+    \draw ({\o+\i*\u},34) -- ({\o+\i*\u},60);
+    \node[font=\small,anchor=north] at ({\o+\i*\u},68) {$\i$};
+  \else
+    \draw ({\o+\i*\u},42) -- ({\o+\i*\u},52);
+  \fi}
+\end{tikzpicture}
+\end{document}

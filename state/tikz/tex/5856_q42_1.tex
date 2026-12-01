@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow[xshift=1mm]{>}}}}, mid/.default=0.5}
+\newcommand\nd[2]{\draw (#1,#2) ellipse[x radius=56,y radius=40]; \draw (#1,#2) ++(0,-40) -- ++(0,80);}
+\nd{76}{346}\nd{323}{348}\nd{567}{232}\nd{970}{125}\nd{815}{345}\nd{1058}{345}\nd{897}{535}\nd{1297}{347}
+\draw[mid] (132,346)--(267,348);
+\draw[mid] (369,325) .. controls (400,262) and (450,218) .. (513,217);
+\draw[mid=0.55] (577,193) .. controls (600,100) and (680,62) .. (780,61) .. controls (850,61) and (895,85) .. (917,111);
+\draw[mid] (620,246)--(772,319);
+\draw[mid] (371,368) .. controls (420,450) and (520,470) .. (600,467) .. controls (700,462) and (780,425) .. (796,383);
+\draw[mid] (343,385) .. controls (360,520) and (480,576) .. (625,577) .. controls (725,578) and (805,555) .. (844,521);
+\draw[mid] (871,345)--(1002,345);
+\draw[mid] (843,380)--(897,495);
+\draw[mid] (940,509)--(1030,380);
+\draw[mid] (989,163)--(1058,305);
+\draw[mid] (1114,345)--(1241,347);
+\node at (210,305) {A, 6};
+\node at (385,248) {B, 3};
+\node at (770,25) {F, 5};
+\node at (714,238) {E, 2};
+\node at (560,430) {C, 2};
+\node at (560,605) {D, 4};
+\node at (940,305) {G, 8};
+\node at (830,455) {H, 2};
+\node at (1024,465) {I, 4};
+\node at (1062,248) {J, 3};
+\node at (1162,305) {K, 5};
+\node at (76,423) {\textbf{Start}};
+\node at (1297,423) {\textbf{Finish}};
+\end{tikzpicture}
+\end{document}

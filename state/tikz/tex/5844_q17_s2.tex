@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{4.4cm}
+\treewidth{1}{Good}\treewidth{1}{Bad}\treewidth{1}{Neutral}
+\treewidth{2}{Good}\treewidth{2}{Bad}\treewidth{2}{Neutral}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{G}{1}{3.55cm}{Good}
+  \treenode{B}{1}{0cm}{Bad}
+  \treenode{N}{1}{-3.55cm}{Neutral}
+  \treenode{GG}{2}{5.15cm}{Good}
+  \treenode{GB}{2}{3.55cm}{Bad}
+  \treenode{GN}{2}{1.95cm}{Neutral}
+  \treenode{BG}{2}{1.6cm}{Good}
+  \treenode{BB}{2}{0cm}{Bad}
+  \treenode{BN}{2}{-1.6cm}{Neutral}
+  \treenode{NG}{2}{-1.95cm}{Good}
+  \treenode{NB}{2}{-3.55cm}{Bad}
+  \treenode{NN}{2}{-5.15cm}{Neutral}
+  \treebranch{r}{G}{$\dfrac{2}{5}$}
+  \treebranch{r}{B}{$\dfrac{8}{25}$}
+  \treebranch{r}{N}{$\dfrac{7}{25}$}
+  \treebranch{G}{GG}{$\dfrac{19}{49}$}
+  \treebranch{G}{GB}{$\dfrac{16}{49}$}
+  \treebranch{G}{GN}{$\dfrac{14}{49}$}
+  \treebranch{B}{BG}{$\dfrac{20}{49}$}
+  \treebranch{B}{BB}{$\dfrac{15}{49}$}
+  \treebranch{B}{BN}{$\dfrac{14}{49}$}
+  \treebranch{N}{NG}{$\dfrac{20}{49}$}
+  \treebranch{N}{NB}{$\dfrac{16}{49}$}
+  \treebranch{N}{NN}{$\dfrac{13}{49}$}
+\end{tikzpicture}
+\end{document}

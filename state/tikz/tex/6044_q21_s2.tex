@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid: 1 cm per column (160-187), 2 kg per row (50-104)
+\def\X#1{(36+(#1-160)*31.48)}
+\def\Y#1{(877-(#1-50)/2*31.55)}
+\foreach \i in {1,...,27} \draw[black!35,line width=0.3pt] ({36+\i*31.48},877) -- ({36+\i*31.48},25);
+\foreach \j in {1,...,27} \draw[black!35,line width=0.3pt] (36,{877-\j*31.55}) -- (886,{877-\j*31.55});
+\draw[->] (36,877) -- (915,877);
+\draw[->] (36,877) -- (36,0);
+\foreach \h in {160,165,...,185}{
+  \draw ({36+(\h-160)*31.48},877) -- ({36+(\h-160)*31.48},887);
+  \node[anchor=north,font=\small] at ({36+(\h-160)*31.48},891) {$\h$};}
+\foreach \m in {50,60,...,100}{
+  \draw (26,{877-(\m-50)/2*31.55}) -- (36,{877-(\m-50)/2*31.55});
+  \node[anchor=east,font=\small] at (22,{877-(\m-50)/2*31.55}) {$\m$};}
+\node[anchor=north] at (461,935) {Height (cm)};
+\node[rotate=90,anchor=south] at (-55,451) {Mass (kg)};
+% line of best fit through (163,70) and (184,97)
+\draw[line width=0.9pt] ({36+(160-160)*31.48},{877-(66.143-50)/2*31.55}) -- ({36+(187-160)*31.48},{877-(100.857-50)/2*31.55});
+\fill ({36+3*31.48},{877-10*31.55}) circle (6);
+\fill ({36+24*31.48},{877-23.5*31.55}) circle (6);
+\node[anchor=north west,font=\small] at ({36+3*31.48+8},{877-10*31.55+6}) {$(163,70)$};
+\node[anchor=south east,font=\small] at ({36+24*31.48-8},{877-23.5*31.55-6}) {$(184,97)$};
+\end{tikzpicture}
+\end{document}

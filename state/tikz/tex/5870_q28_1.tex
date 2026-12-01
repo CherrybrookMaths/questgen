@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\small]
+\tikzset{nd/.style={circle,fill,inner sep=0pt,minimum size=0.38cm}}
+\node[nd] (s) at (160,305) {};
+\node[nd] (a) at (383,110) {};
+\node[nd] (d) at (717,110) {};
+\node[nd] (m) at (940,195) {};
+\node[nd] (f) at (1217,195) {};
+\node[nd] (b) at (465,305) {};
+\node[nd] (e) at (717,305) {};
+\node[nd] (c) at (383,555) {};
+\draw[->] (s) -- (a); \draw[->] (a) -- (d); \draw[->] (d) -- (m); \draw[->] (m) -- (f);
+\draw[->] (s) -- (b); \draw[->] (b) -- (e); \draw[->] (e) -- (m);
+\draw[->] (s) -- (c); \draw[->] (c) -- (e);
+\draw[aux,->] (c) -- (b);
+\node[anchor=east] at (140,305) {Start};
+\node[anchor=west] at (1237,195) {Finish};
+\node at (230,193) {$A,\ 2$};
+\node at (537,82) {$D,\ 5$};
+\node at (837,120) {$H,\ 1$};
+\node at (1050,218) {$I,\ 3$};
+\node at (315,277) {$B,\ 2$};
+\node at (565,277) {$E,\ 1$};
+\node at (837,278) {$G,\ 3$};
+\node at (230,437) {$C,\ 4$};
+\node at (593,463) {$F,\ 2$};
+\node[anchor=west, font=\footnotesize] at (436,412) {Dummy};
+\end{tikzpicture}
+\end{document}

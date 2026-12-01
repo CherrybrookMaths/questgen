@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (S) at (0,0);
+\coordinate (V) at (2,1.6);
+\coordinate (W) at (5,1.6);
+\coordinate (Y) at (7,0);
+\coordinate (T) at (1.5,-1.1);
+\coordinate (U) at (3.5,-2);
+\coordinate (X) at (5.5,-1.1);
+\draw (S)--node[above left=1pt]{30} (V);
+\draw (V)--node[right=2pt]{25} (T);
+\draw (T)--node[below left=1pt]{20} (U);
+\draw (U)--node[below right=1pt]{35} (X);
+\draw (X)--node[below right=1pt]{10} (Y);
+\draw (Y)--node[above right=1pt]{30} (W);
+\foreach \p/\a in {S/left,V/above,W/above,Y/right,T/left,U/below,X/below}
+  \node[pt,label={[inner sep=2pt]\a:$\p$}] at (\p) {};
+\node at (3.5,-3.1) {Total $=150$};
+\end{tikzpicture}
+\end{document}

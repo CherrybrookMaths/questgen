@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[line width=0.3pt]
+\foreach \i in {1,...,24} \draw[black!35] ({97+16.25*\i},51) -- ({97+16.25*\i},477);
+\foreach \j in {1,...,30} \draw[black!22] (97,{477-14.2*\j}) -- (487,{477-14.2*\j});
+\end{scope}
+\foreach \k/\h in {1/4,2/7,3/17.75,4/24,5/27.75}
+  \draw[fill=white] ({97+65*(\k-0.5)},477) rectangle ({97+65*(\k+0.5)},{477-14.2*\h});
+\draw[->] (97,477) -- (97,14);
+\draw[->] (97,477) -- (523,477);
+\foreach \j in {1,...,29} \draw (92,{477-14.2*\j}) -- (97,{477-14.2*\j});
+\foreach \j in {0,5,...,30} {\draw (87,{477-14.2*\j}) -- (97,{477-14.2*\j});
+  \node[anchor=east,inner sep=1pt,font=\fontsize{13}{13}\selectfont] at (85,{477-14.2*\j}) {\j};}
+\foreach \k in {1,...,6} \draw ({97+65*\k},477) -- ({97+65*\k},487);
+\foreach \k in {1,...,5} \node[font=\fontsize{13}{13}\selectfont] at ({97+65*\k},510) {\k};
+\node[font=\fontsize{13}{13}\selectfont] at (308,545) {Score};
+\node[font=\fontsize{13}{13}\selectfont,rotate=90] at (25,250) {Cumulative Frequency};
+\node[font=\fontsize{13}{13}\selectfont] at (276,30) {\textbf{Sample 2}};
+\end{tikzpicture}
+\end{document}

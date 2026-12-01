@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (a) at (370,61); \coordinate (b) at (73,164); \coordinate (c) at (260,214);
+\coordinate (d) at (502,218); \coordinate (e) at (120,356); \coordinate (f) at (308,355);
+\coordinate (g) at (248,487); \coordinate (h) at (506,486);
+\draw (b) -- (a) -- (d) -- (h) -- (g) -- (e) -- (b) -- (c) -- (a);
+\draw (c) -- (d) -- (f) -- (c) -- (e) -- (f) -- (g) (f) -- (h);
+\foreach \p in {a,b,c,d,e,f,g,h} \fill (\p) circle[radius=10];
+\node at (204,92) {5}; \node at (295,131) {7}; \node at (450,128) {4};
+\node at (180,176) {3}; \node at (363,200) {10}; \node at (82,275) {6};
+\node at (178,268) {8}; \node at (272,298) {2}; \node at (372,283) {15};
+\node at (484,345) {18}; \node at (207,335) {5}; \node at (168,433) {9};
+\node at (258,424) {8}; \node at (425,410) {10}; \node at (362,468) {8};
+\end{tikzpicture}
+\end{document}

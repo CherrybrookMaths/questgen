@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\fontsize{5}{6}\selectfont]
+\draw[->] (42,405) -- (705,405);
+\draw[->] (42,405) -- (42,28);
+\draw (38,398) -- (46,391); \draw (38,402) -- (46,395);
+\foreach \n in {1,...,7} \draw ({42+92*\n},405) -- ++(0,4);
+\foreach \j in {0,...,6} \draw (42,{383-56.3*\j}) -- ++(-4,0);
+\foreach \n in {0,...,7} \node[anchor=north] at ({42+92*\n},411) {\n};
+\foreach \j/\v in {0/5000,1/5500,2/6000,3/6500,4/7000,5/7500,6/8000} \node[anchor=east] at (36,{383-56.3*\j}) {\v};
+\node[anchor=west] at (707,405) {$n$};
+\node[anchor=south] at (42,28) {Amount};
+\draw[line width=0.9pt] plot[smooth, samples=40, domain=0:6.3] ({42+92*\x},{383-563*(1.07^\x-1)});
+\foreach \n in {0,...,6} {\pgfmathsetmacro\yy{383-563*(1.07^\n-1)}
+  \draw ({42+92*\n-4},{\yy-4}) -- ++(8,8); \draw ({42+92*\n-4},{\yy+4}) -- ++(8,-8);}
+\end{tikzpicture}
+\end{document}

@@ -98,6 +98,16 @@ Moorebank (found <= 0.53, share <= 0.42; 14-15 shared questions each, real overl
 layer (no OCR here; "unchecked", imported as normal): 2022 King's AT4 (doc 1052, scan, Batch 13) is the same exam as 2022 Independent
 AT4 (doc 1330, Batch 11; dedup links 32 of 33 questions) and went through unflagged. A copy found after import (1051, 1550, 1052) is
 not recorded by the tool: whether to retire it is the owner's call.
+**Partial copies ("look") and the first one dropped (1 Dec, run s20).** 2021 Newington College AT4 (doc 5984) checked "look" (found 0.56,
+share 0.47 against 2021 Norwest Christian College AT4, doc 235: under the copy line, so it was imported). About 18 of its questions are
+word for word in 235: both are built from the same bought-in paper. Owner 1 Dec, verbatim: "lets  xdrop newington". It was taken out
+mid-import (after tag and solutions, before the held build): every row of the paper deleted from the run's database (questions, parts,
+solutions, figures, MCQ options, data tables, related_questions, its runs row; 41 questions, ids 10200-10240; backup in archive/ first),
+documents.status 'duplicate_file' with failure_reason "partial copy of document 235: ... owner 1 Dec "lets  xdrop newington"" (so the
+inventory lists it under Copies, takes it out of its lane batch and parse refuses it), dropped from the hold (hold.json s20 `dropped`)
+and from the step inputs (tag/in, solfmt_in, gen_in, tikz groups; originals and its outputs in work/s20/dropped_5984/, untracked).
+Spent on it before the drop: US$1.06 (parse 0.70, tag 0.19, gen 0.09, solfmt 0.08). Lesson: a "look" verdict is a paper to read
+against its best match before the parse, not after.
 
 ### Duplicates by numbers (25 Nov; owner: "I found two trapezoidal rule questions which are duplicates. I thought we were checking for dupes upon import? Or at least after import?" / "I like it was NEAP and either caringbah or carlingford" / to the plan: "Yes do that.")
 Why: dedup.py called a pair 'duplicate' only at word-shingle Jaccard >= 0.85; 2022 Caringbah AT4 Q24 (6620) and 2022 NEAP AT4 Q29 (6972)
@@ -179,15 +189,29 @@ may not fit it. His 1 Dec message is the go for ONE trial batch (run t1); import
   calls in batch mode, by step), `cache_hit` (share of input tokens read from the cache) and `rounds` (per step: rounds, summed and
   longest queue latency, from rounds.jsonl). Before every round the spend guard runs for every run in it (monthly cap, US$12 a paper,
   and `QG_RUN_STOP_USD` for the whole run: US$60 for t1); a credit or billing error, at submit or in a result, stops the step at once.
-- **Trial t1 (1 Dec), not run yet**: the next unimported current-syllabus Standard batch, lane `standard|12` Batch 27 at the time:
-  docs 5856, 6044, 5870, 5933, 5958, 5984, 6029, 5844, 5855 (2021 Ascham, Sydney Grammar, Barker, Kambala, Merewether, Newington,
-  Shore AT4; 2020 Abbotsleigh, Ascham AT4). None of the nine PDFs was in src/ and the trial session had no Drive access, so nothing
-  was imported (smoke test only: run t1smoke, US$0.014). To run it (worktree /home/user/qg-trial, its own database): put the 9 PDFs
-  in src/ (Drive ids in documents.drive_file_id, all under 10 MB), then `export QG_DB=/home/user/questions_trial.db QG_RUN_STOP_USD=60`
-  and `TZ=Australia/Sydney python3 tools/run_batch.py t1 <the 9 doc ids> --msg-batches`, then the steps after verify as s16-s19.
-  Compare `state/work/api_import/t1/cost.json` (by_step, msg_batches, cache_hit, rounds) and work/t1/logs/times.txt with s16-s19.
-  Run name t1 is not b<N>/s<N>, so costs.py lists it under "other API spend".
-
+- **Trial run s20 (1 Dec; the trial was briefed as "t1")**: the next unimported current-syllabus Standard batch, lane `standard|12`
+  Batch 27 at the time: docs 5856, 6044, 5870, 5933, 5958, 5984, 6029, 5844, 5855 (2021 Ascham, Sydney Grammar, Barker, Kambala,
+  Merewether, Newington, Shore AT4; 2020 Abbotsleigh, Ascham AT4). Named s20, not t1: costs.py counts only b<N>/s<N> runs as batches and
+  the page labels a Standard batch by the digits after its first letter, so "t1" would have shown as a second "Standard batch 1".
+  Run in its own worktree and database (/home/user/qg-trial, QG_DB=/home/user/questions_trial.db) with
+  `QG_RUN_STOP_USD=60 TZ=Australia/Sydney python3 tools/run_batch.py s20 <ids> --msg-batches`. 2021 Newington AT4 (5984) was dropped
+  mid-run (owner: "lets  xdrop newington"; "Partial copies" above), so 8 papers were imported, 325 questions.
+- **s20 result (8 papers, every call in batch mode)**: US$27.50, US$3.44 a paper, against US$5.97-6.46 for s16-s19 (42-47% less);
+  plus US$1.06 spent on 5984 before the drop. Per paper by step, s20 against s16-s19: parse 0.54 (0.94-1.00), tag 0.20 (0.36-0.37),
+  solfmt 0.07 (0.15-0.20), difficulty 0.18 (0.32-0.34), diagrams 1.66 (2.67-3.18), verify 0.71 (1.21-1.44), gen 0.06 (0.01-0.15: two
+  papers had no solutions). The same tokens at list price with 5-minute writes would have cost US$44.90, so the saving on equal work is
+  39%, not 50%: the 1-hour cache writes (2x input) are now the biggest item (US$13.47 of 27.50; output 12.10, reads 1.15, input 0.77).
+  Cache hit (input tokens read from the cache) 0.763 (s19: 0.768). No refusals, no errored or expired requests.
+- **Wall time**: the model steps took 3 h 12 min (09:25-12:37) against 68 min for s19. Queue wait per step (rounds, total, longest
+  round): parse 13 rounds, 78 min, 9.9 min (s19 parse: 14 min); diagrams 9, 45 min, 8.1 min (s19: 36 min); verify 3, 16 min (s19: 5);
+  difficulty 2, 9 min (s19: 4); tag/solfmt/gen in parallel 2/2/6 rounds, about 22 min (s19: 6); split 2, 7 min. A round of 1-30
+  requests waited 2-10 min, whatever its size. Diagrams also spent about 4 min a round on local work: run_rounds() runs each reply's
+  tool calls one after another (TikZ compiles, overlays), where the stream mode runs papers in parallel; a thread pool there is the
+  next fix. Verdict for the owner: batch mode cuts a Standard batch by about 40-45% and triples its wall time; fine for overnight or
+  unattended runs, not for a batch the checker is waiting on.
+- **Wall time: start the driver detached.** Batch rounds queue (parse round 2: 579 s for 9 requests), so a batch-mode run takes hours;
+  a session's background command is killed after 2 hours. Start run_batch.py with `setsid nohup ... &` (or resume a stopped one with
+  `--from <step>` once its child has finished), never inside a tool call with a timeout.
 ## Imports never hold up flag fixes: the import hold (18 Nov)
 Owner 18 Nov: "We have to find a way for imports to be independent of flag checking, it shouldn't stall flagging and checking".
 An import writes into the shared questions.db step by step, and every publish rebuilds the bank from the whole database. So at the

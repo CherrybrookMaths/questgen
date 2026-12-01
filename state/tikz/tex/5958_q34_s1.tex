@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$R$}\treewidth{1}{$G$}\treewidth{1}{$Y$}
+  \treewidth{2}{$R$}\treewidth{2}{$G$}\treewidth{2}{$Y$}
+  \treecolumns{2}
+  \treeroot{O}{0cm}
+  \treenode{R}{1}{4.8cm}{$R$}
+  \treenode{G}{1}{0cm}{$G$}
+  \treenode{Y}{1}{-4.8cm}{$Y$}
+  \treebranch{O}{R}{$\dfrac{3}{10}$}
+  \treebranch{O}{G}{$\dfrac{1}{2}$}
+  \treebranch{O}{Y}{$\dfrac{1}{5}$}
+  % from R
+  \treenode{RR}{2}{6.8cm}{$R$}\treenode{RG}{2}{4.8cm}{$G$}\treenode{RY}{2}{2.8cm}{$Y$}
+  \treebranch{R}{RR}{$\dfrac{2}{9}$}\treebranch{R}{RG}{$\dfrac{5}{9}$}\treebranch{R}{RY}{$\dfrac{2}{9}$}
+  % from G
+  \treenode{GR}{2}{2cm}{$R$}\treenode{GG}{2}{0cm}{$G$}\treenode{GY}{2}{-2cm}{$Y$}
+  \treebranch{G}{GR}{$\dfrac{1}{3}$}\treebranch{G}{GG}{$\dfrac{4}{9}$}\treebranch{G}{GY}{$\dfrac{2}{9}$}
+  % from Y
+  \treenode{YR}{2}{-2.8cm}{$R$}\treenode{YG}{2}{-4.8cm}{$G$}\treenode{YY}{2}{-6.8cm}{$Y$}
+  \treebranch{Y}{YR}{$\dfrac{1}{3}$}\treebranch{Y}{YG}{$\dfrac{5}{9}$}\treebranch{Y}{YY}{$\dfrac{1}{9}$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (CCs) at (4,2);
+  \coordinate (CAF) at (1.6,3.4);
+  \coordinate (APS) at (0,2);
+  \coordinate (SKZ) at (0.6,0);
+  \coordinate (TB) at (4,4.4);
+  \coordinate (BEN) at (6.6,3.1);
+  \coordinate (SOP) at (8.6,4.4);
+  \coordinate (JOE) at (5.6,0);
+  \coordinate (HUB) at (8.2,0.4);
+  \draw (APS)--node[above left=-1pt]{1} (CAF);
+  \draw (APS)--node[left]{2} (SKZ);
+  \draw (CAF)--node[above right=-1pt]{3} (CCs);
+  \draw (CCs)--node[left]{6} (TB);
+  \draw (CCs)--node[below right=-1pt]{2} (BEN);
+  \draw (BEN)--node[below right=-1pt]{2} (SOP);
+  \draw (CCs)--node[below left=-1pt]{3} (JOE);
+  \draw (JOE)--node[below right=-1pt]{1} (HUB);
+  \foreach \p in {CCs,CAF,APS,SKZ,TB,BEN,SOP,JOE,HUB} \fill (\p) circle (2pt);
+  \node[anchor=north east] at ($(CCs)+(-0.08,-0.12)$) {CCs Caf\'e};
+  \node[above] at (CAF) {Caf\'e CAF};
+  \node[left] at (APS) {Apr\`es Ski};
+  \node[below] at (SKZ) {SkeeZ};
+  \node[above] at (TB) {T Bar};
+  \node[above left] at (BEN) {Ben's Burgers};
+  \node[above] at (SOP) {Sophy's Place};
+  \node[below] at (JOE) {Joe's Joint};
+  \node[below] at (HUB) {HUB};
+  \node[anchor=west] at (6.6,1.6) {Total $=20$};
+\end{tikzpicture}
+\end{document}

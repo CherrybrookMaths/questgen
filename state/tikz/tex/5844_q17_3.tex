@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.630cm,y=0.010262cm]
+  % light grey grid
+  \foreach \n in {0.5,1.5,...,11.5} \draw[black!18,line width=0.3pt] (\n,0)--(\n,900);
+  \foreach \c in {25,75,...,875} \draw[black!18,line width=0.3pt] (0,\c)--(12,\c);
+  \foreach \n in {1,...,12} \draw[black!35,line width=0.4pt] (\n,0)--(\n,900);
+  \foreach \c in {50,100,...,900} \draw[black!35,line width=0.4pt] (0,\c)--(12,\c);
+  % axes
+  \draw[->] (0,0)--(12.94,0) node[right]{$N$};
+  \draw[->] (0,0)--(0,950) node[above]{$C$};
+  \foreach \n in {1,...,12} \draw (\n,-9.9)--(\n,9.9);
+  \foreach \c in {50,100,...,900} \draw (-0.16,\c)--(0.16,\c);
+  \foreach \c in {25,75,...,875} \draw (-0.1,\c)--(0.1,\c);
+  \foreach \c in {50,100,...,900} \node[anchor=east] at (-0.22,\c) {$\c$};
+  \foreach \n in {0,2,...,12} \node[anchor=north,inner sep=1pt] at (\n,-14) {$\n$};
+  \node[rotate=90] at (-2.28,485) {Cost (\$)};
+  \node at (5.38,-108) {Number of Chairs};
+  % graphs
+  \draw[->,line width=0.9pt] (0,0)--(12.24,918);
+  \draw[->,line width=0.9pt] (0,200)--(12.74,518.5);
+  \node[rotate=50.7,font=\small] at (8.0,671) {Cost of Purchase};
+  \node[rotate=22.2,font=\small] at (9.5,485) {Cost of Manufacture};
+\end{tikzpicture}
+\end{document}

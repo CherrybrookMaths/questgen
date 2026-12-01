@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \v in {100,200,...,900} {\draw[black!35,line width=0.4pt] (110,{402-0.41*\v})--(870,{402-0.41*\v});}
+  \foreach \c/\h in {176/810,302/630,428/126,554/108,680/72,806/54} {\fill[black!45] ({\c-18},402) rectangle ({\c+18},{402-0.41*\h});}
+  \draw (110,402)--(870,402);
+  \draw[line width=0.9pt] (176,{402-3.69*45})--(302,{402-3.69*80})--(428,{402-3.69*87})--(554,{402-3.69*93})--(680,{402-3.69*97})--(806,{402-3.69*100});
+  \foreach \c/\p in {176/45,302/80,428/87,554/93,680/97,806/100} {\fill (\c,{402-3.69*\p}) circle (5);}
+  \begin{scope}[font=\scriptsize]
+  \foreach \c/\h/\yy in {176/810/52,296/630/159,428/126/333,554/108/340,680/72/355,806/54/362}
+    {\node[draw=black!40,fill=white,inner sep=2pt] at (\c,\yy) {\h};}
+  \foreach \v in {0,100,...,900} {\node[anchor=east] at (100,{402-0.41*\v}) {\v};}
+  \foreach \p in {0,10,...,100} {\node[anchor=west] at (882,{402-3.69*\p}) {\p\%};}
+  \node[anchor=north] at (176,416) {Overpriced};
+  \node[anchor=north] at (302,416) {Slow Service};
+  \node[anchor=north] at (428,416) {Small portions};
+  \node[anchor=north] at (554,416) {Food Quality};
+  \node[anchor=north,align=center] at (680,416) {Waiters\\manners};
+  \node[anchor=north] at (806,416) {Too noisy};
+  \end{scope}
+  \node[rotate=90,font=\small] at (28,220) {Number of customers};
+  \node[rotate=90,font=\small] at (960,220) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

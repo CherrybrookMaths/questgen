@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \newcommand\tbox[4]{\draw (#1-20,#2-28) rectangle (#1+20,#2+28); \draw (#1-20,#2)--(#1+20,#2);
+    \node at (#1,#2-14) {#3}; \node at (#1,#2+14) {#4};}
+  \coordinate (S) at (177,150);
+  \coordinate (N1) at (427,150);
+  \coordinate (N2) at (664,150);
+  \coordinate (N3) at (427,318);
+  \coordinate (N4) at (664,318);
+  \coordinate (N5) at (837,235);
+  \coordinate (F) at (1007,235);
+  \draw[mid] (S)--(N1);
+  \draw[mid] (N1)--(N2);
+  \draw[mid] (N1)--(N3);
+  \draw[mid] (N3)--(N4);
+  \draw[mid] (N4)--(N2);
+  \draw[mid] (N2)--(N5);
+  \draw[mid] (N4)--(N5);
+  \draw[mid] (N5)--(F);
+  \foreach \p in {S,N1,N2,N3,N4,N5,F} \fill (\p) circle (7);
+  \node[anchor=east] at (160,147) {Start};
+  \node[anchor=west] at (1022,235) {Finish};
+  \node at (289,120) {$A(5)$};
+  \node at (537,120) {$B(4)$};
+  \node at (385,233) {$C(6)$};
+  \node at (542,346) {$D(2)$};
+  \node at (627,240) {$E(4)$};
+  \node at (757,163) {$F(6)$};
+  \node at (762,306) {$G(2)$};
+  \node at (912,206) {$H(4)$};
+  \tbox{179}{91}{0}{0}
+  \tbox{427}{91}{5}{5}
+  \tbox{662}{90}{17}{17}
+  \tbox{849}{158}{23}{23}
+  \tbox{1017}{323}{27}{27}
+  \tbox{385}{350}{11}{11}
+  \tbox{667}{378}{13}{13}
+\end{tikzpicture}
+\end{document}

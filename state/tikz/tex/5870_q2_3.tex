@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.550cm,y=0.551cm]
+\path (-4.06,11.4) (5.64,-4.7);
+\foreach \k in {-7,...,10} \draw[black!12,line width=0.3pt] (\k/2,-3.5) -- (\k/2,10);
+\foreach \k in {-7,...,20} \draw[black!12,line width=0.3pt] (-3.5,\k/2) -- (5,\k/2);
+\foreach \k in {-2,0,2,4} \draw[black!30,line width=0.4pt] (\k,-3.5) -- (\k,10);
+\foreach \k in {-2,0,...,10} \draw[black!30,line width=0.4pt] (-3.5,\k) -- (5,\k);
+\draw[<->] (-3.88,0) -- (5.5,0) node[right,font=\scriptsize]{$x$};
+\draw[<->] (0,-4.45) -- (0,10.8) node[above,font=\scriptsize,inner sep=1pt]{$y$};
+\foreach \k in {-7,...,10} \draw (\k/2,-0.05) -- (\k/2,0.05);
+\foreach \k in {-7,...,20} \draw (-0.05,\k/2) -- (0.05,\k/2);
+\foreach \v in {-2,2,4} \node[below,font=\scriptsize,inner sep=2pt] at (\v,-0.08) {$\v$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (-0.03,-0.06) {$0$};
+\foreach \v in {-2,2,4,6,8,10} \node[left,font=\scriptsize,inner sep=2pt] at (-0.07,\v) {$\v$};
+\draw[<->,line width=0.9pt,smooth,samples=90,domain=-2.17:5.0] plot (\x,{exp(-1.0986*\x)});
+\end{tikzpicture}
+\end{document}

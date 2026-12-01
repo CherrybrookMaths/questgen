@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\small]
+\begin{scope}[shift={(110,557.5)}, xscale=8.2, yscale=-5.245]
+\foreach \a in {5,15,...,85} \draw[black!15] (\a,0)--(\a,100);
+\foreach \b in {5,15,...,95} \draw[black!15] (0,\b)--(90,\b);
+\foreach \a in {10,20,...,90} \draw[black!35] (\a,0)--(\a,100);
+\foreach \b in {10,20,...,100} \draw[black!35] (0,\b)--(90,\b);
+\draw[->] (0,0) -- (91.7,0);
+\draw[->] (0,0) -- (0,104.4);
+\draw[line width=0.9pt] (15,25) -- (65,65);
+\foreach \p in {(15,5),(20,25),(25,25.5),(30,30),(30,50),(30,60),(35,50),(40,45.5),(40,55.5),(40,60.5),(40,95),(45,65),(45,10),(50,60.5),(50,40),(60,60),(75,45),(85,30)}
+  \node[circle,fill,inner sep=0pt,minimum size=3.4pt] at \p {};
+\end{scope}
+\foreach \a in {5,10,...,90} \draw ({110+8.2*\a},557.5) -- ++(0,6);
+\foreach \b in {5,10,...,100} \draw (110,{557.5-5.245*\b}) -- ++(-6,0);
+\foreach \a in {10,20,...,90} \node[anchor=north] at ({110+8.2*\a},572) {\a};
+\foreach \b in {10,20,...,100} \node[anchor=east] at (98,{557.5-5.245*\b}) {\b};
+\node at (490,632) {Age (years)};
+\node[rotate=90] at (22,282) {Income (thousands of dollars)};
+\end{tikzpicture}
+\end{document}

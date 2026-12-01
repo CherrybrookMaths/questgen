@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (110,233);
+\coordinate (N1) at (298,233);
+\coordinate (T) at (684,44);
+\coordinate (CE) at (640,233);
+\coordinate (FK) at (830,237);
+\coordinate (E) at (984,237);
+\coordinate (D) at (577,431);
+\coordinate (G) at (683,431);
+\coordinate (IH) at (769,351);
+\foreach \a/\b in {S/N1,N1/T,N1/CE,CE/T,T/FK,FK/E,N1/D,D/G,D/IH,G/IH,IH/FK}
+  \draw[->,shorten >=1.5pt] (\a) -- (\b);
+\foreach \p in {S,N1,T,CE,FK,E,D,G,IH} \fill (\p) circle (1.8pt);
+\node[font=\small,anchor=east] at (102,233) {Start};
+\node[font=\small,anchor=west] at (1012,238) {End};
+\node[font=\small] at (201,251) {$A(4)$};
+\node[font=\small] at (493,108) {$B(3)$};
+\node[font=\small] at (496,252) {$C(5)$};
+\node[font=\small] at (697,146) {$E(4)$};
+\node[font=\small] at (797,129) {$F(11)$};
+\node[font=\small] at (908,218) {$K(7)$};
+\node[font=\small] at (400,346) {$D(6)$};
+\node[font=\small] at (655,371) {$I(2)$};
+\node[font=\small] at (628,451) {$G(1)$};
+\node[font=\small] at (761,405) {$H(3)$};
+\node[font=\small] at (828,317) {$J(5)$};
+\end{tikzpicture}
+\end{document}
