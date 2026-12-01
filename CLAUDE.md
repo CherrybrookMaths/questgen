@@ -52,6 +52,12 @@ In short: flaws first, [Certain]/[Likely]/[Guessing], no filler praise.
   added more credits."): lane Batches 23-26 as s16-s19 (Batches 15-18 since the 1 Dec renumber, IMPORT_PLAYBOOK "Batch numbers"), supervised, through the API, each published as it finishes; the run stops at the
   first billing error (the API reports no balance). Owner: "I added 500 AUD" (on top of about A$50 left from the morning's ~A$200, so
   about A$550, ~US$350): session stop US$300 for s16-s19. After these 4 the pause stands again until he says otherwise.
+- **Batch-mode trial 1 Dec** (owner: "ALso starting doing the batch mode import trial concurrently."; "lets  xdrop newington"): Standard batch 19
+  (run s20, 8 papers) imported through Message Batches and live in v387: US$3.44 a paper against ~US$6, about 3x the wall time.
+- **Standard batches 20 + 21 tonight, 2 Dec from midnight** (owner 1 Dec: "So I can just tell you which mode to use next time? Since batch takes
+  longer, can we do more papers at once?", then "Yeah lets do that, can u make those fixes and then queue 20 and 21 for tonight starting at
+  midnight?"): one batch-mode run, supervised by the session that queued it (scheduled wake at 00:00), only after the lane diagram-revert guard
+  and the import id fix are merged. The mode is the owner's call per run ("batch" or "normal"). After these the pause stands again.
 - **src/ holds the exam PDFs**: never move, publish or delete them (untracked; absent in a fresh clone).
 - **Page code only in page_src/**, then `python3 tools/build_page.py`. Never edit site/review.html.
 - **CODE_HEALTH.md every round**: follow its rules, list exceptions in the report, reviewers check the diff against it.
