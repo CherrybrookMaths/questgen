@@ -1796,3 +1796,10 @@ for _t, _o, _n in (('5958_q21_t1', 'LOL \\\\text{ market price}', '\\\\text{LOL 
     _r = db.execute('select rows_json from data_tables where id=?', (_t,)).fetchone()
     if _r and _o in _r[0]: db.execute('update data_tables set rows_json=? where id=?', (_r[0].replace(_o, _n), _t))
 db.commit(); print('done s20 blocker fixes')
+
+# s20 (1 Dec, page test at the v387 lane publish): Barker 2021 Q8 part 15972, the questionnaire box writes
+# "Yes $\square$ \quad No $\square$": \quad in text mode shows as raw LaTeX on the page. Moved inside maths.
+_r = db.execute('select latex from parts where id=15972').fetchone()
+if _r and '$\\square$ \\quad No' in _r[0]:
+    db.execute('update parts set latex=? where id=15972', (_r[0].replace('$\\square$ \\quad No', '$\\square\\quad$ No'),))
+db.commit(); print('done s20 page-test fix')
