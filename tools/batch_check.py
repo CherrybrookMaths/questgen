@@ -181,6 +181,38 @@ if ital: B(f'{len(set(ital))} tables have words outside \\text{{}} (render itali
 if stray: B(f'{len(set(stray))} tables have stray TeX spacing or bare % in a cell: {", ".join(sorted(set(stray))[:10])}')
 if caps: I(f'{caps} tables show a caption: keep only captions printed on the paper (owner check pending)')
 
+# 6b. Stem-and-leaf plots that the page would draw as a grid. owner 30 Nov: "fix stem and leaf plots, stop producing them as tables";
+# owner 1 Dec: "I thought we fixed stem and leaf plots, another onecame through like a table again" (Kings 2022 AT3 Q6, Tp11319_1:
+# no caption, no Stem | Leaf heading, one leaf per cell). The page (02_text.js slpHTML) draws a plot only when the caption says
+# stem-and-leaf or the heading row reads Stem | Leaf (or group | Stem | group). Block any table that looks like a plot (a column of
+# increasing whole-number stems beside one-character leaves), or sits in a question that says "stem-and-leaf" and has stems, but
+# matches neither, so a parse that drops the caption cannot publish a grid again.
+def _slp_cell(c): return re.sub(r'\\text\{([^{}]*)\}', r'\1', str(c or '')).strip()
+def _slp_page(cap, rows):
+    h0 = [_slp_cell(c).lower() for c in rows[0]] if rows else []
+    return bool(re.search(r'stem.?and.?leaf', cap or '', re.I)) or (len(h0) >= 2 and h0[0] == 'stem' and h0[1].startswith('leaf')) \
+        or (len(h0) == 3 and h0[1] == 'stem')
+def _slp_stems(rows):
+    for k in (0, 1):   # plain plot: stems in column 0; back-to-back: column 1 of a 3-column table (not a dice-sum or f(x) grid)
+        if k == 1 and any(len(r) != 3 for r in rows): continue
+        col = [_slp_cell(r[k]) if len(r) > k else '' for r in rows]
+        if len(col) >= 3 and all(re.fullmatch(r'\d{1,3}', x) for x in col) and all(int(a) < int(b) for a, b in zip(col, col[1:])) \
+                and all(len(_slp_cell(c)) <= 14 for r in rows for c in r): return True
+    return False
+_slp_bad = []
+for tid, rj, cap, ot, oi in db.execute('select id, rows_json, caption, owner_table, owner_id from data_tables'):
+    rows = json.loads(rj or '[]')
+    if not rows or _slp_page(cap, rows) or not _slp_stems(rows): continue
+    one = all(len(_slp_cell(c)) <= 2 for r in rows for c in r[1:])   # one leaf per cell: a plot whatever the text says
+    txt = ''
+    if ot in ('parts', 'questions'):
+        q = db.execute('select question_id from parts where id=?', (oi,)).fetchone()[0] if ot == 'parts' else oi
+        txt = ' '.join(x or '' for x in [db.execute('select stem_latex from questions where id=?', (q,)).fetchone()[0]]
+                       + [r[0] for r in db.execute('select latex from parts where question_id=?', (q,))])
+    if one or re.search(r'stem.?and.?leaf', txt, re.I): _slp_bad.append(tid)
+if _slp_bad: B(f'{len(_slp_bad)} stem-and-leaf table(s) would draw as a grid (caption them "stem-and-leaf plot of ...", leaves in one cell, '
+               f'IMPORT_PLAYBOOK "stem-and-leaf"): {", ".join(_slp_bad[:10])}')
+
 # 7. Tags and home topic
 nohome = db.execute("select count(*) from questions where home_topic is null or home_topic=''").fetchone()[0] if 'home_topic' in [c[1] for c in db.execute('pragma table_info(questions)')] else None
 if nohome: W(f'{nohome} questions have no home topic in the database: export homes from the page (homes.js) after tagging')

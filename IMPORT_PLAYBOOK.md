@@ -309,6 +309,9 @@ Not every grid is a table:
   Checker 24 Nov: "Turn the table into a stem and leaf plot. Do this for all questions where the stem and leaf plot has been turned into a
   table": two parsed tables lacked the caption (Oakhill 2021 AT1 Q7 Tq4725_1, 1307 Q15(a) 1307_q15a_t1, which also had a Stem/Leaf header
   row); both now captioned, header dropped, leaves plain spaces. Parse: always caption a stem-and-leaf table "stem-and-leaf plot of ...". Owner 30 Nov: "fix stem and leaf plots, stop producing them as tables": the parse prompt (api_import.py) now also says no Stem / Leaf heading row, leaves with plain spaces (no \ or \text{}), and how to store a back-to-back plot; the page draws any of the old shapes as a plot anyway (UI_SPEC 30 Nov).
+  Owner 1 Dec: "I thought we fixed stem and leaf plots, another onecame through like a table again": Kings 2022 AT3 Q6 (Tp11319_1, imported
+  before 30 Nov: no caption, no heading, one leaf per cell) fixed by flag script 20261201-1510_slp_kings_1201; batch_check now BLOCKS any table
+  that looks like a plot (increasing whole-number stems, short leaves) but that the page would draw as a grid.
 - Display maths laid out on a grid (e.g. four integrals) is an `array`, not a table.
 
 Captions show above tables. Keep only captions printed on the paper. 70 still need a sweep.
