@@ -225,9 +225,24 @@ function navHTML(){const cur=navSel();
 }
 // health pass 21 Nov: one map of each question's duplicates per bank (dupLine ran a whole-bank filter for every card); QG.onDet clears it
 let _dupm=null;const dupsOf=id=>{if(!_dupm){_dupm=new Map();B.questions.forEach(x=>{if(x.dup_of)(_dupm.get(x.dup_of)||_dupm.set(x.dup_of,[]).get(x.dup_of)).push(x)})}return _dupm.get(id)||[]};
-function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>QG.byId.get(x.q)).filter(Boolean);
+// owner 1 Dec: "Should questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should never
+//   allow duplicates through. be conservative". A pair tools/dedup.py cannot call certain ('check') reaches the checker in Review, side by
+//   side, on the newer copy (q.dq [[older id, score]], tools/build_bank.py); until he decides, that copy stays out of exams (hold). His call
+//   is stored on its review doc as dupd {the other copy's key: {v:'same'|'different', by, at}} and counts at once; the next publish hides a
+//   'same' copy in the Bank too. One object, so no new page-wide names beyond DUPQ (CODE_HEALTH rule 1).
+const DUPQ={
+  call(q,o){return (reviews['q'+q.id]?.dupd||{})[o.key||'q'+o.id]?.v||null},
+  pending(q){return (q.dq||[]).map(([id,s])=>[QG.byId.get(id),s]).filter(([o])=>o&&!o.dup_of&&!DUPQ.call(q,o))},
+  hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);return !!o&&DUPQ.call(q,o)!=='different'})},
+  html(q){return DUPQ.pending(q).map(([o,s])=>`<div class="callout rv-dupq"><b>Possible copy:</b> ${esc(docLabel(B.docs[o.doc]))} Q${esc(o.nlabel||o.number)} (${Math.round(s*100)}% the same wording). The checker could not be certain, so this question stays out of exams until you decide.
+    <div class="rv-dupq-o" data-dupo="${o.id}">${qBody(o,'review')}</div>
+    <div class="row"><button class="act" type="button" data-dupq="same" data-o="${o.id}">Same question (hide one)</button><button class="act" type="button" data-dupq="different" data-o="${o.id}">Different questions</button></div></div>`).join('')},
+  bind(q){$$('#rout [data-dupo]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.dupo),'review'));
+    $$('#rout [data-dupq]').forEach(b=>b.onclick=async()=>{const o=QG.byId.get(+b.dataset.o);if(!o)return;
+      await write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:{v:b.dataset.dupq,by:me||null,at:new Date().toISOString()}}});_xah=null;afterDecision(q)})}};   // _xah: the exam pool (23_exam_auto.js) changes
+function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>[QG.byId.get(x.q),x.rel]).filter(x=>x[0]);
   const same=o=>docLabel(B.docs[o.doc])===docLabel(B.docs[q.doc])&&String(o.number)===String(q.number);   // owner 12 Nov: "the also prose is redundant ... they're literally the same exam twice": a copy of the same paper filed twice says nothing
-  const t=[...c.filter(o=>!same(o)).map(o=>`also in ${esc(docLabel(B.docs[o.doc]))} as Q${esc(o.nlabel||o.number)}`),...v.map(o=>`similar to ${esc(docLabel(B.docs[o.doc]))} Q${esc(o.nlabel||o.number)}`)];
+  const t=[...c.filter(o=>!same(o)).map(o=>`also in ${esc(docLabel(B.docs[o.doc]))} as Q${esc(o.nlabel||o.number)}`),...v.map(([o,r])=>`${r==='check'&&DUPQ.hold(q)?'may be the same as':'similar to'} ${esc(docLabel(B.docs[o.doc]))} Q${esc(o.nlabel||o.number)}`)];
   return t.length?`<div class="help" style="margin:-4px 0 8px">${t.join(' · ')}</div>`:''}
 const qLeaves=q=>q.parts.filter(p=>leaf(q,p));
 const qSkills=q=>[...new Set(qLeaves(q).flatMap(p=>p.skills||[]))];

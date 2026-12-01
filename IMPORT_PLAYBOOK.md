@@ -146,7 +146,54 @@ then no graph-option gap, not in the review queue, has solutions, then the lowes
 mostly run one way is hidden the same way round. Sweep of the bank (work/dupes_1125/sweep.py, sweep.txt / sweep.json): 118 pairs at
 >= 0.75 not already hidden; 52 recorded as 'duplicate' (50 questions newly hidden), 66 kept. Cross-course pairs (a question set in both
 the Standard and the Advanced HSC) were left as they are: the Bank is split per course, so a hidden Standard copy of an Advanced
-question disappears from the Standard bank (55 such copies were already hidden before 25 Nov; the owner's call).
+question disappears from the Standard bank (55 such copies were already hidden before 25 Nov; the owner's call). **Superseded 1 Dec**
+(owner: "Questions can go across courses."): copies are hidden only within one course (below).
+
+### Duplicate checker, three bands (1 Dec)
+Owner 1 Dec, verbatim: "We need a more robust duplicate checker or else it will keep happenning.", "Questions can go across courses.",
+"yes retire the paper if its the same obviously." and "Should questions get thrown into a duplicate checker queue if falling below a
+certain confidence percetage? This should never allow duplicates through. be conservative". The 25 Nov rule stands: "same numbers
+everywhere -> duplicate; any number differs -> keep as numbers_changed".
+Why: the 1 Dec audit (read only) found about 120 same-course pairs of one question both visible in a Bank: the same-numbers check ran only at
+Jaccard >= 0.75, figure and table keys counted as words, questions under 6 words were skipped, formatting made copies "differ" (\overline
+against \bar, `$6\%$` against 6%, `$\$2467$` against \$2467, 5cm against 5 cm, \text{Male} against Male, 370 000 against 370000), names
+(Charles / Charlie) and formulas were compared one by one; and 75 Standard copies of Advanced questions were hidden from the Standard bank.
+**What tools/dedup.py does now** (score = Jaccard of word 3-shingles of the NORMALISED text: layout and figure/table keys out, \text{}
+unwrapped, \overline = \bar, \% and \$ forms, thousands separators and 5cm split, capitalised names masked; a text under 6 words matches
+only when its normalised text is the same; the maths compared as one stream of functions and operators; numbers compared as a set):
+1. **'duplicate', hidden (certain only):** score >= HIGH (0.75), every number the same (text, options, option table, data tables, diagram
+   labels), the same maths, names, option wording and shape (MCQ or not, number of parts), and every diagram pinned by numbers in its
+   labels: a crop, a diagram that prints only letters or axis ticks, or diagrams as MCQ options are never hidden automatically.
+2. **'check', queued for the checker:** every other same-course pair at score >= FLOOR (0.5) that is not a clear variant: names only,
+   diagram or options only, a crop, the same numbers under HIGH, one number or one formula changed, numbers on one side only, a different
+   shape. The newer copy is a Your call in its paper (UI_SPEC "Possible copies") and stays out of exams until the checker answers 'Same
+   question (hide one)' or 'Different questions' (stored by key on its review doc, `dupd`; build_bank reads it from page_reviews).
+3. **'numbers_changed' / 'variant', passed:** a clear variant (two or more numbers changed with each side having its own, or a number and a
+   formula), or any pair across courses; both stay visible, linked "similar to".
+build_bank hides a copy only within one course; a pair across courses is never hidden or queued. Run `dedup.py --self-check` (read only):
+6620 ~ 6972, 7460 ~ 9915 ($6\%$ / 6%), 5365 ~ 5647 (4 words) -> duplicate; 6719 ~ 7776 (Charles / Charlie), 2694 ~ 4233 (same stem,
+different curves), 7896 ~ 6645 (diagram options), 874 ~ 3419, 1313 ~ 3419 (one number), 2272 ~ 2545 (one formula), 3129 ~ 5287 (extra
+ticks on one side) -> check; 1596 ~ 5051 (four numbers) -> numbers_changed.
+**Measured on the 1 Dec database (copy; 9,988 questions):**
+| | before | after |
+|---|---|---|
+| pairs recorded | 1,420 (600 duplicate, 354 numbers_changed, 466 variant) | 1,496 (496 duplicate, 645 check, 218 numbers_changed, 137 variant) |
+| questions hidden as copies | 439 (73 of them across courses) | 326 (0 across courses) |
+| Standard copies back in the Standard bank | - | 67 |
+| audit tier-A pairs (122) both visible in one course's Bank | 122 | 0 visible in both and free for exams (39 hidden, 79 held for the checker, 3 on the retired paper; 1 false tier A passes) |
+| sent to the checker (held out of exams) | 0 | 476 questions, 539 pairs |
+Queue by floor (whole bank, one time; live same-course pairs): 0.4: 789 pairs (663 questions held), 0.5: 597 (514), 0.6: 453 (385). Per
+9-paper batch (the last four groups of 9 papers by import order): 0.4: 33-59 pairs, 0.5: 19-51, 0.6: 12-41 (bank average 22 / 16 / 12).
+Spot checks (pairs read by hand): newly hidden 20 of 20 the same question; queue at 0.6 and above about 11 of 14 copies, 0.5-0.6 about 7
+of 12, 0.4-0.5 about 4 of 12. FLOOR stays 0.5: every floor queues more than 300 pairs once, the band 0.5-0.6 is still mostly copies, and
+the size comes from the strict hide rule, not the floor. `--floor F` changes it for one run.
+**Replay (lanes):** dedup.py is deterministic: the same database gives the same rows, so a full run under the publish lock is safe
+(`QG_DB=<db> python3 tools/dedup.py`, about 5 s). The 1 Dec recompute is also recorded as flag script
+state/work/flag_edits/20261201-1833_dedup_1201.json (1,313 related_questions rows + one documents fingerprint), replayed by
+publish_lane begin like any flag fix. Papers imported after it (Batches 20-21) were paired by the old code: run `python3 tools/dedup.py`
+(full) inside the lock after the replay, or `python3 tools/dedup.py --numbers --all` (re-classifies every recorded pair).
+**Retired 1 Dec:** 2022 NEAP AT4 (doc 277), a copy of 2022 Knox AT4 (doc 1612; copy check 0.97 / 0.85, 31 of 32 questions shared), in
+state/work/retired_papers.json like 1051, 1550 and 1052 (owner: "yes retire the paper if its the same obviously.").
 Batch 8 result: 8 papers, 150 questions, US$22.65 (parse 3.54, split 0.04, tag 3.80, solutions 1.20, diagrams 9.48, verify 4.61),
 about 35 minutes of model time with papers in parallel. Diagrams (Opus, with renders and overlays fed back) are 42% of the cost.
 Lessons (each fixed in the tool):

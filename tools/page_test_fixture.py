@@ -57,6 +57,29 @@ def sample_progress():
 WORKLOAD = {'all': [1346, 510, 323], 'paper': [323, 1601], 'sample': [1601]}
 
 
+def dup_calls(docs, drop):
+    """Owner 1 Dec ("a duplicate checker queue ... be conservative", tools/dedup.py 'check'): a question with a possible copy (bank.json dq)
+    is a call for the checker. In the WORKLOAD papers every such pair is answered 'different' here, so their tracks stay as the Review
+    checks expect; other papers keep theirs open (the Inbox check counts them, and reviewFlow's own DUPQ check answers one). The answer goes
+    in the doc the page reads for the question: its k_ doc, or a reviews/q<id> doc when the workload drops the k_ one (RKEY.index)."""
+    bank = os.path.join(P, 'site', 'data', 'bank.json')
+    if not os.path.exists(bank):
+        return {}
+    qs = json.load(open(bank))['questions']
+    key = {q['id']: q.get('key') for q in qs}
+    papers = set(WORKLOAD['all']) | set(WORKLOAD['paper'])
+    out = {}
+    for q in qs:
+        if q['doc'] not in papers or not q.get('dq'):
+            continue
+        kk = f"reviews/k_{q['key']}" if q.get('key') else None
+        k = kk if kk in docs and kk not in drop else f"reviews/q{q['id']}"   # the doc the page reads for it (RKEY.index)
+        base = {} if k in drop else dict(docs.get(k) or {})
+        base.update(question_id=q['id'], dupd={**base.get('dupd', {}), **{(key.get(o) or f'q{o}'): {'v': 'different', 'by': 'fixture'} for o, _ in q['dq']}})
+        out[k] = base
+    return out
+
+
 def workload(docs):
     bank = os.path.join(P, 'site', 'data', 'bank.json')
     if not os.path.exists(bank):
@@ -251,6 +274,7 @@ def main():
     # the page must ignore it once the queue doc is there.
     docs.update(sample_progress())
     drop = workload(docs)
+    calls = dup_calls(docs, drop); docs.update(calls); drop = [k for k in drop if k not in calls]   # a dropped doc comes back as the call alone
     papers = sample_papers(); papers['reviews'] = lane_reviews(docs)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({'made': time.strftime('%Y-%m-%dT%H:%M:%S'), 'synced': synced, 'workload': {'papers': WORKLOAD, 'drop': drop}, 'docs': docs,

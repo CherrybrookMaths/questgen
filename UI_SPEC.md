@@ -1745,3 +1745,23 @@ clarifying, "I want the back page to be empty". Supersedes the 19 Nov rule (exam
 **Stem-and-leaf plots, never tables (30 Nov).** Owner: "fix stem and leaf plots, stop producing them as tables" (with the checker's pictures: a gridded Stem | Leaf table is bad; a printed back-to-back plot is better). 02_text.js slpHTML: a table is drawn as a plot when its caption says stem-and-leaf or its heading row reads Stem | Leaf (or group | Stem | group, back-to-back); the heading becomes labels over the plot with a rule under them, leaves lose LaTeX spacing and print spaced, a maths leaf (x, a boxed letter) is typeset. 12 Nov rule kept: no grid, one rule between stem and leaves (both sides of the stems for back-to-back).
 
 **Why this is here stays in view (30 Nov).** Owner: "make it so that this stays at the top even when you scroll down" (the Why this is here / What to check box). On wide screens the box sticks under the page header while the question scrolls beneath it; a long box scrolls inside itself (05_review.css). Phones are unchanged. Owner 30 Nov (checker, 2024 Abbotsleigh AT4 Q23): "the top gets covered when you scroll down": it sticks below the header's measured height (--hdr), not a fixed 120 px.
+
+## Possible copies: the checker's call (1 Dec)
+Owner 1 Dec: "We need a more robust duplicate checker or else it will keep happenning.", "Questions can go across courses." and "Should
+questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should never allow duplicates
+through. be conservative". tools/dedup.py sorts every pair into three bands (IMPORT_PLAYBOOK "Duplicate checker, three bands"); this is
+what the page does with the middle one ('check').
+- **Where it shows.** The newer copy of a pair (q.dq, tools/build_bank.py) is a **Your calls** item in its paper's track and is listed
+  under **Near-duplicates** (Other lists). Its card shows a "Possible copy" box: the other question, full text and diagrams, beside the
+  paper scan, and two buttons, **Same question (hide one)** and **Different questions**.
+- **The call is stored** on the question's review doc as `dupd` {the other copy's key: {v: 'same' | 'different', by, at}}, so it survives a
+  dedup re-run, a re-import (keys) and a lane replay, and the pair never comes back. It counts at once: the box closes and the question
+  is free for exams. 'Same' hides one copy at the next publish (build_bank, the usual rule for which copy the Bank keeps).
+- **Held out of exams until the call.** A newer copy with a pair still open, or answered 'same', is left out of the exam generator, Swap
+  and the exam picker (DUPQ.hold in xaHomes / exFiltered). The Bank still lists it, with "may be the same as <paper> Q.." under it.
+- **Across courses** nothing is hidden or queued: a question in a Standard and an Advanced paper is in both banks ("Questions can go
+  across courses.").
+- Code: `DUPQ` in `07_bank.js` (call, pending, hold, html, bind); `inFilter`/`isTodo`/`needsDecision` in `08_review.js`; `xaHomes`
+  (23_exam_auto.js) and `exFiltered` (24_exams.js); `.rv-dupq*` in `css/21_review_flow.css`. Test: "review: a possible copy shows beside
+  the question; the checker's call is stored by key and frees it for exams" (page_test.js reviewFlow); the fixture answers the pairs of
+  the Review workload papers 'different' (page_test_fixture.py dup_calls) so their tracks keep their shape.
