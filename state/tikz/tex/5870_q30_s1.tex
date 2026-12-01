@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{scope}[shift={(113,232)}, x=0.05334cm, y=0.011557cm]
+  \def\sm{\fontsize{6}{7}\selectfont}
+  \tikzset{grid/.style={black!55, dash pattern=on 0.6pt off 1pt, line width=0.6pt}}
+  \draw[grid] (0,200) -- (57,200);
+  \draw[grid] (0,150) -- (45,150) (55,150) -- (57,150);
+  \draw[grid] (0,100) -- (35,100) (55,100) -- (57,100);
+  \draw[grid] (0,50) -- (15,50) (55,50) -- (57,50);
+  \draw (5,0) rectangle (15,20);
+  \draw (15,0) rectangle (25,50);
+  \draw (25,0) rectangle (35,60);
+  \draw (35,0) rectangle (45,120);
+  \draw (45,0) rectangle (55,160);
+  \draw (0,0) -- (57,0);
+  \draw (0,0) -- (0,212);
+  \foreach \f in {10,20,30,40,60,70,90,110,120,130,140,160,170,180,190} \draw (0,\f) -- (-0.9,\f);
+  \foreach \f in {0,50,80,100,150,200} {\draw (0,\f) -- (-1.8,\f); \node[anchor=east, font=\sm, inner sep=1pt] at (-2.6,\f) {\f};}
+  \foreach \v in {10,20,30,40,50} {\draw (\v,0) -- (\v,-7); \node[anchor=north, font=\sm, inner sep=1pt] at (\v,-12) {\v};}
+  % ogive through the upper class boundaries, median read at 80
+  \draw[line width=0.9pt] (5,0) -- (15,20) -- (25,50) -- (35,60) -- (45,120) -- (55,160);
+  \draw[aux] (0,80) -- (38.333,80) -- (38.333,0);
+  \node[font=\sm\bfseries] at (32,236) {Time waiting for vaccination};
+  \node[font=\sm] at (30,-56) {Waiting time (minutes)};
+  \node[font=\sm] at (30,-79) {(Class centres)};
+  \node[font=\sm, rotate=90] at (-15.5,100) {Cumulative frequency};
+\end{scope}
+\end{tikzpicture}
+\end{document}

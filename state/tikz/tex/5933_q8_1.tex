@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.1524cm,y=0.12319cm,font=\tiny]
+\draw[black!8,line width=0.3pt,xstep=1,ystep=2] (-11.9,-10.3) grid (12.2,30.2);
+\draw[black!25,line width=0.4pt,xstep=5,ystep=10] (-11.9,-10.3) grid (12.2,30.2);
+\draw (-11.9,0)--(12.2,0);
+\draw (0,-10.3)--(0,30.2);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-5.66:5.66] (\x,{\x*\x-2});
+\foreach \x in {-10,10} \node[below,inner sep=2pt] at (\x,-0.3) {$\x$};
+\foreach \y in {10,20,30,-10} \node[left,inner sep=2pt] at (-0.3,\y) {$\y$};
+\end{tikzpicture}
+\end{document}

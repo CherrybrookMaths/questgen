@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\lake{(22,236) (35,170) (50,95) (65,75) (90,67) (125,72) (160,84) (182,83) (210,71) (235,48) (257,30) (285,15) (315,13) (340,24) (360,44) (382,55) (410,62) (428,73) (435,90) (437,108) (446,123) (470,139) (505,158)}
+  \fill[shade] plot[smooth, tension=0.55] coordinates {\lake} -- (505,236) -- cycle;
+  \draw plot[smooth, tension=0.55] coordinates {\lake};
+  \draw (22,236) -- (505,236) -- (505,158);
+  \draw[aux] (257,30) -- (257,236);
+  \draw (257,221) -- (272,221) -- (272,236);
+  \draw (505,221) -- (490,221) -- (490,236);
+  \node[anchor=east] at (251,130) {12 m};
+  \node at (548,196) {4 m};
+  \node at (148,263) {15 m};
+  \node at (365,263) {15 m};
+\end{tikzpicture}
+\end{document}

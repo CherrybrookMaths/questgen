@@ -1,0 +1,72 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\fontsize{6.5}{7.5}\selectfont]
+\tikzset{v/.style={circle,fill,inner sep=0pt,minimum size=3pt}}
+% ---- tree 1
+\coordinate (A) at (38,52); \coordinate (H) at (38,92); \coordinate (G) at (85,92);
+\coordinate (F) at (125,92); \coordinate (E) at (165,92); \coordinate (D) at (210,92);
+\coordinate (C) at (210,55); \coordinate (B) at (150,55); \coordinate (J) at (85,147);
+\coordinate (I) at (45,147); \coordinate (K) at (165,135); \coordinate (L) at (205,135);
+\draw (A)--(H)--(G)--(F)--(E)--(D)--(C)--(B); \draw (G)--(J)--(I); \draw (E)--(K)--(L);
+\foreach \p in {A,H,G,F,E,D,C,B,J,I,K,L} \node[v] at (\p) {};
+\node[above left=0pt] at (A) {$A$};
+\node[left=3pt] at (38,72) {4};
+\node[left=3pt] at (H) {$H$};
+\node[above=1pt] at (61.5,92) {3};
+\node[above=1pt] at (G) {$G$};
+\node[above=1pt] at (105,92) {1};
+\node[above=1pt] at (F) {$F$};
+\node[above=1pt] at (145,92) {1};
+\node[above=1pt] at (E) {$E$};
+\node[above=1pt] at (187.5,92) {2};
+\node[below=2pt] at (D) {$D$};
+\node[right=3pt] at (210,73.5) {3};
+\node[above right=0pt] at (C) {$C$};
+\node[above left=0pt] at (B) {$B$};
+\node[above=1pt] at (180,55) {4};
+\node[left=3pt] at (85,119.5) {3};
+\node[anchor=south west] at (89,144) {$J$};
+\node[left=3pt] at (I) {$I$};
+\node[below=2pt] at (65,147) {3};
+\node[left=3pt] at (165,113.5) {4};
+\node[below left=0pt] at (K) {$K$};
+\node[below=2pt] at (185,135) {1};
+\node[below right=0pt] at (L) {$L$};
+% ---- or
+\node at (250,122) {or};
+% ---- tree 2
+\coordinate (A2) at (255,162); \coordinate (H2) at (255,205); \coordinate (G2) at (292,205);
+\coordinate (F2) at (330,205); \coordinate (E2) at (368,205); \coordinate (D2) at (405,205);
+\coordinate (C2) at (405,150); \coordinate (B2) at (330,155); \coordinate (J2) at (292,245);
+\coordinate (I2) at (257,245); \coordinate (K2) at (368,265); \coordinate (L2) at (408,265);
+\draw (A2)--(H2)--(G2)--(F2)--(E2)--(D2)--(C2); \draw (B2)--(F2); \draw (G2)--(J2)--(I2); \draw (E2)--(K2)--(L2);
+\foreach \p in {A2,H2,G2,F2,E2,D2,C2,B2,J2,I2,K2,L2} \node[v] at (\p) {};
+\node[left=3pt] at (A2) {$A$};
+\node[left=3pt] at (255,183.5) {4};
+\node[left=3pt] at (H2) {$H$};
+\node[above=1pt] at (273.5,205) {3};
+\node[above=1pt] at (G2) {$G$};
+\node[below=2pt] at (311,205) {1};
+\node[below=2pt] at (F2) {$F$};
+\node[below=2pt] at (349,205) {1};
+\node[above=1pt] at (E2) {$E$};
+\node[below=2pt] at (386.5,205) {2};
+\node[right=3pt] at (D2) {$D$};
+\node[above=1pt] at (C2) {$C$};
+\node[right=3pt] at (405,177.5) {3};
+\node[above=1pt] at (B2) {$B$};
+\node[left=3pt] at (330,177) {4};
+\node[left=3pt] at (292,225) {3};
+\node[left=3pt] at (I2) {$I$};
+\node[below=2pt] at (274.5,245) {3};
+\node[left=3pt] at (368,235) {4};
+\node[below left=0pt] at (K2) {$K$};
+\node[below=2pt] at (388,265) {1};
+\node[below right=0pt] at (L2) {$L$};
+% ---- answer line
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.6}{4.3}\selectfont] at (8,331) {Minimum length of spanning tree $=$};
+\draw[dotted, black!60] (158,331) -- (445,331);
+\node[anchor=base, font=\small] at (205,322) {29};
+\end{tikzpicture}
+\end{document}

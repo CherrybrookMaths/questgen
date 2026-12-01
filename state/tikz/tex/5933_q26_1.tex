@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (94,22)--(94,333)--(660,333);
+  \foreach \v in {100,200,...,900} {\draw (88,{333-0.3456*\v})--(94,{333-0.3456*\v});}
+  \foreach \n in {1,...,9} {\draw ({94+62.9*\n},333)--({94+62.9*\n},339);}
+  \begin{scope}[font=\tiny]
+  \foreach \v in {0,100,...,900} {\node[anchor=east,inner sep=1.5pt] at (86,{333-0.3456*\v}) {\v};}
+  \foreach \n in {0,...,9} {\node[anchor=north,inner sep=1.5pt] at ({94+62.9*\n},342) {\n};}
+  \end{scope}
+  \draw[line width=0.9pt] (94,{333-0.3456*200})--({94+62.9*8},{333-0.3456*600});
+  \draw[line width=0.9pt] (94,333)--({94+62.9*8},{333-0.3456*800});
+  \node[anchor=south west,font=\scriptsize] at (106,224) {Business A};
+  \node[font=\scriptsize] at (215,314) {Business B};
+  \node[rotate=90,font=\scriptsize] at (40,180) {Cost};
+  \node[font=\scriptsize] at (370,380) {Hours};
+\end{tikzpicture}
+\end{document}

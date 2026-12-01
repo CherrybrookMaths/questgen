@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{gridl/.style={black!45, line width=0.5pt, dash pattern=on 0.6pt off 0.9pt}}
+\foreach \v/\e in {10/218,20/218,30/218,40/384.6,50/467.9,60/551.2} {\draw[gridl] (160,453-6*\v)--(\e,453-6*\v); \draw[gridl] (634.5,453-6*\v)--(690,453-6*\v);}
+\draw[gridl] (160,33)--(690,33);
+\foreach \v in {10,20,...,70} \draw (148,453-6*\v)--(160,453-6*\v);
+\foreach \x in {259.7,343,426.2,509.6,592.8} \draw (\x,453)--(\x,463);
+\draw (218,453) rectangle (301.3,273);
+\draw (301.3,453) rectangle (384.6,243);
+\draw (384.6,453) rectangle (467.9,183);
+\draw (467.9,453) rectangle (551.2,123);
+\draw (551.2,453) rectangle (634.5,93);
+\draw[line width=0.9pt, line join=round] (218,453)--(301.3,273)--(384.6,243)--(467.9,183)--(551.2,123)--(634.5,93);
+\draw[aux,->] (160,273)--(299,273);
+\draw[aux,->] (301.3,273)--(301.3,452);
+\draw[->] (160,453)--(160,0);
+\draw[->] (148,453)--(745,453);
+\foreach \v in {0,10,...,70} \node[anchor=east] at (142,453-6*\v) {\v};
+\foreach \x/\l in {259.7/145,343/155,426.2/165,509.6/175,592.8/185} \node at (\x,497) {\l};
+\node at (430,545) {Height (cm)};
+\node[rotate=90] at (55,245) {Number of people};
+\end{tikzpicture}
+\end{document}

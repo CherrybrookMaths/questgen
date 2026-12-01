@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (43,82); \coordinate (B) at (290,21); \coordinate (C) at (290,207);
+\coordinate (D) at (780,147); \coordinate (E) at (537,267);
+\draw (A)--(B)--(C)--(A); \draw (B)--(D)--(C)--(E)--(D);
+\foreach \p in {A,B,C,D,E} \fill (\p) circle (10);
+\end{tikzpicture}
+\end{document}

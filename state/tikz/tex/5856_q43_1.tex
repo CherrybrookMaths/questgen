@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow[xshift=1mm]{>}}}}}
+\coordinate (S) at (60,375); \coordinate (a) at (385,104); \coordinate (b) at (283,373); \coordinate (c) at (282,593);
+\coordinate (d) at (608,469); \coordinate (e) at (559,666); \coordinate (f) at (831,44); \coordinate (T) at (1182,272);
+\draw[mid] (S)--(a); \draw[mid] (S)--(b); \draw[mid] (S)--(c);
+\draw[mid] (a)--(f); \draw[mid] (a)--(T); \draw[mid] (a)--(d);
+\draw[mid] (b)--(d); \draw[mid] (d)--(T); \draw[mid] (f)--(T);
+\draw[mid] (c)--(e); \draw[mid] (e)--(T);
+\foreach \p in {S,a,b,c,d,e,f,T} \fill (\p) circle[radius=6.5];
+\draw[aux] plot[smooth] coordinates {(673,22) (720,32) (770,58) (815,100) (850,160) (870,220) (879,280) (900,340) (940,395) (1000,435) (1050,452) (1110,460)};
+\node at (185,210) {15}; \node at (180,410) {18}; \node at (143,513) {9};
+\node at (595,30) {14}; \node at (750,220) {10}; \node at (455,287) {7};
+\node at (410,446) {4}; \node at (848,357) {7}; \node at (1018,126) {6};
+\node at (400,668) {8}; \node at (857,518) {5};
+\node at (22,373) {$\boldsymbol{S}$};
+\node at (1212,272) {$\boldsymbol{T}$};
+\end{tikzpicture}
+\end{document}

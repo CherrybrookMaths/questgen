@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+  \coordinate (P) at (343,383);
+  \coordinate (A) at (473,100);
+  \coordinate (B) at (632,330);
+  \coordinate (C) at (348,567);
+  \coordinate (D) at (172,473);
+  \coordinate (E) at (133,205);
+  \fill[shade] (P)--(C)--(D)--cycle;
+  \draw (E)--(A)--(B)--(C)--(D)--cycle;
+  \draw (P)--(A) (P)--(B) (P)--(C) (P)--(D) (P)--(E);
+  \draw[aux,->] (P)--(343,50);
+  \fill (P) circle (3.5);
+  \node at (303,25) {North ($N$)};
+  \node at (515,82) {$A$ (035$^\circ$)};
+  \node at (690,332) {$B$ (080$^\circ$)};
+  \node at (393,587) {$C$ (178$^\circ$)};
+  \node at (108,473) {$D$ (250$^\circ$)};
+  \node at (117,203) {$E$};
+  \node at (358,404) {$P$};
+  \node at (293,130) {95};
+  \node at (381,240) {85};
+  \node at (237,268) {60};
+  \node at (488,337) {65};
+  \node at (243,413) {38};
+  \node at (367,468) {40};
+\end{tikzpicture}
+\end{document}

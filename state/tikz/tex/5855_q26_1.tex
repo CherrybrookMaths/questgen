@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+\setlength\treeL{4.75cm}
+\treewidth{1}{$S$}\treewidth{1}{$M$}\treewidth{1}{$L$}
+\treewidth{2}{$S$}\treewidth{2}{$M$}\treewidth{2}{$L$}
+\treecolumns{2}
+\treeroot{R}{0cm}
+\treenode{S}{1}{3.42cm}{$S$}
+\treenode{M}{1}{0cm}{$M$}
+\treenode{L}{1}{-3.42cm}{$L$}
+\treebranch{R}{S}{$\dfrac{3}{16}$}
+\treebranch{R}{M}{}
+\treebranch{R}{L}{$\dfrac{5}{16}$}
+\foreach \p/\y in {S/3.42,M/0,L/-3.42}{
+  \treenode{\p S}{2}{\y cm+1.12cm}{$S$}
+  \treenode{\p M}{2}{\y cm}{$M$}
+  \treenode{\p L}{2}{\y cm-1.12cm}{$L$}
+  \treebranch{\p}{\p S}{}
+  \treebranch{\p}{\p M}{}
+  \treebranch{\p}{\p L}{}
+}
+\end{tikzpicture}
+\end{document}

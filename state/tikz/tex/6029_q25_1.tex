@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\newcommand\nd[6]{\node[ellipse,draw,minimum width={2*#4*0.0127cm},minimum height={2*#5*0.0127cm},inner sep=0pt,align=center,font=\fontsize{12.5}{14.5}\selectfont] (#1) at (#2,#3) {#6};}
+\nd{caf}{225}{72}{95}{45}{Café CAF}
+\nd{t}{588}{70}{50}{48}{T\\Bar}
+\nd{so}{779}{72}{72}{52}{Sophy's\\Place}
+\nd{ap}{75}{183}{68}{48}{Après\\Ski}
+\nd{ben}{635}{222}{68}{52}{Ben's\\Burgers}
+\nd{hub}{957}{240}{52}{52}{\textbf{HUB}}
+\nd{sk}{125}{362}{72}{24}{SkeeZ}
+\nd{cc}{428}{313}{55}{55}{CCs\\Café}
+\nd{joe}{812}{355}{58}{58}{Joe's\\Joint}
+\draw (caf)--(t); \draw (caf)--(ap); \draw (caf)--(sk); \draw (caf)--(cc); \draw (t)--(cc);
+\draw (ap)--(sk); \draw (sk)--(cc); \draw (cc)--(ben); \draw (cc)--(joe); \draw (ben)--(so);
+\draw (ben)--(joe); \draw (so)--(joe); \draw (joe)--(hub);
+\begin{scope}[font=\fontsize{12.5}{12.5}\selectfont]
+\node at (418,35) {8}; \node at (95,100) {1}; \node at (188,240) {4}; \node at (362,183) {3};
+\node at (488,155) {6}; \node at (68,287) {2}; \node at (288,315) {8}; \node at (525,238) {2};
+\node at (610,352) {3}; \node at (685,128) {2}; \node at (712,302) {5}; \node at (815,192) {4};
+\node at (902,317) {1};
+\end{scope}
+\end{tikzpicture}
+\end{document}

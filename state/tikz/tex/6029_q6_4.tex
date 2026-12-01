@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (32,370) -- (32,90);
+  \draw[->] (32,370) -- (300,370);
+  \node at (31,68) {$R$};
+  \node[anchor=west] at (304,373) {$W$};
+  \draw[line width=0.9pt,<->,domain=45:303,smooth,samples=90] plot (\x,{370-3592/(\x-32)-1.7});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \v in {1,...,8} {
+    \draw[black!35] (98,{627-65.6*\v})--(912,{627-65.6*\v});
+    \node[anchor=east,font=\small] at (88,{627-65.6*\v}) {\v0\,000};
+  }
+  \draw[->] (98,627)--(920,627);
+  \draw[->] (98,627)--(98,36);
+  \node[font=\small] at (72,45) {\$};
+  \draw[->,line width=0.9pt] (98,627)--(877.2,44.8);
+  \draw[->,line width=0.9pt] (98,430.2)--(993.6,162.6);
+  \node[align=center,font=\small] at (965,30) {Income ($I$)\\($I = 25N$)};
+  \node[align=left,anchor=west,font=\small] at (1022,182) {Cost ($C$)\\($C = 30\,000 + 10N$)};
+  \node[font=\small] at (500,665) {Number of parts sold};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% heading boxes
+\draw (203,70) rectangle (422,145); \node at (312.5,107.5) {Apex Ladder};
+\draw (469,-3) rectangle (697,67); \node at (583,32) {Dodging Panels};
+% node boxes
+\draw (28,377) rectangle (150,445); \node[font=\small] at (89,411) {Start};
+\draw (294,199) rectangle (400,267); \node[font=\small] at (347,233) {Pass};
+\draw (294,555) rectangle (400,623); \node[font=\small] at (347,589) {Fail};
+\draw (522,110) rectangle (628,178); \node[font=\small] at (575,144) {Pass};
+\draw (522,288) rectangle (628,356); \node[font=\small] at (575,322) {Fail};
+\draw (522,466) rectangle (628,534); \node[font=\small] at (575,500) {Pass};
+\draw (522,644) rectangle (628,712); \node[font=\small] at (575,678) {Fail};
+% branches
+\draw (150,411) -- (294,233);
+\draw (150,411) -- (294,589);
+\draw (400,233) -- (522,144);
+\draw (400,233) -- (522,322);
+\draw (400,589) -- (522,500);
+\draw (400,589) -- (522,678);
+% given probability
+\node[font=\small] at (205,282) {$\dfrac{1}{5}$};
+\end{tikzpicture}
+\end{document}

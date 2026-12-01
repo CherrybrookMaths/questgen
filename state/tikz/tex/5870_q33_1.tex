@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % Sam's box plot: 50, 58, 62, 74, 80
+  \begin{scope}[line width=0.9pt]
+    \draw[rounded corners=2pt] (428,62) rectangle (937,170);
+    \draw (555,62) -- (555,170);
+    \draw (174,116) -- (428,116) (937,116) -- (1128,116);
+    \draw (174,92) -- (174,140) (1128,92) -- (1128,140);
+  \end{scope}
+  % number line 48 to 84
+  \draw (45,490) -- (1320,490);
+  \foreach \v in {48,50,...,84} {
+    \pgfmathsetmacro\px{110+(\v-48)*31.8}
+    \draw (\px,478) -- (\px,503);
+    \node[anchor=base, inner sep=0pt] at (\px,468) {\v};
+  }
+\end{tikzpicture}
+\end{document}

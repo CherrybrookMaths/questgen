@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  v/.style={circle, draw, minimum size=0.56cm, inner sep=0pt},
+  box/.style={draw, minimum width=1.86cm, minimum height=0.67cm, font=\small},
+  lab/.style={font=\fontsize{9.5}{11}\selectfont, inner sep=1pt}]
+  \node[box] (S) at (86,148) {Start};
+  \node[box] (T) at (1088,167) {End};
+  \node[v] (n1) at (310,148) {};
+  \node[v] (n2) at (522,88) {};
+  \node[v] (n3) at (694,166) {};
+  \node[v] (n4) at (870,171) {};
+  \draw (S.east) -- (n1);
+  \draw (n4) -- (T.west|-n4);
+  \draw (n1.60) .. controls (340,60) and (470,40) .. (n2.170);
+  \draw (n1.-10) .. controls (380,190) and (490,188) .. (n2.-110);
+  \draw (n1.-70) .. controls (330,230) and (380,236) .. (425,235)
+        .. controls (500,235) and (540,180) .. (n2.-90);
+  \draw (n2.30) .. controls (600,20) and (800,18) .. (n4.120);
+  \draw (n2) -- (n3);
+  \draw (n3.-30) .. controls (745,205) and (815,197) .. (n4.-150);
+  \node[lab] at (217,132) {$A$\,--\,2};
+  \node[lab] at (419,34) {$B$\,--\,3};
+  \node[lab] at (424,149) {$C$\,--\,3};
+  \node[lab] at (592,153) {$D$\,--\,3};
+  \node[lab] at (420,257) {$E$\,--\,5};
+  \node[lab] at (697,18) {$F$\,--\,8};
+  \node[lab] at (782,215) {$G$\,--\,4};
+  \node[lab] at (952,154) {$H$\,--\,2};
+\end{tikzpicture}
+\end{document}

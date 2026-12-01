@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \k in {0,...,12} \draw[black!45] ({8+85*\k},4.6)--({8+85*\k},969.2);
+  \foreach \k in {-1,...,12} \draw[black!45] (8,{895-74.2*\k})--(1028,{895-74.2*\k});
+  \draw[<->] (16,895)--(1016,895);
+  \draw[<->] (518,948)--(518,8);
+  \foreach \i in {-4,...,-1} {
+    \draw ({518+85*\i},886)--({518+85*\i},904);
+    \node[anchor=north,font=\small] at ({518+85*\i},906) {$\i$};
+  }
+  \foreach \i in {1,...,4} {
+    \draw ({518+85*\i},886)--({518+85*\i},904);
+    \node[anchor=north,font=\small] at ({518+85*\i},906) {$\i$};
+  }
+  \foreach \k in {1,...,11} \draw (509,{895-74.2*\k})--(527,{895-74.2*\k});
+  \foreach \k in {1,...,8} \node[anchor=east,font=\small] at (506,{895-74.2*\k}) {\the\numexpr2*\k\relax};
+  \node[font=\small] at (1046,895) {$x$};
+  \node[font=\small] at (542,22) {$y$};
+\end{tikzpicture}
+\end{document}

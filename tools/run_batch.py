@@ -7,6 +7,7 @@ with the copy check first (owner 23 Nov: "yes I do want c as well."): a paper th
 and left out before any API spend (tools/copy_check.py).
 
   TZ=Australia/Sydney python3 tools/run_batch.py <batch> <doc id> [...] [--from STEP] [--to STEP] [--difficulty-export DIR] [--workers N]
+                                                [--msg-batches]   model steps through the Message Batches API (IMPORT_PLAYBOOK)
   python3 tools/run_batch.py --steps        list the steps
 
 Every step's output goes to work/<batch>/logs/<step>.log and its start and end to work/<batch>/logs/times.txt. A step that exits
@@ -74,7 +75,9 @@ def stop(step, code, logs):
 
 
 def run_step(name, cmds, L):
-    env = {**os.environ, 'TZ': 'Australia/Sydney', **({'QG_WITH_HELD': '1'} if name == 'build_held' else {})}
+    env = {**os.environ, 'TZ': 'Australia/Sydney', **({'QG_WITH_HELD': '1'} if name == 'build_held' else {}),
+           # owner 1 Dec: "ALso starting doing the batch mode import trial concurrently." (tools/api_import.py MSG_BATCHES)
+           **({'QG_MSG_BATCHES': '1'} if A.msg_batches else {})}
     procs, logs = [], []
     for k, cmd in enumerate(cmds):
         if callable(cmd): cmd = cmd()
@@ -119,6 +122,7 @@ def main():
     ap.add_argument('batch', nargs='?'); ap.add_argument('ids', nargs='*', type=int)
     ap.add_argument('--from', dest='frm', choices=STEP_NAMES); ap.add_argument('--to', choices=STEP_NAMES)
     ap.add_argument('--difficulty-export'); ap.add_argument('--workers', type=int, default=9); ap.add_argument('--steps', action='store_true')
+    ap.add_argument('--msg-batches', action='store_true')
     A = ap.parse_args()
     if A.steps: print('\n'.join(STEP_NAMES)); return
     if not A.batch or not A.ids: ap.error('batch and doc ids are required')

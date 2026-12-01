@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\m{338}\def\s{81}\def\H{95}\def\B{130}
+% tails
+\fill[shade hatch reverse] ({\m-3.3*\s},\B) -- plot[smooth,domain=-3.3:-2,samples=30] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m-2*\s},\B) -- cycle;
+\fill[shade hatch reverse] ({\m+2*\s},\B) -- plot[smooth,domain=2:3.3,samples=30] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m+3.3*\s},\B) -- cycle;
+% centre
+\fill[shade hatch] ({\m-2*\s},\B) -- plot[smooth,domain=-2:2,samples=90] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m+2*\s},\B) -- cycle;
+\draw (50,\B) -- (626,\B);
+\draw[line width=0.9pt] plot[smooth,domain=-3.3:3.3,samples=90] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)});
+\draw[aux] ({\m-2*\s},\B) -- ({\m-2*\s},{\B-\H*exp(-2)});
+\draw[aux] ({\m+2*\s},\B) -- ({\m+2*\s},{\B-\H*exp(-2)});
+\node[anchor=north] at ({\m-2*\s},{\B+6}) {$-2$};
+\node[anchor=north] at ({\m+2*\s},{\B+6}) {$2$};
+\node at (\m,98) {\halo{$95\%$}};
+\node (L) at (55,72) {$2.5\%$};
+\node (R) at (621,72) {$2.5\%$};
+\draw[->] (L.south) -- (140,125);
+\draw[->] (R.south) -- (536,125);
+\end{tikzpicture}
+\end{document}

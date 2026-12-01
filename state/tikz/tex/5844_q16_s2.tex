@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{(186+(#1-50)*17.2)}
+  \def\Y#1{(435-(#1)*1.1714)}
+  \foreach \v in {55,60,...,90} \draw[black!25,line width=0.4pt,dash pattern=on 1pt off 1.5pt] ({\X{\v}},{\Y{0}}) -- ({\X{\v}},{\Y{350}});
+  \foreach \f in {50,100,...,350} \draw[black!25,line width=0.4pt,dash pattern=on 1pt off 1.5pt] ({\X{50}},{\Y{\f}}) -- ({\X{90}},{\Y{\f}});
+  \foreach \a/\f in {55/5,60/35,65/75,70/125,75/215,80/275,85/295}
+    \fill[black!40] ({\X{\a}+1.5},{\Y{0}}) rectangle ({\X{\a+5}-1.5},{\Y{\f}});
+  \draw ({\X{50}},{\Y{0}}) -- ({\X{90}},{\Y{0}});
+  \draw ({\X{50}},{\Y{0}}) -- ({\X{50}},{\Y{350}});
+  \foreach \f in {0,50,...,350} \node at (116,{\Y{\f}}) {$\f$};
+  \foreach \v in {55,60,...,90} \node at ({\X{\v}},472) {$\v$};
+  \draw[line width=0.9pt,line join=round] ({\X{55}},{\Y{0}}) -- ({\X{60}},{\Y{10}}) -- ({\X{65}},{\Y{40}}) -- ({\X{70}},{\Y{80}}) -- ({\X{75}},{\Y{130}}) -- ({\X{80}},{\Y{220}}) -- ({\X{85}},{\Y{280}}) -- ({\X{90}},{\Y{300}});
+  \draw ({\X{50}},{\Y{150}}) -- ({\X{76.111}},{\Y{150}});
+  \draw[aux] ({\X{76.111}},{\Y{150}}) -- ({\X{76.111}},{\Y{0}});
+  \node at (542,522) {Vehicle speed (in km/h)};
+  \node[rotate=90] at (37,250) {Cumulative Frequency};
+\end{tikzpicture}
+\end{document}

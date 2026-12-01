@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[scale=1.1]
+  \tikzset{v/.style={circle,fill,inner sep=1.6pt}, s/.style={circle,draw,fill=white,minimum size=9pt,inner sep=0pt}}
+  \node[s] (S) at (0,0) {}; \node[s] (T) at (9,0) {};
+  \node[v] (A) at (2,1.5) {}; \node[v] (B) at (4.5,1.5) {}; \node[v] (C) at (7,1.5) {}; \node[v] (D) at (3.5,-1.5) {};
+  \node[left] at (S.west) {Source}; \node[right] at (T.east) {Sink};
+  \node[above] at (A.north) {$A$}; \node[above] at (B.north) {$B$}; \node[above] at (C.north) {$C$}; \node[below] at (D.south) {$D$};
+  \draw[->,shorten >=1pt] (S)--node[above left=-1pt]{16} (A);
+  \draw[->,shorten >=1pt] (A)--node[above]{5} (B);
+  \draw[->,shorten >=1pt] (B)--node[above,pos=0.3]{4} (C);
+  \draw[->,shorten >=1pt] (C)--node[above right=-1pt]{6} (T);
+  \draw[->,shorten >=1pt] (S)--node[below left=-1pt,pos=0.4]{4} (D);
+  \draw[->,shorten >=1pt] (D)--node[right,pos=0.3]{14} (A);
+  \draw[->,shorten >=1pt] (D)--node[below right=-1pt]{9} (T);
+  \draw[aux] (5.9,2.6) .. controls (5.7,0.8) and (4.2,0.4) .. (3.1,0.05) .. controls (2.2,-0.25) and (1.7,-0.9) .. (1.6,-1.6);
+  \node[anchor=south] at (5.9,2.65) {minimum cut $=8$};
+\end{tikzpicture}
+\end{document}

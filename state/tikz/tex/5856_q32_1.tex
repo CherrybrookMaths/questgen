@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\H{307}
+\coordinate (t1) at (97,68); \coordinate (t2) at (192,68); \coordinate (t3) at (265,119);
+\coordinate (t4) at (207,170); \coordinate (t5) at (88,170); \coordinate (t6) at (25,119);
+\foreach \i in {1,...,6}{\coordinate (b\i) at ($(t\i)+(0,\H)$);}
+\draw (t1) -- (t2) -- (t3) -- (t4) -- (t5) -- (t6) -- cycle;
+\draw (t3) -- (b3) -- (b4) -- (b5) -- (b6) -- (t6);
+\draw (t4) -- (b4); \draw (t5) -- (b5);
+\draw[aux] (t1) -- (b1); \draw[aux] (t2) -- (b2);
+\draw[aux] (b6) -- (b1) -- (b2) -- (b3);
+\foreach \a/\b in {t1/t2,t2/t3,t3/t4,t4/t5,t5/t6,t6/t1}{
+  \draw ($(\a)!0.5!(\b)!4.5pt!90:(\b)$) -- ($(\a)!0.5!(\b)!-4.5pt!90:(\b)$);}
+\node at (150,32) {5 cm};
+\node at (320,272) {10 cm};
+\end{tikzpicture}
+\end{document}

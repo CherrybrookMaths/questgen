@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (97,152); \coordinate (L) at (97,348); \coordinate (B) at (393,290);
+  \draw (A)--(L)--(B)--cycle;
+  \draw[->] (A)--(97,38); \draw[->] (B)--(393,175);
+  \node[font=\bfseries] at (97,20) {N}; \node[font=\bfseries] at (395,157) {N};
+  \draw (97,67) arc[start angle=-90, end angle=25, radius=85];
+  \foreach \p in {A,L,B} \fill (\p) circle[radius=6];
+  \node at (139,134) {$125^\circ$};
+  \node at (62,150) {$A$}; \node at (62,362) {$L$}; \node at (420,306) {$B$};
+  \node at (52,248) {2 km}; \node at (290,198) {2.6 km}; \node at (262,350) {1.8 km};
+  \node[align=center] at (688,145) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

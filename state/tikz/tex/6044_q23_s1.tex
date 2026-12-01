@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (98,410); \coordinate (A) at (510,410); \coordinate (B) at (432,148);
+\draw[aux,->] (O)--(98,10);
+\draw (O)--(B); \draw (O)--(A); \draw[aux] (B)--(A);
+\draw[->] (A)--(510,150);
+\node[font=\LARGE] at (548,145) {$N$};
+\draw plot[domain=38.1:90,samples=30] ({98+55*cos(\x)},{410-55*sin(\x)});
+\draw plot[domain=0:38.1,samples=30] ({98+95*cos(\x)},{410-95*sin(\x)});
+\node[font=\Large] at (135,318) {$30^\circ$};
+\node[font=\Large] at (235,372) {$60^\circ$};
+\node[font=\LARGE,rotate=38.1] at (283,208) {50 km};
+\node[font=\LARGE] at (340,455) {35 km};
+\foreach \p in {O,A,B} \fill (\p) circle (1.6pt);
+\node[font=\LARGE] at (478,112) {$B$};
+\node[font=\LARGE] at (565,425) {$A$};
+\node[font=\LARGE] at (50,455) {$O$};
+\end{tikzpicture}
+\end{document}

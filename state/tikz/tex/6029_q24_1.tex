@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (170,262) -- (972,262);
+\foreach \v in {25,30,...,65} {\draw ({245+15.825*(\v-25)},249) -- ({245+15.825*(\v-25)},275);
+  \node at ({245+15.825*(\v-25)},300) {\v};}
+\begin{scope}[line width=0.9pt]
+\draw ({245+15.825*5},57) -- ({245+15.825*15},57);
+\draw ({245+15.825*30},57) -- ({245+15.825*35},57);
+\draw ({245+15.825*15},15) rectangle ({245+15.825*30},100);
+\draw ({245+15.825*25},15) -- ({245+15.825*25},100);
+\draw (245,178) -- ({245+15.825*10},178);
+\draw ({245+15.825*20},178) -- (878,178);
+\draw ({245+15.825*10},133) rectangle ({245+15.825*20},217);
+\draw ({245+15.825*15},133) -- ({245+15.825*15},217);
+\end{scope}
+\foreach \p in {(324.1,57),(798.9,57),(245,178),(878,178)} \fill \p circle (7.5);
+\node[anchor=west] at (12,57) {\textbf{Gus Goodgrip}};
+\node[anchor=west,align=left] at (16,163) {\textbf{Lachlan's}\\[2pt]\textbf{Loafers}};
+\node at (490,395) {\textbf{\textit{Pairs of shoes sold daily}}};
+\end{tikzpicture}
+\end{document}

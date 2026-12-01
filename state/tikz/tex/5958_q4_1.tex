@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \path[shade hatch] (55,15) rectangle (85,255);
+  \draw (55,15)--(85,15)--(85,255);
+  \draw (55,255)--(575,255);
+  \draw (85,15)--(452,250);
+  \draw (85,255) rectangle (105,235);
+  \draw (447,255) arc (180:0:9 and -11);
+  \draw[aux, <->] (38,16)--(38,254);
+  \draw (30,15)--(55,15) (30,255)--(55,255);
+  \node[fill=white, inner sep=1pt] at (38,135) {95\,m};
+  \node at (256,278) {365 m};
+  \node at (488,226) {buoy};
+  \node[align=center, font=\small] at (521,105) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

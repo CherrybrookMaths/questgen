@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
+ mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+ mid/.default=0.55, nd/.style={circle,fill,inner sep=1.1pt}]
+\coordinate (S) at (133,227); \coordinate (A) at (270,65); \coordinate (B) at (316,181);
+\coordinate (C) at (270,365); \coordinate (D) at (523,43); \coordinate (E) at (637,205);
+\coordinate (F) at (822,113); \coordinate (G) at (663,435); \coordinate (T) at (1031,320);
+\draw[mid] (S)--(A); \draw[mid=0.5] (S)--(B); \draw[mid] (S)--(C);
+\draw[mid] (A)--(D); \draw[mid] (A)--(B); \draw[mid] (A)--(E);
+\draw[mid] (B)--(E); \draw[mid] (B)--(C);
+\draw[mid] (D)--(F); \draw[mid=0.6] (E)--(D);
+\draw[mid=0.52] (E)--(F); \draw[mid] (E)--(T); \draw[mid] (E)--(G); \draw[mid] (E)--(C);
+\draw[mid] (C)--(G); \draw[mid] (G)--(T); \draw[mid=0.65] (F)--(T);
+\foreach \p in {S,A,B,C,D,E,F,G,T} \node[nd] at (\p) {};
+\draw[aux] plot[smooth,tension=0.6] coordinates {(893,135) (860,140) (830,160) (780,170) (730,165) (700,155) (640,135) (590,122) (540,124) (480,133) (432,150) (413,178) (411,215) (420,265) (442,290) (485,307) (600,340) (700,335) (760,347) (790,377) (800,425)};
+\node at (392,14) {$3$}; \node at (684,42) {$5$}; \node at (174,125) {$4$};
+\node at (272,130) {$3$}; \node at (467,97) {$6$}; \node at (605,103) {$3$};
+\node at (215,175) {$6$}; \node at (475,220) {$5$}; \node at (750,201) {$4$};
+\node at (958,183) {$3$}; \node at (840,237) {$8$}; \node at (690,270) {$6$};
+\node at (331,283) {$3$}; \node at (167,330) {$4$}; \node at (432,335) {$9$};
+\node at (459,442) {$7$}; \node at (857,405) {$7$};
+\node[anchor=east] at (122,222) {source};
+\node[anchor=west] at (1046,317) {sink};
+\node at (790,458) {cut};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% tree (picture element)
+\draw[fill=black!22,line width=0.6pt] plot[smooth cycle,tension=0.7] coordinates {(452,40) (442,58) (436,82) (433,110) (437,140) (433,168) (442,192) (462,197) (480,196) (500,188) (506,160) (502,130) (506,100) (497,70) (488,50) (474,39)};
+\draw[line width=0.4pt] plot[smooth] coordinates {(456,62) (451,95) (455,125) (452,160)};
+\draw[line width=0.4pt] plot[smooth] coordinates {(486,64) (491,100) (487,135) (490,165)};
+\draw[fill=black!60,line width=0.6pt] (457,195) -- (478,195) -- (474,262) -- (478,328) -- (458,328) -- (462,262) -- cycle;
+% triangle
+\draw[aux] (60,43) -- (467,43);
+\draw (22,328) -- (467,328) -- (467,43) -- cycle;
+\draw (445,328) -- (445,306) -- (467,306);
+\node[pt] at (22,328) {};
+\node[pt] at (467,328) {};
+\node[pt] at (467,43) {};
+\node at (467,18) {$B$};
+\node at (18,352) {$A$};
+\node at (467,352) {$C$};
+\node at (372,72) {$34^\circ$};
+\node at (533,195) {$h$};
+\node at (262,352) {$11.5$ m};
+\node at (745,183) {Not to scale};
+\end{tikzpicture}
+\end{document}

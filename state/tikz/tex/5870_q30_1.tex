@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{scope}[shift={(182,485)}, x=0.117475cm, y=0.023495cm]
+  \tikzset{grid/.style={black!55, dash pattern=on 0.6pt off 1pt, line width=0.6pt}}
+  \draw[grid] (0,200) -- (59.8,200);
+  \draw[grid] (0,150) -- (45,150) (55,150) -- (59.8,150);
+  \draw[grid] (0,100) -- (35,100) (55,100) -- (59.8,100);
+  \draw[grid] (0,50) -- (15,50) (55,50) -- (59.8,50);
+  \draw (5,0) rectangle (15,20);
+  \draw (15,0) rectangle (25,50);
+  \draw (25,0) rectangle (35,60);
+  \draw (35,0) rectangle (45,120);
+  \draw (45,0) rectangle (55,160);
+  \draw (0,0) -- (59.8,0);
+  \draw (0,0) -- (0,217);
+  \foreach \f in {10,20,30,40,60,70,80,90,110,120,130,140,160,170,180,190} \draw (0,\f) -- (-0.65,\f);
+  \foreach \f in {0,50,100,150,200} {\draw (0,\f) -- (-1.3,\f); \node[anchor=east, font=\large, inner sep=1pt] at (-2.8,\f) {\f};}
+  \foreach \v in {10,20,30,40,50} {\draw (\v,0) -- (\v,-5.4); \node[anchor=north, font=\large, inner sep=1pt] at (\v,-10) {\v};}
+  \node[font=\bfseries] at (29.9,237) {Time waiting for vaccination};
+  \node[font=\large] at (29.9,-54) {Waiting time (minutes)};
+  \node[font=\large] at (29.9,-79.5) {(Class centres)};
+  \node[font=\large, rotate=90] at (-14.2,100) {Cumulative frequency};
+\end{scope}
+\end{tikzpicture}
+\end{document}

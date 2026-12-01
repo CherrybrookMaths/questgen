@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % concrete wall (annulus), stippled
+  \path[shade dots, stipple color=black!45, even odd rule] (130,210) circle (112) (130,210) circle (76);
+  \draw (130,210) circle (112);
+  \draw (130,210) circle (76);
+  % tunnel body: tangent lines and far end (translated outer circle)
+  \draw (112.5,99.3) -- (492.5,39.3);
+  \draw (147.5,320.7) -- (527.5,260.7);
+  \draw plot[domain=-99:81, samples=90, smooth] ({510+112*cos(\x)},{150+112*sin(\x)});
+  % 5 km
+  \draw[<->] (115,86) -- (490,22);
+  \node[rotate=9.5] at (292,32) {5 km};
+  % 6 m radius
+  \fill (130,210) circle (2.5);
+  \draw[->] (130,210) -- (154,138);
+  \node at (98,174) {6 m};
+  % 2 m wall thickness
+  \draw[<->] (206,210) -- (242,210);
+  \draw (225,204) .. controls (234,186) and (248,180) .. (268,174);
+  \node[anchor=west] at (270,162) {2 m};
+\end{tikzpicture}
+\end{document}

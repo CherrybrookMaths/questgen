@@ -1,0 +1,44 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\riverup{(5,75) (60,78) (120,88) (200,97) (300,108) (400,115) (480,122) (560,140) (640,158) (700,168) (760,182) (795,215) (865,285) (965,385) (1045,458) (1103,560)}
+\def\riverlo{(960,600) (955,550) (935,500) (905,450) (845,392) (785,345) (700,303) (640,295) (590,286) (540,268) (480,262) (400,252) (300,240) (200,222) (120,205) (40,195)}
+\fill[black!12] plot[smooth,tension=0.5] coordinates {\riverup}
+  -- (1060,585) -- (1010,598) -- (960,600)
+  -- plot[smooth,tension=0.5] coordinates {\riverlo}
+  -- (30,170) -- (20,150) -- (10,110) -- cycle;
+\draw plot[smooth,tension=0.5] coordinates {\riverup};
+\draw plot[smooth,tension=0.5] coordinates {\riverlo};
+\fill[black!12] (572,352) -- (185,595) -- (740,612) -- cycle;
+\draw (572,352) -- (185,595) -- (740,612) -- cycle;
+\fill[white] (172,553) -- (530,320) -- (572,352) -- (185,595) -- cycle;
+\path[shade dots] (172,553) -- (530,320) -- (572,352) -- (185,595) -- cycle;
+\draw (172,553) -- (530,320);
+\path[shade dots] (752,2) -- (1110,2) -- (1110,30) -- (770,30) -- cycle;
+\draw (752,2) -- (1110,2); \draw (770,30) -- (1110,30);
+\fill[white] (530,320) -- (722,2) -- (752,2) -- (770,30) -- (572,352) -- cycle;
+\path[shade hatch] (530,320) -- (722,2) -- (752,2) -- (770,30) -- (572,352) -- cycle;
+\path[shade hatch reverse] (530,320) -- (722,2) -- (752,2) -- (770,30) -- (572,352) -- cycle;
+\draw (530,320) -- (722,2); \draw (572,352) -- (770,30);
+\filldraw[fill=black!50,draw=black!70,line width=0.3pt] (765,30) -- (775,30) -- (750,612) -- (740,612) -- cycle;
+\draw (546.6,368) -- (562.9,393.1) -- (588.3,377.2);
+\node[font=\large] at (565,25) {Bridge};
+\draw[->] (622,20) .. controls (655,22) and (650,62) .. (681,84);
+\node[font=\large] at (1000,108) {Walkway};
+\draw[->] (928,112) .. controls (880,114) and (860,150) .. (790,150);
+\node[font=\large] at (450,183) {River};
+\node[font=\large,align=center] at (78,292) {NOT TO\\SCALE};
+\node[font=\large,anchor=east] at (240,432) {Cycle Path};
+\draw[->] (240,432) .. controls (265,432) and (272,457) .. (310,463);
+\node[font=\large,anchor=east] at (232,622) {Paddling Pool};
+\draw[->] (232,622) .. controls (270,620) and (272,580) .. (322,566);
+\node[inner sep=1pt] at (736,148) {$32^\circ$};
+\node[font=\large] at (624,349) {$102^\circ$};
+\node[font=\large] at (425,490) {20 m};
+\node[font=\large] at (630,485) {$\boldsymbol{x}$};
+\node[font=\large] at (510,578) {25 m};
+\node[font=\large] at (800,50) {$\boldsymbol{A}$};
+\node[font=\large] at (772,612) {$\boldsymbol{B}$};
+\end{tikzpicture}
+\end{document}

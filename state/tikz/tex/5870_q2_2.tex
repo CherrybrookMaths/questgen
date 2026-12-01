@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.781cm,y=0.777cm]
+\path (-4.57,5.70) (4.70,-2.22);
+\foreach \k in {-8,...,8} \draw[black!12,line width=0.3pt] (\k/2,-1.8) -- (\k/2,5);
+\foreach \k in {-9,...,25} \draw[black!12,line width=0.3pt] (-4,\k/5) -- (4,\k/5);
+\foreach \k in {-4,-2,...,4} \draw[black!30,line width=0.4pt] (\k,-1.8) -- (\k,5);
+\foreach \k in {-1,...,5} \draw[black!30,line width=0.4pt] (-4,\k) -- (4,\k);
+\draw[<->] (-4.49,0) -- (4.54,0) node[right,font=\scriptsize]{$x$};
+\draw[<->] (0,-2.11) -- (0,5.54) node[above,font=\scriptsize,inner sep=1pt]{$y$};
+\foreach \k in {-8,...,8} \draw (\k/2,-0.03) -- (\k/2,0.03);
+\foreach \k in {-9,...,25} \draw (-0.03,\k/5) -- (0.03,\k/5);
+\foreach \v in {-4,4} \node[below,font=\scriptsize,inner sep=2pt] at (\v,-0.05) {$\v$};
+\node[below,font=\scriptsize,inner sep=2pt] at (-2.08,-0.05) {$-2$};
+\node[below,font=\scriptsize,inner sep=2pt] at (2.05,-0.05) {$2$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (-0.02,-0.04) {$0$};
+\foreach \v in {-1,1,2,4,5} \node[left,font=\scriptsize,inner sep=2pt] at (-0.04,\v) {$\v$};
+\node[anchor=south east,font=\scriptsize,inner sep=2pt] at (-0.06,3.06) {$3$};
+\draw[<->,line width=0.9pt,smooth,samples=90,domain=-2.24:2.24] plot (\x,{3-\x*\x});
+\end{tikzpicture}
+\end{document}

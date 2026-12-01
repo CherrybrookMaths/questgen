@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+% grid
+\foreach \i in {1,...,8} \draw[black!40, line width=0.4pt] ({187+106*\i},668) -- ({187+106*\i},143);
+\foreach \j in {1,...,5} \draw[black!40, line width=0.4pt] (187,{668-105*\j}) -- (1035,{668-105*\j});
+% axes
+\draw[->] (187,668) -- (1102,668);
+\draw[->] (187,668) -- (187,68);
+\node at (187,45) {$h$};
+\node[anchor=west] at (1110,676) {$t$};
+\node at (163,690) {$0$};
+\foreach \l [count=\i] in {0.5,1,1.5,2,2.5,3,3.5,4} \node[anchor=north] at ({187+106*\i},678) {$\l$};
+\foreach \j in {1,...,5} \node[anchor=east] at (168,{668-105*\j}) {$\j$};
+% curve h=-t^2+2t+3
+\draw[line width=0.9pt] plot[domain=0:3, samples=90, smooth] ({187+212*\x},{668-105*(-\x*\x+2*\x+3)});
+\node[align=center] at (70,335) {height\\[-5pt]above\\[-5pt]the\\[-5pt]water\\[-5pt](metres)};
+\node[align=center] at (607,770) {time\\[-5pt](secs)};
+\end{tikzpicture}
+\end{document}

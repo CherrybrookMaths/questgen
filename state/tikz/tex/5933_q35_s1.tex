@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\fontsize{15}{18}\selectfont,inner sep=0pt}]
+\coordinate (P) at (60,85); \coordinate (Q) at (275,70); \coordinate (R) at (440,40);
+\coordinate (S) at (505,122); \coordinate (T) at (615,262); \coordinate (X) at (288,265);
+\coordinate (W) at (118,428); \coordinate (V) at (303,460); \coordinate (U) at (486,475);
+\draw (P) -- (Q) -- (R); \draw (P) -- (W) -- (X) -- (S) -- (T);
+\draw (X) -- (U); \draw (W) -- (V);
+\foreach \p in {P,Q,R,S,T,X,W,V,U} \fill (\p) circle (6);
+\node[lab] at (30,78) {$P$};
+\node[lab] at (298,92) {$Q$};
+\node[lab] at (440,80) {$R$};
+\node[lab] at (532,118) {$S$};
+\node[lab] at (645,298) {$T$};
+\node[lab] at (346,266) {$X$};
+\node[lab] at (102,468) {$W$};
+\node[lab] at (318,495) {$V$};
+\node[lab] at (492,512) {$U$};
+\node[lab] at (155,50) {8};
+\node[lab] at (45,300) {8};
+\node[lab] at (370,22) {12};
+\node[lab] at (235,370) {8};
+\node[lab] at (430,205) {11};
+\node[lab] at (600,185) {13};
+\node[lab] at (420,355) {10};
+\node[lab] at (210,492) {10};
+\end{tikzpicture}
+\end{document}

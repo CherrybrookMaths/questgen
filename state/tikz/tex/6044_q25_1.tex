@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% back edges
+\draw (248,70)--(248,373)--(483,328)--(483,22)--(248,70);
+\draw (248,373)--(333,445);
+\draw (483,328)--(570,405);
+% spheres, back to front
+\foreach \x/\y in {292/350,320/375,523/357,465/372,408/382,348/397}
+  {\shade[ball color=black!8] (\x,\y) circle (33*0.0127cm);
+   \draw[black!70] (\x,\y) circle (33*0.0127cm);}
+% top edges and front face
+\draw (248,70)--(333,143); \draw (483,22)--(570,95);
+\draw (333,143)--(570,95)--(570,405)--(333,445)--cycle;
+\node at (200,220) {50 cm};
+\node at (238,415) {30 cm};
+\node at (485,452) {40 cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \tikzset{v/.style={circle, draw, minimum size=1.524cm, inner sep=0pt, font=\Large}}
+  \node[v] (B) at (335,75) {$B$};
+  \node[v] (E) at (1010,75) {$E$};
+  \node[v] (A) at (217,472) {$A$};
+  \node[v] (F) at (1142,472) {$F$};
+  \node[v] (D) at (702,740) {$D$};
+  \draw[->] (A) -- (B);
+  \draw[->] (B) -- (E);
+  \draw[->] (E) -- (F);
+  \draw[->] (A) -- (D);
+  \draw[->] (D) -- (F);
+  \node[font=\small\bfseries, align=center, anchor=east] at (148,467) {River\\SOURCE};
+  \node[font=\small\bfseries, align=center, anchor=west] at (1208,467) {Main City\\SINK};
+\end{tikzpicture}
+\end{document}

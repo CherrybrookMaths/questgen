@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (162,412); \coordinate (E) at (352,412); \coordinate (D) at (352,224);
+  \coordinate (C) at (352,85); \coordinate (B) at (162,195); \coordinate (F) at (532,224); \coordinate (G) at (605,55);
+  \draw (B)--(A)--(E)--(D)--(C);
+  \draw (D)--(F)--(G);
+  \foreach \p in {A,B,C,D,E,F,G} {\node[pt,inner sep=1.6pt] at (\p) {};}
+  \begin{scope}[font=\Large]
+  \node[anchor=west] at (364,60) {$C$};
+  \node[anchor=west] at (364,150) {200};
+  \node[anchor=east] at (148,195) {$B$};
+  \node[anchor=east] at (148,305) {300};
+  \node[anchor=north east] at (152,418) {$A$};
+  \node[anchor=west] at (364,404) {$E$};
+  \node[anchor=north] at (257,422) {400};
+  \node[anchor=west] at (364,320) {200};
+  \node[anchor=north west] at (360,232) {$D$};
+  \node[anchor=north] at (470,232) {400};
+  \node[anchor=north west] at (546,226) {$F$};
+  \node[anchor=west] at (615,62) {$G$};
+  \node[anchor=west] at (590,145) {600};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

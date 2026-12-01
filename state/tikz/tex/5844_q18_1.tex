@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.17247cm,y=-0.0127cm]
+  % grid (blue on the paper, grey here)
+  \foreach \m in {1,...,95} \draw[black!15,line width=0.3pt] (\m,15)--(\m,422);
+  \foreach \i in {1,...,29} \draw[black!15,line width=0.3pt] (0,{15+\i*13.567})--(95,{15+\i*13.567});
+  \foreach \m in {5,10,...,95} \draw[black!40,line width=0.4pt] (\m,15)--(\m,422);
+  \foreach \y in {15,83,151,219,287,355} \draw[black!40,line width=0.4pt] (0,\y)--(95,\y);
+  \draw[black!40,line width=0.4pt] (0,15)--(0,422);
+  % axis
+  \draw[->] (0,422)--(95.4,422);
+  \foreach \m in {0,5,...,90} \draw (\m,415)--(\m,429);
+  \foreach \m in {0,10,...,90} \node[anchor=north,font=\footnotesize] at (\m,432) {$\m$};
+  % box plot
+  \begin{scope}[line width=0.9pt]
+    \draw (25,219) rectangle (80,355);
+    \draw (55,219)--(55,355);
+    \draw (15,287)--(25,287) (80,287)--(90,287);
+    \draw (15,272)--(15,302) (90,272)--(90,302);
+  \end{scope}
+  \node[anchor=base west,inner sep=0pt] at (3.3,313) {Car};
+  \node[anchor=base west,inner sep=0pt] at (3.3,347) {Commuters};
+\end{tikzpicture}
+\end{document}

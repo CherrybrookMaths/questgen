@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (62,186); \coordinate (N1) at (185,186); \coordinate (N2) at (415,186);
+\coordinate (N3) at (447,65); \coordinate (N4) at (540,186); \coordinate (E) at (650,186);
+\coordinate (N5) at (370,316); \coordinate (N6) at (443,316); \coordinate (N7) at (500,265);
+% critical path highlight (yellow highlighter on the scan, drawn as a light grey band)
+\draw[black!18, line width=6pt, line cap=round, line join=round] (S)--(N1)--(N2)--(N3)--(N4)--(E);
+\foreach \a/\b in {S/N1,N1/N3,N1/N2,N2/N3,N3/N4,N4/E,N1/N5,N5/N7,N5/N6,N6/N7,N7/N4}
+  \draw[->,shorten >=1.2pt] (\a)--(\b);
+\foreach \p in {S,N1,N2,N3,N4,E,N5,N6,N7} \fill (\p) circle (1pt);
+\begin{scope}[font=\scriptsize]
+\node[anchor=east] at (55,186) {Start};
+\node[anchor=west] at (658,186) {End};
+\node at (125,206) {$A(4)$};
+\node at (316,98) {$B(3)$};
+\node at (320,204) {$C(5)$};
+\node at (248,264) {$D(6)$};
+\node at (458,128) {$E(4)$};
+\node at (527,106) {$F(11)$};
+\node at (405,336) {$G(1)$};
+\node at (490,304) {$H(3)$};
+\node at (410,278) {$I(2)$};
+\node at (540,240) {$J(5)$};
+\node at (607,163) {$K(7)$};
+\end{scope}
+\newcommand\estbox[5]{%
+  \draw ({#1-#3/2},{#2-24}) rectangle ({#1+#3/2},{#2+24});
+  \draw ({#1-#3/2},#2)--({#1+#3/2},#2);
+  \node[font=\scriptsize,inner sep=0pt] at (#1,{#2-12}) {$#4$};
+  \node[font=\scriptsize,inner sep=0pt] at (#1,{#2+12}) {$#5$};}
+\estbox{72}{128}{22}{0}{0}
+\estbox{200}{126}{22}{4}{4}
+\estbox{482}{36}{32}{13}{13}
+\estbox{412}{236}{22}{9}{9}
+\estbox{570}{130}{32}{24}{24}
+\estbox{683}{128}{32}{31}{31}
+\estbox{360}{364}{32}{10}{15}
+\estbox{443}{362}{32}{11}{16}
+\estbox{532}{312}{32}{14}{19}
+\end{tikzpicture}
+\end{document}

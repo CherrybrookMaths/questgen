@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.55245cm,y=0.1905cm,font=\tiny]
+\draw[black!6,line width=0.3pt,xstep=0.5,ystep=1] (-4,-16.7) grid (4.16,5);
+\draw[black!18,line width=0.4pt,xstep=2,ystep=5] (-4,-16.7) grid (4.16,5);
+\draw (-4,0)--(4.16,0);
+\draw (0,-16.7)--(0,5);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-4:4.1] (\x,{2-\x*\x});
+\foreach \x in {-4,2,4} \node[below,inner sep=2pt] at (\x,-0.15) {$\x$};
+\node[above,inner sep=2pt] at (-2,0.15) {$-2$};
+\node[anchor=north east,inner sep=2pt] at (-0.03,-0.15) {$0$};
+\foreach \y in {5,-5,-10,-15} \node[left,inner sep=2pt] at (-0.05,\y) {$\y$};
+\end{tikzpicture}
+\end{document}

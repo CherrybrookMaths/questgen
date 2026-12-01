@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+% Same look as the tree template (rule 21): horizontal, equal runs, symmetric fans, labels in columns,
+% probabilities centred over branch midpoints (above for up/across, below for down), 0.6pt branches.
+\newlength\TL \setlength\TL{4.3cm}
+\newlength\PD \setlength\PD{3.5pt}
+\newlength\Wone \newlength\Wp
+\newlength\XAi \newlength\XA \newlength\SA \newlength\XBi \newlength\XB
+\newcommand\br[6]{%
+  \draw[line width=0.6pt] (#1,#2) -- (#3,#4);
+  \pgfmathsetmacro\lift{abs((#4)-(#2))/((#3)-(#1))*0.5*\Wp+2.5pt}%
+  \ifnum#6>0 \node[pr,anchor=south] at ($(#1,#2)!0.5!(#3,#4)+(0,\lift pt)$) {#5};%
+  \else \node[pr,anchor=north] at ($(#1,#2)!0.5!(#3,#4)-(0,\lift pt)$) {#5};\fi}
+\begin{document}
+\settowidth\Wone{\fontsize{11}{13}\selectfont Vanilla}%
+\settowidth\Wp{\fontsize{10}{12}\selectfont 0.8}%
+\setlength\XAi{\TL}\setlength\XA{\dimexpr\TL+\PD\relax}%
+\setlength\SA{\dimexpr\XA+\Wone+\PD\relax}%
+\setlength\XBi{\dimexpr\SA+\TL\relax}\setlength\XB{\dimexpr\XBi+\PD\relax}%
+\begin{tikzpicture}[outc/.style={anchor=mid west, inner sep=0pt, font=\fontsize{11}{13}\selectfont},
+                    pr/.style={inner sep=0pt, font=\fontsize{10}{12}\selectfont}]
+  % level 1
+  \br{0pt}{0pt}{\XAi}{4.75cm}{0.1}{1}
+  \br{0pt}{0pt}{\XAi}{0cm}{0.1}{1}
+  \br{0pt}{0pt}{\XAi}{-4.75cm}{0.8}{-1}
+  \node[outc] at (\XA,4.75cm) {Vanilla};
+  \node[outc] at (\XA,0cm) {Choc};
+  \node[outc] at (\XA,-4.75cm) {Other};
+  % level 2
+  \foreach \y/\a/\b in {4.75cm/6.3cm/3.2cm, 0cm/1.55cm/-1.55cm, -4.75cm/-3.2cm/-6.3cm}{
+    \br{\SA}{\y}{\XBi}{\a}{0.1}{1}
+    \br{\SA}{\y}{\XBi}{\y}{0.1}{1}
+    \br{\SA}{\y}{\XBi}{\b}{0.8}{-1}
+    \node[outc] at (\XB,\a) {Vanilla};
+    \node[outc] at (\XB,\y) {Choc};
+    \node[outc] at (\XB,\b) {Other};
+  }
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (B) at (35,357); \coordinate (R) at (250,190); \coordinate (H) at (466,435);
+\draw (B)--(R)--(H)--cycle;
+\draw[->] (B)--(35,150); \node[anchor=south,inner sep=1pt] at (35,143) {N};
+\draw[->] (R)--(250,70); \node[anchor=south,inner sep=1pt] at (250,63) {N};
+\draw[->] (H)--(466,240); \node[anchor=south,inner sep=1pt] at (466,233) {N};
+% given bearings
+\draw[->] ($(B)+(0,-95)$) arc[start angle=-90,end angle=-37.84,radius=95];
+\draw[->] ($(R)+(0,-80)$) arc[start angle=-90,end angle=48.6,radius=80];
+\node at (62,302) {$50^\circ$};
+\node at (294,182) {$150^\circ$};
+% solution angles
+\draw ($(R)+(0,-80)$) arc[start angle=-90,end angle=-217.84,radius=80];
+\node at (207,170) {$130^\circ$};
+\draw ($(H)+(0,-50)$) arc[start angle=-90,end angle=-131.4,radius=50];
+\node at (438,360) {$30^\circ$};
+\draw[->] ($(H)+(0,-70)$) arc[start angle=-90,end angle=228.6,radius=70];
+\node[rotate=37.84] at (176,270) {3.8 km};
+\node[rotate=-48.6] at (328,311) {4.2 km};
+\node at (35,390) {$\boldsymbol{B}$};
+\node at (250,224) {$\boldsymbol{R}$};
+\node at (466,464) {$\boldsymbol{H}$};
+\node at (755,432) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

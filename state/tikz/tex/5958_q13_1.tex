@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \foreach \v/\xe in {50/248,100/400,150/476,200/552}
+    \draw[dash pattern=on 0.6pt off 1.2pt, line width=0.5pt] (132,{340-1.52*\v})--(\xe,{340-1.52*\v});
+  \foreach \l/\h [count=\i] in {172/20,248/50,324/60,400/120,476/160,552/200}
+    \draw (\l,340) rectangle (\l+76,{340-1.52*\h});
+  \draw (132,340)--(132,15);
+  \draw (132,340)--(665,340);
+  \foreach \v in {10,20,30,40,60,70,80,90,110,120,130,140,160,170,180,190,210}
+    \draw (132,{340-1.52*\v})--(126,{340-1.52*\v});
+  \foreach \v in {0,50,100,150,200}{
+    \draw (132,{340-1.52*\v})--(122,{340-1.52*\v});
+    \node[anchor=east] at (118,{340-1.52*\v}) {\v};}
+  \foreach \i in {1,...,6}{
+    \draw ({134+76*\i},340)--({134+76*\i},346);
+    \node[anchor=north] at ({134+76*\i},350) {\i};}
+  \node[rotate=90, font=\small] at (27,185) {Cumulative frequency};
+  \node[font=\small] at (385,414) {Outcomes from rolling a die};
+\end{tikzpicture}
+\end{document}

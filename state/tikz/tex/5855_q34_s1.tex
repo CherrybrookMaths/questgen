@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\coordinate (A) at (40:3.2);
+\coordinate (B) at (-43:4.4);
+\draw[->] (O)--(0,3.1) node[above=1pt]{$N$};
+\draw (O)--(A) (O)--(B);
+\draw (A)--(B);
+\draw (0,0.9) arc[start angle=90,end angle=40,radius=0.9];
+\node at (66:1.28) {$50^\circ$};
+\draw (0,0.55) arc[start angle=90,end angle=-43,radius=0.55];
+\node at (-12:1.08) {$133^\circ$};
+\draw (40:1.75) arc[start angle=40,end angle=-43,radius=1.75];
+\node at (-3:2.15) {$83^\circ$};
+\node at ($(O)!0.6!(A)+(-0.33,0.38)$) {$40$ m};
+\node at ($(O)!0.5!(B)+(-0.33,-0.36)$) {$55$ m};
+\node[below left=1pt] at (O) {$O$};
+\node[above right=1pt] at (A) {$A$};
+\node[below right=1pt] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

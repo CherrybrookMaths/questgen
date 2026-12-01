@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (0,0) rectangle (1350,900);
+  \draw[->] (135,833)--(972,833);
+  \draw[->] (135,833)--(135,112);
+  \foreach \v in {1,...,6} \draw (129,{833-77.5*\v})--(141,{833-77.5*\v});
+  \foreach \k in {1,2,3,4} \draw ({135+196.5*\k},827)--({135+196.5*\k},839);
+  \draw[aux] (135,452.7)--(921,452.7)--(921,833);
+  \draw[line width=0.9pt] plot[smooth,domain=0:20,samples=41] ({135+19.65*\x},{833-465*0.9^\x});
+  \draw[line width=0.9pt] plot[smooth,domain=20:40,samples=41] ({135+19.65*\x},{833-56.53*1.1^(\x-20)});
+  \node[pt] at (135,368) {};
+  \node[pt] at (921,452.7) {};
+  \node[anchor=east,font=\small] at (122,368) {\$60\,000};
+  \node[anchor=east,font=\small] at (122,600) {30k};
+  \node[anchor=north,font=\small] at (528,845) {20};
+  \node[anchor=north,font=\small] at (921,845) {40};
+  \node[font=\Large] at (98,100) {$A$};
+  \node[anchor=west,font=\large] at (945,482) {$(40,\ 49074)$};
+\end{tikzpicture}
+\end{document}

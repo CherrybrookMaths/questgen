@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (B) at (55,370); \coordinate (C) at (683,370); \coordinate (A) at (408,55);
+\draw (B)--(A)--(C)--cycle;
+\draw[aux,->] (B)--(55,80);
+\draw[aux,->] (C)--(683,155);
+% bearing at B: north (-90) clockwise to BA (bearing 48.2 in the drawing)
+\draw[aux,->] (55,182) arc[start angle=-90,end angle={-90+48.2},radius=188];
+% 320 at C: north clockwise to CA (bearing 318.9 in the drawing)
+\draw[aux,->] (683,262) arc[start angle=-90,end angle={-90+318.9},radius=108];
+\node at (430,28) {$A$};
+\node at (28,410) {$B$};
+\node at (702,402) {$C$};
+\node at (112,236) {$036^\circ$};
+\node at (742,337) {$320^\circ$};
+\node at (308,398) {$125$ km};
+\end{tikzpicture}
+\end{document}

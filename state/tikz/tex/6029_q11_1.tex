@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[line width=0.3pt]
+\foreach \j in {1,...,16} \draw[black!22] (63,{456-21.75*\j}) -- (518,{456-21.75*\j});
+\foreach \i in {1,...,13} \draw[black!45] ({63+35*\i},107) -- ({63+35*\i},456);
+\end{scope}
+\draw[->] (63,456) -- (563,456);
+\draw[->] (63,456) -- (63,66);
+\foreach \j in {1,...,16} \draw (57,{456-21.75*\j}) -- (63,{456-21.75*\j});
+\foreach \j in {2,4,6,8} {\draw (53,{456-43.5*\j}) -- (63,{456-43.5*\j});
+  \node[font=\fontsize{13}{13}\selectfont,anchor=east,inner sep=1pt] at (49,{456-43.5*\j}) {\j};}
+\foreach \i in {1,2} {\draw ({63+175*\i},456) -- ({63+175*\i},464);
+  \node[font=\fontsize{13}{13}\selectfont] at ({63+175*\i},492) {\i};}
+\node[font=\fontsize{13}{13}\selectfont] at (45,482) {0};
+\node[font=\fontsize{13}{13}\selectfont] at (580,460) {$x$};
+\node[font=\fontsize{13}{13}\selectfont] at (50,44) {$y$};
+\draw[line width=0.9pt,->] plot[smooth,domain=0:2.17,samples=40] ({63+175*\x},{456-87*2^\x});
+\end{tikzpicture}
+\end{document}

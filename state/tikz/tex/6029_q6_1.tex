@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (35,343) -- (35,90);
+  \draw[->] (35,343) -- (338,343);
+  \node at (37,66) {$R$};
+  \draw[line width=0.9pt,->,domain=0:243,smooth,samples=60] plot ({35+\x},{343-43*exp(0.00729*\x)});
+\end{tikzpicture}
+\end{document}

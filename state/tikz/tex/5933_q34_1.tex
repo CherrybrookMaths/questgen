@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.7645cm,y=0.7201cm]
+\foreach \i in {1,...,9} \draw[black!45] (\i,0) -- (\i,7);
+\foreach \j in {1,...,7} \draw[black!45] (0,\j) -- (9,\j);
+\draw[->] (0,0) -- (9.5,0);
+\draw[->] (0,0) -- (0,7.58);
+\foreach \i in {0,...,9} \node[font=\fontsize{10}{12}\selectfont,anchor=north,inner sep=1pt] at (\i,-0.1) {\i};
+\foreach \i in {0,...,7} \node[font=\fontsize{10}{12}\selectfont,anchor=east,inner sep=1pt] at (-0.12,\i) {\i};
+\node[font=\fontsize{10}{12}\selectfont,anchor=west] at (9.55,0) {$t$ (min)};
+\node[font=\fontsize{10}{12}\selectfont,anchor=east] at (0.05,7.75) {$s$ (m/min)};
+\draw[line width=0.9pt] plot[smooth,domain=1.93:7.07,samples=90] (\x,{\x*\x-9*\x+21});
+\end{tikzpicture}
+\end{document}

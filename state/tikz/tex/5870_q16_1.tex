@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9906cm,y=0.9906cm]
+\foreach \u in {-5,-4.5,...,5} \draw[black!18] (\u,-3)--(\u,10);
+\foreach \v in {-3,...,10} \draw[black!18] (-5,\v)--(5,\v);
+\foreach \u in {-4,-2,2,4} \draw[black!35] (\u,-3)--(\u,10);
+\foreach \v in {-2,2,4,6,8,10} \draw[black!35] (-5,\v)--(5,\v);
+\draw[<->] (-5.65,0)--(5.6,0);
+\draw[<->] (0,-3.85)--(0,10.85);
+\foreach \u in {-5,-4.5,...,-0.5,0.5,1,...,5} \draw (\u,-0.07)--(\u,0.07);
+\foreach \v in {-3,...,-1,1,2,...,10} \draw (-0.07,\v)--(0.07,\v);
+\foreach \u in {-4,-2,2,4} \node[anchor=north,font=\normalsize] at (\u,-0.13) {$\u$};
+\node[anchor=north,font=\normalsize] at (-0.2,-0.13) {$0$};
+\foreach \v in {-2,2,4,6,8,10} \node[anchor=east,font=\normalsize] at (-0.1,\v) {$\v$};
+\node[anchor=west] at (5.65,0) {$x$};
+\node[anchor=south] at (0,10.9) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \tikzset{v/.style={circle, draw, minimum size=0.56cm, inner sep=0pt, font=\small}}
+  \node[v] (B) at (175,45) {$B$};
+  \node[v] (E) at (515,30) {$E$};
+  \node[v] (A) at (118,228) {$A$};
+  \node[v] (C) at (383,178) {$C$};
+  \node[v] (F) at (585,215) {$F$};
+  \node[v] (D) at (355,348) {$D$};
+  \draw[->] (A) -- (B);
+  \draw[->] (B) -- (E);
+  \draw[->] (E) -- (F);
+  \draw[->] (A) -- (D);
+  \draw[->] (D) -- (F);
+  \draw[->] (A) -- (C);
+  \draw[->] (C) -- (E);
+  \draw[->] (C) -- (F);
+  \tikzset{capl/.style={font=\small, inner sep=1pt}}
+  \node[capl] at (96,105) {1000};
+  \node[capl] at (345,15) {1100};
+  \node[capl] at (592,105) {1600};
+  \node[capl] at (280,160) {600};
+  \node[capl] at (418,82) {400};
+  \node[capl] at (492,228) {100};
+  \node[capl] at (215,318) {800};
+  \node[capl] at (522,302) {600};
+  \node[font=\tiny\bfseries, align=center, anchor=east] at (88,228) {River\\SOURCE};
+  \node[font=\tiny\bfseries, align=center, anchor=west] at (615,215) {Main City\\SINK};
+  % minimum cut
+  \draw[dash pattern=on 5pt off 3pt] (138,110) -- (428,110) to[out=0,in=90] (458,140) -- (458,385);
+  \node[font=\small] at (458,402) {2100};
+\end{tikzpicture}
+\end{document}

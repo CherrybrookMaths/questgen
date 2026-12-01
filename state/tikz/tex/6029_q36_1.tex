@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[aux] (15,277)--(1305,277);
+  \fill[black!60] (657,122) rectangle (664,277);
+  \path[draw,shade dense dots] (172,277)--(228,277)--(228,222)--(242,214)--(233,166)--(172,198)--cycle;
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=2.40:12.00] ({100*\x},{68+6.97*(\x-6.55)^2});
+  % dimensions
+  \draw[<-] (664,152)--(800,152); \draw[->] (858,152)--(985,152); \node at (829,152) {$d$};
+  \draw[<-] (991,151)--(991,196); \draw[->] (991,244)--(991,276); \node at (991,220) {$h$};
+  \draw[<-] (617,122)--(617,180); \draw[->] (617,216)--(617,276); \node at (605,198) {80 cm};
+  \draw[<-] (240,327)--(345,327); \draw[->] (515,327)--(656,327); \node at (430,327) {9.5 m};
+  \draw[<-] (665,327)--(918,327); \draw[->] (1040,327)--(1300,327); \node at (979,327) {12 m};
+  % labels
+  \node[align=center] at (295,38) {NOT TO\\[2pt]SCALE};
+  \node[align=left,anchor=west] at (6,160) {Surface of\\the tennis\\court};
+  \node[anchor=west] at (305,220) {Machine};
+  \node[anchor=west] at (733,225) {Net};
+  \node[align=left,anchor=west] at (1068,92) {Path of the\\tennis ball};
+  % leaders
+  \draw[aux,->] (100,218) to[out=-110,in=95] (103,270);
+  \draw[aux,->] (300,220) to[out=180,in=10] (236,228);
+  \draw[aux,->] (728,218) to[out=170,in=-10] (670,200);
+  \draw[aux,->] (1122,135) to[out=-80,in=60] (1098,190);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\f#1{461-446*exp(-((#1-437.5)/97.6)^2/2)}
+\fill[shade] (437.5,461) -- plot[smooth,samples=30,domain=437.5:535.1] (\x,{\f{\x}}) -- (535.1,461) -- cycle;
+\draw (37,461) -- (845,461);
+\foreach \k/\t in {0/3,1/4.5,2/6,3/7.5,4/9,5/10.5,6/12,7/13.5,8/15}{
+  \draw ({47+97.6*\k},452) -- ({47+97.6*\k},470);
+  \node[anchor=north] at ({47+97.6*\k},476) {\t};}
+\draw (437.5,461) -- (437.5,15);
+\draw (535.1,461) -- (535.1,{\f{535.1}});
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=40:835] (\x,{\f{\x}});
+\end{tikzpicture}
+\end{document}

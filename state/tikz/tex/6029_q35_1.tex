@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,20} \draw[black!25,line width=0.4pt] ({122+32.55*\i},98)--({122+32.55*\i},700);
+  \foreach \j in {1,...,35} \draw[black!25,line width=0.4pt] (122,{700-17.2*\j})--(773,{700-17.2*\j});
+  \draw[->] (122,700)--(832,700);
+  \draw[->] (122,700)--(122,40);
+  \foreach \j in {1,...,35}{\ifnum\numexpr\j-(\j/5)*5\relax=0 \draw (111,{700-17.2*\j})--(122,{700-17.2*\j});\else\draw (116,{700-17.2*\j})--(122,{700-17.2*\j});\fi}
+  \foreach \i in {1,...,20}{\ifnum\numexpr\i-(\i/5)*5\relax=0 \draw ({122+32.55*\i},700)--({122+32.55*\i},711);\else\draw ({122+32.55*\i},700)--({122+32.55*\i},706);\fi}
+  \foreach \v in {1000,2000,...,7000} \node[anchor=east,font=\large,inner sep=1pt] at (108,{700-0.086*\v}) {\v};
+  \foreach \n in {50,100,150,200} \node[font=\large] at ({122+3.255*\n},742) {\n};
+  \node[font=\large] at (96,720) {0};
+  \node[font=\large] at (122,20) {\$};
+  \node[font=\large] at (851,697) {$n$};
+  \draw[line width=0.9pt,dash pattern=on 3pt off 2pt,->] (122,700)--(745,41.6);
+  \draw[line width=0.9pt,->] (122,596.8)--(830,129.2);
+  \node at (770,18) {Income};
+  \node at (862,103) {Cost};
+\end{tikzpicture}
+\end{document}

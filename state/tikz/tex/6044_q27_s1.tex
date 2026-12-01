@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (65,190); \coordinate (N1) at (240,190); \coordinate (N2) at (442,190);
+\coordinate (N3) at (597,28); \coordinate (N4) at (897,190); \coordinate (N5) at (1152,190);
+\coordinate (F) at (1395,190);
+\draw[mid] (S)--(N1); \draw[mid] (N1)--(N2); \draw[mid] (N2)--(N3); \draw[mid] (N3)--(N4);
+\draw[mid] (N2)--(N4); \draw[mid] (N4)--(N5); \draw[mid] (N5)--(F);
+\foreach \p in {S,N1,N2,N3,N4,N5,F} \fill (\p) circle (2pt);
+\node[font=\LARGE] at (150,125) {$A$, 3};
+\node[font=\LARGE] at (355,125) {$B$, 6};
+\node[font=\LARGE] at (495,50) {$C$, 7};
+\node[font=\LARGE] at (765,58) {$E$, 6};
+\node[font=\LARGE] at (660,255) {$D$, 11};
+\node[font=\LARGE] at (1010,120) {$F$, 3};
+\node[font=\LARGE] at (1260,120) {$G$, 8};
+\node[font=\LARGE] at (75,285) {Start};
+\node[font=\LARGE] at (1470,240) {Finish};
+\end{tikzpicture}
+\end{document}

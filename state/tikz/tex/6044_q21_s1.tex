@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,27} \draw[black!45,line width=0.3pt] ({258+\i*31.48},25)--({258+\i*31.48},877);
+\foreach \j in {0,...,26} \draw[black!45,line width=0.3pt] (258,{25+\j*31.56})--(1108,{25+\j*31.56});
+\draw (258,10)--(258,877)--(1125,877);
+% ticks and labels
+\foreach \h in {155,160,...,190} {
+  \draw ({258+(\h-155)*18.89},877)--({258+(\h-155)*18.89},889);
+  \node[anchor=north,font=\large] at ({258+(\h-155)*18.89},899) {\h};}
+\foreach \m in {50,60,...,100} {
+  \draw (246,{877-(\m-50)*15.78})--(258,{877-(\m-50)*15.78});
+  \node[anchor=east,font=\large] at (236,{877-(\m-50)*15.78}) {\m};}
+\node[rotate=90,font=\LARGE] at (60,470) {Mass ($m$)};
+\node[font=\LARGE] at (630,982) {Height ($h$)};
+% line of best fit through (163,70) and (184,97)
+\draw[line width=0.9pt] ({258+(155-155)*18.89},{877-(70-8*9/7-50)*15.78}) -- ({258+(189.44-155)*18.89},{877-(104-50)*15.78});
+% data points
+\foreach \h/\m in {157/65,158.5/60.3,160/64,163/70,164.5/72,168/82,172.5/85,180/93,184/97,190/101} 
+  \fill ({258+(\h-155)*18.89},{877-(\m-50)*15.78}) circle (1.7pt);
+\end{tikzpicture}
+\end{document}
