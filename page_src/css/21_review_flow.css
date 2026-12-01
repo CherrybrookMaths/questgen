@@ -52,7 +52,6 @@
 /* ---- the Inbox ---- */
 .inbox{padding-block:24px 64px;max-width:880px;margin-inline:auto}
 .ihd h2{font-family:var(--display);font-weight:500;letter-spacing:-.022em;font-variation-settings:"opsz" 72;font-size:24px;line-height:1.2;margin:0 0 4px}
-.ihd .sub{color:var(--muted);margin:0 0 6px;font-size:13.5px}
 .icard{background:var(--panel);border:1px solid var(--line);border-radius:var(--t2-rl);margin-top:14px;min-width:0}
 .ihead{display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none;border-radius:var(--t2-rl)}
 .ihead:hover{background:var(--t2-hover)}
@@ -161,12 +160,15 @@ a.plink:hover{text-decoration:underline}
 /* owner 18 Nov: returned work stands out at the top of Review; flags still waiting for Claude are quieter, lower down */
 .icard.rv-back{border:2px solid var(--accent,#1f6f5c);background:color-mix(in srgb,var(--accent,#1f6f5c) 7%,var(--panel))}
 .icard.rv-back .ict{color:var(--accent,#1f6f5c)}
-.icard.rv-back .rv-bklist{list-style:none;margin:0 16px 4px;padding:0;display:grid;gap:6px}
-.icard.rv-back .rv-bklist li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:13.5px;border-top:1px solid var(--line);padding-top:6px}
-.icard.rv-back .rv-bkwhat{flex-basis:100%;color:var(--ink)}
 .icard.rv-wait{background:none;border-style:dashed}
 .icard.rv-wait .ict{color:var(--muted)}
 .handoff [data-flr]{margin:0 8px;min-height:30px;padding:3px 12px}
+/* owner 1 Dec ("Are these flags not similar?"): the waiting card carries Fix my flags now itself (the hand-off row is gone from the Inbox) */
+.icard.rv-wait .rv-hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:0 16px 12px;font-size:13.5px}
+.icard.rv-wait [data-flr]{min-height:30px;padding:3px 12px}
+/* owner 1 Dec ("Do we need to see all cleared papers? Can it be shrunk?"): cleared batches fold into one line after the open ones */
+details.rv-bgclr[open]>summary.rv-bgh::before{transform:rotate(90deg)}
+details.rv-bgclr .rv-bgdone .rv-bgh{padding-left:30px}
 /* owner 24 Nov: papers the checker has not looked at yet are highlighted (checkerSeen, 08_review.js) */
 .rv-new{flex:0 1 auto;min-width:0;font-size:11.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:9px;color:var(--acc,#285ae6);background:color-mix(in srgb,var(--acc,#285ae6) 12%,transparent);white-space:normal;overflow-wrap:anywhere}
 .iprow.rv-unseen,tr.rv-unseen>td{background:color-mix(in srgb,var(--acc,#285ae6) 6%,transparent)}

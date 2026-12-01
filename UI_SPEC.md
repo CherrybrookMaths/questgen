@@ -944,7 +944,7 @@ These answers supersede, as to order, names and where things sit: "Four steps, i
 ## Review: Papers to review grouped by batch (17 Nov)
 - His Next up note, asked for on 17 Nov ("Can u do the review one in the background?"): "Review: group 'Papers to review' by batch, oldest first ('Batch 4 · 7 of 9 cleared'); papers waiting on a Your call marked as such. Ordered, not locked."
 - **Inbox, Papers to review card.** The rows are grouped by import batch, oldest first: **Before batches** (papers imported before numbered batches, or in no batch) at the top, then Batch 1, 2, … Each group has a header line "Batch 4 · 7 of 9 cleared": cleared = no Review work left in the paper (the per-paper track, `paperWork` n 0; the same test as "Cleared review" on Processes › Papers). Within a group the order is unchanged (newest year first, then name). Once there is more than one course lane, the header names the lane ("Year 12 Standard · Batch 2").
-- **Ordered, not locked.** Batches only order and group the list: every group opens and every row opens its paper. Groups open in order until 8 rows are out (a group always opens whole); later groups show only their header (▸, a click opens them) and are counted in "N more · Show all papers →". A batch with nothing left is its header line only, with a tick ("✓ Batch 1 · 8 of 8 cleared"). This replaces "Up to 8 rows" in the Inbox ruling above.
+- **Ordered, not locked.** Batches only order and group the list: every group opens and every row opens its paper. Groups open in order until 8 rows are out (a group always opens whole); later groups show only their header (▸, a click opens them) and are counted in "N more · Show all papers →". A batch with nothing left is its header line only, with a tick ("✓ Batch 1 · 8 of 8 cleared"). This replaces "Up to 8 rows" in the Inbox ruling above. *(1 Dec: batches with work come first and the cleared ones fold into one "N batches cleared" line; see "Less prose on the page".)*
 - **Your calls.** A paper with an open call (Your calls step count > 0: a question call or a call on the paper) shows a small "waiting on your call" marker beside its name (under the name on a phone). **Removed 25 Nov** (owner: "I'm not approving anything now, its just the checker"): no orange marker; the paper's "Still to do: …" tag lists "N decisions" instead.
 - **Where the batches come from.** data/inventory.json (tools/inventory.py lanes: finished batches pinned to doc ids, and the lane batches whose papers are imported). Until it has loaded (or if it cannot load) the card shows the plain list as before. The checker (Editor) fetches it too, for this card only; Processes stays hidden for the checker, and a viewer never fetches it.
 - **No gap in the numbers (1 Dec).** Owner 30 Nov: "why do the batch numbers not line up straight?" (Standard went Batch 12 -> Batch 21:
@@ -1745,3 +1745,43 @@ clarifying, "I want the back page to be empty". Supersedes the 19 Nov rule (exam
 **Stem-and-leaf plots, never tables (30 Nov).** Owner: "fix stem and leaf plots, stop producing them as tables" (with the checker's pictures: a gridded Stem | Leaf table is bad; a printed back-to-back plot is better). 02_text.js slpHTML: a table is drawn as a plot when its caption says stem-and-leaf or its heading row reads Stem | Leaf (or group | Stem | group, back-to-back); the heading becomes labels over the plot with a rule under them, leaves lose LaTeX spacing and print spaced, a maths leaf (x, a boxed letter) is typeset. 12 Nov rule kept: no grid, one rule between stem and leaves (both sides of the stems for back-to-back).
 
 **Why this is here stays in view (30 Nov).** Owner: "make it so that this stays at the top even when you scroll down" (the Why this is here / What to check box). On wide screens the box sticks under the page header while the question scrolls beneath it; a long box scrolls inside itself (05_review.css). Phones are unchanged. Owner 30 Nov (checker, 2024 Abbotsleigh AT4 Q23): "the top gets covered when you scroll down": it sticks below the header's measured height (--hdr), not a fixed 120 px.
+
+## Less prose on the page (1 Dec)
+Owner 1 Dec, verbatim (with screenshots of Review): "There's a lot of random prose around the artifact like * Every question from past HSC
+papers and school trials, filed under the 2024 Mathematics Standard 2 syllabus. Pick a topic, or search above * assumed knowledge, may be
+examined and others. we should really cut down. Also this fixed and back to you does not need a list, no one reads that anyways. Do we need
+to see all cleared papers? Can it be shrunk? Are these flags not similar? Also the review page is kind of giving so much a lot of which is
+not necessary." Presentation only: behaviour, counts, links and data are unchanged. The Guide's body is documentation and was left alone.
+- **Review Inbox.** No subtitle under "Review". **Fixed and back for you** is the count, the title and one short line ("Check each fix:
+  approve it, or flag it again."); the 6-row list and "N more · Check them all" are gone, the card opens `#review/list/back` (replaces the
+  list in the 18 Nov card). **Papers to review**: batches with work come first (oldest first, as before); fully cleared batches fold into
+  one line at the end, "N batches cleared" (▸, opens to their "✓ Batch 4 · 7 of 7 cleared" lines; replaces "a batch with nothing left is its
+  header line only" in the 17 Nov grouping, where each cleared batch was its own line in batch order). **Flags waiting for Claude**: the
+  card and the "N flags waiting for Claude · Sent to Claude …" row are one card: count of questions, "N flags", then "Sent to Claude <time>"
+  / "Claude is fixing them (started …)", or **Fix my flags now** (when Claude picks it up is the hover title of the button and of "Sent to
+  Claude"); the last run's plain line (25 Nov) stays. The cards' one-line "what this is" (13 Nov ruling) is kept but shortened:
+  Papers "Open one and walk it top to bottom.", Reports "Reported from exam papers: resolve or dismiss.", Difficulty "Agree or change HSC
+  reference ratings."
+- **One question.** "Back for you" (was "Back for you: your original flag and what Claude changed") is the one place the original flag
+  and Claude's change show: the diagram block's "Your original request / What Claude changed" box and the decision area's "Your original
+  flag / What Claude changed" callout no longer repeat it; its "Compare with the source page …" sentence is gone. The waiting box loses "Claude
+  fixes it on the next request …". Diagrams: heading "Diagrams" (was "Diagrams to check · original vs redraw"), captions "Redrawn" and
+  "Before" (were "Redrawn (now)", "Before (the version you reviewed)"); with no kept earlier version the Before column is dropped (Original |
+  Now) instead of saying "Not kept for this diagram …"; the overlap line reads "Overlap 92% · 88%" with the explanation as its hover title; "No
+  original: Claude drew this for the worked solution." (shortened, still says so: 20/23 Nov); the change-request box asks "What should
+  change?". "Syllabus tags" (was "… (not part of your check)"). The approve button's "Approving also approves any model-written solution …"
+  is its hover title; "Decisions save for everyone with access." is gone (the "Saving is off …" warning stays). The paper name is not
+  repeated beside the section and marks (the heading's source line has it). Lists (Recently approved, Other lists) have no helper line under
+  the bar. Diagrams step: "Which diagram? Press its number; none = all."; the hand-off row is the same compact line.
+- **Bank.** The hero sentence and Year 11's "assumed knowledge, may be examined" are gone; the Removed content and Mathematics Standard cards
+  keep their explanation as the hover title; an empty subheading says "No questions yet."
+- **Elsewhere.** Papers list: the second subtitle ("Open a paper to walk its review …") is gone. Processes › Work: "What Claude is working on
+  now, and what you've asked for next." is gone ("Queue updated …" stays). Exams and Worksheets setup: the lead paragraph under the heading
+  is gone. Reports: the lead paragraph is gone. A removed page scan's text is "Page image removed after review".
+- **Kept because a ruling asked for it** (owner to say if these go too): the paper's step line under the track (13 Nov: "each step with a
+  one-line 'what to do here' under the track"); "Tap a batch to see its papers. – means the stage wasn't needed." (14 Nov); the Bank dot-point
+  summary's "(a question can use several)" (13 Nov); the Processes queue text "Runs top to bottom until the queue is empty …" (14 Nov) and
+  "Swap moves the paper …" (the owner's mockup, 14 Nov); the "Why this is here / What to check" box (30 Nov: kept in view).
+- Code: `renderInbox`, `handoffHTML(card)`, `FLR.draw`, `backBoxHTML`, `figCompareHTML`, `renderReview` in 08_review.js; 05_figures.js
+  (no Before column); 06_question.js, 07_bank.js, 11_papers.js, 12_import.js, 24_exams.js, 27_reports.js, 38_worksheets.js; `.rv-bgclr`,
+  `.rv-hrow`, `.cmp3.rv-two` in css. Tests: the Inbox, back-card, Fix my flags now and batch-group checks in tools/page_test.js.

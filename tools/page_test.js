@@ -1353,38 +1353,41 @@ async function areas(browser, base, seed) {
         reviews['q' + qs[0].id] = {status: 'flagged', note: 'x', fixed: {note: 'Claude 18 Nov 10:00: moved the label'}};
         reviews['q' + qs[1].id] = {status: 'flagged', note: 'y', fixed: null};
         location.hash = '#review'; await new Promise(res => setTimeout(res, 400)); renderInbox();
-        const cards = [...document.querySelectorAll('.icard')].map(c => c.dataset.card), what = document.querySelector('.icard.rv-back')?.textContent || '';
+        const cards = [...document.querySelectorAll('.icard')].map(c => c.dataset.card), bk = document.querySelector('.icard.rv-back');
+        const back = {n: bk?.querySelector('.ict')?.textContent, href: bk?.querySelector('a.ihead')?.getAttribute('href'), list: !!bk?.querySelector('ul,li'), want: B.questions.filter(backQ).length};
         qs.forEach((q, i) => { if (keep[i] === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep[i] });
-        return {cards, moved: /moved the label/.test(what)} });
+        return {cards, back} });
       const iB = r.cards.indexOf('back'), iW = r.cards.indexOf('waiting'), iP = r.cards.indexOf('papers'), iD = r.cards.indexOf('difficulty');
-      assert(iB === 0 && iP > iB && iW > iD && r.moved, `card order ${r.cards.join(', ')}; what changed shown: ${r.moved}`);
-      return `order: ${r.cards.join(' · ')}; the returned item shows what Claude changed`;
+      assert(iB === 0 && iP > iB && iW > iD, `card order ${r.cards.join(', ')}`);
+      // owner 1 Dec: "this fixed and back to you does not need a list, no one reads that anyways": the card is the count and opens the list
+      assert(r.back.n === String(r.back.want) && r.back.href === '#review/list/back' && !r.back.list, `back card: ${JSON.stringify(r.back)}`);
+      return `order: ${r.cards.join(' · ')}; the returned card is a count (${r.back.n}) that opens the list, no rows`;
     });
     // owner 19 Nov: "I need a way for the reviewer to run flags" -> a button that sends them to Claude (runs/flags_*, status requested)
     await check('review: Fix my flags now sends the waiting flags to Claude and says when it will run', cp, async () => {
       const r = await cp.evaluate(async () => { const q = B.questions.filter(x => !x.dup_of)[8], keep = reviews['q' + q.id];
-        reviews['q' + q.id] = {status: 'flagged', note: 'z', fixed: null}; location.hash = '#review'; await new Promise(res => setTimeout(res, 400)); renderReview();
-        const b = document.querySelector('.handoff [data-flr]'); if (!b) return {btn: false}; b.click(); await new Promise(res => setTimeout(res, 600));
-        const ids = [...window.__pt.store.keys()].filter(k => /^runs\/flags_/.test(k)), doc = ids.length ? window.__pt.store.get(ids[ids.length - 1]) : null, txt = document.querySelector('.handoff')?.textContent || '';
+        reviews['q' + q.id] = {status: 'flagged', note: 'z', fixed: null}; location.hash = '#review'; await new Promise(res => setTimeout(res, 400)); renderInbox();
+        const b = document.querySelector('#inboxBox [data-card="waiting"] [data-flr]'); if (!b) return {btn: false}; b.click(); await new Promise(res => setTimeout(res, 600));
+        const ids = [...window.__pt.store.keys()].filter(k => /^runs\/flags_/.test(k)), doc = ids.length ? window.__pt.store.get(ids[ids.length - 1]) : null, c = document.querySelector('#inboxBox [data-card="waiting"]'), txt = (c?.textContent || '') + ' | ' + (c?.querySelector('.rv-hst')?.title || '');
         if (keep === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep;
-        ids.forEach(k => window.__pt.store.delete(k)); FLR.runs = []; renderReview();
+        ids.forEach(k => window.__pt.store.delete(k)); FLR.runs = []; renderInbox();
         return {btn: true, kind: doc?.kind, status: doc?.status, txt} });
       assert(r.btn && r.kind === 'flags' && r.status === 'requested' && /Sent to Claude/.test(r.txt) && /Claude checks .+; otherwise at the night run/.test(r.txt), JSON.stringify(r));
-      return 'runs/flags_* requested; the line says when Claude picks it up';
+      return 'runs/flags_* requested; the card says "Sent to Claude <time>", when Claude picks it up is its title';
     });
     // owner 23 Nov: "get a way for claude to instantly run flags when checker needs them done": with a Claude session able to take it, the
     // click also sends the request as a comment to Claude (sendToClaude from the click, anchored on the button) and the runs doc says so
     await check('review: Fix my flags now sends the request to Claude at once when a session can take it', cp, async () => {
       const r = await cp.evaluate(async () => { const q = B.questions.filter(x => !x.dup_of)[8], keep = reviews['q' + q.id], cm = FLR.cm, cs = FLR.cs; let sent = null;
         FLR.cm = {anchorFor: async el => ({path: 'pt', x: 1, y: 1, el: el.dataset.flr !== undefined}), sendToClaude: async t => { sent = t; return {threadId: 't1', commentId: 'c1'} }}; FLR.cs = 'available';
-        reviews['q' + q.id] = {status: 'flagged', note: 'z', fixed: null}; TOPICS = null; _clean = null; _esc = {}; _rk = null; location.hash = '#bank'; await new Promise(res => setTimeout(res, 300)); location.hash = '#review'; await new Promise(res => setTimeout(res, 400)); renderReview();
-        const b = document.querySelector('.handoff [data-flr]'); if (!b) return {btn: false}; b.click(); await new Promise(res => setTimeout(res, 600));
-        const ids = [...window.__pt.store.keys()].filter(k => /^runs\/flags_/.test(k)), id = ids[ids.length - 1], doc = id ? window.__pt.store.get(id) : null, txt = document.querySelector('.handoff')?.textContent || '';
+        reviews['q' + q.id] = {status: 'flagged', note: 'z', fixed: null}; TOPICS = null; _clean = null; _esc = {}; _rk = null; location.hash = '#bank'; await new Promise(res => setTimeout(res, 300)); location.hash = '#review'; await new Promise(res => setTimeout(res, 400)); renderInbox();
+        const b = document.querySelector('#inboxBox [data-card="waiting"] [data-flr]'); if (!b) return {btn: false}; b.click(); await new Promise(res => setTimeout(res, 600));
+        const ids = [...window.__pt.store.keys()].filter(k => /^runs\/flags_/.test(k)), id = ids[ids.length - 1], doc = id ? window.__pt.store.get(id) : null, c = document.querySelector('#inboxBox [data-card="waiting"]'), txt = (c?.textContent || '') + ' | ' + (c?.querySelector('.rv-hst')?.title || '');
         if (keep === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep;
-        ids.forEach(k => window.__pt.store.delete(k)); FLR.runs = []; FLR.cm = cm; FLR.cs = cs; renderReview();
+        ids.forEach(k => window.__pt.store.delete(k)); FLR.runs = []; FLR.cm = cm; FLR.cs = cs; renderInbox();
         return {btn: true, instant: doc?.instant, onBtn: sent?.anchor?.el, names: !!(sent && id && sent.text.includes(id)), txt} });
       assert(r.btn && r.instant === true && r.onBtn && r.names && /within a few minutes/.test(r.txt), JSON.stringify(r));
-      return 'sent to Claude from the click (anchored on the button, naming the runs doc); runs doc instant; the line says within minutes';
+      return 'sent to Claude from the click (anchored on the button, naming the runs doc); runs doc instant; the title says within minutes';
     });
     // owner 18 Nov: "Why does it say both 11 and 20?": the banner and the Flags card count the same questions
     await check('review: the flags banner counts each waiting question once, as the Flags card does', cp, async () => {
@@ -1399,7 +1402,7 @@ async function areas(browser, base, seed) {
         qs.forEach((q, i) => { if (keep[i] === undefined) delete reviews['q' + q.id]; else reviews['q' + q.id] = keep[i] });
         return {n, nq, card, ct, n0: pendingFlags()} });
       assert(r.nq === r.card && r.n - r.n0[0] === 3 && r.nq - r.n0[1] === 2, `banner ${r.n} flags in ${r.nq} questions, card ${r.card}, before ${r.n0}`);
-      assert(new RegExp(`^ ?${r.card} ?Questions with flags waiting for Claude ?${r.n} flags `).test(r.ct), `card text: ${r.ct.slice(0, 160)}`);
+      assert(new RegExp(`^ ?${r.card} ?Questions with flags waiting for Claude ?${r.n} flags\\b`).test(r.ct), `card text: ${r.ct.slice(0, 160)}`);
       return `banner ${r.n} flags in ${r.nq} questions = card "${r.card} Questions with flags waiting for Claude · ${r.n} flags"; a k_ alias is not counted twice`;
     });
     // owner 18 Nov: "Can u make it so when you click on the original and now, they enlarge"
@@ -1570,7 +1573,9 @@ async function reviewFlow(browser, base, seed) {
     for (const p of r.papers) {
       const d = p.ids.find(x => bOf.get(x)), b = d ? bOf.get(d) : null, lb = d ? r.bo[d] : null, k = b ? lb.key + ':' + b.n : '';
       if (!want.has(k)) { want.set(k, []); meta.set(k, b ? {n: b.n, o: lb.o, name: lb.name} : null) } want.get(k).push(p) }
-    const order = [...want.keys()].sort((a, b) => a === '' ? -1 : b === '' ? 1 : meta.get(a).n - meta.get(b).n || meta.get(a).o - meta.get(b).o);
+    const order0 = [...want.keys()].sort((a, b) => a === '' ? -1 : b === '' ? 1 : meta.get(a).n - meta.get(b).n || meta.get(a).o - meta.get(b).o);
+    // owner 1 Dec: "Do we need to see all cleared papers? Can it be shrunk?": batches with work first, the cleared ones after them in one fold
+    const busyK = k => want.get(k).some(p => p.n), order = [...order0.filter(busyK), ...order0.filter(k => !busyK(k))];
     const heads = order.map(k => { const ps = want.get(k), m = meta.get(k); return `${k === '' ? 'Before batches' : (multi ? m.name + ' · ' : '') + 'Batch ' + m.n} · ${ps.filter(p => !p.n).length} of ${ps.length} cleared` });
     assert(r.groups.length === order.length && r.groups.map(g => g.head).join(' | ') === heads.join(' | '), `headers ${JSON.stringify(r.groups.map(g => g.head))}, want ${JSON.stringify(heads)}`);
     assert(r.groups.every((g, i) => g.batch === String(order[i])), `batch order ${r.groups.map(g => g.batch)} (want ${order})`);
@@ -1580,6 +1585,9 @@ async function reviewFlow(browser, base, seed) {
       assert(todo.length ? g.tag === 'DETAILS' : g.tag === 'DIV', `${g.head}: a ${g.tag} (a group with nothing left is its header line only)`);
       for (const x of g.rows) { const p = todo.find(p => p.doc === x.doc); assert(!x.old && (p.call ? /\d+ decisions?/.test(x.mark) : !/decision/.test(x.mark)), `${x.doc}: ${p.call} open calls, tag “${x.mark}”`) }
     }
+    const fold = await page.evaluate(() => { const d = document.querySelector('#inboxBox [data-card="papers"] details.rv-bgclr'); return d ? {n: d.querySelectorAll('.rv-bgdone').length, all: d.querySelectorAll('.rv-bg').length, head: d.querySelector(':scope>summary').textContent, last: !d.nextElementSibling} : null });
+    const nClr = order.filter(k => !busyK(k)).length;
+    assert(nClr ? fold && fold.n === nClr && fold.all === nClr && fold.head === `${nClr} batch${nClr === 1 ? '' : 'es'} cleared` && fold.last : !fold, `cleared fold ${JSON.stringify(fold)}, want ${nClr}`);
     const marked = r.groups.flatMap(g => g.rows).filter(x => /decision/.test(x.mark));
     assert(marked.some(x => x.doc === '1346'), `1346 has open Your calls in the fixture but no “decision” in its tag (with decisions: ${marked.map(x => x.doc)})`);
     // ordered, not locked: a closed group opens and its rows open their paper

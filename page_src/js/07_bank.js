@@ -259,13 +259,15 @@ function homeHTML(){
     const head=`<b>${esc(fa)}</b><span class="n">${c}<small>questions</small></span>`;
     return `<article class="facard y${yl}">${only?`<button class="fah subrow" data-sel="${esc(only)}">${head}</button>`:`<div class="fah static">${head}</div>`}<div class="subrows">${subRows(subs,yl,fa)}</div></article>`}).join('')}</div>`;
   const sum=m=>[...m.values()].reduce((a,subs)=>a+faCount(subs),0);
-  return `<div class="hero"><h1>Question bank</h1><p>Every question from past HSC papers and school trials, filed under the 2024 ${esc(QG.courseData.name)} syllabus. Pick a topic, or search above.</p>
+  // owner 1 Dec: "There's a lot of random prose around the artifact ... we should really cut down." The hero's sentence and Year 11's "assumed knowledge, may be examined" are gone; the
+  //   outside-the-syllabus cards keep their explanation as the hover title
+  return `<div class="hero"><h1>Question bank</h1>
     <div class="stats"><span class="stat"><b>${n.toLocaleString()}</b> questions</span><span class="stat"><b>${papers}</b> papers</span><span class="stat"><b>${sum(TOPICS.y12)}</b> Year 12</span><span class="stat"><b>${sum(TOPICS.y11)}</b> Year 11</span>${bankSwitch()}</div></div>
    <div class="yhead"><h2>Year 12</h2><span class="yb y12">Y12</span></div>${cards(TOPICS.y12,12)}
-   <div class="yhead"><h2>Year 11</h2><span class="yb y11">Y11</span><span class="muted">assumed knowledge, may be examined</span></div>${cards(TOPICS.y11,11)}
+   <div class="yhead"><h2>Year 11</h2><span class="yb y11">Y11</span></div>${cards(TOPICS.y11,11)}
    <div class="yhead"><h2>Outside the 2024 syllabus</h2></div><div class="facards">
-     <article class="facard ys"><button class="fah" data-sel="special:removed"><b>Removed content</b><span class="n">${TOPICS.byKey['special:removed'].qs.length}<small>questions</small></span></button><div class="muted" style="font-size:13px">In past papers but not in the 2024 ${esc(QG.courseData.short)} course (3D trigonometry, regression, Standard-course statistics).</div></article>
-     ${TOPICS.byKey['special:std'].qs.length?`<article class="facard ys"><button class="fah" data-sel="special:std"><b>Mathematics Standard</b><span class="n">${TOPICS.byKey['special:std'].qs.length}<small>questions</small></span></button><div class="muted" style="font-size:13px">Standard-course content found in past papers (bivariate data, annuity tables). Kept for a Standard bank; never in ${esc(QG.courseData.short)} exams.</div></article>`:''}
+     <article class="facard ys"><button class="fah" data-sel="special:removed" title="In past papers but not in the 2024 ${esc(QG.courseData.short)} course (3D trigonometry, regression, Standard-course statistics)"><b>Removed content</b><span class="n">${TOPICS.byKey['special:removed'].qs.length}<small>questions</small></span></button></article>
+     ${TOPICS.byKey['special:std'].qs.length?`<article class="facard ys"><button class="fah" data-sel="special:std" title="Standard-course content found in past papers (bivariate data, annuity tables). Kept for a Standard bank; never in ${esc(QG.courseData.short)} exams."><b>Mathematics Standard</b><span class="n">${TOPICS.byKey['special:std'].qs.length}<small>questions</small></span></button></article>`:''}
      ${TOPICS.byKey['special:no_match'].qs.length?`<article class="facard ys"><button class="fah" data-sel="special:no_match"><b>No 2024 match</b><span class="n">${TOPICS.byKey['special:no_match'].qs.length}</span></button></article>`:''}</div>`;
 }
 function faHTML(yl,fa){const subs=(yl==='12'?TOPICS.y12:TOPICS.y11).get(fa);if(!subs)return homeHTML();const c=faCount(subs);
@@ -333,7 +335,7 @@ function renderBank(){
     const narrow=Object.keys(dpc).length>1?`<div class="fl"><span${many?` title="${many} question${many===1?' uses':'s use'} more than one of these, so the counts add up to more than ${base.length}"`:''}>Dot point</span>${grp.filter(([k])=>dpc[k]).map(([k,ids])=>`<button data-bsel="dp:${esc(k)}" aria-pressed="${BSEL.dp===k}" title="${esc(ids.map(i=>DM[i]?.text||'').join(' / '))}">${esc(ch?k:DM[k]?.short||k)} <span class="c">${dpc[k]}</span></button>`).join('')}</div>`:'';   // owner 12 Nov: skill bubbles removed ("i dont feel like the skill bubbles work"): a question needs several skills, so they don't split a topic; skills are searchable instead
     head=`<div class="crumbs"><button data-home="1">All topics</button>${t.fa?`<span>›</span><span>${esc(t.fa)}</span>`:''}</div><div class="listhead"><h2>${esc(title)}</h2><span class="crumb">${all} question${all===1?'':'s'}</span>${bankSwitch()}</div>${sibs}${all?bfHTML(all,qs.length,narrow):''}
       ${t.dps?`<details class="dps"><summary>The ${t.dps.length} syllabus dot point${t.dps.length===1?'':'s'} in this subheading <span class="muted">· number of questions that use each one (a question can use several)</span></summary><ol>${t.dps.map(d=>{const n=t.qs.filter(q=>q.parts.some(p=>effTags(q,p).some(x=>x.id===d.id))).length;return `<li${n?'':' class="zero"'}><code>${d.id}</code>${tex(d.tex||d.text)} <span class="muted">(${n})</span></li>`}).join('')}</ol></details>`:''}`;
-    if(!qs.length) head+='<div class="empty">No questions yet. This content is new or rarely examined in the papers loaded so far.</div>';
+    if(!qs.length) head+='<div class="empty">No questions yet.</div>';
   }
   if(!qs){ $('#list').innerHTML=homeHTML(); packCards(); return }
   if(sel&&!search&&!qs.length&&TOPICS.byKey[sel]?.qs.length) head+='<div class="empty">No questions match these filters.</div>';

@@ -225,7 +225,7 @@ function renderReports(){const box=$('#reportsBox');if(!box||!B)return;repSub();
   // owner 17 Nov: a report sent to Claude stays under Open ("Sent to Claude") until its question is approved again
   const F=REP.filter,S=new Map(REP.list.map(r=>[r.id,REP.st(r)])),cnt={open:0,resolved:0,dismissed:0,all:REP.list.length};S.forEach(s=>{const k=s==='sent'?'open':s;cnt[k]=(cnt[k]||0)+1});
   const L=REP.list.filter(r=>{const s=S.get(r.id);return F==='all'||s===F||(F==='open'&&s==='sent')});
-  box.innerHTML=`<div class="rep-top"><div><div class="rep-eyebrow">Alpha</div><h2>Question reports</h2><p class="rep-lead">Questions flagged from the exam paper for a wrong difficulty, a wrong dot point or something else. While a report is open its question is out of the bank. Apply the suggestion, send it to Claude to fix, resolve it once the bank is fixed, or dismiss it.</p></div>
+  box.innerHTML=`<div class="rep-top"><div><div class="rep-eyebrow">Alpha</div><h2>Question reports</h2></div>
       <div class="rep-seg" role="group" aria-label="Show">${[['open','Open'],['resolved','Resolved'],['dismissed','Dismissed'],['all','All']].map(([k,l])=>`<button type="button" data-rf="${k}" aria-pressed="${F===k}">${l}<span>${cnt[k]||0}</span></button>`).join('')}</div></div>
     ${L.length?`<ol class="rep-list">${L.map(r=>{const q=xq(r.question_id),m=REP.main(r),w=repWhat(r,q),s=S.get(r.id),live=s==='open'||s==='sent';
       return `<li class="rep-row" data-repid="${esc(r.id)}" data-st="${s}">

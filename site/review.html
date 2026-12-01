@@ -372,7 +372,8 @@ table.rub td.m{width:4.2em;text-align:center;font:600 13px var(--mono)}
 .cmp figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px;background:none}
 .cmp figure img.fig{width:100%!important;height:auto}
 .cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
-@media (max-width:620px){.cmp3{grid-template-columns:1fr}}
+.cmp3.rv-two{grid-template-columns:repeat(2,minmax(0,1fr))}   /* owner 1 Dec: no kept Before version = no Before column */
+@media (max-width:620px){.cmp3,.cmp3.rv-two{grid-template-columns:1fr}}
 .cmp3 figure,.ovfig{margin:0;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px;background:none}
 .cmp3 figure img.fig,.ovfig img.fig{width:100%!important;height:auto}
 .cmp3 figcaption,.ovfig figcaption{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
@@ -553,7 +554,6 @@ table.pp th .ar{font-size:10px;margin-left:3px;color:var(--accent)}
 
 @media (max-width:520px){.views{max-width:100%;overflow-x:auto;scrollbar-width:none}}
 
-.lead{color:var(--muted)}
 
 .grules{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
 
@@ -785,7 +785,6 @@ body.xpv-on{overflow:hidden}
 .extopics{min-width:0}
 .pagehead{margin-bottom:14px}.pagehead .eyebrow{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .pagehead h2{font:600 28px/1.15 var(--display);margin:2px 0 4px;text-wrap:balance}
-.pagehead .lead{color:var(--muted);margin:0;max-width:62ch}
 /* owner 14 Nov: "the side bar UI also looks a bit cartoonish. It should all feel clean and sophisticated."
    Hairlines instead of filled cards, 6-8px radii, thin sliders, quiet labels, tabular numbers. Tokens only, so it follows the theme. */
 .selbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px 8px 14px;font-size:13px;color:var(--muted);position:sticky;top:calc(var(--hdr,64px) + 8px);z-index:4}
@@ -1388,7 +1387,6 @@ body.rep-on{overflow:hidden}
 .rep-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .rep-eyebrow{font:500 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .rep-top h2{margin:2px 0 4px;font:600 26px/1.2 var(--display)}
-.rep-lead{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
 .rep-seg{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;max-width:100%}
 .rep-seg button{border:0;border-left:1px solid var(--line2);background:var(--panel);color:var(--muted);font:500 13px var(--sans);padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;white-space:nowrap}
 .rep-seg button:first-child{border-left:0}
@@ -1860,7 +1858,6 @@ html:not(.editor) .edonly{display:none!important}
 /* ---- the Inbox ---- */
 .inbox{padding-block:24px 64px;max-width:880px;margin-inline:auto}
 .ihd h2{font-family:var(--display);font-weight:500;letter-spacing:-.022em;font-variation-settings:"opsz" 72;font-size:24px;line-height:1.2;margin:0 0 4px}
-.ihd .sub{color:var(--muted);margin:0 0 6px;font-size:13.5px}
 .icard{background:var(--panel);border:1px solid var(--line);border-radius:var(--t2-rl);margin-top:14px;min-width:0}
 .ihead{display:flex;align-items:center;gap:14px;padding:14px 16px;color:inherit;text-decoration:none;border-radius:var(--t2-rl)}
 .ihead:hover{background:var(--t2-hover)}
@@ -1969,12 +1966,15 @@ a.plink:hover{text-decoration:underline}
 /* owner 18 Nov: returned work stands out at the top of Review; flags still waiting for Claude are quieter, lower down */
 .icard.rv-back{border:2px solid var(--accent,#1f6f5c);background:color-mix(in srgb,var(--accent,#1f6f5c) 7%,var(--panel))}
 .icard.rv-back .ict{color:var(--accent,#1f6f5c)}
-.icard.rv-back .rv-bklist{list-style:none;margin:0 16px 4px;padding:0;display:grid;gap:6px}
-.icard.rv-back .rv-bklist li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:13.5px;border-top:1px solid var(--line);padding-top:6px}
-.icard.rv-back .rv-bkwhat{flex-basis:100%;color:var(--ink)}
 .icard.rv-wait{background:none;border-style:dashed}
 .icard.rv-wait .ict{color:var(--muted)}
 .handoff [data-flr]{margin:0 8px;min-height:30px;padding:3px 12px}
+/* owner 1 Dec ("Are these flags not similar?"): the waiting card carries Fix my flags now itself (the hand-off row is gone from the Inbox) */
+.icard.rv-wait .rv-hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:0 16px 12px;font-size:13.5px}
+.icard.rv-wait [data-flr]{min-height:30px;padding:3px 12px}
+/* owner 1 Dec ("Do we need to see all cleared papers? Can it be shrunk?"): cleared batches fold into one line after the open ones */
+details.rv-bgclr[open]>summary.rv-bgh::before{transform:rotate(90deg)}
+details.rv-bgclr .rv-bgdone .rv-bgh{padding-left:30px}
 /* owner 24 Nov: papers the checker has not looked at yet are highlighted (checkerSeen, 08_review.js) */
 .rv-new{flex:0 1 auto;min-width:0;font-size:11.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:9px;color:var(--acc,#285ae6);background:color-mix(in srgb,var(--acc,#285ae6) 12%,transparent);white-space:normal;overflow-wrap:anywhere}
 .iprow.rv-unseen,tr.rv-unseen>td{background:color-mix(in srgb,var(--acc,#285ae6) 6%,transparent)}
@@ -2725,12 +2725,13 @@ function hydrate(root,q,mode){
   });
   root.querySelectorAll('img[data-k]').forEach(im=>{
     const k=im.dataset.k, doc=k.split('_')[0];
-    if(im.dataset.kind==='ov'||im.dataset.kind==='v1'){cmps(doc).then(m=>{const v=m[im.dataset.kind+':'+k];if(v)im.src=v;else{const n=document.createElement('p');n.className='rv-nov1';n.textContent='Not kept for this diagram: compare the original with now.';im.replaceWith(n)}});return}   // owner 18 Nov screenshot: a missing picture showed a broken-image icon
+    if(im.dataset.kind==='ov'||im.dataset.kind==='v1'){cmps(doc).then(m=>{const v=m[im.dataset.kind+':'+k];if(v)im.src=v;else if(im.dataset.kind==='v1'){const f=im.closest('figure'),c=f?.parentElement;f?.remove();c?.classList.add('rv-two')}else{const n=document.createElement('p');n.className='rv-nov1';n.textContent='No overlay for this diagram.';im.replaceWith(n)}});return}   // owner 18 Nov screenshot: a missing picture showed a broken-image icon
+    // owner 1 Dec ("drop ... empty placeholder columns"): no kept earlier version = no Before column (Original | Now), not a column saying so
     if(im.dataset.kind==='svg') svgs(doc).then(m=>{if(m[k]){if(m[k].startsWith('data:image/png'))im.onload=()=>{im.style.width=Math.round(im.naturalWidth*0.32)+'px'};im.src=m[k]}else im.alt='Redraw missing'});
     else pack(doc).then(m=>{const p='figures/'+k+'.png';if(m[p]){im.onload=()=>{im.style.width=Math.round(im.naturalWidth*0.48)+'px'};im.src=m[p]}else im.alt='Image missing: '+k});
   });
   root.querySelectorAll('img[data-page]').forEach(im=>{const p=im.dataset.page,d=p.split('/').pop().split('_')[0];
-    if(!B?.docs?.[d]?.ip){im.alt='Page image removed after review (Claude can re-render it from the PDF)';im.classList.add('rv-gone');return}   // job 3
+    if(!B?.docs?.[d]?.ip){im.alt='Page image removed after review';im.classList.add('rv-gone');return}   // job 3
     pack(d).then(m=>{if(m[p])im.src=m[p]})});
 }
 
@@ -2775,7 +2776,7 @@ function qBody(q,mode,o){
   const parts=q.parts.map(p=>{
     const sol=mcq?{count:0,hidden:0,html:''}:solsFor(q,p.id,mode); const lf=leaf(q,p);
     const solBlock=sol.count?`<details class="solbox"${open}><summary>Solution${sol.count>1?'s':''}</summary>${sol.html}</details>`:(sol.hidden?'<div class="pending">Worked solution waiting for approval</div>':'');
-    const tags=lf&&mode!=='bank'?(mode==='tags'?tagsHTML(q,p):mode==='review'?`<details class="tagfold"${editing===p.id?' open':''}><summary>Syllabus tags (not part of your check)</summary>${tagEditHTML(q,p)}</details>`:tagsHTML(q,p)):'';
+    const tags=lf&&mode!=='bank'?(mode==='tags'?tagsHTML(q,p):mode==='review'?`<details class="tagfold"${editing===p.id?' open':''}><summary>Syllabus tags</summary>${tagEditHTML(q,p)}</details>`:tagsHTML(q,p)):'';
     const h=`<div class="part ${p.parent?'child':''} ${first&&!p.label?'first':''} ${p.label?'':'nolabel'}">${p.label?`<span class="plabel">(${esc(p.label)})</span>`:''}
       <div class="tx">${tex(p.latex)}${partFigs(p.id)}</div><span class="pmarks">${p.marks!=null&&!(q.parts.length===1&&p.marks===q.marks)?p.marks+(p.marks===1?' mark':' marks'):''}</span>
       ${tags||solBlock?`<div class="under">${tags}${solBlock}</div>`:''}</div>`;
@@ -3053,13 +3054,15 @@ function homeHTML(){
     const head=`<b>${esc(fa)}</b><span class="n">${c}<small>questions</small></span>`;
     return `<article class="facard y${yl}">${only?`<button class="fah subrow" data-sel="${esc(only)}">${head}</button>`:`<div class="fah static">${head}</div>`}<div class="subrows">${subRows(subs,yl,fa)}</div></article>`}).join('')}</div>`;
   const sum=m=>[...m.values()].reduce((a,subs)=>a+faCount(subs),0);
-  return `<div class="hero"><h1>Question bank</h1><p>Every question from past HSC papers and school trials, filed under the 2024 ${esc(QG.courseData.name)} syllabus. Pick a topic, or search above.</p>
+  // owner 1 Dec: "There's a lot of random prose around the artifact ... we should really cut down." The hero's sentence and Year 11's "assumed knowledge, may be examined" are gone; the
+  //   outside-the-syllabus cards keep their explanation as the hover title
+  return `<div class="hero"><h1>Question bank</h1>
     <div class="stats"><span class="stat"><b>${n.toLocaleString()}</b> questions</span><span class="stat"><b>${papers}</b> papers</span><span class="stat"><b>${sum(TOPICS.y12)}</b> Year 12</span><span class="stat"><b>${sum(TOPICS.y11)}</b> Year 11</span>${bankSwitch()}</div></div>
    <div class="yhead"><h2>Year 12</h2><span class="yb y12">Y12</span></div>${cards(TOPICS.y12,12)}
-   <div class="yhead"><h2>Year 11</h2><span class="yb y11">Y11</span><span class="muted">assumed knowledge, may be examined</span></div>${cards(TOPICS.y11,11)}
+   <div class="yhead"><h2>Year 11</h2><span class="yb y11">Y11</span></div>${cards(TOPICS.y11,11)}
    <div class="yhead"><h2>Outside the 2024 syllabus</h2></div><div class="facards">
-     <article class="facard ys"><button class="fah" data-sel="special:removed"><b>Removed content</b><span class="n">${TOPICS.byKey['special:removed'].qs.length}<small>questions</small></span></button><div class="muted" style="font-size:13px">In past papers but not in the 2024 ${esc(QG.courseData.short)} course (3D trigonometry, regression, Standard-course statistics).</div></article>
-     ${TOPICS.byKey['special:std'].qs.length?`<article class="facard ys"><button class="fah" data-sel="special:std"><b>Mathematics Standard</b><span class="n">${TOPICS.byKey['special:std'].qs.length}<small>questions</small></span></button><div class="muted" style="font-size:13px">Standard-course content found in past papers (bivariate data, annuity tables). Kept for a Standard bank; never in ${esc(QG.courseData.short)} exams.</div></article>`:''}
+     <article class="facard ys"><button class="fah" data-sel="special:removed" title="In past papers but not in the 2024 ${esc(QG.courseData.short)} course (3D trigonometry, regression, Standard-course statistics)"><b>Removed content</b><span class="n">${TOPICS.byKey['special:removed'].qs.length}<small>questions</small></span></button></article>
+     ${TOPICS.byKey['special:std'].qs.length?`<article class="facard ys"><button class="fah" data-sel="special:std" title="Standard-course content found in past papers (bivariate data, annuity tables). Kept for a Standard bank; never in ${esc(QG.courseData.short)} exams."><b>Mathematics Standard</b><span class="n">${TOPICS.byKey['special:std'].qs.length}<small>questions</small></span></button></article>`:''}
      ${TOPICS.byKey['special:no_match'].qs.length?`<article class="facard ys"><button class="fah" data-sel="special:no_match"><b>No 2024 match</b><span class="n">${TOPICS.byKey['special:no_match'].qs.length}</span></button></article>`:''}</div>`;
 }
 function faHTML(yl,fa){const subs=(yl==='12'?TOPICS.y12:TOPICS.y11).get(fa);if(!subs)return homeHTML();const c=faCount(subs);
@@ -3127,7 +3130,7 @@ function renderBank(){
     const narrow=Object.keys(dpc).length>1?`<div class="fl"><span${many?` title="${many} question${many===1?' uses':'s use'} more than one of these, so the counts add up to more than ${base.length}"`:''}>Dot point</span>${grp.filter(([k])=>dpc[k]).map(([k,ids])=>`<button data-bsel="dp:${esc(k)}" aria-pressed="${BSEL.dp===k}" title="${esc(ids.map(i=>DM[i]?.text||'').join(' / '))}">${esc(ch?k:DM[k]?.short||k)} <span class="c">${dpc[k]}</span></button>`).join('')}</div>`:'';   // owner 12 Nov: skill bubbles removed ("i dont feel like the skill bubbles work"): a question needs several skills, so they don't split a topic; skills are searchable instead
     head=`<div class="crumbs"><button data-home="1">All topics</button>${t.fa?`<span>›</span><span>${esc(t.fa)}</span>`:''}</div><div class="listhead"><h2>${esc(title)}</h2><span class="crumb">${all} question${all===1?'':'s'}</span>${bankSwitch()}</div>${sibs}${all?bfHTML(all,qs.length,narrow):''}
       ${t.dps?`<details class="dps"><summary>The ${t.dps.length} syllabus dot point${t.dps.length===1?'':'s'} in this subheading <span class="muted">· number of questions that use each one (a question can use several)</span></summary><ol>${t.dps.map(d=>{const n=t.qs.filter(q=>q.parts.some(p=>effTags(q,p).some(x=>x.id===d.id))).length;return `<li${n?'':' class="zero"'}><code>${d.id}</code>${tex(d.tex||d.text)} <span class="muted">(${n})</span></li>`}).join('')}</ol></details>`:''}`;
-    if(!qs.length) head+='<div class="empty">No questions yet. This content is new or rarely examined in the papers loaded so far.</div>';
+    if(!qs.length) head+='<div class="empty">No questions yet.</div>';
   }
   if(!qs){ $('#list').innerHTML=homeHTML(); packCards(); return }
   if(sel&&!search&&!qs.length&&TOPICS.byKey[sel]?.qs.length) head+='<div class="empty">No questions match these filters.</div>';
@@ -3339,7 +3342,7 @@ const waitFlag=r=>!!r&&r.status==='flagged'&&waitR(r);
 function waitQ(q){return !q.dup_of&&waitR(reviews['q'+q.id])}
 function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.push(['Question',r.note||'(no note written)']);
   for(const [k,v] of Object.entries(r.fig||{}))if(v==='changes')rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',r.fig_notes?.[k]||'(no request written)']);
-  return `<div class="backbox wait"><h4>Waiting for Claude: your flag</h4><table><tbody>${rows.map(([w,a])=>`<tr><th>${esc(w)}</th><td>${esc(a)}</td></tr>`).join('')}</tbody></table><div class="help">Claude fixes it on the next request from Steve or a comment sent to Claude; it then moves to "Fixed and back for you".</div></div>`}
+  return `<div class="backbox wait"><h4>Waiting for Claude: your flag</h4><table><tbody>${rows.map(([w,a])=>`<tr><th>${esc(w)}</th><td>${esc(a)}</td></tr>`).join('')}</tbody></table></div>`}
 function backQ(q){if(q.dup_of)return false;const r=reviews['q'+q.id];if(!r||waitR(r))return false;
   return (r.status==='flagged'&&!!r.fixed)||doneOpen(r,q).length>0}
 function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
@@ -3448,29 +3451,27 @@ function renderInbox(){const box=$('#inboxBox');if(!box||!B)return;
     :`<section class="icard idone" data-card="${k}"><a class="ihead" href="${href}"><span class="itick" aria-hidden="true">✓</span><span class="itx"><b>${title}</b><span class="iwhat">${doneText}</span></span><span class="igo">${k==='papers'?'Show all papers':'Open'} →</span></a></section>`;
   const SHOW=8,row=w=>`<li><a class="iprow${w.n?' rv-unseen':''}" href="#review/paper/${w.doc}"><span class="ipn"><span class="rv-pnm">${esc(docLabel(B.docs[w.doc]))}</span>${leftTag(w)}</span>${miniTrack(w)}<span class="ipl">${workLine(w)}</span></a></li>`;
   // groups open in order until SHOW rows are out; later groups show their header and open on a click ("N more" counts their rows)
+  // owner 1 Dec: "Do we need to see all cleared papers? Can it be shrunk?": batches with work come first (oldest first, as before);
+  //   fully cleared batches fold into one "✓ N batches cleared" line at the end, which opens to their header lines
   const G=W.length?inboxGroups(all):null,was=new Map([...box.querySelectorAll('details.rv-bg')].map(d=>[d.dataset.batch,d.open]));let shown=0,more=Math.max(0,W.length-SHOW),list=`<ul class="iplist">${W.slice(0,SHOW).map(row).join('')}</ul>`;
-  if(G){more=0;list=`<div class="rv-bgs">${G.map(g=>{const todo=g.ws.filter(w=>w.n),head=`${esc(g.name)} · ${g.clr} of ${g.ws.length} cleared`;
-    if(!todo.length)return `<div class="rv-bg rv-bgdone" data-batch="${esc(g.k)}"><span class="rv-bgh">${head}</span></div>`;
-    const open=shown<SHOW;if(open)shown+=todo.length;else more+=todo.length;
-    return `<details class="rv-bg" data-batch="${esc(g.k)}"${(was.has(g.k)?was.get(g.k):open)?' open':''}><summary class="rv-bgh">${head}</summary><ul class="iplist">${todo.map(row).join('')}</ul></details>`}).join('')}</div>`}
+  if(G){more=0;const head=g=>`${esc(g.name)} · ${g.clr} of ${g.ws.length} cleared`,open=G.filter(g=>g.ws.some(w=>w.n)),clr=G.filter(g=>!g.ws.some(w=>w.n)),clrOpen=!!box.querySelector('details.rv-bgclr[open]');
+    list=`<div class="rv-bgs">${open.map(g=>{const todo=g.ws.filter(w=>w.n),op=shown<SHOW;if(op)shown+=todo.length;else more+=todo.length;
+      return `<details class="rv-bg" data-batch="${esc(g.k)}"${(was.has(g.k)?was.get(g.k):op)?' open':''}><summary class="rv-bgh">${head(g)}</summary><ul class="iplist">${todo.map(row).join('')}</ul></details>`}).join('')}
+      ${clr.length?`<details class="rv-bgclr"${clrOpen?' open':''}><summary class="rv-bgh">${clr.length} batch${clr.length===1?'':'es'} cleared</summary>${clr.map(g=>`<div class="rv-bg rv-bgdone" data-batch="${esc(g.k)}"><span class="rv-bgh">${head(g)}</span></div>`).join('')}</details>`:''}</div>`}
   // owner 18 Nov: "it [should] be more obvious on the page when questions have been done by you and have been returned. Maybe a
   //   different place to the flagged waiting for claude ones, I think they use the same real estate right now": returned work is the
-  //   first thing on Review, highlighted, with what came back; flags still waiting for Claude sit lower down, quieter
-  box.innerHTML=`<div class="ihd"><h2>Review</h2><p class="sub">What is waiting for you. Papers are walked one at a time, top to bottom.</p></div>
-    ${(()=>{const bq=B.questions.filter(backQ);if(!bq.length)return '';
-      const what=q=>{const r=reviews['q'+q.id]||{};if(r.status==='flagged'&&r.fixed)return fixTxt(r.fixed.note);
-        const k=doneOpen(r,q)[0];return k?splitDone(r.fig_done[k],r.fig_notes?.[k]).fix:''};
-      const rows=bq.slice(0,6).map(q=>`<li><b>${qid(q)}</b> <span class="muted">${esc(srcLine(q))}</span><span class="rv-bkwhat">${esc(what(q))}</span></li>`).join('');
-      return card('back',bq.length,'Fixed and back for you','Claude fixed these after your flag or change request. Check each one and approve it, or flag it again.','#review/list/back','',
-        `<ul class="rv-bklist">${rows}</ul>${bq.length>6?`<a class="imore" href="#review/list/back">${bq.length-6} more · Check them all →</a>`:`<a class="imore" href="#review/list/back">Check them now →</a>`}`).replace('class="icard"','class="icard rv-back"')})()}
-    ${card('papers',W.length,'Papers to review','Open a paper and walk it top to bottom: your calls, flagged, topics, diagrams, then the spot-check that approves the rest.','#review/papers','all approved',
+  //   first thing on Review, highlighted; flags still waiting for Claude sit lower down, quieter
+  // owner 1 Dec: "There's a lot of random prose around the artifact ... we should really cut down. Also this fixed and back to you does not
+  //   need a list, no one reads that anyways." The cards are a count, a title and one short line; the Review subtitle is gone.
+  //   "Are these flags not similar?": the waiting card and the "N flags waiting for Claude · Sent to Claude" row are one element (handoffHTML)
+  const nb=B.questions.filter(backQ).length;
+  box.innerHTML=`<div class="ihd"><h2>Review</h2></div>
+    ${nb?card('back',nb,'Fixed and back for you','Check each fix: approve it, or flag it again.','#review/list/back','').replace('class="icard"','class="icard rv-back"'):''}
+    ${card('papers',W.length,'Papers to review','Open one and walk it top to bottom.','#review/papers','all approved',
       readyHTML()+`${list}<a class="imore" href="#review/papers">${more?`${more} more · `:''}Show all papers →</a>`)}
-    <div class="ipair">${card('reports',rep,'Reports','Questions reported from an exam paper: a wrong difficulty, a wrong dot point or something else. Resolve or dismiss each one.','#review/reports','nothing open')}
-    ${card('difficulty',lv,'Difficulty','HSC reference ratings: agree or change the band and kind, one part at a time.','#review/difficulty','check plan finished')}</div>
-    ${(()=>{// owner 23 Nov: "why don't these numbers match" (the card "35 Flags waiting for Claude" counted QUESTIONS, the banner said
-      // "43 flags waiting for Claude (35 questions)"): the card now says it counts questions and gives the banner's flag count (pendingFlags)
-      const nw=B.questions.filter(waitQ).length,[nf]=pendingFlags();return nw?card('waiting',nw,`Question${nw===1?'':'s'} with flags waiting for Claude`,`${nf} flag${nf===1?'':'s'} (flags and diagram change requests) Claude has not fixed yet. Nothing to do here: they move to "Fixed and back for you" at the top once fixed.`,'#review/list/waiting','').replace('class="icard"','class="icard rv-wait"'):''})()}
-    ${handoffHTML()}<div class="ifoot"><a href="#review/list/recent">Recently approved</a><span aria-hidden="true">·</span><label>Other lists ${otherListsHTML('')}</label></div>`}
+    <div class="ipair">${card('reports',rep,'Reports','Reported from exam papers: resolve or dismiss.','#review/reports','nothing open')}
+    ${card('difficulty',lv,'Difficulty','Agree or change HSC reference ratings.','#review/difficulty','check plan finished')}</div>
+    ${handoffHTML(true)}<div class="ifoot"><a href="#review/list/recent">Recently approved</a><span aria-hidden="true">·</span><label>Other lists ${otherListsHTML('')}</label></div>`}
 // draw the Review chrome for the open view: the Inbox, or the paper's track (list mode: a plain header). Also keeps the counts.
 function renderSteps(){if(!B||!QG.detOK)return {base:[]};updateCounts();   // job 2: steps count triage, which comes with the details
   
@@ -3487,7 +3488,7 @@ function renderSteps(){if(!B||!QG.detOK)return {base:[]};updateCounts();   // jo
     try{const fs=$('#filters'),pb=fs.querySelector('.step[aria-current="step"]');if(pb&&fs.scrollWidth>fs.clientWidth){const a=fs.getBoundingClientRect(),b=pb.getBoundingClientRect();fs.scrollLeft+=b.left-a.left-(a.width-b.width)/2}}catch(e){}
   }else{const inSel=FILTERS.some(x=>x[0]===rfilter);$('#rtitle').innerHTML=`${inSel?'':`<b>${esc(stepLabel(rfilter))}</b>`}${otherListsHTML(inSel?rfilter:'')}`;   // the select names the list
     $('#filters').innerHTML='';
-    $('#stephelp').innerHTML=rfilter==='recent'?'Newest approvals first. F flags a question again; the note says why.':`Every question in this list, any status.${rdoc?'':' Pick a paper to narrow it.'}`}
+    $('#stephelp').innerHTML=''}   // owner 1 Dec ("random prose ... cut down"): the list's name says what it is
   return {base}}
 // open a step of the paper (or a list); Difficulty and Reports are Inbox sections
 function goStep(f,st){if(f==='difficulty'){location.hash='#review/difficulty';return}if(f==='reports'){location.hash='#review/reports';return}
@@ -3539,34 +3540,36 @@ function backBoxHTML(q,r){if(waitR(r)&&!q.dup_of)return waitBoxHTML(r);if(!r||!b
   for(const k of doneOpen(r,q)){const done=r.fig_done[k];const d=splitDone(done,r.fig_notes?.[k]);
     rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',d.ask||'none: redrawn by Claude in a rule sweep',d.fix||'redrawn '+d.when])}
   if(!rows.length)return '';
-  return `<div class="backbox"><h4>Back for you: your original flag and what Claude changed</h4><table><thead><tr><th></th><th>Your original flag</th><th>What Claude changed</th></tr></thead><tbody>${rows.map(([w,a,f])=>`<tr><th>${esc(w)}</th><td>${noteTxt(a)}</td><td>${noteTxt(f)}</td></tr>`).join('')}</tbody></table><div class="help">Compare with the source page and, for diagrams, the Before → now pictures below. Approve, or flag it again.</div></div>`}
+  // owner 1 Dec: "the review page is kind of giving so much a lot of which is not necessary": this table is the ONE place the original
+  //   flag and Claude's change are shown (the diagram block and the decision box no longer repeat them); short title, no help sentence
+  return `<div class="backbox"><h4>Back for you</h4><table><thead><tr><th></th><th>Your original flag</th><th>What Claude changed</th></tr></thead><tbody>${rows.map(([w,a,f])=>`<tr><th>${esc(w)}</th><td>${noteTxt(a)}</td><td>${noteTxt(f)}</td></tr>`).join('')}</tbody></table></div>`}
 function figCompareHTML(q){
-  const ks=qFigs(q); if(!ks.length) return '';
+  const ks=qFigs(q); if(!ks.length) return '';const back=backQ(q);   // owner 1 Dec: a returned item's request and fix show once, in the back box
   const row=k=>{const f=B.figs[k],dec=figDec(q,k);
     const right=f.status==='table'?dtHTML(f.table,{blank:true}):`<img class="fig" alt="Redrawn" data-k="${k}" data-kind="svg">`;
     const done=reviews['q'+q.id]?.fig_done?.[k]; const hasV1=f.status!=='table'&&f.cls!=='table_drawn';
     const mode=figMode[k]||(done&&!dec?'before':'side');
     const tabs=f.status==='table'?'':`<div class="seg" role="group" aria-label="View">${[['side','Side by side'],['overlay','Overlay'],...(hasV1?[['before','Before → now']]:[])].map(([m,l])=>`<button class="segb" data-fmode="${k}" data-m="${m}" aria-pressed="${m===mode}">${l}</button>`).join('')}</div>`;
-    const ov=f.ov?`<div class="help">Overlap with the original: <b>${Math.round(f.ov[0]*100)}%</b> of the original's ink lies on the redraw and <b>${Math.round(f.ov[1]*100)}%</b> of the redraw's ink lies on the original (within 2 px). Thin lines against thick scanned strokes and different stipple dots lower this without being errors.</div>`:'';
+    const ov=f.ov?`<div class="help" title="${Math.round(f.ov[0]*100)}% of the original's ink lies on the redraw and ${Math.round(f.ov[1]*100)}% of the redraw's ink lies on the original (within 2 px). Thin lines against thick scanned strokes and different stipple dots lower this without being errors.">Overlap <b>${Math.round(f.ov[0]*100)}%</b> · <b>${Math.round(f.ov[1]*100)}%</b></div>`:'';
     // checker 20 Nov flags "original image missing" (Girraween Q3, twice) and "original image is missing. Find and put it there" (Hornsby
     // Q18): a sketch Claude drew for a worked solution has no original (figures row page 0, no box; bank fig.no). Say so in the box.
-    const orig=f.no?`<figure><figcaption>Original</figcaption><p class="rv-nov1">No original: the paper has no diagram here. Claude drew this sketch for the worked solution, so check it against the solution's working.</p></figure>`:`<figure><figcaption>Original</figcaption><img class="fig" alt="Original" data-k="${k}" data-kind="png"></figure>`;
+    const orig=f.no?`<figure><figcaption>Original</figcaption><p class="rv-nov1">No original: Claude drew this for the worked solution.</p></figure>`:`<figure><figcaption>Original</figcaption><img class="fig" alt="Original" data-k="${k}" data-kind="png"></figure>`;
     const views={
-      side:`<div class="cmp">${orig}<figure><figcaption>${f.status==='table'?'As a table':'Redrawn (now)'}</figcaption>${right}</figure></div>`,
+      side:`<div class="cmp">${orig}<figure><figcaption>${f.status==='table'?'As a table':'Redrawn'}</figcaption>${right}</figure></div>`,
       overlay:`<figure class="ovfig"><figcaption><span style="color:#e12d2d">■ only in original</span> · <span style="color:#285ae6">■ only in redraw</span> · <span style="color:var(--ink)">■ both</span></figcaption><img class="fig" alt="Overlay of original and redraw" data-k="${k}" data-kind="ov"></figure>${ov}`,
-      before:`${done?doneHTML(done,reviews['q'+q.id]?.fig_notes?.[k]):''}<div class="cmp3">${orig}<figure><figcaption>Before (the version you reviewed)</figcaption><img class="fig" alt="First redraw" data-k="${k}" data-kind="v1"></figure><figure><figcaption>Now</figcaption>${right}</figure></div>`};
+      before:`${done&&!back?doneHTML(done,reviews['q'+q.id]?.fig_notes?.[k]):''}<div class="cmp3">${orig}<figure><figcaption>Before</figcaption><img class="fig" alt="First redraw" data-k="${k}" data-kind="v1"></figure><figure><figcaption>Now</figcaption>${right}</figure></div>`};
     return `<div class="figrow">${tabs}${views[f.status==='table'?'side':mode]}
       <div class="row">${f.status==='approx'?'<span class="badge b-scan">estimated shape</span>':''}${f.check==='fixed'?'<span class="badge b-acc">fixed by checker</span>':''}${f.check==='concern'?'<span class="badge b-bad">checker concern</span>':''}
         ${dec?`<span class="badge ${dec==='approved'?'b-ok':dec==='changes'?'b-gen':'b-bad'}">${dec==='approved'?'redraw approved':dec==='changes'?'changes requested':'keeping original'}</span>`:''}</div>
-      ${!dec&&done&&mode!=='before'?doneHTML(done,reviews['q'+q.id]?.fig_notes?.[k]):''}
+      ${!dec&&done&&!back&&mode!=='before'?doneHTML(done,reviews['q'+q.id]?.fig_notes?.[k]):''}
       ${dec==='changes'&&reviews['q'+q.id]?.fig_notes?.[k]?`<div class="callout"><b>Your request:</b> ${noteTxt(reviews['q'+q.id].fig_notes[k])}</div>`:''}
       ${f.notes?`<details class="help"><summary>What was changed</summary>${esc(f.notes).split(' | ').map(x=>`<div>${x}</div>`).join('')}</details>`:''}${f.check_notes&&f.check!=='pass'?`<div class="help"><b>Checker:</b> ${noteTxt(f.check_notes)}</div>`:''}
       <div class="row"><button class="act ok" data-fig="${k}" data-v="approved">Use redraw</button><button class="act" data-figreq="${k}">Request changes</button><button class="act warn" data-fig="${k}" data-v="rejected">Keep original</button></div>
-      <div class="req" data-reqbox="${k}" hidden><label class="help" for="rq-${k}">What should change in the redraw? Claude redraws it from this note in the next session.</label><textarea id="rq-${k}" placeholder="e.g. Make it match the original sketch proportions; label the angle at B as 30°">${esc(reviews['q'+q.id]?.fig_notes?.[k]||'')}</textarea><div class="row"><button class="act ok" data-reqsave="${k}">Save request</button><button class="act ghost" data-reqcancel="${k}">Cancel</button></div></div></div>`};
+      <div class="req" data-reqbox="${k}" hidden><label class="help" for="rq-${k}">What should change?</label><textarea id="rq-${k}" placeholder="e.g. Make it match the original sketch proportions; label the angle at B as 30°">${esc(reviews['q'+q.id]?.fig_notes?.[k]||'')}</textarea><div class="row"><button class="act ok" data-reqsave="${k}">Save request</button><button class="act ghost" data-reqcancel="${k}">Cancel</button></div></div></div>`};
   const pend=ks.filter(k=>figDec(q,k)!=='approved'), ok=ks.filter(k=>figDec(q,k)==='approved');
   const okBlock=ok.length?`<details class="figdone"><summary>✓ ${ok.length} diagram${ok.length>1?'s':''} approved · show comparison</summary>${ok.map(row).join('')}</details>`:'';
   if(!pend.length) return okBlock;   // nothing to decide: stay out of the way of the question and solution
-  return `<div class="section"><h4>Diagrams to check · original vs redraw</h4>${pend.map(row).join('')}
+  return `<div class="section"><h4>Diagrams</h4>${pend.map(row).join('')}
     ${pend.length>1?`<div class="row"><button class="act ok" id="figAll">Use all redraws on this question <kbd>D</kbd></button></div>`:''}${okBlock}</div>`;
 }
 function tagEditHTML(q,p){
@@ -3639,7 +3642,8 @@ function pendingFlags(){let n=0,nq=0;(B?.questions||[]).forEach(q=>{if(!waitQ(q)
 //   as a comment (comments capability, sendToClaude, from the click itself), which wakes the standing flag-watcher session at once
 //   (FLAGS.md "Instant runs"); the runs doc stays the record and the fallback (hourly shift check, night run) when no session can take it
 const FLR={runs:[],sub:0,cm:null,cs:null,
-  watch(){if(this.sub||!db)return;this.sub=1;window.claude?.use?.('comments').then(c=>{this.cm=c;return c?.canSendToClaude?.()}).then(v=>{this.cs=v||null},()=>{});try{db.collection('runs').onSnapshot(s=>{this.runs=QG.docs(s).filter(r=>r.kind==='flags');if(view==='review')renderReview()},()=>{this.sub=0})}catch(e){this.sub=0}},
+  watch(){if(this.sub||!db)return;this.sub=1;window.claude?.use?.('comments').then(c=>{this.cm=c;return c?.canSendToClaude?.()}).then(v=>{this.cs=v||null},()=>{});try{db.collection('runs').onSnapshot(s=>{this.runs=QG.docs(s).filter(r=>r.kind==='flags');this.draw()},()=>{this.sub=0})}catch(e){this.sub=0}},
+  draw(){if(view==='review')renderReview();else if(view==='inbox')renderInbox()},   // owner 1 Dec: the request's state shows on the Inbox's waiting card too
   last(){return this.runs.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0]||null},
   async ask(btn){if(!db){toast('Needs the shared database (open the page in claude.ai)');return}const id='flags_'+Date.now(),doc={kind:'flags',status:'requested',by:QG.me||null,at:new Date().toISOString()};
     const [n,nq]=pendingFlags();let now=false;
@@ -3647,7 +3651,7 @@ const FLR={runs:[],sub:0,cm:null,cs:null,
       await this.cm.sendToClaude({anchor,text:`Fix my flags now: ${n} flag${n===1?'':'s'} in ${nq} question${nq===1?'':'s'} waiting (request runs/${id}). Please run FLAGS.md and hand them back.`});now=true}
       catch(e){console.warn('Fix my flags now: not sent to Claude at once',e?.code||e);this.cs=null}
     if(now)doc.instant=true;
-    try{await db.doc('runs/'+id).set(doc);this.runs.push({id,...doc});toast(now?'Sent to Claude: starting now':'Sent to Claude');renderReview()}catch(e){toast('Could not send ('+(e?.code||e?.message||'unknown error')+'). Try again in a moment.');console.warn('Fix my flags now: write refused',e)}}};   // 23 Nov: the checker reports the button "not working" and no runs/flags_* doc was written since 20 Nov: the code makes the next failure diagnosable
+    try{await db.doc('runs/'+id).set(doc);this.runs.push({id,...doc});toast(now?'Sent to Claude: starting now':'Sent to Claude');this.draw()}catch(e){toast('Could not send ('+(e?.code||e?.message||'unknown error')+'). Try again in a moment.');console.warn('Fix my flags now: write refused',e)}}};   // 23 Nov: the checker reports the button "not working" and no runs/flags_* doc was written since 20 Nov: the code makes the next failure diagnosable
 // when Claude picks a request up: read from the page database (progress/night: flagcheck, written when the scheduled check changes,
 // and time, the night run's), not typed in (owner 21 Nov: "make sure there's no hanging numbers anywhere which can go stale")
 const FLR_WHEN=()=>`Claude checks ${esc(QG.night?.flagcheck||'during the checker\'s shift')}; otherwise at the night run${QG.night?.time?` (${esc(QG.night.time)})`:''}.`;
@@ -3662,12 +3666,19 @@ function runLine(r){const when=clockT(r.done_at||r.at),res=String(r.result||''),
     :fixed?`Fixed ${fixed} flag${fixed===1?'':'s'}; live since ${when}.`+(wait?` ${wait} wait${wait===1?'s':''} for Steve.`:'')
     :/nothing (open|waiting|to fix)/i.test(res)?`Last checked ${when}: nothing was waiting.`:`Last run finished ${when}.`+(wait?` ${wait} wait${wait===1?'s':''} for Steve.`:'');
   return `<span class="rv-runline">${esc(s)}</span>${isOwnerV()&&res?`<details class="rv-runlog"><summary>Details</summary><p>${esc(res)}</p></details>`:''}`}
-function handoffHTML(){const [n,nq]=pendingFlags();FLR.watch();const r=FLR.last(),act=r&&(r.status==='requested'||r.status==='running');
+// card: the Inbox's "Flags waiting for Claude" card. Owner 1 Dec ("Are these flags not similar?"): the card and the hand-off row were the
+//   same thing twice; now one element: count, title, "N flags" and where the request stands (or Fix my flags now); when Claude picks it up
+//   (FLR_WHEN) is the hover title, not a sentence. Elsewhere (the Diagrams step) the same line without the card frame.
+// owner 23 Nov: "why don't these numbers match" (the card "35 Flags waiting for Claude" counted QUESTIONS, the banner said "43 flags waiting
+//   for Claude (35 questions)"): the card says it counts questions and gives the flag count (pendingFlags)
+function handoffHTML(card){const [n,nq]=pendingFlags();FLR.watch();const r=FLR.last(),act=r&&(r.status==='requested'||r.status==='running');
   const t=x=>x?new Date(x).toLocaleString('en-AU',{weekday:'short',hour:'numeric',minute:'2-digit'}):'';
-  const st=act?(r.status==='running'?`<b>Claude is fixing them</b> (started ${t(r.started||r.at)}). They come back under "Fixed and back for you".`:`<b>Sent to Claude</b> ${t(r.at)}. ${r.instant?'Claude should start within a few minutes.':FLR_WHEN()}`)
+  const st=act?(r.status==='running'?`<span class="rv-hst">Claude is fixing them (started ${t(r.started||r.at)})</span>`:`<span class="rv-hst" title="${r.instant?'Claude should start within a few minutes.':FLR_WHEN()}">Sent to Claude ${t(r.at)}</span>`)
     :r&&(r.status==='done'||r.status==='failed')&&Date.now()-(parseT(r.done_at||r.at)||0)<864e5?runLine(r):'';
   if(!n&&!act)return st?`<div class="handoff">${st}</div>`:'';
-  return `<div class="handoff${act?'':' due'}"><b>${n} flag${n===1?'':'s'} waiting for Claude</b> <span class="muted">(${nq} question${nq===1?'':'s'})</span>${act?` · ${st}`:` <button type="button" class="act ok" data-flr>Fix my flags now</button><span class="muted"> ${FLR_WHEN()}</span>${st?` ${st}`:''}`}</div>`}
+  const btn=act?'':`<button type="button" class="act ok" data-flr title="${FLR_WHEN()}">Fix my flags now</button>`,fl=`${n} flag${n===1?'':'s'}`;
+  if(card&&n)return `<section class="icard rv-wait" data-card="waiting"><a class="ihead" href="#review/list/waiting"><span class="ict">${nq}</span><span class="itx"><b>Question${nq===1?'':'s'} with flags waiting for Claude</b><span class="iwhat">${fl}${act?` · ${st}`:''}</span></span><span class="igo" aria-hidden="true">→</span></a>${act?'':`<div class="rv-hrow">${btn}${st?` ${st}`:''}</div>`}</section>`;
+  return `<div class="handoff${act?'':' due'}"><b>${fl} waiting for Claude</b> <span class="muted">(${nq} question${nq===1?'':'s'})</span>${act?` · ${st}`:` ${btn}${st?` ${st}`:''}`}</div>`}
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-flr]')){const b=e.target.closest('[data-flr]');b.disabled=true;FLR.ask(b)}});
 function renderDiag(){
   const q=rlist[ridx];
@@ -3679,11 +3690,11 @@ function renderDiag(){
   const ks=chkFigs(q), r=reviews['q'+q.id]||{};
   $('#rout').innerHTML=handoffHTML()+`<div class="dwrap"><div class="dmain">
     <div class="row"><b style="font-size:18px">${qid(q)}</b><span class="muted">${esc(srcLine(q))} · ${ks.length} diagram${ks.length>1?'s':''}</span></div>
-    ${ks.map((k,i)=>{const f=B.figs[k],dec=r.fig?.[k];return `<div class="dq${dec?' decided':''}"><div class="dnum">${ks.length>1?`<kbd>${i+1}</kbd> Diagram ${i+1} of ${ks.length} · `:''}${/_s\d+$/.test(k)?'solution':'question'} · <span class="conf c${figRisk(k)[1]}" title="${esc(riskTxt(k))}">${figRisk(k)[0]} confidence</span> <span class="muted">${esc(figRisk(k)[2])}</span></div><div class="cmp">${f.no?`<figure><figcaption>Original</figcaption><p class="rv-nov1">No original: the paper has no diagram here. Claude drew this sketch for the worked solution, so check it against the solution's working.</p></figure>`:`<figure><figcaption>Original</figcaption><img class="fig" alt="Original" data-k="${k}" data-kind="png"></figure>`}<figure><figcaption>${f.status==='table'?'As a table':'Redrawn'}</figcaption>${f.status==='table'?dtHTML(f.table,{blank:true}):`<img class="fig" alt="Redrawn" data-k="${k}" data-kind="svg">`}</figure></div>
+    ${ks.map((k,i)=>{const f=B.figs[k],dec=r.fig?.[k];return `<div class="dq${dec?' decided':''}"><div class="dnum">${ks.length>1?`<kbd>${i+1}</kbd> Diagram ${i+1} of ${ks.length} · `:''}${/_s\d+$/.test(k)?'solution':'question'} · <span class="conf c${figRisk(k)[1]}" title="${esc(riskTxt(k))}">${figRisk(k)[0]} confidence</span> <span class="muted">${esc(figRisk(k)[2])}</span></div><div class="cmp">${f.no?`<figure><figcaption>Original</figcaption><p class="rv-nov1">No original: Claude drew this for the worked solution.</p></figure>`:`<figure><figcaption>Original</figcaption><img class="fig" alt="Original" data-k="${k}" data-kind="png"></figure>`}<figure><figcaption>${f.status==='table'?'As a table':'Redrawn'}</figcaption>${f.status==='table'?dtHTML(f.table,{blank:true}):`<img class="fig" alt="Redrawn" data-k="${k}" data-kind="svg">`}</figure></div>
       ${dec?`<span class="badge ${dec==='approved'?'b-ok':'b-bad'}">${dec==='approved'?'approved':'flagged: '+noteTxt(r.fig_notes?.[k]||'')}</span>`:''}${f.notes?`<details class="help"><summary>What the redraw changed</summary>${esc(f.notes).split(' | ').slice(-2).map(x=>`<div>${x}</div>`).join('')}</details>`:''}</div>`}).join('')}
     <details class="help"><summary>Question text</summary><div class="qtext">${qBody(q,'review')}</div></details>
     <div class="row keys"><button class="act ok" id="dA"><kbd>A</kbd> Approve</button><button class="act warn" id="dF"><kbd>F</kbd> Flag</button><span class="help"><kbd>J</kbd> previous · <kbd>K</kbd> next</span></div>
-    <div class="flagbox" id="flagbox" hidden>${ks.length>1?`<div class="row" id="flagpick">${ks.map((k,i)=>`<label class="pick"><input type="checkbox" data-fk="${k}"> ${i+1}</label>`).join('')}<span class="help">Which diagram? Press its number (press again to untick; several allowed), then type the reason. None picked = all.</span></div>`:''}<label class="help" for="flagtxt">What's wrong? <kbd>Enter</kbd> sends the flag, <kbd>Esc</kbd> cancels.</label><input id="flagtxt" type="text" placeholder="e.g. label B is on the wrong vertex"></div>
+    <div class="flagbox" id="flagbox" hidden>${ks.length>1?`<div class="row" id="flagpick">${ks.map((k,i)=>`<label class="pick"><input type="checkbox" data-fk="${k}"> ${i+1}</label>`).join('')}<span class="help">Which diagram? Press its number; none = all.</span></div>`:''}<label class="help" for="flagtxt">What's wrong? <kbd>Enter</kbd> sends the flag, <kbd>Esc</kbd> cancels.</label><input id="flagtxt" type="text" placeholder="e.g. label B is on the wrong vertex"></div>
   </div></div>`;
   hydrate($('#rout'),q,'review'); typeset($('#rout'));
   $('#dA').onclick=()=>diagDecide('approved'); $('#dF').onclick=openFlag;
@@ -3794,16 +3805,16 @@ function renderReview(){RUNDO.render();
     <div class="row">${d.parse_path?`<span class="badge ${d.parse_path==='scan'?'b-scan':'b-acc'}">${esc(d.parse_path)}</span>`:''}
       ${q.tri?'':`${q.queues.includes('review')?'<span class="badge b-bad">parse flagged</span>':''}`}
       ${r?.status==='approved'&&openFix(r,q)?`<span class="badge b-gen" title="The question and solution were approved; a diagram was redrawn after that and needs your OK">text approved · redrawn diagram needs your OK</span>`:r?.status?`<span class="badge ${r.status==='approved'?'b-ok':'b-bad'}">${r.status}</span>`:''}
-      <span class="muted" style="font-size:13px">${esc(docLabel(d))} · Section ${esc(q.section||'–')}${q.marks!=null?' · '+q.marks+(q.marks===1?' mark':' marks'):''}</span></div>
+      <span class="muted" style="font-size:13px">Section ${esc(q.section||'–')}${q.marks!=null?' · '+q.marks+(q.marks===1?' mark':' marks'):''}</span></div>
     <h3 style="margin:0;font-size:20px">${qid(q)} <span class="muted" style="font-size:15px;font-weight:400">${esc(srcLine(q))}</span></h3>
     ${rfilter==='sample'?sampleBanner(q.doc):''}${rfilter==='decide'&&RMODE==='paper'?PCALL.html(docIds(q.doc)):''}${whyHTML(q)}
     ${q.decide?`<div class="callout"><b>Needs your decision:</b> ${tex(q.decide)}</div>`:''}${q.review_note&&!/^scan (path|transcription)[^|;]*$/i.test(q.review_note.trim())?`<details class="figdone" style="color:var(--muted)"><summary style="color:var(--warn)">Transcription notes</summary><div class="help">${noteTxt(q.review_note)}</div></details>`:''}${rel?`<div class="help">Also appears as: ${esc(rel)}</div>`:''}
     ${figCompareHTML(q)}
     <div class="section"><h4>Question as it will appear</h4>${qBody(q,'review')}</div>
-    <div class="decision">${r?.status==='flagged'&&r?.fixed?.note?`<div class="callout"><div><b>Your original flag:</b> ${noteTxt(r.note||'(no note written)')}</div><div><b>What Claude changed:</b> ${noteTxt(fixTxt(r.fixed.note))}</div><div class="help">Compare with the page scan above, then approve or flag again.</div></div>`:r?.note?`<div class="help"><b>Your note:</b> ${noteTxt(r.note)}</div>`:''}
-      <div class="row"><button class="act ok" id="approve"><kbd>A</kbd> Approve question + solution</button><span class="help">Approving also approves any model-written solution shown here that you haven't rejected.</span><button class="act warn" id="flag"><kbd>F</kbd> Flag</button>
+    <div class="decision">${r?.note&&!backQ(q)?`<div class="help"><b>Your note:</b> ${noteTxt(r.note)}</div>`:''}
+      <div class="row"><button class="act ok" id="approve" title="Also approves any model-written solution shown here that you haven't rejected"><kbd>A</kbd> Approve question + solution</button><button class="act warn" id="flag"><kbd>F</kbd> Flag</button>
       <button class="act ghost" id="ztog" aria-pressed="${needsZ(q)}" title="Use when the question refers to a z-score table that is not printed with it: exams with this question get the table on the last page">${needsZ(q)?'✓ ':''}Z-score table at the back</button>
-      <span class="help">${db?'Decisions save for everyone with access.':'Saving is off in this view; decisions are not kept.'}</span></div>
+      ${db?'':'<span class="help">Saving is off in this view; decisions are not kept.</span>'}</div>
       <div class="flagbox" id="qflag" hidden><label class="help" for="note">What's wrong? <kbd>Enter</kbd> sends the flag, <kbd>Esc</kbd> cancels.</label><input id="note" type="text" placeholder="e.g. Part (b) is missing the integral bounds" value="${esc(r?.status==='flagged'?r.note||'':'')}"></div></div>`;
   hydrate($('#rout'),q,'review'); hydrate($('#src'),q,'review'); typeset($('#rout'));
   $('#approve').onclick=()=>decide('approved'); $('#flag').onclick=openQFlag;
@@ -3985,7 +3996,7 @@ function renderPapers(){
   const th=(k,l,num)=>`<th class="sortable${num?' num':''}" data-sort="${k}" aria-sort="${PF.sort===k?(PF.dir==='asc'?'ascending':'descending'):'none'}">${l}${PF.sort===k?`<span class="ar">${PF.dir==='asc'?'▲':'▼'}</span>`:''}</th>`;
   const T=k=>rows.reduce((n,r)=>n+r[k],0);
   const tot={q:rows.reduce((n,r)=>n+r.qs.length,0),u:rows.reduce((n,r)=>n+r.uq.length,0)};
-  if(!$('#pfil')) $('#papersList').innerHTML=`<h2>Papers</h2><p class="sub" id="psub"></p><p class="sub">Open a paper to walk its review top to bottom: your calls, flagged, topics, diagrams, spot-check.</p>
+  if(!$('#pfil')) $('#papersList').innerHTML=`<h2>Papers</h2><p class="sub" id="psub"></p>
   <div class="pfil" id="pfil"><input id="pfQ" type="search" placeholder="Search papers, e.g. Baulkham, NESA, 2025" aria-label="Search papers">
   <select id="pfYear" aria-label="Year"></select><select id="pfTask" aria-label="Task"></select>
   <select id="pfSrc" aria-label="Source"><option value="">Digital and scans</option><option value="digital">Digital only</option><option value="scan">Scans only</option></select>
@@ -4095,7 +4106,7 @@ function renderProcesses(){const box=$('#procBox'),pv=$('#processesView');if(!bo
   const run=runningNow(),que=queueItems('queued'),done=queueItems('done').reverse();
   const asked=x=>x.asked?`<p class="pasked">“${esc(String(x.asked).replace(/^["“]|["”]$/g,''))}”</p>`:'';
   const openDone=!!box.querySelector('details.pdone[open]');
-  box.innerHTML=`<p class="sub">What Claude is working on now, and what you've asked for next.${QUEUE&&QUEUE.updated?` Queue updated ${esc(ago(QUEUE.updated))}.`:''}</p>
+  box.innerHTML=`${QUEUE&&QUEUE.updated?`<p class="sub">Queue updated ${esc(ago(QUEUE.updated))}.</p>`:''}
   <section class="psec" aria-labelledby="pRunH"><h3 id="pRunH">Running now${run.length?` <span class="pcount">${run.length}</span>`:''}</h3>
   ${run.length?`<div class="pcards">${run.map(j=>`<article class="pcard"><div class="pctop"><span class="pdot" aria-hidden="true"></span><b>${esc(j.name)}</b>${j.started?`<span class="pwhen">${esc(startedAgo(j.started))}</span>`:''}</div>${j.step?`<div class="pstep">${esc(j.step)}${stepBar(j.step)}</div>`:''}${jobTimes(j)}${j.detail?`<p>${esc(j.detail)}</p>`:''}${j.src==='queue'?`<span class="ptag">From the queue</span>`:''}${asked(j)}</article>`).join('')}</div>`:'<p class="pempty">Nothing running right now.</p>'}</section>
   ${tonightHTML()}
@@ -4982,7 +4993,7 @@ const exOverall=A=>(1-A.pr/100)*A.dF+(A.pr/100)*A.dP;
 function renderSetup(){const A=exA();
   $('#exSetup').innerHTML=`<div class="exsetup">
     <section class="extopics"><div class="pagehead"><div class="eyebrow">HSC ${esc(QG.courseData.name)}</div><h2>Set up your exam</h2>
-      <p class="lead">Pick the topics to cover. Tick a box to take a whole topic, or open it to choose subtopics. Then set the marks and difficulty, and generate.</p></div>
+</div>
       <div id="exTopics"></div></section>
     <aside class="exsettings" aria-label="Exam settings">
       <div class="exgo"><button type="button" class="exgen" id="gGo">Generate exam</button>
@@ -6190,7 +6201,7 @@ function renderReports(){const box=$('#reportsBox');if(!box||!B)return;repSub();
   // owner 17 Nov: a report sent to Claude stays under Open ("Sent to Claude") until its question is approved again
   const F=REP.filter,S=new Map(REP.list.map(r=>[r.id,REP.st(r)])),cnt={open:0,resolved:0,dismissed:0,all:REP.list.length};S.forEach(s=>{const k=s==='sent'?'open':s;cnt[k]=(cnt[k]||0)+1});
   const L=REP.list.filter(r=>{const s=S.get(r.id);return F==='all'||s===F||(F==='open'&&s==='sent')});
-  box.innerHTML=`<div class="rep-top"><div><div class="rep-eyebrow">Alpha</div><h2>Question reports</h2><p class="rep-lead">Questions flagged from the exam paper for a wrong difficulty, a wrong dot point or something else. While a report is open its question is out of the bank. Apply the suggestion, send it to Claude to fix, resolve it once the bank is fixed, or dismiss it.</p></div>
+  box.innerHTML=`<div class="rep-top"><div><div class="rep-eyebrow">Alpha</div><h2>Question reports</h2></div>
       <div class="rep-seg" role="group" aria-label="Show">${[['open','Open'],['resolved','Resolved'],['dismissed','Dismissed'],['all','All']].map(([k,l])=>`<button type="button" data-rf="${k}" aria-pressed="${F===k}">${l}<span>${cnt[k]||0}</span></button>`).join('')}</div></div>
     ${L.length?`<ol class="rep-list">${L.map(r=>{const q=xq(r.question_id),m=REP.main(r),w=repWhat(r,q),s=S.get(r.id),live=s==='open'||s==='sent';
       return `<li class="rep-row" data-repid="${esc(r.id)}" data-st="${s}">
@@ -7281,7 +7292,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'a2be2c0a5e15ff4c',stale:false,t:null,at:0,
+const FRESH={build:'0d669a28f41fb4f2',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
@@ -7396,7 +7407,7 @@ const WS={view:(load('ws_view')||'mine'),setupFor:null,open:new Set(),m:null,
   setup(){const S=WS.S();
     $('#wsSetup').innerHTML=`<div class="exsetup">
       <section class="extopics"><div class="pagehead"><div class="eyebrow">HSC ${esc(QG.courseData.name)}</div><h2>Set up your worksheet</h2>
-        <p class="lead">Choose what to practise, down to single skills: open a topic, tick a row for all its skills or tick one skill. A question belongs to one skill only, the last one it needs in the teaching order.</p></div>
+</div>
         <div id="wsTopics"></div></section>
       <aside class="exsettings" aria-label="Worksheet settings">
         <div class="exgo"><button type="button" class="exgen" id="wsGo">Make worksheet</button><span class="exgohint" id="wsGoHint" hidden>Choose at least one skill to make a worksheet.</span><div id="wsResult"></div></div>

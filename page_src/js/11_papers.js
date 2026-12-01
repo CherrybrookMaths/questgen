@@ -27,7 +27,7 @@ function renderPapers(){
   const th=(k,l,num)=>`<th class="sortable${num?' num':''}" data-sort="${k}" aria-sort="${PF.sort===k?(PF.dir==='asc'?'ascending':'descending'):'none'}">${l}${PF.sort===k?`<span class="ar">${PF.dir==='asc'?'▲':'▼'}</span>`:''}</th>`;
   const T=k=>rows.reduce((n,r)=>n+r[k],0);
   const tot={q:rows.reduce((n,r)=>n+r.qs.length,0),u:rows.reduce((n,r)=>n+r.uq.length,0)};
-  if(!$('#pfil')) $('#papersList').innerHTML=`<h2>Papers</h2><p class="sub" id="psub"></p><p class="sub">Open a paper to walk its review top to bottom: your calls, flagged, topics, diagrams, spot-check.</p>
+  if(!$('#pfil')) $('#papersList').innerHTML=`<h2>Papers</h2><p class="sub" id="psub"></p>
   <div class="pfil" id="pfil"><input id="pfQ" type="search" placeholder="Search papers, e.g. Baulkham, NESA, 2025" aria-label="Search papers">
   <select id="pfYear" aria-label="Year"></select><select id="pfTask" aria-label="Task"></select>
   <select id="pfSrc" aria-label="Source"><option value="">Digital and scans</option><option value="digital">Digital only</option><option value="scan">Scans only</option></select>

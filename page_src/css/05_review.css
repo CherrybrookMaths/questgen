@@ -40,7 +40,8 @@
 .cmp figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px;background:none}
 .cmp figure img.fig{width:100%!important;height:auto}
 .cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
-@media (max-width:620px){.cmp3{grid-template-columns:1fr}}
+.cmp3.rv-two{grid-template-columns:repeat(2,minmax(0,1fr))}   /* owner 1 Dec: no kept Before version = no Before column */
+@media (max-width:620px){.cmp3,.cmp3.rv-two{grid-template-columns:1fr}}
 .cmp3 figure,.ovfig{margin:0;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px;background:none}
 .cmp3 figure img.fig,.ovfig img.fig{width:100%!important;height:auto}
 .cmp3 figcaption,.ovfig figcaption{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}

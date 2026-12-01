@@ -35,12 +35,13 @@ function hydrate(root,q,mode){
   });
   root.querySelectorAll('img[data-k]').forEach(im=>{
     const k=im.dataset.k, doc=k.split('_')[0];
-    if(im.dataset.kind==='ov'||im.dataset.kind==='v1'){cmps(doc).then(m=>{const v=m[im.dataset.kind+':'+k];if(v)im.src=v;else{const n=document.createElement('p');n.className='rv-nov1';n.textContent='Not kept for this diagram: compare the original with now.';im.replaceWith(n)}});return}   // owner 18 Nov screenshot: a missing picture showed a broken-image icon
+    if(im.dataset.kind==='ov'||im.dataset.kind==='v1'){cmps(doc).then(m=>{const v=m[im.dataset.kind+':'+k];if(v)im.src=v;else if(im.dataset.kind==='v1'){const f=im.closest('figure'),c=f?.parentElement;f?.remove();c?.classList.add('rv-two')}else{const n=document.createElement('p');n.className='rv-nov1';n.textContent='No overlay for this diagram.';im.replaceWith(n)}});return}   // owner 18 Nov screenshot: a missing picture showed a broken-image icon
+    // owner 1 Dec ("drop ... empty placeholder columns"): no kept earlier version = no Before column (Original | Now), not a column saying so
     if(im.dataset.kind==='svg') svgs(doc).then(m=>{if(m[k]){if(m[k].startsWith('data:image/png'))im.onload=()=>{im.style.width=Math.round(im.naturalWidth*0.32)+'px'};im.src=m[k]}else im.alt='Redraw missing'});
     else pack(doc).then(m=>{const p='figures/'+k+'.png';if(m[p]){im.onload=()=>{im.style.width=Math.round(im.naturalWidth*0.48)+'px'};im.src=m[p]}else im.alt='Image missing: '+k});
   });
   root.querySelectorAll('img[data-page]').forEach(im=>{const p=im.dataset.page,d=p.split('/').pop().split('_')[0];
-    if(!B?.docs?.[d]?.ip){im.alt='Page image removed after review (Claude can re-render it from the PDF)';im.classList.add('rv-gone');return}   // job 3
+    if(!B?.docs?.[d]?.ip){im.alt='Page image removed after review';im.classList.add('rv-gone');return}   // job 3
     pack(d).then(m=>{if(m[p])im.src=m[p]})});
 }
 

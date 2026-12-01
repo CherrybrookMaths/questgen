@@ -164,7 +164,7 @@ const exOverall=A=>(1-A.pr/100)*A.dF+(A.pr/100)*A.dP;
 function renderSetup(){const A=exA();
   $('#exSetup').innerHTML=`<div class="exsetup">
     <section class="extopics"><div class="pagehead"><div class="eyebrow">HSC ${esc(QG.courseData.name)}</div><h2>Set up your exam</h2>
-      <p class="lead">Pick the topics to cover. Tick a box to take a whole topic, or open it to choose subtopics. Then set the marks and difficulty, and generate.</p></div>
+</div>
       <div id="exTopics"></div></section>
     <aside class="exsettings" aria-label="Exam settings">
       <div class="exgo"><button type="button" class="exgen" id="gGo">Generate exam</button>

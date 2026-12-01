@@ -96,7 +96,7 @@ const WS={view:(load('ws_view')||'mine'),setupFor:null,open:new Set(),m:null,
   setup(){const S=WS.S();
     $('#wsSetup').innerHTML=`<div class="exsetup">
       <section class="extopics"><div class="pagehead"><div class="eyebrow">HSC ${esc(QG.courseData.name)}</div><h2>Set up your worksheet</h2>
-        <p class="lead">Choose what to practise, down to single skills: open a topic, tick a row for all its skills or tick one skill. A question belongs to one skill only, the last one it needs in the teaching order.</p></div>
+</div>
         <div id="wsTopics"></div></section>
       <aside class="exsettings" aria-label="Worksheet settings">
         <div class="exgo"><button type="button" class="exgen" id="wsGo">Make worksheet</button><span class="exgohint" id="wsGoHint" hidden>Choose at least one skill to make a worksheet.</span><div id="wsResult"></div></div>
