@@ -2,51 +2,55 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% checker 1 Dec: every ray at its true bearing (A 319, B 069, C 145, D 221)
 \coordinate (O) at (430,375);
-\coordinate (A) at (193,145); \coordinate (B) at (748,272); \coordinate (C) at (555,605); \coordinate (D) at (175,605);
-\draw (333,32) rectangle (626,85);
-\node at (480,58) {\textbf{NOT TO SCALE}};
+\coordinate (A) at (197,107);
+\coordinate (B) at (748,253);
+\coordinate (C) at (596,613);
+\coordinate (D) at (219,618);
 \draw (A)--(B)--(C)--(D)--cycle;
-\draw[->] (O)--(168,121);
-\draw[->] (O)--(783,261);
-\draw[->] (O)--(579,649);
-\draw[->] (O)--(142,635);
-\draw[->] (O)--(430,237);
+\draw[->] (O)--(168,73);
+\draw[->] (O)--(790,237);
+\draw[->] (O)--(622,649);
+\draw[->] (O)--(189,652);
+\draw[->] (O)--(430,190);
 \fill (O) circle[radius=1.8pt];
-\node at (411,242) {N};
-\node at (398,375) {$O$};
-\node at (232,118) {$319^\circ$};
-\node at (768,240) {$069^\circ$};
-\node at (602,617) {$145^\circ$};
-\node at (128,590) {$221^\circ$};
-\node at (130,145) {$A$};
-\node at (800,290) {$B$};
-\node at (592,660) {$C$};
-\node at (160,658) {$D$};
-\node at (335,237) {49 m};
-\node at (621,285) {55 m};
-\node at (246,489) {43 m};
-\node at (553,516) {37 m};
+\node at (402,200) {N};
+\node at (406,376) {$O$};
+\node at (236,25) {$319^\circ$};
+\node at (773,177) {$069^\circ$};
+\node at (669,650) {$145^\circ$};
+\node at (133,615) {$221^\circ$};
+\node at (140,140) {$A$};
+\node at (790,311) {$B$};
+\node at (578,665) {$C$};
+\node at (242,675) {$D$};
+\node at (316,193) {49 m};
+\node at (652,336) {55 m};
+\node at (589,524) {37 m};
+\node at (303,579) {43 m};
 \def\arcp#1#2#3{plot[domain=#1:#2,samples=60,smooth] ({430+#3*cos(\x)},{375-#3*sin(\x)})}
-% bearing arcs: one track each (radius 92/104/116/128), every value written inside its own arc in the sector where that arc ends
-\draw[->] \arcp{90}{17.9}{92};
-\draw[->] \arcp{90}{-61.5}{104};
-\draw[->] \arcp{90}{-138}{116};
-\draw[->] \arcp{90}{-224.1}{128};
-\node at ({430+55*cos(48)},{375-55*sin(48)}) {$69^\circ$};
-\node at ({430+58*cos(-21.8)},{375-58*sin(-21.8)}) {$145^\circ$};
-\node at ({430+60*cos(-99.75)},{375-60*sin(-99.75)}) {$221^\circ$};
-\node at ({430+80*cos(179)},{375-80*sin(179)}) {$319^\circ$};
+% bearing arcs from N, one track each, value at the end of its own arc
+\draw[->] \arcp{90}{21}{70};
+\draw[->] \arcp{90}{-55}{88};
+\draw[->] \arcp{90}{-131}{106};
+\draw[->] \arcp{90}{-229}{124};
+\node[font=\small] at (458,339) {$69^\circ$};
+\node[font=\small] at (476,386) {$145^\circ$};
+\node[font=\small] at (417,448) {$221^\circ$};
+\node[font=\small] at (347,351) {$319^\circ$};
 % theta between N and OA
-\draw \arcp{90}{135.9}{55};
-\node at ({430+36*cos(113)},{375-36*sin(113)}) {$\theta$};
-\node at ({430+85*cos(113)},{375-85*sin(113)}) {$41^\circ$};
-% angles between the rays at O
-\draw \arcp{135.9}{222}{148};
-\node at ({430+173*cos(179)},{375-173*sin(179)}) {$98^\circ$};
-\draw \arcp{17.9}{-61.5}{148};
-\node at ({430+183*cos(-22)},{375-183*sin(-22)}) {$76^\circ$};
-\draw \arcp{-61.5}{-138}{148};
-\node at ({430+173*cos(-99.75)},{375-173*sin(-99.75)}) {$76^\circ$};
+\draw \arcp{90}{131}{64};
+\node at (414,333) {$\theta$};
+\node[font=\small] at (396,290) {$41^\circ$};
+% angles between the rays
+\draw \arcp{131}{229}{150};
+\node[font=\small] at (256,375) {$98^\circ$};
+\draw \arcp{21}{-55}{150};
+\node[font=\small] at (616,415) {$76^\circ$};
+\draw \arcp{-55}{-131}{150};
+\node[font=\small] at (421,547) {$76^\circ$};
+\draw (290,32) rectangle (583,85);
+\node at (437,58) {\textbf{NOT TO SCALE}};
 \end{tikzpicture}
 \end{document}

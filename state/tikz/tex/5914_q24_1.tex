@@ -4,9 +4,10 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \def\pp(#1,#2,#3){({220+7.1*(#1)-3.333*(#2)},{538-1.43*(#1)-2.83*(#2)-7.3*(#3)})}
 \def\bb(#1,#2,#3){({220+7.1*(#1)-3.333*(#2)},{538-1.43*(#1)-2.83*(#2)-7.3*(#3)})}
-% hidden edges (behind the balls)
-\draw \pp(0,30,0) -- \pp(40,30,0) -- \pp(40,0,0);
-\draw \pp(40,30,0) -- \pp(40,30,50);
+% back edges (behind the balls)
+% checker 1 Dec: the edges hidden behind the box are dashed
+\draw[aux] \pp(0,30,0) -- \pp(40,30,0) -- \pp(40,0,0);
+\draw[aux] \pp(40,30,0) -- \pp(40,30,50);
 \draw \pp(0,30,0) -- \pp(0,0,0);
 \draw \pp(0,30,0) -- \pp(0,30,50);
 % balls, back to front
