@@ -41,6 +41,21 @@ def _reserved_used(con, table):
     return hi
 
 
+def unrecorded_reserved(con):
+    """{table: [ids]}: rows of the id-keyed tables in the reserved range that no flag script on disk inserted. Such a row came from an
+    import tool that did not take its id from db_delta (SQLite's max(id)+1 followed a flag row up), or from a flag fix not yet recorded;
+    either way no lane can replay it (owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range). batch_check blocks."""
+    known = {}
+    for f in scripts():
+        for o in dd.read(f)[0]['ops']:
+            if o['before'] is None and o['table'] in dd.ID_TABLES: known.setdefault(o['table'], set()).add(o['key'].get('id'))
+    out = {}
+    for t in dd.ID_TABLES:
+        bad = [i for (i,) in con.execute(f'SELECT id FROM {t} WHERE id >= ? ORDER BY id', (dd.RESERVED,)) if i not in known.get(t, ())]
+        if bad: out[t] = bad
+    return out
+
+
 def new_id(con, table):
     return max(dd.RESERVED, _reserved_used(con, table) + 1)
 

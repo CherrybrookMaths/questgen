@@ -204,6 +204,16 @@ try:
         elif (_dt.datetime.now() - _dt.datetime.fromisoformat(t)).total_seconds() > 86400: W(f'page database: {c} last mirrored {t}: export and run tools/sync_pagedb.py')
 except Exception as e:
     W(f'integrity check could not run: {e}')
+# --- reserved ids (owner 30 Nov (lane plan): import ids stay below the flag lane's reserved range): a row at id >= 50,000,000 that no flag
+# script inserted cannot be replayed by any lane and would collide with the next flag row (tools/flag_edits.py unrecorded_reserved) ---
+try:
+    import flag_edits as _fe
+    _ur = _fe.unrecorded_reserved(sqlite3.connect('file:%s?mode=ro' % paths.DBS, uri=True))
+    if _ur: B('reserved ids: rows at id >= 50,000,000 that no flag script (state/work/flag_edits/) inserted: '
+              + '; '.join(f'{t} {v[:5]}' + (f' (+{len(v) - 5})' if len(v) > 5 else '') for t, v in _ur.items())
+              + '. An insert did not take its id from db_delta.new_id_sql/next_id, or a flag fix was not recorded (flag_edits.py record)')
+except Exception as e:
+    B(f'reserved id check could not run: {e}')
 # --- question keys (Fix 2; owner 14 Nov: "Ok we should run Fix 1 and 2"): every review / difficulty / exam / report key in the
 # page mirror (page_* tables, tools/sync_pagedb.py) must name a live question; bank.json keys must equal question_keys ---
 try:

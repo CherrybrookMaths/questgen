@@ -96,7 +96,9 @@ session's database as it stands:
 New ids: load.py, post_load.py, split_batch.py, load_tags_batch.py, apply_text.py, apply_diagrams.py, source_corrections.py (and
 merge_tags_v2.py, reconcile.py) take every new id from `db_delta.new_id_sql(<table>)`: the next id below 50,000,000. Flag fixes use the
 range above it; SQLite's own max(id)+1 would follow one flag row up there and collide. A new tool that inserts rows does the same
-(db_delta export refuses a batch with an id in the reserved range).
+(db_delta export refuses a batch with an id in the reserved range). Audited 1 Dec for the Message Batches run (every step run_batch.py runs):
+no other insert into an id-keyed table; question_keys, part_difficulty, related_questions and data_tables take their key from their owner
+row or paper. batch_check BLOCKS a row at id >= 50,000,000 that no flag script inserted (flag_edits.py `unrecorded_reserved`).
 
 ### Copy check before any API spend (24 Nov; owner 23 Nov: "yes I do want c as well.")
 Schools sit commercial trials under their own name, and the API import paid for papers already in the bank: 2022 NEAP AT4 (doc 277,
