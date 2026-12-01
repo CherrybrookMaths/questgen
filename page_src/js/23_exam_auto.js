@@ -35,7 +35,8 @@ function qDifOK(q,F){const band=F.band||'all',wm=F.wm||'all';if(band==='all'&&wm
 /* ---------- topics and pool ---------- */
 let _xah=null,_xahR=null;
 function xaHomes(){if(_xah&&_xahR===reviews)return _xah;const m=new Map();
-  B.questions.forEach(q=>{if(q.dup_of||q.old||q.std||!(+q.marks>0))return;const h=qHome(q);if(!h||!h.startsWith('sub:'))return;const [yl,fa]=h.slice(4).split('|');m.set(q.id,{sub:h,area:yl+'|'+fa})});
+  B.questions.forEach(q=>{if(q.dup_of||DUPQ.hold(q)||q.old||q.std||!(+q.marks>0))return;const h=qHome(q);   // owner 1 Dec: a possible copy waits for the checker (DUPQ)
+  if(!h||!h.startsWith('sub:'))return;const [yl,fa]=h.slice(4).split('|');m.set(q.id,{sub:h,area:yl+'|'+fa})});
   _xah=m;_xahR=reviews;return m}
 let _xat=null;
 function xaTree(){if(_xat)return _xat;const t={12:new Map(),11:new Map()};

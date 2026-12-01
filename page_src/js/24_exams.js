@@ -283,7 +283,7 @@ const EXPK={
 function exSideNav(){const el=$('#exSide');if(!el)return;const tree=xaTree(),homes=xaHomes(),cnt={},cntA={};let all=0;
   // owner 17 Nov (skill gates): each topic counts what browsing it would show (its own subtopics count as learnt, XG.pickExtra)
   const A=exA(),base=[...A.topics,...XG.homesOf()],L0=XG.learnt(base).L,Ls=new Map(),Lof=(k,ks)=>{if(!Ls.has(k))Ls.set(k,XG.learnt([...base,...ks]).L);return Ls.get(k)};
-  const raw={};B.questions.forEach(q=>{if(q.dup_of||!inBank(q))return;const h=homes.get(q.id);if(XG.ok(q,L0))all++;if(!h)return;raw[h.sub]=(raw[h.sub]||0)+1;const [y,fa]=h.area.split('|');
+  const raw={};B.questions.forEach(q=>{if(q.dup_of||DUPQ.hold(q)||!inBank(q))return;const h=homes.get(q.id);if(XG.ok(q,L0))all++;if(!h)return;raw[h.sub]=(raw[h.sub]||0)+1;const [y,fa]=h.area.split('|');
     if(XG.ok(q,Lof(h.sub,[h.sub])))cnt[h.sub]=(cnt[h.sub]||0)+1;if(XG.ok(q,Lof('fa:'+h.area,tree[y]?.get(fa)||[])))cntA[h.area]=(cntA[h.area]||0)+1});
   const T=EXV.pk.topic;
   el.innerHTML=`<div class="exsidehd"><b>Topics</b><button type="button" class="linkbtn exnarrow-s" data-exclose>Close</button></div><p class="ex-cntnote">${CNT_NOTE.pick}</p><button type="button" class="tb" data-pt="all" aria-current="${T==='all'}"><span>All questions</span><span class="c">${all}</span></button>`+[12,11].map(y=>{const M=EXV.mode&&EXPK.topics().size?EXPK.topics():null,fas=[...tree[y]].map(([fa,ks])=>[fa,M?ks.filter(k=>M.has(k)):ks]).filter(([,ks])=>ks.length);return fas.length?`<h3>Year ${y}</h3>`+fas.map(([fa,ks])=>{const ak=y+'|'+fa,open=EXV.pkOpen.has(ak)||T==='fa:'+ak||(T.startsWith('sub:')&&ks.includes(T));
@@ -308,7 +308,7 @@ function exFilters(){const el=$('#exMain');if(!el||el.dataset.ready)return;el.da
     <div class="excards" id="exCards"></div><button class="act exmore" id="exMore" type="button" hidden>Show more</button>`;
   ['paper','type','marks','band','wm','sort'].forEach(k=>{const s=$('#f'+k);if(s)s.value=F[k]})}
 let EXCUR=[];
-function exFiltered(){const F=EXV.pk,homes=xaHomes();let qs=B.questions.filter(q=>!q.dup_of&&inBank(q));
+function exFiltered(){const F=EXV.pk,homes=xaHomes();let qs=B.questions.filter(q=>!q.dup_of&&!DUPQ.hold(q)&&inBank(q));
   if(EXV.mode){const T=EXPK.topics();if(T.size)qs=qs.filter(q=>T.has(homes.get(q.id)?.sub))}   // an exam with no topics yet: every topic
   if(F.topic!=='all')qs=qs.filter(q=>{const h=homes.get(q.id);return h&&(F.topic.startsWith('fa:')?h.area===F.topic.slice(3):h.sub===F.topic)});
   if(F.q){const s=F.q.toLowerCase();qs=qs.filter(q=>[qid(q),qid(q).replace(' ',''),String(q.id),srcLine(q),q.stem,...q.parts.map(p=>p.latex),...q.parts.flatMap(p=>p.skills||[])].join(' ').toLowerCase().includes(s))}

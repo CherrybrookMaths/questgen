@@ -49,7 +49,8 @@ def steps(b, ids, a):
         ('diagrams', [[PY, T + 'api_import.py', 'diagrams', b, *W]]),
         ('apply_diagrams', [lambda: [PY, T + 'apply_diagrams.py', *diag()] if diag() else None]),
         # owner 25 Nov: "I thought we were checking for dupes upon import? Or at least after import?": with the diagrams redrawn, a
-        # pair whose text is nearly the same and whose numbers (text and diagram labels) all agree becomes 'duplicate' (tools/dedup.py)
+        # pair whose text is nearly the same and whose numbers (text and diagram labels) all agree becomes 'duplicate' (tools/dedup.py);
+        # owner 1 Dec "be conservative": every pair in doubt becomes 'check' (the checker's call in the paper's review)
         ('dupes', [[PY, T + 'dedup.py', '--numbers', *map(str, ids)]]),
         ('prep_verify', [[PY, T + 'prep_verify.py', b, *map(str, ids)]]),
         ('verify', [[PY, T + 'api_import.py', 'verify', b, *W]]),

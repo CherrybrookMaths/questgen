@@ -1524,6 +1524,8 @@ async function reviewFlow(browser, base, seed) {
         // 25 Nov (duplicate sweep): a paper's spot-checked High diagram (stable 10%, spotSet) moves to another question when the one it was
         // on becomes a hidden copy, and the new one is undecided (2020 Moorebank AT4, 1299, and 2022 NEAP AT4, 277, after copies in them were hidden)
         spot: [...new Set(B.questions.filter(q => !q.dup_of && chkFigs(q).some(k => figRisk(k)[0] === 'High' && spotSet().has(k) && !reviews['q' + q.id]?.fig?.[k])).map(q => String(mainDoc(q.doc))))],
+        // owner 1 Dec ("a duplicate checker queue ... be conservative"): a possible copy waiting for the checker's call (DUPQ) is work in its paper
+        dupq: [...new Set(B.questions.filter(q => !q.dup_of && DUPQ.pending(q).length).map(q => String(mainDoc(q.doc))))],
         all: card('papers')?.querySelector('a.imore')?.getAttribute('href'), grouped: !!card('papers')?.querySelector('.rv-bgs'), vis: [...document.querySelectorAll('#inboxBox .iprow')].filter(a => a.getClientRects().length).length,
         repDone: card('reports')?.classList.contains('idone'), repTxt: card('reports')?.innerText, lvDone: card('difficulty')?.classList.contains('idone'), lvTxt: card('difficulty')?.innerText, lvHref: card('difficulty')?.querySelector('a')?.getAttribute('href'),
         tab: document.querySelector('#todoN').textContent, sw: document.querySelector('#curN').textContent,
@@ -1531,7 +1533,7 @@ async function reviewFlow(browser, base, seed) {
     });
     errs(); assert(r.view === 'inbox' && !r.rbar, `#review opened view ${r.view} (bar shown ${r.rbar})`);
     // the fixture's workload is 1346, 323, 1601; every paper with an open call raised on it (open_decisions.json "paper_<doc>") has work too (owner 13 Nov)
-    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot])].sort();
+    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot, ...r.dupq])].sort();
     assert(r.want === wantDocs.length && r.docs.join(',') === wantDocs.join(','), `papers with work: ${r.docs.join(',')} (want ${wantDocs.join(',')})`);
     // the card opens at least 8 papers (08_review.js SHOW; 17 Nov: whole batch groups, later groups as a header line), then "Show all papers"
     assert(r.pn === String(r.want) && (r.grouped ? r.rows.length === r.want && r.vis >= Math.min(8, r.want) : r.rows.length === Math.min(8, r.want)), `Papers card says ${r.pn}, ${r.rows.length} rows (${r.vis} open, grouped ${r.grouped}), want ${r.want} (${Math.min(8, r.want)} rows)`);
@@ -1756,6 +1758,24 @@ async function reviewFlow(browser, base, seed) {
     const gone = Object.keys(ib.W).filter(d => !after.docs.map(String).includes(String(d)));
     assert(gone.includes(String(qc.doc)) && gone.every(d => [...live, qc.doc].map(String).includes(d)) && after.inbox === Object.keys(ib.W).length - gone.length, `Inbox papers after answering: ${after.inbox}, before ${Object.keys(ib.W).length}; live ${live}; qc ${qc.doc}; gone ${Object.keys(ib.W).filter(d => !after.docs.map(String).includes(String(d)))}`);
     return `paper calls ${shown.join(', ') || 'none open'}; question call on ${qc.doc} Q${qc.id}; Inbox ${Object.keys(ib.W).length} → ${after.inbox}`;
+  });
+
+  // owner 1 Dec: "Should questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should
+  // never allow duplicates through. be conservative": a pair tools/dedup.py could not call certain ('check') shows beside the newer copy
+  // in Review (Your calls and Near-duplicates), which stays out of the exam pool until the checker answers (DUPQ, 07_bank.js)
+  await check('review: a possible copy shows beside the question; the checker\'s call is stored by key and frees it for exams', page, async () => {
+    const s = await page.evaluate(() => { const q = B.questions.find(x => !x.dup_of && DUPQ.pending(x).length && x.key); if (!q) return null;
+      return {id: q.id, o: DUPQ.pending(q)[0][0].id, hold: DUPQ.hold(q), pool: xaHomes().has(q.id), calls: inFilter(q, 'decide') && isTodo(q, 'decide'), near: inFilter(q, 'duplicate')} });
+    if (!s) return 'no possible copy waiting in this bank';
+    assert(s.hold && !s.pool && s.calls && s.near, `QID ${s.id}: held ${s.hold}, in the exam pool ${s.pool}, a call ${s.calls}, in Near-duplicates ${s.near}`);
+    await page.evaluate(id => { reviewOpen(id); location.hash = '#review/list/all' }, s.id); await settle(page, 6000, 2);
+    await page.waitForSelector(`#rout [data-dupo="${s.o}"] .qbody:not(.qpend)`, {timeout: 10000});
+    const n0 = await logN();
+    await page.click(`#rout [data-dupq="different"][data-o="${s.o}"]`); await settle(page, 4000, 2);
+    const w = await writes(n0, 'reviews/k_'), r = await page.evaluate(({id, o}) => { const q = QG.byId.get(id); return {hold: DUPQ.hold(q), pool: xaHomes().has(id) || !qHome(q)?.startsWith('sub:'), left: DUPQ.pending(q).length, key: QG.byId.get(o).key} }, s);
+    errs(); assert(w.length === 1 && w[0].v.dupd?.[r.key]?.v === 'different', `writes: ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}`);
+    assert(!r.hold && r.pool && !r.left, `after "Different questions": held ${r.hold}, in the exam pool (or not an exam question) ${r.pool}, ${r.left} pair(s) left`);
+    return `QID ${s.id} ~ ${s.o}: held, then "Different questions" stored under ${r.key}`;
   });
   await page.context().close();
 

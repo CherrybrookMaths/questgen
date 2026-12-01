@@ -160,9 +160,30 @@ for q in old['questions']: q.pop('dup_of', None)
 # means approved on the page (page_reviews mirror, tools/sync_pagedb.py), so a copy the checker approved stays the one the Bank shows
 _pg_ok = {r[0] for r in db.execute("select question_id from page_reviews where status='approved' and question_id is not null")} \
     if db.execute("select 1 from sqlite_master where name='page_reviews'").fetchone() else set()
-for a, b, sim, rel in db.execute("select question_id, related_id, similarity, relation from related_questions where relation='duplicate' and question_id<related_id"):
+# owner 1 Dec: "Questions can go across courses.": a copy is hidden only WITHIN one course (each course's Bank keeps its own copy)
+_course = {d: c or 'advanced' for d, c in db.execute('select id, course from documents')}
+# owner 1 Dec: "Should questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should never
+# allow duplicates through. be conservative": a 'check' pair (tools/dedup.py) waits for the checker's call in Review, stored on the newer
+# copy's review doc as dupd {other question's key: {v: 'same'|'different', by, at}} (page_reviews mirror, tools/sync_pagedb.py; by key, so
+# it survives a dedup re-run, a re-import and a lane replay). 'same' hides one copy like a duplicate; 'different' leaves both; no call yet:
+# the newer copy carries dq [[older id, score]] and is held out of exams (07_bank.js DUPQ) until he decides.
+_qkey = dict(db.execute('select question_id, key from question_keys')) if db.execute("select 1 from sqlite_master where name='question_keys'").fetchone() else {}
+_dupd = {}
+if db.execute("select 1 from sqlite_master where name='page_reviews'").fetchone():
+    for _k, _dj in db.execute("select doc_key, data_json from page_reviews where doc_key like 'k\\_%' escape '\\' and data_json like '%dupd%'"):
+        for _ok, _v in (json.loads(_dj).get('dupd') or {}).items(): _dupd[frozenset((_k[2:], _ok))] = _v.get('v') if isinstance(_v, dict) else _v
+_pend = []
+for q in old['questions']: q.pop('dq', None)
+for a, b, sim, rel in db.execute("select question_id, related_id, similarity, relation from related_questions where relation in ('duplicate','check') "
+                                 "and question_id<related_id order by relation='check', question_id, related_id"):
     qa, qb = byid.get(a), byid.get(b)
     if not qa or not qb or qa.get('dup_of') or qb.get('dup_of'): continue
+    if _course.get(int(qa['doc'])) != _course.get(int(qb['doc'])): continue
+    if rel == 'check':
+        _v = _dupd.get(frozenset((_qkey.get(a), _qkey.get(b))))
+        if _v != 'same':
+            if _v != 'different': _pend.append((qa, qb, sim))
+            continue
     _st = lambda q: 'approved' if q['id'] in _pg_ok else (db.execute('select review_status from questions where id=?', (q['id'],)).fetchone() or [None])[0]
     score = lambda q: (_st(q) != 'approved', q.get('layout') == 'graph' and not all(o.get('fig') for o in q['options']), ('review' in q['queues']), len(q['solutions']) == 0, q['doc'] != 1346, q['id'])
     keep, drop = sorted([qa, qb], key=score)
@@ -175,7 +196,17 @@ for q in old['questions']:
     k = q.get('dup_of') and byid[q['dup_of']]
     if k and _pair[(k['doc'], q['doc'])] > _pair[(q['doc'], k['doc'])]:   # this pair mostly runs the other way: flip it
         q.pop('dup_of'); k['dup_of'] = q['id']
-print('hidden duplicates', sum(1 for q in old['questions'] if q.get('dup_of')))
+for qa, qb, sim in _pend:   # a pair still waiting for the checker: the newer copy (the later import) is held out of exams
+    if qa.get('dup_of') or qb.get('dup_of'): continue
+    o, n = sorted([qa, qb], key=lambda q: q['id'])
+    n.setdefault('dq', []).append([o['id'], sim])
+# the links the cards show ("similar to", Review's "Also appears as") come from related_questions as it is now (they were frozen at import)
+_rel = collections.defaultdict(list)
+for a, b, sim, rel in db.execute('select question_id, related_id, similarity, relation from related_questions order by question_id, related_id'):
+    if a in byid and b in byid: _rel[a].append(dict(q=b, sim=sim, rel=rel)); _rel[b].append(dict(q=a, sim=sim, rel=rel))
+for q in old['questions']: q['related'] = _rel.get(q['id'], [])
+print('hidden duplicates', sum(1 for q in old['questions'] if q.get('dup_of')), '· copies waiting for the checker (held out of exams)',
+      sum(1 for q in old['questions'] if q.get('dq')))
 # owner 12 Nov: "I don't have time to check 6000 questions" -> triage.py decides what the owner looks at (q.tri)
 TRI = json.load(open(paths.S + 'work/triage.json')) if os.path.exists(paths.S + 'work/triage.json') else {}
 for q in old['questions']:
@@ -242,6 +273,11 @@ _HELD = _hold.held_docs()
 # never be published (batch_check blocks a bank holding a held paper), so rebuild without it before any publish
 if os.environ.get('QG_WITH_HELD') == '1': _HELD = set(); print('build_bank: QG_WITH_HELD=1, held papers INCLUDED (not for publishing)')
 old['questions'] = [q for q in old['questions'] if int(q['doc']) not in _HELD]
+_live = {q['id'] for q in old['questions']}
+for q in old['questions']:   # a pending pair with a retired or held question is no pair (yet)
+    if q.get('dq'):
+        q['dq'] = [x for x in q['dq'] if x[0] in _live]
+        if not q['dq']: q.pop('dq')
 # --- end Fix 2 ---------------------------------------------------------------------------------------------------------------
 # owner 21 Nov ("make sure there's no hanging numbers anywhere which can go stale"): the Guide's database card and data-model diagram
 # read these counts (taken at each build) instead of numbers typed into the page
