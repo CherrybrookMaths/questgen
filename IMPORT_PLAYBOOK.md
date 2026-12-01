@@ -314,6 +314,12 @@ Not every grid is a table:
   that looks like a plot (increasing whole-number stems, short leaves) but that the page would draw as a grid.
 - Western Mathematics topic booklets ("Western Mathematics/Standard/<topic>.pdf", 18 files, year level unknown): owner 1 Dec: "leave them out".
   Excluded as not question papers (flag script 20261201-1525_western_out_1201).
+- Folder-scan rules v4 (owner 1 Dec: "do the scan rules and pair the epping one yeah, do that" = Accept of v4, state/work/rules_accepted.json):
+  Standard 2 is also read from the file name: Std, S2 (between spaces only: "...-CRS-S2.pdf" is Advanced), MS2, St2, MST, "Standard Maths",
+  "Maths Standard". It reclassifies only files the stage-0 rules decided by name. Copies it would have queued again are recorded as copies
+  (flag script 20261201-1555_copies_1201: WME 2023 = 308, Barker 2022 copy = 9, CTHS 2024 Std AP3 189/190 = 719). Epping Boys 2023 HSC
+  Standard Trial: exam and solutions now pair (school read from the folder; flag script 20261201-1552_schools_1201, also CHHS, Manly,
+  St George, Barker, WME), and classify_paths knows Epping Boys and Barker.
 - Display maths laid out on a grid (e.g. four integrals) is an `array`, not a table.
 
 Captions show above tables. Keep only captions printed on the paper. 70 still need a sweep.

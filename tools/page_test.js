@@ -2225,7 +2225,7 @@ async function papersLanes(browser, base, seed, fx) {
     assert(see.length === 1 && /2024 Oakhill College AT2/.test(see[0]), `See all: ${see}`);
     await page.click('#prAccept'); await settle(page, 1200, 2);
     const acc = await docs(page, 'scans');
-    assert(acc.length === 1 && acc[0].k === 'scans/rules' && acc[0].accepted === true && acc[0].version === 3 && acc[0].by === 'u_pagetest', `scans/rules ${JSON.stringify(acc)}`);
+    assert(acc.length === 1 && acc[0].k === 'scans/rules' && acc[0].accepted === true && acc[0].version === 4 && acc[0].by === 'u_pagetest', `scans/rules ${JSON.stringify(acc)}`);
     // owner 14 Nov (mockup): the rules' course guess is pre-picked, not saved: Ascham 2019 shows Advanced pressed and no paperfix yet
     const pre = await page.evaluate(() => ({c: [...document.querySelectorAll('#prCheck [data-prplace="9140"] [data-prc]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.prc),
       y: [...document.querySelectorAll('#prCheck [data-prplace="9140"] [data-pryl]')].filter(b => b.getAttribute('aria-pressed') === 'true').length, n: [...window.__pt.store.keys()].filter(k => k.startsWith('paperfix/')).length,

@@ -81,7 +81,9 @@ RULES = {
 # decide keeps its result unless one of these names it (checked: tools/classify_paths.py --proposed).
 # Patterns must stay valid in both Python `re` and JavaScript RegExp (the page applies them too, for its preview).
 RULES_PROPOSED = {
-    'version': 3,   # 21 Nov: v3 adds "Ext 1" with a space and a folder named just "12" (folder upload of 20 Nov: "Yr 12 Ext 1", "Baulkham
+    'version': 4,   # 1 Dec: v4 adds Standard 2 written in the file name (owner 1 Dec: "do the scan rules and pair the epping one yeah, do that" =
+                    # Accept of v4): "Std", "S2", "MS2", "St2", "MST", "Standard Maths", "Maths Standard" (27 Standard 2 papers had been filed as
+                    # course unknown; reclassified by hand 1 Dec). 21 Nov: v3 adds "Ext 1" with a space and a folder named just "12" (folder upload of 20 Nov: "Yr 12 Ext 1", "Baulkham
                     # Hills/12/Ext1"); owner 21 Nov: "fix the questions and do the suggested work yeah" (the suggestion: teach the folder
                     # scan the new folder names) = Accept of v3
     'course': {
@@ -90,7 +92,9 @@ RULES_PROPOSED = {
         # an "Ext 2" / "Ext2" folder
         'ext2': r'(?:^|/)[^/]*(?<![a-z])ext ?2(?![0-9])[^/]*/',
         # a "Std" / "Standard" folder ("Y12 Std/")
-        'standard': r'(?:^|/)[^/]*\b(?:std|standard)\b[^/]*/',
+        # v4 (1 Dec): or in the file name: "Y12 Std T3", "- S2 - Trial" (S2 between spaces only: "ADV-...-CRS-S2.pdf" is Advanced), "12MS2_",
+        # "St2", "MST", "Standard Maths", "HSC Math Standard"
+        'standard': r'(?:^|/)[^/]*\b(?:std|standard)\b[^/]*/|(?<![a-z0-9])(?:std|ms2|st2|mst)(?![a-z0-9])|(?<![a-z0-9-])s2(?![a-z0-9-])|standard\s+maths?|maths?\s+standard',
     },
     'year_level': {
         # a folder named just "11" ("Baulkham Hills/11/Adv/...")
@@ -103,7 +107,7 @@ RULES_PROPOSED = {
         {'key': 'ext1', 'rule': '"Ext 1" or "EXT1" (with or without a space), or a "Yr 12 Ext 1" folder', 'result': 'Extension 1'},
         {'key': 'yl11', 'rule': 'A folder named just "11" under the school', 'result': 'Year 11 (held)'},
         {'key': 'yl12', 'rule': 'A folder named just "12" under the school', 'result': 'Year 12'},
-        {'key': 'standard', 'rule': '"Std" or "Standard" as a folder', 'result': 'Standard'},
+        {'key': 'standard', 'rule': '"Std" or "Standard" as a folder, or Std, S2, MS2, St2, MST, "Standard Maths" in the file name', 'result': 'Standard'},
         {'key': 'ext2', 'rule': '"Ext 2" or "Ext2" as a folder', 'result': 'Extension 2'},
     ],
 }
@@ -250,6 +254,8 @@ SCHOOL = {
     'Caringbah': 'Caringbah High School', 'Killara': 'Killara High School', 'Knox': 'Knox Grammar School', 'Oakhill': 'Oakhill College',
     'Fort Street': 'Fort Street High School', 'Girraween': 'Girraween High School', 'Grafton': 'Grafton High School',
     'Moorebank': 'Moorebank High School', 'Ryde': 'Ryde Secondary College', 'Sydney Tech': 'Sydney Technical High School',
+    # owner 1 Dec: "pair the epping one yeah" (2023 HSC Standard Trial Exam + Solutions had no school, so they could not pair)
+    'Epping Boys': 'Epping Boys High School', 'Barker': 'Barker College',
 }
 SETTER_OK = {'NESA', 'CSSA', 'Independent', 'NEAP', 'Western Mathematics', 'MathsBank', 'ACE', 'Bookminders', 'PEM', 'QATS', 'TEC', 'Trialmaths'}   # owner: "Commercial trial papers are fine"
 SETTER_ASK = set()
