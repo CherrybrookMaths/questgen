@@ -3254,22 +3254,24 @@ async function questionKeys(browser, base, seed) {
   await check('keys: saved exams still load (old ids; keys find the copy the Bank shows)', page, async () => {
     const r = await page.evaluate(async () => {
       const ok = B.questions.filter(q => !q.dup_of && qState(q) === 'approved').slice(0, 4).map(q => q.id);
-      const hid = B.questions.find(q => q.id === 274).dup_of ? 274 : 44, vis = hid === 274 ? 44 : 274;
+      // owner 2 Dec ("Can we put the duplicate checker live?"): 274/44 (2022 CSSA Q10, one paper filed twice) is now held for the checker,
+      // not auto-hidden, so take any copy the Bank hides and the copy it shows
+      const hq = B.questions.find(q => q.dup_of && q.key && B.questions.some(v => v.id === q.dup_of && !v.dup_of)), hid = hq.id, vis = hq.dup_of;
       exmLoad({id: 'pt_old', title: 'T', sub: 'Old format', items: ok});
       const old = EX.items.slice();
-      exmLoad({id: 'pt_key', title: 'T', sub: 'With keys', items: [hid, ...ok], keys: ['2022-CSSA-AT4-Q10', ...ok.map(i => B.questions.find(q => q.id === i).key)]});
+      exmLoad({id: 'pt_key', title: 'T', sub: 'With keys', items: [hid, ...ok], keys: [hq.key, ...ok.map(i => B.questions.find(q => q.id === i).key)]});
       const key = EX.items.slice();
       const ex = await new Promise(res => db.collection('exams').onSnapshot(sn => res((sn.docs || sn).map(x => ({id: x.id, ...x.data()})))));
       const all = ex.map(x => ({id: x.id, n: (x.items || []).filter(i => xq(i)).length, m: RKEY.items(x).filter(i => xq(i)).length}));
       const n0 = window.__pt.log.length; await xSaveDb();
       const w = window.__pt.log.slice(n0).find(x => x.k === 'exams/pt_key');
-      return {ok, old, key, vis, all, w: w && w.v};
+      return {ok, old, key, vis, all, hkey: hq.key, w: w && w.v};
     });
     errs();
     assert(JSON.stringify(r.old) === JSON.stringify(r.ok), `old exam: ${JSON.stringify(r.old)} vs ${JSON.stringify(r.ok)}`);
     assert(r.key[0] === r.vis && r.key.length === r.ok.length + 1, `keyed exam: ${JSON.stringify(r.key)}, visible copy ${r.vis}`);
     assert(r.all.every(x => x.m >= x.n), `saved exams lose questions: ${JSON.stringify(r.all.filter(x => x.m < x.n))}`);
-    assert(r.w && Array.isArray(r.w.keys) && r.w.keys.length === r.w.items.length && r.w.keys[0] === '2022-CSSA-AT4-Q10', `saved: ${JSON.stringify(r.w && {items: r.w.items, keys: r.w.keys})}`);
+    assert(r.w && Array.isArray(r.w.keys) && r.w.keys.length === r.w.items.length && r.w.keys[0] === r.hkey, `saved: ${JSON.stringify(r.w && {items: r.w.items, keys: r.w.keys})}`);
     assert(r.all.length > 0, 'no saved exams in the fixture');
     return `old-format exam loads ${r.old.length}/${r.ok.length}; hidden copy → ${r.vis}; ${r.all.length} fixture exams load; save writes keys`;
   });
