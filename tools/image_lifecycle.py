@@ -127,14 +127,27 @@ def main():
     by_doc = {}
     for k, v in crops.items(): by_doc.setdefault(KEY_DOC.match(k).group(1), {})[k] = v
     moved, kept, dropped = [], 0, 0
+    # 2 Dec: an approved figure's crop was dropped even when the figure has no redraw (the original crop itself was approved),
+    # so the page had nothing to draw (the s21 publish's page test: 2846_q8_1, 5879_q15_1, 5844_q3_1, 5844_q17_4; about 116 in all).
+    # A crop goes only when a redraw stands in for it; crops dropped that way earlier come back from archive/img_cleared/
+    redrawn = set(groups('svg'))
     for d in sorted(cleared):
         m = load(img[d])
         for p, v in m.items():
             if not p.startswith('figures/'): continue
             k = p[len('figures/'):-len('.png')]
-            if k in approved: dropped += 1; continue
+            if k in approved and k in redrawn: dropped += 1; continue
             by_doc.setdefault(str(d), {})[p] = v; kept += 1
         moved.append(d)
+    back = 0
+    for a in sorted(glob.glob(P + 'archive/img_cleared/*.json')):
+        d = os.path.basename(a)[:-5]
+        if not d.isdigit() or int(d) in img: continue
+        have = by_doc.get(d, {})
+        for p, v in load(a).items():
+            if p.startswith('figures/') and p not in have and p[len('figures/'):-len('.png')] not in redrawn:
+                by_doc.setdefault(d, {})[p] = v; back += 1
+    if back: print(f'image_lifecycle: {back} crops without a redraw back from archive/img_cleared/ into data/crop')
     cmp = groups('cmp'); n_cmp = len(cmp)
     # 16 Nov (Batch 6): papers still in review get their Review overlay images ("ov:<key>": red only in the original, blue only
     # in the redraw, black both) packed from the diagram run's tikz/overlay/<key>.png, as the old pipeline did (4-colour PNG)
