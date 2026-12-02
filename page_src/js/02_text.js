@@ -71,7 +71,9 @@ function dtHTML(id,opts={}){
   const hdr=rows[Math.max(0,hr-1)]||[], uniform=(!hr||hdr.slice(lc).every(c=>lineLen(c)<=8))&&rows.every(r=>r.slice(lc).every(c=>lineLen(c)<=14));
   // owner 24 Nov (2024 HSC Std Q20, "is this table approved? Why is it like that"): a split corner cell is two labels side by side plus the
   //   gap between them (03_question.css .dgw), so its column is sized for both; it was sized as one short word and "Rate" spilled into 1%
-  const cellLen=c=>{const dg=diagSplit(c);return dg?2*Math.max(lineLen(dg[0]),lineLen(dg[1]))+3:lineLen(c)};
+  // owner 2 Dec (2026 HSC Q27, checker: "period rate column very wide"): "fix the page code.": 1.4x the wider label, not both side by side;
+  //   the cell is made tall enough to keep both labels clear of the slanted line instead (01_core.js fitDiag)
+  const cellLen=c=>{const dg=diagSplit(c);return dg?1.4*Math.max(lineLen(dg[0]),lineLen(dg[1]))+2:lineLen(c)};
   const colLen=j=>Math.max(...rows.map((r,i)=>covered.has(i+','+j)||(span[i+','+j]>1)?0:cellLen(r[j])));
   const lw=lc?Math.min(Math.max(colLen(0),4),24)*0.62+1.4:0;
   const vw=Math.min(Math.max(...rows.flatMap(r=>r.slice(lc).map(c=>lineLen(c))),3),14)*0.62+1.8;

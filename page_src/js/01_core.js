@@ -150,7 +150,7 @@ const typeset=el=>{const M=window.MathJax;const ready=Promise.all([M?.startup?.p
 // longest word (measured in the cell's own font), so headers like "Amplitude" stay whole.
 const _mctx=document.createElement('canvas').getContext('2d');
 function cellMinW(td){
-  if(td.classList.contains('dg')){const wOf=sel=>{let w=0;td.querySelectorAll(sel+' mjx-container').forEach(m=>w=Math.max(w,QG.rect(m).width));return w};const a=wOf('.dgtr'),c=wOf('.dgbl');return a+c+16}   // flag check 24 Nov 3:30 pm, measured: sized for one label the column left v334's pinned labels 0.4-6 px from the slanted line (2026 HSC Std Q27's crossed it by 3.3 px); both labels side by side plus a gap keep each in its own triangle (checker 3:16 pm: "keep it clear of the diagonal and the cell borders")   // split corner cell: labels sit diagonally, so the cell only needs the wider label plus part of the other (owner 12 Nov: "period / rate box is still too big")
+  if(td.classList.contains('dg')){const wOf=sel=>{let w=0;td.querySelectorAll(sel+' mjx-container').forEach(m=>w=Math.max(w,QG.rect(m).width));return w};const a=wOf('.dgtr'),c=wOf('.dgbl');return 1.4*Math.max(a,c)+8}   // owner 2 Dec (checker on 2026 HSC Q27: "period rate column very wide"): "fix the page code.": 1.4x the wider label; fitDiag makes the cell tall enough for the 24 Nov rule (each label clear of the slanted line)   // flag check 24 Nov 3:30 pm, measured: sized for one label the column left v334's pinned labels 0.4-6 px from the slanted line (2026 HSC Std Q27's crossed it by 3.3 px); both labels side by side plus a gap keep each in its own triangle (checker 3:16 pm: "keep it clear of the diagonal and the cell borders")   // split corner cell: labels sit diagonally, so the cell only needs the wider label plus part of the other (owner 12 Nov: "period / rate box is still too big")
   let w=0; td.querySelectorAll('mjx-container').forEach(m=>{w=Math.max(w,QG.rect(m).width)});
   const tw=document.createTreeWalker(td,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('mjx-container')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   for(let n=tw.nextNode();n;n=tw.nextNode()){const cs=getComputedStyle(n.parentElement);_mctx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -168,7 +168,18 @@ function fitOptTables(root){(root||document).querySelectorAll('table.ot').forEac
 // table is fitted again to its real column once the sheets are laid out (shrink: only ever smaller, so no page grows), see xPreview
 function scaleTables(root,shrink){(root||document).querySelectorAll('.dtwrap>table.dt:not(.ot)').forEach(t=>{const cur=shrink?(parseFloat(t.style.fontSize)||1):1;if(!shrink)t.style.fontSize='';
   const avail=t.parentElement.clientWidth, w=t.offsetWidth; if(avail>0&&w>avail+(shrink?0.5:1)) t.style.fontSize=Math.max(shrink?0.5:0.62,cur*(avail-2)/w).toFixed(3)+'em'})}
-function fitTables(root){fitTables0(root);scaleTables(root)}
+function fitTables(root){fitTables0(root);fitDiag(root);scaleTables(root)}
+// owner 2 Dec ("fix the page code."; checker: "period rate column very wide"), keeping the 24 Nov rule (checker: "keep it clear of the diagonal
+// and the cell borders"): with the narrower corner column, grow the cell's height until each pinned label sits at least 5 px clear of the
+// line from the top-left to the bottom-right corner. Top label (pinned top-right): its bottom-left corner (x1, y1) must lie above the line,
+// H >= (y1 + m) W / x1. Bottom label (pinned bottom-left, d = its height from the bottom): its top-right corner x2 must lie below it,
+// H >= (d + m) / (1 - x2 / W).
+function fitDiag(root){(root||document).querySelectorAll('table.dt th.dg').forEach(th=>{const w=th.querySelector('.dgw'),a=th.querySelector('.dgtr'),c=th.querySelector('.dgbl');if(!w||!a||!c)return;
+  for(let k=0;k<3;k++){const R=th.getBoundingClientRect(),A=a.getBoundingClientRect(),C=c.getBoundingClientRect(),W=R.width,H=R.height,m=5;
+    if(!W||!H)return;const x1=A.left-R.left,y1=A.bottom-R.top,x2=C.right-R.left,d=R.bottom-C.top;
+    if(x1<=m||x2>=W-m)return;   // a label wider than its half of the cell: leave the height alone (cellMinW sizes the column for this)
+    const need=Math.max((y1+m)*W/x1,(d+m)/(1-x2/W));if(need<=H+0.5)return;
+    w.style.minHeight=(w.getBoundingClientRect().height+need-H+1).toFixed(1)+'px'}})}
 function fitTables0(root){(root||document).querySelectorAll('table.dt:not(.ot)').forEach(t=>{   // MCQ answer tables size themselves (optTableHTML)
   const cols=[...t.querySelectorAll('colgroup col')]; if(!cols.length) return;
   const fs=parseFloat(getComputedStyle(t).fontSize)||16, lc=t.querySelector('th.rl,th.lab')?1:0;
