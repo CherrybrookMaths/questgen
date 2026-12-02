@@ -2,6 +2,7 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\useasboundingbox (0,0) rectangle (912,410);
 \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
 \coordinate (T) at (399,14); \coordinate (L) at (233,161); \coordinate (M) at (488,184);
 \coordinate (Bt) at (457,288); \coordinate (R) at (681,198);
@@ -17,7 +18,7 @@
 \foreach \p in {T,L,M,Bt,R} \fill (\p) circle[radius=4.5];
 \begin{scope}[font=\small]
 \node at (296,68) {$6$};
-\node at (463,100) {$4$};
+\node at (469,100) {$4$};
 \node at (566,87) {$11$};
 \node at (380,154) {$8$};
 \node at (568,173) {$7$};
