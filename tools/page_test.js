@@ -1821,8 +1821,8 @@ async function reviewFlow(browser, base, seed) {
     const asked = await page.evaluate(() => !!document.querySelector('#copiesBox [data-cpkeep="1"]') && !!document.querySelector('#copiesBox [data-cpkeep="2"]'));
     assert(asked && (await writes(n0, 'reviews/')).length === 0, `S did not ask which copy to keep (asked ${asked})`);
     // owner 2 Dec ("yes I want that"): each side says whether it is approved, matching qState
-    const st = await page.evaluate(() => [...document.querySelectorAll('#copiesBox [data-cpq]')].map(el => [el.querySelector('.rv-cp-st')?.textContent, qState(QG.byId.get(+el.dataset.cpq)) === 'approved']));
-    assert(st.length === 2 && st.every(([t, a]) => t === (a ? 'approved' : 'not approved yet')), `approval labels ${JSON.stringify(st)}`);
+    const labs = await page.evaluate(() => [...document.querySelectorAll('#copiesBox [data-cpq]')].map(el => [el.querySelector('.rv-cp-st')?.textContent, qState(QG.byId.get(+el.dataset.cpq)) === 'approved']));
+    assert(labs.length === 2 && labs.every(([t, a]) => t === (a ? 'approved' : 'not approved yet')), `approval labels ${JSON.stringify(labs)}`);
     await page.keyboard.press('Escape'); await settle(page, 1000, 1);
     assert(await page.evaluate(() => !!document.querySelector('#copiesBox [data-cpv="same"]')), 'Esc did not go back to S / D');
     await page.keyboard.press('s'); await settle(page, 1000, 1); await page.keyboard.press('1'); await settle(page, 3000, 2);
