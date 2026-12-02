@@ -46,6 +46,15 @@ const RKEY={_g:null,
   index(raw){const nx={...raw},{q,p}=this.groups();
     Object.entries(q).forEach(([k,ids])=>{const r=raw['k_'+k]||this.merge(ids.map(i=>raw['q'+i]).filter(Boolean));if(r)ids.forEach(i=>nx['q'+i]=r)});
     Object.entries(p).forEach(([k,ds])=>{const r=raw['p_'+k]||this.merge(ds.map(d=>raw['paper_'+d]).filter(Boolean));if(r)ds.forEach(d=>nx['paper_'+d]=r)});
+    // owner 2 Dec: "carry it over, come on.": an exact copy of a question in the other course (q.xc = [twin id, twin's paper key],
+    //   tools/build_bank.py) counts as approved, its own diagrams included, once the twin is approved (the shared k_ doc, or the twin's
+    //   paper approved in one click). Not while the shared doc is flagged or asks for a diagram change. Only this view is changed: a
+    //   write spreads the real fields (the proxy adds no keys), so nothing synthetic reaches the database.
+    B.questions.forEach(x=>{if(!x.xc||x.dup_of)return;const r=nx['q'+x.id];
+      if(r&&(r.status==='flagged'||Object.values(r.fig||{}).includes('changes')))return;
+      if(!(r?.status==='approved'||(x.xc[1]&&raw['p_'+x.xc[1]]?.status==='approved')))return;
+      const f={...(r?.fig||{})};nx['q'+x.id]={...(r||{}),status:'approved',carried:x.xc[0],_real:r||null,
+        fig:new Proxy(f,{get:(t,k)=>k in t?t[k]:(typeof k==='string'&&/_q?s?\d/.test(k)?'approved':undefined)})}});
     return nx},
   // a saved exam's questions: by key when it has keys (the copy the Bank shows), else by id
   items(x){const ks=x.keys||[];return (x.items||[]).map((id,i)=>{const k=ks[i];if(!k)return id;const g=this.groups().q[k]||[];
@@ -602,8 +611,8 @@ function renderReview(){RUNDO.render();
 async function write(q,patch,whole){   // whole: patch is the entire record (Undo puts back the record as it was, 36_undo.js)
   // owner 23 Nov: "stale page approvals": the last line of defence for any approval that reaches here from an out-of-date page
   if(!whole&&FRESH.stale&&(patch.status==='approved'||['fig','sol'].some(f=>Object.values(patch[f]||{}).includes('approved')))){FRESH.block();return false}
-  if(!whole)RUNDO.note('q',q.id,reviews['q'+q.id]);   // owner 24 Nov (one Recent decisions list): every decision can be undone exactly
-  const key=RKEY.qdoc(q); const cur=reviews['q'+q.id]||{};   // owner 14 Nov (Fix 2): stored by key, shared by every copy
+  if(!whole){const _u=reviews['q'+q.id];RUNDO.note('q',q.id,_u&&'_real' in _u?_u._real||undefined:_u)}   // owner 24 Nov (one Recent decisions list): every decision can be undone exactly
+  const key=RKEY.qdoc(q); const _rv=reviews['q'+q.id]; const cur=(_rv&&'_real' in _rv?_rv._real:_rv)||{};   // a carried approval (RKEY.index) is never written back   // owner 14 Nov (Fix 2): stored by key, shared by every copy
   const next={...(whole?{}:cur),...patch,question_id:q.id,by:me||null,at:new Date().toISOString()};if(q.key)next.key=q.key;
   RKEY.copies(q).forEach(i=>reviews['q'+i]=next); TOPICS=null; _clean=null;_esc={};_rk=null;
   if(!db){toast('Not saved: this view has no shared storage');return false}

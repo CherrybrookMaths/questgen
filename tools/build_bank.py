@@ -278,6 +278,18 @@ for q in old['questions']:   # a pending pair with a retired or held question is
     if q.get('dq'):
         q['dq'] = [x for x in q['dq'] if x[0] in _live]
         if not q['dq']: q.pop('dq')
+# owner 2 Dec: "carry it over, come on.": a question that is also in the other course (same key: an exact copy across courses, both
+# kept since "Questions can go across courses.") counts as approved where its twin is approved. xc = [twin id, twin's paper key];
+# the page (08_review.js RKEY.index) treats the copy as approved, diagrams included, when the shared k_ doc or the twin's paper is approved
+_bykey = collections.defaultdict(list)
+for q in old['questions']:
+    q.pop('xc', None)
+    if q.get('key') and not q.get('dup_of'): _bykey[q['key']].append(q)
+for _g in _bykey.values():
+    for q in _g:
+        _tw = [o for o in _g if _course.get(int(o['doc'])) != _course.get(int(q['doc']))]
+        if _tw: q['xc'] = [_tw[0]['id'], old['docs'].get(str(_tw[0]['doc']), {}).get('key')]
+print('copies across courses (approval carried from the twin):', sum(1 for q in old['questions'] if q.get('xc')))
 # --- end Fix 2 ---------------------------------------------------------------------------------------------------------------
 # owner 21 Nov ("make sure there's no hanging numbers anywhere which can go stale"): the Guide's database card and data-model diagram
 # read these counts (taken at each build) instead of numbers typed into the page
