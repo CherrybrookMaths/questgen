@@ -27,9 +27,9 @@
   \foreach \p in {0,10,...,100} {\node[anchor=west] at (\R+6,{648-6.36*\p}) {$\p\%$};}
   % categories
   \foreach \c [count=\i from 0] in {Dog,Cat,Fish,Bird,Rabbit} {\node[anchor=north] at ({186+158.5*\i},648) {\c};}
-  % cumulative line
-  \draw[line width=0.9pt] (186,{648-6.36*45}) -- (344.5,{648-6.36*74}) -- (503,{648-6.36*90}) -- (661.5,{648-6.36*96}) -- (820,{648-6.36*100});
-  \foreach \x/\p in {186/45, 344.5/74, 503/90, 661.5/96, 820/100} {\fill (\x,{648-6.36*\p}) circle (1.7pt);}
+  % cumulative line, points on the category grid lines (checker 2 Dec)
+  \draw[line width=0.9pt] ({\L+\W*1},{648-6.36*45}) -- ({\L+\W*3},{648-6.36*74}) -- ({\L+\W*5},{648-6.36*90}) -- ({\L+\W*7},{648-6.36*96}) -- ({\L+\W*9},{648-6.36*100});
+  \foreach \k/\p in {1/45, 3/74, 5/90, 7/96, 9/100} {\fill ({\L+\W*\k},{648-6.36*\p}) circle (1.7pt);}
   % titles
   \node[font=\normalsize] at (503,740) {Types of pet owned};
   \node[font=\normalsize, rotate=90] at (16,330) {Number of students};
