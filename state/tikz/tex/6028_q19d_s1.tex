@@ -2,24 +2,25 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,fill,inner sep=0pt,minimum size=0.3cm}]
-\node[v] (S) at (133,186) {}; \node[v] (n1) at (325,138) {}; \node[v] (n2) at (413,260) {};
-\node[v] (n3) at (511,66) {}; \node[v] (n4) at (725,60) {}; \node[v] (n5) at (682,210) {};
-\node[v] (n6) at (927,66) {}; \node[v] (n7) at (934,261) {}; \node[v] (T) at (1143,186) {};
+\coordinate (S) at (133,186); \coordinate (n1) at (325,138); \coordinate (n2) at (413,260);
+\coordinate (n3) at (511,66); \coordinate (n4) at (725,60); \coordinate (n5) at (682,210);
+\coordinate (n6) at (927,66); \coordinate (n7) at (934,261); \coordinate (T) at (1143,186);
 % highlighted edges of the given cut (120 and 90)
 \fill[black!15] ($(n3)!0.2cm!90:(n4)$) -- ($(n4)!0.2cm!-90:(n3)$) -- ($(n4)!0.2cm!90:(n3)$) -- ($(n3)!0.2cm!-90:(n4)$) -- cycle;
 \fill[black!15] ($(n2)!0.2cm!90:(n5)$) -- ($(n5)!0.2cm!-90:(n2)$) -- ($(n5)!0.2cm!90:(n2)$) -- ($(n2)!0.2cm!-90:(n5)$) -- cycle;
-\draw[->] (S)--(n1); \draw[->] (S)--(n2); \draw[->] (n1)--(n3); \draw[->] (n1)--(n2);
-\draw[->] (n2)--(n3); \draw[->] (n3)--(n4); \draw[->] (n4)--(n6); \draw[->] (n5)--(n3);
-\draw[->] (n5)--(n6); \draw[->] (n2)--(n5); \draw[->] (n5)--(n7); \draw[->] (n7)--(n6); \draw[->] (n6)--(T);
-\node at (231,134) {140}; \node at (252,247) {60}; \node at (403,89) {60}; \node at (342,198) {80};
+\foreach \n in {S,n1,n2,n3,n4,n5,n6,n7,T} {\node[v] (v\n) at (\n) {};}
+\draw[->] (vS)--(vn1); \draw[->] (vS)--(vn2); \draw[->] (vn1)--(vn3); \draw[->] (vn1)--(vn2);
+\draw[->] (vn2)--(vn3); \draw[->] (vn3)--(vn4); \draw[->] (vn4)--(vn6); \draw[->] (vn5)--(vn3);
+\draw[->] (vn5)--(vn6); \draw[->] (vn2)--(vn5); \draw[->] (vn5)--(vn7); \draw[->] (vn7)--(vn6); \draw[->] (vn6)--(vT);
+\node at (231,134) {140}; \node at (252,247) {60}; \node at (395,89) {60}; \node at (342,198) {80};
 \node at (449,146) {50}; \node at (624,34) {120}; \node at (850,40) {100}; \node at (628,122) {60};
-\node at (778,116) {40}; \node at (560,268) {90}; \node at (805,261) {90}; \node at (968,173) {100};
-\node at (1023,102) {200};
+\node at (784,118) {40}; \node at (560,268) {90}; \node at (805,261) {90}; \node at (968,173) {100};
+\node at (1045,96) {200};
 \node[anchor=east] at (115,186) {source}; \node[anchor=west] at (1159,186) {sink};
 % cut given in the question
 \draw[aux] plot[smooth] coordinates {(589,6) (574,83) (536,160) (503,223) (481,280) (480,340)};
 % minimum cut
 \draw[line width=0.9pt] plot[smooth] coordinates {(590,300) (598,240) (622,165) (688,113) (758,84) (790,50) (808,0)};
-\node[anchor=west] at (835,10) {min cut $=$ max flow};
+\node[anchor=west] at (840,10) {min cut $=$ max flow};
 \end{tikzpicture}
 \end{document}

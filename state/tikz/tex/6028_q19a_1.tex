@@ -12,8 +12,8 @@
 \draw[line width=2.2pt] (123,145) -- (118,126);
 \draw[line width=2.2pt] (136,145) -- (120,126);
 \draw (118,126) -- (110,104);
-% flight
-\draw[line width=0.9pt] plot[smooth, samples=60, domain=175:705] (\x,{15+0.004*(\x-385)^2});
+% flight (parabola through tee, vertex and landing point)
+\draw[line width=0.9pt] plot[smooth, samples=60, domain=175:705] (\x,{15+((\x-385)/15.811)^2});
 % flag and hole
 \fill (872,413) ellipse (22 and 7);
 \draw (878,411) -- (878,232);

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (133,55); \coordinate (B) at (390,226); \coordinate (C) at (45,268);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \foreach \p in {A,B,C} \node[pt] at (\p) {};
+  \draw (C) ++(-6.9:40) arc[start angle=-6.9,end angle=-67.5,radius=40];
+  \draw (B) ++(173.1:34) arc[start angle=173.1,end angle=213.6,radius=34];
+  \node[font=\LARGE] at (118,26) {$A$};
+  \node[font=\LARGE] at (422,236) {$B$};
+  \node[font=\LARGE] at (20,272) {$C$};
+  \node[font=\large] at (38,155) {27};
+  \node[font=\large] at (302,100) {36};
+  \node[font=\large] at (205,288) {$x$};
+  \node[font=\large] at (93,244) {$61^\circ$};
+  \node[font=\large] at (330,206) {$41^\circ$};
+  \node[font=\large] at (548,85) {Not to scale};
+\end{tikzpicture}
+\end{document}

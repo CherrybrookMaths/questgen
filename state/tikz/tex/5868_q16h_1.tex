@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,draw,minimum size=0.8cm,inner sep=0pt,font=\Large}]
+  \node[v] (A) at (305,40) {$A$};
+  \node[v] (B) at (852,78) {$B$};
+  \node[v] (C) at (1150,262) {$C$};
+  \node[v] (D) at (885,425) {$D$};
+  \node[v] (E) at (337,440) {$E$};
+  \node[v] (F) at (45,232) {$F$};
+  \node[v] (G) at (612,258) {$G$};
+  \foreach \a/\b in {A/B,A/F,A/G,B/C,B/G,B/D,F/G,F/E,G/E,G/D,D/C,E/D} \draw (\a) -- (\b);
+  \begin{scope}[every node/.style={font=\large}]
+  \node at (598,35) {25};
+  \node at (150,130) {32};
+  \node at (517,152) {33};
+  \node at (1032,148) {21};
+  \node at (765,185) {16};
+  \node at (395,270) {42};
+  \node at (905,268) {13};
+  \node at (162,358) {19};
+  \node at (523,345) {21};
+  \node at (778,328) {30};
+  \node at (1055,365) {19};
+  \node at (648,412) {52};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

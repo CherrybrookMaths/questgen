@@ -1,31 +1,31 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.2426cm, y=0.2883cm]
+\begin{tikzpicture}[x=0.2458cm, y=0.2922cm]
 \foreach \h in {4,8,...,48} \draw[black!12, line width=0.4pt] (\h,0) -- (\h,26);
 \foreach \w in {2,4,...,26} \draw[black!12, line width=0.4pt] (0,\w) -- (48,\w);
-\draw[->] (0,0) -- (50.5,0);
-\draw[->] (0,0) -- (0,27.3);
-\node at (51.6,-0.9) {$h$};
-\node at (-0.3,28.4) {$w$};
+\draw[->] (0,0) -- (49.6,0);
+\draw[->] (0,0) -- (0,27.0);
+\node at (50.8,-0.9) {$h$};
+\node at (-0.5,28.3) {$w$};
 \foreach \h in {130,134,...,178} \node[font=\footnotesize] at ({\h-130},-1.4) {\h};
-\foreach \w in {38,40,...,64} \node[font=\footnotesize] at (-2.2,{\w-38}) {\w};
-\node[font=\bfseries] at (24,28.4) {Height and weight of girls};
+\foreach \w in {38,40,...,64} \node[font=\footnotesize] at (-1.7,{\w-38}) {\w};
+\node[font=\bfseries] at (24,27.4) {Height and weight of girls};
 \draw (4,4) -- (44,24);
 \foreach \h/\w in {134/43,143/47,143/46,145/46,146/50,146/48,150/54,150/53,150/46,150/45,152/47,154/52,154/50,156/50,159/53,161/57,165/60,168/56,174/62}
-  \fill ({\h-130},{\w-38}) circle (2pt);
+  \fill ({\h-130},{\w-38}) circle (2.2pt);
 % reading at 156
 \draw (0,15) -- (26,15) -- (26,0);
-\node at (-6.5,15) {53};
+\node[font=\large] at (-5.5,14.8) {53};
 % gradient triangle
 \draw (16,10) -- (44,10) -- (44,24);
-\node[anchor=west] at (44.6,24) {62};
-\node[anchor=west] at (44.6,9.6) {48};
-\node at (44,8.2) {174};
-\node at (17.6,8.3) {146};
-\draw[<->] (46.3,11.3) -- (46.3,22.6);
-\node[anchor=west, align=left] at (47.2,17.2) {$62-48$\\$=14$};
-\draw[<->] (17,4.6) -- (40,4.6);
-\node at (34,6.2) {$174-146=28$};
+\node[anchor=west] at (44.7,24) {62};
+\node[anchor=west] at (45.3,10) {48};
+\node at (44,8.1) {174};
+\node at (17.5,8.4) {146};
+\draw[<->] (46.8,11.6) -- (46.8,21.9);
+\node[anchor=west, align=left] at (48.0,18.0) {$62-48$\\$=14$};
+\draw[<->] (16.9,5.0) -- (43.3,5.0);
+\node at (32.8,6.1) {$174-146=28$};
 \end{tikzpicture}
 \end{document}
