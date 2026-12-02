@@ -11,18 +11,14 @@
 \draw[mid] (A)--(B); \draw[mid] (C)--(B); \draw[mid] (C)--(E); \draw[mid] (B)--(E);
 \draw[mid] (B)--(D); \draw[mid] (D)--(E); \draw[mid] (E)--(F);
 \foreach \p in {S,A,C,F,T,B,E,D} \node[v] at (\p) {};
-% capacities and names
-\node at (198,77) {$14$}; \node at (283,90) {$A$}; \node at (481,77) {$8$}; \node at (686,93) {$C$};
-\node at (805,85) {$2$}; \node at (932,95) {$F$}; \node at (1008,85) {$14$};
+% capacity | flow boxes (checker 3 Dec), and names
+\newcommand\fc[3]{\node[inner sep=0pt] at (#1) {\setlength\arrayrulewidth{0.6pt}\setlength\tabcolsep{3pt}\begin{tabular}{|c|c|}\hline $#2$ & $\mathbf{#3}$\\\hline\end{tabular}};}
+\node at (283,90) {$A$}; \node at (686,93) {$C$}; \node at (932,95) {$F$};
 \node[anchor=east] at (97,113) {Start}; \node[anchor=west] at (1107,117) {Finish};
-\node at (278,208) {$6$}; \node at (492,172) {$2$}; \node at (655,198) {$4$}; \node at (833,232) {$12$};
-\node at (528,250) {$3$}; \node at (335,290) {$B$}; \node at (710,292) {$E$}; \node at (428,372) {$2$};
-\node at (622,365) {$5$}; \node at (522,433) {$D$};
-% flows (bold)
-\node at (198,45) {$\mathbf{11}$}; \node at (481,45) {$\mathbf{6}$}; \node at (812,52) {$\mathbf{2}$};
-\node at (1008,52) {$\mathbf{11}$}; \node at (276,240) {$\mathbf{5}$}; \node at (462,172) {$\mathbf{0}$};
-\node at (650,234) {$\mathbf{4}$}; \node at (556,252) {$\mathbf{3}$}; \node at (833,266) {$\mathbf{9}$};
-\node at (452,392) {$\mathbf{2}$}; \node at (648,378) {$\mathbf{2}$};
+\node at (335,290) {$B$}; \node at (710,292) {$E$}; \node at (522,433) {$D$};
+\fc{198,72}{14}{11} \fc{481,80}{8}{6} \fc{818,80}{2}{2} \fc{1008,80}{14}{11}
+\fc{250,212}{6}{5} \fc{470,170}{2}{0} \fc{643,228}{4}{4} \fc{560,310}{3}{3}
+\fc{852,245}{12}{9} \fc{434,400}{2}{2} \fc{642,378}{5}{2}
 % cut
 \draw[aux] plot[smooth] coordinates {(770,70) (764,113) (735,148) (690,164) (630,178) (562,204) (500,240) (445,290) (395,337) (355,382)};
 \end{tikzpicture}

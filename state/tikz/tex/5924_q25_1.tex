@@ -8,8 +8,11 @@
 \draw (190,48) rectangle (775,548);
 \draw[aux] (482,48)--(482,172);
 \node[align=center] at (485,320) {\halo{Lake}\\\halo{Jindabyne}};
-\node at (218,133) {13}; \node at (497,133) {8}; \node at (737,133) {10};
-\node at (218,492) {10}; \node at (748,492) {7};
+% offset arrows: box edge to the lake edge (checker 3 Dec)
+\draw[<->] (214,48)--(214,247.3); \draw[<->] (751,48)--(751,252.6);
+\draw[<->] (214,548)--(214,394.2); \draw[<->] (751,548)--(751,433.2);
+\node[anchor=west] at (222,150) {13}; \node at (497,133) {8}; \node[anchor=east] at (743,146) {10};
+\node[anchor=west] at (222,470) {10}; \node[anchor=east] at (743,500) {7};
 \node at (75,163) {North side}; \node at (75,465) {South side};
 \draw[<-] (190,15)--(430,15); \draw[->] (535,15)--(775,15); \node at (482,15) {24 km};
 \draw[<-] (855,48)--(855,272); \draw[->] (855,328)--(855,548); \node at (855,300) {30 km};

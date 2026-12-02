@@ -10,9 +10,10 @@
     \ifnum#6=1 \draw (B)--(L);\fi \ifnum#7=1 \draw (T)--(B);\fi
     \foreach \p in {L,T,R,B} \fill (\p) circle (0.09);
   \end{scope}}
-\tree{0}{0}{1}{1}{1}{0}{0}     \tree{3}{0}{1}{1}{0}{1}{0}
-\tree{0}{-1.7}{1}{1}{0}{0}{1}  \tree{3}{-1.7}{1}{0}{1}{1}{0}
-\tree{0}{-3.4}{1}{0}{1}{0}{1}  \tree{3}{-3.4}{0}{1}{1}{1}{0}
-\tree{0}{-5.1}{0}{1}{0}{1}{1}  \tree{3}{-5.1}{0}{0}{1}{1}{1}
+% same order as the solution sketch (row by row), then the two trees the sketch lacks
+\tree{0}{0}{1}{1}{0}{0}{1}     \tree{3}{0}{0}{0}{1}{1}{1}
+\tree{0}{-1.7}{1}{0}{1}{1}{0}  \tree{3}{-1.7}{1}{1}{0}{1}{0}
+\tree{0}{-3.4}{1}{1}{1}{0}{0}  \tree{3}{-3.4}{0}{1}{1}{1}{0}
+\tree{0}{-5.1}{1}{0}{1}{0}{1}  \tree{3}{-5.1}{0}{1}{0}{1}{1}
 \end{tikzpicture}
 \end{document}
