@@ -7,8 +7,9 @@
 \coordinate (A) at ({175+157*cos(108)},{187-157*sin(108)});
 \coordinate (B) at ({175+157*cos(72)},{187-157*sin(72)});
 \draw[aux] (O) -- (A); \draw[aux] (O) -- (B);
-\foreach \p in {A,B} \draw ($(O)!0.5!(\p)$) ++ (-9,-3) -- ++(18,6);
 \path ($(O)!0.5!(A)$) coordinate (MA) ($(O)!0.5!(B)$) coordinate (MB);
+% equal-length tick on each radius, at right angles to its own line (checker 2 Dec: left tick rotated like the original)
+\foreach \m in {MA,MB} \draw ($(\m)!0.121!90:(O)$) -- ($(\m)!0.121!-90:(O)$);
 \node[pt] at (O) {};
 \node at (125,17) {$A$}; \node at (222,17) {$B$}; \node at (175,207) {$O$};
 \end{tikzpicture}

@@ -7,8 +7,9 @@
 \draw[gridl] (160,33)--(690,33);
 \foreach \v in {10,20,...,70} \draw (148,453-6*\v)--(160,453-6*\v);
 \foreach \x in {259.7,343,426.2,509.6,592.8} \draw (\x,453)--(\x,463);
-\draw (218,453) rectangle (301.3,273);
-\draw (301.3,453) rectangle (384.6,243);
+% checker 2 Dec: "Make the arrow and line that points downwards to be dotted": the shared bar edge under the guide is left out so the dashes show
+\draw (301.3,453)--(218,453)--(218,273)--(301.3,273);
+\draw (301.3,273)--(301.3,243)--(384.6,243)--(384.6,453)--(301.3,453);
 \draw (384.6,453) rectangle (467.9,183);
 \draw (467.9,453) rectangle (551.2,123);
 \draw (551.2,453) rectangle (634.5,93);

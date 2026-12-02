@@ -5,8 +5,9 @@
   \def\cx{283}\def\cy{448}\def\rx{157}\def\ry{49}
   \coordinate (A) at (\cx,62);
   \draw (\cx-155.7,\cy-6.2) -- (A) -- (\cx+155.7,\cy-6.2);
-  \draw ({\cx+\rx*cos(-7.3)},{\cy-\ry*sin(-7.3)}) arc[start angle=-7.3,end angle=-172.7,x radius=\rx,y radius=-\ry];
-  \draw[aux] ({\cx+\rx*cos(7.3)},{\cy-\ry*sin(7.3)}) arc[start angle=7.3,end angle=172.7,x radius=\rx,y radius=-\ry];
+  % base ellipse in crop units (y down): front half solid, back half dashed, both meeting the slant edges at their tangent points
+  \draw ({\cx+\rx*cos(-7.3)},{\cy+\ry*sin(-7.3)}) arc[start angle=-7.3,end angle=187.3,x radius=\rx,y radius=\ry];
+  \draw[aux] ({\cx+\rx*cos(187.3)},{\cy+\ry*sin(187.3)}) arc[start angle=187.3,end angle=352.7,x radius=\rx,y radius=\ry];
   \draw ({\cx-\rx},\cy) -- (\cx,\cy) -- (A);
   \draw (\cx-24,\cy) -- (\cx-24,\cy-24) -- (\cx,\cy-24);
   \node at (210,430) {$r$};
