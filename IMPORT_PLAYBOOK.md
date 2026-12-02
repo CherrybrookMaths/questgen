@@ -283,6 +283,17 @@ may not fit it. His 1 Dec message is the go for ONE trial batch (run t1); import
 - **Wall time: start the driver detached.** Batch rounds queue (parse round 2: 579 s for 9 requests), so a batch-mode run takes hours;
   a session's background command is killed after 2 hours. Start run_batch.py with `setsid nohup ... &` (or resume a stopped one with
   `--from <step>` once its child has finished), never inside a tool call with a timeout.
+- **Restarts (2 Dec, s21 = Standard batches 20 + 21).** The session's machine restarts while the session is idle, and a restart kills the
+  driver however it was started. s21 (16 papers, batch mode from midnight) died three times: every unfinished paper started its step
+  again from turn 1, and one in-flight round was sent again and paid twice. Batch 19 (s20) ran with the session busy and never restarted.
+  Owner 2 Dec: "do the normal way and create a fix so on the next import I can use batch import for the next few pls." s21 finished in
+  normal mode (from parse, 14:45). The fix (tools/api_import.py `Run.ckpt_save` / `ckpt_load`): after every turn, in both modes, each
+  run's conversation is written to work/api_import/<batch>/ckpt/<step>_<doc>_<chunk>.json (turns, cost, nudges; the first message, the
+  attached PDFs, is rebuilt by the step); a restart with `--from <step>` loads it and carries on from the last turn, and in batch mode
+  every resumed run goes in round 1, so the round in flight (inflight_<step>.json) is picked up, not sent again. The checkpoint goes when
+  the run is saved. Tested 2 Dec with a fake API: a stream run stopped at turn 3 finished at turn 4 without repeating a turn; a batch run
+  stopped mid-round picked up that round's batch and sent no turn twice. Still to resume by hand (or by a scheduled check-in) after a
+  restart: nothing restarts the driver itself. The mode stays the owner's call per run ("batch" or "normal").
 ## Imports never hold up flag fixes: the import hold (18 Nov)
 Owner 18 Nov: "We have to find a way for imports to be independent of flag checking, it shouldn't stall flagging and checking".
 An import writes into the shared questions.db step by step, and every publish rebuilds the bank from the whole database. So at the

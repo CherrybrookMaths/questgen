@@ -215,16 +215,49 @@ class Run:
         self.msgs.append({'role': 'user', 'content': res})
 
     def go(self, api):
+        self.ckpt_load()
         while self.more():
             self.turns += 1
             spend_guard(self.batch, self.doc)
             self.take(self.call(api))
+            self.ckpt_save()
         return self.save()
 
     def save(self):
         d = P + f'work/api_import/{self.batch}/'; os.makedirs(d, exist_ok=True)
         json.dump(strip_media(self.msgs), open(d + f'{self.step}_{self.doc}_{self.chunk}.json', 'w'), ensure_ascii=False, indent=1)
+        self.ckpt_drop()
         return self
+
+    # owner 2 Dec: "do the normal way and create a fix so on the next import I can use batch import for the next few pls." The session's
+    # machine restarts while idle and kills this driver; a run's turns lived only in memory, so every unfinished paper started again from
+    # turn 1 (s21: three restarts, each losing 5-8 minute batch rounds). After every turn the run's conversation is kept on disk
+    # (work/api_import/<batch>/ckpt/, untracked; the first message, the attached PDFs, is rebuilt by the step and not stored) and a restart
+    # carries on from the last turn. The checkpoint goes when the run is saved (done, stopped or failed).
+    def ckpt_path(self):
+        return P + f'work/api_import/{self.batch}/ckpt/{self.step}_{self.doc}_{self.chunk}.json'
+
+    def ckpt_save(self):
+        f = self.ckpt_path(); os.makedirs(os.path.dirname(f), exist_ok=True)
+        tmp = f + '.tmp'
+        json.dump({'msgs': self.msgs[1:], 'turns': self.turns, 'cost': self.cost, 'nudges': self.nudges, 'fails': self.fails,
+                   'model': self.model, 'saved': now()}, open(tmp, 'w'), ensure_ascii=False)
+        os.replace(tmp, f)   # never a half-written checkpoint, even if the machine stops mid-write
+
+    def ckpt_load(self):
+        f = self.ckpt_path()
+        if not os.path.exists(f): return False
+        try: c = json.load(open(f))
+        except ValueError: return False
+        if c.get('model') != self.model or not c.get('msgs'): return False
+        self.msgs = self.msgs[:1] + c['msgs']; self.turns, self.cost = c['turns'], c['cost']
+        self.nudges, self.fails = c.get('nudges', 0), c.get('fails', 0); self.primed.set()
+        print(f'  {self.step} {self.doc}/{self.chunk}: resumed at turn {self.turns} (checkpoint {c.get("saved")}, US${self.cost:.2f} so far)', flush=True)
+        return True
+
+    def ckpt_drop(self):
+        try: os.remove(self.ckpt_path())
+        except FileNotFoundError: pass
 
 
 def run_rounds(api, jobs):
@@ -236,7 +269,10 @@ def run_rounds(api, jobs):
     repeated on the stream with fallbacks (a batch request cannot carry them) and that run finishes there. Each round's timing goes to
     state/work/api_import/<batch>/rounds.jsonl (queue latency = submitted -> ended)."""
     from anthropic.types.messages.batch_create_params import Request
-    live, waiting, rnd = jobs[:1], jobs[1:], 0
+    resumed = [j.ckpt_load() for j in jobs]
+    infl0 = P + f'work/api_import/{jobs[0].batch}/inflight_{jobs[0].step}.json' if jobs else ''
+    # after a restart every run goes in round 1 (the cache is warm, and the round in flight held them all, so it can be picked up)
+    live, waiting, rnd = (jobs, [], 0) if any(resumed) or (infl0 and os.path.exists(infl0)) else (jobs[:1], jobs[1:], 0)
     while live or waiting:
         if rnd and waiting: live, waiting = live + waiting, []
         rnd += 1
@@ -291,7 +327,7 @@ def run_rounds(api, jobs):
                 except BillingStop: raise
                 except Exception as e: print(f'  {j.step} {j.doc}/{j.chunk}: FAILED {type(e).__name__}: {e}', flush=True); j.save()
                 continue
-            if j.more(): nxt.append(j)
+            if j.more(): j.ckpt_save(); nxt.append(j)
             else: j.save(); print(f'  {j.step} {j.doc}/{j.chunk}: {"done" if j.done else "NOT DONE"} in {j.turns} turns, US${j.cost:.2f}', flush=True)
         live = nxt
     return jobs
