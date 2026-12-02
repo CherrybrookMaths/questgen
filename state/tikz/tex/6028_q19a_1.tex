@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (148,197) ellipse (82 and 17);
+\draw (810,415) ellipse (190 and 33);
+% golfer silhouette (simplified)
+\fill (131,131) circle (7);
+\fill (121,141) -- (139,139) -- (146,160) -- (142,178) -- (119,178) -- (117,158) -- cycle;
+\fill (119,176) -- (127,176) -- (124,196) -- (118,196) -- cycle;
+\fill (134,176) -- (142,176) -- (152,193) -- (145,195) -- cycle;
+\draw[line width=2.2pt] (123,145) -- (118,126);
+\draw[line width=2.2pt] (136,145) -- (120,126);
+\draw (118,126) -- (110,104);
+% flight
+\draw[line width=0.9pt] plot[smooth, samples=60, domain=175:705] (\x,{15+0.004*(\x-385)^2});
+% flag and hole
+\fill (872,413) ellipse (22 and 7);
+\draw (878,411) -- (878,232);
+\filldraw[fill=black!25] (878,234) .. controls (893,240) .. (908,262) .. controls (898,272) and (900,285) .. (896,292) .. controls (890,295) .. (878,300) -- cycle;
+% dimensions
+\draw[->] (233,355) -- (233,201);
+\draw[->] (233,401) -- (233,516);
+\node at (233,378) {18 m};
+\draw[->] (617,452) -- (617,423);
+\draw[->] (617,488) -- (617,516);
+\node at (635,469) {3 m};
+\draw[aux] (5,517) -- (860,517);
+\node[anchor=west] at (860,517) {Sea level (0 metres)};
+\node at (115,240) {$7^{\text{th}}$ tee};
+\node at (780,410) {green};
+\node[align=center] at (780,106) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

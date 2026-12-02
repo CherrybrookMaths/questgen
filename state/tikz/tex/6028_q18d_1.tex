@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw ($(177,113)+(17:101 and 44)$) arc[start angle=17,end angle=145,x radius=101,y radius=44];
+\draw ($(177,113)+(-17:101 and 44)$) arc[start angle=-17,end angle=-145,x radius=101,y radius=44];
+\draw ($(519,113)+(20:111 and 36)$) arc[start angle=20,end angle=160,x radius=111,y radius=36];
+\draw ($(519,113)+(-20:111 and 36)$) arc[start angle=-20,end angle=-160,x radius=111,y radius=36];
+\draw ($(902.5,113)+(20:112.5 and 36)$) arc[start angle=20,end angle=160,x radius=112.5,y radius=36];
+\draw ($(902.5,113)+(-20:112.5 and 36)$) arc[start angle=-20,end angle=-160,x radius=112.5,y radius=36];
+\draw[fill=black!15] (75,112) ellipse (55 and 26);
+\draw[fill=black!15] (1240,115) ellipse (58 and 27);
+\foreach \x in {278,408,630,790,1015} \draw (\x,113) circle (14);
+\draw[->] (292,113) -- (394,113);
+\draw[->] (644,113) -- (776,113);
+\draw[->] (1029,113) -- (1182,113);
+\begin{scope}[every node/.style={font=\large\bfseries}]
+\node at (75,112) {start};
+\node at (1240,115) {Finish};
+\node at (180,45) {A,2};
+\node at (180,187) {B, 3};
+\node at (338,148) {C, 1};
+\node at (518,50) {D, 2.5};
+\node at (518,190) {E, 4};
+\node at (680,153) {F, 5};
+\node at (905,50) {G, 1.5};
+\node at (905,186) {H, 2};
+\node at (1098,148) {I, 1};
+\end{scope}
+\end{tikzpicture}
+\end{document}
