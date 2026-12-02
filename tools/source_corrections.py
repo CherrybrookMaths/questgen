@@ -1803,3 +1803,119 @@ _r = db.execute('select latex from parts where id=15972').fetchone()
 if _r and '$\\square$ \\quad No' in _r[0]:
     db.execute('update parts set latex=? where id=15972', (_r[0].replace('$\\square$ \\quad No', '$\\square\\quad$ No'),))
 db.commit(); print('done s20 page-test fix')
+
+# Standard batch s21 (2 Dec, Standard batches 20 + 21; held build ran before the naming): as s19/s20, the papers have no school_formal /
+# task_code (and 9 of 16 no short name), so exam_name.py could not label them ("16 need attention"). Every cover reads Trial / AT4 with the
+# year the documents row already has; most covers carry the school only as a logo, so the school is the paper's folder in the exams drive
+# (documents.source_path "<School>/Yr 12 Std/...") and the formal and short names are the ones the bank's other papers of these schools use.
+# The run's held build had already given these questions keys doc<id>-Q* / <year>-<School>-TRIAL-STD-Q* (papers held, never published, no
+# page decision names them): those rows are dropped so the next build assigns <year>-<School>-AT4-STD-Q* (the s19 precedent).
+_S21 = ((5854, 'Ascham', 'Ascham School'), (5868, 'Barker', 'Barker College'), (5869, 'Barker', 'Barker College'),
+        (5874, 'Blacktown Boys', 'Blacktown Boys High School'), (5886, 'Caringbah', 'Caringbah High School'),
+        (5911, 'Hunters Hill', 'Hunters Hill High School'), (5922, 'Hurlstone', 'Hurlstone Agricultural High School'),
+        (5931, 'Kambala', 'Kambala'), (5932, 'Kambala', 'Kambala'), (5953, 'Manly', 'Northern Beaches Secondary College Manly Campus'),
+        (5957, 'Merewether', 'Merewether High School'), (5995, 'Pymble', "Pymble Ladies' College"), (5996, 'Pymble', "Pymble Ladies' College"),
+        (6027, 'Shore', 'SHORE - Sydney Church of England Grammar School'), (6028, 'Shore', 'SHORE - Sydney Church of England Grammar School'),
+        (6043, 'Sydney Grammar', 'Sydney Grammar School'))
+for _d, _sh, _s in _S21:
+    db.execute("update documents set school=coalesce(school, ?), school_formal=?, task_code='AT4' where id=? and school_formal is null", (_sh, _s, _d))
+db.execute("delete from question_keys where document_id in (%s) and (key like 'doc%%' or key like '%%-TRIAL-STD-%%')" % ','.join(str(d) for d, _, _ in _S21))
+db.commit(); print('done s21 naming')
+
+# Standard batch s21 (2 Dec, found by the API verifier: 33 findings; 2019 Ascham, Barker, Kambala, Manly, Pymble, Shore, Sydney Grammar AT4;
+# 2020 Barker, Blacktown Boys, Caringbah, Hunters Hill, Hurlstone, Kambala, Merewether, Pymble, Shore AT4), checked by hand against the paper
+# (src/<doc>.pdf) and by recomputing. Left for review (triage shows them): Barker 2020 Q27(ii), Kambala 2019 Q29(b), Shore 2020 Q19(c)(c)
+# (each uses the previous part's rounded answer: 63 cm^2 / 3198 kJ / 98 deg; unrounded 64 / 3199 / 99: which to accept is a marking call);
+# Barker 2020 Q36(ii) (solution box plot 5869_q36_s1: right whisker at 34, Team A's maximum is 35: redraw); Hunters Hill 2020 Q24(c) (the
+# paper asks for a dividend yield but gives no dividend; the guideline's 0.75/4 is the capital gain: reword or drop); Caringbah 2020 Q31(b)
+# (split from 31(a): the stem with the table of future values of $1 is on 31(a) only); Hurlstone 2020 Q26 (solution figures 5922_q26_s1/s2:
+# the arrow on T-3 may point the wrong way: check the redraw); Manly 2019 Q26(b) (cost pro rata, as the guideline; whole 8.2 m^2 lots
+# would give $850); Blacktown Boys 2020 Q32(b) (the guideline also accepts y = 1.5x + 2.5 read off the plotted line); Sydney Grammar 2019
+# Q25 (Kruskal list in 6043_q25_s1 says GF = 17 where the network has CF: redraw label), Q38 (question redraw 6043_q38_1 does not label s),
+# Q39(b) (the school lists 3 causes, cumulative 75%; reaching 80% needs a 4th). Verifier wrong: Ascham 2019 Q20(c) and Caringbah 2020 Q27
+# (the tables' captions "Monthly repayment per $1000 borrowed" / "Monthly Repayments on a $1000 loan" are stored and shown).
+C39 = [
+ # Ascham 2019 Q17(b): 11.25 / 646
+ (16370, [(r'&= 0.017412\ldots', r'&= 0.017414\ldots')], [], r'$\dfrac{11.25}{646}$ was written $0.017412\ldots$; it is $0.017414\ldots$ (answer unchanged)', None),
+ # Ascham 2019 Q20(a)(d): r sigma_C / sigma_n = 3.5709...
+ (16399, [(r'&= 3.5711\ldots \\', r'&= 3.5709\ldots \\'),
+          (r'&= \bar{x}_C-\text{Gradient}\times\bar{x}_n \\ &= 51.825 \\', r'&= \bar{x}_C-\text{Gradient}\times\bar{x}_n \\ &= 150-3.57\times27.5 \\ &= 51.825 \\'),
+          (r'$$\therefore\ C=3.57n+51.83$$', r'$$\therefore\ C=3.57n+51.83$$' + '\n' + r'(With the unrounded gradient $3.5709\ldots$ the intercept is $51.80$; the line given uses the gradient rounded to $3.57$.)')], [],
+  r'the gradient was written $3.5711\ldots$ (it is $0.99464\times\dfrac{51.560}{14.361}=3.5709\ldots$), and the intercept $51.825$ comes from the rounded gradient $3.57$, which the working now shows (unrounded: $51.80$)', None),
+ # Barker 2020 Q33(iv): t = 3 is the start of 2013
+ (16160, [('$N<400$ first happens when $t=3$.', r'So $N$ drops below $400$ between $t=2$ (the start of 2012) and $t=3$ (the start of 2013): $850(0.7)^t=400$ at $t\approx2.11$.')], [],
+  r'the working said $N<400$ "first happens when $t=3$", which is the start of 2013; $N$ passes $400$ at $t\approx2.11$, during 2012 (answer unchanged)', None),
+ # Blacktown Boys 2020 Q32(b): c from the unrounded gradient
+ (15920, [(r'$s_x=0.87$ (or $0.94$) and $r=0.972$, so $m=1.4$.', r'$s_x=0.88$ (or $0.94$) and $r=0.972$, so $m=1.4371\ldots\approx1.4$.'),
+          (r'&= 5.7-1.4(2.1625) \\ &= 2.6725 \end{aligned}$$', r'&= 5.7-1.4371\ldots\times2.1625 \\ &= 2.592\ldots \\ &\approx 2.6 \end{aligned}$$')], [],
+  r'the extra working used the rounded gradient: $5.7-1.4\times2.1625=2.6725$ rounds to $2.7$, not the $2.6$ given; with $m=1.4371\ldots$, $c=2.592\ldots\approx2.6$; and $s_x=0.8788\ldots$ was written $0.87$', None),
+ # Hunters Hill 2020 Q25(c): the second quarter starts from $347 500
+ (16003, [(r'The quarterly rate is $\dfrac{4\%}{4}=1\%$, so the interest on \$350000 is:' + '\n' + r'$$\begin{aligned} A &= 0.01\times\$350000 \\ &= \$3500 \end{aligned}$$' + '\n'
+           + r'The source gives $A=\$3475$ and $B=\$344975$, which are the values for the second quarter. These are kept as written.',
+           r'The quarterly rate is $\dfrac{4\%}{4}=1\%$. Quarter 2 starts from the balance at the end of quarter 1, $\$347500$:' + '\n'
+           + r'$$\begin{aligned} A &= 0.01\times\$347500 \\ &= \$3475 \end{aligned}$$' + '\n' + r'$$\begin{aligned} B &= 347500+3475-6000 \\ &= \$344975 \end{aligned}$$')], [],
+  r'the working computed $A=0.01\times350\,000=\$3500$ (that is quarter 1) and then kept the source\'s $\$3475$; $A$ is quarter 2\'s interest on $\$347\,500$ (answers unchanged)', None),
+ # Hunters Hill 2020 Q40(c): x is angle BAC, opposite BC = 8.5 (as the school wrote)
+ (16036, [(r'Let $x^\circ=\angle ACB$.', r'Let $x^\circ=\angle BAC$ (opposite $BC=8.5$).'),
+          (r'\dfrac{\sin x^\circ}{14}&=\dfrac{\sin 106^\circ}{18.27}\end{aligned}$$', r'\dfrac{\sin x^\circ}{8.5}&=\dfrac{\sin 106^\circ}{18.27} \\ \sin x^\circ &= 0.44722\ldots \\ x &= 26.57^\circ\end{aligned}$$')], [],
+  r'the working called $x$ the angle $ACB$ and used $\dfrac{\sin x}{14}$ (that gives $47.4^\circ$), then used $26.57^\circ$; the school\'s $\dfrac{\sin x}{8.5}$ for $\angle BAC$ was right (bearing $269^\circ$ unchanged)', None),
+ # Hunters Hill 2020 Q41(b): the intercept line used the unrounded gradient
+ (16038, [(r'$$y\text{-intercept}=2.46-0.6115\times 5.67\approx -1.00$$', r'$$y\text{-intercept}=2.46-0.61\times 5.67\approx -1.00$$' + '\n\n' + r'(With the unrounded gradient $0.6115\ldots$ the intercept is $-1.0072\ldots\approx-1.01$.)')], [],
+  r'the line $2.46-0.6115\times5.67\approx-1.00$ is false ($-1.0072$); $-1.00$ comes from the rounded gradient $0.61$, which the working now uses', None),
+ # Hurlstone 2020 Q21: the displayed values give 43 986.57
+ (16064, [(r'$P+I = \$44\,486.58$.', r'$P+I = 44\,191.96+294.61 = \$44\,486.57$.'),
+          (r'&= 44\,486.58-500 \\ &= \$43\,986.58 \end{aligned}$$' + '\n' + r'The source gives $\$43\,986.57$.', r'&= 44\,486.57-500 \\ &= \$43\,986.57 \end{aligned}$$' + '\n' + r'(Unrounded spreadsheet values give $\$43\,986.58$.)')], [],
+  r'the working gave $P+I=\$44\,486.58$ and $Y=\$43\,986.58$, then answered $\$43\,986.57$; from the displayed balance $44\,191.96+294.61=44\,486.57$, so $Y=\$43\,986.57$', None),
+ # Hurlstone 2020 Q40(b): only TV
+ (16103, [(r'Increasing $TV$, $TW$ or $TX$ by $15$ raises both the $145$ and $149$ cuts to $160$ or above. Increasing $TW$ would not affect the $152$ cut, which leaves $TV$ or $TX$.',
+           r'Only $TV$ is in all three cuts: increasing it by $15$ raises the $145$, $149$ and $152$ cuts to $160$ or above, and the maximum flow becomes $160$. Increasing $TX$ by $15$ leaves the cut $RU+TV+XL=45+23+84=152$; increasing $TW$ by $15$ gives a maximum flow of only $148$.'),
+          (r'trail } TV \text{ (or } TX\text{) by 15 people per hour.}$$', r'trail } TV \text{ by 15 people per hour.}$$')], [],
+  r'the guideline also allowed $TX$; with $TX$ raised by $15$ the cut $RU+TV+XL=152$ remains, so only $TV$ gives $160$ (the same question in Merewether 2020 Q44 keys $TV$ only)', None),
+ # Kambala 2020 Q23: 9 h 2.93 min after 11:30 pm
+ (16202, [('at approximately 8:32 am on Sunday morning', 'at approximately 8:33 am on Sunday morning')], [],
+  r'the answer said 8:32 am; $9.0488$ h is $9$ h $2.93$ min (the working\'s own $9$ h $3$ min), so 11:30 pm $+$ that is 8:33 am Sunday (8:32 am if the minutes are cut, not rounded)', None),
+ # Manly 2019 Q20(c): 15 / 34
+ (16431, [(r'$$15\div 34 = 0.4417\ldots\text{ min}$$', r'$$15\div 34 = 0.4411\ldots\text{ min}$$'), (r'$$0.4417\ldots\times 60', r'$$0.4411\ldots\times 60')], [],
+  r'$15\div34$ was written $0.4417\ldots$; it is $0.4411\ldots$ ($26.47$ s and $37$ m unchanged)', None),
+ # Manly 2019 Q26(a): the scale bar on this paper is 1800 mm
+ (16446, [(r'The width of the house is 9 times the width of the scale.' + '\n' + r'$$9 \times 1200 = 10\,800 \text{ mm}$$' + '\n' + r'The length of the house is 7.5 times the width of the scale.' + '\n' + r'$$7.5 \times 1200 = 7800 \text{ mm}$$',
+           r'The width of the house is 6 times the scale bar of $1800$ mm.' + '\n' + r'$$6 \times 1800 = 10\,800 \text{ mm}$$' + '\n' + r'The length of the house is $4\tfrac13$ times the scale bar.' + '\n' + r'$$4\tfrac13 \times 1800 = 7800 \text{ mm}$$')], [],
+  r'the guideline measured with a $1200$ mm scale bar ($9\times1200$, and $7.5\times1200$ written as $7800$, which is $9000$); this paper\'s bar is $1800$ mm: $6\times1800=10\,800$ and $4\tfrac13\times1800=7800$ ($37.2$ m unchanged)', None),
+ # Merewether 2020 Q15: the stem's $1.68 per litre
+ (16252, [(r'&= 8.56796 \times 1.64 \\ &= \$14.05 \\', r'&= 8.56796 \times 1.68 \\ &= \$14.39 \\')], [],
+  r'the guideline (another version of the paper) used $\$1.64$ per litre; the stem says $\$1.68$: $8.568\times1.68=\$14.39$ (option B unchanged)', None),
+ # Merewether 2020 Q42: 70 169 needs the unrounded angle
+ (16286, [(r'$$\theta = 74^\circ \text{ (nearest degree)}$$', r'$$\theta = 74.06\ldots^\circ$$'), (r'\times\sin 74^\circ \\ &= 70\,169', r'\times\sin 74.06\ldots^\circ \\ &= 70\,169')], [],
+  r'the area line used $\theta=74^\circ$ but gave $70\,169$ m$^2$, which needs the unrounded $74.06^\circ$ (with $74^\circ$: $70\,148$ m$^2$)', None),
+ # Shore 2019 Q17(c)(i): h = 4.8 in each application
+ (16737, [(r'each strip of width $2.4$ m (total width $4.8$ m)', r'each strip of width $4.8$ m (total width $9.6$ m)')], [],
+  r'the working said each strip is $2.4$ m wide; the formula $\dfrac{4.8}{2}(\ldots)$ (and the diagram) have strips of $4.8$ m (answer unchanged)', None),
+ # Shore 2019 Q20(b)(ii): sin^-1(3 sin 70 / 4)
+ (16765, [(r'&= 44.8169\ldots^\circ', r'&= 44.8109\ldots^\circ')], [], r'$\theta$ was written $44.8169\ldots^\circ$; it is $44.8109\ldots^\circ$ (bearing $005^\circ$ unchanged)', None),
+ # Shore 2019 Q20(c)(ii): 5.283 + 4.224 + 4.4
+ (16767, [(r'&= 13.966\ldots', r'&= 13.906\ldots')], [], r'the total was written $13.966\ldots$; $5.283+4.224+4.4=13.906\ldots$ ($14$ cm$^2$ unchanged)', None),
+ # Sydney Grammar 2019 Q17: the edge of 2 crosses back
+ (16462, [(r'$$11+4+8+2+8=33$$' + '\n' + r'$$\therefore\ \text{capacity}=33$$',
+           r'$$11+4+8+8=31$$' + '\n' + r'The edge of capacity $2$ runs from the sink side back to the source side, so it is not counted.' + '\n' + r'$$\therefore\ \text{capacity}=31$$')], [],
+  r'the school\'s answer $11+4+8+2+8=33$ counts the edge of $2$, which crosses the cut from the sink side to the source side; the capacity is $31$ (the same question in 2021 doc 721 Q8 keys $31$)', None),
+ # Sydney Grammar 2019 Q29: 17 July counts
+ (16484, [(r'$14$ days in July (17 to 31) and $10$ days in August.' + '\n\n' + r'The source counts the days as $25$.', r'$15$ days in July (17 to 31, counting the day of purchase) and $10$ days in August: $25$ days.')], [],
+  r'the working counted $14$ days in July ($24$ in all) and then used the school\'s $25$; interest runs from the date of purchase, so 17 July counts: $15+10=25$ (answer unchanged)', None),
+ # Sydney Grammar 2019 Q38(a): the school's numbers are the augmenting paths
+ (16499, [('Adding the flows out of the source:', 'Adding the flows sent along each augmenting path:')], [],
+  r'the working called $10+9+4+4+1$ "the flows out of the source"; they are the flows along the school\'s augmenting paths (out of $s$: $10+5+13$; $28$ unchanged)', None),
+]
+C39 = [(sid, [(o.replace("\\'", "'"), n.replace("\\'", "'")) for o, n in lat], crit, note.replace("\\'", "'"), extra) for sid, lat, crit, note, extra in C39]
+for sid, lat, crit, note, extra in C39:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Ascham 2019 Q6 (generated working): option A's cycle has 4 vertices, not 3
+_gfix(16774, [('Option A: it contains a cycle (a triangle), so it is not a tree.', 'Option A: it contains a cycle, so it is not a tree.')],
+      'Verifier 2 Dec: the working called the cycle in option A a triangle; it has four vertices (key C unchanged).')
+# Sydney Grammar 2019 Q12 table Tp17134_1: Lines 1-3 began with a stray "[2mm] " (a \\[2mm] spacing left by the parse), shown as text
+_r = db.execute("select rows_json from data_tables where id='Tp17134_1'").fetchone()
+if _r and '[2mm] ' in _r[0]:
+    db.execute("update data_tables set rows_json=? where id='Tp17134_1'", (_r[0].replace('[2mm] ', ''),))
+db.commit(); print('done C39 (s21)')
