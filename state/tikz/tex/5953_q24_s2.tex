@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (218,40); \coordinate (B) at (38,260); \coordinate (A) at (218,412);
+\draw (A)--(B)--(C)--cycle;
+\draw[aux] (57.1,276.1)--(73,256.7)--(53.9,240.6);
+\foreach \p in {A,B,C} \fill (\p) circle (2.2pt);
+\node[font=\small] at (218,18) {$C$};
+\node[font=\small] at (18,260) {$B$};
+\node[font=\small] at (218,433) {$A$};
+\draw[->] ($(A)+({48*cos(-139.8)},{48*sin(-139.8)})$) arc[start angle=-139.8, end angle=-90, radius=48];
+\node[font=\small] at (194,342) {$48^\circ$};
+\node[font=\small] at (72,350) {120 km};
+\end{tikzpicture}
+\end{document}

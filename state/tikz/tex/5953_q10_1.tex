@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (D) at (628,52); \coordinate (E) at (667,131); \coordinate (A) at (233,131);
+\coordinate (C) at (434,170); \coordinate (B) at (160,292); \coordinate (F) at (786,290);
+\draw (A) .. controls (300,100) and (380,110) .. (C);
+\draw (A) .. controls (190,170) and (140,245) .. (B);
+\draw (B) .. controls (330,290) and (400,250) .. (C);
+\draw (C) .. controls (500,95) and (560,90) .. (D);
+\draw (C) .. controls (520,190) and (560,175) .. (E);
+\draw (D) -- (E);
+\draw (E) .. controls (715,215) and (760,255) .. (F);
+\draw (B) .. controls (240,370) and (650,350) .. (F);
+\foreach \p in {A,B,C,D,E,F}{\node[pt] at (\p) {};}
+\node[font=\bfseries] at (598,25) {Downtown};
+\node[font=\bfseries] at (166,104) {Avian Hill};
+\node[font=\bfseries,anchor=west] at (674,140) {Eagle Bluff};
+\node[font=\bfseries] at (533,207) {Charter Point};
+\node[font=\bfseries] at (92,312) {Beachtown};
+\node[font=\bfseries] at (854,317) {Flints Vale};
+\node[align=center] at (906,45) {NOT TO\\SCALE};
+\node at (328,94) {3 km};
+\node at (128,193) {4 km};
+\node at (291,248) {8 km};
+\node at (490,85) {7 km};
+\node at (573,136) {5 km};
+\node at (695,82) {1 km};
+\node at (772,212) {4 km};
+\node at (478,375) {12 km};
+\end{tikzpicture}
+\end{document}

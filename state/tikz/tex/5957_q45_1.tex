@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\L{138}\def\R{1080}\def\B{755}\def\u{35.85}
+  % minor dotted horizontals every 0.4
+  \foreach \k in {1,...,49}{\pgfmathtruncatemacro\m{mod(\k,5)}\ifnum\m>0
+    \draw[black!60,line width=0.3pt,dotted] (\L,{\B-\u*0.4*\k}) -- (\R,{\B-\u*0.4*\k});\fi}
+  % dotted verticals every half category
+  \foreach \j in {1,...,11}{\draw[black!60,line width=0.3pt,dotted] ({\L+78.5*\j},38) -- ({\L+78.5*\j},\B);}
+  % solid horizontals every 2
+  \foreach \k in {1,...,9}{\draw (\L,{\B-\u*2*\k}) -- (\R,{\B-\u*2*\k});}
+  \draw (\L,38) rectangle (\R,\B);
+  \foreach \k in {0,...,10}{\pgfmathtruncatemacro\v{2*\k}\pgfmathtruncatemacro\pc{10*\k}
+    \node[anchor=east] at (123,{\B-\u*2*\k}) {$\v$};
+    \node[anchor=west] at (1086,{\B-\u*2*\k}) {$\pc\%$};}
+  % cumulative line
+  \draw[line width=0.9pt] plot[smooth,tension=0.4] coordinates {(216.5,468.2) (373.5,324.8) (530.5,210.1) (687.5,124.0) (844.5,66.7) (1001.5,38)};
+  \foreach \p in {(216.5,468.2),(373.5,324.8),(530.5,210.1),(687.5,124.0),(844.5,66.7),(1001.5,38)}{\fill \p circle (2.2pt);}
+  % categories
+  \begin{scope}[font=\small,align=center,anchor=north]
+  \node[anchor=north] at (216.5,770) {Shopping};
+  \node[anchor=north] at (373.5,770) {Lost\\[-2pt]luggage};
+  \node[anchor=north] at (530.5,778) {Toilet};
+  \node[anchor=north] at (687.5,776) {Misread\\[-2pt]clock};
+  \node[anchor=north] at (846.5,776) {Fell asleep};
+  \node[anchor=north] at (1001.5,772) {Other};
+  \end{scope}
+  \node at (590,882) {Reasons for arriving late};
+  \node[rotate=90] at (45,396) {Number of late arrivals};
+  \node[rotate=90] at (1185,396) {Cumulative\ \ percentage};
+\end{tikzpicture}
+\end{document}

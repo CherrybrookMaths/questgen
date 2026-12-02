@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(190,218)},x=0.410cm,y=0.419cm,font=\scriptsize]
+\draw[<->] (-5.75,0)--(5.75,0); \draw[<->] (0,-5.8)--(0,5.6);
+\foreach \i in {-5,...,-1,1,2,...,5} {\draw (\i,-0.15)--(\i,0.15); \draw (-0.15,\i)--(0.15,\i);}
+\foreach \i in {-4,-2,2,4} \node[anchor=north] at (\i,-0.2) {$\i$};
+\foreach \i in {-4,2,4} \node[anchor=east] at (-0.2,\i) {$\i$};
+\node[anchor=west] at (0.2,-2) {$-2$};
+\node[anchor=north east] at (-0.5,-0.15) {$0$};
+\node[anchor=west,font=\footnotesize] at (5.8,0) {$x$};
+\node[anchor=south,font=\footnotesize] at (0,5.65) {$y$};
+\draw[<->,line width=0.9pt] (-2.8,-5.6) -- (2.8,5.6);
+\end{scope}
+\end{tikzpicture}
+\end{document}

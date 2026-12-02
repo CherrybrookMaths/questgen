@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\tikzset{mid/.style={postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  crit/.style={line width=0.9pt}}
+\newcommand\house[4]{% cx, top of square, triangle text, square text
+  \draw (#1-35,#2) -- (#1,#2-60) -- (#1+35,#2) -- cycle;
+  \draw (#1-35,#2) rectangle (#1+35,#2+52);
+  \node[inner sep=0pt] at (#1,#2-17) {#3};
+  \node at (#1,#2+26) {#4};}
+\draw (132,153) rectangle (230,218); \node at (181,186) {START};
+\draw (915,153) rectangle (1020,218); \node at (967.5,186) {FINISH};
+\coordinate (S) at (230,186); \coordinate (Fi) at (915,186);
+\coordinate (n1) at (393,121); \coordinate (n2) at (686,121);
+\coordinate (n3) at (522,218); \coordinate (n4) at (589,380);
+\draw[crit,mid] (S) -- (n1);
+\draw[crit,mid] (n1) -- (n2);
+\draw[crit,mid] (n2) -- (Fi);
+\draw[mid] (S) -- (n3);
+\draw[mid] (n3) -- (n2);
+\draw[mid] (S) -- (n4);
+\draw[aux,mid] (n4) -- (n2);
+\draw[mid] (n4) -- (Fi);
+\foreach \p in {n1,n2,n3,n4} \fill (\p) circle (4.5);
+\node at (306,127) {$A$, 10};
+\node at (535,95) {$D$, 8};
+\node at (815,128) {$G$, ?};
+\node at (408,184) {$B$, ?};
+\node at (559,165) {$E$, ?};
+\node at (674,258) {$C'$};
+\node at (387,313) {$C$, 9};
+\node at (782,310) {$F$, ?};
+\house{93}{118}{0}{0}
+\node at (22,98) {EST}; \node at (21,150) {LST};
+\house{385}{62}{10}{10}
+\house{678}{62}{18}{18}
+\house{1064}{115}{30}{30}
+\house{548}{268}{}{}
+\house{613}{432}{9}{}
+\end{tikzpicture}
+\end{document}

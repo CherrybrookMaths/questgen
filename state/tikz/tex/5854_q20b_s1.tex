@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (0,0) rectangle (470,390);
+  \draw[<->] (20,290) -- (450,290);
+  \foreach \k in {-3,...,3} \draw ({233+57*\k},285) -- ({233+57*\k},295);
+  \draw[line width=0.9pt, smooth, samples=90, domain=-3.4:3.4] plot ({233+60*\x},{290-233*exp(-\x*\x/2)});
+  \foreach \k/\v in {-3/20,-2/35,-1/50,1/80,2/95,3/110} {
+    \draw ({233+57*\k-27.5},308) rectangle ({233+57*\k+27.5},342);
+    \node at ({233+57*\k},325) {\v};}
+  \node[font=\large] at (233,325) {65};
+  \foreach \k in {-3,...,3} \node at ({233+57*\k},365) {$\k$};
+\end{tikzpicture}
+\end{document}

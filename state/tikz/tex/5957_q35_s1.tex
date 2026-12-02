@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+\setlength\treeL{3.1cm}
+\treewidth{1}{$W$}\treewidth{1}{$\overline{W}$}\treewidth{2}{$W$}\treewidth{2}{$\overline{W}$}
+\treecolumns{2}
+\treeroot{r}{0cm}
+\treenode{a}{1}{1.8cm}{$W$}
+\treenode{b}{1}{-1.8cm}{$\overline{W}$}
+\treenode{aa}{2}{2.95cm}{$W$}
+\treenode{ab}{2}{0.6cm}{$\overline{W}$}
+\treenode{ba}{2}{-0.6cm}{$W$}
+\treenode{bb}{2}{-2.95cm}{$\overline{W}$}
+\treebranch{r}{a}{$\dfrac{5}{7}$}
+\treebranch{r}{b}{$\dfrac{2}{7}$}
+\treebranch{a}{aa}{$\dfrac{5}{7}$}
+\treebranch{a}{ab}{$\dfrac{2}{7}$}
+\treebranch{b}{ba}{$\dfrac{5}{7}$}
+\treebranch{b}{bb}{$\dfrac{2}{7}$}
+\coordinate (top) at (0,4.0cm);
+\coordinate (m1) at ($(r-out)!0.5!(a-in)$);
+\coordinate (m2) at ($(a-out)!0.5!(aa-in)$);
+\node[tree head] at (m1 |- top) {\textit{1st match}};
+\node[tree head] at (m2 |- top) {\textit{2nd match}};
+\end{tikzpicture}
+\end{document}

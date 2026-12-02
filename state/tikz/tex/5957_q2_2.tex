@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+  % axes: origin (218,240), 24 px per unit x, 23.5 px per unit y
+  \draw[->] (45,240) -- (402,240);
+  \draw[->] (218,415) -- (218,30);
+  \node[anchor=north west,inner sep=1pt] at (385,249) {$x$};
+  \node[anchor=east,inner sep=1pt] at (212,38) {$y$};
+  \node[anchor=north east,inner sep=1pt] at (212,246) {$O$};
+  % ticks
+  \draw (122,234) -- (122,246);
+  \draw (212,146) -- (224,146);
+  \node[anchor=north west,inner sep=1pt] at (124,247) {$-4$};
+  \node[anchor=west,inner sep=1pt] at (228,147) {$4$};
+  % y = x + 4
+  \draw[line width=0.9pt,<->] ({218+24*(-6.4)},{240-23.5*(-2.4)}) -- ({218+24*(3.4)},{240-23.5*(7.4)});
+\end{tikzpicture}
+\end{document}

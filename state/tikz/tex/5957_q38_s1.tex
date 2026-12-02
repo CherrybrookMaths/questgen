@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.475cm, y=0.007455cm, font=\large]
+\foreach \i in {-1,...,20} \draw[black!25, line width=0.3pt] (\i,-50) -- (\i,1000);
+\foreach \j in {-50,0,...,1000} \draw[black!25, line width=0.3pt] (-1,\j) -- (20,\j);
+\foreach \i in {5,10,15,20} \draw[black!50, line width=0.4pt] (\i,-50) -- (\i,1000);
+\foreach \j in {200,400,...,1000} \draw[black!50, line width=0.4pt] (-1,\j) -- (20,\j);
+\draw[<->] (-1.8,0) -- (20.8,0);
+\draw[<->] (0,-45) -- (0,1050);
+\foreach \i in {1,...,20} \draw (\i,-8) -- (\i,8);
+\foreach \j in {50,100,...,1000} \draw (-0.12,\j) -- (0.12,\j);
+\foreach \i in {5,10,15,20} \node at (\i,-63) {$\i$};
+\foreach \j in {200,400,...,1000} \node[anchor=east] at (-0.15,\j) {$\j$};
+\node[anchor=west] at (20.85,0) {$x$};
+\node[anchor=south] at (0,1055) {$y$};
+\draw[line width=0.9pt,->] (0,0) -- (16.2,1053);
+\draw[line width=0.9pt,->] (0,600) -- (17.75,866.25);
+\draw[aux] (0,600) -- (10,600) -- (10,750);
+\node at (17.1,1082) {$R=65x$};
+\end{tikzpicture}
+\end{document}

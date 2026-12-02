@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  mid/.default=0.5, v/.style={circle,draw,minimum size=0.89cm,inner sep=0}]
+\node[circle,draw,minimum size=2.1cm,inner sep=0] (S) at (96,168) {Suburb};
+\node[circle,draw,minimum size=2.1cm,inner sep=0,align=center] (M) at (1012,178) {Motorway\\[-2pt]Entrance};
+\node[v] (A) at (318,145) {$A$};
+\node[v] (C) at (537,82) {$C$};
+\node[v] (B) at (445,275) {$B$};
+\node[v] (D) at (637,275) {$D$};
+\node[v] (E) at (812,177) {$E$};
+\draw[mid=0.5] (S.35) to[out=30,in=160] (A.145);
+\draw[mid=0.5] (S.-30) to[out=-20,in=-135] (A.-115);
+\draw[mid=0.35] (A.45) to[out=55,in=175,looseness=1.1] (C.170);
+\draw[mid=0.45] (A.-45) to[out=-55,in=165,looseness=1.1] (B.155);
+\draw[mid=0.45] (C.5) to[out=0,in=125] (E.120);
+\draw[mid=0.5] (C.-50) to[out=-45,in=90] (D.90);
+\draw[mid=0.5] (B.-15) to[out=-20,in=180] (D.180);
+\draw[mid=0.5] (D.15) to[out=10,in=-125] (E.-125);
+\draw[mid=0.45] (E.35) to[out=35,in=165] (M.160);
+\draw[mid=0.5] (E.-15) to[out=-5,in=180] (M.193);
+\node at (243,68) {$60$};
+\node at (243,246) {$50$};
+\node at (398,25) {$45$};
+\node at (398,185) {$45$};
+\node at (692,50) {$25$};
+\node at (648,148) {$20$};
+\node at (538,262) {$45$};
+\node at (745,295) {$50$};
+\node at (888,95) {$35$};
+\node at (888,224) {$75$};
+\end{tikzpicture}
+\end{document}

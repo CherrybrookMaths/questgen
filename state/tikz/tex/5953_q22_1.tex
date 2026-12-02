@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\Large]
+\begin{scope}[shift={(95,680)},xscale=24.15,yscale=-22.75]
+\foreach \i in {1,...,25} \draw[black!22,line width=0.3pt] (\i,0) -- (\i,25);
+\foreach \j in {1,...,25} \draw[black!22,line width=0.3pt] (0,\j) -- (25,\j);
+\foreach \i in {5,10,...,25} \draw[black!45,line width=0.4pt] (\i,0) -- (\i,25);
+\foreach \j in {5,10,...,25} \draw[black!45,line width=0.4pt] (0,\j) -- (25,\j);
+\foreach \i in {1,...,25} \draw (\i,-0.22) -- (\i,0.22);
+\foreach \j in {1,...,25} \draw (-0.2,\j) -- (0.2,\j);
+\draw[->] (0,0) -- (26.6,0);
+\draw[->] (0,0) -- (0,26.3);
+\end{scope}
+\node at (70,742) {$0$};
+\foreach \n in {5,10,...,25} \node at ({95+24.15*\n},742) {$\n$};
+\foreach \k in {5,10,...,25} \node[anchor=east] at (80,{680-22.75*\k}) {$\k$};
+\node at (95,38) {$t$};
+\node[anchor=west] at (740,682) {$n$};
+\end{tikzpicture}
+\end{document}

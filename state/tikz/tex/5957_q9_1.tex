@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+  \draw[<->] (62,32) -- (62,365) -- (487,365);
+  \node at (40,40) {$R$};
+  \node at (476,386) {$T$};
+  \foreach \x/\y in {106/252,131/292,156/165,178/201,181/238,183/273,214/194,214/231,254/187,264/144,275/194,286/130,303/101,304/123,315/152,369/105,379/72,411/69}
+    \fill (\x,\y) circle (1.4pt);
+\end{tikzpicture}
+\end{document}

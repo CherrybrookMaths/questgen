@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (373,255) ellipse[x radius=262, y radius=210];
+\draw plot[domain=0:180,samples=60,smooth] ({373+262*cos(\x)},{266+66*sin(\x)});
+\draw[aux] plot[domain=180:360,samples=60,smooth] ({373+262*cos(\x)},{266+66*sin(\x)});
+\draw plot[domain=0:180,samples=60,smooth] ({372+195*cos(\x)},{123+27*sin(\x)});
+\draw[aux] plot[domain=180:360,samples=60,smooth] ({372+195*cos(\x)},{123+27*sin(\x)});
+\draw plot[domain=90:270,samples=60,smooth] ({373+92*cos(\x)},{255-210*sin(\x)});
+\draw[aux] (373,8)--(373,540);
+\draw[aux] (110,266)--(373,266);
+\draw[aux] (178,120)--(373,266);
+\draw[aux] (287,328)--(373,266);
+\fill (373,266) circle (5);
+\node at (163,101) {$P$};
+\node at (392,20) {$N$};
+\node at (393,507) {$S$};
+\node[font=\fontsize{9}{10}\selectfont] at (304,243) {$47^\circ$};
+\node[font=\fontsize{9}{10}\selectfont] at (316,284) {$44^\circ$};
+\node at (548,352) {Equator};
+\node[align=center] at (85,458) {Greenwich\\Meridian};
+\draw[aux,->] (155,432)--(300,397);
+\end{tikzpicture}
+\end{document}

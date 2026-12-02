@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (15,172)--(330,172)--(330,15)--cycle;
+\draw[->] plot[domain=26.5:0,samples=30,smooth] ({15+100*cos(\x)},{172-100*sin(\x)});
+\node at (91,155) {$\theta$};
+\node at (196,197) {$2$};
+\node at (350,96) {$1$};
+\end{tikzpicture}
+\end{document}

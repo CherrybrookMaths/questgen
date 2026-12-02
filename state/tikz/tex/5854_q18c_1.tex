@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\small}]
+  \path[fill=black!18] (37,180) -- plot[smooth, tension=0.6] coordinates {(37,70) (52,72) (72,67) (100,52) (130,32) (160,17) (180,14) (197,19) (207,30) (230,60) (270,92) (320,122) (350,145) (370,163) (380,180)} -- cycle;
+  \draw (37,180) -- (37,70);
+  \draw plot[smooth, tension=0.6] coordinates {(37,70) (52,72) (72,67) (100,52) (130,32) (160,17) (180,14) (197,19) (207,30) (230,60) (270,92) (320,122) (350,145) (370,163) (380,180)};
+  \draw (37,180) -- (380,180);
+  \draw[dash pattern=on 1pt off 1.5pt] (207,180) -- (207,30);
+  \node[rotate=90] at (21,125) {60 m};
+  \node[rotate=90] at (191,106) {\halo{80 m}};
+  \node[anchor=north] at (37,182) {$M$};
+  \node[anchor=north] at (207,182) {$N$};
+  \node[anchor=north] at (380,182) {$P$};
+  \node[anchor=north] at (122,182) {100 m};
+  \node[anchor=north] at (293,182) {100 m};
+\end{tikzpicture}
+\end{document}

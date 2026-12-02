@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+\setlength\treeL{3.05cm}
+\newcommand\ansbox{\tikz\draw[line width=0.6pt](0,0) rectangle (0.55cm,0.9cm);}
+\treewidth{1}{$W$}\treewidth{1}{$\overline{W}$}
+\treewidth{2}{$W$}\treewidth{2}{$\overline{W}$}
+\treecolumns{2}
+\treeroot{r}{0cm}
+\treenode{a}{1}{1.9cm}{$W$}
+\treenode{b}{1}{-1.9cm}{$\overline{W}$}
+\treenode{aa}{2}{3.2cm}{$W$}
+\treenode{ab}{2}{0.6cm}{$\overline{W}$}
+\treenode{ba}{2}{-0.6cm}{$W$}
+\treenode{bb}{2}{-3.2cm}{$\overline{W}$}
+\treebranch{r}{a}{$\dfrac{5}{7}$}
+\treebranch{r}{b}{\ansbox}
+\treebranch{a}{aa}{\ansbox}
+\treebranch{a}{ab}{\ansbox}
+\treebranch{b}{ba}{\ansbox}
+\treebranch{b}{bb}{\ansbox}
+\path (r-out)--(a-in) coordinate[pos=0.5](m1);
+\path (a-out)--(aa-in) coordinate[pos=0.5](m2);
+\node[font=\treeoutfont\itshape] at (m1 |- 0,4.15cm) {1st match};
+\node[font=\treeoutfont\itshape] at (m2 |- 0,4.15cm) {2nd match};
+\end{tikzpicture}
+\end{document}

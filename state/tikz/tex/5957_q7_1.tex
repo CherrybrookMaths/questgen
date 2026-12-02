@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small},
+  mark at/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+  \coordinate (S) at (108,188); \coordinate (A) at (237,90); \coordinate (B) at (237,290);
+  \coordinate (C) at (453,90); \coordinate (D) at (453,290); \coordinate (T) at (580,188);
+  \draw[mark at=0.68] (S) -- (A);
+  \draw[mark at=0.8] (S) -- (B);
+  \draw[mark at=0.57] (A) -- (C);
+  \draw[mark at=0.77] (A) -- (B);
+  \draw[mark at=0.57] (B) -- (D);
+  \draw[mark at=0.55] (D) -- (C);
+  \draw[mark at=0.66] (C) -- (T);
+  \draw[mark at=0.66] (D) -- (T);
+  \foreach \p in {S,A,B,C,D,T} \fill (\p) circle (1.7pt);
+  % cut (red dashed in the crop)
+  \draw[aux] plot[smooth] coordinates {(183,48) (210,80) (240,118) (268,160) (285,208) (288,255) (278,335)};
+  \node at (166,32) {Cut};
+  % node labels
+  \node[anchor=east] at (98,188) {Source};
+  \node[anchor=west] at (590,190) {Sink};
+  \node at (228,68) {$A$}; \node at (230,314) {$B$};
+  \node at (462,68) {$C$}; \node at (462,314) {$D$};
+  % capacities
+  \node at (146,128) {150}; \node at (146,256) {260};
+  \node at (358,68) {100}; \node[inner sep=0pt] at (260,205) {90};
+  \node at (428,188) {80}; \node at (355,308) {200};
+  \node at (528,115) {280}; \node at (532,264) {180};
+\end{tikzpicture}
+\end{document}

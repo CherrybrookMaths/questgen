@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% tree canopy
+\fill[black!25] plot[smooth cycle,samples=40,domain=0:351] ({73+(55+4*sin(9*\x))*cos(\x)},{262+(68+4*sin(9*\x))*sin(\x)});
+\draw plot[smooth cycle,samples=40,domain=0:351] ({73+(55+4*sin(9*\x))*cos(\x)},{262+(68+4*sin(9*\x))*sin(\x)});
+\draw plot[smooth cycle,samples=24,domain=0:345] ({76+(26+3*sin(7*\x))*cos(\x)},{262+(42+3*sin(7*\x))*sin(\x)});
+% trunk
+\fill[black!65] (60,410) -- (68,395) -- (68,330) -- (55,312) -- (62,308) -- (72,322) -- (80,306) -- (88,310) -- (80,330) -- (80,395) -- (90,410) -- cycle;
+\draw (60,410) -- (68,395) -- (68,330) -- (55,312) -- (62,308) -- (72,322) -- (80,306) -- (88,310) -- (80,330) -- (80,395) -- (90,410);
+% ground and horizontal
+\draw (15,410) -- (445,410);
+\draw[aux] (0,15) -- (372,15); \draw[aux] (407,15) -- (445,15);
+% building
+\draw (372,15) rectangle (407,410);
+\foreach \i in {1,...,18} \draw (372,{15+20.79*\i}) -- (407,{15+20.79*\i});
+\foreach \i in {0,2,...,18} \draw (389,{15+20.79*\i}) -- (389,{15+20.79*(\i+1)});
+% right angle
+\draw (337,410) -- (337,375) -- (372,375);
+% sight line
+\draw (372,15) -- (87,410);
+\node at (320,40) {$57^\circ$};
+\node at (333,213) {$75$ m};
+\end{tikzpicture}
+\end{document}

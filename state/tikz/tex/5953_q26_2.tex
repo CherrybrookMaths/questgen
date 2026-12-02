@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[black!30] (16,16) rectangle (962,490);
+\begin{scope}[opacity=0.45, transparency group]
+\path[shade hatch reverse] (279,135) rectangle (818,213);
+\end{scope}
+\draw (279,135) rectangle (818,213);
+\draw (291,213)--(291,410)--(805,410)--(805,213);
+\draw (291,371)--(805,371);
+\foreach \x in {371,449,528,608,686,765} \draw (\x,371)--(\x,410);
+\begin{scope}[black!45]
+\draw (331,240) rectangle (429,309);
+\draw (510,241) rectangle (583,268);
+\draw (666,241) rectangle (765,310);
+\end{scope}
+\draw[aux] (212,213)--(291,213) (212,371)--(291,371);
+\draw (212,410)--(291,410);
+\draw[<->] (253,215)--(253,369);
+\draw[<->] (253,373)--(253,408);
+\begin{scope}[font=\footnotesize]
+\node[anchor=east] at (207,213) {Ceiling Level};
+\node[anchor=east] at (207,367) {Floor Level};
+\node at (180,156) {Roof Pitch $15^\circ$};
+\end{scope}
+\node[anchor=east, font=\fontsize{9}{11}\selectfont] at (247,293) {2400 mm};
+\node[anchor=east, font=\fontsize{9}{11}\selectfont] at (247,393) {600 mm};
+\draw[->] (236,173)--(295,188);
+\end{tikzpicture}
+\end{document}

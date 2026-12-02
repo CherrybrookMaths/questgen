@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.29147cm,y=0.2794cm,every node/.style={font=\fontsize{7.5}{9}\selectfont}]
+\draw[black!20,line width=0.5pt] (-10,-10) grid[step={(1,1)}] (10,10);
+\draw[black!45,line width=0.5pt] (-10,-10) grid[step={(5,5)}] (10,10);
+\draw[<->] (-11.48,0)--(11.39,0);
+\draw[<->] (0,-11.3)--(0,11.1);
+\foreach \i in {-10,...,-1,1,2,...,10} {\draw (\i,-0.22)--(\i,0.22); \draw (-0.22,\i)--(0.22,\i);}
+\draw[line width=0.9pt,<->] plot[domain=-3.72:11.3,samples=90,smooth] (\x,{2*\x-0.25*\x*\x});
+\draw[line width=0.9pt,<->] (-11.35,-5.675)--(11.3,5.65);
+\draw[line width=0.9pt] (0,0)--(6,0)--(6,3);
+\fill (6,3) circle (0.22);
+\node at (3.48,0.6) {$6$};
+\node at (5.5,1.5) {$3$};
+\node[draw,align=left,anchor=west,inner sep=4pt] (box) at (8.91,2.36) {Point of Intersection\\$(6,3)$};
+\draw (6,3)--(box.west);
+\foreach \i/\xx in {-10/-10.7,-5/-5.1,5/5,10/10} \node[anchor=north] at (\xx,-0.6) {$\i$};
+\node[anchor=north] at (0.6,-0.6) {$0$};
+\foreach \i in {-10,-5,5,10} \node[anchor=east] at (-0.3,\i) {$\i$};
+\node[anchor=west] at (11.5,0) {$x$};
+\node[anchor=south] at (0,11.2) {$y$};
+\end{tikzpicture}
+\end{document}

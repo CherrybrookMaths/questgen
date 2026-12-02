@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \fill[shade] (30,265) -- plot[smooth, domain=30:145, samples=40] (\x,{265-245*exp(-((\x-207)/56)^2/2)}) -- (145,265) -- cycle;
+  \fill[shade] (286,265) -- plot[smooth, domain=286:385, samples=40] (\x,{265-245*exp(-((\x-207)/56)^2/2)}) -- (385,265) -- cycle;
+  \draw[<->] (12,265) -- (405,265);
+  \foreach \t in {54,105,156,207,258,309,360} \draw (\t,265) -- (\t,273);
+  \draw (145,265)--(145,273); \draw (286,265)--(286,273);
+  \draw (145,265) -- (145,{265-245*exp(-((145-207)/56)^2/2)});
+  \draw (286,265) -- (286,{265-245*exp(-((286-207)/56)^2/2)});
+  \draw[line width=0.9pt] plot[smooth, domain=30:385, samples=90] (\x,{265-245*exp(-((\x-207)/56)^2/2)});
+  \node at (138,295) {$-1.25$};
+  \node at (208,295) {$0$};
+  \node at (288,295) {$1.43$};
+\end{tikzpicture}
+\end{document}

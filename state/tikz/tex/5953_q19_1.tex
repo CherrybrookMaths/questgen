@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (T) at (15,15); \coordinate (B) at (172,252); \coordinate (R) at (370,252);
+\draw (T) -- (B) -- (R) -- cycle;
+\draw[->] ($(T)+(33.73:64)$) arc[start angle=33.73,end angle=56.48,radius=64];
+\draw ($(T)+(40:52)$) -- (84,42);
+\node[anchor=west] at (86,36) {$23^\circ 37'$};
+\draw[->] ($(B)+(-123.52:51)$) arc[start angle=-123.52,end angle=0,radius=51];
+\node at (182,231) {$\theta$};
+\node at (244,116) {$54.1$ cm};
+\node at (270,274) {$25$ cm};
+\end{tikzpicture}
+\end{document}

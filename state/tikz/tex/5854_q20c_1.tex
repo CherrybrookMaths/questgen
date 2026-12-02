@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % origin (183,486); 1 month = 3.5 px; $1000 = 6.45 px
+  \draw[->] (183,486) -- (632,486);
+  \draw[->] (183,486) -- (183,72);
+  \foreach \m in {5,10,15,25,30,35,45,50,55,65,70,75,85,90,95,105,110,115} \draw (183+3.5*\m,483) -- (183+3.5*\m,489);
+  \foreach \m in {20,40,...,120} {\draw (183+3.5*\m,480) -- (183+3.5*\m,492);
+    \node[font=\small, anchor=north] at (183+3.5*\m,498) {\m};}
+  \node[font=\small, anchor=north] at (178,498) {0};
+  \foreach \a in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58}
+    \draw (180,486-6.45*\a) -- (186,486-6.45*\a);
+  \foreach \a in {10,20,...,60} {\draw (177,486-6.45*\a) -- (189,486-6.45*\a);
+    \node[font=\small, anchor=east] at (172,486-6.45*\a) {\$\,\a000};}
+  \node[font=\footnotesize, rotate=90] at (55,265) {Amount owing};
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:120] plot ({183+3.5*\x},{486-6.45*(50-0.1*\x-38*(\x/120)^4.36)});
+  \node[font=\footnotesize, anchor=west] at (462,234) {\$650 per month};
+\end{tikzpicture}
+\end{document}

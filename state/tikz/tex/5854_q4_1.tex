@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=36*0.0127cm,y=31.5*0.0127cm]
+  \draw[<->] (-5.75,0) -- (5.75,0);
+  \draw[<->] (0,-5.5) -- (0,5.6);
+  \node[anchor=west] at (5.8,0) {$x$};
+  \node[anchor=south] at (0,5.6) {$y$};
+  \foreach \x in {-4,-2,2,4} \draw (\x,0.13) -- (\x,-0.13);
+  \foreach \y in {-4,-2,2,4} \draw (0.11,\y) -- (-0.11,\y);
+  \begin{scope}[font=\small]
+  \node at (-4.1,-0.6) {$-4$};
+  \node at (-2.6,-0.6) {$-2$};
+  \node at (2.3,-0.6) {$2$};
+  \node at (4,-0.6) {$4$};
+  \node at (-0.33,-0.6) {$0$};
+  \foreach \y in {2,4} \node at (-0.4,\y) {$\y$};
+  \foreach \y in {-2,-4} \node at (-0.7,\y) {$\y$};
+  \end{scope}
+  \draw[<->, line width=0.9pt, domain=-2.92:2.92, samples=90, smooth] plot (\x,{3-\x*\x});
+\end{tikzpicture}
+\end{document}

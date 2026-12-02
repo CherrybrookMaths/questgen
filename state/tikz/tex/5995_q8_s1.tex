@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (47,182); \coordinate (B) at (165,23); \coordinate (C) at (87,340);
+\coordinate (D) at (203,143); \coordinate (E) at (358,183); \coordinate (F) at (241,298);
+\coordinate (G) at (398,63); \coordinate (H) at (590,180);
+% edges not in the tree
+\draw[aux] (A)--(B); \draw[aux] (A)--(C); \draw[aux] (D)--(E); \draw[aux] (G)--(E);
+\draw[aux] (D)--(F); \draw[aux] (E)--(F);
+% minimum spanning tree
+\draw[line width=0.9pt] (B)--(G)--(H)--(E);
+\draw[line width=0.9pt] (B)--(D)--(C)--(F); \draw[line width=0.9pt] (A)--(D);
+\foreach \p in {A,B,C,D,E,F,G,H} \fill (\p) circle (1.6pt);
+\node at (27,182) {$A$}; \node at (148,19) {$B$}; \node at (88,366) {$C$};
+\node at (222,131) {$D$}; \node at (367,207) {$E$}; \node at (258,328) {$F$};
+\node at (420,47) {$G$}; \node at (610,181) {$H$};
+\node at (297,28) {$18$}; \node at (515,105) {$18$}; \node at (78,95) {$32$};
+\node at (167,97) {$30$}; \node at (126,186) {$15$}; \node at (283,149) {$47$};
+\node at (408,130) {$24$}; \node at (468,201) {$20$}; \node at (46,268) {$20$};
+\node at (164,255) {$10$}; \node at (247,222) {$53$}; \node at (318,256) {$45$};
+\node at (170,340) {$42$};
+\end{tikzpicture}
+\end{document}

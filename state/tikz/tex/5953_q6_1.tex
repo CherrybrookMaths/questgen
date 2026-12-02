@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.484cm,y=0.492cm,font=\footnotesize]
+\draw[black!30,line width=0.4pt] (-5,-5) grid[step=1] (5,5);
+\draw[<->] (-5.56,0)--(5.59,0) node[right,inner sep=2pt]{$x$};
+\draw[<->] (0,-5.55)--(0,5.55) node[above,inner sep=2pt]{$y$};
+\foreach \i in {-5,...,-1,1,2,...,5}{\draw (\i,-0.12)--(\i,0.12); \draw (-0.12,\i)--(0.12,\i);}
+\draw[<->,line width=0.9pt] (-5.1,5.65)--(2.47,-5.705);
+\foreach \i in {-4,-2,2,4}{\node[anchor=north,inner sep=0pt] at (\i,-0.4) {$\i$};}
+\foreach \i in {2,4,-2,-4}{\node[anchor=east,inner sep=0pt] at (-0.3,\i) {$\i$};}
+\node[anchor=north east,inner sep=0pt] at (-0.15,-0.4) {$0$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{108}\def\oy{815}\def\ux{122}\def\uy{1.2133}
+  % minor grid
+  \foreach \i in {1,...,149}{\draw[black!22,line width=0.2pt] ({\ox+\ux*0.05*\i},\oy) -- ({\ox+\ux*0.05*\i},{\oy-\uy*600});}
+  \foreach \j in {1,...,119}{\draw[black!22,line width=0.2pt] (\ox,{\oy-\uy*5*\j}) -- ({\ox+\ux*7.5},{\oy-\uy*5*\j});}
+  % major grid
+  \foreach \i in {1,...,15}{\draw[black!75,line width=0.5pt] ({\ox+\ux*0.5*\i},\oy) -- ({\ox+\ux*0.5*\i},{\oy-\uy*600});}
+  \foreach \j in {1,...,12}{\draw[black!75,line width=0.5pt] (\ox,{\oy-\uy*50*\j}) -- ({\ox+\ux*7.5},{\oy-\uy*50*\j});}
+  % axes
+  \draw[->] (\ox,\oy) -- (1056,\oy);
+  \draw[->] (\ox,\oy) -- (\ox,52);
+  \node at (88,841) {$0$};
+  \foreach \k in {1,...,5}{\node at ({\ox+\ux*\k},841) {$\k$};}
+  \foreach \p in {100,200,...,600}{\node[anchor=east] at (101,{\oy-\uy*\p}) {$\p$};}
+  \node at (98,24) {\Large $P$};
+  \node at (1080,830) {\Large $x$};
+  % estimate for P = 350: x = ln 3.5 / ln 1.43 = 3.502
+  \draw[aux] (\ox,{\oy-\uy*350}) -- ({\ox+\ux*3.502},{\oy-\uy*350});
+  \draw[aux,->] ({\ox+\ux*3.502},{\oy-\uy*350}) -- ({\ox+\ux*3.502},\oy);
+  % curve
+  \draw[line width=0.9pt,->] plot[domain=0:5.12,samples=90,smooth] ({\ox+\ux*\x},{\oy-\uy*100*1.43^\x});
+\end{tikzpicture}
+\end{document}

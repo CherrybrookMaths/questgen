@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{(123+0.78*#1)}
+% minor grid
+\foreach \k in {50,150,...,650} \draw[black!15] ({123+0.78*\k},545) -- ({123+0.78*\k},57);
+\foreach \l in {5,15,...,45} \draw[black!15] (123,{545-9.76*\l}) -- (669,{545-9.76*\l});
+% major grid
+\foreach \k in {100,200,...,700} \draw[black!40] ({123+0.78*\k},545) -- ({123+0.78*\k},57);
+\foreach \l in {10,20,...,50} \draw[black!40] (123,{545-9.76*\l}) -- (669,{545-9.76*\l});
+% axes
+\draw[->] (123,545) -- (705,545);
+\draw[->] (123,545) -- (123,25);
+\foreach \k in {50,100,...,700} \draw ({123+0.78*\k},539) -- ({123+0.78*\k},551);
+\foreach \l in {5,10,...,50} \draw (117,{545-9.76*\l}) -- (129,{545-9.76*\l});
+\foreach \k in {100,200,...,700} \node[anchor=north] at ({123+0.78*\k},574) {$\k$};
+\foreach \l in {10,20,...,50} \node[anchor=east] at (110,{545-9.76*\l}) {$\l$};
+% lines
+\draw[line width=0.9pt] (123,57) -- ({123+0.78*400},545);
+\draw[line width=0.9pt] (123,57) -- ({123+0.78*650},545);
+\node at (376,27) {Petrol Consumption};
+\node at (400,630) {Distance travelled (km)};
+\node[rotate=90] at (27,300) {Petrol left in tank (L)};
+\end{tikzpicture}
+\end{document}

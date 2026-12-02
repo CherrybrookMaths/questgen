@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (232,208);
+\draw[<->] (232,38)--(232,375);
+\draw[<->] (60,208)--(400,208);
+\coordinate (P) at ({232+176*cos(30)},{208-176*sin(30)});
+\draw (O)--(P);
+\fill (P) circle (3.5);
+\draw[->] ([shift={(135,0)}]O) arc[start angle=0,end angle=-30,radius=135];
+\node[font=\large,inner sep=0pt] at (327,188) {$30^\circ$};
+\node[font=\large] at (232,15) {N};
+\node[font=\large] at (232,397) {S};
+\node[font=\large] at (38,210) {W};
+\node[font=\large] at (421,208) {E};
+\node[font=\large] at (212,230) {$O$};
+\node[font=\large] at (392,100) {$P$};
+\end{tikzpicture}
+\end{document}

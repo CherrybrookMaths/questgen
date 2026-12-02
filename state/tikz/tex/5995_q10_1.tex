@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (J) at (55,45); \coordinate (L) at (172,322); \coordinate (K) at (645,322);
+\draw (J)--(L)--(K)--cycle;
+\draw plot[smooth,samples=40,domain=0:112.9] ({172+79*cos(\x)},{322-79*sin(\x)});
+\node at (37,24) {$J$}; \node at (149,340) {$L$}; \node at (664,327) {$K$};
+\node at (197,292) {$\theta$};
+\node at (55,213) {$54$ cm}; \node at (384,155) {$95$ cm}; \node at (366,352) {$60$ cm};
+\node[align=center] at (684,125) {Not to\\Scale};
+\end{tikzpicture}
+\end{document}

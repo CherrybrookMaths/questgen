@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\Large}]
+  \coordinate (P) at (83,58); \coordinate (Q) at (330,58);
+  \coordinate (S) at (80,245); \coordinate (R) at (330,245); \coordinate (T) at (527,245);
+  \draw (P)--(Q) (P)--(S) (S)--(Q) (P)--(T) (Q)--(T) (Q)--(R) (S)--(R) (R)--(T);
+  \draw (S) .. controls (130,425) and (430,425) .. (T);
+  \foreach \p in {P,Q,R,S,T} \fill (\p) circle (4.5);
+  \node at (78,20) {$P$}; \node at (335,20) {$Q$};
+  \node at (62,285) {$S$}; \node at (330,288) {$R$}; \node at (548,282) {$T$};
+  \node at (205,36) {9}; \node at (50,160) {25}; \node at (128,165) {12};
+  \node at (354,138) {15}; \node at (472,140) {20}; \node at (347,205) {5};
+  \node at (205,272) {30}; \node at (430,272) {3}; \node at (305,408) {35};
+\end{tikzpicture}
+\end{document}

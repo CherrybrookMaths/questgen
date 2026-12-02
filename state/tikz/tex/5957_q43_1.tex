@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{70}\def\oy{840}\def\ux{126.67}\def\uy{1.2617}
+  % minor grid
+  \foreach \i in {1,...,149}{\draw[black!22,line width=0.2pt] ({\ox+\ux*0.05*\i},\oy) -- ({\ox+\ux*0.05*\i},{\oy-\uy*600});}
+  \foreach \j in {1,...,119}{\draw[black!22,line width=0.2pt] (\ox,{\oy-\uy*5*\j}) -- ({\ox+\ux*7.5},{\oy-\uy*5*\j});}
+  % major grid
+  \foreach \i in {1,...,15}{\draw[black!75,line width=0.5pt] ({\ox+\ux*0.5*\i},\oy) -- ({\ox+\ux*0.5*\i},{\oy-\uy*600});}
+  \foreach \j in {1,...,12}{\draw[black!75,line width=0.5pt] (\ox,{\oy-\uy*50*\j}) -- ({\ox+\ux*7.5},{\oy-\uy*50*\j});}
+  % axes
+  \draw[->] (\ox,\oy) -- (1062,\oy);
+  \draw[->] (\ox,\oy) -- (\ox,50);
+  \node at (42,864) {$0$};
+  \foreach \k in {1,...,5}{\node at ({\ox+\ux*\k},864) {$\k$};}
+  \foreach \p in {100,200,...,600}{\node[anchor=east] at (64,{\oy-\uy*\p}) {$\p$};}
+  \node at (72,20) {\Large $P$};
+  \node at (1082,852) {\Large $x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=52.75*0.0127cm,y=45*0.0127cm]
+  % grid
+  \draw[black!25, line width=0.4pt] (-5.1,-5) grid (5,5);
+  \draw[black!25, line width=0.4pt] (-5.1,-5) -- (-5.1,5);
+  % axes
+  \draw[<->] (-5.73,0) -- (5.6,0);
+  \draw[<->] (0,-5.65) -- (0,6.0);
+  \node[anchor=west] at (5.62,0) {$x$};
+  \node[anchor=east] at (-0.15,6.05) {$y$};
+  \foreach \x in {-4,-2,2,4} \draw (\x,0.08) -- (\x,-0.08);
+  \foreach \y in {-4,-2,2,4} \draw (0.08,\y) -- (-0.08,\y);
+  \foreach \x in {-4,2,4} \node at (\x,-0.72) {$\x$};
+  \node at (-2.2,-0.72) {$-2$};
+  \node at (-0.32,-0.72) {$0$};
+  \node at (-0.4,3.6) {$4$};
+  \node at (-0.32,2) {$2$};
+  \node at (-0.45,-2) {$-2$};
+  \node at (-0.85,-3.9) {$-4$};
+  % lines
+  \begin{scope}[line width=0.9pt]
+    \draw[<->] (-4.97,{4+4.97/3}) -- (5.6,{4-5.6/3});        % a: y=4-x/3
+    \draw[<->] (-0.6,5.8) -- (3.25,-5.75);                    % b: y=4-3x
+    \draw[<->] (-0.69,-5.75) -- (2.15,5.6);                   % c: y=4x-3
+    \draw[<->] (-3.25,-5.75) -- (0.5,5.5);                    % d: y=3x+4
+  \end{scope}
+  % callouts
+  \node[draw, inner sep=6pt] (la) at (-2.48,5.82) {Line $a$};
+  \draw (-2.3,{5.82-0.55}) -- (-2.2,{4+2.2/3});
+  \node[draw, inner sep=6pt] (ld) at (-3.62,-2.53) {Line $d$};
+  \draw (ld.east) ++(0,0.3) -- (-1.95,-1.85);
+  \node[draw, inner sep=6pt] (lb) at (3.75,-2.13) {Line $b$};
+  \draw (lb.west) ++(0,-0.15) -- (2.25,-2.3);
+  \node[draw, inner sep=6pt] (lc) at (1.15,-4.69) {Line $c$};
+  \draw (lc.west) ++(0,0.3) -- (-0.22,-4.3);
+\end{tikzpicture}
+\end{document}

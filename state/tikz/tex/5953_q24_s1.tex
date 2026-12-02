@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (222.5,38); \coordinate (B) at (38,261); \coordinate (A) at (222.5,410);
+\draw (A)--(B)--(C)--cycle;
+\draw (B)--(38,165);
+\foreach \p in {A,B,C} \fill (\p) circle (2.2pt);
+\node[font=\small] at (223,17) {$C$};
+\node[font=\small] at (18,261) {$B$};
+\node[font=\small] at (222,429) {$A$};
+\draw[->] (378,135)--(378,40);
+\node[font=\small] at (378,158) {$N$};
+% 42 at B
+\draw[->] ($(B)+(0,-50)$) arc[start angle=-90, end angle=-50.3, radius=50];
+\node[font=\small] at (62,192) {$42^\circ$};
+% 312 at A
+\draw[->] ($(A)+(0,-42)$) arc[start angle=-90, end angle=219, radius=42];
+\node[font=\small, anchor=west] at (266,410) {$312^\circ$};
+\node[font=\small] at (80,352) {120 km};
+\end{tikzpicture}
+\end{document}

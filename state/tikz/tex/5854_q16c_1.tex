@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (177,48); \coordinate (B) at (289,84); \coordinate (C) at (229,202);
+\coordinate (F) at (46,235); \coordinate (D) at (353,270); \coordinate (E) at (229,313);
+\draw (F)--(A)--(C)--(F)--(B)--(D)--(C);
+\draw (229,238) ellipse (17 and 36);
+\draw (F) .. controls (140,234) and (195,265) .. (E);
+\draw (E) .. controls (250,285) and (300,250) .. (D);
+\draw (F) .. controls (110,330) and (300,420) .. (D);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (6);
+\node[font=\Large] at (155,40) {$A$};
+\node[font=\Large] at (318,80) {$B$};
+\node[font=\Large] at (260,186) {$C$};
+\node[font=\Large] at (18,262) {$F$};
+\node[font=\Large] at (378,282) {$D$};
+\node[font=\Large] at (250,330) {$E$};
+\end{tikzpicture}
+\end{document}

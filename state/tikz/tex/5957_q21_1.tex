@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.20723cm,y=-0.0127cm]
+% grid (light grey)
+\foreach \v in {1,...,60}{\draw[black!22,line width=0.3pt] (\v,15)--(\v,232);}
+\foreach \v in {5,10,...,60}{\draw[black!40,line width=0.4pt] (\v,15)--(\v,232);}
+\foreach \k in {0,...,19}{\draw[black!22,line width=0.3pt] (1,{15+\k*10.85})--(60,{15+\k*10.85});}
+\draw[black!40,line width=0.4pt] (1,15)--(60,15);
+% axis
+\draw[->] (-0.6,232)--(61.3,232);
+\foreach \v in {0,...,60}{\draw (\v,232)--(\v,238);}
+\foreach \v in {0,5,...,60}{\draw (\v,232)--(\v,241); \pgfmathtruncatemacro\lab{145+\v}\node[font=\fontsize{9}{11}\selectfont] at (\v,254) {\lab};}
+\node[font=\fontsize{9}{11}\selectfont] at (29.4,280) {Height (cm)};
+\begin{scope}[line width=0.9pt]
+% Year 9
+\draw[fill=black!18] (15,30) rectangle (30,115);
+\draw (23,30)--(23,115);
+\draw (3,72)--(15,72) (30,72)--(50,72);
+\draw (3,52)--(3,92) (50,52)--(50,92);
+% Year 12
+\draw[fill=black!18] (19,135) rectangle (34,220);
+\draw (30,135)--(30,220);
+\draw (5,178)--(19,178) (34,178)--(56,178);
+\draw (5,158)--(5,198) (56,158)--(56,198);
+\end{scope}
+\node[font=\fontsize{9}{11}\selectfont] at (-6.0,72) {Year 9};
+\node[font=\fontsize{9}{11}\selectfont] at (-5.7,182) {Year 12};
+\end{tikzpicture}
+\end{document}

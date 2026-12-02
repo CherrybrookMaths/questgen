@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.1176cm,y=0.11913cm]
+% grid
+\foreach \t in {-3,-2.5,...,6}{\draw[black!20,line width=0.3pt] (\t,-10)--(\t,70);}
+\foreach \h in {-10,-8,...,70}{\draw[black!20,line width=0.3pt] (-3,\h)--(6,\h);}
+\foreach \t in {-3,...,6}{\draw[black!35,line width=0.4pt] (\t,-10)--(\t,70);}
+\foreach \h in {-10,0,...,70}{\draw[black!35,line width=0.4pt] (-3,\h)--(6,\h);}
+% axes
+\draw[<->] (-3.25,0)--(6.15,0);
+\draw[<->] (0,-10.8)--(0,72.5);
+\foreach \t in {-3,-2.5,...,6}{\draw (\t,-0.5)--(\t,0.5);}
+\foreach \h in {-10,-5,...,70}{\draw (-0.05,\h)--(0.05,\h);}
+\node at (6.3,0) {$t$};
+\node at (0,76.5) {$H$};
+% tick labels
+\foreach \t in {-3,-2,1,2,3,5,6}{\node[font=\footnotesize] at (\t,-2.6) {$\t$};}
+\node[font=\footnotesize] at (-0.82,-2.6) {$-1$};
+\node[font=\footnotesize] at (3.87,-2.6) {$4$};
+\foreach \h in {-10,10,50,60,70}{\node[font=\footnotesize,anchor=east] at (-0.06,\h) {$\h$};}
+\node[font=\footnotesize,anchor=east] at (-0.62,20) {$20$};
+\node[font=\footnotesize,anchor=east] at (-0.40,30) {$30$};
+\node[font=\footnotesize,anchor=south east] at (-0.05,39.3) {$40$};
+\node[font=\footnotesize] at (1.45,-6.2) {Time (sec)};
+\node[font=\footnotesize,rotate=90] at (-1.35,33) {Height (metres)};
+\node[font=\small] at (4.0,56.7) {$H=40+30t-10t^2$};
+% curve
+\draw[<->,line width=0.9pt] plot[smooth,samples=90,domain=-1.19:4.19] (\x,{40+30*\x-10*\x*\x});
+\end{tikzpicture}
+\end{document}

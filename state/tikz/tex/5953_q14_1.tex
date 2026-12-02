@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.3335cm,y=0.5588cm,font=\large]
+\draw[black!22,line width=0.4pt] (0,-2) grid[xstep=0.2,ystep=0.5] (5,10);
+\draw[black!45,line width=0.4pt] (0,-2) grid[xstep=1,ystep=2] (5,10);
+\draw[->] (0,0)--(5.33,0) node[right,inner sep=3pt]{$x$};
+\draw[<->] (0,-2.7)--(0,10.43) node[above,inner sep=3pt]{$y$};
+\foreach \i in {1,...,26}{\draw ({0.2*\i},-0.09)--({0.2*\i},0.09);}
+\foreach \i in {-4,...,-1,1,2,...,20}{\draw (-0.035,{0.5*\i})--(0.035,{0.5*\i});}
+\draw[->,line width=0.9pt] plot[smooth,samples=90,domain=0:5.31] (\x,{exp(0.40236*\x)});
+\foreach \i in {2,4,6,8,10}{\node[anchor=east,inner sep=0pt] at (-0.12,\i) {$\i$};}
+\node[anchor=east,inner sep=0pt] at (-0.1,-2) {$-2$};
+\node[inner sep=0pt] at (-0.19,-1.07) {$0$};
+\foreach \i in {1,...,5}{\node[inner sep=0pt] at (\i,-1.07) {$\i$};}
+\end{tikzpicture}
+\end{document}

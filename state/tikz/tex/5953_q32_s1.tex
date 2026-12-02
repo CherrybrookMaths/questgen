@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.269875cm,y=0.262255cm,every node/.style={font=\fontsize{7.5}{9}\selectfont}]
+\draw[black!20,line width=0.5pt] (-10,-10) grid[step={(1,1)}] (10,10);
+\draw[black!45,line width=0.5pt] (-10,-10) grid[step={(5,5)}] (10,10);
+\draw[<->] (-11.7,0)--(11.22,0);
+\draw[<->] (0,-11.04)--(0,10.9);
+\foreach \i in {-10,...,-1,1,2,...,10} {\draw (\i,-0.22)--(\i,0.22); \draw (-0.22,\i)--(0.22,\i);}
+\draw[line width=0.9pt,<->] plot[domain=-3.83:11.27,samples=90,smooth] (\x,{2*\x-0.25*\x*\x});
+\draw[line width=0.9pt,<->] (-11.7,-5.85)--(11.46,5.73);
+\foreach \i/\xx in {-10/-10.9,-5/-4.96,5/5,10/9.9} \node[anchor=north] at (\xx,-0.7) {$\i$};
+\node[anchor=north] at (0.6,-0.7) {$0$};
+\foreach \i in {-10,5,10} \node[anchor=east] at (-0.3,\i) {$\i$};
+\node[anchor=west] at (0.3,-5) {$-5$};
+\node[anchor=west] at (11.5,0) {$x$};
+\node[anchor=south] at (0,11.1) {$y$};
+\end{tikzpicture}
+\end{document}

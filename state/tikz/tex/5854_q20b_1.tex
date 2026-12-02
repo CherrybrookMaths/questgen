@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (118,265) -- (552,265);
+  \foreach \k in {-3,...,3} \draw ({338+58*\k},260) -- ({338+58*\k},270);
+  \draw[line width=0.9pt, smooth, samples=90, domain=-3.4:3.5] plot ({338+60*\x},{265-230*exp(-\x*\x/2)});
+  \foreach \k in {-3,-2,-1,1,2,3} \draw ({338+58*\k-27},286) rectangle ({338+58*\k+27},320);
+  \node[font=\large] at (338,303) {65};
+\end{tikzpicture}
+\end{document}

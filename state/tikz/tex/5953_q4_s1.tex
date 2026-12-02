@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(145,166)},x=0.312cm,y=0.318cm,font=\tiny]
+\draw[<->] (-5.75,0)--(5.75,0); \draw[<->] (0,-5.8)--(0,5.6);
+\foreach \i in {-5,...,-1,1,2,...,5} {\draw (\i,-0.15)--(\i,0.15); \draw (-0.15,\i)--(0.15,\i);}
+\foreach \i in {2,4} \node[anchor=north] at (\i,-0.2) {$\i$};
+\foreach \i in {-4,-2} \node[anchor=south] at (\i,0.2) {$\i$};
+\foreach \i in {2,4} \node[anchor=east] at (-0.2,\i) {$\i$};
+\foreach \i in {-4,-2} \node[anchor=west] at (0.2,\i) {$\i$};
+\node[anchor=north east] at (-0.12,-0.2) {$0$};
+\node[anchor=west,font=\scriptsize] at (5.8,0) {$x$};
+\node[anchor=south,font=\scriptsize] at (0,5.65) {$y$};
+\draw[<->,line width=0.9pt] plot[smooth,domain=0:1,samples=90] ({0.36*15^\x},{2/(0.36*15^\x)});
+\draw[<->,line width=0.9pt] plot[smooth,domain=0:1,samples=90] ({-0.36*16^\x},{-2/(0.36*16^\x)});
+\end{scope}
+\end{tikzpicture}
+\end{document}

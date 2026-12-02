@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\begin{scope}[shift={(58,412)},xscale=14.5,yscale=-13.7]
+\foreach \i in {1,...,25} \draw[black!22,line width=0.3pt] (\i,0) -- (\i,25);
+\foreach \j in {1,...,25} \draw[black!22,line width=0.3pt] (0,\j) -- (25,\j);
+\foreach \i in {5,10,...,25} \draw[black!45,line width=0.4pt] (\i,0) -- (\i,25);
+\foreach \j in {5,10,...,25} \draw[black!45,line width=0.4pt] (0,\j) -- (25,\j);
+\foreach \i in {1,...,25} \draw (\i,-0.25) -- (\i,0.25);
+\foreach \j in {1,...,25} \draw (-0.22,\j) -- (0.22,\j);
+\draw[->] (0,0) -- (28,0);
+\draw[->] (0,0) -- (0,26.8);
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=3.02:27.6] (\x,{80/\x});
+\node[pt] (p1) at (4,20) {};
+\node[pt] (p2) at (8,10) {};
+\node[pt] (p3) at (10,8) {};
+\end{scope}
+\node[draw,fill=white,minimum width=1.5cm,minimum height=0.68cm,font=\small] (b1) at (210,124) {$(\;4\;,\,20\;)$};
+\node[draw,fill=white,minimum width=1.9cm,minimum height=0.78cm,font=\small] (b2) at (294,234) {$(\;8\;,\,10\;)$};
+\node[draw,fill=white,minimum width=1.55cm,minimum height=0.72cm,font=\small] (b3) at (132,371) {$(\;10\;,\,8\;)$};
+\draw (p1) -- (b1.west);
+\draw (p2) -- (b2.south west);
+\draw (p3) -- ($(b3.north east)+(-14,0)$);
+\node at (42,440) {$0$};
+\foreach \n in {5,10,...,25} \node at ({58+14.5*\n},440) {$\n$};
+\foreach \k in {5,10,...,25} \node[anchor=east] at (47,{412-13.7*\k}) {$\k$};
+\node at (50,12) {$t$};
+\node[anchor=west] at (466,410) {$n$};
+\end{tikzpicture}
+\end{document}

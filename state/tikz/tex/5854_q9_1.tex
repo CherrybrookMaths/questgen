@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (258,235);
+\draw[aux,<->] (258,62)--(258,420);
+\draw[aux,<->] (62,235)--(456,235);
+\coordinate (P) at ({258+153*tan(40)},82);
+\draw[aux] (258,82)--(P);
+\draw (258,108)--(286,108)--(286,82);
+\draw (O)--(P);
+\fill (P) circle (4);
+% ship
+\fill (372,57) .. controls (420,57) and (460,52) .. (497,55) .. controls (470,62) and (430,72) .. (395,70) .. controls (380,68) and (372,62) .. (372,57) -- cycle;
+\fill (397,57) -- (410,4) -- (432,57) -- cycle;
+\node[font=\large] at (290,156) {$40^\circ$};
+\node[font=\large,rotate=49.6] at (358,145) {50 km};
+\node[font=\large] at (258,20) {N};
+\node[font=\large] at (258,442) {S};
+\node[font=\large] at (40,236) {W};
+\node[font=\large] at (477,234) {E};
+\end{tikzpicture}
+\end{document}

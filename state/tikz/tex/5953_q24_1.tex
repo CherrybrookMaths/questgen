@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (283.5,46); \coordinate (B) at (48,331); \coordinate (A) at (283.5,525);
+\draw (A)--(B)--(C)--cycle;
+\foreach \p in {A,B,C} \fill (\p) circle (2.2pt);
+\node[font=\large] at (284,22) {$C$};
+\node[font=\large] at (24,331) {$B$};
+\node[font=\large] at (283,552) {$A$};
+\draw[->] (478,168)--(478,50);
+\node[font=\large] at (478,197) {$N$};
+\end{tikzpicture}
+\end{document}
