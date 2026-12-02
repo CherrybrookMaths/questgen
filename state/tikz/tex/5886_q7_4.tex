@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (D) at (260,143); \coordinate (B) at (358,143);
+\coordinate (C) at (463,143); \coordinate (A) at (260,240);
+\draw (D)--(C) (D)--(A)--(B);
+\draw (D) .. controls (300,47) and (430,47) .. (C);
+\draw (A) .. controls (355,240) and (440,212) .. (C);
+\foreach \p in {A,B,C,D} \node[pt,inner sep=1.7pt] at (\p) {};
+\node[font=\large] at (52,45) {C.};
+\node[font=\large] at (358,118) {$B$};
+\node[font=\large] at (489,145) {$C$};
+\node[font=\large] at (232,168) {$D$};
+\node[font=\large] at (232,268) {$A$};
+\end{tikzpicture}
+\end{document}

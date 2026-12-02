@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\scriptsize,inner sep=1pt},w/.style={font=\scriptsize,inner sep=1pt}]
+  \coordinate (Pe) at (88,118); \coordinate (Ne) at (565,62); \coordinate (Du) at (472,138);
+  \coordinate (Su) at (573,148); \coordinate (Mi) at (535,246); \coordinate (Ri) at (395,330);
+  \coordinate (Le) at (287,448); \coordinate (Yo) at (452,483);
+  \draw (Pe)--(Ne) (Pe)--(Du) (Pe)--(Mi) (Pe)--(Ri) (Pe)--(Le) (Du)--(Ne) (Ne)--(Su) (Du)--(Su)
+        (Du)--(Mi) (Du)--(Ri) (Su)--(Mi) (Mi)--(Ri) (Mi)--(Yo) (Ri)--(Le) (Ri)--(Yo) (Le)--(Yo);
+  \foreach \p in {Pe,Ne,Du,Su,Mi,Ri,Le,Yo} \fill (\p) circle (5.5);
+  \node[w] at (335,73) {72}; \node[w] at (333,118) {56}; \node[w] at (305,167) {68};
+  \node[w] at (260,217) {69}; \node[w] at (174,296) {84}; \node[w] at (497,97) {13};
+  \node[w] at (588,101) {12}; \node[w] at (530,131) {11}; \node[w] at (515,178) {20};
+  \node[w] at (436,183) {42}; \node[w] at (568,202) {15}; \node[w] at (476,300) {31};
+  \node[w] at (513,365) {46}; \node[w] at (329,378) {26}; \node[w] at (436,396) {22};
+  \node[w] at (372,481) {24};
+  \node[lab] at (60,102) {Penrith}; \node[lab] at (570,42) {Newcastle};
+  \node[lab] at (436,120) {Durham}; \node[lab,anchor=west] at (586,148) {Sunderland};
+  \node[lab,anchor=west] at (549,247) {Middlesbrough}; \node[lab,anchor=west] at (408,339) {Ripon};
+  \node[lab,anchor=east] at (275,453) {Leeds}; \node[lab,anchor=west] at (463,486) {York};
+\end{tikzpicture}
+\end{document}

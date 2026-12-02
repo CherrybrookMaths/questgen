@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (60,467); \coordinate (B) at (60,100); \coordinate (C) at (390,28); \coordinate (D) at (430,467);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[aux] (B) -- (D);
+\draw (60,445) -- (82,445) -- (82,467);
+\draw (53,282) -- (67,282) (53,288) -- (67,288);
+\draw (242,460) -- (242,474) (248,460) -- (248,474);
+\pic[draw, angle radius=0.0127cm*42] {angle = B--C--D};
+\pic[draw, angle radius=0.0127cm*46] {angle = C--D--B};
+\node[font=\small] at (350,78) {$87^\circ$};
+\node[font=\small] at (401,394) {$38^\circ$};
+\node[font=\small, rotate=12] at (222,44) {$30\,$km};
+\node[font=\small, rotate=-45] at (262,268) {$50\,$km};
+\node[font=\small] at (36,465) {$A$};
+\node[font=\small] at (36,100) {$B$};
+\node[font=\small] at (416,20) {$C$};
+\node[font=\small] at (455,465) {$D$};
+\end{tikzpicture}
+\end{document}

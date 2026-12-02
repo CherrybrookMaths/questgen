@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,5} {
+    \draw[black!25,line width=0.4pt] ({78+102*\i},613)--({78+102*\i},105);
+    \draw[black!25,line width=0.4pt] (78,{613-101.6*\i})--(588,{613-101.6*\i});
+  }
+  \draw[->] (78,613)--(624,613);
+  \draw[->] (78,613)--(78,66);
+  \foreach \i in {1,...,5} {
+    \draw ({78+102*\i},613)--({78+102*\i},622);
+    \draw (69,{613-101.6*\i})--(78,{613-101.6*\i});
+    \node[below] at ({78+102*\i},624) {\large $\i$};
+    \node[left] at (68,{613-101.6*\i}) {\large $\i$};
+  }
+  \node[anchor=west] at (626,613) {\large $t$};
+  \node[anchor=south] at (78,62) {\large $h$};
+  \draw[line width=0.9pt, domain=0:4, smooth, samples=90] plot ({78+102*\x},{613-101.6*(-\x*\x+4*\x)});
+  \foreach \a/\b in {0/0,1/3,2/4,3/3,4/0} {
+    \draw ({78+102*\a-8},{613-101.6*\b-8})--({78+102*\a+8},{613-101.6*\b+8});
+    \draw ({78+102*\a-8},{613-101.6*\b+8})--({78+102*\a+8},{613-101.6*\b-8});
+  }
+\end{tikzpicture}
+\end{document}

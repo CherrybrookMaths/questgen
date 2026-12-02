@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (112,490)--(112,42);
+\draw[->] (112,490)--(752,490);
+\draw[aux] (112,265.1)--(270,265.1)--(270,490);
+\draw[aux] (112,375.8)--(537,375.8)--(537,490);
+\draw[line width=0.9pt, ->, smooth, samples=90, domain=112:632] plot (\x,{412-337*exp(-0.005253*(\x-112))});
+\fill (112,75) circle (2.2pt);
+\node at (55,48) {$T^{\circ}$};
+\node at (78,265) {$B$};
+\node at (70,377) {$26^{\circ}$};
+\node at (112,525) {$0$};
+\node at (270,525) {$10$};
+\node at (537,525) {$C$};
+\node[anchor=west] at (634,535) {$t$ (minutes)};
+\node[draw, line width=0.6pt, align=left, inner sep=5pt] at (696,195) {DIAGRAM NOT\\TO SCALE};
+\end{tikzpicture}
+\end{document}

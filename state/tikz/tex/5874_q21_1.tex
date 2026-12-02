@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (L) at (35,348); \coordinate (R) at (528,348); \coordinate (T) at (446,18);
+\draw (L) -- (R) -- (T) -- cycle;
+\pic[draw, angle radius=0.0127cm*50] {angle = L--T--R};
+\node[font=\small] at (424,97) {$44^\circ$};
+\node[font=\small] at (190,172) {$30$ cm};
+\node[font=\small] at (550,198) {$x$ cm};
+\node[font=\small] at (282,382) {$28$ cm};
+\end{tikzpicture}
+\end{document}

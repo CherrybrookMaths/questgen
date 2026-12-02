@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (105,65); \coordinate (B) at (322,66); \coordinate (C) at (432,160);
+\coordinate (D) at (322,253); \coordinate (E) at (108,253);
+\path[name path=ad] (A)--(D); \path[name path=eb] (E)--(B);
+\path[name intersections={of=ad and eb, by=F}];
+\draw (A)--(B)--(D)--(E); \draw (A)--(D); \draw (E)--(B); \draw (B)--(C);
+\foreach \p in {A,B,C,D,E,F} \fill (\p) circle (4.5);
+\node[font=\large] at (73,40) {$A$};
+\node[font=\large] at (353,45) {$B$};
+\node[font=\large] at (464,182) {$C$};
+\node[font=\large] at (327,291) {$D$};
+\node[font=\large] at (78,265) {$E$};
+\node[font=\large] at (177,160) {$F$};
+\end{tikzpicture}
+\end{document}

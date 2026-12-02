@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(208,630)},x=1.3716cm,y=0.27432cm]
+  \foreach \i in {1,...,37}{\pgfmathsetmacro\xx{0.2*\i}
+    \pgfmathtruncatemacro\m{mod(\i,5)}
+    \ifnum\m=0 \draw[black!40,line width=0.4pt] (\xx,0)--(\xx,28);
+    \else \draw[black!15,line width=0.4pt] (\xx,0)--(\xx,28);\fi}
+  \foreach \j in {1,...,28}{\pgfmathtruncatemacro\m{mod(\j,5)}
+    \ifnum\m=0 \draw[black!40,line width=0.4pt] (0,\j)--(7.5,\j);
+    \else \draw[black!15,line width=0.4pt] (0,\j)--(7.5,\j);\fi}
+  \draw[->] (0,0)--(7.6,0);
+  \draw[->] (0,0)--(0,28.6);
+  \draw[line width=0.9pt] (0,0)--(5.6,28);
+  \draw[line width=0.9pt] (0,6)--(7.5,28.5);
+  \foreach \x in {1,...,7} \node[font=\small] at (\x,-0.95) {\x};
+  \node[font=\small] at (-0.19,-0.95) {0};
+  \foreach \y in {5,10,15,20,25} \node[font=\small,anchor=east] at (-0.12,\y) {\y};
+\end{scope}
+\node at (548,213) {Income};
+\node at (658,272) {Cost};
+\node at (83,357) {Dollars (\$)};
+\node at (640,688) {Boxes};
+\end{tikzpicture}
+\end{document}

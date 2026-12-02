@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0679cm,y=0.01397cm]
+\foreach \x in {5,10,15,25,30,35,45,50,55,65,70,75,85,90,95,105,110,115} \draw[black!20,line width=0.3pt] (\x,0)--(\x,500);
+\foreach \y in {25,50,75,125,150,175,225,250,275,325,350,375,425,450,475} \draw[black!20,line width=0.3pt] (0,\y)--(120,\y);
+\foreach \x in {20,40,...,120} \draw[black!45,line width=0.4pt] (\x,0)--(\x,500);
+\foreach \y in {100,200,...,500} \draw[black!45,line width=0.4pt] (0,\y)--(120,\y);
+\draw[->] (-4,0)--(124,0); \draw[->] (0,-5)--(0,516);
+\node[right] at (124,0) {$n$};
+\node at (1.5,541) {\small\textit{Costs/Income} (\$)};
+\foreach \x in {20,40,...,120} \node[below,font=\small] at (\x,-6) {\x};
+\foreach \y in {100,200,...,500} \node[left,font=\small] at (-0.5,\y) {\y};
+\node[below left,font=\small] at (-0.5,-6) {0};
+\draw[line width=0.9pt] (0,100)--(120,280);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (0,0) rectangle (1084,804);
+  \coordinate (A) at (237,302); \coordinate (B) at (383,150); \coordinate (C) at (521,332);
+  \coordinate (D) at (428,545); \coordinate (E) at (750,190); \coordinate (F) at (702,527);
+  \draw (A)--(B); \draw (A)--(C); \draw (A)--(D); \draw (C)--(E); \draw (C)--(F);
+  \foreach \p in {A,B,C,D,E,F} \fill (\p) circle (1.6pt);
+  \node[font=\large] at (432,112) {$B$};
+  \node[font=\large] at (792,192) {$E$};
+  \node[font=\large] at (205,318) {$A$};
+  \node[font=\large] at (490,355) {$C$};
+  \node[font=\large] at (345,585) {$D$};
+  \node[font=\large] at (725,558) {$F$};
+\end{tikzpicture}
+\end{document}

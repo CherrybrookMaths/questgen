@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+  \coordinate (A) at (37,247);
+  \coordinate (B) at (169,33);
+  \coordinate (C) at (374,247);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) ++(0:55) arc[start angle=0, end angle=-58.3, radius=55];
+  \node[anchor=east] at (31,245) {A};
+  \node[anchor=south] at (169,28) {B};
+  \node[anchor=west] at (380,248) {C};
+  \node[rotate=58.3, anchor=south] at ($(A)!0.5!(B)+(-2,-1)$) {10cm};
+  \node[rotate=-46.1, anchor=south] at ($(B)!0.5!(C)+(3,-2)$) {14cm};
+  \node at (115,220) {$72^\circ$};
+  \node at (560,122) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

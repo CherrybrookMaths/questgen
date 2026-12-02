@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.784cm,y=0.08467cm, every node/.style={font=\fontsize{9}{11}\selectfont}]
+\foreach \b in {0,10,...,60} \foreach \k in {2,4,6,8} \draw[black!25, line width=0.4pt] (0,\b+\k) -- (7,\b+\k);
+\foreach \b in {10,20,...,70} \draw[black!50, line width=0.5pt] (0,\b) -- (7,\b);
+\foreach \x in {1,...,7} \draw[black!50, line width=0.5pt] (\x,0) -- (\x,70);
+\draw[->] (0,0) -- (7.35,0) node[right] {$a$};
+\draw[->] (0,0) -- (0,73.3) node[above] {$h$};
+\foreach \x in {0,...,7} {\draw (\x,0) -- (\x,-1.2); \node[below] at (\x,-1.2) {\pgfmathtruncatemacro\t{\x+10}\t};}
+\foreach \h in {140,150,...,200} {\draw (0,\h-130) -- (-0.08,\h-130); \node[left] at (-0.08,\h-130) {\h};}
+\node[font=\bfseries\fontsize{9}{11}\selectfont] at (3.5,77.8) {Age and height of males};
+\node[rotate=90] at (-1.15,34) {Height (cm)};
+\node at (3.5,-9.7) {Age (years)};
+\draw[line width=0.9pt] (1,16) -- (6,46);
+\foreach \a/\h in {11/149,11/138,12/167,12/162,12/153,12/149,12/142,12/140,13/175,13/170,13/167,13/157,13/156,13/147,14/190,14/170,14/162,14/161,14/155,15/170,15/160,16/187,16/178,16/174,16/152}
+  \draw[fill=black!45, line width=0.4pt] (\a-10,\h-130) circle (1.8pt);
+\end{tikzpicture}
+\end{document}

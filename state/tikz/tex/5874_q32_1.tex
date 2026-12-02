@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,8} \draw[black!45,line width=0.6pt] ({137+118.125*\i},716)--({137+118.125*\i},37);
+  \foreach \j in {1,...,9} \draw[black!45,line width=0.6pt] (137,{716-75.44*\j})--(1082,{716-75.44*\j});
+  \draw (137,37)--(137,716)--(1082,716);
+  \foreach \v/\t in {0/0,1/0.5,2/1,3/1.5,4/2,5/2.5,6/3,7/3.5,8/4}
+    \node[font=\small] at ({137+118.125*\v},758) {$\t$};
+  \foreach \j in {0,...,9} \node[font=\small,anchor=east] at (110,{716-75.44*\j}) {$\j$};
+  \node[rotate=90] at (60,375) {$\boldsymbol{y}$ \textbf{- yield (kg)}};
+  \node at (606,808) {$\boldsymbol{x}$ \textbf{- fertiliser (g)}};
+  \draw ({137+236.25*1},{716-75.44*4.029}) -- ({137+236.25*3.5},{716-75.44*7.622});
+  \foreach \a/\b in {1/4.0,1/3.9,1.5/4.4,2/5.8,2.5/6.6,2.8/6.8,3/7.0,3.5/7.1}
+    \fill[black!55] ({137+236.25*\a},{716-75.44*\b}) circle (3pt);
+  \node[font=\small] at (848,305) {$R^2 = 0.94535$};
+\end{tikzpicture}
+\end{document}

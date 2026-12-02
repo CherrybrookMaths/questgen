@@ -12,29 +12,31 @@
   \node[v] (n7) at (645,397) {};
   \node[v] (f) at (858,204) {};
   \foreach \a/\b in {s/n1,n1/n2,n2/n3,n3/f,n3/n4,n1/n5,n5/n4,n1/n6,n6/n7,n7/n4,n7/f,n4/f} \draw[->] (\a) -- (\b);
+  \begin{scope}[every node/.style={font=\small}]
   \node[anchor=east] at (72,184) {Start};
   \node[anchor=west] at (866,204) {Finish};
   \node at (138,214) {$A(3)$};
   \node at (250,108) {$B(4)$};
   \node at (455,18) {$E(4)$};
-  \node at (738,104) {$I(5)$};
-  \node at (608,158) {$J(4)$};
+  \node at (735,104) {$I(5)$};
+  \node at (606,134) {$J(4)$};
   \node at (762,182) {$L(3)$};
-  \node at (548,232) {$G(10)$};
+  \node at (546,232) {$G(10)$};
   \node at (345,272) {$C(6)$};
   \node at (232,298) {$D(9)$};
-  \node at (606,338) {$H(6)$};
-  \node at (762,342) {$K(7)$};
+  \node at (628,318) {$H(6)$};
+  \node at (775,328) {$K(7)$};
   \node at (470,422) {$F(3)$};
   % earliest / latest start times
-  \node at (82,158) {$0\;\;0$};
-  \node at (198,156) {$3\;\;3$};
-  \node at (318,16) {$7\;\;13$};
-  \node at (592,16) {$11\;\;17$};
-  \node at (752,232) {$21\;\;21$};
-  \node at (492,334) {$9\;\;11$};
-  \node at (300,423) {$12\;\;12$};
-  \node at (650,423) {$15\;\;15$};
-  \node at (902,174) {$24\;\;24$};
+  \node at (82,160) {$0\;\;0$};
+  \node at (200,158) {$3\;\;3$};
+  \node at (320,18) {$7\;\;13$};
+  \node at (592,18) {$11\;\;17$};
+  \node at (750,230) {$21\;\;21$};
+  \node at (492,332) {$9\;\;11$};
+  \node at (300,421) {$12\;\;12$};
+  \node at (650,421) {$15\;\;15$};
+  \node at (900,178) {$24\;\;24$};
+  \end{scope}
 \end{tikzpicture}
 \end{document}

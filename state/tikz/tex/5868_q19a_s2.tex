@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  m/.style={postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  f/.style={font=\scriptsize}, p/.style={font=\footnotesize}]
+\foreach \dy/\ab/\ac/\cb/\pa/\pc/\cw/\bw/\pw/\pcpos in {0/600/0/100/600/600/500/700/300/above left, 274/700/0/0/700/500/500/700/300/below right} {
+\begin{scope}[shift={(0,\dy)}]
+\coordinate (A) at (45,14); \coordinate (B) at (405,14); \coordinate (C) at (282,68);
+\coordinate (P) at (102,154); \coordinate (W) at (330,154);
+\draw[m] (A)--(B) node[f,midway,above=3pt]{$\ab$};
+\draw[m] (A)--(C) node[f,pos=0.6,below=3pt]{$\ac$};
+\draw[m] (C)--(B) node[f,pos=0.35,above left=2pt]{$\cb$};
+\draw[m] (P)--(A) node[f,midway,left=5pt]{$\pa$};
+\draw[m] (P)--(C) node[f,pos=0.5,\pcpos=2pt]{$\pc$};
+\draw[m] (C)--(W) node[f,pos=0.78,left=4pt]{$\cw$};
+\draw[m] (B)--(W) node[f,midway,right=5pt]{$\bw$};
+\draw[m] (P)--(W) node[f,midway,below=3pt]{$\pw$};
+\foreach \q in {A,B,C,P,W} \fill (\q) circle (1.4pt);
+\node[p,left=2pt] at (A) {$A$};
+\node[p,right=2pt] at (B) {$B$};
+\node[p,below=5pt] at (C) {$C$};
+\node[p,left=2pt] at (P) {$P$};
+\node[p,right=2pt] at (W) {$W$};
+\end{scope}}
+\end{tikzpicture}
+\end{document}

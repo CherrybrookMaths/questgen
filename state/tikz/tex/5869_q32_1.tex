@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{9}{11}\selectfont}]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}}
+\coordinate (A) at (66,367); \coordinate (C) at (338,53); \coordinate (B) at (301,367);
+\coordinate (D) at (525,368); \coordinate (F) at (795,367); \coordinate (E) at (684,491);
+\draw[mid=0.54] (A)--(C); \draw[mid=0.48] (C)--(B); \draw[mid=0.54] (C)--(D); \draw[mid=0.41] (C)--(F);
+\draw[mid=0.59] (A)--(B); \draw[mid=0.51] (B)--(D); \draw[mid=0.48] (D)--(F);
+\draw[mid=0.48] (A)--(E); \draw[mid=0.47] (B)--(E); \draw[mid=0.54] (E)--(D); \draw[mid=0.52] (E)--(F);
+\foreach \P in {A,B,C,D,E,F} \fill (\P) circle (4.5);
+\node at (205,163) {125}; \node at (340,200) {12}; \node at (432,171) {20}; \node at (562,188) {45};
+\node at (162,354) {45}; \node at (377,354) {32}; \node at (672,354) {28};
+\node at (372,453) {30}; \node at (484,404) {28}; \node at (632,423) {24}; \node at (748,452) {43};
+\node at (338,35) {$C$}; \node at (40,367) {$A$}; \node at (52,402) {Source};
+\node at (282,355) {$B$}; \node at (536,351) {$D$}; \node at (812,367) {$F$}; \node at (830,392) {Sink};
+\node at (684,517) {$E$};
+\end{tikzpicture}
+\end{document}

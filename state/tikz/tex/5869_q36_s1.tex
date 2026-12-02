@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (138,56) -- (634,56);
+\foreach \v in {24,26,...,36} {
+  \pgfmathsetmacro\X{148+(\v-24)*39.67}
+  \draw (\X,51) -- (\X,61);
+  \node at (\X,80) {\v};
+}
+\foreach \v in {25,27,...,35} {
+  \pgfmathsetmacro\X{148+(\v-24)*39.67}
+  \draw (\X,53) -- (\X,59);
+}
+\begin{scope}[line width=0.9pt]
+\draw (148,10) -- (148,38); \draw (148,24) -- (267,24);
+\draw (267,8) rectangle (466,40); \draw (387,8) -- (387,40);
+\draw (466,24) -- (545,24); \draw (545,10) -- (545,38);
+\end{scope}
+\end{tikzpicture}
+\end{document}

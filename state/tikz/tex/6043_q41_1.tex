@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (113,208); \coordinate (B) at (113,54); \coordinate (C) at (420,22); \coordinate (D) at (358,208);
+\draw (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[aux] (B) -- (D);
+\draw (113,194) -- (127,194) -- (127,208);
+\begin{scope}[every node/.style={font=\small}]
+\node at (88,36) {$B$}; \node at (443,25) {$C$}; \node at (88,208) {$A$}; \node at (382,210) {$D$};
+\node at (258,15) {$65\,\mathrm{m}$}; \node at (63,132) {$40\,\mathrm{m}$}; \node at (432,136) {$34\,\mathrm{m}$}; \node at (236,232) {$54\,\mathrm{m}$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

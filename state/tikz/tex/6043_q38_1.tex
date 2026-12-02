@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,e/.style={->,shorten >=6pt,shorten <=5pt},es/.style={->,shorten >=6pt,shorten <=1pt}]
+\coordinate (s) at (8,197); \coordinate (A) at (183,35); \coordinate (B) at (183,197); \coordinate (C) at (183,357);
+\coordinate (D) at (540,35); \coordinate (E) at (540,197); \coordinate (F) at (540,357); \coordinate (T) at (717,197);
+\foreach \p in {s,A,B,C,D,E,F,T}{\fill (\p) circle (4.5);}
+\draw[es] (s) -- (A); \draw[es] (s) -- (B); \draw[es] (s) -- (C);
+\draw[e] (A) -- (B); \draw[e] (B) -- (C); \draw[e] (A) -- (D); \draw[e] (A) -- (E); \draw[e] (B) -- (E);
+\draw[e] (F) -- (B); \draw[e] (C) -- (F); \draw[e] (D) -- (E); \draw[e] (D) -- (T); \draw[e] (E) -- (T);
+\draw[e] (E) -- (F); \draw[e] (F) -- (T);
+\begin{scope}[every node/.style={font=\small}]
+\node at (78,98) {10}; \node at (95,177) {5}; \node at (72,295) {15};
+\node at (202,120) {4}; \node at (202,282) {4};
+\node at (362,12) {9}; \node at (362,97) {15}; \node at (362,177) {8}; \node at (362,256) {6}; \node at (362,380) {30};
+\node at (568,120) {15}; \node at (568,278) {15};
+\node at (657,98) {10}; \node at (630,177) {10}; \node at (657,297) {10};
+\node at (742,197) {$t$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

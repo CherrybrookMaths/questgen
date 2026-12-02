@@ -1,0 +1,55 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+% tiled floor (bath + laundry)
+\foreach \i in {1,...,16} \draw[black!35, line width=0.3pt] ({158+12.06*\i},360) -- ({158+12.06*\i},576);
+\foreach \j in {1,...,17} \draw[black!35, line width=0.3pt] (158,{360+12*\j}) -- (363,{360+12*\j});
+% walls
+\draw (158,48) -- (612,48) -- (612,325) -- (820,325) -- (820,576) -- (158,576) -- cycle;
+\draw (363,576) -- (363,325) -- (612,325);
+\draw (158,360) -- (363,360);
+\draw (158,465) -- (363,465);
+% windows
+\draw[fill=white] (318,45) rectangle (450,51);
+\draw[fill=white] (609,138) rectangle (615,235);
+\draw[fill=white] (155,395) rectangle (161,425);
+\draw[fill=white] (155,500) rectangle (161,535);
+\draw[fill=white] (817,398) rectangle (823,490);
+\draw[fill=white] (518,573) rectangle (655,579);
+% doors
+\draw[fill=white] (380,325) -- (395,310) arc[start angle=150, end angle=30, radius=10] -- (420,325);
+\draw (695,325) -- (735,325);
+\draw (700,325) -- (712,345) -- (728,330);
+\draw (363,368) -- (345,375) -- (363,388);
+\draw (363,474) -- (345,482) -- (363,493);
+% corner unit
+\draw[fill=black!18] (765,540) rectangle (814,572);
+% room labels
+\node[font=\footnotesize] at (395,190) {Bed};
+\node[font=\footnotesize] at (262,412) {\halo{Bath}};
+\node[font=\footnotesize] at (260,518) {\halo{Laundry}};
+\node[font=\footnotesize] at (598,445) {Living};
+% dimensions
+\tikzset{dim/.style={line width=0.5pt}, lab/.style={font=\footnotesize, fill=none}}
+\draw[dim] (163,24) -- (163,36); \draw[dim] (612,24) -- (612,36); \draw[dim] (163,30) -- (350,30); \draw[dim] (420,30) -- (612,30);
+\node[lab] at (385,30) {5400};
+\draw[dim] (40,52) -- (56,52); \draw[dim] (40,576) -- (56,576);
+\draw[dim,->] (48,290) -- (48,53); \draw[dim,->] (48,334) -- (48,575);
+\node[lab] at (45,312) {9000};
+\draw[dim] (104,360) -- (120,360); \draw[dim] (104,465) -- (120,465); \draw[dim] (104,576) -- (120,576);
+\draw[dim,->] (112,398) -- (112,361); \draw[dim,->] (112,426) -- (112,464);
+\node[lab] at (110,412) {2000};
+\draw[dim,->] (112,506) -- (112,466); \draw[dim,->] (112,534) -- (112,575);
+\node[lab] at (110,520) {2000};
+\draw[dim] (860,328) -- (876,328); \draw[dim] (860,576) -- (876,576);
+\draw[dim,->] (868,435) -- (868,329); \draw[dim,->] (868,465) -- (868,575);
+\node[lab] at (872,450) {4200};
+\draw[dim] (163,592) -- (163,604); \draw[dim] (363,592) -- (363,604);
+\draw[dim] (163,598) -- (225,598); \draw[dim] (300,598) -- (363,598);
+\node[lab] at (262,598) {2400};
+\draw[dim] (163,619) -- (163,631); \draw[dim] (818,619) -- (818,631);
+\draw[dim] (163,625) -- (445,625); \draw[dim] (525,625) -- (818,625);
+\node[lab] at (485,625) {7800};
+\end{tikzpicture}
+\end{document}

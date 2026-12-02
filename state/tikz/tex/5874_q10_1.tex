@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (159,191) circle[x radius=150,y radius=150];
+  \draw[name path=mer] (165,191) ellipse[x radius=48,y radius=150];
+  \draw (159-128.2,113) arc[start angle=180,end angle=360,x radius=128.2,y radius=-32];
+  \draw (159-149.6,182) arc[start angle=180,end angle=360,x radius=149.6,y radius=-32];
+  \draw[name path=s35] (159-137.9,250) arc[start angle=180,end angle=360,x radius=137.9,y radius=-30];
+  \path[name intersections={of=mer and s35,sort by=s35}] (intersection-2) coordinate (A);
+  \fill (A) circle[radius=5];
+  \node[anchor=south east] at ($(A)+(-1,-5)$) {$A$};
+  \draw[->] (106,54) to[bend right=15] (124,96);
+  \draw[->] (230,54) to[bend left=15] (210,96);
+  \node at (78,32) {$30^\circ$W};
+  \node at (245,32) {$25^\circ$E};
+  \node at (325,100) {$55^\circ$N};
+  \node at (340,178) {$0^\circ$};
+  \node at (350,240) {$35^\circ$S};
+\end{tikzpicture}
+\end{document}

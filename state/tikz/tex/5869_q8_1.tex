@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{(128+(#1-100)*5.72)}
+  \def\Y#1{(518-(#1)*1.145)}
+  \foreach \h in {102,104,...,198}{\draw[black!15,line width=0.3pt] ({\X{\h}},{\Y{0}})--({\X{\h}},{\Y{400}});}
+  \foreach \f in {10,20,...,390}{\draw[black!15,line width=0.3pt] ({\X{100}},{\Y{\f}})--({\X{200}},{\Y{\f}});}
+  \foreach \h in {110,120,...,200}{\draw[black!40,line width=0.4pt] ({\X{\h}},{\Y{0}})--({\X{\h}},{\Y{400}});}
+  \foreach \f in {50,100,...,400}{\draw[black!40,line width=0.4pt] ({\X{100}},{\Y{\f}})--({\X{200}},{\Y{\f}});}
+  \draw ({\X{100}},{\Y{400}})--({\X{100}},{\Y{0}})--({\X{200}},{\Y{0}});
+  \foreach \f in {0,50,...,400}{\draw ({\X{100}},{\Y{\f}})--({\X{100}-6},{\Y{\f}}); \node[anchor=east,font=\footnotesize] at ({\X{100}-7},{\Y{\f}}) {\f};}
+  \foreach \h in {100,110,...,200}{\draw ({\X{\h}},{\Y{0}})--({\X{\h}},{\Y{0}+6}); \node[anchor=north,font=\footnotesize] at ({\X{\h}},{\Y{0}+7}) {\h};}
+  \draw[line width=0.9pt] ({\X{100}},{\Y{0}})--({\X{110}},{\Y{27}})--({\X{120}},{\Y{55}})--({\X{130}},{\Y{81}})--({\X{140}},{\Y{110}})--({\X{150}},{\Y{165}})--({\X{160}},{\Y{222}})--({\X{170}},{\Y{285}})--({\X{180}},{\Y{352}})--({\X{190}},{\Y{378}})--({\X{200}},{\Y{400}});
+  \node[font=\scriptsize\bfseries] at (370,586) {Height (cm)};
+  \node[font=\scriptsize\bfseries,rotate=90] at (36,272) {Cumulative frequency};
+\end{tikzpicture}
+\end{document}

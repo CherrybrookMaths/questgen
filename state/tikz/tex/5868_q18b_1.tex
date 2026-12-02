@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (197,213);
+\draw (C) circle[radius=193];
+\draw (197,20) -- (197,406);
+\draw (C) -- ($(C)+({193*cos(30)},{193*sin(30)})$);
+\draw[->] (C) -- ($(C)+({126*cos(227.6)},{126*sin(227.6)})$);
+\draw ($(C)+(0,65)$) arc[start angle=90, end angle=30, radius=65];
+\node[pt] at (C) {};
+\node at (222,256) {$60^\circ$};
+\node at (92,210) {Red};
+\node at (287,162) {Blue};
+\node at (264,330) {Green};
+\end{tikzpicture}
+\end{document}

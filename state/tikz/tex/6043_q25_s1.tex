@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (E) at (652,70); \coordinate (G) at (977,45); \coordinate (B) at (455,206);
+\coordinate (D) at (680,228); \coordinate (A) at (525,337); \coordinate (C) at (733,400);
+\coordinate (F) at (1040,406); \coordinate (P) at (1330,277);
+\draw (E)--(G) (E)--(D) (B)--(D) (B)--(A) (D)--(C) (D)--(F) (F)--(P);
+\foreach \p in {E,G,B,D,A,C,F,P} \fill (\p) circle (1.7pt);
+\begin{scope}[font=\large]
+\node at (628,28) {$E$}; \node at (1003,22) {$G$}; \node at (378,207) {$B$};
+\node at (648,205) {$D$}; \node at (480,378) {$A$}; \node at (746,470) {$C$};
+\node at (1065,470) {$F$}; \node at (1352,245) {$P$};
+\node at (883,283) {15};
+\foreach \t/\m [count=\i] in {ED=9/\checkmark,BA=10/\checkmark,BD=12/\checkmark,EG=12/\checkmark,DC=12/\checkmark,DF=15/\checkmark,AC=15/\times,DG=16/\times,GF=17/\times,BE=20/\times,FP=28/\checkmark,GP=31/\times}{
+  \node[anchor=west] at (55,{-5+\i*52}) {$\t$};
+  \node at (255,{-5+\i*52}) {$\m$};
+}
+\end{scope}
+\end{tikzpicture}
+\end{document}

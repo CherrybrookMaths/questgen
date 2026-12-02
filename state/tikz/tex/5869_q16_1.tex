@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{Apple}\treewidth{1}{Samsung}\treewidth{1}{Huawei}
+\treewidth{2}{Apple}\treewidth{2}{Samsung}\treewidth{2}{Huawei}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0pt}
+  \treenode{a}{1}{114pt}{Apple}
+  \treenode{s}{1}{0pt}{Samsung}
+  \treenode{h}{1}{-114pt}{Huawei}
+  \treebranch{r}{a}{$\dfrac{50}{120}$}
+  \treebranch{r}{s}{$\dfrac{40}{120}$}
+  \treebranchblank{r}{h}{}
+  \treenode{aa}{2}{160pt}{Apple}\treenode{as}{2}{114pt}{Samsung}\treenode{ah}{2}{68pt}{Huawei}
+  \treebranch{a}{aa}{$\dfrac{49}{119}$}\treebranchblank{a}{as}{}\treebranchblank{a}{ah}{}
+  \treenode{sa}{2}{46pt}{Apple}\treenode{ss}{2}{0pt}{Samsung}\treenode{sh}{2}{-46pt}{Huawei}
+  \treebranch{s}{sa}{$\dfrac{50}{119}$}\treebranchblank{s}{ss}{}\treebranchblank{s}{sh}{}
+  \treenode{ha}{2}{-68pt}{Apple}\treenode{hs}{2}{-114pt}{Samsung}\treenode{hh}{2}{-160pt}{Huawei}
+  \treebranchblank{h}{ha}{}\treebranchblank{h}{hs}{}\treebranch{h}{hh}{$\dfrac{29}{119}$}
+  \treehead{1}{190pt}{1\textsuperscript{st} Mobile\\phone chosen}
+  \treehead{2}{190pt}{2\textsuperscript{nd} Mobile\\phone chosen}
+\end{tikzpicture}
+\end{document}

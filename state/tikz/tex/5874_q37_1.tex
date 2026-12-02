@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (26,241)--(786,241);
+  \foreach \i in {0,...,20} {
+    \pgfmathtruncatemacro\m{mod(\i,5)}
+    \ifnum\m=0 \draw ({26+38*\i},226)--({26+38*\i},256); \else \draw ({26+38*\i},230)--({26+38*\i},252); \fi
+  }
+  \foreach \i/\t in {0/1.0,5/2.0,10/3.0,15/4.0,20/5.0} \node[font=\small] at ({26+38*\i},294) {$\t$};
+  \node[font=\large] at (443,333) {Weights (kg)};
+  \begin{scope}[line width=0.9pt]
+    \draw (64,50)--(64,127); \draw (710,50)--(710,127);
+    \draw (64,88)--(406,88); \draw (520,88)--(710,88);
+    \draw (406,14) rectangle (520,165);
+    \draw (444,14)--(444,165);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

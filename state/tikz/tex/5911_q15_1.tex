@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+% origin (227,610); 10 AUD = 61.1 px; 10 EUR = 61.6 px
+\begin{scope}[shift={(227,610)}, x=0.07760cm, y=0.07823cm]
+\draw[->] (0,0)--(111,0);
+\draw[->] (0,0)--(0,86.5);
+\foreach \k in {1,...,10} {\draw (10*\k,0)--(10*\k,-1.3); \node[font=\Large, anchor=north] at (10*\k,-2) {$\the\numexpr10*\k\relax$};}
+\node[font=\Large, anchor=north] at (0,-2) {$0$};
+\foreach \k in {1,...,8} {\draw (0,10*\k)--(-2.2,10*\k); \node[font=\Large, anchor=east] at (-2.6,10*\k) {$\the\numexpr10*\k\relax$};}
+\foreach \k in {0,...,7} \draw (0,10*\k+5)--(-1.2,10*\k+5);
+\node[font=\Large, anchor=east] at (-2.6,1.2) {$0$};
+\draw[line width=0.9pt] (0,0)--(104,62.4);
+\fill (50,30) circle (0.55);
+\node[font=\Large, anchor=south east] at (49,31.2) {$(50,30)$};
+\end{scope}
+\node[font=\Large\bfseries] at (558,37) {Currency Conversion Graph};
+\node[font=\Large\bfseries, rotate=90] at (65,370) {Euro (\texteuro)};
+\node[font=\Large\bfseries] at (603,724) {Australian Dollar (AUD)};
+\end{tikzpicture}
+\end{document}

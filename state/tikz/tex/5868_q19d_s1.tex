@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\newcommand\twobox[5]{\node[cell,anchor=east,xshift=#2,yshift=#3] at (#1) {#4};\node[cell,anchor=west,xshift=#2,yshift=#3] at (#1) {#5};}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  cell/.style={draw,line width=0.6pt,minimum width=0.36cm,minimum height=0.3cm,inner sep=0pt,font=\scriptsize},
+  e/.style={->,shorten >=1.4pt}, every node/.append style={font=\scriptsize}]
+\coordinate (S) at (172,203); \coordinate (N1) at (248,203); \coordinate (N2) at (303,108);
+\coordinate (N3) at (478,108); \coordinate (N4) at (396,203); \coordinate (N5) at (478,203);
+\coordinate (N6) at (300,293); \coordinate (N7) at (478,293); \coordinate (F) at (700,203);
+\draw[e] (S)--(N1) node[midway,above=2pt]{$A(5)$};
+\draw[e] (N1)--(N2) node[midway,left=3pt]{$B(4)$};
+\draw[e] (N1)--(N4) node[pos=0.42,below=2pt]{$C(7)$};
+\draw[e] (N1)--(N6) node[pos=0.62,left=4pt]{$D(12)$};
+\draw[e] (N2)--(N3) node[midway,above=2pt]{$E(7)$};
+\draw[e,aux] (N6)--(N4);
+\draw[e] (N6)--(N7) node[midway,below=2pt]{$F(3)$};
+\draw[e] (N4)--(N5) node[pos=0.45,below=2pt]{$G(12)$};
+\draw[e] (N7)--(N5) node[pos=0.6,right=3pt]{$H(8)$};
+\draw[e] (N3)--(F) node[midway,above right=1pt]{$I(7)$};
+\draw[e] (N3)--(N5) node[midway,left=3pt]{$J(6)$};
+\draw[e] (N7)--(F) node[midway,below right=1pt]{$K(7)$};
+\draw[e] (N5)--(F) node[pos=0.45,below=2pt]{$L(4)$};
+\foreach \p in {S,N1,N2,N3,N4,N5,N6,N7,F} \fill (\p) circle (1.2pt);
+\twobox{N2}{0pt}{0.3cm}{9}{16}
+\twobox{N3}{0pt}{0.3cm}{16}{23}
+\twobox{N4}{0pt}{0.3cm}{17}{17}
+\twobox{N5}{0.5cm}{0.3cm}{29}{29}
+\twobox{N1}{-0.42cm}{-0.3cm}{5}{5}
+\twobox{N6}{0pt}{-0.3cm}{17}{17}
+\twobox{N7}{0pt}{-0.3cm}{20}{21}
+\node[cell,anchor=east,xshift=-0.15cm] (SB) at (S) {0};
+\node[above=2pt] at (SB.north) {Start};
+\node[cell,anchor=west,xshift=0.15cm] (FB) at (F) {33};
+\node[above=2pt] at (FB.north) {Finish};
+\node[anchor=west,inner sep=0pt] at ([xshift=2pt]FB.east) {33};
+\end{tikzpicture}
+\end{document}

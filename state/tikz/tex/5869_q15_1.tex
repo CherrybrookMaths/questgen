@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+  \def\X#1{(133+(#1)*1.048)}
+  \def\Y#1{(420-(#1)*7.36)}
+  \tikzset{grd/.style={black!45,line width=0.4pt,dash pattern=on 0.6pt off 1.2pt}}
+  \foreach \x in {50,100,...,500}{\draw[grd] ({\X{\x}},{\Y{0}})--({\X{\x}},{\Y{50}});}
+  \foreach \y in {5,10,...,50}{\draw[grd] ({\X{0}},{\Y{\y}})--({\X{500}},{\Y{\y}});}
+  \draw ({\X{0}},{\Y{50}})--({\X{0}},{\Y{0}})--({\X{500}},{\Y{0}});
+  \foreach \x in {0,50,...,500}{\draw ({\X{\x}},{\Y{0}})--({\X{\x}},{\Y{0}+6}); \node[anchor=north] at ({\X{\x}},{\Y{0}+9}) {\x};}
+  \foreach \y in {5,15,...,45}{\draw ({\X{0}},{\Y{\y}})--({\X{0}-6},{\Y{\y}});}
+  \foreach \y/\t in {0/0,10/10\,000,20/20\,000,30/30\,000,40/40\,000,50/50\,000}{\draw ({\X{0}},{\Y{\y}})--({\X{0}-6},{\Y{\y}}); \node[anchor=east] at ({\X{0}-8},{\Y{\y}}) {\t};}
+  \draw[line width=0.9pt] ({\X{0}},{\Y{0}})--({\X{500}},{\Y{50}});
+  \draw[line width=0.9pt] ({\X{0}},{\Y{10}})--({\X{500}},{\Y{35}});
+  \node[anchor=west] at ({\X{500}+5},{\Y{50}}) {$I = 100x$};
+  \node[anchor=west] at ({\X{500}+5},{\Y{35}}) {$C = 10\,000 + 50x$};
+  \node at ({\X{250}},484) {Number of people ($x$)};
+  \node[rotate=90] at (30,235) {Amount (\$)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\small,inner sep=1pt},w/.style={font=\small,inner sep=1pt}]
+  \coordinate (E) at (253,77); \coordinate (B) at (483,63); \coordinate (R) at (783,87);
+  \coordinate (M) at (428,172); \coordinate (T) at (183,215); \coordinate (S) at (350,290);
+  \coordinate (A) at (602,315); \coordinate (O) at (783,250);
+  \draw (E)--(B) (B)--(R) (E)--(M) (B)--(M) (M)--(R) (E)--(T) (T)--(M) (M)--(O) (R)--(O)
+        (T)--(S) (M)--(S) (M)--(A) (S)--(A) (A)--(O);
+  \foreach \p in {E,B,R,M,T,S,A,O} \fill (\p) circle (6);
+  \node[w] at (367,54) {7}; \node[w] at (642,61) {8}; \node[w] at (345,110) {11};
+  \node[w] at (482,115) {12}; \node[w] at (660,137) {13}; \node[w] at (205,133) {6};
+  \node[w] at (283,177) {7}; \node[w] at (658,203) {11}; \node[w] at (798,168) {5};
+  \node[w] at (252,265) {3}; \node[w] at (398,248) {9}; \node[w] at (547,250) {12};
+  \node[w] at (472,320) {5}; \node[w] at (685,300) {6};
+  \node[lab] at (205,52) {Eccles ($E$)}; \node[lab] at (523,41) {Bury ($B$)};
+  \node[lab,anchor=west] at (798,87) {Rochdale ($R$)}; \node[lab] at (590,172) {Manchester ($M$)};
+  \node[lab] at (116,243) {Trafford ($T$)}; \node[lab] at (315,322) {Sale ($S$)};
+  \node[lab] at (626,344) {Ashton ($A$)}; \node[lab,anchor=west] at (798,252) {Oldham ($O$)};
+\end{tikzpicture}
+\end{document}

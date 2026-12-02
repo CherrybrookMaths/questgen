@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (52,19); \coordinate (B) at (826,19); \coordinate (C) at (565,143);
+\coordinate (P) at (182,322); \coordinate (W) at (665,322);
+\draw[flow=0.6] (A)--(B); \draw[flow=0.6] (A)--(C); \draw[flow=0.6] (C)--(B);
+\draw[flow=0.7] (P)--(A); \draw[flow=0.67] (P)--(C); \draw[flow=0.6] (C)--(W);
+\draw[flow=0.72] (B)--(W); \draw[flow=0.63] (P)--(W);
+\foreach \p in {A,B,C,P,W} \fill (\p) circle (1.6pt);
+\node at (20,28) {$A$}; \node at (850,22) {$B$}; \node at (558,112) {$C$};
+\node at (150,326) {$P$}; \node at (692,330) {$W$};
+\end{tikzpicture}
+\end{document}

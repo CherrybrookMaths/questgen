@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+  \def\prof{plot[smooth, tension=0.6] coordinates {(80,131) (112,137) (150,142) (186,151) (217,165) (242,165) (275,177) (310,191) (345,210)}}
+  % front face, stippled
+  \path[shade dots, stipple color=black!45] \prof -- (80,210) -- cycle;
+  \draw \prof;
+  \draw (80,131) -- (80,210) -- (345,210);
+  \draw (217,165) -- (217,210);
+  % back profile (front profile moved along the depth direction)
+  \begin{scope}[shift={(127,-67)}]
+    \draw \prof;
+  \end{scope}
+  % depth edges and ridge lines
+  \draw (80,131) -- ++(127,-67);
+  \draw (150,142) -- ++(127,-67);
+  \draw (217,165) -- ++(127,-67);
+  \draw (290,184) -- ++(127,-67);
+  \draw (345,210) -- ++(127,-67);
+  % labels
+  \node at (40,163) {8m};
+  \node[anchor=east] at (212,186) {3m};
+  \node[anchor=north west] at (416,186) {15 m};
+  \draw[->] (175,236) -- (85,236);
+  \draw[->] (232,236) -- (342,236);
+  \node at (203,238) {60m};
+  \node[align=center] at (490,72) {curved\\surface};
+  \draw[->] (455,90) -- (358,128);
+  \node at (603,131) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

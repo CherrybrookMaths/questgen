@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% road edges
+\draw plot[smooth, tension=0.6] coordinates {(67,0) (70,54) (95,140) (125,215) (145,275) (135,340) (107,389) (72,432)};
+\draw plot[smooth, tension=0.6] coordinates {(12,0) (16,54) (40,140) (72,215) (92,272) (82,340) (52,389) (14,432)};
+\node[rotate=106] at (100,226) {Road};
+% block
+\draw (70,54) -- (295,54) -- (295,389) -- (107,389);
+\draw[aux] (100,166) -- (295,166);
+\draw[aux] (145,277) -- (295,277);
+\foreach \y in {166,277,389}{\draw (277,\y) -- (277,{\y-18}) -- (295,{\y-18});}
+\foreach \y in {110,221.5,333}{\draw (287,{\y-3}) -- (303,{\y-3}); \draw (287,{\y+3}) -- (303,{\y+3});}
+\node at (292,36) {$A$};
+\node at (292,409) {$B$};
+\node at (478,129) {DIAGRAM};
+\node at (478,167) {TO};
+\node at (478,204) {SCALE};
+\end{tikzpicture}
+\end{document}

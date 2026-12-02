@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\foreach \i in {1,...,5} {
+  \draw[black!35, line width=0.4pt] ({62+101.6*\i},596) -- ({62+101.6*\i},85);
+  \draw[black!35, line width=0.4pt] (62,{596-102.2*\i}) -- (570,{596-102.2*\i});
+}
+\draw[->] (62,596) -- (606,596);
+\draw[->] (62,596) -- (62,52);
+\foreach \i in {1,...,5} {
+  \draw ({62+101.6*\i},589) -- ({62+101.6*\i},603);
+  \draw (55,{596-102.2*\i}) -- (69,{596-102.2*\i});
+  \node[font=\large, anchor=north] at ({62+101.6*\i},610) {$\i$};
+  \node[font=\large, anchor=east] at (52,{596-102.2*\i}) {$\i$};
+}
+\node[font=\large, anchor=south] at (62,46) {$h$};
+\node[font=\large, anchor=west] at (612,596) {$t$};
+\end{tikzpicture}
+\end{document}

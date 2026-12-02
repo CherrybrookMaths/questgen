@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeL{3.4cm}
+  \treewidth{1}{$A$}\treewidth{1}{$S$}\treewidth{1}{$H$}
+  \treewidth{2}{$A$}\treewidth{2}{$S$}\treewidth{2}{$H$}
+  \treecolumns{2}
+  \treeroot{r}{0cm}
+  \treenode{A}{1}{4.6cm}{$A$}
+  \treenode{S}{1}{0cm}{$S$}
+  \treenode{H}{1}{-4.6cm}{$H$}
+  \treebranch{r}{A}{$\dfrac{50}{120}$}
+  \treebranch{r}{S}{$\dfrac{40}{120}$}
+  \treebranch{r}{H}{$\dfrac{30}{120}$}
+  \treenode{AA}{2}{6.5cm}{$A$}
+  \treenode{AS}{2}{4.6cm}{$S$}
+  \treenode{AH}{2}{2.7cm}{$H$}
+  \treebranch{A}{AA}{$\dfrac{49}{119}$}
+  \treebranch{A}{AS}{$\dfrac{40}{119}$}
+  \treebranch{A}{AH}{$\dfrac{30}{119}$}
+  \treenode{SA}{2}{1.9cm}{$A$}
+  \treenode{SS}{2}{0cm}{$S$}
+  \treenode{SH}{2}{-1.9cm}{$H$}
+  \treebranch{S}{SA}{$\dfrac{50}{119}$}
+  \treebranch{S}{SS}{$\dfrac{39}{119}$}
+  \treebranch{S}{SH}{$\dfrac{30}{119}$}
+  \treenode{HA}{2}{-2.7cm}{$A$}
+  \treenode{HS}{2}{-4.6cm}{$S$}
+  \treenode{HH}{2}{-6.5cm}{$H$}
+  \treebranch{H}{HA}{$\dfrac{50}{119}$}
+  \treebranch{H}{HS}{$\dfrac{40}{119}$}
+  \treebranch{H}{HH}{$\dfrac{29}{119}$}
+\end{tikzpicture}
+\end{document}

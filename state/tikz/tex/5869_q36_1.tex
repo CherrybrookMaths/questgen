@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (66,210) -- (830,210);
+\foreach \v in {14,16,...,46} {
+  \pgfmathsetmacro\X{109+(\v-14)*21.28}
+  \draw (\X,203) -- (\X,217);
+  \node[font=\fontsize{8}{10}\selectfont] at (\X,234) {\v};
+}
+\node[anchor=west, font=\fontsize{9}{11}\selectfont] at (24,38) {Team $A$};
+\node[anchor=west, font=\fontsize{9}{11}\selectfont] at (24,129) {Team $B$};
+\begin{scope}[line width=0.9pt]
+\draw (130,113) -- (130,146); \draw (130,129) -- (301,129);
+\draw (301,112) rectangle (555,146); \draw (450,112) -- (450,146);
+\draw (555,129) -- (768,129); \draw (768,113) -- (768,146);
+\end{scope}
+\end{tikzpicture}
+\end{document}

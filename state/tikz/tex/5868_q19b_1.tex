@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (20,590)--(792,590);
+\draw[->] (20,590)--(20,55);
+\draw[line width=0.9pt, smooth, samples=90, domain=20:738] plot (\x,{590-493*(1-((\x-379)/359)*((\x-379)/359))});
+\draw (738,576)--(738,604);
+\node[font=\large] at (20,18) {$A$};
+\node[font=\large,anchor=west] at (796,592) {$x$};
+\node[font=\large,anchor=north] at (738,610) {$T$};
+\node[font=\large] at (855,160) {$A=30x(15-x)$};
+\end{tikzpicture}
+\end{document}

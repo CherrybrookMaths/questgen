@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\r{22}
+  \draw (12,122) rectangle (160,176); \node at (86,149) {Start};
+  \draw (1015,140) rectangle (1163,194); \node at (1089,167) {End};
+  \foreach \p in {(310,150),(525,92),(698,168),(870,168)} \draw \p circle (\r);
+  \begin{scope}
+    \clip[even odd rule] (0,0) rectangle (1200,320) (310,150) circle (\r) (525,92) circle (\r) (698,168) circle (\r) (870,168) circle (\r);
+    \draw (160,150) -- (310,150);
+    \draw (870,168) -- (1015,168);
+    \draw (310,150) .. controls (330,30) and (470,40) .. (525,92);
+    \draw (310,150) .. controls (360,230) and (480,210) .. (525,92);
+    \draw (525,92) .. controls (600,-30) and (830,10) .. (870,168);
+    \draw (525,92) -- (698,168);
+    \draw (698,168) .. controls (740,205) and (830,205) .. (870,168);
+    \draw (310,150) .. controls (380,290) and (640,285) .. (698,168);
+  \end{scope}
+  \node at (222,134) {$A - 2$};
+  \node at (418,40) {$B - 3$};
+  \node at (440,172) {$C - 3$};
+  \node at (705,10) {$F - 8$};
+  \node at (622,110) {$E - 5$};
+  \node at (785,216) {$G - 4$};
+  \node at (480,286) {$D - 3$};
+  \node at (950,155) {$H - 2$};
+\end{tikzpicture}
+\end{document}

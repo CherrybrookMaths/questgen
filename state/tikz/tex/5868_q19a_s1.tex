@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (A) at (41,88); \coordinate (B) at (408,88); \coordinate (C) at (281,134);
+\coordinate (P) at (98,227); \coordinate (W) at (323,227);
+\draw[flow=0.6] (A)--(B); \draw[flow=0.6] (A)--(C); \draw[flow=0.6] (C)--(B);
+\draw[flow=0.7] (P)--(A); \draw[flow=0.67] (P)--(C); \draw[flow=0.6] (C)--(W);
+\draw[flow=0.72] (B)--(W); \draw[flow=0.63] (P)--(W);
+\foreach \p in {A,B,C,P,W} \fill (\p) circle (1.1pt);
+\node at (28,90) {$A$}; \node at (420,89) {$B$}; \node at (277,119) {$C$};
+\node at (85,229) {$P$}; \node at (337,234) {$W$};
+\node at (221,76) {800}; \node at (153,131) {400}; \node at (305,107) {200}; \node at (34,150) {1100};
+\node at (166,170) {600}; \node at (282,188) {500}; \node at (393,159) {700}; \node at (211,246) {300};
+% minimum cut through PW, CW, BW
+\draw (275,280) .. controls (285,240) and (310,205) .. (372,178);
+\node[right] at (286,265) {cut $=1500$ vehicles};
+\end{tikzpicture}
+\end{document}

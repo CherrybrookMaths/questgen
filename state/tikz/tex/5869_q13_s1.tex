@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \coordinate (A) at (113,50); \coordinate (B) at (215,50); \coordinate (C) at (35,110);
+  \coordinate (D) at (177,100); \coordinate (E) at (252,98); \coordinate (F) at (75,168); \coordinate (G) at (213,168);
+  \draw[black!22,line width=4pt,line cap=round] (A)--(C) (A)--(B) (B)--(E) (D)--(E) (E)--(G) (C)--(F);
+  \draw (A)--(D) (C)--(D) (D)--(G) (F)--(G);
+  \draw[line width=0.9pt] (A)--(C) (A)--(B) (B)--(E) (D)--(E) (E)--(G) (C)--(F);
+  \foreach \p in {A,B,C,D,E,F,G}{\fill (\p) circle (4.5);}
+  \node at (57,67) {4};
+  \node at (164,30) {5};
+  \node at (158,66) {6};
+  \node at (106,91) {7};
+  \node at (214,82) {3};
+  \node at (253,66) {4};
+  \node at (180,137) {5};
+  \node at (252,142) {2};
+  \node at (36,146) {5};
+  \node at (144,184) {7};
+\end{tikzpicture}
+\end{document}

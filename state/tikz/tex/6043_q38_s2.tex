@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,e/.style={->,shorten >=6pt,shorten <=5pt},es/.style={->,shorten >=6pt,shorten <=1pt}]
+\coordinate (s) at (85,222); \coordinate (A) at (249,72); \coordinate (B) at (249,222); \coordinate (C) at (249,374);
+\coordinate (D) at (582,72); \coordinate (E) at (582,222); \coordinate (F) at (582,374); \coordinate (T) at (752,222);
+\foreach \p in {s,A,B,C,D,E,F,T}{\fill (\p) circle (4.5);}
+\draw[es] (s) -- (A); \draw[es] (s) -- (B); \draw[es] (s) -- (C);
+\draw[e] (A) -- (B); \draw[e] (B) -- (C); \draw[e] (A) -- (D); \draw[e] (A) -- (E); \draw[e] (B) -- (E);
+\draw[e] (F) -- (B); \draw[e] (C) -- (F); \draw[e] (D) -- (E); \draw[e] (D) -- (T); \draw[e] (E) -- (T);
+\draw[e] (E) -- (F); \draw[e] (F) -- (T);
+\begin{scope}[every node/.style={font=\small}]
+\node at (140,140) {10}; \node at (165,203) {5}; \node at (150,330) {15};
+\node at (268,153) {4}; \node at (268,305) {4};
+\node at (412,50) {9}; \node at (430,127) {15}; \node at (415,245) {8}; \node at (430,283) {6}; \node at (415,398) {30};
+\node at (606,145) {15}; \node at (606,265) {15};
+\node at (688,123) {10}; \node at (668,201) {10}; \node at (700,320) {10};
+\node at (60,222) {$s$}; \node at (775,222) {$t$};
+\end{scope}
+\draw[line width=0.9pt] plot[smooth,tension=0.6] coordinates {(160,78) (178,115) (205,147) (250,180) (330,195) (410,200) (460,210) (510,245) (545,280) (600,315) (650,340) (680,370) (690,400)};
+\node[anchor=west,font=\large] at (650,445) {Minimum cut};
+\end{tikzpicture}
+\end{document}

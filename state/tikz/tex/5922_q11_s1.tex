@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (B) at (22,310); \coordinate (C) at (580,310); \coordinate (A) at (352,48);
+  \draw (B) -- (A) -- (C) -- cycle;
+  \draw[aux,->] (B) -- (22,82);
+  \draw[aux,->] (C) -- (580,130);
+  \draw[aux,->] (22,140) arc[start angle=-90, end angle=-38.45, radius=170];
+  \draw[aux,->] (580,215) arc[start angle=-90, end angle=229.0, radius=95];
+  \draw ($(B)+(188,0)$) arc[start angle=0, end angle=-38.45, radius=188];
+  \draw ($(C)+(-180,0)$) arc[start angle=180, end angle=229.0, radius=180];
+  \draw ($(A)+(48.97:138)$) arc[start angle=48.97, end angle=141.55, radius=138];
+  \node at (370,25) {$A$};
+  \node at (35,345) {$B$};
+  \node at (598,335) {$C$};
+  \node[font=\fontsize{10}{12}\selectfont] at (268,335) {125 km};
+  \node[font=\fontsize{10}{12}\selectfont] at (100,200) {$036^\circ$};
+  \node[font=\fontsize{10}{12}\selectfont] at (167,270) {$54^\circ$};
+  \node[font=\fontsize{10}{12}\selectfont] at (343,155) {$76^\circ$};
+  \node[font=\fontsize{10}{12}\selectfont] at (462,256) {$50^\circ$};
+  \node[font=\fontsize{10}{12}\selectfont] at (630,282) {$320^\circ$};
+\end{tikzpicture}
+\end{document}

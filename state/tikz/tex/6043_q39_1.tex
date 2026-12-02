@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \j in {1,...,39}{\draw[black!25,line width=0.3pt] (117,{611-\j*12.7}) -- (1070,{611-\j*12.7});}
+\foreach \j in {1,...,7}{\draw[black!60,line width=0.5pt] (117,{611-\j*63.5}) -- (1070,{611-\j*63.5});}
+\foreach \i in {1,...,10}{\draw[black!35,line width=0.4pt] ({117+95.3*(\i-0.5)},103) -- ({117+95.3*(\i-0.5)},611);}
+\foreach \i in {1,...,9}{\draw[black!80,line width=0.5pt] ({117+95.3*\i},103) -- ({117+95.3*\i},611);}
+\foreach \v [count=\i] in {71,56,23,16,15,8,7,2,1,1}{\draw[fill=black!30] ({117+95.3*(\i-0.5)-19},611) rectangle ({117+95.3*(\i-0.5)+19},{611-6.35*\v});}
+\draw (117,103) rectangle (1070,611);
+\draw[line width=0.9pt] plot[smooth,tension=0.5] coordinates {
+ ({117+95.3*0.5},{611-5.08*35.5}) ({117+95.3*1.5},{611-5.08*63.5}) ({117+95.3*2.5},{611-5.08*75}) ({117+95.3*3.5},{611-5.08*83})
+ ({117+95.3*4.5},{611-5.08*90.5}) ({117+95.3*5.5},{611-5.08*94.5}) ({117+95.3*6.5},{611-5.08*98}) ({117+95.3*7.5},{611-5.08*99})
+ ({117+95.3*8.5},{611-5.08*99.5}) ({117+95.3*9.5},{611-5.08*100})};
+\foreach \v in {0,10,...,80}{\draw (117,{611-6.35*\v}) -- (110,{611-6.35*\v}) node[anchor=east,font=\scriptsize,inner sep=3pt] {\v};}
+\foreach \v in {0,10,...,100}{\draw (1070,{611-5.08*\v}) -- (1077,{611-5.08*\v}) node[anchor=west,font=\scriptsize,inner sep=3pt] {\v};}
+\foreach \t [count=\i] in {Traffic Congestion,Train late/missed,Bus Late/missed,Overslept,Car Problem,Queue at Security Gate,Illness,Family Problem,Bad Weather,Other}
+ {\node[rotate=45,anchor=north east,font=\scriptsize,inner sep=1pt] at ({117+95.3*(\i-0.5)+6},620) {\t};}
+\node[font=\footnotesize\bfseries] at (593.5,60) {Reasons for Lateness given by Factory Workers};
+\node[rotate=90,font=\footnotesize\bfseries] at (33,260) {Number of Employees};
+\node[rotate=90,font=\footnotesize\bfseries] at (1163,200) {Cumulative \%};
+\node[font=\footnotesize\bfseries] at (635,765) {Reason};
+\end{tikzpicture}
+\end{document}

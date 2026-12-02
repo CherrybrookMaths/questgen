@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\def\Ro{172}\def\Ri{145}
+\path[shade dots, stipple color=black!35] (0,0) circle (\Ri);
+\foreach \n [count=\i from 0] in {0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26} {
+  \pgfmathsetmacro\a{90-\i*360/37}
+  \pgfmathsetmacro\p{\a+180/37}
+  \pgfmathsetmacro\q{\a-180/37}
+  \ifnum\i>0 \ifodd\i\else
+    \fill[black!20] (\p:\Ri) arc[start angle=\p, end angle=\q, radius=\Ri] -- (\q:\Ro) arc[start angle=\q, end angle=\p, radius=\Ro] -- cycle;
+  \fi\fi
+  \draw (\p:\Ri) -- (\p:\Ro);
+  \node[rotate=\a-90, font=\fontsize{6.8}{8}\selectfont, inner sep=0pt] at (\a:158.5) {\n};
+}
+\draw (0,0) circle (\Ri);
+\draw (0,0) circle (\Ro);
+\draw[fill=white] (0,0) circle (15);
+\fill (0,0) circle (3.5);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (R) at (62,20); \coordinate (Q) at (510,147); \coordinate (P) at (346,410);
+\draw (R) -- (Q) -- (P) -- cycle;
+\draw[->] (510,230) -- (510,58);  \node at (510,38) {N};
+\draw[->] (P) -- (346,330); \node at (346,312) {N};
+\draw ($(Q)+({68*cos(121.9)},{68*sin(121.9)})$) arc[start angle=121.9, end angle=195.8, radius=68];
+\node at (468,159) {$74^\circ$};
+% 58 deg at Q (alternate angle, between south and QP)
+\draw ($(Q)+(0,38)$) arc[start angle=90, end angle=121.9, radius=38];
+\node[anchor=west] at (552,212) {$58^\circ$};
+\draw[->] (554,210) -- ($(Q)+({38*cos(106)},{38*sin(106)})$);
+% 58 deg at P (bearing)
+\draw ($(P)+(0,-45)$) arc[start angle=-90, end angle=-58.05, radius=45];
+\node[anchor=west] at (405,392) {$58^\circ$};
+\draw[->] (407,390) -- ($(P)+({45*cos(-74)},{45*sin(-74)})$);
+\node[pt] at (R) {}; \node[pt] at (Q) {}; \node[pt] at (P) {};
+\node[anchor=east] at (52,18) {$R$};
+\node[anchor=west] at (522,140) {$Q$};
+\node[anchor=north] at (346,420) {$P$};
+\node at (300,60) {2.7 km};
+\node at (470,298) {1.8 km};
+\end{tikzpicture}
+\end{document}

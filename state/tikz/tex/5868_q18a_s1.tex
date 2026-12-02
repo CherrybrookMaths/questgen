@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\draw (-45,6) rectangle (540,395);
+\node[font=\footnotesize\bfseries] at (247,31) {Number of successful shots};
+\node[font=\footnotesize\bfseries] at (100,91) {Beginning of camp};
+\node[font=\footnotesize\bfseries] at (360,91) {End of camp};
+\draw (208,135) -- (208,295);
+\draw (245,135) -- (245,340);
+\foreach \s [count=\i from 0] in {0,1,2,3,4}{\node at (226,{156+\i*40.5}) {\s};}
+\foreach \r/\L in {1/{9,4,2,2,1},2/{5,5,4,2,2},3/{5,5,4,2,0}}{
+  \foreach \d [count=\j from 0] in \L {\node at ({76+\j*25},{156+\r*40.5}) {\d};}}
+\node at (268,196.5) {7};
+\node at (268,237) {9};
+\foreach \d [count=\j from 0] in {1,4,8,9,9}{\node at ({268+\j*30},277.5) {\d};}
+\foreach \d [count=\j from 0] in {1,1,1,2,4,4,6,8}{\node at ({268+\j*30},318) {\d};}
+% annotations
+\draw (113,218) rectangle (139,256);
+\node at (12,212) {$Q_2 = 24$};
+\draw (298,277.5) circle[radius=17];
+\draw (268,318) circle[radius=17];
+\draw (388,318) circle[radius=17];
+\draw (310,265.5) -- (350,244); \node[anchor=west] at (350,236) {$Q_1 = 34$};
+\draw (400,306) -- (422,289); \node[anchor=west] at (422,280) {$Q_3 = 44$};
+\draw[->] (268,335) -- (268,357); \node at (268,375) {$Q_2$};
+\end{tikzpicture}
+\end{document}

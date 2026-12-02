@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={px(\n)=262+7.42*\n; py(\v)=960-14.733*\v;}]
+\foreach \i in {1,...,15}{\draw[black!45,line width=0.5pt] ({px(10*\i)},{py(0)}) -- ({px(10*\i)},{py(60)});}
+\foreach \j in {1,...,12}{\draw[black!45,line width=0.5pt] ({px(0)},{py(5*\j)}) -- ({px(150)},{py(5*\j)});}
+\draw[->] (262,960) -- (1410,960);
+\draw[->] (262,960) -- (262,40);
+\foreach \i in {1,...,15}{\pgfmathtruncatemacro\v{10*\i}\draw ({px(\v)},960) -- ({px(\v)},968) node[anchor=north,inner sep=2pt] {$\v$};}
+\foreach \j/\t in {10/10\,000,20/20\,000,30/30\,000,40/40\,000,50/50\,000,60/60\,000}{\draw (262,{py(\j)}) -- (254,{py(\j)}) node[anchor=east,inner sep=3pt] {$\t$};}
+\node[anchor=east,inner sep=3pt] at (254,{py(42.5)}) {$42\,500$};
+\node[rotate=90] at (60,520) {Cost \& Revenue (\$)};
+\node at (805,1075) {Number of surfboards};
+\node[anchor=west] at (1418,960) {$n$};
+\draw[line width=0.9pt] ({px(0)},{py(0)}) -- ({px(135)},{py(62.775)});
+\draw[line width=0.9pt] ({px(0)},{py(42.5)}) -- ({px(140)},{py(60)});
+\draw[aux] ({px(125)},{py(58.125)}) -- ({px(125)},960);
+\fill ({px(125)},{py(58.125)}) circle (3.2);
+\node[rotate=42.7,anchor=north,inner sep=4pt] at ({px(32)},{py(14.88)}) {$R(n)=465n$};
+\end{tikzpicture}
+\end{document}

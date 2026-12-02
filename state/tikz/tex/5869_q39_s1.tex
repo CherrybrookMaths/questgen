@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}}
+\newcommand\ebox[4]{\draw (#1-20,#2-30) rectangle (#1+20,#2+30); \draw (#1-20,#2) -- (#1+20,#2);
+  \node[font=\small] at (#1,#2-15) {#3}; \node[font=\small] at (#1,#2+15) {#4};}
+\coordinate (S) at (88,280); \coordinate (P) at (298,95); \coordinate (Q) at (540,93);
+\coordinate (R) at (378,403); \coordinate (T) at (705,215); \coordinate (U) at (880,215);
+\draw[black!15, line width=8pt, line cap=round, line join=round] (S) -- (R) -- (T) -- (U);
+\draw[mid=0.6] (S) -- (P); \draw[mid=0.5] (P) -- (Q); \draw[mid=0.6] (Q) -- (T);
+\draw[mid=0.6] (S) -- (R); \draw[mid=0.6] (R) -- (T); \draw[mid=0.55] (T) -- (U);
+\draw[aux, mid=0.6] (R) -- (Q);
+\foreach \P in {S,P,Q,R,T,U} \fill (\P) circle (4);
+\ebox{48}{282}{0}{0} \ebox{291}{42}{3}{5} \ebox{540}{42}{5}{7}
+\ebox{378}{447}{4}{4} \ebox{700}{262}{14}{14} \ebox{877}{262}{19}{19}
+\node[font=\large] at (172,140) {$A$, 3};
+\node[font=\large] at (410,52) {$C$, 2};
+\node[font=\large] at (655,128) {$D$, 7};
+\node[font=\large] at (205,378) {$B$, 4};
+\node[font=\large] at (565,348) {$E$, 10};
+\node[font=\large] at (790,183) {$F$, 5};
+\end{tikzpicture}
+\end{document}
