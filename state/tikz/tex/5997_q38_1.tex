@@ -16,7 +16,9 @@
 \node[anchor=south] at (0,43.6) {\fontsize{12}{14}\selectfont $d$};
 \node[rotate=90] at (-13.8,20.3) {Distance (kilometres)};
 \node at (52.8,-7.9) {Height (metres)};
-\draw[line width=0.9pt, smooth, tension=0.6] plot coordinates {(0,-1.6) (2,2.3) (5,5.7) (10,9.9) (20,17.6) (30,22.6) (40,26.2) (60,31.8) (80,36.3) (100,40) (105,41.1)};
+% checker 2 Dec: "The curve is not very smooth, make it smoother." -> one smooth function fitted to the original's curve
+% (median error 0.04 km over the traced crop; passes (25,20.3), (35,24.4), (40,26.1), (100,40.1) as the paper's graph does)
+\draw[line width=0.9pt] plot[smooth, samples=90, domain=-0.8:105, variable=\x] (\x, {28.4028*pow(\x+4.8719,0.2241)-40.4833});
 \end{scope}
 \end{tikzpicture}
 \end{document}

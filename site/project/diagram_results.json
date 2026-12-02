@@ -98464,15 +98464,12 @@
  {
   "id": "5997_q38_1",
   "class": "graph",
-  "status": "approx",
-  "rounds": 2,
-  "notes": "Grid 0-100 m by 0-40 km (minor every 5 m / 2 km, darker every 20 m / 10 km, light grey), ticks, d and h axes with arrows, rotated 'Distance (kilometres)' and 'Height (metres)' titles. The printed curve is NOT d=4*sqrt(h) (it sits about 1 km higher in the middle and starts just below the origin), so the curve is a smooth spline at 0.9pt through points read from the crop (rule 1, rule 9). Approx: the spline could not be refitted with desmooth.py through the API, so from h=5 to 15 it runs up to about 1 km under the printed curve. The low redraw score is mostly the grey grid. Label check passes.",
+  "status": "ok",
+  "rounds": 1,
+  "notes": "The curve is now one smooth function fitted to the original graph (within about 0.04 km on average), still through about (25, 20), (35, 24), (40, 26) and (100, 40) as the questions read it. Checker 2 Dec: \"The curve is not very smooth, make it smoother.\" -> point-to-point curve replaced by a smooth plotted function of the same shape.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.817,
-   0.617
-  ]
+  "overlay": null
  },
  {
   "id": "5997_q40_1",
@@ -102403,13 +102400,10 @@
   "class": "other",
   "status": "ok",
   "rounds": 4,
-  "notes": "Completed network: added node C and edges A\u2192C 600, C\u2192E 400, C\u2192F 100, with all capacities from the solution. The crop's blue C edges have no arrowheads; arrowheads were added so the network agrees with the solution (rule 18). The minimum cut is one clean dashed line crossing A\u2192B, C\u2192E, C\u2192F and D\u2192F, labelled 2100. Left out the teacher's 2300 alternative cut and its slash marks (rule 17). Low overlay is from the handwritten photo. The third render only moved the SOURCE/SINK labels (label check). 2 Dec flags: Checker: labels closer; second cut added.",
+  "notes": "The right-hand cut line (2300) is now a dashed curve shaped like the original's, bending from above the E-F edge down across C-F and D-F; the 100 and 600 values were nudged slightly so the curve clears them and its 2300 label sits to its lower right. Checker 2 Dec: \"Good, now make the dotted line on the right curved like in the original diagram.\" -> right cut redrawn as a smooth curve crossing E-F, C-F and D-F, labels clear (label_overlap passes).",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.319,
-   0.373
-  ]
+  "overlay": null
  },
  {
   "id": "5870_q30_1",
@@ -103621,14 +103615,11 @@
   "id": "6029_q26_1",
   "class": "other",
   "status": "ok",
-  "rounds": 3,
-  "notes": "10\u00d710 grid of non-square cells (as in the crop) with the 36 completely filled squares in flat grey (blue in the original, rule 6). The filled block's outline is in dark grey. The property boundary is a smoothed 0.9pt curve with a straight top edge (rule 3a; hand wobble removed). Also drawn: the 1.2 cm double arrow and the 'Property boundary' leader. The original's very thick boundary line explains the remaining red. 2 Dec flags: Checker: boundary moved to touch the C4 corner.",
+  "rounds": 2,
+  "notes": "The property boundary was redrawn on the grid itself so all 36 shaded squares lie inside it; checked numerically against every square: the curve cuts none and passes just outside the inward corners (9,5), (6,6), (5,7), (4,8), (3,9), (1,7), (2,6), (2,4), (1,3) and (9,3) with a gap of 0.05-0.15 of a square, and the top straight edge stays on the grid line along the top of the first row as on the paper. Checker 2 Dec: \"Nothing was changed. All the shaded sections should be inside the line.\" -> boundary moved outward at every corner it cut; every shaded square is now inside the line.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.831,
-   0.965
-  ]
+  "overlay": null
  },
  {
   "id": "6029_q27_1",
