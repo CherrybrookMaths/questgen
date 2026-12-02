@@ -1,7 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
   \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
   \coordinate (A) at (170,57); \coordinate (B) at (392,90); \coordinate (C) at (427,204);
   \coordinate (P) at (185,263); \coordinate (E) at (45,372); \coordinate (D) at (299,372);
@@ -14,9 +14,9 @@
   \draw[mid=0.6] (E) -- (D);
   \foreach \p in {A,B,C,P,E,D} \fill (\p) circle (5.5);
   \draw (P) circle (12);
-  \node at (163,35) {$A$}; \node at (390,68) {$B$}; \node at (448,205) {$C$};
-  \node at (163,286) {$P$}; \node at (28,393) {$E$}; \node at (321,393) {$D$};
-  \node at (310,55) {$42$}; \node at (456,152) {$18$}; \node at (150,170) {$23$};
-  \node at (310,212) {$37$}; \node at (268,296) {$29$}; \node at (386,308) {$17$}; \node at (172,392) {$45$};
+  \node at (166,35) {$A$}; \node at (392,68) {$B$}; \node at (448,205) {$C$};
+  \node at (163,285) {$P$}; \node at (26,393) {$E$}; \node at (321,393) {$D$};
+  \node at (306,55) {$42$}; \node at (438,125) {$18$}; \node at (150,160) {$23$};
+  \node at (282,212) {$37$}; \node at (268,296) {$29$}; \node at (389,309) {$17$}; \node at (172,392) {$45$};
 \end{tikzpicture}
 \end{document}

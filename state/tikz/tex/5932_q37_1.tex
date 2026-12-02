@@ -1,10 +1,10 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
   \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
-  \coordinate (A) at (198,35); \coordinate (B) at (420,68); \coordinate (C) at (455,182);
-  \coordinate (F) at (60,133); \coordinate (P) at (213,240); \coordinate (E) at (75,377); \coordinate (D) at (327,377);
+  \coordinate (A) at (198,35); \coordinate (B) at (421,67); \coordinate (C) at (455,182);
+  \coordinate (F) at (60,133); \coordinate (P) at (213,241); \coordinate (E) at (73,348); \coordinate (D) at (327,348);
   \draw[mid=0.55] (B) -- (A);
   \draw[mid=0.6] (A) -- (F);
   \draw[mid=0.58] (A) -- (P);
@@ -12,17 +12,17 @@
   \draw[mid=0.55] (F) -- (P);
   \draw[mid=0.55] (C) -- (P);
   \draw[mid=0.6] (E) -- (F);
-  \draw[mid=0.58] (E) -- (D);
+  \draw[mid=0.6] (E) -- (D);
   \draw[mid=0.55] (D) -- (P);
   \draw[mid=0.6] (D) -- (C);
-  \draw[aux] plot[smooth] coordinates {(165,378) (166,300) (176,225) (205,176) (250,195) (310,250) (360,312) (397,384)};
+  \draw[aux] plot[smooth] coordinates {(165,378) (166,300) (172,232) (190,186) (208,175) (240,181) (282,208) (330,256) (380,312) (413,347)};
   \foreach \p in {A,B,C,F,P,E,D} \fill (\p) circle (5.5);
   \draw (P) circle (12);
-  \node at (190,12) {$A$}; \node at (408,47) {$B$}; \node at (477,184) {$C$};
-  \node at (37,133) {$F$}; \node at (193,268) {$P$}; \node at (53,400) {$E$}; \node at (350,400) {$D$};
-  \node at (335,30) {$42$}; \node at (75,95) {$31$}; \node at (180,140) {$23$};
-  \node at (484,128) {$18$}; \node at (108,212) {$53$}; \node at (343,186) {$37$};
-  \node at (40,262) {$35$}; \node at (215,403) {$45$}; \node at (295,278) {$29$}; \node at (390,290) {$17$};
-  \node at (432,400) {Cut};
+  \node at (197,13) {$A$}; \node at (423,47) {$B$}; \node at (477,182) {$C$};
+  \node at (38,133) {$F$}; \node at (192,264) {$P$}; \node at (52,372) {$E$}; \node at (352,372) {$D$};
+  \node at (335,30) {$42$}; \node at (102,65) {$31$}; \node at (180,140) {$23$};
+  \node at (464,103) {$18$}; \node at (112,210) {$53$}; \node at (310,188) {$37$};
+  \node at (40,265) {$35$}; \node at (200,372) {$45$}; \node at (296,277) {$29$}; \node at (418,288) {$17$};
+  \node at (446,365) {Cut};
 \end{tikzpicture}
 \end{document}
