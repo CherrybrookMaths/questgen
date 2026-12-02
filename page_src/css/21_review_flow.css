@@ -173,6 +173,17 @@ details.rv-bgclr .rv-bgdone .rv-bgh{padding-left:30px}
 .rv-new{flex:0 1 auto;min-width:0;font-size:11.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:9px;color:var(--acc,#285ae6);background:color-mix(in srgb,var(--acc,#285ae6) 12%,transparent);white-space:normal;overflow-wrap:anywhere}
 .iprow.rv-unseen,tr.rv-unseen>td{background:color-mix(in srgb,var(--acc,#285ae6) 6%,transparent)}
 .iprow.rv-unseen{box-shadow:inset 3px 0 0 var(--acc,#285ae6)}tr.rv-unseen>td:first-child{box-shadow:inset 3px 0 0 var(--acc,#285ae6)}
-/* owner 1 Dec ("a duplicate checker queue ... be conservative"): a possible copy shown beside the question (DUPQ, 07_bank.js) */
-.rv-dupq{display:flex;flex-direction:column;gap:8px}
-.rv-dupq-o{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+/* owner 2 Dec: "It has to show duplicates side by side, not just alone, has to be a separate place, not OPEN those exams again."
+   Review › Possible copies (#review/copies, DUPQ in 07_bank.js): one pair at a time, two columns; stacked under 900 px */
+.rv-copies{padding:20px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));max-width:1400px;margin-inline:auto}
+.rv-copies>.rback{display:inline-block;margin-bottom:8px}
+.rv-cp-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.rv-cp-top h2,.rv-copies>section>h2{font-family:var(--display);font-weight:500;letter-spacing:-.022em;font-size:24px;line-height:1.2;margin:0}
+.rv-cp-n{color:var(--muted);font-size:14px}
+.rv-cp-nav{margin-left:auto;display:flex;gap:6px}
+.rv-cp-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.rv-cp-side{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--panel);min-width:0}
+.rv-cp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px;font-size:16px;font-weight:400}
+.rv-cp-h .muted{font-size:13px}
+.rv-cp-act{position:sticky;bottom:0;padding:12px 0;background:var(--bg);justify-content:center;gap:10px}
+@media (max-width:900px){.rv-cp-pair{grid-template-columns:minmax(0,1fr)}}

@@ -59,9 +59,10 @@ WORKLOAD = {'all': [1346, 510, 323], 'paper': [323, 1601], 'sample': [1601]}
 
 def dup_calls(docs, drop):
     """Owner 1 Dec ("a duplicate checker queue ... be conservative", tools/dedup.py 'check'): a question with a possible copy (bank.json dq)
-    is a call for the checker. In the WORKLOAD papers every such pair is answered 'different' here, so their tracks stay as the Review
-    checks expect; other papers keep theirs open (the Inbox check counts them, and reviewFlow's own DUPQ check answers one). The answer goes
-    in the doc the page reads for the question: its k_ doc, or a reviews/q<id> doc when the workload drops the k_ one (RKEY.index)."""
+    is a call for the checker. In the WORKLOAD papers every such pair is answered 'different' here, so their questions are in their papers'
+    walks (a held copy is not: owner 2 Dec, "not OPEN those exams again", 08_review.js workOf) and the tracks stay as the Review checks
+    expect; other papers keep theirs open (Review › Possible copies, reviewFlow's copies checks answer two). The answer goes in the doc the
+    page reads for the question: its k_ doc, or a reviews/q<id> doc when the workload drops the k_ one (RKEY.index)."""
     bank = os.path.join(P, 'site', 'data', 'bank.json')
     if not os.path.exists(bank):
         return {}

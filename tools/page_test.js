@@ -270,6 +270,7 @@ const VIEWS = [
   ['inbox', '#review', '#inboxView', false],
   ['review-paper', '#review/paper/323', '#reviewView', true],   // the fixture's workload: 2024 Caringbah AT4 has Flagged, Topics, Diagrams and Spot-check left
   ['review', '#review/list/all', '#reviewView', true],
+  ['copies', '#review/copies', '#copiesView', false],   // owner 2 Dec: possible copies, side by side, a separate place
   ['reports', '#review/reports', '#reportsView', false],   // owner 15 Nov: Reports is a step inside Review (13 Nov: an Inbox section)
   ['papers', '#review/papers', '#papersView', false],   // owner 13 Nov: "Merge into Review"
   ['processes', '#processes/work', '#processesView', false],   // owner 14 Nov: the Import tab is now Processes
@@ -1156,7 +1157,7 @@ async function phone(browser, base, seed) {
 /* ---------------- Teach | Curate (owner 15 Nov: "Lets do 2 as well" and "curate should be hidden to peope except editors.") ----------------
    Editor (owner / canEdit): the switch, three tabs per area, Difficulty and Reports as Review steps, the old hashes land on their step.
    Viewer (neither) and no user capability at all: no switch, no Curate tab or link anywhere, and a Curate hash goes to #bank. */
-const CURATE_HASHES = ['#review', '#papers', '#processes', '#processes/work', '#processes/papers', '#import', '#levels', '#difficulty', '#reports', '#review/difficulty', '#review/reports', '#review/papers', '#review/paper/323', '#review/paper/323/topics', '#review/list/recent'];
+const CURATE_HASHES = ['#review', '#papers', '#processes', '#processes/work', '#processes/papers', '#import', '#levels', '#difficulty', '#reports', '#review/difficulty', '#review/reports', '#review/papers', '#review/copies', '#review/paper/323', '#review/paper/323/topics', '#review/list/recent'];
 async function areas(browser, base, seed) {
   const navState = p => p.evaluate(() => ({hash: location.hash, view, sw: (() => { const s = document.querySelector('#areaSw'); return !!s && !s.hidden && s.offsetWidth > 0 })(),
     tabs: [...document.querySelectorAll('.views a')].filter(a => a.offsetWidth > 0).map(a => a.firstChild.textContent.trim()),
@@ -1188,8 +1189,8 @@ async function areas(browser, base, seed) {
     await go(page, '#review');
     const st = await page.evaluate(() => ({rbar: !document.querySelector('#rbar').hidden, steps: document.querySelectorAll('#filters .step').length, cards: [...document.querySelectorAll('#inboxBox .icard')].map(c => c.dataset.card)}));
     errs(); assert(!st.rbar && !st.steps, `the old step row is still there (${st.steps} steps, bar ${st.rbar})`);
-    assert(st.cards.filter(c => c !== 'back' && c !== 'waiting').join(',') === 'papers,reports,difficulty', `Inbox cards: ${st.cards.join(',')}`);   // 'back' (17 Nov) and 'waiting' (18 Nov) show only when something came back fixed / waits for Claude
-    for (const [k, h, v, box] of [['difficulty', '#review/difficulty', 'levels', '#levelsView'], ['reports', '#review/reports', 'reports', '#reportsView']]) {
+    assert(st.cards.filter(c => c !== 'back' && c !== 'waiting' && c !== 'copies').join(',') === 'papers,reports,difficulty', `Inbox cards: ${st.cards.join(',')}`);   // 'back' (17 Nov), 'waiting' (18 Nov) and 'copies' (2 Dec) show only when something came back fixed / waits for Claude
+    for (const [k, h, v, box] of [['difficulty', '#review/difficulty', 'levels', '#levelsView'], ['reports', '#review/reports', 'reports', '#reportsView'], ...(st.cards.includes('copies') ? [['copies', '#review/copies', 'copies', '#copiesView']] : [])]) {
       await page.click(`#inboxBox [data-card="${k}"] a.ihead`); await settle(page, 4000, 2);
       const r = await page.evaluate(box => ({hash: location.hash, view, shown: !document.querySelector(box).hidden, back: document.querySelector(box + ' > a.rback')?.getAttribute('href'), cur: document.querySelector('.views a[aria-current="page"]')?.firstChild.textContent.trim()}), box);
       errs(); assert(r.hash === h && r.view === v && r.shown, `${k} card opened ${r.hash} (view ${r.view})`);
@@ -1515,15 +1516,16 @@ async function reviewFlow(browser, base, seed) {
         // a paper imported after the fixture was taken has no review decision at all, so it has work (16 Nov: Batch 6). A decision that
         // reaches one of its questions only through a copy in another paper (shared key, e.g. 2023 Knox AT1 Q2(b) = 2021 HSC Q14,
         // 17 Nov Batch 8) is not the paper's own decision: only keys under the paper's own key count
-        fresh: [...new Set(B.questions.map(q => String(q.doc)))].filter(d => !reviews['paper_' + d] && B.questions.filter(q => String(q.doc) === d && !q.dup_of).every(q => { const x = reviews['q' + q.id]; return !(x && (x.question_id == null || +x.question_id === q.id)) && !(q.key && reviews['k_' + q.key] && q.key.startsWith(ownKey(d) + '-')) })).map(d => mainDoc(d)).filter(d => [...allWork().values()].some(w => String(w.doc) === String(d))), rep: repOpen().length, lv: lvTodoN(), view, rbar: !document.querySelector('#rbar').hidden,
+        fresh: [...new Set(B.questions.map(q => String(q.doc)))].filter(d => !reviews['paper_' + d] && B.questions.filter(q => String(q.doc) === d && !q.dup_of && !DUPQ.hold(q)).every(q => { const x = reviews['q' + q.id]; return !(x && (x.question_id == null || +x.question_id === q.id)) && !(q.key && reviews['k_' + q.key] && q.key.startsWith(ownKey(d) + '-')) })).map(d => mainDoc(d)).filter(d => [...allWork().values()].some(w => String(w.doc) === String(d))), rep: repOpen().length, lv: lvTodoN(), view, rbar: !document.querySelector('#rbar').hidden,
         pn: card('papers')?.querySelector('.ict')?.textContent, rows: [...document.querySelectorAll('#inboxBox .iprow')].map(a => ({href: a.getAttribute('href'), dots: a.querySelectorAll('.mtrack i').length, line: a.querySelector('.ipl').textContent})),
         // 17 Nov: a diagram redrawn from a change request and not approved again keeps its paper open (openFix)
-        redo: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.pending(q).length && (() => { const x = reviews['q' + q.id]; return x && x.status !== 'flagged' && Object.keys(x.fig_done || {}).some(k => !(x.fig || {})[k]) })()).map(q => String(mainDoc(q.doc))))],
+        redo: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.hold(q) && (() => { const x = reviews['q' + q.id]; return x && x.status !== 'flagged' && Object.keys(x.fig_done || {}).some(k => !(x.fig || {})[k]) })()).map(q => String(mainDoc(q.doc))))],
+        // owner 2 Dec ("not OPEN those exams again"): a question held for a possible copy (DUPQ.hold) is not in its paper's walk (workOf)
         // 21 Nov (fixture refreshed to the live decisions): a paper with a flag or diagram change request still waiting for Claude has work too
-        wait: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.pending(q).length && (x => !!x && ((x.status === 'flagged' && !x.fixed) || Object.values(x.fig || {}).includes('changes')))(reviews['q' + q.id])).map(q => String(mainDoc(q.doc))))],
+        wait: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.hold(q) && (x => !!x && ((x.status === 'flagged' && !x.fixed) || Object.values(x.fig || {}).includes('changes')))(reviews['q' + q.id])).map(q => String(mainDoc(q.doc))))],
         // 25 Nov (duplicate sweep): a paper's spot-checked High diagram (stable 10%, spotSet) moves to another question when the one it was
         // on becomes a hidden copy, and the new one is undecided (2020 Moorebank AT4, 1299, and 2022 NEAP AT4, 277, after copies in them were hidden)
-        spot: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.pending(q).length && chkFigs(q).some(k => figRisk(k)[0] === 'High' && spotSet().has(k) && !reviews['q' + q.id]?.fig?.[k])).map(q => String(mainDoc(q.doc))))],
+        spot: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.hold(q) && chkFigs(q).some(k => figRisk(k)[0] === 'High' && spotSet().has(k) && !reviews['q' + q.id]?.fig?.[k])).map(q => String(mainDoc(q.doc))))],
         all: card('papers')?.querySelector('a.imore')?.getAttribute('href'), grouped: !!card('papers')?.querySelector('.rv-bgs'), vis: [...document.querySelectorAll('#inboxBox .iprow')].filter(a => a.getClientRects().length).length,
         repDone: card('reports')?.classList.contains('idone'), repTxt: card('reports')?.innerText, lvDone: card('difficulty')?.classList.contains('idone'), lvTxt: card('difficulty')?.innerText, lvHref: card('difficulty')?.querySelector('a')?.getAttribute('href'),
         tab: document.querySelector('#todoN').textContent, sw: document.querySelector('#curN').textContent,
@@ -1531,7 +1533,7 @@ async function reviewFlow(browser, base, seed) {
     });
     errs(); assert(r.view === 'inbox' && !r.rbar, `#review opened view ${r.view} (bar shown ${r.rbar})`);
     // the fixture's workload is 1346, 323, 1601; every paper with an open call raised on it (open_decisions.json "paper_<doc>") has work too (owner 13 Nov)
-    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot])].sort();   // owner 2 Dec: possible copies never reopen a paper ("not OPEN those exams again")
+    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot])].sort();   // owner 2 Dec: a possible copy (DUPQ) is not work in its paper ("not OPEN those exams again")
     assert(r.want === wantDocs.length && r.docs.join(',') === wantDocs.join(','), `papers with work: ${r.docs.join(',')} (want ${wantDocs.join(',')})`);
     // the card opens at least 8 papers (08_review.js SHOW; 17 Nov: whole batch groups, later groups as a header line), then "Show all papers"
     assert(r.pn === String(r.want) && (r.grouped ? r.rows.length === r.want && r.vis >= Math.min(8, r.want) : r.rows.length === Math.min(8, r.want)), `Papers card says ${r.pn}, ${r.rows.length} rows (${r.vis} open, grouped ${r.grouped}), want ${r.want} (${Math.min(8, r.want)} rows)`);
@@ -1759,21 +1761,65 @@ async function reviewFlow(browser, base, seed) {
   });
 
   // owner 1 Dec: "Should questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should
-  // never allow duplicates through. be conservative": a pair tools/dedup.py could not call certain ('check') shows beside the newer copy
-  // in Review (Your calls and Near-duplicates), which stays out of the exam pool until the checker answers (DUPQ, 07_bank.js)
-  await check('review: a possible copy shows beside the question; the checker\'s call is stored by key and frees it for exams', page, async () => {
-    const s = await page.evaluate(() => { const q = B.questions.find(x => !x.dup_of && DUPQ.pending(x).length && x.key); if (!q) return null;
-      return {id: q.id, o: DUPQ.pending(q)[0][0].id, hold: DUPQ.hold(q), pool: xaHomes().has(q.id), calls: inFilter(q, 'decide') && isTodo(q, 'decide'), near: inFilter(q, 'duplicate')} });
-    if (!s) return 'no possible copy waiting in this bank';
-    assert(s.hold && !s.pool && !s.calls && s.near, `QID ${s.id}: held ${s.hold}, in the exam pool ${s.pool}, a call in its paper ${s.calls} (must not be: owner 2 Dec), in Near-duplicates ${s.near}`);
-    await page.evaluate(id => { reviewOpen(id); location.hash = '#review/list/all' }, s.id); await settle(page, 6000, 2);
-    await page.waitForSelector(`#rout [data-dupo="${s.o}"] .qbody:not(.qpend)`, {timeout: 10000});
-    const n0 = await logN();
-    await page.click(`#rout [data-dupq="different"][data-o="${s.o}"]`); await settle(page, 4000, 2);
-    const w = await writes(n0, 'reviews/k_'), r = await page.evaluate(({id, o}) => { const q = QG.byId.get(id); return {hold: DUPQ.hold(q), pool: xaHomes().has(id) || !qHome(q)?.startsWith('sub:'), left: DUPQ.pending(q).length, key: QG.byId.get(o).key} }, s);
-    errs(); assert(w.length === 1 && w[0].v.dupd?.[r.key]?.v === 'different', `writes: ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}`);
-    assert(!r.hold && r.pool && !r.left, `after "Different questions": held ${r.hold}, in the exam pool (or not an exam question) ${r.pool}, ${r.left} pair(s) left`);
-    return `QID ${s.id} ~ ${s.o}: held, then "Different questions" stored under ${r.key}`;
+  // never allow duplicates through. be conservative": a pair tools/dedup.py could not call certain ('check') holds the newer copy out of
+  // the exam pool until the checker answers (DUPQ, 07_bank.js). Owner 2 Dec: "It has to show duplicates side by side, not just alone, has to
+  // be a separate place, not OPEN those exams again.": the pairs are Review › Possible copies (#review/copies), never a paper's work.
+  await check('review: a possible copy never reopens a cleared paper and stays out of exams', page, async () => {
+    await go('#review');
+    // a cleared paper holding a question with a pair: its answer is taken back in the page's copy, so the pair waits again
+    const r = await page.evaluate(() => {
+      for (const w of [...allWork().values()].filter(w => !w.n)) {
+        const q = B.questions.find(x => w.ids.includes(x.doc) && !x.dup_of && (x.dq || []).some(([id]) => QG.byId.get(id) && !QG.byId.get(id).dup_of));
+        if (!q) continue;
+        const was = reviews['q' + q.id]; if (was?.dupd) { const nx = {...was}; delete nx.dupd; RKEY.copies(q).forEach(i => reviews['q' + i] = nx) }
+        _xah = null; renderInbox(); const w2 = paperWork(w.doc);
+        return {doc: w.doc, id: q.id, label: docLabel(B.docs[w.doc]), pend: DUPQ.pending(q).length, hold: DUPQ.hold(q), pool: xaHomes().has(q.id), n: w2.n, decide: w2.left.decide, tag: leftTag(w2),
+          row: !!document.querySelector(`#inboxBox .iprow[href="#review/paper/${w.doc}"]`), pairs: DUPQ.pairs().length,
+          card: document.querySelector('#inboxBox [data-card="copies"] .ict')?.textContent, href: document.querySelector('#inboxBox [data-card="copies"] a.ihead')?.getAttribute('href'),
+          what: document.querySelector('#inboxBox [data-card="copies"] .iwhat')?.textContent}
+      }
+      return null });
+    if (!r) return 'no cleared paper holds a possible copy in this bank';
+    errs(); assert(r.pend > 0 && r.hold && !r.pool, `QID ${r.id}: ${r.pend} pair(s) waiting, held ${r.hold}, in the exam pool ${r.pool}`);
+    assert(r.n === 0 && r.decide === 0 && !r.tag && !r.row, `${r.label} (${r.doc}) with a pair waiting: ${r.n} left (${r.decide} calls), tag “${r.tag}”, in Papers to review ${r.row}`);
+    assert(r.card === String(r.pairs) && r.href === '#review/copies' && !/\.\s+\S/.test(r.what || ''), `Possible copies card “${r.card}” (want ${r.pairs}) → ${r.href}, line “${r.what}”`);
+    return `${r.label} stays cleared with QID ${r.id}'s pair waiting; it is held out of exams; card ${r.card} pairs → #review/copies`;
+  });
+
+  await check('review: Possible copies shows each pair side by side; S / D store the call by key and move on; J / K step', page, async () => {
+    await go('#review'); if (!await page.$('#inboxBox [data-card="copies"] a.ihead')) return 'no possible copy waiting in this bank';
+    await page.click('#inboxBox [data-card="copies"] a.ihead'); await settle(page, 5000, 2);
+    await page.waitForFunction(() => document.querySelectorAll('#copiesBox .rv-cp-side .qbody:not(.qpend)').length === 2, null, {timeout: 15000});
+    await settle(page, 3000, 2);
+    const look = () => page.evaluate(() => { const s = [...document.querySelectorAll('#copiesBox .rv-cp-side')].map(e => { const b = e.getBoundingClientRect(); return {id: +e.dataset.cpq, l: b.left, t: b.top, b: b.bottom, w: b.width, h: e.querySelector('.rv-cp-h')?.textContent || '', body: e.querySelector('.qbody')?.textContent.length || 0, open: e.querySelectorAll('details.solbox[open]').length} });
+      const x = DUPQ.pairs()[DUPQ.i]; return {hash: location.hash, view, i: DUPQ.i, N: DUPQ.pairs().length, q: x?.q.id, o: x?.o.id, qkey: x?.q.key, okey: x?.o.key || 'q' + x?.o.id, s, top: document.querySelector('#copiesBox .rv-cp-n')?.textContent || '',
+        btn: [...document.querySelectorAll('#copiesBox [data-cpv]')].map(b => b.textContent.trim())} });
+    let a = await look(); errs();
+    assert(a.hash === '#review/copies' && a.view === 'copies' && a.s.length === 2, `card opened ${a.hash} (view ${a.view}), ${a.s.length} columns`);
+    const [L, R] = a.s;
+    assert(L.id === a.o && R.id === a.q && Math.abs(L.t - R.t) < 2 && R.l >= L.l + L.w - 1 && L.body > 20 && R.body > 20 && !L.open && !R.open, `columns: ${JSON.stringify(a.s)} for pair ${a.o} | ${a.q}`);
+    assert(/\bQ\S+/.test(L.h) && /\bQ\S+/.test(R.h) && new RegExp(`^Pair 1 of ${a.N} · \\d+% the same wording$`).test(a.top), `headers “${L.h}” | “${R.h}”, top “${a.top}”`);
+    assert(a.btn.some(t => /Same question \(hide one\)/.test(t)) && a.btn.some(t => /Different questions/.test(t)), `buttons ${a.btn}`);
+    // narrow screens stack the two columns
+    const vp = page.viewportSize(); await page.setViewportSize({width: 800, height: vp.height}); await settle(page, 1500, 1);
+    const st = await look(); await page.setViewportSize(vp); await settle(page, 1500, 1);
+    assert(st.s[1].t >= st.s[0].b - 1 && Math.abs(st.s[0].l - st.s[1].l) < 2, `at 800 px the columns do not stack: ${JSON.stringify(st.s)}`);
+    // D: different. The call lands on the newer copy's review doc (by key), the next pair slides in at the same place
+    let n0 = await logN(); await page.keyboard.press('d'); await settle(page, 3000, 2);
+    let w = await writes(n0, 'reviews/'), b = await look();
+    errs(); assert(w.length === 1 && w[0].v.dupd?.[a.okey]?.v === 'different' && w[0].v.question_id === a.q && (!a.qkey || w[0].k === 'reviews/k_' + a.qkey), `D wrote ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}`);
+    assert(b.N === a.N - 1 && b.i === 0 && (b.q !== a.q || b.o !== a.o) && b.top.startsWith(`Pair 1 of ${b.N} `), `after D: ${b.N} pairs (was ${a.N}), showing ${b.o} | ${b.q}, “${b.top}”`);
+    const fr = await page.evaluate(id => { const q = QG.byId.get(id); return {hold: DUPQ.hold(q), pool: xaHomes().has(id) || !qHome(q)?.startsWith('sub:'), left: DUPQ.pending(q).length} }, a.q);
+    assert(fr.left || (!fr.hold && fr.pool), `after "Different questions" QID ${a.q}: held ${fr.hold}, in the exam pool (or not an exam question) ${fr.pool}, ${fr.left} pair(s) left`);
+    // K / J step through the pairs without deciding
+    await page.keyboard.press('k'); await settle(page, 2000, 1); const k = await look();
+    await page.keyboard.press('j'); await settle(page, 2000, 1); const j = await look();
+    assert(k.i === Math.min(1, b.N - 1) && j.i === 0 && j.q === b.q && j.o === b.o && k.N === b.N, `K went to ${k.i}, J back to ${j.i} (pair ${j.o} | ${j.q}, want ${b.o} | ${b.q})`);
+    // S: same. Stored the same way; the copy stays held (the next publish hides one)
+    n0 = await logN(); await page.click('#copiesBox [data-cpv="same"]'); await settle(page, 3000, 2);
+    w = await writes(n0, 'reviews/'); const c = await look(), h = await page.evaluate(id => DUPQ.hold(QG.byId.get(id)), b.q);
+    errs(); assert(w.length === 1 && w[0].v.dupd?.[b.okey]?.v === 'same' && w[0].v.question_id === b.q && h && c.N === b.N - 1, `S wrote ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}; held ${h}; ${c.N} pairs left`);
+    return `${a.N} pairs; ${a.o} | ${a.q} side by side (stacked at 800 px); D → different by key, S → same (still held); ${c.N} left`;
   });
   await page.context().close();
 

@@ -1792,17 +1792,31 @@ Owner 1 Dec: "We need a more robust duplicate checker or else it will keep happe
 questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should never allow duplicates
 through. be conservative". tools/dedup.py sorts every pair into three bands (IMPORT_PLAYBOOK "Duplicate checker, three bands"); this is
 what the page does with the middle one ('check').
-- **Where it shows.** The newer copy of a pair (q.dq, tools/build_bank.py) is a **Your calls** item in its paper's track and is listed
-  under **Near-duplicates** (Other lists). Its card shows a "Possible copy" box: the other question, full text and diagrams, beside the
-  paper scan, and two buttons, **Same question (hide one)** and **Different questions**.
+- **Where it shows (2 Dec, replaces the 1 Dec "Your calls item").** Owner 2 Dec, verbatim, after seeing cleared papers reopen ("1 left · at
+  Your calls"; batches from all cleared to "3 of 5 cleared"): "It has to show duplicates side by side, not just alone, has to be a separate
+  place, not OPEN those exams again." The pairs are their own place, **Review › Possible copies** (`#review/copies`), reached from its own
+  Inbox card (count of pairs waiting, title, one line "Same question or not? Side by side."; shown only while any pair waits). One pair at a
+  time: two columns, left the older copy, right the newer one (held), each headed by paper name + Q number (QID and "older" / "newer · out of
+  exams until you decide" beside it), its full question as the Bank shows it (diagrams, maths typeset, solutions collapsed); above them
+  "Pair n of N · 87% the same wording" with ← → buttons; under them **Same question (hide one)** and **Different questions**. A call moves
+  on to the next pair at once. Keys: S same, D different, K or → next, J or ← previous (as in Review and Difficulty). Under 900 px the
+  columns stack.
+- **Not in the paper walk.** A pair is never work in a paper: not a Your call, not in "N left", "Still to do", cleared counts or a batch's
+  "x of y cleared". A question held for a pair (DUPQ.hold: waiting, or answered 'same') is left out of its paper's walk altogether, as it was
+  when it was a hidden copy before v392 (many held questions were hidden copies until the 1 Dec checker); answered 'Different questions' it
+  joins its paper like any new question. **Near-duplicates** (Other lists) is the older parse queue (`queues` 'duplicate') again, not the
+  pairs. The Review tab's count is unchanged (papers with work + open reports).
 - **The call is stored** on the question's review doc as `dupd` {the other copy's key: {v: 'same' | 'different', by, at}}, so it survives a
   dedup re-run, a re-import (keys) and a lane replay, and the pair never comes back. It counts at once: the box closes and the question
-  is free for exams. 'Same' hides one copy at the next publish (build_bank, the usual rule for which copy the Bank keeps).
+  is free for exams (2 Dec: the next pair slides in). 'Same' hides one copy at the next publish (build_bank, the usual rule for which copy the Bank keeps).
 - **Held out of exams until the call.** A newer copy with a pair still open, or answered 'same', is left out of the exam generator, Swap
   and the exam picker (DUPQ.hold in xaHomes / exFiltered). The Bank still lists it, with "may be the same as <paper> Q.." under it.
 - **Across courses** nothing is hidden or queued: a question in a Standard and an Advanced paper is in both banks ("Questions can go
   across courses.").
-- Code: `DUPQ` in `07_bank.js` (call, pending, hold, html, bind); `inFilter`/`isTodo`/`needsDecision` in `08_review.js`; `xaHomes`
-  (23_exam_auto.js) and `exFiltered` (24_exams.js); `.rv-dupq*` in `css/21_review_flow.css`. Test: "review: a possible copy shows beside
-  the question; the checker's call is stored by key and frees it for exams" (page_test.js reviewFlow); the fixture answers the pairs of
-  the Review workload papers 'different' (page_test_fixture.py dup_calls) so their tracks keep their shape.
+- Code: `DUPQ` in `07_bank.js` (call, pending, hold, pairs, side, render, decide, nav; the view's click and key handlers); the Inbox card
+  in `renderInbox` and the walk in `workOf` / `renderSteps` (`08_review.js`); the view `copies` in `09_router.js`, `#copiesView` in page.html,
+  live redraw in `14_start.js`; `xaHomes` (23_exam_auto.js) and `exFiltered` (24_exams.js); `.rv-copies`, `.rv-cp-*` in
+  `css/21_review_flow.css`. Tests (page_test.js reviewFlow): "review: a possible copy never reopens a cleared paper and stays out of exams"
+  and "review: Possible copies shows each pair side by side; S / D store the call by key and move on; J / K step"; the sweep draws
+  `#review/copies`. The fixture still answers the pairs of the Review workload papers 'different' (page_test_fixture.py dup_calls) so their
+  questions stay in their walks.

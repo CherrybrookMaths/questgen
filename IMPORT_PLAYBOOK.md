@@ -167,7 +167,8 @@ only when its normalised text is the same; the maths compared as one stream of f
    labels: a crop, a diagram that prints only letters or axis ticks, or diagrams as MCQ options are never hidden automatically.
 2. **'check', queued for the checker:** every other same-course pair at score >= FLOOR (0.5) that is not a clear variant: names only,
    diagram or options only, a crop, the same numbers under HIGH, one number or one formula changed, numbers on one side only, a different
-   shape. The newer copy is a Your call in its paper (UI_SPEC "Possible copies") and stays out of exams until the checker answers 'Same
+   shape. The pair waits in Review › Possible copies, side by side, never in its paper's walk (owner 2 Dec: "It has to show duplicates side by
+   side, not just alone, has to be a separate place, not OPEN those exams again."; UI_SPEC "Possible copies"); the newer copy stays out of exams until the checker answers 'Same
    question (hide one)' or 'Different questions' (stored by key on its review doc, `dupd`; build_bank reads it from page_reviews).
 3. **'numbers_changed' / 'variant', passed:** a clear variant (two or more numbers changed with each side having its own, or a number and a
    formula), or any pair across courses; both stay visible, linked "similar to".
