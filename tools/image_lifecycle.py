@@ -118,6 +118,9 @@ def main():
         a = P + f'archive/img_cleared/{d}.json'
         if d not in img and os.path.exists(a):
             os.replace(a, S + f'img/{d}.json'); img[d] = S + f'img/{d}.json'; print('image_lifecycle: page scans back for paper', d, '(open flags or redraws)')
+            # 2 Dec: os.replace kept the archive's old mtime, so fetch_published --verify (removed_live: a pack older than the manifest
+            # that the live page lacks) took the restored pack for one another session archived, and the s21 publish stopped on it twice
+            os.utime(img[d], None)
     ok_doc = {d: IN.cleared([d], reviews, qs_of, key_of, pkey_of=pkey_of) and d not in open_doc for d in {u for p in img for u in users_of(p)}}
     cleared = {d for d in img if all(ok_doc[u] for u in users_of(d))}
     crops = groups('crop')
