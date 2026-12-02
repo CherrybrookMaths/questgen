@@ -3,23 +3,23 @@
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \draw (265,187) circle (158);
-\draw (258,187) ellipse (86 and 158);
-% equator
-\draw (107,187) arc[start angle=180,end angle=360,x radius=158,y radius=35];
-\draw[dotted] (423,187) arc[start angle=0,end angle=180,x radius=158,y radius=35];
+\draw (262.5,187) ellipse (87.5 and 158);
+% equator (y axis points down: angles 0..180 are the lower, front half)
+\draw (423,195) arc[start angle=0,end angle=180,x radius=158,y radius=30];
+\draw[dotted] (107,195) arc[start angle=180,end angle=360,x radius=158,y radius=30];
 % latitude
-\draw (145,87) arc[start angle=180,end angle=360,x radius=121,y radius=15];
-\draw[dotted] (387,87) arc[start angle=0,end angle=180,x radius=121,y radius=15];
-\draw[dotted] (265,187) -- (338,102);
-\draw[dotted] (265,187) -- (175,220);
-\draw[dotted] (265,187) -- (350,221);
-\draw[line width=0.4pt] (256,190.3) -- (259,198) -- (268,200.5) -- (267,193);
-\fill (265,187) circle (4.5);
-\fill (338,102) circle (4.5);
-\node at (312,86) {$X$};
-\node at (306,182) {$75^\circ$};
+\draw (388,90) arc[start angle=0,end angle=180,x radius=122,y radius=15];
+\draw[dotted] (144,90) arc[start angle=180,end angle=360,x radius=122,y radius=15];
+\draw[dotted] (266,188) -- (337,104.5);
+\draw[dotted] (266,188) -- (177,220);
+\draw[dotted] (266,188) -- (348,220);
+\draw[line width=0.4pt] (257,191.2) -- (260,199.5) -- (268.5,203) -- (267.5,195);
+\fill (266,188) circle (4.5);
+\fill (337,104.5) circle (4.5);
+\node at (363,125) {$X$};
+\node at (307,182) {$75^\circ$};
 \draw[aux,->] (75,355) -- (180,265);
-\node at (75,390) {Prime};
-\node at (75,423) {Meridian};
+\node[font=\small] at (75,390) {Prime};
+\node[font=\small] at (75,422) {Meridian};
 \end{tikzpicture}
 \end{document}

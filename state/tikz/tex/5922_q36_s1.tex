@@ -2,12 +2,12 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.28385cm,y=0.053886cm]
-\foreach \i in {1,...,29}{\pgfmathtruncatemacro\r{mod(\i,10)}\ifnum\r=0\else\draw[black!22,line width=0.3pt] (\i,0)--(\i,140);\fi}
-\foreach \j in {2,4,...,138}{\pgfmathtruncatemacro\r{mod(\j,10)}\ifnum\r=0\else\draw[black!22,line width=0.3pt] (0,\j)--(30,\j);\fi}
-\foreach \i in {10,20,30}{\draw[black!45,line width=0.4pt] (\i,0)--(\i,140);}
-\foreach \j in {10,20,...,140}{\draw[black!45,line width=0.4pt] (0,\j)--(30,\j);}
-\draw[->] (0,0)--(30.8,0) node[right=1pt,font=\small]{$N$};
-\draw[->] (0,0)--(0,146.5) node[above=1pt,font=\small]{$C$};
+\foreach \i in {1,...,29}{\pgfmathtruncatemacro\r{mod(\i,10)}\ifnum\r=0\else\draw[black!15,line width=0.3pt] (\i,0)--(\i,140);\fi}
+\foreach \j in {2,4,...,138}{\pgfmathtruncatemacro\r{mod(\j,10)}\ifnum\r=0\else\draw[black!15,line width=0.3pt] (0,\j)--(30,\j);\fi}
+\foreach \i in {10,20,30}{\draw[black!35,line width=0.4pt] (\i,0)--(\i,140);}
+\foreach \j in {10,20,...,140}{\draw[black!35,line width=0.4pt] (0,\j)--(30,\j);}
+\draw[->] (0,0)--(30.8,0) node[right=1pt,font=\scriptsize,inner sep=1pt]{$N$};
+\draw[->] (0,0)--(0,146.5) node[above=1pt,font=\scriptsize,inner sep=1pt]{$C$};
 \foreach \i in {1,...,30}{\draw (\i,-0.6)--(\i,0.6);}
 \foreach \j in {2,4,...,140}{\draw (-0.12,\j)--(0.12,\j);}
 \foreach \i in {10,20,30}{\node[font=\tiny,anchor=north,inner sep=1pt] at (\i,-1.5) {$\i$};}
@@ -15,6 +15,6 @@
 \draw[line width=0.9pt,->] (0,24)--(23.9,143.5);
 \draw[line width=0.9pt,->] (0,0)--(22.1,143.65);
 \node[pt] at (16,104) {};
-\node[font=\scriptsize,anchor=west,inner sep=1pt] at (16.9,101.5) {$(16,\,104)$};
+\node[font=\tiny,anchor=west,inner sep=1pt] at (16.9,101.5) {$(16,\,104)$};
 \end{tikzpicture}
 \end{document}

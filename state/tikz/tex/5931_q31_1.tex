@@ -1,9 +1,8 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\foreach \y in {484,425,366,307,248,189,130,71} \draw[black!45,dotted] (143,\y)--(612,\y);
-\foreach \y in {496,449,401,354,260,212,165,118} \draw[black!45,dotted] (143,\y)--(612,\y);
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\foreach \y in {496,449,401,354,307,260,212,165,118,71} \draw[black!45,dotted] (143,\y)--(612,\y);
 \foreach \a/\b/\t in {182/260/85,260/339/231.5,339/418/432,418/497/500.5,497/576/512.3}
   \draw[shade] (\a,543) rectangle (\b,\t);
 \draw (143,71)--(143,543)--(612,543)--(612,71);
@@ -13,7 +12,7 @@
   {\draw (\x,543)--(\x,549); \node[rotate=90,anchor=east] at (\x,554) {\n};}
 \draw[line width=0.9pt] (221,316.3)--(299,162.1) (457,86.2)--(536,71);
 \foreach \p in {(221,316.3),(299,162.1),(457,86.2),(536,71)} \node[pt] at \p {};
-\node[font=\bfseries] at (377.5,22) {Daily Average Number of Scoops};
+\node[font=\footnotesize\bfseries] at (377.5,22) {Daily Average Number of Scoops};
 \node[rotate=90] at (38,307) {Number of scoops sold};
 \node[rotate=90] at (725,307) {Cumulative percentage};
 \end{tikzpicture}

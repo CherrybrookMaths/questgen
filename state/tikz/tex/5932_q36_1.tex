@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \v in {5,10,...,50} \draw[black!45,line width=0.5pt,dotted] ({98+14.2*\v},15) -- ({98+14.2*\v},440);
+  \foreach \v in {5,10,...,30} \draw[black!45,line width=0.5pt,dotted] (98,{440-14.167*\v}) -- (808,{440-14.167*\v});
+  \draw (98,15) -- (98,440) -- (808,440);
+  \foreach \v in {0,5,...,50}{
+    \draw ({98+14.2*\v},440) -- ({98+14.2*\v},447);
+    \node at ({98+14.2*\v},468) {$\v$};}
+  \foreach \v in {0,5,...,30}{
+    \draw (91,{440-14.167*\v}) -- (98,{440-14.167*\v});
+    \node[anchor=east] at (86,{440-14.167*\v}) {$\v$};}
+  \draw ({98+14.2*5},{440-14.167*27.8}) -- ({98+14.2*45},{440-14.167*2.2});
+  \foreach \a/\b in {5/27,10/25,15/21,20/19,25/16,30/11,35/9,40/5,45/2}
+    \fill ({98+14.2*\a},{440-14.167*\b}) circle (5);
+  \node at (453,500) {Burning time ($x$ hours)};
+  \node[rotate=90] at (22,228) {Length remaining ($y$ cm)};
+\end{tikzpicture}
+\end{document}

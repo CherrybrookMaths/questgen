@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, door/.style={dash pattern=on 0.6pt off 1.8pt, line width=0.6pt}]
+% top edge
+\draw (14,15)--(200,15); \draw[door] (200,15)--(268,15); \draw (268,15)--(435,15); \draw[door] (435,15)--(498,15); \draw (498,15)--(617,15);
+% right edge
+\draw (617,15)--(617,232); \draw[door] (617,232)--(617,292); \draw (617,292)--(617,348);
+% bottom edge
+\draw (617,348)--(348,348); \draw[door] (348,348)--(285,348); \draw (285,348)--(148,348); \draw[door] (148,348)--(85,348); \draw (85,348)--(14,348);
+% left edge
+\draw (14,348)--(14,125); \draw[door] (14,125)--(14,65); \draw (14,65)--(14,15);
+% middle horizontal
+\draw (14,182)--(85,182); \draw[door] (85,182)--(148,182); \draw (148,182)--(230,182); \draw[door] (230,182)--(298,182);
+\draw (298,182)--(335,182); \draw[door] (335,182)--(398,182); \draw (398,182)--(485,182); \draw[door] (485,182)--(548,182); \draw (548,182)--(617,182);
+% A|B divider
+\draw (316,15)--(316,65); \draw[door] (316,65)--(316,125); \draw (316,125)--(316,182);
+% C|D divider
+\draw (215,182)--(215,232); \draw[door] (215,232)--(215,292); \draw (215,292)--(215,348);
+% D|E divider
+\draw (416,182)--(416,348);
+\node at (165,100) {$A$};
+\node at (465,100) {$B$};
+\node at (115,268) {$C$};
+\node at (316,268) {$D$};
+\node at (516,268) {$E$};
+\node[anchor=west] at (638,182) {Outside};
+\end{tikzpicture}
+\end{document}

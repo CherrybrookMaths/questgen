@@ -2,13 +2,14 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\draw (133,47) ellipse (69 and 15);
-\draw (64,47) -- (64,200); \draw (202,47) -- (202,200);
-\draw (64,200) arc[start angle=180,end angle=360,x radius=69,y radius=15];
-\draw[dotted] (202,200) arc[start angle=0,end angle=180,x radius=69,y radius=15];
+\draw (114,35) ellipse (89 and 18);
+\draw (25,35) -- (25,213); \draw (203,35) -- (203,213);
+% y axis points down: angles 0..180 are the lower, front half
+\draw (203,213) arc[start angle=0,end angle=180,x radius=89,y radius=18];
+\draw[dotted] (25,213) arc[start angle=180,end angle=360,x radius=89,y radius=18];
 \draw[->] (238,127) -- (305,127);
 \draw (345,37) rectangle (627,214);
-\node[font=\large] at (486,17) {31.42 cm};
-\node[font=\large] at (668,127) {11cm};
+\node[font=\small] at (486,17) {31.42 cm};
+\node[font=\small] at (668,127) {11cm};
 \end{tikzpicture}
 \end{document}

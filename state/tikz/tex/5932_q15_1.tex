@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\coordinate (S) at (80,145); \coordinate (P) at (316,145); \coordinate (Q) at (552,24);
+\coordinate (B) at (433,263); \coordinate (R) at (668,145); \coordinate (F) at (866,145);
+\draw[mid=0.6] (S)--(P);
+\draw[mid=0.62] (P)--(Q);
+\draw[mid=0.6] (P)--(B);
+\draw[mid=0.6] (B)--(Q);
+\draw[mid=0.6] (Q)--(R);
+\draw[mid=0.62] (B)--(R);
+\draw[mid=0.6] (R)--(F);
+\foreach \p in {S,P,Q,B,R,F} \fill (\p) circle (2.4pt);
+\node[anchor=east] at (66,145) {Start};
+\node[anchor=west] at (888,145) {Finish};
+\node at (198,122) {$A$, 2};
+\node at (398,60) {$B$, 5};
+\node at (338,228) {$C$, 4};
+\node at (446,145) {$D$, 3};
+\node at (650,70) {$E$, 3};
+\node at (592,228) {$F$, $x$};
+\node at (770,168) {$G$, 4};
+\end{tikzpicture}
+\end{document}

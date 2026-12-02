@@ -6,17 +6,17 @@
 \def\Y#1{(653-(#1-130)*7.8625)}
 % minor grid
 \foreach \v in {42,44,...,138} {\pgfmathparse{mod(\v,10)}\ifdim\pgfmathresult pt=0pt\else
-  \draw[black!35,line width=0.3pt,dotted] ({\X{\v}},24) -- ({\X{\v}},653);\fi}
+  \draw[black!40,line width=0.3pt,dash pattern=on 0.4pt off 1.2pt] ({\X{\v}},24) -- ({\X{\v}},653);\fi}
 \foreach \v in {132,134,...,208} {\pgfmathparse{mod(\v,10)}\ifdim\pgfmathresult pt=0pt\else
-  \draw[black!35,line width=0.3pt,dotted] (112,{\Y{\v}}) -- (898,{\Y{\v}});\fi}
+  \draw[black!40,line width=0.3pt,dash pattern=on 0.4pt off 1.2pt] (112,{\Y{\v}}) -- (898,{\Y{\v}});\fi}
 % major grid
 \foreach \v in {50,60,...,130} \draw[black!30,line width=0.6pt] ({\X{\v}},24) -- ({\X{\v}},653);
 \foreach \v in {140,150,...,200} \draw[black!30,line width=0.6pt] (112,{\Y{\v}}) -- (898,{\Y{\v}});
 \draw (112,24) rectangle (898,653);
-\foreach \v in {40,50,...,140} {\draw ({\X{\v}},653) -- ({\X{\v}},660); \node[font=\large] at ({\X{\v}},681) {\v};}
-\foreach \v in {130,140,...,210} {\draw (112,{\Y{\v}}) -- (105,{\Y{\v}}); \node[font=\large,anchor=east] at (100,{\Y{\v}}) {\v};}
-\node[font=\large] at (490,718) {Weight (kg)};
-\node[font=\large,rotate=90] at (25,340) {Height (cm)};
+\foreach \v in {40,50,...,140} {\draw ({\X{\v}},653) -- ({\X{\v}},660); \node[font=\small] at ({\X{\v}},680) {\v};}
+\foreach \v in {130,140,...,210} {\draw (112,{\Y{\v}}) -- (105,{\Y{\v}}); \node[font=\small,anchor=east] at (99,{\Y{\v}}) {\v};}
+\node[font=\small] at (490,718) {Weight (kg)};
+\node[font=\small,rotate=90] at (25,340) {Height (cm)};
 \draw ({\X{50}},{\Y{142}}) -- ({\X{130}},{\Y{206}});
 \foreach \a/\b in {60/150,70/152,76/166,82/164,89/179,96/184,100/182,110/190,110/180,112/199,121/194}
   \fill ({\X{\a}},{\Y{\b}}) circle (5);

@@ -1,11 +1,11 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
 \def\X#1{\fpeval{82+(#1-12)*39.375}}
 \draw[<->] (5,238) -- (790,238);
-\foreach \v in {12,14,...,28} {\draw ({\X{\v}},230) -- ({\X{\v}},246); \node at ({\X{\v}},270) {\v};}
-\node at (397,298) {Temperature ($^\circ$C)};
+\foreach \v in {12,14,...,28} {\draw ({\X{\v}},230) -- ({\X{\v}},246); \node at ({\X{\v}},269) {\v};}
+\node at (397,314) {Temperature ($^\circ$C)};
 \begin{scope}[line width=0.9pt]
 \draw ({\X{17}},15) -- ({\X{17}},79); \draw ({\X{17}},47) -- ({\X{19}},47);
 \draw ({\X{19}},15) rectangle ({\X{25}},79); \draw ({\X{22}},15) -- ({\X{22}},79);

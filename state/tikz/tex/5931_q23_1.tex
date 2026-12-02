@@ -2,16 +2,17 @@
 \input{../examstyle.tex}
 \input{../tree_style.tex}
 \begin{document}
-\begin{tikzpicture}
 \setlength\treeL{2cm}
 \treewidth{1}{Lemon}\treewidth{1}{Orange}\treewidth{1}{Strawberry}
 \treewidth{2}{Lemon}\treewidth{2}{Orange}\treewidth{2}{Strawberry}
 \treecolumns{2}
+\begin{tikzpicture}
 \treeroot{r}{0cm}
 \treenode{L}{1}{3cm}{Lemon}\treenode{O}{1}{0cm}{Orange}\treenode{S}{1}{-3cm}{Strawberry}
 \treebranch{r}{L}{}\treebranch{r}{O}{}\treebranch{r}{S}{}
-\foreach \p/\y in {L/3,O/0,S/-3}{
-  \treenode{\p L}{2}{\y cm+1cm}{Lemon}\treenode{\p O}{2}{\y cm}{Orange}\treenode{\p S}{2}{\y cm-1cm}{Strawberry}
-  \treebranch{\p}{\p L}{}\treebranch{\p}{\p O}{}\treebranch{\p}{\p S}{}}
+\treenode{LL}{2}{4cm}{Lemon}\treenode{LO}{2}{3cm}{Orange}\treenode{LS}{2}{2cm}{Strawberry}
+\treenode{OL}{2}{1cm}{Lemon}\treenode{OO}{2}{0cm}{Orange}\treenode{OS}{2}{-1cm}{Strawberry}
+\treenode{SL}{2}{-2cm}{Lemon}\treenode{SO}{2}{-3cm}{Orange}\treenode{SS}{2}{-4cm}{Strawberry}
+\foreach \p in {L,O,S} {\treebranch{\p}{\p L}{}\treebranch{\p}{\p O}{}\treebranch{\p}{\p S}{}}
 \end{tikzpicture}
 \end{document}

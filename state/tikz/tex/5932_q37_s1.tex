@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
+  \newcommand\struck[3]{\node[inner sep=0.5pt] (#1) at #2 {$#3$};
+    \draw[line width=0.5pt] ([xshift=1pt]#1.south west) -- ([xshift=-1pt]#1.north east);}
+  \coordinate (A) at (180,78); \coordinate (B) at (418,107); \coordinate (C) at (450,228);
+  \coordinate (P) at (198,292); \coordinate (E) at (48,405); \coordinate (D) at (318,405);
+  \draw[mid=0.57] (B) -- (A);
+  \draw[mid=0.57] (A) -- (P);
+  \draw[mid=0.52] (B) -- (C);
+  \draw[mid=0.52] (C) -- (P);
+  \draw[mid=0.52] (D) -- (P);
+  \draw[mid=0.5] (D) -- (C);
+  \draw[mid=0.58] (E) -- (D);
+  \foreach \p in {A,B,C,P,E,D} \fill (\p) circle (5.5);
+  \draw (P) circle (12);
+  \node at (175,55) {$A$}; \node at (418,85) {$B$}; \node at (471,230) {$C$};
+  \node at (175,318) {$P$}; \node at (28,426) {$E$}; \node at (341,426) {$D$};
+  % flows
+  \node at (295,22) {$19$}; \struck{s42}{(295,50)}{42};
+  \node at (153,182) {$0$}; \struck{s23}{(181,182)}{23};
+  \struck{s18}{(450,172)}{18}; \node at (476,172) {$0$};
+  \node at (297,103) {$3$}; \struck{s21}{(297,132)}{21}; \struck{s37}{(297,161)}{37};
+  \struck{s29}{(306,328)}{29}; \node at (331,328) {$0$};
+  \struck{s17}{(403,350)}{17}; \node at (428,350) {$1$};
+  \struck{s45}{(190,430)}{45}; \struck{s16}{(190,461)}{16}; \node at (190,492) {$0$};
+\end{tikzpicture}
+\end{document}

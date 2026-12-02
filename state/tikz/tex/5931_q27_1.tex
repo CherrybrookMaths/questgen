@@ -1,13 +1,13 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
 \coordinate (A) at (192,30); \coordinate (B) at (405,30); \coordinate (C) at (50,135);
 \coordinate (D) at (547,135); \coordinate (E) at (192,242); \coordinate (F) at (405,242);
 \draw (A)--(B) (A)--(C) (A)--(E) (B)--(E) (B)--(F) (B)--(D) (C)--(E) (E)--(F) (F)--(D);
-\foreach \v in {A,B,C,D,E,F} \node[pt] at (\v) {};
-\node at (192,9) {$A$}; \node at (405,7) {$B$}; \node at (28,135) {$C$};
-\node at (570,135) {$D$}; \node at (192,264) {$E$}; \node at (405,264) {$F$};
+\foreach \v in {A,B,C,D,E,F} \node[pt,inner sep=1.5pt] at (\v) {};
+\node at (192,10) {$A$}; \node at (405,8) {$B$}; \node at (29,135) {$C$};
+\node at (569,135) {$D$}; \node at (192,262) {$E$}; \node at (405,262) {$F$};
 \node at (298,11) {8}; \node at (97,63) {14}; \node at (175,138) {6}; \node at (272,116) {11};
 \node at (387,138) {4}; \node at (502,62) {10}; \node at (97,212) {16}; \node at (298,266) {6}; \node at (495,212) {4};
 \end{tikzpicture}

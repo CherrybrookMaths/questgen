@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}
+  \coordinate (S) at (78,248); \coordinate (N1) at (197,128); \coordinate (N2) at (393,128);
+  \coordinate (Fi) at (512,248); \coordinate (N4) at (197,367); \coordinate (N5) at (393,367);
+  \draw[mid=0.58] (S) -- (N1);
+  \draw[mid=0.7] (N1) -- (N2);
+  \draw[mid=0.58] (N2) -- (Fi);
+  \draw[mid=0.58] (S) -- (N4);
+  \draw[mid=0.62] (N4) .. controls (250,310) and (340,310) .. (N5);
+  \draw[mid=0.62] (N4) .. controls (250,424) and (340,424) .. (N5);
+  \draw[mid=0.58] (N5) -- (Fi);
+  \foreach \p in {S,N1,N2,Fi,N4,N5} \fill (\p) circle (6);
+  \node[anchor=east] at (66,248) {Start};
+  \node[anchor=west] at (526,248) {Finish};
+  \node at (105,168) {$A, 5$};
+  \node at (296,106) {$C, 3$};
+  \node at (490,166) {$F, 2$};
+  \node at (162,270) {$B, 4$};
+  \node at (296,296) {$D, 7$};
+  \node at (296,438) {$E, 8$};
+  \node at (490,330) {$G, 6$};
+  \foreach \cx/\cy/\a/\b in {46/180/0/0, 197/55/5/13, 393/55/8/16, 549/180/18/18, 169/440/4/4, 421/440/12/12}{
+    \draw (\cx-21,\cy-39) rectangle (\cx+21,\cy+39);
+    \draw (\cx-21,\cy) -- (\cx+21,\cy);
+    \node at (\cx,\cy-19) {$\a$};
+    \node at (\cx,\cy+19) {$\b$};}
+\end{tikzpicture}
+\end{document}

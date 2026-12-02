@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\cy(#1){202-189*exp(-((#1-333)/78.7)^2/2)}
+  \fill[shade] (176,213) -- plot[domain=176:254,samples=30,smooth] (\x,{202-189*exp(-((\x-333)/78.7)^2/2)}) -- (254,213) -- cycle;
+  \foreach \x in {176,254,333,412,490}{
+    \draw[aux] (\x,213) -- (\x,{202-189*exp(-((\x-333)/78.7)^2/2)});}
+  \draw[<->] (18,213) -- (645,213);
+  \foreach \x/\l in {97/32,176/44,254/56,333/68,412/80,490/92,569/104}{
+    \draw (\x,207) -- (\x,219);
+    \node at (\x,246) {$\l$};}
+  \draw[line width=0.9pt] plot[domain=20:643,samples=90,smooth] (\x,{202-189*exp(-((\x-333)/78.7)^2/2)});
+  \node[anchor=west] at (650,213) {Weight (kg)};
+\end{tikzpicture}
+\end{document}

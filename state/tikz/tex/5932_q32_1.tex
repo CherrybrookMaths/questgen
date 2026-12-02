@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (155,27); \coordinate (R) at (37,223); \coordinate (T) at (272,223);
+\coordinate (V) at (509,223); \coordinate (W) at (744,223); \coordinate (U) at (391,420);
+\draw (R)--(S)--(T) (S)--(V) (S)--(W) (R)--(W) (R)--(U)--(T) (V)--(U)--(W);
+\foreach \p in {S,R,T,V,W,U} \fill (\p) circle (2.6pt);
+\node at (155,6) {$S$};
+\node at (15,225) {$R$};
+\node at (249,245) {$T$};
+\node at (530,245) {$V$};
+\node at (768,225) {$W$};
+\node at (391,442) {$U$};
+\node at (70,105) {15};
+\node at (195,148) {9};
+\node at (305,150) {14};
+\node at (476,105) {23};
+\node at (155,205) {9};
+\node at (392,248) {14};
+\node at (627,248) {11};
+\node at (190,345) {10};
+\node at (295,325) {11};
+\node at (425,302) {12};
+\node at (593,345) {25};
+\end{tikzpicture}
+\end{document}

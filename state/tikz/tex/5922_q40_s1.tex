@@ -2,12 +2,12 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
-  nd/.style={circle,draw,minimum size=0.4318cm,inner sep=0pt,font=\footnotesize},
+  nd/.style={circle,draw,minimum size=0.47cm,inner sep=0pt,font=\footnotesize},
   el/.style={ellipse,draw,minimum width=1.27cm,minimum height=0.52cm,inner sep=0pt,font=\fontsize{5}{6}\selectfont},
   mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
   mid/.default=0.58,
-  lb/.style={font=\scriptsize,inner sep=1pt},
-  cv/.style={font=\scriptsize\bfseries\itshape,inner sep=1pt,anchor=north}]
+  lb/.style={font=\tiny,inner sep=1pt},
+  cv/.style={font=\tiny\bfseries\itshape,inner sep=1pt,anchor=north}]
 \node[el] (VC) at (45,172) {Visitors Centre};
 \node[el,minimum width=0.98cm] (L) at (842,190) {Lookout};
 \node[nd] (R) at (218,70) {$R$};
@@ -15,7 +15,7 @@
 \node[nd] (V) at (537,88) {$V$};
 \node[nd] (T) at (397,186) {$T$};
 \node[nd] (X) at (705,190) {$X$};
-\node[nd] (W) at (558,265) {$W$};
+\node[nd] (W) at (556,265) {$W$};
 \node[nd] (S) at (233,280) {$S$};
 \draw[mid] (VC)--(R);
 \draw[mid] (VC)--(S);
@@ -41,7 +41,7 @@
 \node[lb] at (488,250){45};
 \node[lb] at (537,140){28};
 \node[lb] at (645,108){76};
-\node[lb] at (612,262){48};
+\node[lb] at (620,262){48};
 \node[lb] at (745,207){84};
 % minimum cuts
 \begin{scope}[aux]
@@ -53,19 +53,19 @@
 \draw plot[smooth] coordinates {(355,12) (360,60) (430,150) (440,200) (425,292)};
 \draw plot[smooth] coordinates {(440,10) (455,80) (462,160) (455,220) (450,262)};
 \draw plot[smooth] coordinates {(575,12) (585,100) (550,170) (510,250) (500,290)};
-\draw plot[smooth] coordinates {(612,10) (625,60) (600,130) (580,220) (588,312)};
+\draw plot[smooth] coordinates {(612,10) (625,60) (607,130) (598,200) (602,260) (596,312)};
 \draw plot[smooth] coordinates {(650,60) (680,150) (690,265)};
 \draw plot[smooth] coordinates {(780,135) (775,190) (762,248)};
 \end{scope}
-\node[cv] at (140,244){172};
+\node[cv,anchor=north east] at (138,244){172};
 \node[cv] at (188,286){178};
-\node[cv] at (268,302){176};
+\node[cv,anchor=north east] at (264,302){176};
 \node[cv] at (292,309){182};
 \node[cv] at (378,256){186};
 \node[cv] at (425,296){145};
 \node[cv] at (450,266){149};
 \node[cv] at (500,294){181};
-\node[cv] at (588,316){152};
+\node[cv] at (596,316){152};
 \node[cv] at (690,269){184};
 \node[cv] at (762,252){160};
 \end{tikzpicture}

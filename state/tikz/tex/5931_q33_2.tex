@@ -1,13 +1,12 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{9}{11}\selectfont]
-\def\X#1{(73+3.14*(#1))}\def\Y#1{(833-3.15*(#1))}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{10.5}{12}\selectfont]
 \foreach \v in {20,40,...,240} {
   \draw[black!45,line width=0.4pt,dash pattern=on 0.5pt off 2pt] ({73+3.14*\v},833)--({73+3.14*\v},{833-3.15*240});
   \draw[black!45,line width=0.4pt,dash pattern=on 0.5pt off 2pt] (73,{833-3.15*\v})--({73+3.14*240},{833-3.15*\v});
-  \node[below,inner sep=3pt] at ({73+3.14*\v},836) {\v};
-  \node[left,inner sep=3pt] at (69,{833-3.15*\v}) {\v};}
+  \node[below,inner sep=3pt] at ({73+3.14*\v},843) {\v};
+  \node[left,inner sep=3pt] at (63,{833-3.15*\v}) {\v};}
 \draw[->] (73,833)--(890,833); \draw[->] (73,833)--(73,10);
 \node at (891,853) {$x$}; \node at (58,15) {$y$};
 \draw[line width=0.9pt] (73,{833-3.15*180})--({73+3.14*180},833);

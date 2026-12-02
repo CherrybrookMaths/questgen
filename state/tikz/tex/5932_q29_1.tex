@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \n in {25,50,...,300} \draw[black!45,dash pattern=on 0.6pt off 2pt] ({131+3.1533*\n},407)--({131+3.1533*\n},15);
+\foreach \v in {500,1000,...,5000} \draw[black!45,dash pattern=on 0.6pt off 2pt] (131,{407-0.0784*\v})--(1077,{407-0.0784*\v});
+\draw (131,15)--(131,407)--(1077,407);
+\foreach \n in {25,50,...,300} {\draw ({131+3.1533*\n},407)--({131+3.1533*\n},401); \node[below] at ({131+3.1533*\n},410) {\n};}
+\foreach \v in {1000,2000,...,5000} {\draw (131,{407-0.0784*\v})--(137,{407-0.0784*\v}); \node[left] at (124,{407-0.0784*\v}) {\v};}
+\draw[line width=0.9pt] (131,407)--(1077,{407-0.0784*4500});
+\draw[line width=0.9pt] (131,{407-0.0784*2150})--(1077,{407-0.0784*3425});
+\node[anchor=west] at (1086,55) {Income};
+\node[anchor=west] at (1086,138) {Cost};
+\node at (604,484) {Number of units ($n$)};
+\node[rotate=90] at (26,211) {Cost / Income (\$)};
+\end{tikzpicture}
+\end{document}

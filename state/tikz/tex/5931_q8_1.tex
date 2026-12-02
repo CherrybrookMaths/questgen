@@ -1,18 +1,18 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large,
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize,
   mid/.style={postaction={decorate},decoration={markings,mark=at position 0.58 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
 \coordinate (S) at (42,268); \coordinate (M) at (200,110); \coordinate (P) at (420,110);
 \coordinate (T) at (594,268); \coordinate (N) at (436,268); \coordinate (W) at (278,425);
-\draw[aux] (263,32) -- (202,465);
-\node at (262,14) {Cut};
+\draw[aux] (264,40) -- (202,463);
+\node at (262,16) {Cut};
 \draw[mid] (S) -- (M); \draw[mid] (M) -- (P); \draw[mid] (P) -- (T); \draw[mid] (N) -- (M);
 \draw[mid] (M) -- (W); \draw[mid] (S) -- (W); \draw[mid] (W) -- (N); \draw[mid] (N) -- (T);
 \foreach \p in {S,M,P,T,N,W} \fill (\p) circle (5.5);
-\node at (195,88) {$M$}; \node at (420,88) {$P$}; \node at (20,270) {$S$};
-\node at (615,270) {$T$}; \node at (459,298) {$N$}; \node at (272,446) {$W$};
-\node at (97,168) {25}; \node at (310,88) {29}; \node at (533,170) {18}; \node at (343,140) {16};
-\node at (266,245) {10}; \node at (138,368) {13}; \node at (381,368) {19}; \node at (513,292) {13};
+\node at (197,89) {$M$}; \node at (420,89) {$P$}; \node at (22,270) {$S$};
+\node at (614,270) {$T$}; \node at (459,298) {$N$}; \node at (273,446) {$W$};
+\node at (97,170) {25}; \node at (310,89) {29}; \node at (533,170) {18}; \node at (343,170) {16};
+\node at (266,247) {10}; \node at (136,370) {13}; \node at (381,370) {19}; \node at (513,292) {13};
 \end{tikzpicture}
 \end{document}
