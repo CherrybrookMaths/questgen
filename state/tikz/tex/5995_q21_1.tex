@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor grid
+\foreach \i in {1,...,69}{\draw[black!22,line width=0.3pt] ({123+14*\i},22)--({123+14*\i},722);}
+\foreach \i in {1,...,49}{\draw[black!22,line width=0.3pt] (123,{722-14*\i})--(1105,{722-14*\i});}
+% major grid
+\foreach \i in {1,...,13}{\draw[black!55,line width=0.5pt] ({123+70*\i},22)--({123+70*\i},722);}
+\foreach \i in {1,...,10}{\draw[black!55,line width=0.5pt] (123,{722-70*\i})--(1105,{722-70*\i});}
+% bars
+\foreach \k/\h in {0/28,1/20,2/16,3/16,4/12,5/8}{
+  \filldraw[fill=black!35] ({192+140*\k},722) rectangle ({262+140*\k},{722-17.5*\h});}
+% axes
+\draw (123,22)--(123,722) (1105,22)--(1105,722) (100,722)--(1105,722);
+\foreach \i in {1,...,10}{\draw (100,{722-70*\i})--(123,{722-70*\i}); \draw (1095,{722-70*\i})--(1115,{722-70*\i});}
+\foreach \k in {0,...,5}{\draw ({227+140*\k},722)--({227+140*\k},740);}
+% labels
+\foreach \v in {4,8,...,32}{\node[font=\small,anchor=east] at (98,{722-17.5*\v}) {\v};}
+\node[font=\small,anchor=west] at (1118,22) {100\%};
+\node[font=\small,anchor=west] at (1118,372) {50\%};
+\node[font=\small,anchor=west] at (1118,722) {0\%};
+\node[font=\small,rotate=90] at (28,350) {Percentage of Customers};
+\node[font=\small,rotate=90] at (1230,370) {Cumulative Frequency};
+\foreach \k/\t in {0/Liked the Young Staff,1/Good Range of Brands,2/Liked the Styles,3/Liked the Shop,4/Competitive Prices,5/Helpful Staff}{
+  \node[font=\small,rotate=90,anchor=east] at ({227+140*\k},750) {\t};}
+\end{tikzpicture}
+\end{document}

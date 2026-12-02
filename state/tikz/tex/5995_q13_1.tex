@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (15,173);
+\coordinate (P) at ($(O)+(-38.6:252)$);
+\coordinate (Q) at ($(O)+(8.4:252)$);
+\draw (P) -- (O) -- (Q);
+\draw (P) arc[start angle=-38.6, end angle=8.4, radius=252];
+\node at (85,70) {10 cm};
+\node at (73,153) {$\theta$};
+\node at (148,216) {10 cm};
+\node at (420,75) {Arc length is 12 cm};
+\node[align=left] at (492,177) {Not to\\Scale};
+\end{tikzpicture}
+\end{document}

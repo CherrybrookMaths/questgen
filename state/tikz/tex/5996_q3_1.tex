@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{(64+70.4*#1)}
+  % grid
+  \foreach \i in {1,...,28} {\draw[black!35,line width=0.4pt] ({64+70.4*\i*0.2},487) -- ({64+70.4*\i*0.2},84);}
+  \foreach \j in {1,...,26} {\draw[black!35,line width=0.4pt] (64,{487-31*\j*0.5}) -- (458,{487-31*\j*0.5});}
+  % axes
+  \draw[->] (64,487) -- (482,487);
+  \draw[->] (64,487) -- (64,58);
+  % minor ticks
+  \foreach \i in {1,...,28} {\draw ({64+70.4*\i*0.2},482) -- ({64+70.4*\i*0.2},492);}
+  \foreach \j in {1,...,26} {\draw (59,{487-31*\j*0.5}) -- (69,{487-31*\j*0.5});}
+  \foreach \t in {1,...,5} \node[font=\Large] at ({64+70.4*\t},523) {$\t$};
+  \foreach \h in {2,4,...,12} \node[font=\Large,anchor=east] at (52,{487-31*\h}) {$\h$};
+  \node[font=\Large] at (64,30) {$h$};
+  \node[font=\Large,anchor=west] at (484,487) {$t$};
+  \draw[line width=0.9pt] plot[smooth,domain=0:5,samples=90] ({64+70.4*\x},{487-31*(-2*\x*\x+10*\x)});
+\end{tikzpicture}
+\end{document}

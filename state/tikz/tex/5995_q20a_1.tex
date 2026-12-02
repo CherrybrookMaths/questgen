@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, w/.style={line width=0.9pt}, every node/.style={font=\fontsize{10.5}{12}\selectfont}]
+% grey areas
+\fill[black!18] (630,100) -- (683,108) -- (683,285) -- (587,275) -- (587,153) -- (630,153) -- cycle;
+\draw[line width=0.4pt] (630,100) -- (683,108) -- (683,285) -- (587,275);
+\fill[black!18] (272,400) -- (350,400) -- (350,345) -- (435,345) -- (435,483) -- (272,483) -- cycle;
+\draw (272,483) -- (435,483);
+% outer walls
+\draw[w] (5,618) -- (5,5) -- (630,5) -- (630,100);
+\draw[w] (630,153) -- (630,618) -- (435,618) -- (435,345) -- (350,345) -- (350,400) -- (310,400);
+\draw[w] (5,618) -- (272,618) -- (272,400) -- (182,400);
+\draw[w] (185,400) -- (185,355);
+\draw[w] (5,400) -- (40,400);
+% inner walls
+\draw[w] (155,185) -- (155,153) -- (228,153);
+\draw[w] (316,153) -- (462,153);
+\draw[w] (527,153) -- (630,153);
+\draw[w] (584,205) -- (584,272);
+\draw[w] (530,272) -- (630,272);
+\draw[w] (490,313) -- (490,400);
+\draw[w] (487,400) -- (630,400);
+% kitchen bench
+\draw (35,30) -- (125,30) -- (140,45) -- (140,108) -- (155,108) -- (155,5);
+\draw (35,30) -- (35,100) -- (60,125) -- (95,125) -- (95,175) -- (45,175) -- (5,145);
+% stairs
+\draw (437,153) -- (437,275) -- (387,275) -- (387,200) -- (350,200) -- (350,153);
+\foreach \x in {362,375} \draw (\x,153) -- (\x,200);
+\draw (387,153) -- (387,200);
+\foreach \y in {213,225,238,250,262} \draw (387,\y) -- (437,\y);
+\draw (387,200) -- (437,170);
+\node[rotate=90] at (369,245) {Stairs};
+% labels
+\node at (80,77) {Kitchen}; \node at (243,77) {Dining}; \node at (474,77) {Living};
+\node at (527,212) {Foyer}; \node at (95,287) {Family}; \node at (270,287) {Rumpus};
+\node at (556,336) {Study}; \node at (138,498) {Games room};
+\node[align=center] at (532,512) {Double\\garage};
+\end{tikzpicture}
+\end{document}

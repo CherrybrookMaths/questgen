@@ -1,0 +1,46 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grey blocks
+\fill[shade] (640,135)--(698,135)--(698,312)--(640,312)--(640,305)--(600,305)--(600,183)--(640,183)--cycle;
+\draw[line width=0.4pt,black!60] (640,135)--(698,135)--(698,312)--(640,312);
+\fill[shade] (365,377)--(450,377)--(450,515)--(288,515)--(288,430)--(365,430)--cycle;
+\draw[line width=0.4pt,black!60] (288,515)--(450,515);
+% outer walls
+\draw (17,660)--(17,33)--(640,33)--(640,135);
+\draw (640,312)--(640,645)--(450,645)--(450,377)--(365,377)--(365,430)--(198,430)--(198,385);
+\draw (17,660)--(288,660)--(288,430);
+\draw (17,430)--(52,430);
+% kitchen
+\draw (168,33)--(168,138)--(145,138)--(145,78)--(130,62)--(45,62)--(45,148)--(103,168)--(103,203)--(60,203)--(17,175);
+% inner walls
+\draw (168,215)--(168,183)--(240,183);
+\draw (328,183)--(475,183);
+\draw (542,183)--(600,183)--(600,305)--(545,305);
+\draw (505,345)--(505,430)--(640,430);
+% stairs
+\draw (362,183)--(362,235)--(398,235);
+\draw (398,183)--(398,305)--(460,305)--(460,183);
+\foreach \y in {196,209,222} \draw (362,\y)--(398,\y);
+\draw (398,235)--(460,235);
+\foreach \y in {249,263,277,291} \draw (398,\y)--(460,\y);
+\draw (405,233)--(455,205);
+\node[rotate=90,font=\small] at (383,268) {Stairs};
+% room names
+\node[font=\small] at (93,108) {Kitchen};
+\node[font=\small] at (255,108) {Dining};
+\node[font=\small] at (487,108) {Living};
+\node[font=\small] at (541,242) {Foyer};
+\node[font=\small] at (108,318) {Family};
+\node[font=\small] at (283,318) {Rumpus};
+\node[font=\small] at (571,367) {Study};
+\node[font=\small] at (152,530) {Games room};
+\node[font=\small,align=center] at (547,543) {Double\\[-2pt]garage};
+% solution measurements
+\draw[<-] (168,12)--(345,12); \draw[->] (415,12)--(640,12);
+\node at (380,10) {6 cm};
+\draw[<->] (200,40)--(200,178);
+\node[anchor=west] at (210,72) {2 cm};
+\end{tikzpicture}
+\end{document}

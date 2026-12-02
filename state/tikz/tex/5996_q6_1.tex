@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (S) at (155,152); \coordinate (TL) at (265,42); \coordinate (TM) at (370,42);
+  \coordinate (TR) at (475,42); \coordinate (C) at (370,152); \coordinate (F) at (585,152);
+  \coordinate (BL) at (265,262); \coordinate (BM) at (370,262); \coordinate (BR) at (475,262);
+  \draw (S)--(TL)--(TM)--(TR)--(F)--(BR)--(BM)--(BL)--(S);
+  \draw (TL)--(C)--(BR); \draw (TR)--(C)--(BL);
+  \foreach \p in {S,TL,TM,TR,C,F,BL,BM,BR} \fill[black!25,draw=black] (\p) circle (8.5);
+  \begin{scope}[font=\large]
+  \node at (318,20) {$7$}; \node at (425,20) {$9$};
+  \node at (200,78) {$3$}; \node at (543,78) {$8$};
+  \node at (295,110) {$4$}; \node at (442,110) {$6$};
+  \node at (295,192) {$3$}; \node at (442,192) {$5$};
+  \node at (200,226) {$3$}; \node at (545,224) {$11$};
+  \node at (318,281) {$5$}; \node at (425,281) {$11$};
+  \node[anchor=east] at (142,152) {Start};
+  \node[anchor=west] at (598,152) {Finish};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

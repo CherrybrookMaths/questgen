@@ -1,31 +1,31 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \newcommand\tb[4]{% x y top bottom
-  \draw ({#1-17},{#2-33}) rectangle ({#1+17},{#2+33}); \draw ({#1-17},#2) -- ({#1+17},#2);
-  \node at (#1,{#2-16.5}) {$#3$}; \node at (#1,{#2+16.5}) {$#4$};}
+  \draw ({#1-20},{#2-40}) rectangle ({#1+20},{#2+40}); \draw ({#1-20},#2) -- ({#1+20},#2);
+  \node at (#1,{#2-20}) {$#3$}; \node at (#1,{#2+20}) {$#4$};}
 \newcommand\tbw[4]{%
-  \draw ({#1-24},{#2-33}) rectangle ({#1+24},{#2+33}); \draw ({#1-24},#2) -- ({#1+24},#2);
-  \node at (#1,{#2-16.5}) {$#3$}; \node at (#1,{#2+16.5}) {$#4$};}
+  \draw ({#1-27},{#2-40}) rectangle ({#1+27},{#2+40}); \draw ({#1-27},#2) -- ({#1+27},#2);
+  \node at (#1,{#2-20}) {$#3$}; \node at (#1,{#2+20}) {$#4$};}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large]
-\coordinate (S) at (45,330); \coordinate (N1) at (258,330); \coordinate (T) at (487,163);
-\coordinate (Bo) at (487,485); \coordinate (N5) at (670,330); \coordinate (N6) at (843,330);
+\coordinate (S) at (45,330); \coordinate (N1) at (258,330); \coordinate (T) at (485,172);
+\coordinate (Bo) at (487,495); \coordinate (N5) at (670,330); \coordinate (N6) at (843,330);
 \coordinate (Z) at (1005,330);
 \draw (S)--(N1)--(T)--(N5)--(N6)--(Z) (N1)--(Bo)--(N5);
 \foreach \p in {S,N1,T,Bo,N5,N6,Z} \fill (\p) circle (1.6pt);
-\tb{32}{268}{0}{0}
-\tb{248}{268}{1}{1}
-\tbw{487}{100}{1.5}{4}
-\tb{487}{568}{4}{4}
-\tb{718}{423}{6}{6}
-\tb{833}{240}{9}{9}
-\tbw{1030}{268}{13}{13}
+\tb{40}{262}{0}{0}
+\tb{250}{268}{1}{1}
+\tbw{485}{88}{1.5}{4}
+\tb{493}{570}{4}{4}
+\tb{715}{434}{6}{6}
+\tb{835}{252}{9}{9}
+\tbw{1018}{262}{13}{13}
 \node at (155,298) {$A,\ 1$};
-\node at (348,210) {$B,\ 0.5$};
+\node at (350,206) {$B,\ 0.5$};
 \node at (612,210) {$C,\ 2$};
 \node at (345,465) {$D,\ 3$};
-\node at (618,452) {$E,\ 2$};
-\node at (750,302) {$F,\ 3$};
-\node at (928,302) {$G,\ 4$};
+\node at (618,455) {$E,\ 2$};
+\node at (752,300) {$F,\ 3$};
+\node at (928,300) {$G,\ 4$};
 \end{tikzpicture}
 \end{document}

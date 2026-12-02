@@ -2,12 +2,13 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
-  v/.style={circle,draw,minimum size=0.56cm,inner sep=0pt,font=\large},
-  e/.style={ellipse,draw,minimum width=1.65cm,minimum height=0.7cm,inner sep=0pt,font=\scriptsize},
+  v/.style={circle,draw,minimum size=0.66cm,inner sep=0pt,font=\large},
+  e/.style={ellipse,draw,minimum width=1.6cm,minimum height=0.66cm,inner sep=0pt,font=\tiny},
+  lab/.style={font=\small},
   mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
   mid/.default=0.55]
   \node[e] (vc) at (77,222) {Visitors Centre};
-  \node[e,minimum width=1.55cm] (lo) at (1165,245) {Lookout};
+  \node[e,minimum width=1.5cm] (lo) at (1165,245) {Lookout};
   \node[v] (r) at (297,77) {$R$};
   \node[v] (u) at (522,47) {$U$};
   \node[v] (vv) at (737,99) {$V$};
@@ -25,21 +26,21 @@
   \draw[mid] (t) -- (x);
   \draw[mid] (t) -- (w);
   \draw[mid] (w) -- (x);
-  \draw[mid=0.45] (vv) -- (x);
+  \draw[mid=0.5] (vv) -- (x);
   \draw[mid] (vv) -- (lo.west);
-  \draw[mid] (x) -- (lo.west);
-  \node at (208,117) {$84$};
-  \node at (233,335) {$88$};
-  \node at (398,35) {$45$};
-  \node at (460,140) {$45$};
-  \node at (622,58) {$49$};
-  \node at (628,140) {$23$};
-  \node at (812,162) {$28$};
-  \node at (902,128) {$76$};
-  \node at (800,222) {$32$};
-  \node at (458,330) {$92$};
-  \node at (668,325) {$45$};
-  \node at (905,318) {$48$};
-  \node at (1047,274) {$84$};
+  \draw[mid=0.6] (x) -- (lo.west);
+  \node[lab] at (200,113) {$84$};
+  \node[lab] at (228,340) {$88$};
+  \node[lab] at (398,33) {$45$};
+  \node[lab] at (460,138) {$45$};
+  \node[lab] at (624,50) {$49$};
+  \node[lab] at (626,140) {$23$};
+  \node[lab] at (808,165) {$28$};
+  \node[lab] at (902,126) {$76$};
+  \node[lab] at (800,222) {$32$};
+  \node[lab] at (458,330) {$92$};
+  \node[lab] at (672,316) {$45$};
+  \node[lab] at (905,318) {$48$};
+  \node[lab] at (1047,274) {$84$};
 \end{tikzpicture}
 \end{document}

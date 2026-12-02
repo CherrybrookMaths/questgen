@@ -1,0 +1,49 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  v/.style={circle,draw,minimum size=0.66cm,inner sep=0pt,font=\large},
+  e/.style={ellipse,draw,minimum width=1.6cm,minimum height=0.66cm,inner sep=0pt,font=\tiny},
+  lab/.style={font=\small},
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  mid/.default=0.55]
+  \node[e] (vc) at (95,240) {Visitors Centre};
+  \node[e,minimum width=1.5cm] (lo) at (1145,268) {Lookout};
+  \node[v] (r) at (308,103) {$R$};
+  \node[v] (u) at (523,73) {$U$};
+  \node[v] (vv) at (735,128) {$V$};
+  \node[v] (t) at (566,268) {$T$};
+  \node[v] (s) at (330,402) {$S$};
+  \node[v] (w) at (757,378) {$W$};
+  \node[v] (x) at (952,268) {$X$};
+  \draw[mid] (vc) -- (r);
+  \draw[mid] (vc) -- (s);
+  \draw[mid] (r) -- (u);
+  \draw[mid] (r) -- (t);
+  \draw[mid] (u) -- (vv);
+  \draw[mid] (t) -- (vv);
+  \draw[mid] (s) -- (t);
+  \draw[mid] (t) -- (x);
+  \draw[mid] (t) -- (w);
+  \draw[mid] (w) -- (x);
+  \draw[mid=0.5] (vv) -- (x);
+  \draw[mid] (vv) -- (lo.west);
+  \draw[mid=0.6] (x) -- (lo.west);
+  \node[lab] at (210,140) {$84$};
+  \node[lab] at (236,366) {$88$};
+  \node[lab] at (405,62) {$45$};
+  \node[lab] at (460,168) {$45$};
+  \node[lab] at (612,82) {$49$};
+  \node[lab] at (626,168) {$23$};
+  \node[lab] at (803,192) {$28$};
+  \node[lab] at (895,152) {$76$};
+  \node[lab] at (798,245) {$32$};
+  \node[lab] at (462,354) {$92$};
+  \node[lab] at (668,342) {$45$};
+  \node[lab] at (897,340) {$48$};
+  \node[lab] at (1033,300) {$84$};
+  % minimum cut (capacity 145)
+  \draw[line width=0.9pt] plot[smooth,tension=0.6] coordinates {(440,5) (488,80) (540,155) (585,212) (607,270) (601,330) (585,392)};
+  \node[font=\Large] at (585,428) {$145$};
+\end{tikzpicture}
+\end{document}

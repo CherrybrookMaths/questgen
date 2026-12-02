@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (P) at (274,63); \coordinate (Q) at (455,63); \coordinate (R) at (601,63);
+\coordinate (S) at (752,63); \coordinate (T) at (838,209); \coordinate (X) at (545,232);
+\coordinate (W) at (373,399); \coordinate (V) at (567,399); \coordinate (U) at (758,399);
+\draw (P)--(Q)--(R)--(S)--(T)--(U)--(V)--(W)--cycle;
+\draw (Q)--(X)--(S) (W)--(X)--(U);
+\foreach \p in {P,Q,R,S,T,X,W,V,U} \fill (\p) circle (5.5);
+\node at (255,52) {$P$}; \node at (457,37) {$Q$}; \node at (603,39) {$R$};
+\node at (775,57) {$S$}; \node at (861,209) {$T$}; \node at (517,229) {$X$};
+\node at (373,426) {$W$}; \node at (565,428) {$V$}; \node at (756,427) {$U$};
+\node at (388,40) {8}; \node at (541,42) {12}; \node at (693,42) {14};
+\node at (822,125) {13}; \node at (483,153) {9}; \node at (659,163) {11};
+\node at (307,240) {8}; \node at (446,305) {8}; \node at (678,307) {10};
+\node at (824,303) {16}; \node at (480,428) {10}; \node at (672,428) {16};
+\end{tikzpicture}
+\end{document}

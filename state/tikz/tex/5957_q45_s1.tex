@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\L{152}\def\R{1063}\def\B{746}\def\u{34.4}\def\h{75.917}
+  \foreach \k in {1,...,49}{\pgfmathtruncatemacro\m{mod(\k,5)}\ifnum\m>0
+    \draw[black!60,line width=0.3pt,dotted] (\L,{\B-\u*0.4*\k}) -- (\R,{\B-\u*0.4*\k});\fi}
+  \foreach \j in {1,...,11}{\draw[black!60,line width=0.3pt,dotted] ({\L+\h*\j},58) -- ({\L+\h*\j},\B);}
+  \foreach \k in {1,...,9}{\draw (\L,{\B-\u*2*\k}) -- (\R,{\B-\u*2*\k});}
+  % frequency bars
+  \foreach \i/\f in {0/20,1/10,2/8,3/6,4/4,5/2}{
+    \path[fill=white] ({\L+\h*(2*\i+1)-48},\B) rectangle ({\L+\h*(2*\i+1)+48},{\B-\u*\f});
+    \draw[shade hatch reverse] ({\L+\h*(2*\i+1)-48},\B) rectangle ({\L+\h*(2*\i+1)+48},{\B-\u*\f});}
+  \draw (\L,58) rectangle (\R,\B);
+  \foreach \k in {0,...,10}{\pgfmathtruncatemacro\v{2*\k}\pgfmathtruncatemacro\pc{10*\k}
+    \node[anchor=east] at (138,{\B-\u*2*\k}) {$\v$};
+    \node[anchor=west] at (1068,{\B-\u*2*\k}) {$\pc\%$};}
+  % cumulative line
+  \draw[line width=0.9pt] plot[smooth,tension=0.4] coordinates {({\L+\h},{\B-\u*8}) ({\L+3*\h},{\B-\u*12}) ({\L+5*\h},{\B-\u*15.2}) ({\L+7*\h},{\B-\u*17.6}) ({\L+9*\h},{\B-\u*19.2}) ({\L+11*\h},{\B-\u*20})};
+  \foreach \i/\c in {1/8,3/12,5/15.2,7/17.6,9/19.2,11/20}{\fill ({\L+\i*\h},{\B-\u*\c}) circle (2.2pt);}
+  \begin{scope}[font=\small,align=center]
+  \node[anchor=north] at ({\L+\h},762) {Shopping};
+  \node[anchor=north] at ({\L+3*\h},760) {Lost\\[-2pt]luggage};
+  \node[anchor=north] at ({\L+5*\h},768) {Toilet};
+  \node[anchor=north] at ({\L+7*\h},766) {Misread\\[-2pt]clock};
+  \node[anchor=north] at ({\L+9*\h},764) {Fell asleep};
+  \node[anchor=north] at ({\L+11*\h},764) {Other};
+  \end{scope}
+  \node at (612,872) {Reasons for arriving late};
+  \node[rotate=90] at (62,400) {Number of late arrivals};
+  \node[rotate=90] at (1162,400) {Cumulative\ \ percentage};
+\end{tikzpicture}
+\end{document}
