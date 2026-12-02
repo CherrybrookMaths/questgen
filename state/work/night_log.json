@@ -164,5 +164,23 @@
   },
   "notes": "No import running (progress/jobs held a stale Standard batch 19 entry from 30 Nov, >12 h old; overwritten). Lock taken free, released v391. Restored questions_20261201-1644. One flags request (5:18 pm): St George Q31 C4 label 39->49 (TeX installed via apt for the render; that pulled a system Pillow that shadowed the 3.11 one until reinstalled with python3 -m pip), Q12 stem-and-leaf heading row; 3 left for Steve. Rescan by subagent: 74 per-folder pages, 0 new, 31 missing unchanged (the ancestors query of 29 Nov is far quicker: use it). Difficulty: 225, 0 changed. Lean: 9 findings (reviewer agent). First prepublish blocked only on the g20 svg pack re-upload; uploaded, second prepublish 0 blockers. The publish was refused until the live page and 7 data files were read; done by a subagent (the page source is too large for the main context). Published v391 incl. the owner-approved 1 Dec page code. Full test 297 passed.",
   "effort": "medium-high: the publish view gate and the per-folder Drive walk took most of the time"
+ },
+ {
+  "night": "2026-12-02",
+  "started": "2026-12-02T22:11+11:00",
+  "finished": "2026-12-02T22:41+11:00",
+  "minutes": {
+   "setup_restore_fetch": 4,
+   "requests": 0,
+   "folder_rescan": 3,
+   "images": 1,
+   "difficulty": 1,
+   "lean": 2,
+   "prepublish_publish": 0,
+   "full_page_test": 17,
+   "backup_push": 1
+  },
+  "notes": "No import running (progress/jobs held a Flag fixes job from 21:38, kept). Lock free (last: import lane released 22:14, s21 not published: over the 256 MB version limit, waiting for Steve); taken 22:14, released 'nothing to publish' 22:23. Restored questions_20261202-1712 (= v398); s20 delta already applied. Fetch (91 files + 40 asset packs) and rescan (ancestors query, 8 pages, 7,067 items) by subagents. Rescan 0 new, 31 missing. Images 0 cleared. Difficulty 225, database unchanged. Lean: 0 CSS; reviewer agent 6 findings -> note lean-20261202. Rebuild changed only bank.json 'built' stamp: site reverted, nothing published. First full test 160/99 STOPPED EARLY: caused by this run, no page_test fixture (prepublish builds it; it was never run) and page_test_fixture.py hit the system Pillow shadowing again (fixed with python3 -m pip install --force-reinstall pillow). Rerun: 303 passed. Database unchanged: no backup.",
+  "effort": "light; the first full test was wasted by the missing fixture: run page_test_fixture.py before 4b when nothing was published"
  }
 ]
