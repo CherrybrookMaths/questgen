@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \k in {1,...,11} \draw[black!40] ({143+44*\k},19)--({143+44*\k},503);
+\foreach \k in {1,...,11} \draw[black!40] (143,{503-44*\k})--(627,{503-44*\k});
+\draw[->] (143,503)--(632,503);
+\draw[->] (143,503)--(143,14);
+\foreach \v in {20,40,60,80,100} \node at ({143+4.4*\v},537) {$\v$};
+\foreach \v in {0,20,40,60,80,100} \node[anchor=east] at (133,{503-4.4*\v}) {$\v$};
+\node at (385,582) {Music mark};
+\node[rotate=90] at (48,260) {Engineering mark};
+\draw (157,115)--(607,338);
+\foreach \p/\q in {175/135,196/184,222/98,229/174,237/131,248/224,298/180,316/216,369/189,373/338,387/207,425/254,441/208,455/291,494/225,494/257,502/290,547/248,559/326}
+  \fill (\p,\q) circle (5.5);
+\end{tikzpicture}
+\end{document}

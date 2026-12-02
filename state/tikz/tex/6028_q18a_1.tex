@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\path[shade dots] (555,63) rectangle (583,377);
+\draw (555,63) rectangle (583,377);
+\draw (65,377) -- (555,377);
+\draw (413,63) -- (555,63);
+\draw plot[smooth, tension=0.6] coordinates {(413,63) (370,65) (325,70) (302,82) (292,103) (288,130) (278,158) (258,175) (220,182) (170,184) (130,187) (100,195) (75,212) (55,232) (45,255) (40,278) (42,300) (42,322) (52,345) (65,377)};
+\node[align=center] at (62,100) {NOT TO\\SCALE};
+\node at (484,38) {32 m};
+\draw[->] (452,38) -- (413,38);
+\draw[->] (516,38) -- (555,38);
+\node[anchor=west] at (611,218) {150 m};
+\draw[->] (607,200) -- (607,63);
+\draw[->] (607,236) -- (607,377);
+\node at (306,405) {184 m};
+\draw[->] (272,405) -- (68,405);
+\draw[->] (340,405) -- (555,405);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\s{80}
+\fill[shade] (240.5,405) -- plot[domain=-1.856:-0.928, samples=30, smooth] ({389+\s*\x},{405-322*exp(-\x*\x/2)}) -- (314.75,405) -- cycle;
+\draw (240.5,405) -- (240.5,{405-322*exp(-1.856*1.856/2)});
+\draw (314.75,405) -- (314.75,{405-322*exp(-0.928*0.928/2)});
+\draw[<->] (12,405) -- (768,405);
+\draw[->] (389,405) -- (389,12);
+\foreach \v in {100,110,...,180} {
+  \draw ({92+(\v-100)*7.425},395) -- ({92+(\v-100)*7.425},415);
+  \node[font=\small] at ({92+(\v-100)*7.425},438) {\v};
+}
+\draw[line width=0.9pt, domain=-3.6:3.6, samples=90, smooth] plot ({389+\s*\x},{405-322*exp(-\x*\x/2)});
+\end{tikzpicture}
+\end{document}

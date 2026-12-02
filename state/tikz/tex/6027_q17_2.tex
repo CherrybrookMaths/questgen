@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{scope}[shift={(148,882)}, xscale=50.1, yscale=-158]
+  \foreach \k in {1,...,15} \draw[black!25, line width=0.4pt] (\k,0) -- (\k,5);
+  \foreach \k in {1,...,25} \draw[black!25, line width=0.4pt] (0,\k/5) -- (15,\k/5);
+  \draw[->] (0,0) -- (15.75,0);
+  \draw[->] (0,0) -- (0,5.3);
+  \foreach \k in {1,...,25} \draw (-0.12,\k/5) -- (0.12,\k/5);
+  \foreach \k in {1,...,15} \draw (\k,-0.04) -- (\k,0.04);
+  \foreach \k in {1,...,5} \node[anchor=east, inner sep=1pt] at (-0.3,\k) {\k000};
+  \node[anchor=north, inner sep=1pt] at (-0.56,-0.12) {0};
+  \foreach \k in {5,10,15} \node[anchor=north, inner sep=1pt] at (\k,-0.12) {\k};
+  \draw[->, line width=0.9pt] (0,1.2) -- (16,4.4);
+  \draw[->, line width=0.9pt] (0,0) -- (13.25,5.3);
+  \node at (13.7,5.38) {$I$};
+  \node at (16.4,4.42) {$C$};
+  \node at (7.92,-0.52) {Number of fridges ($n$)};
+  \node[rotate=90] at (-2.3,2.48) {Cost/Income in dollars ($C/I$)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

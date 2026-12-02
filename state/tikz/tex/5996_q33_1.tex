@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,13} \draw[black!45] ({85+\i*49.3},97)--({85+\i*49.3},694);
+\foreach \j in {1,...,10} \draw[black!45] (85,{694-\j*59.7})--(724,{694-\j*59.7});
+\draw[->] (85,694)--(762,694);
+\draw[->] (85,704)--(85,58);
+\foreach \i in {1,...,13} \draw ({85+\i*49.3},688)--({85+\i*49.3},700);
+\foreach \j in {1,...,10} \draw (79,{694-\j*59.7})--(91,{694-\j*59.7});
+\foreach \k in {1,...,6} \node[font=\small] at ({85+\k*98.6},738) {$\k$};
+\foreach \v/\j in {5/2,10/4,15/6,20/8,25/10} \node[font=\small,anchor=east] at (70,{694-\j*59.7}) {$\v$};
+\node[font=\small] at (85,28) {Volume (L)};
+\node[font=\small,anchor=west] at (768,694) {$t$ (\textit{minutes})};
+\end{tikzpicture}
+\end{document}

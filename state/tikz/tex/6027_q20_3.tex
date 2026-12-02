@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\tick[2]{\draw ($(#1)!0.5!(#2)!0.15cm!90:(#2)$) -- ($(#1)!0.5!(#2)!0.15cm!-90:(#2)$);}
+\newcommand\dtick[2]{\coordinate (m) at ($(#1)!0.5!(#2)$);
+  \draw ($(m)!0.06cm!(#2)$) coordinate (a) ($(m)!-0.06cm!(#2)$) coordinate (b);
+  \draw ($(a)!0.15cm!90:(#2)$) -- ($(a)!0.15cm!-90:(#2)$); \draw ($(b)!0.15cm!90:(#2)$) -- ($(b)!0.15cm!-90:(#2)$);}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (O) at (238,168); \coordinate (P) at (142,65); \coordinate (Q) at (25,270); \coordinate (E) at (380,168);
+\draw (E) arc[start angle=0,end angle=-133,radius=142];
+\draw (Q) -- (P) -- (O) -- cycle;
+\draw (O) -- (E) -- (380,290) -- (238,290) -- (O);
+\tick{Q}{P} \tick{Q}{O} \dtick{O}{P} \dtick{O}{E}
+\draw[->] ($(O)+(-133:74)$) arc[start angle=-133,end angle=0,radius=74];
+\node at (260,138) {$100^\circ$};
+\node at (98,214) {$25^\circ$};
+\node[align=center] at (660,180) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

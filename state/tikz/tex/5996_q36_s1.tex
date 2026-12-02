@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[axis lines=left, axis line style={->}, x=0.075cm, y=0.065cm, xmin=0, xmax=108, ymin=0, ymax=104,
+  xtick={20,40,...,100}, minor xtick={10,30,...,90}, ytick={20,40,...,100}, minor ytick={10,30,...,90},
+  grid=both, grid style={black!20, line width=0.4pt}, minor grid style={black!20, line width=0.4pt},
+  tick label style={font=\small}, xlabel={Music mark}, ylabel={Engineering mark},
+  clip=false, enlargelimits=false, axis on top]
+\addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {(8,84) (12,72) (18,92) (20,75) (22,84) (24,63) (36,73) (40,65) (52,71) (53,38) (56,67) (65,56) (68,67) (71,48) (80,63) (80,56) (82,48) (92,58) (95,40)};
+\addplot[line width=0.9pt, black] coordinates {(4,88) (105,38)};
+\draw (axis cs:95,40) circle[radius=0.3cm];
+\node[anchor=north east, font=\small] at (axis cs:0,0) {$0$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

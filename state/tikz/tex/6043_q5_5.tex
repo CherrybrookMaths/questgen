@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (141,43); \coordinate (B) at (47,160); \coordinate (C) at (141,160); \coordinate (D) at (237,160);
+\draw (B)--(A)--(D)--(B) (A)--(C);
+\draw (B) .. controls (70,240) and (215,240) .. (D);
+\foreach \p in {A,B,C,D} \fill (\p) circle (1.6pt);
+\node at (135,18) {$A$}; \node at (22,160) {$B$}; \node at (141,186) {$C$}; \node at (262,160) {$D$};
+\end{tikzpicture}
+\end{document}

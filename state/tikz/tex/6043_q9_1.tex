@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw plot[domain=-24.4:-136.2, samples=90, smooth] ({326+411*cos(\x)},{436+411*sin(\x)});
+\draw[dotted] (30,152) -- (235,478);
+\draw[line width=0.9pt] (371,500) -- (700,266);
+\draw (287,560) -- (371,500);
+\fill (287,560) circle (1.8pt);
+\draw (371,500) .. controls (354,440) and (268,437) .. (235,478);
+\draw[->] (335,527) .. controls (322,494) and (282,488) .. (258,512);
+\node at (250,540) {$110^\circ$};
+\draw[<-] (390,527) -- (533,425); \draw[->] (595,381) -- (718,294);
+\node at (590,410) {$56\,\mathrm{cm}$};
+\draw[<->] (347,637) -- (753,346);
+\node at (610,494) {$65\,\mathrm{cm}$};
+\end{tikzpicture}
+\end{document}

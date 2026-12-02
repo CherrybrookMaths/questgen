@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  v/.style={ellipse, draw, minimum width=0.66cm, minimum height=0.54cm, inner sep=0pt}]
+  \node[font=\large] at (35,52) {I};
+  \node[v] (a) at (145,68) {};
+  \node[v] (b) at (300,178) {};
+  \node[v] (c) at (145,268) {};
+  \draw (a) -- (b) -- (c) -- (a);
+  \node[font=\large] at (440,52) {II};
+  \node[v] (d) at (603,52) {};
+  \node[v] (e) at (520,205) {};
+  \node[v] (f) at (715,205) {};
+  \draw[->] (e) -- (d);
+  \draw[->] (f) -- (d);
+  \node[font=\large] at (832,52) {III};
+  \node[v] (g) at (932,55) {};
+  \node[v] (h) at (932,207) {};
+  \node[v] (i) at (1123,55) {};
+  \node[v] (j) at (1123,207) {};
+  \draw[<->] (g) -- (h);
+  \draw[<->] (i) -- (j);
+\end{tikzpicture}
+\end{document}

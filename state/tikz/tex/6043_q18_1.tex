@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X#1{(35+176.5*(#1-1))}
+\draw (35,233) -- (741,233);
+\foreach \i in {0,...,20}{\draw ({35+35.3*\i},221) -- ({35+35.3*\i},245);}
+\foreach \v in {1,2,3,4,5}{\node[anchor=base] at ({35+176.5*(\v-1)},275) {$\v.0$};}
+\node[anchor=base] at (388,305) {Weights (kg)};
+\begin{scope}[line width=0.9pt]
+\draw ({\X{3.0}},9) rectangle ({\X{3.6}},150);
+\draw ({\X{3.2}},9) -- ({\X{3.2}},150);
+\draw ({\X{1.2}},78) -- ({\X{3.0}},78);
+\draw ({\X{3.6}},78) -- ({\X{4.6}},78);
+\draw ({\X{1.2}},50) -- ({\X{1.2}},106);
+\draw ({\X{4.6}},50) -- ({\X{4.6}},106);
+\end{scope}
+\end{tikzpicture}
+\end{document}

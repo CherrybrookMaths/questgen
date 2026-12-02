@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (138,144); \coordinate (C) at (872,144); \coordinate (B) at (427,365);
+\draw[aux] (A)--(C);
+\draw (A)--(B)--(C);
+\draw[->] (A)--(138,72); \node at (138,55) {\textbf{N}};
+\draw[->] (C)--(872,85); \node at (872,63) {\textbf{N}};
+\draw[->] (C)--(945,144); \node[anchor=west] at (955,144) {\textbf{E}};
+\draw[->] (B)--(427,272); \node at (427,252) {\textbf{N}};
+\fill (A) circle[radius=14]; \fill (B) circle[radius=14]; \fill (C) circle[radius=14];
+% bearing 135 from north, clockwise to AB
+\draw[->] (A) ++(-90:50) arc[start angle=-90,end angle=37.6,radius=50];
+\node at (238,92) {$135^\circ$};
+% angle BAC = 45
+\draw[->] (A) ++(0:130) arc[start angle=0,end angle=37.6,radius=130];
+\node at (318,190) {$45^\circ$};
+\node[anchor=east] at (120,144) {$A$ (tee)};
+\node at (925,184) {$C$ (green)};
+\node at (457,383) {$B$};
+\node at (490,122) {312 m};
+\node at (240,278) {185 m};
+\node[rotate=-21.5] at (640,232) {223 m};
+\node[align=center] at (780,302) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path[shade dots, stipple color=black!45, even odd rule] (230,222) circle (211) (230,222) circle (128);
+\draw (230,222) circle (211);
+\draw (230,222) circle (128);
+\fill (230,222) circle (9);
+\draw[aux] (230,222) -- ($(230,222)+(17.3:128)$);
+\draw[<->] ($(230,222)+(17.3:128)$) -- ($(230,222)+(17.3:211)$);
+\draw[->] (230,128) -- (230,92);
+\draw[->] (230,186) -- (230,208);
+\node[font=\large] at (230,157) {1.4 m};
+\node[font=\large] at (515,217) {0.3 m};
+\draw[->] (470,228) .. controls (430,230) and (405,240) .. (390,256);
+\node[font=\large, align=center] at (530,106) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

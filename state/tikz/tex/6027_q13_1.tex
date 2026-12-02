@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  v/.style={circle, draw, fill=black!55, minimum size=0.33cm, inner sep=0pt}]
+  \node[v] (s) at (72,438) {};
+  \node[v] (a) at (230,438) {};
+  \node[v] (b) at (230,268) {};
+  \node[v] (c) at (390,268) {};
+  \node[v] (d) at (390,98) {};
+  \node[v] (e) at (555,98) {};
+  \node[v] (f) at (555,268) {};
+  \node[v] (t) at (718,98) {};
+  \node at (72,407) {$s$};
+  \node at (718,66) {$t$};
+  \foreach \u/\w in {s/b,s/a,b/d,b/c,a/c,a/f,c/e,c/f,d/e,e/t,f/t}
+    \draw[->] (\u) -- (\w);
+  \node at (130,338) {10};
+  \node at (148,474) {5};
+  \node at (282,176) {10};
+  \node at (325,243) {10};
+  \node at (292,332) {2};
+  \node at (415,385) {3};
+  \node at (452,173) {4};
+  \node at (470,243) {4};
+  \node at (467,72) {6};
+  \node at (632,72) {10};
+  \node at (655,213) {10};
+  \draw[dash pattern=on 1pt off 1.2pt, line cap=round, line width=0.6pt] plot[smooth cycle, tension=0.55] coordinates {
+    (602,100) (590,150) (560,205) (500,262) (420,310) (320,352) (225,402) (130,452) (50,470) (20,445) (25,410) (70,355) (170,232) (240,140) (320,75) (395,38) (470,24) (545,38) (590,68)};
+\end{tikzpicture}
+\end{document}

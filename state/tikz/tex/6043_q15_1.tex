@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \n/\x/\y in {A/42/115,C/317/178,B/199/271,D/632/271,E/428/351,F/279/540}{
+  \draw (\x,\y) circle[radius=31];
+  \node at (\x,\y) {$\n$};}
+% A-C
+\draw (57,88) .. controls (90,35) and (190,50) .. (293,158);
+% A-B
+\draw (66,135) .. controls (100,180) and (130,250) .. (170,267);
+% A-F
+\draw (47,146) .. controls (52,420) and (70,575) .. (248,548);
+% B-C
+\draw (220,246) .. controls (245,205) and (258,192) .. (287,190);
+% C-E
+\draw (346,196) .. controls (400,225) and (428,225) .. (428,320);
+% C-D
+\draw (342,158) .. controls (410,100) and (480,105) .. (540,220) .. controls (575,290) and (590,345) .. (614,297);
+% B-E
+\draw (212,300) .. controls (235,370) and (270,365) .. (397,349);
+% B-F
+\draw (180,296) .. controls (120,345) and (150,420) .. (258,517);
+% E-F
+\draw (455,361) .. controls (485,372) and (470,382) .. (390,420) .. controls (300,465) and (290,490) .. (285,510);
+% D-F
+\draw (647,302) .. controls (680,410) and (640,465) .. (500,485) .. controls (390,500) and (330,505) .. (308,521);
+\end{tikzpicture}
+\end{document}

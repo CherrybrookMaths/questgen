@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\room[5]{\draw (#1,#2) ellipse [x radius=#3*0.0127cm, y radius=#4*0.0127cm];
+  \node[align=center, inner sep=0pt] at (#1,#2) {#5};}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\room{141}{72}{94}{51}{Computer\\room}
+\room{842}{89}{97}{26}{Maintenance}
+\room{388}{196}{60}{49}{Mail\\room}
+\room{660}{240}{87}{28}{Reception}
+\room{88}{298}{70}{48}{Board\\room}
+\room{257}{458}{76}{27}{Office A}
+\room{548}{458}{90}{28}{Office B}
+\room{852}{447}{76}{28}{Office C}
+\begin{scope}[dash pattern=on 0.6pt off 1.2pt, black!50]
+\draw (235,77) -- (745,88);
+\draw (220,112) -- (331,190);
+\draw (120,124) -- (96,250);
+\draw (170,123) -- (247,432);
+\draw (447,183) -- (800,113);
+\draw (812,114) -- (705,213);
+\draw (862,114) -- (875,420);
+\draw (446,222) -- (573,238);
+\draw (590,256) -- (320,440);
+\draw (648,268) -- (612,431);
+\draw (720,266) -- (822,423);
+\draw (333,459) -- (458,459);
+\draw (638,459) -- (777,458);
+\end{scope}
+\end{tikzpicture}
+\end{document}

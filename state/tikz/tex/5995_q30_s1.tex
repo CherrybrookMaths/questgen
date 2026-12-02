@@ -1,7 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,nd/.style={circle,draw,minimum size=0.80cm,inner sep=0pt}]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,nd/.style={circle,draw,minimum size=0.94cm,inner sep=0pt}]
 \node[nd] (A) at (112,176) {};
 \node[nd] (B) at (237,48) {};
 \node[nd] (C) at (237,176) {};
@@ -13,16 +13,16 @@
 \draw (A)--(B) (B)--(D) (D)--(Z) (A)--(C) (C)--(E) (E)--(F) (F)--(Z) (A)--(G) (G)--(F);
 \foreach \n/\v in {A/0,B/30,C/20,D/60,E/50,F/71,G/24,Z/92}{
   \draw (\n.north)--(\n.south);
-  \node[font=\small,inner sep=0pt] at ($(\n.center)+(-14,0)$) {\v};}
-\node at (153,88) {30};
-\node at (317,22) {30};
-\node at (540,64) {32};
-\node at (313,153) {30};
+  \node[font=\small,inner sep=0pt] at ($(\n.center)+(-18,0)$) {\v};}
+\node at (150,86) {30};
+\node at (318,22) {30};
+\node at (540,62) {32};
+\node at (304,153) {30};
 \node at (440,153) {21};
-\node at (577,173) {5};
-\node at (175,196) {20};
-\node at (150,244) {24};
-\node at (388,253) {44};
+\node at (579,175) {5};
+\node at (173,198) {20};
+\node at (148,246) {24};
+\node at (388,255) {44};
 \node[anchor=east,inner sep=1pt] at (A.west) {Start};
 \node[anchor=west,inner sep=1pt] at (Z.east) {Finish};
 \end{tikzpicture}

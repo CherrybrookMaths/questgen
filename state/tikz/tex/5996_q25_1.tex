@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{7.5}{7.5}\selectfont}]
+\def\yv#1{726-#1*8.0875}
+\def\yp#1{726-#1*6.47}
+\foreach \v in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58,62,64,66,68,72,74,76,78}
+  \draw[black!25, line width=0.3pt] (102,{\yv{\v}}) -- (1222,{\yv{\v}});
+\foreach \v in {10,20,...,80}
+  \draw[black!55, line width=0.4pt] (102,{\yv{\v}}) -- (1222,{\yv{\v}});
+\foreach \k in {1,...,9}
+  \draw[black!55, line width=0.4pt] ({102+112*\k},79) -- ({102+112*\k},726);
+\foreach \i/\v in {0/79,1/60,2/20,3/15,4/10,5/8,6/5,7/1,8/1,9/1}
+  \draw[fill=black!25] ({136+112*\i},726) rectangle ({180+112*\i},{\yv{\v}});
+\draw (102,79) rectangle (1222,726);
+\foreach \k in {0,...,10} \draw ({102+112*\k},726) -- ({102+112*\k},735);
+\foreach \v in {0,10,...,80} {\draw (95,{\yv{\v}}) -- (102,{\yv{\v}}); \node[anchor=east] at (90,{\yv{\v}}) {\v};}
+\foreach \p in {0,10,...,100} {\draw (1222,{\yp{\p}}) -- (1229,{\yp{\p}}); \node[anchor=west] at (1236,{\yp{\p}}) {\p};}
+\draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {(158,{\yp{39.5}}) (270,{\yp{69.5}}) (382,{\yp{79.5}}) (494,{\yp{87}}) (606,{\yp{92}}) (718,{\yp{96}}) (830,{\yp{98.5}}) (942,{\yp{99}}) (1054,{\yp{99.5}}) (1166,{\yp{100}})};
+\foreach \i/\p in {0/39.5,1/69.5,2/79.5,3/87,4/92,5/96,6/98.5,7/99,8/99.5,9/100}
+  \node[circle, draw, fill=white, inner sep=1.2pt, line width=0.6pt] at ({158+112*\i},{\yp{\p}}) {};
+\node[font=\fontsize{9}{9}\selectfont\bfseries] at (702,18) {Reasons for Lateness given by Factory Workers};
+\node[font=\fontsize{7.5}{7.5}\selectfont\bfseries, rotate=90] at (24,222) {Number of Employees};
+\node[font=\fontsize{7.5}{7.5}\selectfont\bfseries, rotate=90] at (1310,218) {Cumulative \%};
+\foreach \i/\t in {0/{Queue at\\Security\\Gate},1/{Traffic\\Congestion},2/{Train\\late/missed},3/{Bus\\late/missed},4/{Car\\Problem},5/{Overslept},6/{Illness},7/{Family\\Problem},8/{Bad\\Weather},9/{Other}}
+  \node[anchor=north, align=center, font=\fontsize{7.5}{10}\selectfont] at ({158+112*\i},746) {\t};
+\node[font=\fontsize{7.5}{7.5}\selectfont\bfseries] at (577,814) {Reason};
+\end{tikzpicture}
+\end{document}

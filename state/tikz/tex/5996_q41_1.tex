@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\usetikzlibrary{decorations.markings}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}}]
+\coordinate (S) at (178,355); \coordinate (P1) at (352,88); \coordinate (P2) at (800,78);
+\coordinate (Q1) at (518,203); \coordinate (T) at (910,345); \coordinate (M1) at (512,380);
+\coordinate (M2) at (508,467); \coordinate (L1) at (556,556); \coordinate (L2) at (800,593); \coordinate (L3) at (642,716);
+\draw[mid=0.52] (S)--(P1); \draw[mid=0.52] (P1)--(P2); \draw[mid=0.56] (P2)--(T);
+\draw[mid=0.51] (S)--(Q1); \draw[mid=0.54] (Q1)--(T);
+\draw[mid=0.53] (S)--(M1); \draw[mid=0.52] (M1)--(T);
+\draw[mid=0.5] (S)--(M2); \draw[mid=0.51] (M2)--(T);
+\draw[mid=0.5] (S)--(L3); \draw[mid=0.58] (L3)--(L1); \draw[mid=0.54] (L1)--(L2); \draw[mid=0.46] (L2)--(T);
+\foreach \n in {S,P1,P2,Q1,T,M1,M2,L1,L2,L3} \fill (\n) circle (9);
+\draw[aux] (460,25) .. controls (462,120) and (450,180) .. (470,230) .. controls (485,275) and (505,280) .. (525,285)
+  .. controls (580,300) and (610,360) .. (625,420) .. controls (640,470) and (655,510) .. (640,545)
+  .. controls (610,590) and (520,620) .. (410,660);
+\draw[aux] (1000,360) .. controls (930,395) and (830,430) .. (800,480) .. controls (770,540) and (760,590) .. (720,605)
+  .. controls (650,625) and (580,630) .. (540,670) .. controls (515,700) and (505,725) .. (495,750);
+\node[anchor=east] at (152,358) {Source};
+\node[anchor=west] at (932,345) {Sink};
+\node at (325,672) {Cut 2};
+\node at (470,775) {Cut 1};
+\node at (230,193) {9}; \node at (573,58) {5}; \node at (893,207) {7};
+\node at (345,256) {3}; \node at (735,248) {4}; \node at (372,342) {4};
+\node at (640,340) {6}; \node at (340,452) {6}; \node at (706,452) {2};
+\node at (365,570) {3}; \node at (637,650) {2}; \node at (676,546) {1}; \node at (878,495) {5};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{scope}[shift={(172,828)}, xscale=47.8, yscale=-151]
+  \foreach \k in {1,...,15} \draw[black!25, line width=0.4pt] (\k,0) -- (\k,5);
+  \foreach \k in {1,...,25} \draw[black!25, line width=0.4pt] (0,\k/5) -- (15,\k/5);
+  \draw[->] (0,0) -- (15.75,0);
+  \draw[->] (0,0) -- (0,5.2);
+  \foreach \k in {1,...,25} \draw (-0.12,\k/5) -- (0.12,\k/5);
+  \foreach \k in {1,...,15} \draw (\k,-0.04) -- (\k,0.04);
+  \foreach \k in {1,...,5} \node[anchor=east, inner sep=1pt] at (-0.3,\k) {\k000};
+  \node[anchor=north, inner sep=1pt] at (-0.6,-0.12) {0};
+  \foreach \k in {5,10,15} \node[anchor=north, inner sep=1pt] at (\k,-0.12) {\k};
+  \draw[->, line width=0.9pt] (0,1.2) -- (15.85,4.37);
+  \draw[->, line width=0.9pt] (0,0) -- (13.2,5.28);
+  \node at (13.6,5.43) {$I$};
+  \node at (16.3,4.45) {$C$};
+  % gradient triangle
+  \draw (0,1.2) -- (2,1.2) -- (2,1.6);
+  \node[anchor=west] at (2.08,1.42) {$400$};
+  \node[anchor=north] at (1,1.15) {$2$};
+  % profit at 11 fridges
+  \draw (11,3.4) -- (11,4.4);
+  \node[anchor=west] at (11.55,4.42) {\$4400};
+  \node[anchor=west] at (11.55,3.3) {\$3400};
+  \node at (7.9,-0.45) {Number of fridges ($n$)};
+  \node[rotate=90] at (-2.4,2.85) {Cost/Income in dollars ($C/I$)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

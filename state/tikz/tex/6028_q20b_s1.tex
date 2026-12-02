@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\f(#1){340-295*exp(-0.5*((#1-265)/101)^2)}
+\fill[shade hatch] (467,340) -- plot[smooth,domain=467:568,samples=20] (\x,{\f(\x)}) -- (568,340) -- cycle;
+\draw (-60,340)--(640,340);
+\draw[line width=0.9pt] plot[smooth,domain=-55:585,samples=90] (\x,{\f(\x)});
+\draw (265,25)--(265,340);
+\draw (366,{\f(366)})--(366,340);
+\draw (467,78)--(467,340);
+\draw (568,78)--(568,340);
+\node at (467,58) {$+2\sigma$}; \node at (568,58) {$+3\sigma$};
+\draw[<->] (265,128)--(568,128); \node at (416,96) {$\dfrac{99.7\%}{2}$};
+\draw[<->] (265,222)--(467,222); \node at (316,188) {$\dfrac{95\%}{2}$};
+\draw[<->] (15,222)--(265,222); \node at (78,195) {$50\%$};
+\node[anchor=north] at (265,350) {250 g}; \node[anchor=north] at (366,350) {251.5};
+\node[anchor=north] at (467,350) {253}; \node[anchor=north] at (568,350) {254.5};
+\end{tikzpicture}
+\end{document}

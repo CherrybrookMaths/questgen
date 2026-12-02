@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  e/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  e/.default=0.56]
+\coordinate (S) at (133,230); \coordinate (A) at (272,46); \coordinate (B) at (270,183);
+\coordinate (C) at (316,321); \coordinate (D) at (500,46); \coordinate (E) at (546,183);
+\coordinate (F) at (682,93); \coordinate (G) at (682,321); \coordinate (T) at (772,229);
+\draw[e] (S)--(A); \draw[e] (S)--(B); \draw[e] (S)--(C);
+\draw[e] (A)--(D); \draw[e] (A)--(B); \draw[e=0.5] (A)--(E);
+\draw[e] (B)--(E); \draw[e] (B)--(C); \draw[e] (C)--(E); \draw[e] (C)--(G);
+\draw[e=0.53] (E)--(D); \draw[e=0.5] (E)--(F); \draw[e] (E)--(T); \draw[e=0.4] (E)--(G);
+\draw[e] (D)--(F); \draw[e=0.62] (F)--(T); \draw[e=0.5] (G)--(T);
+\foreach \p in {S,A,B,C,D,E,F,G,T} \fill (\p) circle (1.3pt);
+\node[left=3pt] at (S) {Source};
+\node[right=3pt] at (T) {Sink};
+\node at (181,127) {3}; \node at (208,238) {5}; \node at (203,305) {4};
+\node at (386,20) {6}; \node at (252,113) {1}; \node at (388,140) {7};
+\node at (402,213) {6}; \node at (311,245) {2}; \node at (440,282) {4};
+\node at (488,355) {5}; \node at (505,118) {6}; \node at (596,38) {4};
+\node at (623,158) {8}; \node at (660,180) {9}; \node at (586,268) {7};
+\node at (749,148) {3}; \node at (742,294) {4};
+% minimum cut
+\draw[aux] (210,8) .. controls (222,70) and (230,150) .. (243,220) .. controls (252,265) and (260,300) .. (262,335);
+\end{tikzpicture}
+\end{document}

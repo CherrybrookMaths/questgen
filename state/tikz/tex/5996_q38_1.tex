@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \k in {1,...,25} \draw[black!45] ({110+29.5*\k},115)--({110+29.5*\k},768);
+\foreach \j in {1,...,14} \draw[black!45] (110,{768-46.65*\j})--(848,{768-46.65*\j});
+\draw[->] (110,768)--(893,768);
+\draw[->] (110,768)--(110,82);
+\foreach \k in {1,...,25} \draw ({110+29.5*\k},761)--({110+29.5*\k},775);
+\foreach \j in {1,...,14} \draw (103,{768-46.65*\j})--(117,{768-46.65*\j});
+\foreach \v in {5,10,15,20,25} \node[font=\large] at ({110+29.5*\v},828) {\v};
+\foreach \v in {100,200,...,700} \node[font=\large,anchor=east] at (80,{768-0.933*\v}) {\v};
+\node[font=\large] at (110,38) {\$ (c)};
+\node[font=\large,anchor=west] at (900,768) {n};
+\draw[line width=0.9pt,->] (110,674.7)--(897.7,176.5);
+\draw[line width=0.9pt,->] (110,534.8)--(897.7,285.6);
+\node[font=\Large] at (936,175) {A};
+\node[font=\Large] at (934,292) {B};
+\end{tikzpicture}
+\end{document}

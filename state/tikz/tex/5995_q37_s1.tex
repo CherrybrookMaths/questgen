@@ -1,0 +1,41 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}]
+\newcommand\bx[4]{\draw (#1-48,#2-24) rectangle (#1+48,#2+24); \draw (#1,#2-24)--(#1,#2+24); \node[font=\large] at (#1-24,#2) {$#3$}; \node[font=\large] at (#1+24,#2) {$#4$};}
+% edges
+\draw[mid=0.55] (268,268) .. controls (320,210) and (400,140) .. (485,117);
+\draw[mid=0.55] (485,117) .. controls (560,112) and (650,112) .. (725,118);
+\draw[mid=0.55] (725,118) .. controls (820,85) and (930,95) .. (955,188);
+\draw[mid=0.55] (268,268) .. controls (330,300) and (420,313) .. (568,313);
+\draw[mid=0.55] (568,313) -- (760,305);
+\draw[mid=0.55] (268,268) .. controls (310,380) and (400,450) .. (525,482);
+\draw[mid=0.6] (525,482) -- (568,313);
+\draw[mid=0.6] (760,305) .. controls (830,285) and (915,245) .. (955,188);
+\draw[mid=0.55] (760,305) .. controls (800,355) and (960,360) .. (955,188);
+\foreach \p in {(268,268),(485,117),(725,118),(955,188),(568,313),(525,482),(760,305)} \fill \p circle (1.5pt);
+% activity labels
+\node[font=\large] at (355,128) {$A(3)$};
+\node[font=\large] at (625,72) {$D(6)$};
+\node[font=\large] at (895,52) {$G(18)$};
+\node[font=\large] at (455,268) {$B(4)$};
+\node[font=\large] at (662,250) {$E(5)$};
+\node[font=\large] at (862,205) {$H(8)$};
+\node[font=\large] at (925,378) {$J(6)$};
+\node[font=\large] at (355,468) {$C(5)$};
+\node[font=\large] at (628,400) {$F(8)$};
+\node[font=\large, anchor=east] at (200,213) {START};
+\node[font=\large, anchor=west] at (978,205) {FINISH};
+% EST | LST boxes
+\bx{252}{190}{0}{0}
+\bx{205}{282}{0}{10}
+\bx{225}{350}{0}{1}
+\bx{490}{75}{3}{3}
+\bx{745}{70}{9}{9}
+\bx{1015}{140}{27}{27}
+\bx{565}{270}{13}{14}
+\bx{760}{250}{18}{19}
+\bx{765}{368}{18}{21}
+\bx{535}{527}{5}{6}
+\end{tikzpicture}
+\end{document}

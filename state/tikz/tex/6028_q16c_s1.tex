@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\usetikzlibrary{decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[x=1.2827cm, y=0.35433cm]
+\begin{scope}[even odd rule]
+\clip (-1,0) rectangle (6,26) (-0.5,0) rectangle (0.5,4) (0.5,0) rectangle (1.5,12) (1.5,0) rectangle (2.5,17) (2.5,0) rectangle (3.5,22) (3.5,0) rectangle (4.5,22) (4.5,0) rectangle (5.5,24);
+\foreach \h in {-0.5,0,...,6} \draw[black!30, line width=0.4pt] (\h,0) -- (\h,26);
+\foreach \c in {1,...,26} \draw[black!30, line width=0.4pt] (-1,\c) -- (6,\c);
+\end{scope}
+\draw (-0.5,0) rectangle (0.5,4);
+\draw (0.5,0) rectangle (1.5,12);
+\draw (1.5,0) rectangle (2.5,17);
+\draw (2.5,0) rectangle (3.5,22);
+\draw (3.5,0) rectangle (4.5,22);
+\draw (4.5,0) rectangle (5.5,24);
+\draw[->] (-1,0) -- (6.55,0);
+\draw[->] (-1,0) -- (-1,28.06);
+\foreach \c in {1,...,26} \draw (-1,\c) -- (-1.075,\c);
+\foreach \c in {0,5,...,25} {\draw (-1,\c) -- (-1.15,\c); \node[anchor=east, font=\Large] at (-1.18,\c) {$\c$};}
+\foreach \h in {-0.5,0.5,...,5.5,6} \draw (\h,0) -- (\h,-0.54);
+\foreach \h in {0,...,5} \node[font=\Large] at (\h,-1.79) {$\h$};
+\node at (2.34,-3.84) {Number of hours};
+\node[rotate=90] at (-2.02,12.3) {Cumulative frequency};
+% ogive
+\draw[line width=0.9pt] (-0.5,0) -- (0.5,4) -- (1.5,12) -- (2.5,17) -- (3.5,22) -- (4.5,22) -- (5.5,24);
+% median
+\draw (-1,12) -- (1.5,12) -- (1.5,0);
+\node[font=\Large] at (1.5,-1.79) {$Q_2$};
+% part (b): 22 - 17 = 5
+\draw[decorate, decoration={brace, amplitude=5pt}] (2.42,17.1) -- (2.42,21.9);
+\node[font=\Large] at (2.12,19.5) {$5$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{3.9cm}
+\def\ng{\begin{tabular}[t]{@{}c@{}}Not\\Green\end{tabular}}
+\treewidth{0}{}
+\treewidth{1}{Green}\treewidth{1}{\ng}
+\treewidth{2}{Green}\treewidth{2}{\ng}
+\treecolumns{2}
+\begin{tikzpicture}[y=-0.0127cm]
+\treeroot{r}{252}
+\treenode{g}{1}{128}{Green}
+\treenode{n}{1}{376}{\ng}
+\treebranch{r}{g}{$\dfrac{7}{20}$}
+\treebranch{r}{n}{$\dfrac{13}{20}$}
+\treenode{gg}{2}{62}{Green}
+\treenode{gn}{2}{194}{\ng}
+\treenode{ng}{2}{310}{Green}
+\treenode{nn}{2}{442}{\ng}
+\treebranchblank{g}{gg}{}
+\treebranchblank{g}{gn}{}
+\treebranchblank{n}{ng}{}
+\treebranchblank{n}{nn}{}
+\treehead{1}{30}{\textbf{1st lights}}
+\treehead{2}{30}{\textbf{2nd lights}}
+\end{tikzpicture}
+\end{document}

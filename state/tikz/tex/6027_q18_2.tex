@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{nd/.style={circle, fill, inner sep=0pt, minimum size=22*0.0127cm}}
+  \newcommand\bx[4]{% x1 y1 left right
+    \draw (#1,#2) rectangle ++(132,68); \draw ({#1+66},#2) -- ++(0,68);
+    \node at ({#1+33},{#2+34}) {#3}; \node at ({#1+99},{#2+34}) {#4};}
+  % key
+  \draw[aux, fill=black!6] (823,38) rectangle (1103,138);
+  \node at (868,88) {Key:};
+  \draw[fill=white] (922,54) rectangle (1090,122); \draw (1006,54) -- (1006,122);
+  \node at (964,88) {EST}; \node at (1048,88) {LFT};
+  % nodes
+  \coordinate (S) at (183,323); \coordinate (P) at (418,260); \coordinate (Q) at (693,260);
+  \coordinate (F) at (837,323); \coordinate (R) at (495,378);
+  \draw[->] (S) -- (248,260) -- ($(P)+(-12,0)$);
+  \draw[->] (P) -- ($(Q)+(-12,0)$);
+  \draw[->] (Q) -- (758,260) -- ($(F)!0.15cm!(758,260)$);
+  \draw[->] (S) -- (289,378) -- ($(R)+(-12,0)$);
+  \draw[->] (R) -- (717,378) -- ($(F)!0.15cm!(717,378)$);
+  \draw[aux, ->] (P) -- ($(R)!0.155cm!(P)$);
+  \foreach \p in {S,P,Q,F,R} \node[nd] at (\p) {};
+  \node at (264,232) {$A\,(7)$};
+  \node at (545,232) {$B\,(6)$};
+  \node at (808,248) {$C\,(2)$};
+  \node at (320,405) {$D\,(5)$};
+  \node at (677,407) {$E\,(10)$};
+  \node at (244,318) {Start};
+  \node at (760,319) {Finish};
+  \bx{27}{285}{$0$}{$0$}
+  \bx{323}{153}{$7$}{$7$}
+  \bx{639}{153}{$13$}{$15$}
+  \bx{865}{285}{$17$}{$17$}
+  \bx{430}{410}{$X$}{$Y$}
+\end{tikzpicture}
+\end{document}

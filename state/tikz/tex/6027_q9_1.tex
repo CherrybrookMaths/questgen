@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[shade dots] (107,32) rectangle (272,367);
+  \draw (107,32) rectangle (272,367);
+  \draw (272,367) -- (748,367);
+  \draw (272,339) -- (300,339) -- (300,367);
+  \draw[aux] (272,32) -- (685,32) -- (685,236);
+  \draw[aux] (272,32) -- (685,236);
+  \draw[aux] (685,367) -- (685,415);
+  \draw[aux] (272,367) -- (272,415);
+  \node at (400,62) {$48^\circ$};
+  % person silhouette
+  \fill (689,246) circle (11);
+  \fill (676,262) -- (702,262) -- (706,300) -- (699,300) -- (697,312) -- (700,365) -- (692,365) -- (689,325) -- (686,365) -- (678,365) -- (681,312) -- (679,300) -- (672,300) -- cycle;
+  % dimensions
+  \draw[<-] (272,400) -- (430,400);
+  \draw[->] (508,400) -- (685,400);
+  \node at (469,400) {30 m};
+  \draw[<-] (60,32) -- (60,185);
+  \draw[->] (60,245) -- (60,367);
+  \node at (52,214) {$H$ m};
+  \draw[->] (742,280) -- (742,242);
+  \draw[->] (742,318) -- (742,367);
+  \node at (772,298) {1.8 m};
+  \node[align=center] at (950,178) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

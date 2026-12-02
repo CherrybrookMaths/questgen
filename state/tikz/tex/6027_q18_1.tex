@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(117,1033)}, x=1.2230cm, y=1.1951cm]
+  \foreach \i in {1,...,10} {
+    \draw[black!25, line width=0.4pt] (\i,0) -- (\i,10);
+    \draw[black!25, line width=0.4pt] (0,\i) -- (10,\i);
+    \draw (\i,-0.06) -- (\i,0.06);
+    \draw (-0.06,\i) -- (0.06,\i);
+    \node[anchor=base] at (\i,-0.42) {$\i$};
+    \node[anchor=east] at (-0.1,\i) {$\i$};
+  }
+  \node[anchor=base] at (-0.28,-0.42) {$0$};
+  \draw[->] (0,0) -- (10.42,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,10.39) node[above] {$n$};
+  \draw[line width=0.9pt, <->] plot[smooth, samples=90, domain=1.44:10.35] (\x,{15/\x});
+  \node at (4.78,-0.9) {Waiting time ($t$ minutes)};
+  \node[rotate=90] at (-0.82,6.51) {Number of checkouts open ($n$)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

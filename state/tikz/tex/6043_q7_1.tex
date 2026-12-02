@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{39.2}
+\draw[<->] (5,374)--(635,374);
+\draw[<->] (241,650)--(241,20);
+\fill (241,374) circle (1.2pt);
+% Line 1: x+y=6 ; Line 2: x-y=4
+\draw[<->, line width=0.9pt] ({241-2.04*\u},{374-8.04*\u}) -- ({241+9.0*\u},{374+3.0*\u});
+\draw[<->, line width=0.9pt] ({241-2.04*\u},{374+6.04*\u}) -- ({241+8.0*\u},{374-4.0*\u});
+\draw[aux] (241,{374-\u}) -- ({241+5*\u},{374-\u}) -- ({241+5*\u},374);
+\node at (105,60) {Line 1}; \node at (611,218) {Line 2};
+\node at (215,399) {$O$}; \node at (398,399) {$4$}; \node at (476,399) {$6$};
+\node at (632,392) {$x$}; \node at (216,20) {$y$};
+\node at (218,139) {$6$}; \node at (207,533) {$-4$};
+\end{tikzpicture}
+\end{document}

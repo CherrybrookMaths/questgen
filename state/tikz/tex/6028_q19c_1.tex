@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (130,117); \coordinate (C) at (900,117); \coordinate (B) at (435,343);
+\draw[aux] (A)--(C);
+\draw (A)--(B)--(C);
+\draw[->] (A)--(130,50); \node at (130,32) {\textbf{N}};
+\draw[->] (C)--(900,50); \node at (900,30) {\textbf{N}};
+\draw[->] (C)--(985,117); \node[anchor=west] at (993,117) {\textbf{E}};
+\draw[->] (B)--(435,245); \node at (435,226) {\textbf{N}};
+\fill (A) circle[radius=14]; \fill (B) circle[radius=14]; \fill (C) circle[radius=14];
+\node[anchor=east] at (113,117) {$A$ (tee)};
+\node at (955,158) {$C$ (green)};
+\node at (466,362) {$B$};
+\node at (515,93) {312 m};
+\node at (240,262) {185 m};
+\node[align=center] at (808,278) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\act[8]{%
+ \node[draw, line width=#8, minimum width=1.6cm, minimum height=1.2cm, inner sep=0pt] (#1) at (#2,#3) {};
+ \draw (#1.west) -- (#1.east); \draw (#1.center) -- (#1.south);
+ \node[font=\small] at ($(#1.center)+(0,0.3)$) {$#4$ (#5)};
+ \node[font=\small] at ($(#1.center)+(-0.4,-0.3)$) {#6};
+ \node[font=\small] at ($(#1.center)+(0.4,-0.3)$) {#7};}
+\begin{document}
+\begin{tikzpicture}
+\act{A}{0}{0}{A}{10}{0}{0}{0.9pt}
+\act{B}{3.6}{2.2}{B}{15}{10}{10}{0.9pt}
+\act{C}{3.6}{0}{C}{12}{10}{30}{0.6pt}
+\act{D}{3.6}{-2.2}{D}{18}{10}{32}{0.6pt}
+\act{E}{7.2}{2.2}{E}{35}{25}{25}{0.9pt}
+\act{F}{7.2}{0}{F}{8}{22}{42}{0.6pt}
+\act{G}{7.2}{-2.2}{G}{10}{30}{50}{0.6pt}
+\act{H}{10.8}{0}{H}{15}{60}{60}{0.9pt}
+\draw[->, line width=0.9pt] (A.east) -- (B.west);
+\draw[->] (A.east) -- (C.west);
+\draw[->] (A.east) -- (D.west);
+\draw[->, line width=0.9pt] (B.east) -- (E.west);
+\draw[->] (B.east) -- (G.north west);
+\draw[->] (C.east) -- (F.west);
+\draw[->] (F.south) -- (G.north);
+\draw[->] (D.east) -- (G.west);
+\draw[->, line width=0.9pt] (E.east) -- (H.north west);
+\draw[->] (G.east) -- (H.south west);
+\node[anchor=south west] at (8.8,2.3) {critical path, 75 minutes};
+% key
+\node[draw, minimum width=3.4cm, minimum height=1.2cm, inner sep=0pt] (K) at (0.1,-2.6) {};
+\draw (K.west) -- (K.east); \draw (K.center) -- (K.south);
+\node[font=\small] at ($(K.center)+(0,0.3)$) {Activity (duration)};
+\node[font=\small] at ($(K.center)+(-0.85,-0.3)$) {EST};
+\node[font=\small] at ($(K.center)+(0.85,-0.3)$) {LST};
+\node[anchor=north, font=\small] at (0.1,-3.3) {Key};
+\end{tikzpicture}
+\end{document}

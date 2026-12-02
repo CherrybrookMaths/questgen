@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (4.153,5.511); \coordinate (C) at (5.628,0);
+\draw (A)--(B)--(C)--cycle;
+\draw[->] (A) -- ++(0,2.4) node[anchor=south]{$N$};
+\draw[->] (C) -- ++(0,4.3) node[anchor=south]{$N$};
+\draw[->] (B) -- ++(0,1.5) node[anchor=south]{$N$};
+\draw[->] (A) -- (1.7,0); \node[anchor=north] at (1.7,-0.08) {$E$};
+\draw[aux] (B) -- ++(0,-1.9);
+% A
+\draw (A)++(0:0.7) arc[start angle=0,end angle=53,radius=0.7];
+\node at ($(A)+(26.5:1.15)$) {$53^\circ$};
+\draw (A)++(53:1.0) arc[start angle=53,end angle=90,radius=1.0];
+\node at ($(A)+(71.5:1.5)$) {$37^\circ$};
+% C
+\draw (C)++(105:0.7) arc[start angle=105,end angle=180,radius=0.7];
+\node at ($(C)+(142.5:1.15)$) {$75^\circ$};
+\draw (C)++(90:2.9) arc[start angle=90,end angle=105,radius=2.9];
+\node[inner sep=1pt] at ($(C)+(97.5:3.6)$) {$15^\circ$};
+% B
+\draw (B)++(233:1.0) arc[start angle=233,end angle=270,radius=1.0];
+\node at ($(B)+(251.5:1.5)$) {$37^\circ$};
+\draw (B)++(270:1.4) arc[start angle=270,end angle=285,radius=1.4];
+\draw ($(B)+(277.5:1.4)$) -- (5.85,5.6);
+\node[anchor=west] at (5.85,5.6) {$15^\circ$};
+% sides
+\node[rotate=53, anchor=south] at ($(A)!0.5!(B)+(143:0.08)$) {230 km};
+\node[rotate=-75, anchor=north] at ($(C)!0.5!(B)+(195:0.08)$) {190 km};
+% vertices
+\node[anchor=north east] at (A) {$A$};
+\node[anchor=north west] at (C) {$C$};
+\node[anchor=south east] at ($(B)+(-0.1,0.1)$) {$B$};
+\node[anchor=north] at (2.8,-0.7) {$\angle ABC = 37^\circ + 15^\circ = 52^\circ$};
+\end{tikzpicture}
+\end{document}

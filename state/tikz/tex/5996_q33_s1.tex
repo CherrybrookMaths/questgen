@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[exam axes, x=1.4cm, y=0.24cm, xmin=0, xmax=6.7, ymin=0, ymax=27.5,
+  xtick={1,...,6}, ytick={5,10,...,25}, grid=major, grid style={black!20, line width=0.4pt},
+  xlabel={$t$ (minutes)}, ylabel={Volume (L)}]
+\addplot[line width=0.9pt] coordinates {(0,20) (4,0)};
+\addplot[only marks, mark=*, mark size=1.6pt] coordinates {(0,20) (1,15) (2,10) (3,5) (4,0)};
+\node[anchor=south west] at (axis cs:0.1,20.6) {$(0,20)$};
+\node[anchor=south west] at (axis cs:4.1,0.7) {$(4,0)$};
+\node[anchor=north east, font=\small] at (axis cs:-0.05,-0.3) {$0$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

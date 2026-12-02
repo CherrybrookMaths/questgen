@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, v/.style={circle,fill,inner sep=0pt,minimum size=0.3cm}]
+\node[v] (S) at (128,168) {}; \node[v] (n1) at (328,120) {}; \node[v] (n2) at (420,242) {};
+\node[v] (n3) at (522,48) {}; \node[v] (n4) at (745,42) {}; \node[v] (n5) at (700,192) {};
+\node[v] (n6) at (955,48) {}; \node[v] (n7) at (962,243) {}; \node[v] (T) at (1180,168) {};
+\draw[->] (S)--(n1); \draw[->] (S)--(n2); \draw[->] (n1)--(n3); \draw[->] (n1)--(n2);
+\draw[->] (n2)--(n3); \draw[->] (n3)--(n4); \draw[->] (n4)--(n6); \draw[->] (n5)--(n3);
+\draw[->] (n5)--(n6); \draw[->] (n2)--(n5); \draw[->] (n5)--(n7); \draw[->] (n7)--(n6); \draw[->] (n6)--(T);
+\node at (230,116) {140}; \node at (252,229) {60}; \node at (410,71) {60}; \node at (346,180) {80};
+\node at (457,128) {50}; \node at (642,22) {120}; \node at (843,18) {100}; \node at (648,104) {60};
+\node at (800,98) {40}; \node at (575,243) {90}; \node at (828,243) {90}; \node at (996,155) {100};
+\node at (1060,84) {200};
+\node[anchor=east] at (110,168) {source}; \node[anchor=west] at (1196,168) {sink};
+\draw[aux] plot[smooth] coordinates {(603,8) (588,65) (550,140) (515,205) (492,262) (490,325)};
+\end{tikzpicture}
+\end{document}

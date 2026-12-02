@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,8} \draw[black!25, line width=0.4pt] ({130+77.5*\i},94) -- ({130+77.5*\i},640);
+\foreach \j in {1,...,7} \draw[black!25, line width=0.4pt] (130,{640-78*\j}) -- (750,{640-78*\j});
+\draw[->] (130,640) -- (795,640);
+\draw[->] (130,640) -- (130,62);
+\foreach \j in {1,...,7} {\draw (124,{640-78*\j}) -- (136,{640-78*\j});
+  \pgfmathtruncatemacro\v{5*\j}\node[font=\large] at (68,{640-78*\j}) {$\v$};}
+\foreach \i in {1,...,8} \draw ({130+77.5*\i},634) -- ({130+77.5*\i},646);
+\foreach \k in {0,...,4} \node[font=\large] at ({130+155*\k},690) {$\k$};
+\node at (810,641) {$t$};
+\node at (130,38) {$h$};
+\draw[line width=0.9pt, domain=0:4, samples=90, smooth, variable=\t] plot ({130+155*\t},{640-15.6*(32*\t-8*\t*\t)});
+\foreach \k/\h in {0/0,1/24,2/32,3/24,4/0} \fill ({130+155*\k},{640-15.6*\h}) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\room[5]{\draw (#1,#2) ellipse [x radius=#3*0.0127cm, y radius=#4*0.0127cm];
+  \node[align=center, inner sep=0pt] at (#1,#2) {#5};}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\room{147}{72}{95}{43}{Computer\\room}
+\room{850}{84}{108}{26}{Maintenance}
+\room{388}{190}{58}{50}{Mail\\room}
+\room{662}{236}{87}{28}{Reception}
+\room{89}{295}{68}{47}{Board\\room}
+\room{258}{451}{75}{27}{Office A}
+\room{563}{451}{75}{27}{Office B}
+\room{855}{442}{73}{27}{Office C}
+\draw (242,65) -- (742,83);
+\draw (232,92) -- (336,166);
+\draw (127,115) -- (108,249);
+\draw (185,115) -- (265,425);
+\draw (446,181) -- (776,108);
+\draw (820,110) -- (703,208);
+\draw (878,110) -- (870,416);
+\draw (442,218) -- (576,233);
+\draw (590,252) -- (318,433);
+\draw (648,264) -- (612,425);
+\draw (720,262) -- (822,420);
+\draw (333,452) -- (488,452);
+\draw (638,452) -- (783,452);
+\node at (464,45) {1250};
+\node at (258,147) {250};
+\node at (66,168) {320};
+\node at (556,132) {850};
+\node at (787,183) {800};
+\node at (497,249) {120};
+\node at (907,256) {700};
+\node at (233,321) {350};
+\node at (412,330) {650};
+\node at (597,350) {300};
+\node at (740,350) {300};
+\node at (420,473) {250};
+\node at (705,473) {700};
+\end{tikzpicture}
+\end{document}

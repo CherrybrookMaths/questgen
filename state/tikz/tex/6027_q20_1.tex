@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (153,148); \coordinate (B) at (375,258); \coordinate (M) at (47,425);
+\draw (S) -- (B) -- (M) -- cycle;
+\draw[->] (153,190) -- (153,32); \node at (153,18) {N};
+\draw[->] (B) -- (375,135); \node at (375,121) {N};
+\draw[->] (M) -- (47,345); \node at (47,331) {N};
+\draw[->] ($(S)+(0,-82)$) arc[start angle=-90,end angle=26.4,radius=82];
+\draw[->] ($(B)+(0,-75)$) arc[start angle=-90,end angle=153,radius=75];
+\node at (192,126) {$120^\circ$};
+\node at (408,284) {$230^\circ$};
+\node at (135,160) {$S$}; \node at (335,258) {$B$}; \node at (44,450) {$M$};
+\node at (290,180) {3 km}; \node at (72,245) {4 km};
+\node[align=center] at (580,165) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

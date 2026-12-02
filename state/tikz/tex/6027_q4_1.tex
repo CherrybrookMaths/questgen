@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.38608cm,y=1.0583cm]
+  % chart frame (data coords: x-165, y-68)
+  \draw[black!25, line width=0.4pt] (-2.14,-0.78) rectangle (21.38,6.36);
+  \foreach \x in {5,10,15,20} \draw[black!20, line width=0.4pt] (\x,0) -- (\x,6);
+  \foreach \y in {1,...,6} \draw[black!20, line width=0.4pt] (0,\y) -- (20,\y);
+  \draw (0,6) -- (0,0) -- (20,0);
+  \foreach \x/\l in {0/165,5/170,10/175,15/180,20/185}
+    \node[below, font=\footnotesize, inner sep=3pt] at (\x,-0.17) {\l};
+  \foreach \y/\l in {0/68,1/69,2/70,3/71,4/72,5/73,6/74}
+    \node[left, font=\footnotesize, inner sep=3pt] at (-0.45,\y) {\l};
+  \draw[aux] (1.97,0.62) -- (14.9,4.8);
+  \foreach \p in {(2,1),(4,1),(5,1.5),(6,2),(7,2),(8,2),(9,3.5),(9,3),(10,4),(10,3),(11,3.5),(12,5),(12,3),(13,4),(14,3.5),(15,5.5)}
+    \fill[black!45] \p circle (0.09cm);
+\end{tikzpicture}
+\end{document}

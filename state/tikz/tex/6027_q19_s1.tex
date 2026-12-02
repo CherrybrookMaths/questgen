@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{v/.style={circle, draw, line width=0.6pt, minimum size=58*0.0127cm, inner sep=0pt}}
+  \node[v] (W) at (408,95) {$W$};
+  \node[v] (M) at (718,158) {$M$};
+  \node[v] (E) at (232,262) {$E$};
+  \node[v] (C) at (105,400) {$C$};
+  \node[v] (P) at (342,405) {$P$};
+  \node[v] (L) at (727,380) {$L$};
+  \node[v] (G) at (1050,435) {$G$};
+  \node[v] (Z) at (125,565) {$Z$};
+  \draw (W) to[out=200, in=70] (E);
+  \draw (E) to[out=230, in=60] (C);
+  \draw (E) to[out=-60, in=150] (P);
+  \draw (C) to[out=-80, in=95] (Z);
+  \draw (P) to[out=-20, in=180] (L);
+  \draw (M) -- (L);
+  \draw (L) to[out=0, in=165] (G);
+  \node at (343,150) {$50$};
+  \node at (140,270) {$40$};
+  \node at (305,325) {$20$};
+  \node at (548,345) {$200$};
+  \node at (770,200) {$120$};
+  \node at (893,345) {$150$};
+  \node at (65,490) {$30$};
+\end{tikzpicture}
+\end{document}

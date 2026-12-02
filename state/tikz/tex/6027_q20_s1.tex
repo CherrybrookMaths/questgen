@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (S) at (170,155); \coordinate (B) at (383,265); \coordinate (M) at (68,440);
+\draw (S) -- (B) -- (M) -- cycle;
+\draw[->] (170,200) -- (170,38); \node at (170,24) {N};
+\draw[->] (B) -- (383,140); \node at (383,126) {N};
+\draw[->] (M) -- (68,370); \node at (68,356) {N};
+\draw[->] ($(S)+(0,-82)$) arc[start angle=-90,end angle=27.3,radius=82];
+\draw[->] ($(B)+(0,-72)$) arc[start angle=-90,end angle=150.9,radius=72];
+\node at (207,133) {$120^\circ$};
+\node at (416,290) {$230^\circ$};
+\node at (152,165) {$S$}; \node at (343,264) {$B$}; \node at (65,462) {$M$};
+\node at (296,186) {3 km}; \node at (85,252) {4 km};
+% solution angles
+\draw ($(B)+(207.3:38)$) arc[start angle=207.3,end angle=270,radius=38];
+\node at ($(B)+(240:64)$) {$60^\circ$};
+\draw ($(B)+(150.9:92)$) arc[start angle=150.9,end angle=207.3,radius=92];
+\node at ($(B)+(179:122)$) {$70^\circ$};
+\draw ($(M)+(-70.3:75)$) arc[start angle=-70.3,end angle=-29.1,radius=75];
+\node at ($(M)+(-50:50)$) {$\theta$};
+\node[align=center] at (590,170) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

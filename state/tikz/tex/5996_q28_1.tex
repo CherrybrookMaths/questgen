@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (E) at (388,42); \coordinate (A) at (212,148); \coordinate (O) at (107,253);
+\coordinate (B) at (317,218); \coordinate (F) at (423,183); \coordinate (I) at (538,192);
+\coordinate (G) at (493,289); \coordinate (C) at (247,324); \coordinate (H) at (440,394);
+\coordinate (J) at (670,324); \coordinate (D) at (213,464);
+\draw (O)--(A)--(E) (E)--(B) (E)--(F) (E)--(I)--(J) (O)--(B)--(F)--(I) (F)--(G)--(I) (G)--(J)
+      (O)--(C)--(B) (C)--(H)--(G) (H)--(J) (O)--(D)--(C) (D)--(H);
+\draw (D) .. controls (240,565) and (530,505) .. (J);
+\foreach \p in {E,A,O,B,F,I,G,C,H,J,D} \fill (\p) circle (4.5);
+\node at (388,17) {$E$};
+\node at (195,135) {$A$};
+\node[anchor=east] at (90,250) {Office};
+\node at (304,202) {$B$};
+\node at (414,207) {$F$};
+\node at (557,178) {$I$};
+\node at (502,310) {$G$};
+\node at (231,338) {$C$};
+\node at (452,413) {$H$};
+\node at (681,302) {$J$};
+\node[anchor=west] at (682,327) {Exit};
+\node at (199,488) {$D$};
+\end{tikzpicture}
+\end{document}

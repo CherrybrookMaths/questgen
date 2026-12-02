@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{Not Green}\treewidth{2}{Not Green}%
+\begin{tikzpicture}
+\treecolumns{2}
+\treeroot{r}{0cm}
+\treenode{g}{1}{1.8cm}{Green}
+\treenode{n}{1}{-1.8cm}{Not Green}
+\treenode{gg}{2}{2.7cm}{Green}
+\treenode{gn}{2}{0.9cm}{Not Green}
+\treenode{ng}{2}{-0.9cm}{Green}
+\treenode{nn}{2}{-2.7cm}{Not Green}
+\treebranch{r}{g}{$\dfrac{7}{20}$}
+\treebranch{r}{n}{$\dfrac{13}{20}$}
+\treebranch{g}{gg}{$\dfrac{7}{20}$}
+\treebranch{g}{gn}{$\dfrac{13}{20}$}
+\treebranch{n}{ng}{$\dfrac{7}{20}$}
+\treebranch{n}{nn}{$\dfrac{13}{20}$}
+\treehead{1}{4.1cm}{1st lights}
+\treehead{2}{4.1cm}{2nd lights}
+\treeresult{2.7cm}{\makebox[1.6cm][l]{$GG$}$\dfrac{49}{400}$}
+\treeresult{0.9cm}{\makebox[1.6cm][l]{$G\,NG$}$\dfrac{91}{400}$}
+\treeresult{-0.9cm}{\makebox[1.6cm][l]{$NG\,G$}$\dfrac{91}{400}$}
+\treeresult{-2.7cm}{\makebox[1.6cm][l]{$NG\,NG$}$\dfrac{169}{400}$}
+\end{tikzpicture}
+\end{document}

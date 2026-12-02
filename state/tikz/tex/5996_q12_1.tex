@@ -4,14 +4,12 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
   \draw[->] (67,291) -- (617,291);
   \draw[->] (67,291) -- (67,20);
-  \pgfmathsetmacro\e{exp(-2)}
-  \draw[line width=0.9pt] plot[smooth,domain=-1:1,samples=90] ({215+110*\x},{291-125*(exp(-2*\x*\x)-\e)/(1-\e)});
-  \draw[line width=0.9pt] plot[smooth,domain=-1:1,samples=90] ({435+83*\x},{291-215*(exp(-2*\x*\x)-\e)/(1-\e)});
-  \begin{scope}[font=\Large]
+  \pgfmathsetmacro\e{exp(-1/0.98)}
+  \draw[line width=0.9pt] plot[smooth,domain=-1:1,samples=90] ({215+110*\x},{291-125*(exp(-\x*\x/0.98)-\e)/(1-\e)});
+  \draw[line width=0.9pt] plot[smooth,domain=-1:1,samples=90] ({435+83*\x},{291-215*(exp(-\x*\x/0.98)-\e)/(1-\e)});
   \node at (230,118) {Class A};
-  \node at (505,70) {Class B};
+  \node at (508,68) {Class B};
   \node[rotate=90] at (28,155) {Frequency};
   \node at (310,330) {Score};
-  \end{scope}
 \end{tikzpicture}
 \end{document}

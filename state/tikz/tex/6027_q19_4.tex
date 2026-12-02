@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\node[circle,draw,minimum size=38*0.0127cm,inner sep=0pt] (s) at (50,130) {$s$};
+\node[circle,draw,minimum size=38*0.0127cm,inner sep=0pt] (B) at (365,130) {$B$};
+\node[circle,draw,minimum size=38*0.0127cm,inner sep=0pt] (t) at (690,130) {$t$};
+\draw[->] (s.north east) -- (140,50) -- (245,50) -- (B.north west);
+\draw[->] (s.south east) -- (140,210) -- (245,210) -- (B.south west);
+\draw[->] (B.north east) -- (460,50) -- (565,50) -- (t.north west);
+\draw[->] (B.east) -- (t.west);
+\draw[->] (B.south east) -- (460,210) -- (565,210) -- (t.south west);
+\node at (192,28) {5}; \node at (192,234) {1};
+\node at (512,28) {6}; \node at (512,110) {$X$}; \node at (512,234) {2};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0762cm,y=0.0014923cm]
+\draw[black!15,line width=0.4pt] (0,0) grid[xstep=5,ystep=200] (150,5600);
+\draw[black!45,line width=0.5pt] (0,0) grid[xstep=20,ystep=1000] (150,5600);
+\draw[->] (0,0) -- (160,0) node[right] {$n$};
+\draw[->] (0,0) -- (0,5900);
+\foreach \x in {5,10,...,150} \draw (\x,55) -- (\x,-55);
+\foreach \y in {200,400,...,5600} \draw (1.1,\y) -- (-1.1,\y);
+\foreach \x in {20,40,...,140} \node[font=\small] at (\x,-330) {\x};
+\foreach \y in {1000,2000,...,5000} \node[font=\small,anchor=east] at (-3,\y) {\y};
+\node[font=\small] at (79,-720) {Discs};
+\node[font=\small,rotate=90] at (-20.5,2350) {Dollars (\$)};
+\draw[line width=0.9pt,->] (0,0) -- (130,5460);
+\draw[line width=0.9pt,->] (0,3000) -- (155,4860);
+\node[anchor=west] at (131.5,5560) {$I=42n$};
+\node[anchor=west] at (156.5,4960) {$C=3000+12n$};
+\fill (100,4200) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

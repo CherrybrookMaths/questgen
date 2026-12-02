@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (148,148); \coordinate (R) at (505,148);
+\draw (O) circle (120); \draw (O) circle (95);
+\draw (148,28) -- (505,28); \draw (148,268) -- (505,268);
+\draw (505,28) arc[start angle=-90,end angle=90,radius=120];
+\draw[aux] (505,28) arc[start angle=-90,end angle=-270,radius=120];
+\draw[aux] (R) circle (95);
+\fill (O) circle (4);
+\draw[->] (O) -- ($(O)+(8:95)$);
+\draw[->] (O) -- ($(O)+(52:120)$);
+\node at (196,133) {1.2 m};
+\node at (130,198) {1.5 m};
+\draw[<-] (150,298) -- (290,298); \node at (330,298) {4 m}; \draw[->] (370,298) -- (512,298);
+\node[align=center] at (790,160) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

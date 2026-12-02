@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large,
+  v/.style={circle,draw,minimum size=66*0.0127cm,inner sep=0pt}]
+\node[v] (W) at (345,112) {$W$}; \node[v] (M) at (790,80) {$M$}; \node[v] (E) at (295,265) {$E$};
+\node[v] (L) at (738,277) {$L$}; \node[v] (C) at (162,383) {$C$}; \node[v] (P) at (345,372) {$P$};
+\node[v] (G) at (1088,352) {$G$}; \node[v] (Z) at (192,545) {$Z$};
+% shortest path M-W-E-C-Z: solid, 0.9pt
+\draw[line width=0.9pt] (W) .. controls (500,125) and (650,118) .. (M);
+\draw[line width=0.9pt] (W) to[bend right=8] (E);
+\draw[line width=0.9pt] (E) -- (C);
+\draw[line width=0.9pt] (C) to[bend right=6] (Z);
+% other edges
+\draw[aux] (E) -- (P);
+\draw[aux] (P) -- (Z);
+\draw[aux] (P) .. controls (480,382) and (620,350) .. (L);
+\draw[aux] (L) -- (M);
+\draw[aux] (L) .. controls (880,285) and (1010,280) .. (G);
+\draw[aux] (L) .. controls (680,400) and (600,500) .. (480,530) .. controls (380,555) and (300,553) .. (Z);
+% weights
+\node at (232,100) {Way in};
+\node at (550,82) {240}; \node at (334,198) {50}; \node at (196,298) {40}; \node at (348,315) {20};
+\node at (538,338) {200}; \node at (826,170) {120}; \node at (852,312) {150}; \node at (146,470) {30};
+\node at (302,465) {60}; \node at (602,528) {450};
+% shortest distances from M (solution)
+\begin{scope}[font=\itshape]
+\node at (420,62) {240}; \node at (385,213) {290}; \node at (118,345) {330};
+\node at (415,440) {310}; \node at (790,236) {120}; \node at (145,605) {360};
+\end{scope}
+\end{tikzpicture}
+\end{document}
