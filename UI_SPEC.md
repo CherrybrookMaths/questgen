@@ -1813,6 +1813,11 @@ what the page does with the middle one ('check').
   and the exam picker (DUPQ.hold in xaHomes / exFiltered). The Bank still lists it, with "may be the same as <paper> Q.." under it.
 - **Across courses** nothing is hidden or queued: a question in a Standard and an Advanced paper is in both banks ("Questions can go
   across courses.").
+- **An approval carries across courses** (owner 2 Dec, on Standard papers reopened by the copies above: "carry it over, come on."). A
+  question with the same key in the other course (`q.xc` = [twin id, twin's paper key], build_bank.py) counts as approved, its own
+  diagrams included, once the twin is approved: the shared k_ doc says approved, or the twin's paper was approved in one click. Not while
+  the shared doc is flagged or asks for a diagram change. Only the page's view changes (`RKEY.index`); `write` and Undo store the real doc
+  (`_real`), never the carried one. 67 copies in each course on 2 Dec.
 - Code: `DUPQ` in `07_bank.js` (call, pending, hold, pairs, side, render, decide, nav; the view's click and key handlers); the Inbox card
   in `renderInbox` and the walk in `workOf` / `renderSteps` (`08_review.js`); the view `copies` in `09_router.js`, `#copiesView` in page.html,
   live redraw in `14_start.js`; `xaHomes` (23_exam_auto.js) and `exFiltered` (24_exams.js); `.rv-copies`, `.rv-cp-*` in
