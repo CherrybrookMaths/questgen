@@ -3,9 +3,9 @@
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \def\m{338}\def\s{81}\def\H{95}\def\B{130}
-% tails
-\fill[shade hatch reverse] ({\m-3.3*\s},\B) -- plot[smooth,domain=-3.3:-2,samples=30] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m-2*\s},\B) -- cycle;
-\fill[shade hatch reverse] ({\m+2*\s},\B) -- plot[smooth,domain=2:3.3,samples=30] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m+3.3*\s},\B) -- cycle;
+% tails: left grey, right dots (centre hatched) so the three regions differ
+\fill[shade] ({\m-3.3*\s},\B) -- plot[smooth,domain=-3.3:-2,samples=30] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m-2*\s},\B) -- cycle;
+\fill[shade dense dots] ({\m+2*\s},\B) -- plot[smooth,domain=2:3.3,samples=30] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m+3.3*\s},\B) -- cycle;
 % centre
 \fill[shade hatch] ({\m-2*\s},\B) -- plot[smooth,domain=-2:2,samples=90] ({\m+\x*\s},{\B-\H*exp(-\x*\x/2)}) -- ({\m+2*\s},\B) -- cycle;
 \draw (50,\B) -- (626,\B);
