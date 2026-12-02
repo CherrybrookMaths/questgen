@@ -1991,6 +1991,9 @@ details.rv-bgclr .rv-bgdone .rv-bgh{padding-left:30px}
 .rv-cp-side{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--panel);min-width:0}
 .rv-cp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px;font-size:16px;font-weight:400}
 .rv-cp-h .muted{font-size:13px}
+/* owner 2 Dec: each copy says whether it is approved (Possible copies) */
+.rv-cp-st{font-weight:600}.rv-cp-st.ok{color:var(--ok,#2f7d4f)}.rv-cp-st.warn{color:var(--warn,#b7791f)}
+.rv-cp-ask{align-self:center;font-weight:600;margin-right:6px}
 .rv-cp-act{position:sticky;bottom:0;padding:12px 0;background:var(--bg);justify-content:center;gap:10px}
 @media (max-width:900px){.rv-cp-pair{grid-template-columns:minmax(0,1fr)}}
 /* Processes › Papers (owner 14 Nov, mockup A: "I like A's design much more"): top line, summary, course lanes, queue; all under .procs, pr- prefix */
@@ -2478,7 +2481,7 @@ const typeset=el=>{const M=window.MathJax;const ready=Promise.all([M?.startup?.p
 // longest word (measured in the cell's own font), so headers like "Amplitude" stay whole.
 const _mctx=document.createElement('canvas').getContext('2d');
 function cellMinW(td){
-  if(td.classList.contains('dg')){const wOf=sel=>{let w=0;td.querySelectorAll(sel+' mjx-container').forEach(m=>w=Math.max(w,QG.rect(m).width));return w};const a=wOf('.dgtr'),c=wOf('.dgbl');return a+c+16}   // flag check 24 Nov 3:30 pm, measured: sized for one label the column left v334's pinned labels 0.4-6 px from the slanted line (2026 HSC Std Q27's crossed it by 3.3 px); both labels side by side plus a gap keep each in its own triangle (checker 3:16 pm: "keep it clear of the diagonal and the cell borders")   // split corner cell: labels sit diagonally, so the cell only needs the wider label plus part of the other (owner 12 Nov: "period / rate box is still too big")
+  if(td.classList.contains('dg')){const wOf=sel=>{let w=0;td.querySelectorAll(sel+' mjx-container').forEach(m=>w=Math.max(w,QG.rect(m).width));return w};const a=wOf('.dgtr'),c=wOf('.dgbl');return 1.4*Math.max(a,c)+8}   // owner 2 Dec (checker on 2026 HSC Q27: "period rate column very wide"): "fix the page code.": 1.4x the wider label; fitDiag makes the cell tall enough for the 24 Nov rule (each label clear of the slanted line)   // flag check 24 Nov 3:30 pm, measured: sized for one label the column left v334's pinned labels 0.4-6 px from the slanted line (2026 HSC Std Q27's crossed it by 3.3 px); both labels side by side plus a gap keep each in its own triangle (checker 3:16 pm: "keep it clear of the diagonal and the cell borders")   // split corner cell: labels sit diagonally, so the cell only needs the wider label plus part of the other (owner 12 Nov: "period / rate box is still too big")
   let w=0; td.querySelectorAll('mjx-container').forEach(m=>{w=Math.max(w,QG.rect(m).width)});
   const tw=document.createTreeWalker(td,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('mjx-container')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   for(let n=tw.nextNode();n;n=tw.nextNode()){const cs=getComputedStyle(n.parentElement);_mctx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -2496,7 +2499,18 @@ function fitOptTables(root){(root||document).querySelectorAll('table.ot').forEac
 // table is fitted again to its real column once the sheets are laid out (shrink: only ever smaller, so no page grows), see xPreview
 function scaleTables(root,shrink){(root||document).querySelectorAll('.dtwrap>table.dt:not(.ot)').forEach(t=>{const cur=shrink?(parseFloat(t.style.fontSize)||1):1;if(!shrink)t.style.fontSize='';
   const avail=t.parentElement.clientWidth, w=t.offsetWidth; if(avail>0&&w>avail+(shrink?0.5:1)) t.style.fontSize=Math.max(shrink?0.5:0.62,cur*(avail-2)/w).toFixed(3)+'em'})}
-function fitTables(root){fitTables0(root);scaleTables(root)}
+function fitTables(root){fitTables0(root);fitDiag(root);scaleTables(root)}
+// owner 2 Dec ("fix the page code."; checker: "period rate column very wide"), keeping the 24 Nov rule (checker: "keep it clear of the diagonal
+// and the cell borders"): with the narrower corner column, grow the cell's height until each pinned label sits at least 5 px clear of the
+// line from the top-left to the bottom-right corner. Top label (pinned top-right): its bottom-left corner (x1, y1) must lie above the line,
+// H >= (y1 + m) W / x1. Bottom label (pinned bottom-left, d = its height from the bottom): its top-right corner x2 must lie below it,
+// H >= (d + m) / (1 - x2 / W).
+function fitDiag(root){(root||document).querySelectorAll('table.dt th.dg').forEach(th=>{const w=th.querySelector('.dgw'),a=th.querySelector('.dgtr'),c=th.querySelector('.dgbl');if(!w||!a||!c)return;
+  for(let k=0;k<3;k++){const R=th.getBoundingClientRect(),A=a.getBoundingClientRect(),C=c.getBoundingClientRect(),W=R.width,H=R.height,m=5;
+    if(!W||!H)return;const x1=A.left-R.left,y1=A.bottom-R.top,x2=C.right-R.left,d=R.bottom-C.top;
+    if(x1<=m||x2>=W-m)return;   // a label wider than its half of the cell: leave the height alone (cellMinW sizes the column for this)
+    const need=Math.max((y1+m)*W/x1,(d+m)/(1-x2/W));if(need<=H+0.5)return;
+    w.style.minHeight=(w.getBoundingClientRect().height+need-H+1).toFixed(1)+'px'}})}
 function fitTables0(root){(root||document).querySelectorAll('table.dt:not(.ot)').forEach(t=>{   // MCQ answer tables size themselves (optTableHTML)
   const cols=[...t.querySelectorAll('colgroup col')]; if(!cols.length) return;
   const fs=parseFloat(getComputedStyle(t).fontSize)||16, lc=t.querySelector('th.rl,th.lab')?1:0;
@@ -2586,7 +2600,9 @@ function dtHTML(id,opts={}){
   const hdr=rows[Math.max(0,hr-1)]||[], uniform=(!hr||hdr.slice(lc).every(c=>lineLen(c)<=8))&&rows.every(r=>r.slice(lc).every(c=>lineLen(c)<=14));
   // owner 24 Nov (2024 HSC Std Q20, "is this table approved? Why is it like that"): a split corner cell is two labels side by side plus the
   //   gap between them (03_question.css .dgw), so its column is sized for both; it was sized as one short word and "Rate" spilled into 1%
-  const cellLen=c=>{const dg=diagSplit(c);return dg?2*Math.max(lineLen(dg[0]),lineLen(dg[1]))+3:lineLen(c)};
+  // owner 2 Dec (2026 HSC Q27, checker: "period rate column very wide"): "fix the page code.": 1.4x the wider label, not both side by side;
+  //   the cell is made tall enough to keep both labels clear of the slanted line instead (01_core.js fitDiag)
+  const cellLen=c=>{const dg=diagSplit(c);return dg?1.4*Math.max(lineLen(dg[0]),lineLen(dg[1]))+2:lineLen(c)};
   const colLen=j=>Math.max(...rows.map((r,i)=>covered.has(i+','+j)||(span[i+','+j]>1)?0:cellLen(r[j])));
   const lw=lc?Math.min(Math.max(colLen(0),4),24)*0.62+1.4:0;
   const vw=Math.min(Math.max(...rows.flatMap(r=>r.slice(lc).map(c=>lineLen(c))),3),14)*0.62+1.8;
@@ -3046,28 +3062,43 @@ let _dupm=null;const dupsOf=id=>{if(!_dupm){_dupm=new Map();B.questions.forEach(
 //   at a time, the two questions side by side; they never count in a paper's track. One object, so no new page-wide names (CODE_HEALTH 1).
 const DUPQ={i:0,sig:'',
   call(q,o){return (reviews['q'+q.id]?.dupd||{})[o.key||'q'+o.id]?.v||null},
+  // owner 2 Dec: "after hitting s, let me hit either 1 or 2 to choose which one to keep and which one to hide": a 'same' call stores
+  //   keep = the kept copy's key (1 = left/older, 2 = right/newer); tools/build_bank.py hides the other one. Kept newer: free for exams now
+  keepOf(q,o){return (reviews['q'+q.id]?.dupd||{})[o.key||'q'+o.id]?.keep||null},
+  picking:false,
   pending(q){return (q.dq||[]).map(([id,s])=>[QG.byId.get(id),s]).filter(([o])=>o&&!o.dup_of&&!DUPQ.call(q,o))},
-  hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);return !!o&&DUPQ.call(q,o)!=='different'})},
+  hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);if(!o)return false;const v=DUPQ.call(q,o);return v!=='different'&&!(v==='same'&&DUPQ.keepOf(q,o)===(q.key||'q'+q.id))})},
   // every pair waiting, in bank order (a paper's pairs together): q the newer copy (held), o the older one, s the wording score
   pairs(){return B.questions.filter(q=>q.dq&&!q.dup_of).flatMap(q=>DUPQ.pending(q).map(([o,s])=>({q,o,s})))},
-  side(x,tag){return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag}</span></h3>${qBody(x,'bank')}</section>`},
+  // owner 2 Dec ("What if we choose the question which is newer but it hasn't been approved yet?" -> "yes I want that"): each side says
+  //   whether that copy is approved; keeping a copy that is not approved hides the approved one, so the question leaves the Bank and
+  //   exams until it is approved, and the keep button says so
+  ok(x){return qState(x)==='approved'},
+  side(x,tag){const a=DUPQ.ok(x);return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag} · <span class="rv-cp-st ${a?'ok':'warn'}">${a?'approved':'not approved yet'}</span></span></h3>${qBody(x,'bank')}</section>`},
+  keepBtn(n,x,other){const warn=!DUPQ.ok(x)&&DUPQ.ok(other);return `<button class="act ${warn?'warn':'ok'}" type="button" data-cpkeep="${n}"${warn?' title="This copy is not approved yet: the approved one is hidden, so the question leaves the Bank and exams until this copy is approved"':''}><kbd>${n}</kbd> Keep ${n===1?'left':'right'}${warn?' (not approved yet: out of the Bank until approved)':''}</button>`},
   render(){const box=$('#copiesBox');if(!box||!B)return;const P=DUPQ.pairs(),N=P.length;DUPQ.i=Math.min(Math.max(0,DUPQ.i),Math.max(0,N-1));const x=P[DUPQ.i];
     const sig=N+'|'+(x?x.q.id+'~'+x.o.id:'');if(sig===DUPQ.sig&&box.firstElementChild)return;DUPQ.sig=sig;   // a live snapshot with nothing new redraws nothing
     if(!x){box.innerHTML='<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div>';return}
     box.innerHTML=`<div class="rv-cp-top"><h2>Possible copies</h2><span class="rv-cp-n">Pair ${DUPQ.i+1} of ${N} · ${Math.round(x.s*100)}% the same wording</span>
       <span class="rv-cp-nav"><button class="act ghost" type="button" data-cpnav="-1"${DUPQ.i?'':' disabled'} title="Previous pair (J or ←)">←</button><button class="act ghost" type="button" data-cpnav="1"${DUPQ.i<N-1?'':' disabled'} title="Next pair (K or →)">→</button></span></div>
       <div class="rv-cp-pair">${DUPQ.side(x.o,'older')}${DUPQ.side(x.q,'newer · out of exams until you decide')}</div>
-      <div class="row rv-cp-act"><button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button></div>`;
+      <div class="row rv-cp-act">${DUPQ.picking?`<span class="rv-cp-ask">Same question. Keep which one?</span>${DUPQ.keepBtn(1,x.o,x.q)}${DUPQ.keepBtn(2,x.q,x.o)}<button class="act ghost" type="button" data-cpkeep="0"><kbd>Esc</kbd> Back</button>`
+        :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}</div>`;
     $$('#copiesBox [data-cpq]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.cpq),'bank'));typeset(box);
     const nx=P[DUPQ.i+1];if(nx)QG.need([nx.q,nx.o])},   // the next pair's text loads while this one is read
-  decide(v){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
-    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:{v,by:me||null,at:new Date().toISOString()}}});   // as decide(): don't wait for the save; the next pair slides into the same place
+  pick(on){DUPQ.picking=on;DUPQ.sig='';DUPQ.render()},
+  decide(v,keep){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
+    if(v==='same'&&!keep){DUPQ.pick(true);return}   // S asks which copy to keep (1 / 2) before anything is stored
+    DUPQ.picking=false;const call={v,by:me||null,at:new Date().toISOString()};if(v==='same')call.keep=keep===2?(q.key||'q'+q.id):(o.key||'q'+o.id);
+    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:call}});   // as decide(): don't wait for the save; the next pair slides into the same place
     _xah=null;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})},   // _xah: the exam pool (23_exam_auto.js) changes
-  nav(n){DUPQ.i+=n;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
+  nav(n){DUPQ.i+=n;DUPQ.picking=false;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
 document.addEventListener('click',e=>{if(view!=='copies')return;const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
+  const kp=e.target.closest('[data-cpkeep]');if(kp){const n=+kp.dataset.cpkeep;if(n)DUPQ.decide('same',n);else DUPQ.pick(false);return}
   const n=e.target.closest('[data-cpnav]');if(n&&!n.disabled)DUPQ.nav(+n.dataset.cpnav)});
 // keys as in Review and Difficulty: S same, D different, K or → next, J or ← previous
 document.addEventListener('keydown',e=>{if(view!=='copies'||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(DUPQ.picking){if(k==='1'||k==='2'){e.preventDefault();DUPQ.decide('same',+k)}else if(e.key==='Escape'){e.preventDefault();DUPQ.pick(false)}return}
   if(k==='s'||k==='d'){e.preventDefault();DUPQ.decide(k==='s'?'same':'different')}else if(k==='k'||e.key==='ArrowRight')DUPQ.nav(1);else if(k==='j'||e.key==='ArrowLeft')DUPQ.nav(-1)});
 function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>[QG.byId.get(x.q),x.rel]).filter(x=>x[0]);
   const same=o=>docLabel(B.docs[o.doc])===docLabel(B.docs[q.doc])&&String(o.number)===String(q.number);   // owner 12 Nov: "the also prose is redundant ... they're literally the same exam twice": a copy of the same paper filed twice says nothing
@@ -7358,7 +7389,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'024c8bf66d4868c2',stale:false,t:null,at:0,
+const FRESH={build:'c933ab65d71a74b5',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
