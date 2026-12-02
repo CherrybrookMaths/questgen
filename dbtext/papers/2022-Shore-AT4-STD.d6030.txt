@@ -2757,17 +2757,17 @@ document
       wm_ai: UF
       source: model
 
-## Q28(a)  key 2022-Shore-AT4-STD-Q28a  id 9943
+## Q28  key 2022-Shore-AT4-STD-Q28a  id 9943
   section: II
   question_type: short
-  marks_total: 1
+  marks_total: 3
   page_start: 28
   page_end: 28
   needs_review: 0
   review_status: unreviewed
   home_topic: sub:11|Formulas and equations|Speed distance time
   home_source: computed
-  part -  id 15742
+  part a  id 15742
     ordinal: 1
     latex: |
       If Hugo walks at an average speed of 6 km/h, how long will it take him to walk 10 km?
@@ -2833,6 +2833,23 @@ document
       band_ai: 2
       wm_ai: UF
       source: model
+  part b  id 50000000
+    ordinal: 2
+    latex: Hugo cycled the same distance ($10$ km) the next day in 38 minutes. What was his average speed, in km/h, to one decimal place?
+    marks: 2
+    needs_review: 0
+    src_label: b
+    solution 50000000
+      source: generated
+      latex: |
+        Convert the time to hours: $38$ minutes $=\dfrac{38}{60}$ hours.
+        $$\begin{aligned} \text{speed} &= \dfrac{\text{distance}}{\text{time}} \\ &= \dfrac{10}{\frac{38}{60}} \\ &= 15.789\ldots \\ &\approx 15.8 \text{ km/h} \end{aligned}$$
+        $$\therefore\ \text{Hugo's average speed is about } 15.8 \text{ km/h}$$
+      source_document_id: 6030
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Converts $38$ minutes to hours or uses speed $=\\dfrac{\\text{distance}}{\\text{time}}$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "fixed_after_verify": "Verifier 30 Nov: the split part had lost the 10 km from (a), so the generated solution had no answer; rewritten.", "generated_note": null, "self_check": "10 / (38/60) = 15.789..."}
 
 ## Q28(b)  key 2022-Shore-AT4-STD-Q28b  id 9999
   section: II
