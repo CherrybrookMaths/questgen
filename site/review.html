@@ -5657,7 +5657,10 @@ document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closes
 document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('#xPv [data-edit]');if(!el)return;const f=el.dataset.edit,v=el.textContent.replace(/\s+/g,' ').trim();
   if(f.startsWith('instr:')){const i=+f.slice(6),arr=(EX.instr||EX_INSTR).slice(),old=arr[i];if(v)arr[i]=v;else arr.splice(i,1);if(v===old)return;EX.instr=arr}
   else if(f==='cert'){const nv=v===exCertAuto()?'':v;if(nv===(EX.cert||''))return;EX.cert=nv}
-  else{const old=EX[f]||'';if(v===old)return;EX[f]=v}
+  else{const old=EX[f]||'';if(v===old)return;EX[f]=v;
+    // owner 3 Dec: "I can't actually change the 50, when I do and hit enter, it auto reverts back to 50": a working time typed on
+    // the cover stops the marks × minutes-per-mark sum (as the settings box does, 20_exam.js); clearing it goes back to the sum
+    if(f==='time')EX.timeAuto=!v}
   xsave();toast('Paper updated');exRelayout()});
 // drag the corner handle to resize a diagram (owner 14 Nov: "it should just be drag the corner in and out diagonally").
 // Pointer events, so mouse, pen and touch all work. The diagram is centred, so its bottom-right corner moves half as far
@@ -7389,7 +7392,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'87a196aaea1b99f2',stale:false,t:null,at:0,
+const FRESH={build:'7bdada3ac6184275',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
