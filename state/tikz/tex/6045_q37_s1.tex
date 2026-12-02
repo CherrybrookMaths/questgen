@@ -3,11 +3,11 @@
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
   \def\X#1{{253+((#1)-11)*275.3}}
-  \foreach \i in {2,...,9,11,...,19,21,...,29,31,...,39,41,...,44}{
-    \draw[black!12, line width=0.4pt] (\X{10+\i/10},12) -- (\X{10+\i/10},439);
-    \draw[line width=0.4pt] (\X{10+\i/10},435) -- (\X{10+\i/10},443);}
+  \foreach \i in {2,3,...,44}{\pgfmathtruncatemacro\r{mod(\i,10)}\ifnum\r>0
+    \draw[black!15, line width=0.4pt] (\X{10+\i/10},12) -- (\X{10+\i/10},439);
+    \draw[line width=0.4pt] (\X{10+\i/10},435) -- (\X{10+\i/10},443);\fi}
   \foreach \v in {11,12,13,14}{
-    \draw[black!25, line width=0.4pt] (\X{\v},12) -- (\X{\v},439);
+    \draw[black!35, line width=0.4pt] (\X{\v},12) -- (\X{\v},439);
     \draw[line width=0.4pt] (\X{\v},435) -- (\X{\v},443);
     \node at (\X{\v},470) {$\v$};}
   \draw[->] (5,439) -- (1218,439);

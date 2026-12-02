@@ -23,13 +23,17 @@
   \node[capl] at (592,105) {1600};
   \node[capl] at (280,160) {600};
   \node[capl] at (418,82) {400};
-  \node[capl] at (492,228) {100};
+  \node[capl] at (485,216) {100};   % checker 2 Dec: "The value of \"100\" should be closer to the line"
   \node[capl] at (215,318) {800};
-  \node[capl] at (522,302) {600};
+  \node[capl] at (486,305) {600};   % checker 2 Dec: "same with the value \"600\""
   \node[font=\tiny\bfseries, align=center, anchor=east] at (88,228) {River\\SOURCE};
   \node[font=\tiny\bfseries, align=center, anchor=west] at (615,215) {Main City\\SINK};
   % minimum cut
   \draw[dash pattern=on 5pt off 3pt] (138,110) -- (428,110) to[out=0,in=90] (458,140) -- (458,385);
   \node[font=\small] at (458,402) {2100};
+  % checker 2 Dec: "you are missing the second cut line which passes through DF, CF and EF" (1600 + 100 + 600 = 2300)
+  % checker 2 Dec: "Good, now make the dotted line on the right curved like in the original diagram."
+  \draw[dash pattern=on 5pt off 3pt] plot[smooth, tension=0.7] coordinates {(600,122) (562,164) (535,206) (524,250) (521,296)};
+  \node[font=\small] at (553,314) {2300};
 \end{tikzpicture}
 \end{document}

@@ -18,10 +18,11 @@
 \foreach \p in {0,10,...,100}{\node[anchor=west] at (\XR+4,{\YB-\p*7.7}) {\p\%};}
 \draw[line width=0.9pt] (232,519) -- (401,299.7) -- (571,150.1) -- (741,103.8) -- (911,66.7) -- (1081,42);
 \foreach \x/\y in {232/519,401/299.7,571/150.1,741/103.8,911/66.7,1081/42}{\node[pt] at (\x,\y) {};}
-\draw[aux,->] (741,103.8) -- (\XR,103.8);
-\draw[aux,->] (571,150.1) -- (\XR,150.1);
-\node[anchor=west] at (1225,80) {92\%};
-\node[anchor=west] at (1225,157) {86\%};
+% checker 2 Dec: "Make the dotted line continue to the right until it reaches 92% and 86%"
+\draw[aux,->] (741,103.8) -- (1296,103.8);
+\draw[aux,->] (571,150.1) -- (1296,150.1);
+\node[anchor=west] at (1300,103.8) {92\%};
+\node[anchor=west] at (1300,150.1) {86\%};
 \foreach \x/\t in {232/Noisy,401/{Dirty\\Rooms},571/{Room\\temperature},741/{Small\\beds},911/{No free\\Wifi},1081/{Rude\\staff}}{
   \node[anchor=north,align=center] at (\x,826) {\t};}
 \node[rotate=90] at (28,390) {Frequency};

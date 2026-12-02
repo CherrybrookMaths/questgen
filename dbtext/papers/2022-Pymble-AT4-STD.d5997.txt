@@ -3587,7 +3587,7 @@ document
     redraw_notes: Activity network measured from the crop: 9 nodes (finish node larger), 12 activities with filled Latex heads at the end (rule 4), activity labels A(5) to L(4) in upright Times as printed, Start/Finish labels, and empty two-cell EST/LST boxes at every node. 0.6pt lines. Label check passes.
   part a  id 15691
     ordinal: 1
-    latex: Which two activities immediately precede activity G?
+    latex: Which activity immediately precedes activity G?
     marks: 1
     needs_review: 1
     tag 2024 S2-12-099
@@ -3608,11 +3608,13 @@ document
       prompt_version: tag-v2.2
     solution 15170
       source: extracted
-      latex: Question removed (part (a) is struck through in the marking guidelines).
+      latex: |
+        Activity G starts at the node reached only by activity C, so C is the one activity immediately before G.
+        $$\therefore\ \text{Activity } C$$
       source_document_id: 5997
       prompt_version: parse-v1
       criteria_json: []
-      meta_json: {}
+      meta_json: {"edited_from_original": "Part (a) asked for 'two activities' immediately preceding G, but on the network only C ends at G's start node (the school's marking guidelines strike the part out). Reworded to 'Which activity' and answered C. Checker 2 Dec: \"There is no answer for part a)\""}
     difficulty
       band: 2
       wm: UF
