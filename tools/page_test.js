@@ -882,6 +882,20 @@ async function flows(browser, base, seed, seedR) {
     assert(r.ol > 0 && r.across === 0, `${r.across} of ${r.ol} option lists still have options side by side`);
     return `${r.ol} option lists, every option on its own line; ${r.mc} questions, none split`;
   });
+  // 11. owner 3 Dec: "I can't actually change the 50, when I do and hit enter, it auto reverts back to 50": a working time typed on the
+  // cover stays (and the section's "Allow about" follows it); clearing it goes back to marks × minutes per mark
+  await check('exams: working time typed on the cover stays', page, async () => {
+    const t0 = await page.evaluate(() => { EX.timeAuto = true; xsave(); exRelayout(); return EX.time }); await waitPv();
+    const ed = page.locator('#xPages [data-edit="time"]').first();
+    await ed.click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('1 hour 30 minutes'); await page.keyboard.press('Enter');
+    await waitPv(); await page.evaluate(() => xsave()); await waitPv();
+    const r = await page.evaluate(() => ({time: EX.time, auto: EX.timeAuto, shown: document.querySelector('#xPages [data-edit="time"]')?.textContent.trim()}));
+    await ed.click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.press('Backspace'); await page.keyboard.press('Enter'); await waitPv();
+    const back = await page.evaluate(() => ({time: EX.time, auto: EX.timeAuto}));
+    errs(); assert(r.time === '1 hour 30 minutes' && r.auto === false && r.shown === '1 hour 30 minutes', `typed time did not stay: ${JSON.stringify(r)}`);
+    assert(back.auto === true && back.time === t0, `clearing it did not go back to the marks (${t0}): ${JSON.stringify(back)}`);
+    return `typed "1 hour 30 minutes" kept after a save; cleared, back to ${t0}`;
+  });
 
   /* ---- Save, My exams, rename, delete ---- */
   let saved = null;

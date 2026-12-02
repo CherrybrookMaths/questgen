@@ -731,7 +731,10 @@ document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closes
 document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('#xPv [data-edit]');if(!el)return;const f=el.dataset.edit,v=el.textContent.replace(/\s+/g,' ').trim();
   if(f.startsWith('instr:')){const i=+f.slice(6),arr=(EX.instr||EX_INSTR).slice(),old=arr[i];if(v)arr[i]=v;else arr.splice(i,1);if(v===old)return;EX.instr=arr}
   else if(f==='cert'){const nv=v===exCertAuto()?'':v;if(nv===(EX.cert||''))return;EX.cert=nv}
-  else{const old=EX[f]||'';if(v===old)return;EX[f]=v}
+  else{const old=EX[f]||'';if(v===old)return;EX[f]=v;
+    // owner 3 Dec: "I can't actually change the 50, when I do and hit enter, it auto reverts back to 50": a working time typed on
+    // the cover stops the marks × minutes-per-mark sum (as the settings box does, 20_exam.js); clearing it goes back to the sum
+    if(f==='time')EX.timeAuto=!v}
   xsave();toast('Paper updated');exRelayout()});
 // drag the corner handle to resize a diagram (owner 14 Nov: "it should just be drag the corner in and out diagonally").
 // Pointer events, so mouse, pen and touch all work. The diagram is centred, so its bottom-right corner moves half as far
