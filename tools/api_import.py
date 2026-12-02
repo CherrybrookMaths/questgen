@@ -251,16 +251,27 @@ def run_rounds(api, jobs):
         for j in live: j.turns += 1
         ids = {f'{j.step}-{j.doc}-{j.chunk}-t{j.turns}': j for j in live}
         t0 = time.time(); sub = now()
-        try: mb = api.messages.batches.create(requests=[Request(custom_id=k, params=j.params()) for k, j in ids.items()])
-        except Exception as e:
-            if billing_error(e): raise BillingStop(f'BILLING STOP (round {rnd}): {e}')
-            raise
-        print(f'  round {rnd}: {len(ids)} requests, batch {mb.id}', flush=True)
+        # 2 Dec: the session's machine restarts while idle and kills this driver mid-round; a restart sent the same round again (paid
+        # twice). The round's batch id is kept until its results are in, and a restart with the same requests picks that batch up.
+        infl = P + f'work/api_import/{jobs[0].batch}/inflight_{jobs[0].step}.json'
+        old = json.load(open(infl)) if os.path.exists(infl) else None
+        mb = None
+        if old and sorted(old.get('ids', [])) == sorted(ids):
+            try: mb = api.messages.batches.retrieve(old['batch_id']); sub = old.get('submitted', sub); print(f'  round {rnd}: picked up batch {mb.id} (sent before a restart)', flush=True)
+            except Exception as e: print(f'  round {rnd}: could not pick up {old.get("batch_id")}: {e}', flush=True); mb = None
+        if mb is None:
+            try: mb = api.messages.batches.create(requests=[Request(custom_id=k, params=j.params()) for k, j in ids.items()])
+            except Exception as e:
+                if billing_error(e): raise BillingStop(f'BILLING STOP (round {rnd}): {e}')
+                raise
+            json.dump({'batch_id': mb.id, 'ids': sorted(ids), 'submitted': sub}, open(infl, 'w'))
+            print(f'  round {rnd}: {len(ids)} requests, batch {mb.id}', flush=True)
         while mb.processing_status != 'ended':
             time.sleep(15)
             mb = api.messages.batches.retrieve(mb.id)
         lat = time.time() - t0
         res = {r.custom_id: r.result for r in api.messages.batches.results(mb.id)}
+        if os.path.exists(infl): os.remove(infl)
         log_call(jobs[0].batch, {'t': now(), 'step': jobs[0].step, 'round': rnd, 'requests': len(ids), 'batch_id': mb.id, 'submitted': sub,
                                  'latency_s': round(lat), 'counts': dump(mb.request_counts)}, 'rounds.jsonl')
         nxt = []
