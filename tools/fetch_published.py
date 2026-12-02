@@ -191,7 +191,10 @@ if __name__ == '__main__':
         man = manifest(); bad, diff = [], []
         for k, h in man.items():
             p = SITE / k
-            if not p.exists(): bad.append(f'{k} missing')
+            if not p.exists():
+                # 2 Dec (flag run, v398): publish_lane begin runs image_lifecycle.py BEFORE this check; a paper cleared since the last
+                # publish has its scan pack moved to archive/img_cleared/ on purpose (publish_set then drops it from the page): not missing
+                if not (k.startswith('data/img/') and (paths.ROOT / 'archive/img_cleared' / Path(k).name).exists()): bad.append(f'{k} missing')
             elif k.startswith(('data/img/', 'data/svg/', 'data/cmp/', 'data/check/')) and sha(p) != h:
                 # 19 Nov: older than the manifest = another session published a newer copy (the night run's v266 dropped 109 overlays from
                 # data/cmp/g0.json; this checkout still held them and a publish was refused). Only a copy fetched after it is a byte-order note
