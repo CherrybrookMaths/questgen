@@ -1815,11 +1815,17 @@ async function reviewFlow(browser, base, seed) {
     await page.keyboard.press('k'); await settle(page, 2000, 1); const k = await look();
     await page.keyboard.press('j'); await settle(page, 2000, 1); const j = await look();
     assert(k.i === Math.min(1, b.N - 1) && j.i === 0 && j.q === b.q && j.o === b.o && k.N === b.N, `K went to ${k.i}, J back to ${j.i} (pair ${j.o} | ${j.q}, want ${b.o} | ${b.q})`);
-    // S: same. Stored the same way; the copy stays held (the next publish hides one)
-    n0 = await logN(); await page.click('#copiesBox [data-cpv="same"]'); await settle(page, 3000, 2);
+    // S: same. Owner 2 Dec ("after hitting s, let me hit either 1 or 2 to choose which one to keep and which one to hide"): S stores
+    // nothing yet and asks 1 / 2; Esc goes back; 1 keeps the left (older) copy, so the newer one stays held until the publish hides it
+    n0 = await logN(); await page.click('#copiesBox [data-cpv="same"]'); await settle(page, 1500, 1);
+    const asked = await page.evaluate(() => !!document.querySelector('#copiesBox [data-cpkeep="1"]') && !!document.querySelector('#copiesBox [data-cpkeep="2"]'));
+    assert(asked && (await writes(n0, 'reviews/')).length === 0, `S did not ask which copy to keep (asked ${asked})`);
+    await page.keyboard.press('Escape'); await settle(page, 1000, 1);
+    assert(await page.evaluate(() => !!document.querySelector('#copiesBox [data-cpv="same"]')), 'Esc did not go back to S / D');
+    await page.keyboard.press('s'); await settle(page, 1000, 1); await page.keyboard.press('1'); await settle(page, 3000, 2);
     w = await writes(n0, 'reviews/'); const c = await look(), h = await page.evaluate(id => DUPQ.hold(QG.byId.get(id)), b.q);
-    errs(); assert(w.length === 1 && w[0].v.dupd?.[b.okey]?.v === 'same' && w[0].v.question_id === b.q && h && c.N === b.N - 1, `S wrote ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}; held ${h}; ${c.N} pairs left`);
-    return `${a.N} pairs; ${a.o} | ${a.q} side by side (stacked at 800 px); D → different by key, S → same (still held); ${c.N} left`;
+    errs(); assert(w.length === 1 && w[0].v.dupd?.[b.okey]?.v === 'same' && w[0].v.dupd?.[b.okey]?.keep === b.okey && w[0].v.question_id === b.q && h && c.N === b.N - 1, `S then 1 wrote ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}; held ${h}; ${c.N} pairs left`);
+    return `${a.N} pairs; ${a.o} | ${a.q} side by side (stacked at 800 px); D → different by key, S asks 1 / 2 (Esc back), S 1 → same, keep the older (still held); ${c.N} left`;
   });
   await page.context().close();
 

@@ -234,8 +234,12 @@ let _dupm=null;const dupsOf=id=>{if(!_dupm){_dupm=new Map();B.questions.forEach(
 //   at a time, the two questions side by side; they never count in a paper's track. One object, so no new page-wide names (CODE_HEALTH 1).
 const DUPQ={i:0,sig:'',
   call(q,o){return (reviews['q'+q.id]?.dupd||{})[o.key||'q'+o.id]?.v||null},
+  // owner 2 Dec: "after hitting s, let me hit either 1 or 2 to choose which one to keep and which one to hide": a 'same' call stores
+  //   keep = the kept copy's key (1 = left/older, 2 = right/newer); tools/build_bank.py hides the other one. Kept newer: free for exams now
+  keepOf(q,o){return (reviews['q'+q.id]?.dupd||{})[o.key||'q'+o.id]?.keep||null},
+  picking:false,
   pending(q){return (q.dq||[]).map(([id,s])=>[QG.byId.get(id),s]).filter(([o])=>o&&!o.dup_of&&!DUPQ.call(q,o))},
-  hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);return !!o&&DUPQ.call(q,o)!=='different'})},
+  hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);if(!o)return false;const v=DUPQ.call(q,o);return v!=='different'&&!(v==='same'&&DUPQ.keepOf(q,o)===(q.key||'q'+q.id))})},
   // every pair waiting, in bank order (a paper's pairs together): q the newer copy (held), o the older one, s the wording score
   pairs(){return B.questions.filter(q=>q.dq&&!q.dup_of).flatMap(q=>DUPQ.pending(q).map(([o,s])=>({q,o,s})))},
   side(x,tag){return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag}</span></h3>${qBody(x,'bank')}</section>`},
@@ -245,17 +249,23 @@ const DUPQ={i:0,sig:'',
     box.innerHTML=`<div class="rv-cp-top"><h2>Possible copies</h2><span class="rv-cp-n">Pair ${DUPQ.i+1} of ${N} · ${Math.round(x.s*100)}% the same wording</span>
       <span class="rv-cp-nav"><button class="act ghost" type="button" data-cpnav="-1"${DUPQ.i?'':' disabled'} title="Previous pair (J or ←)">←</button><button class="act ghost" type="button" data-cpnav="1"${DUPQ.i<N-1?'':' disabled'} title="Next pair (K or →)">→</button></span></div>
       <div class="rv-cp-pair">${DUPQ.side(x.o,'older')}${DUPQ.side(x.q,'newer · out of exams until you decide')}</div>
-      <div class="row rv-cp-act"><button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button></div>`;
+      <div class="row rv-cp-act">${DUPQ.picking?`<span class="rv-cp-ask">Same question. Keep which one?</span><button class="act ok" type="button" data-cpkeep="1"><kbd>1</kbd> Keep left</button><button class="act ok" type="button" data-cpkeep="2"><kbd>2</kbd> Keep right</button><button class="act ghost" type="button" data-cpkeep="0"><kbd>Esc</kbd> Back</button>`
+        :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}</div>`;
     $$('#copiesBox [data-cpq]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.cpq),'bank'));typeset(box);
     const nx=P[DUPQ.i+1];if(nx)QG.need([nx.q,nx.o])},   // the next pair's text loads while this one is read
-  decide(v){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
-    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:{v,by:me||null,at:new Date().toISOString()}}});   // as decide(): don't wait for the save; the next pair slides into the same place
+  pick(on){DUPQ.picking=on;DUPQ.sig='';DUPQ.render()},
+  decide(v,keep){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
+    if(v==='same'&&!keep){DUPQ.pick(true);return}   // S asks which copy to keep (1 / 2) before anything is stored
+    DUPQ.picking=false;const call={v,by:me||null,at:new Date().toISOString()};if(v==='same')call.keep=keep===2?(q.key||'q'+q.id):(o.key||'q'+o.id);
+    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:call}});   // as decide(): don't wait for the save; the next pair slides into the same place
     _xah=null;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})},   // _xah: the exam pool (23_exam_auto.js) changes
-  nav(n){DUPQ.i+=n;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
+  nav(n){DUPQ.i+=n;DUPQ.picking=false;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
 document.addEventListener('click',e=>{if(view!=='copies')return;const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
+  const kp=e.target.closest('[data-cpkeep]');if(kp){const n=+kp.dataset.cpkeep;if(n)DUPQ.decide('same',n);else DUPQ.pick(false);return}
   const n=e.target.closest('[data-cpnav]');if(n&&!n.disabled)DUPQ.nav(+n.dataset.cpnav)});
 // keys as in Review and Difficulty: S same, D different, K or → next, J or ← previous
 document.addEventListener('keydown',e=>{if(view!=='copies'||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(DUPQ.picking){if(k==='1'||k==='2'){e.preventDefault();DUPQ.decide('same',+k)}else if(e.key==='Escape'){e.preventDefault();DUPQ.pick(false)}return}
   if(k==='s'||k==='d'){e.preventDefault();DUPQ.decide(k==='s'?'same':'different')}else if(k==='k'||e.key==='ArrowRight')DUPQ.nav(1);else if(k==='j'||e.key==='ArrowLeft')DUPQ.nav(-1)});
 function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>[QG.byId.get(x.q),x.rel]).filter(x=>x[0]);
   const same=o=>docLabel(B.docs[o.doc])===docLabel(B.docs[q.doc])&&String(o.number)===String(q.number);   // owner 12 Nov: "the also prose is redundant ... they're literally the same exam twice": a copy of the same paper filed twice says nothing

@@ -168,10 +168,13 @@ _course = {d: c or 'advanced' for d, c in db.execute('select id, course from doc
 # it survives a dedup re-run, a re-import and a lane replay). 'same' hides one copy like a duplicate; 'different' leaves both; no call yet:
 # the newer copy carries dq [[older id, score]] and is held out of exams (07_bank.js DUPQ) until he decides.
 _qkey = dict(db.execute('select question_id, key from question_keys')) if db.execute("select 1 from sqlite_master where name='question_keys'").fetchone() else {}
-_dupd = {}
+_dupd, _keep, _chosen = {}, {}, set()   # _keep: the copy the checker chose to keep on a 'same' call (its key)
 if db.execute("select 1 from sqlite_master where name='page_reviews'").fetchone():
     for _k, _dj in db.execute("select doc_key, data_json from page_reviews where doc_key like 'k\\_%' escape '\\' and data_json like '%dupd%'"):
-        for _ok, _v in (json.loads(_dj).get('dupd') or {}).items(): _dupd[frozenset((_k[2:], _ok))] = _v.get('v') if isinstance(_v, dict) else _v
+        for _ok, _v in (json.loads(_dj).get('dupd') or {}).items():
+            _dupd[frozenset((_k[2:], _ok))] = _v.get('v') if isinstance(_v, dict) else _v
+            # owner 2 Dec: "after hitting s, let me hit either 1 or 2 to choose which one to keep and which one to hide"
+            if isinstance(_v, dict) and _v.get('v') == 'same' and _v.get('keep'): _keep[frozenset((_k[2:], _ok))] = _v['keep']
 _pend = []
 for q in old['questions']: q.pop('dq', None)
 for a, b, sim, rel in db.execute("select question_id, related_id, similarity, relation from related_questions where relation in ('duplicate','check') "
@@ -187,14 +190,17 @@ for a, b, sim, rel in db.execute("select question_id, related_id, similarity, re
     _st = lambda q: 'approved' if q['id'] in _pg_ok else (db.execute('select review_status from questions where id=?', (q['id'],)).fetchone() or [None])[0]
     score = lambda q: (_st(q) != 'approved', q.get('layout') == 'graph' and not all(o.get('fig') for o in q['options']), ('review' in q['queues']), len(q['solutions']) == 0, q['doc'] != 1346, q['id'])
     keep, drop = sorted([qa, qb], key=score)
+    _k = _keep.get(frozenset((_qkey.get(a), _qkey.get(b))))
+    if _k and _qkey.get(drop['id']) == _k: keep, drop = drop, keep   # the checker's choice wins over the score
     drop['dup_of'] = keep['id']
+    if _k: _chosen.add(drop['id'])
 # owner 13 Nov: "so can we sync the number on the bank and the processes pls". A paper filed twice (CSSA 2022: docs 510 and
 # 1346) must be hidden as a whole, or the Bank counts both files as papers. Where most of one doc's copies are hidden in favour
 # of another doc, hide the rest of that pair the same way round (one copy of the paper stays, the other disappears entirely).
 _pair = collections.Counter((q['doc'], byid[q['dup_of']]['doc']) for q in old['questions'] if q.get('dup_of'))
 for q in old['questions']:
     k = q.get('dup_of') and byid[q['dup_of']]
-    if k and _pair[(k['doc'], q['doc'])] > _pair[(q['doc'], k['doc'])]:   # this pair mostly runs the other way: flip it
+    if k and q['id'] not in _chosen and _pair[(k['doc'], q['doc'])] > _pair[(q['doc'], k['doc'])]:   # this pair mostly runs the other way: flip it (never a pair the checker chose a copy for)
         q.pop('dup_of'); k['dup_of'] = q['id']
 for qa, qb, sim in _pend:   # a pair still waiting for the checker: the newer copy (the later import) is held out of exams
     if qa.get('dup_of') or qb.get('dup_of'): continue

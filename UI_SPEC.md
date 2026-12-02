@@ -1816,6 +1816,10 @@ what the page does with the middle one ('check').
   and the exam picker (DUPQ.hold in xaHomes / exFiltered). The Bank still lists it, with "may be the same as <paper> Q.." under it.
 - **Across courses** nothing is hidden or queued: a question in a Standard and an Advanced paper is in both banks ("Questions can go
   across courses.").
+- **Which copy to keep** (owner 2 Dec: "after hitting s, let me hit either 1 or 2 to choose which one to keep and which one to hide"):
+  S no longer stores the call at once; it asks "Keep which one?" with 1 (keep left, the older copy) and 2 (keep right, the newer copy),
+  Esc goes back. The call stores `keep` = the kept copy's key; build_bank hides the other one, and that choice beats both the usual
+  score and the paper-filed-twice flip. Kept newer: it is free for exams at once.
 - **An approval carries across courses** (owner 2 Dec, on Standard papers reopened by the copies above: "carry it over, come on."). A
   question with the same key in the other course (`q.xc` = [twin id, twin's paper key], build_bank.py) counts as approved, its own
   diagrams included, once the twin is approved: the shared k_ doc says approved, or the twin's paper was approved in one click. Not while
