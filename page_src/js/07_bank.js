@@ -226,20 +226,37 @@ function navHTML(){const cur=navSel();
 // health pass 21 Nov: one map of each question's duplicates per bank (dupLine ran a whole-bank filter for every card); QG.onDet clears it
 let _dupm=null;const dupsOf=id=>{if(!_dupm){_dupm=new Map();B.questions.forEach(x=>{if(x.dup_of)(_dupm.get(x.dup_of)||_dupm.set(x.dup_of,[]).get(x.dup_of)).push(x)})}return _dupm.get(id)||[]};
 // owner 1 Dec: "Should questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should never
-//   allow duplicates through. be conservative". A pair tools/dedup.py cannot call certain ('check') reaches the checker in Review, side by
-//   side, on the newer copy (q.dq [[older id, score]], tools/build_bank.py); until he decides, that copy stays out of exams (hold). His call
-//   is stored on its review doc as dupd {the other copy's key: {v:'same'|'different', by, at}} and counts at once; the next publish hides a
-//   'same' copy in the Bank too. One object, so no new page-wide names beyond DUPQ (CODE_HEALTH rule 1).
-const DUPQ={
+//   allow duplicates through. be conservative". A pair tools/dedup.py cannot call certain ('check') waits for the checker on the newer copy
+//   (q.dq [[older id, score]], tools/build_bank.py); until he decides, that copy stays out of exams (hold). His call is stored on its review
+//   doc as dupd {the other copy's key: {v:'same'|'different', by, at}} and counts at once; the next publish hides a 'same' copy in the Bank.
+// owner 2 Dec (cleared papers had reopened at "Your calls"): "It has to show duplicates side by side, not just alone, has to be a separate
+//   place, not OPEN those exams again." The pairs are their own place, Review › Possible copies (#review/copies, its Inbox card): one pair
+//   at a time, the two questions side by side; they never count in a paper's track. One object, so no new page-wide names (CODE_HEALTH 1).
+const DUPQ={i:0,sig:'',
   call(q,o){return (reviews['q'+q.id]?.dupd||{})[o.key||'q'+o.id]?.v||null},
   pending(q){return (q.dq||[]).map(([id,s])=>[QG.byId.get(id),s]).filter(([o])=>o&&!o.dup_of&&!DUPQ.call(q,o))},
   hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);return !!o&&DUPQ.call(q,o)!=='different'})},
-  html(q){return DUPQ.pending(q).map(([o,s])=>`<div class="callout rv-dupq"><b>Possible copy:</b> ${esc(docLabel(B.docs[o.doc]))} Q${esc(o.nlabel||o.number)} (${Math.round(s*100)}% the same wording). The checker could not be certain, so this question stays out of exams until you decide.
-    <div class="rv-dupq-o" data-dupo="${o.id}">${qBody(o,'review')}</div>
-    <div class="row"><button class="act" type="button" data-dupq="same" data-o="${o.id}">Same question (hide one)</button><button class="act" type="button" data-dupq="different" data-o="${o.id}">Different questions</button></div></div>`).join('')},
-  bind(q){$$('#rout [data-dupo]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.dupo),'review'));
-    $$('#rout [data-dupq]').forEach(b=>b.onclick=async()=>{const o=QG.byId.get(+b.dataset.o);if(!o)return;
-      await write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:{v:b.dataset.dupq,by:me||null,at:new Date().toISOString()}}});_xah=null;afterDecision(q)})}};   // _xah: the exam pool (23_exam_auto.js) changes
+  // every pair waiting, in bank order (a paper's pairs together): q the newer copy (held), o the older one, s the wording score
+  pairs(){return B.questions.filter(q=>q.dq&&!q.dup_of).flatMap(q=>DUPQ.pending(q).map(([o,s])=>({q,o,s})))},
+  side(x,tag){return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag}</span></h3>${qBody(x,'bank')}</section>`},
+  render(){const box=$('#copiesBox');if(!box||!B)return;const P=DUPQ.pairs(),N=P.length;DUPQ.i=Math.min(Math.max(0,DUPQ.i),Math.max(0,N-1));const x=P[DUPQ.i];
+    const sig=N+'|'+(x?x.q.id+'~'+x.o.id:'');if(sig===DUPQ.sig&&box.firstElementChild)return;DUPQ.sig=sig;   // a live snapshot with nothing new redraws nothing
+    if(!x){box.innerHTML='<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div>';return}
+    box.innerHTML=`<div class="rv-cp-top"><h2>Possible copies</h2><span class="rv-cp-n">Pair ${DUPQ.i+1} of ${N} · ${Math.round(x.s*100)}% the same wording</span>
+      <span class="rv-cp-nav"><button class="act ghost" type="button" data-cpnav="-1"${DUPQ.i?'':' disabled'} title="Previous pair (J or ←)">←</button><button class="act ghost" type="button" data-cpnav="1"${DUPQ.i<N-1?'':' disabled'} title="Next pair (K or →)">→</button></span></div>
+      <div class="rv-cp-pair">${DUPQ.side(x.o,'older')}${DUPQ.side(x.q,'newer · out of exams until you decide')}</div>
+      <div class="row rv-cp-act"><button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button></div>`;
+    $$('#copiesBox [data-cpq]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.cpq),'bank'));typeset(box);
+    const nx=P[DUPQ.i+1];if(nx)QG.need([nx.q,nx.o])},   // the next pair's text loads while this one is read
+  decide(v){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
+    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:{v,by:me||null,at:new Date().toISOString()}}});   // as decide(): don't wait for the save; the next pair slides into the same place
+    _xah=null;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})},   // _xah: the exam pool (23_exam_auto.js) changes
+  nav(n){DUPQ.i+=n;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
+document.addEventListener('click',e=>{if(view!=='copies')return;const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
+  const n=e.target.closest('[data-cpnav]');if(n&&!n.disabled)DUPQ.nav(+n.dataset.cpnav)});
+// keys as in Review and Difficulty: S same, D different, K or → next, J or ← previous
+document.addEventListener('keydown',e=>{if(view!=='copies'||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(k==='s'||k==='d'){e.preventDefault();DUPQ.decide(k==='s'?'same':'different')}else if(k==='k'||e.key==='ArrowRight')DUPQ.nav(1);else if(k==='j'||e.key==='ArrowLeft')DUPQ.nav(-1)});
 function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>[QG.byId.get(x.q),x.rel]).filter(x=>x[0]);
   const same=o=>docLabel(B.docs[o.doc])===docLabel(B.docs[q.doc])&&String(o.number)===String(q.number);   // owner 12 Nov: "the also prose is redundant ... they're literally the same exam twice": a copy of the same paper filed twice says nothing
   const t=[...c.filter(o=>!same(o)).map(o=>`also in ${esc(docLabel(B.docs[o.doc]))} as Q${esc(o.nlabel||o.number)}`),...v.map(([o,r])=>`${r==='check'&&DUPQ.hold(q)?'may be the same as':'similar to'} ${esc(docLabel(B.docs[o.doc]))} Q${esc(o.nlabel||o.number)}`)];

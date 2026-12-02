@@ -83,7 +83,7 @@ const chkFigs=q=>chkFigsAll(q).filter(k=>figRisk(k)[0]!=='High'||spotSet().has(k
 function qState(q){const rv=reviews['q'+(q.dup_of||q.id)],r=rv?.status; if(rv&&rv.status!=='flagged'&&openFix(rv,q.dup_of?undefined:q)) return 'flagged'; if(r) return r; const t=q.tri?.tier; if(t==='auto'&&paperOK(q.doc)) return 'approved'; return null}
 // a call Claude raised (site/project/open_decisions.json -> q.decide) is always a decision, imported or not (owner 13 Nov:
 // "isn't that the point of your calls? or is your decision different": import notes are raised as calls, never as loose notes)
-function needsDecision(q){if(reviews['q'+q.id]?.status==='flagged'||q.decide||DUPQ.pending(q).length)return true;   // owner 1 Dec: a possible copy is the checker's call (DUPQ, 07_bank.js)
+function needsDecision(q){if(reviews['q'+q.id]?.status==='flagged'||q.decide)return true;   // owner 2 Dec: a possible copy is not a call in its paper ("not OPEN those exams again"): Review › Possible copies (DUPQ, 07_bank.js)
   if(q.tri)return q.tri.tier==='decide';   // imported questions: triage already decided (a correction the independent checker confirmed is NOT a decision) — owner 12 Nov: "why is this in decide?"
   return q.solutions.some(x=>(x.meta||{}).source_flag||(x.meta||{}).corrected)}
 // a call raised after the question was approved re-opens it until the owner answers it (decide() stamps call_at)
@@ -106,11 +106,11 @@ function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.pus
   return `<div class="backbox wait"><h4>Waiting for Claude: your flag</h4><table><tbody>${rows.map(([w,a])=>`<tr><th>${esc(w)}</th><td>${esc(a)}</td></tr>`).join('')}</tbody></table></div>`}
 function backQ(q){if(q.dup_of)return false;const r=reviews['q'+q.id];if(!r||waitR(r))return false;
   return (r.status==='flagged'&&!!r.fixed)||doneOpen(r,q).length>0}
-function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;if(f==='duplicate')return !q.dup_of&&(q.queues.includes(f)||DUPQ.pending(q).length>0);return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
+function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
 function isTodo(q,f){if(q.dup_of)return false;if(f==='tags')return !reviews['q'+q.id]?.home&&!partsDone(q);   // a hidden copy follows the copy that was reviewed
   // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade": a call the checker
   //   FLAGGED waits on Claude (it comes back as fixed), so it is not an open decision for him; once Claude's fix is back it is again
-  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)||DUPQ.pending(q).length>0}if(f==='duplicate'&&DUPQ.pending(q).length)return true;if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
+  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)}if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
 function statusOK(q){const r=reviews['q'+(q.dup_of||q.id)];if(rstatus==='any')return true;if(rstatus==='todo')return isTodo(q,rfilter);return r?.status===rstatus}
 let pendingOpen=null;
 // owner 12 Nov: diagram confidence by type, from first-look flag rates (297 reviewed then). Riskiest first in the Diagrams queue.
@@ -153,7 +153,10 @@ function docGroups(){if(_grp)return _grp;const g=new Map();
 const docIds=doc=>(docGroups().get(String(doc))||{ids:[+doc]}).ids;
 const mainDoc=doc=>(docGroups().get(String(doc))||{main:String(doc)}).main;
 // what is left in each step of one paper. The spot-check step also counts "approve the rest" once its sample is clean.
-function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k]=0;total[k]=0});
+// owner 2 Dec: "It has to show duplicates side by side, not just alone, has to be a separate place, not OPEN those exams again." A question
+//   held for a possible copy (DUPQ.hold: a pair waiting, or answered 'same' and hidden at the next publish) is not in its paper's walk, as
+//   when it was a hidden copy before v392; answered 'Different questions', it joins its paper like any new question
+function workOf(main,ids,qs){const left={},total={};STEPS.forEach(([k])=>{left[k]=0;total[k]=0});qs=qs.filter(q=>!DUPQ.hold(q));
   // owner 30 Nov (2026 Hornsby Girls AT4 Q35, 2025 Blacktown Boys AT4 Q21: "the stupid STILL TO DO is also broken"): a question with ANY part
   //   waiting on Claude (the "Waiting for Claude" box, waitR) is wholly waiting: its other drawings or steps come back to the checker
   //   together when Claude's fix does, so none of them counts as his work meanwhile (it still keeps the paper from counting as cleared)
@@ -225,11 +228,14 @@ function renderInbox(){const box=$('#inboxBox');if(!box||!B)return;
   // owner 1 Dec: "There's a lot of random prose around the artifact ... we should really cut down. Also this fixed and back to you does not
   //   need a list, no one reads that anyways." The cards are a count, a title and one short line; the Review subtitle is gone.
   //   "Are these flags not similar?": the waiting card and the "N flags waiting for Claude · Sent to Claude" row are one element (handoffHTML)
+  // owner 2 Dec: "It has to show duplicates side by side, not just alone, has to be a separate place, not OPEN those exams again.": the
+  //   pairs waiting for the checker (DUPQ, 07_bank.js) are their own card, shown only while any wait; they open #review/copies
   const nb=B.questions.filter(backQ).length;
   box.innerHTML=`<div class="ihd"><h2>Review</h2></div>
     ${nb?card('back',nb,'Fixed and back for you','Check each fix: approve it, or flag it again.','#review/list/back','').replace('class="icard"','class="icard rv-back"'):''}
     ${card('papers',W.length,'Papers to review','Open one and walk it top to bottom.','#review/papers','all approved',
       readyHTML()+`${list}<a class="imore" href="#review/papers">${more?`${more} more · `:''}Show all papers →</a>`)}
+    ${(n=>n?card('copies',n,'Possible copies','Same question or not? Side by side.','#review/copies',''):'')(DUPQ.pairs().length)}
     <div class="ipair">${card('reports',rep,'Reports','Reported from exam papers: resolve or dismiss.','#review/reports','nothing open')}
     ${card('difficulty',lv,'Difficulty','Agree or change HSC reference ratings.','#review/difficulty','check plan finished')}</div>
     ${handoffHTML(true)}<div class="ifoot"><a href="#review/list/recent">Recently approved</a><span aria-hidden="true">·</span><label>Other lists ${otherListsHTML('')}</label></div>`}
@@ -239,7 +245,7 @@ function renderSteps(){if(!B||!QG.detOK)return {base:[]};updateCounts();   // jo
   if(view==='inbox'){renderInbox();return {base:[]}}
   if(view==='papers'&&$('#ptable')){renderPapers();return {base:[]}}
   if(view!=='review')return {base:[]};
-  const base=rdoc?B.questions.filter(q=>docIds(rdoc).includes(q.doc)):B.questions;
+  const base=rdoc?B.questions.filter(q=>docIds(rdoc).includes(q.doc)&&!(RMODE==='paper'&&DUPQ.hold(q))):B.questions;   // a paper's walk leaves out a held copy (workOf)
   const rb=$('#rbar');rb.classList.toggle('paper',RMODE==='paper');rb.classList.toggle('list',RMODE!=='paper');
   const dleft=base.filter(q=>inFilter(q,'diagrams')).reduce((n,q)=>n+chkFigs(q).filter(k=>!reviews['q'+q.id]?.fig?.[k]).length,0);   // owner 12 Nov: "why does my diagram review say 468" -> label the unit
   if(RMODE==='paper'){const w=paperWork(rdoc),cur=STEPS.find(x=>x[0]===rfilter)||STEPS[0];
@@ -569,7 +575,7 @@ function renderReview(){RUNDO.render();
       <span class="muted" style="font-size:13px">Section ${esc(q.section||'–')}${q.marks!=null?' · '+q.marks+(q.marks===1?' mark':' marks'):''}</span></div>
     <h3 style="margin:0;font-size:20px">${qid(q)} <span class="muted" style="font-size:15px;font-weight:400">${esc(srcLine(q))}</span></h3>
     ${rfilter==='sample'?sampleBanner(q.doc):''}${rfilter==='decide'&&RMODE==='paper'?PCALL.html(docIds(q.doc)):''}${whyHTML(q)}
-    ${q.decide?`<div class="callout"><b>Needs your decision:</b> ${tex(q.decide)}</div>`:''}${DUPQ.html(q)}${q.review_note&&!/^scan (path|transcription)[^|;]*$/i.test(q.review_note.trim())?`<details class="figdone" style="color:var(--muted)"><summary style="color:var(--warn)">Transcription notes</summary><div class="help">${noteTxt(q.review_note)}</div></details>`:''}${rel?`<div class="help">Also appears as: ${esc(rel)}</div>`:''}
+    ${q.decide?`<div class="callout"><b>Needs your decision:</b> ${tex(q.decide)}</div>`:''}${q.review_note&&!/^scan (path|transcription)[^|;]*$/i.test(q.review_note.trim())?`<details class="figdone" style="color:var(--muted)"><summary style="color:var(--warn)">Transcription notes</summary><div class="help">${noteTxt(q.review_note)}</div></details>`:''}${rel?`<div class="help">Also appears as: ${esc(rel)}</div>`:''}
     ${figCompareHTML(q)}
     <div class="section"><h4>Question as it will appear</h4>${qBody(q,'review')}</div>
     <div class="decision">${r?.note&&!backQ(q)?`<div class="help"><b>Your note:</b> ${noteTxt(r.note)}</div>`:''}
@@ -577,7 +583,7 @@ function renderReview(){RUNDO.render();
       <button class="act ghost" id="ztog" aria-pressed="${needsZ(q)}" title="Use when the question refers to a z-score table that is not printed with it: exams with this question get the table on the last page">${needsZ(q)?'✓ ':''}Z-score table at the back</button>
       ${db?'':'<span class="help">Saving is off in this view; decisions are not kept.</span>'}</div>
       <div class="flagbox" id="qflag" hidden><label class="help" for="note">What's wrong? <kbd>Enter</kbd> sends the flag, <kbd>Esc</kbd> cancels.</label><input id="note" type="text" placeholder="e.g. Part (b) is missing the integral bounds" value="${esc(r?.status==='flagged'?r.note||'':'')}"></div></div>`;
-  hydrate($('#rout'),q,'review'); hydrate($('#src'),q,'review'); DUPQ.bind(q); typeset($('#rout'));
+  hydrate($('#rout'),q,'review'); hydrate($('#src'),q,'review'); typeset($('#rout'));
   $('#approve').onclick=()=>decide('approved'); $('#flag').onclick=openQFlag;
   $('#ztog').onclick=async()=>{await write(q,{zt:!needsZ(q)});renderReview()};
   // owner 12 Nov: flag like the diagrams step: F opens a one-line box, type the reason, Enter sends, Esc cancels
