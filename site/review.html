@@ -3340,7 +3340,7 @@ const chkFigs=q=>chkFigsAll(q).filter(k=>figRisk(k)[0]!=='High'||spotSet().has(k
 function qState(q){const rv=reviews['q'+(q.dup_of||q.id)],r=rv?.status; if(rv&&rv.status!=='flagged'&&openFix(rv,q.dup_of?undefined:q)) return 'flagged'; if(r) return r; const t=q.tri?.tier; if(t==='auto'&&paperOK(q.doc)) return 'approved'; return null}
 // a call Claude raised (site/project/open_decisions.json -> q.decide) is always a decision, imported or not (owner 13 Nov:
 // "isn't that the point of your calls? or is your decision different": import notes are raised as calls, never as loose notes)
-function needsDecision(q){if(reviews['q'+q.id]?.status==='flagged'||q.decide||DUPQ.pending(q).length)return true;   // owner 1 Dec: a possible copy is the checker's call (DUPQ, 07_bank.js)
+function needsDecision(q){if(reviews['q'+q.id]?.status==='flagged'||q.decide)return true;   // owner 2 Dec: "has to be a separate place, not OPEN those exams again": possible copies do not count in a paper (Near-duplicates list only)
   if(q.tri)return q.tri.tier==='decide';   // imported questions: triage already decided (a correction the independent checker confirmed is NOT a decision) — owner 12 Nov: "why is this in decide?"
   return q.solutions.some(x=>(x.meta||{}).source_flag||(x.meta||{}).corrected)}
 // a call raised after the question was approved re-opens it until the owner answers it (decide() stamps call_at)
@@ -3364,10 +3364,11 @@ function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.pus
 function backQ(q){if(q.dup_of)return false;const r=reviews['q'+q.id];if(!r||waitR(r))return false;
   return (r.status==='flagged'&&!!r.fixed)||doneOpen(r,q).length>0}
 function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;if(f==='duplicate')return !q.dup_of&&(q.queues.includes(f)||DUPQ.pending(q).length>0);return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
-function isTodo(q,f){if(q.dup_of)return false;if(f==='tags')return !reviews['q'+q.id]?.home&&!partsDone(q);   // a hidden copy follows the copy that was reviewed
+function isTodo(q,f){if(q.dup_of)return false;if(f!=='duplicate'&&DUPQ.pending(q).length)return false;   // owner 2 Dec: "not OPEN those exams again": a question waiting on a possible-copy call is parked in Near-duplicates, never work in its paper
+  if(f==='tags')return !reviews['q'+q.id]?.home&&!partsDone(q);   // a hidden copy follows the copy that was reviewed
   // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade": a call the checker
   //   FLAGGED waits on Claude (it comes back as fixed), so it is not an open decision for him; once Claude's fix is back it is again
-  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)||DUPQ.pending(q).length>0}if(f==='duplicate'&&DUPQ.pending(q).length)return true;if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
+  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)}if(f==='duplicate'&&DUPQ.pending(q).length)return true;if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
 function statusOK(q){const r=reviews['q'+(q.dup_of||q.id)];if(rstatus==='any')return true;if(rstatus==='todo')return isTodo(q,rfilter);return r?.status===rstatus}
 let pendingOpen=null;
 // owner 12 Nov: diagram confidence by type, from first-look flag rates (297 reviewed then). Riskiest first in the Diagrams queue.
@@ -7311,7 +7312,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'93563d1fc02f8639',stale:false,t:null,at:0,
+const FRESH={build:'06e2c0ab342ca6dc',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}

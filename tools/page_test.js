@@ -1518,14 +1518,12 @@ async function reviewFlow(browser, base, seed) {
         fresh: [...new Set(B.questions.map(q => String(q.doc)))].filter(d => !reviews['paper_' + d] && B.questions.filter(q => String(q.doc) === d && !q.dup_of).every(q => { const x = reviews['q' + q.id]; return !(x && (x.question_id == null || +x.question_id === q.id)) && !(q.key && reviews['k_' + q.key] && q.key.startsWith(ownKey(d) + '-')) })).map(d => mainDoc(d)).filter(d => [...allWork().values()].some(w => String(w.doc) === String(d))), rep: repOpen().length, lv: lvTodoN(), view, rbar: !document.querySelector('#rbar').hidden,
         pn: card('papers')?.querySelector('.ict')?.textContent, rows: [...document.querySelectorAll('#inboxBox .iprow')].map(a => ({href: a.getAttribute('href'), dots: a.querySelectorAll('.mtrack i').length, line: a.querySelector('.ipl').textContent})),
         // 17 Nov: a diagram redrawn from a change request and not approved again keeps its paper open (openFix)
-        redo: [...new Set(B.questions.filter(q => !q.dup_of && (() => { const x = reviews['q' + q.id]; return x && x.status !== 'flagged' && Object.keys(x.fig_done || {}).some(k => !(x.fig || {})[k]) })()).map(q => String(mainDoc(q.doc))))],
+        redo: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.pending(q).length && (() => { const x = reviews['q' + q.id]; return x && x.status !== 'flagged' && Object.keys(x.fig_done || {}).some(k => !(x.fig || {})[k]) })()).map(q => String(mainDoc(q.doc))))],
         // 21 Nov (fixture refreshed to the live decisions): a paper with a flag or diagram change request still waiting for Claude has work too
-        wait: [...new Set(B.questions.filter(q => !q.dup_of && (x => !!x && ((x.status === 'flagged' && !x.fixed) || Object.values(x.fig || {}).includes('changes')))(reviews['q' + q.id])).map(q => String(mainDoc(q.doc))))],
+        wait: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.pending(q).length && (x => !!x && ((x.status === 'flagged' && !x.fixed) || Object.values(x.fig || {}).includes('changes')))(reviews['q' + q.id])).map(q => String(mainDoc(q.doc))))],
         // 25 Nov (duplicate sweep): a paper's spot-checked High diagram (stable 10%, spotSet) moves to another question when the one it was
         // on becomes a hidden copy, and the new one is undecided (2020 Moorebank AT4, 1299, and 2022 NEAP AT4, 277, after copies in them were hidden)
-        spot: [...new Set(B.questions.filter(q => !q.dup_of && chkFigs(q).some(k => figRisk(k)[0] === 'High' && spotSet().has(k) && !reviews['q' + q.id]?.fig?.[k])).map(q => String(mainDoc(q.doc))))],
-        // owner 1 Dec ("a duplicate checker queue ... be conservative"): a possible copy waiting for the checker's call (DUPQ) is work in its paper
-        dupq: [...new Set(B.questions.filter(q => !q.dup_of && DUPQ.pending(q).length).map(q => String(mainDoc(q.doc))))],
+        spot: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.pending(q).length && chkFigs(q).some(k => figRisk(k)[0] === 'High' && spotSet().has(k) && !reviews['q' + q.id]?.fig?.[k])).map(q => String(mainDoc(q.doc))))],
         all: card('papers')?.querySelector('a.imore')?.getAttribute('href'), grouped: !!card('papers')?.querySelector('.rv-bgs'), vis: [...document.querySelectorAll('#inboxBox .iprow')].filter(a => a.getClientRects().length).length,
         repDone: card('reports')?.classList.contains('idone'), repTxt: card('reports')?.innerText, lvDone: card('difficulty')?.classList.contains('idone'), lvTxt: card('difficulty')?.innerText, lvHref: card('difficulty')?.querySelector('a')?.getAttribute('href'),
         tab: document.querySelector('#todoN').textContent, sw: document.querySelector('#curN').textContent,
@@ -1533,7 +1531,7 @@ async function reviewFlow(browser, base, seed) {
     });
     errs(); assert(r.view === 'inbox' && !r.rbar, `#review opened view ${r.view} (bar shown ${r.rbar})`);
     // the fixture's workload is 1346, 323, 1601; every paper with an open call raised on it (open_decisions.json "paper_<doc>") has work too (owner 13 Nov)
-    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot, ...r.dupq])].sort();
+    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot])].sort();   // owner 2 Dec: possible copies never reopen a paper ("not OPEN those exams again")
     assert(r.want === wantDocs.length && r.docs.join(',') === wantDocs.join(','), `papers with work: ${r.docs.join(',')} (want ${wantDocs.join(',')})`);
     // the card opens at least 8 papers (08_review.js SHOW; 17 Nov: whole batch groups, later groups as a header line), then "Show all papers"
     assert(r.pn === String(r.want) && (r.grouped ? r.rows.length === r.want && r.vis >= Math.min(8, r.want) : r.rows.length === Math.min(8, r.want)), `Papers card says ${r.pn}, ${r.rows.length} rows (${r.vis} open, grouped ${r.grouped}), want ${r.want} (${Math.min(8, r.want)} rows)`);
@@ -1767,7 +1765,7 @@ async function reviewFlow(browser, base, seed) {
     const s = await page.evaluate(() => { const q = B.questions.find(x => !x.dup_of && DUPQ.pending(x).length && x.key); if (!q) return null;
       return {id: q.id, o: DUPQ.pending(q)[0][0].id, hold: DUPQ.hold(q), pool: xaHomes().has(q.id), calls: inFilter(q, 'decide') && isTodo(q, 'decide'), near: inFilter(q, 'duplicate')} });
     if (!s) return 'no possible copy waiting in this bank';
-    assert(s.hold && !s.pool && s.calls && s.near, `QID ${s.id}: held ${s.hold}, in the exam pool ${s.pool}, a call ${s.calls}, in Near-duplicates ${s.near}`);
+    assert(s.hold && !s.pool && !s.calls && s.near, `QID ${s.id}: held ${s.hold}, in the exam pool ${s.pool}, a call in its paper ${s.calls} (must not be: owner 2 Dec), in Near-duplicates ${s.near}`);
     await page.evaluate(id => { reviewOpen(id); location.hash = '#review/list/all' }, s.id); await settle(page, 6000, 2);
     await page.waitForSelector(`#rout [data-dupo="${s.o}"] .qbody:not(.qpend)`, {timeout: 10000});
     const n0 = await logN();

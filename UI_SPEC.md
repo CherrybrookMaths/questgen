@@ -1787,6 +1787,7 @@ not necessary." Presentation only: behaviour, counts, links and data are unchang
   `.rv-hrow`, `.cmp3.rv-two` in css. Tests: the Inbox, back-card, Fix my flags now and batch-group checks in tools/page_test.js.
 
 ## Possible copies: the checker's call (1 Dec)
+**2 Dec (owner):** "It has to show duplicates side by side, not just alone, has to be a separate place, not OPEN those exams again." First step (quick fix, so the checker can keep going: "I need you to fix theduplciate thing so that the checker can keep going"): a possible-copy pair never counts as work in a paper (needsDecision / isTodo); a question waiting on one is parked in Review › Other lists › Near-duplicates until the call. The side-by-side view in its own inbox card follows.
 Owner 1 Dec: "We need a more robust duplicate checker or else it will keep happenning.", "Questions can go across courses." and "Should
 questions get thrown into a duplicate checker queue if falling below a certain confidence percetage? This should never allow duplicates
 through. be conservative". tools/dedup.py sorts every pair into three bands (IMPORT_PLAYBOOK "Duplicate checker, three bands"); this is
