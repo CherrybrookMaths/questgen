@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8509cm,y=0.03412cm]
+\foreach \i in {1,...,10} \draw[black!45,dotted] (\i,0)--(\i,150);
+\foreach \j in {25,50,...,150} \draw[black!45,dotted] (0,\j)--(10,\j);
+\draw (0,150)--(0,0)--(10,0);
+\foreach \i in {0,...,10} {\draw (\i,0)--(\i,2.5); \node[below] at (\i,0) {\i};}
+\foreach \j/\l in {0/0,25/25\,000,50/50\,000,75/75\,000,100/100\,000,125/125\,000,150/150\,000}
+  {\draw (0,\j)--(0.1,\j); \node[left] at (0,\j) {\l};}
+\draw[line width=0.9pt] (0,150)--(6,0);
+\draw[line width=0.9pt] plot[domain=0:10,samples=90,smooth] (\x,{150*0.746^\x});
+\node at (5,-25.3) {Time (years)};
+\node[rotate=90] at (-2.01,76) {Salvage Value (\$)};
+\end{tikzpicture}
+\end{document}

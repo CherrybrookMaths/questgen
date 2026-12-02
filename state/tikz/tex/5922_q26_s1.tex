@@ -1,0 +1,43 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,minimum size=0.813cm,inner sep=0pt},
+  act/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}},
+  act/.default=0.55, lab/.style={font=\fontsize{8}{9}\selectfont}, num/.style={font=\fontsize{10}{11}\selectfont,inner sep=0pt}]
+  \node[draw,minimum width=1.245cm,minimum height=0.47cm,font=\fontsize{10}{11}\selectfont] (St) at (89,126) {Start};
+  \node[draw,minimum width=1.245cm,minimum height=0.46cm,font=\fontsize{10}{11}\selectfont] (En) at (877,140) {End};
+  \node[nd] (A) at (242,127) {};
+  \node[nd] (B) at (388,82) {};
+  \node[nd] (C) at (588,68) {};
+  \node[nd] (D) at (507,137) {};
+  \node[nd] (E) at (728,135) {};
+  \node[nd] (F) at (540,228) {};
+  \foreach \n in {A,B,C,D,E,F}{\draw (\n.west)--(\n.east);}
+  \draw[act=0.62] (St.east)--(A.west);
+  \draw[act=0.5] (A.50) .. controls +(19,-22) and +(-34,-4) .. (B.175);
+  \draw[act=0.45] (B.30) .. controls +(38,-15) and +(-41,-9) .. (C.175);
+  \draw[act=0.5] (C.-40) .. controls +(30,11) and +(-22,-19) .. (E.135);
+  \draw[act=0.55] (B.-40) -- (D.140);
+  \draw[act=0.5] (A.-15) .. controls +(68,22) and +(-68,0) .. (D.180);
+  \draw[act=0.45] (A.-45) .. controls +(38,60) and +(-82,0) .. (F.180);
+  \draw[act=0.5] (D.0) -- (E.180);
+  \draw[act=0.5] (D.-70) -- (F.105);
+  \draw[act=0.5] (F.5) .. controls +(68,-4) and +(-19,22) .. (E.-130);
+  \draw[act=0.55] (E.0) -- (En.west);
+  \foreach \n/\v in {A/7,B/11,C/17,D/14,E/23,F/17}{\node[num,anchor=south] at ($(\n)+(0,-4)$) {\v};}
+  \node[num] at (70,92) {0};
+  \node[num] at (887,108) {29};
+  \node[lab] at (177,114) {$M$ - 7};
+  \node[lab] at (318,60) {$N$ - 4};
+  \node[lab] at (520,44) {$R$ - 6};
+  \node[lab] at (676,78) {$V$ - 4};
+  \node[lab] at (470,99) {$Q$ - 3};
+  \node[lab] at (358,130) {$O$ - 3};
+  \node[lab] at (606,124) {$S$ - 9};
+  \node[lab] at (563,181) {$T$ - 3};
+  \node[lab] at (365,240) {$P$ - 5};
+  \node[lab] at (668,236) {$U$ - 5};
+  \node[lab] at (797,122) {$W$ - 6};
+\end{tikzpicture}
+\end{document}

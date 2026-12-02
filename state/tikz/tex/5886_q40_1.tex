@@ -1,21 +1,19 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\small,inner sep=1pt},w/.style={font=\small,inner sep=1pt}]
-  \coordinate (E) at (253,77); \coordinate (B) at (483,63); \coordinate (R) at (783,87);
-  \coordinate (M) at (428,172); \coordinate (T) at (183,215); \coordinate (S) at (350,290);
-  \coordinate (A) at (602,315); \coordinate (O) at (783,250);
-  \draw (E)--(B) (B)--(R) (E)--(M) (B)--(M) (M)--(R) (E)--(T) (T)--(M) (M)--(O) (R)--(O)
-        (T)--(S) (M)--(S) (M)--(A) (S)--(A) (A)--(O);
-  \foreach \p in {E,B,R,M,T,S,A,O} \fill (\p) circle (6);
-  \node[w] at (367,54) {7}; \node[w] at (642,61) {8}; \node[w] at (345,110) {11};
-  \node[w] at (482,115) {12}; \node[w] at (660,137) {13}; \node[w] at (205,133) {6};
-  \node[w] at (283,177) {7}; \node[w] at (658,203) {11}; \node[w] at (798,168) {5};
-  \node[w] at (252,265) {3}; \node[w] at (398,248) {9}; \node[w] at (547,250) {12};
-  \node[w] at (472,320) {5}; \node[w] at (685,300) {6};
-  \node[lab] at (205,52) {Eccles ($E$)}; \node[lab] at (523,41) {Bury ($B$)};
-  \node[lab,anchor=west] at (798,87) {Rochdale ($R$)}; \node[lab] at (590,172) {Manchester ($M$)};
-  \node[lab] at (116,243) {Trafford ($T$)}; \node[lab] at (315,322) {Sale ($S$)};
-  \node[lab] at (626,344) {Ashton ($A$)}; \node[lab,anchor=west] at (798,252) {Oldham ($O$)};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{9.5}{11}\selectfont, inner sep=1pt}]
+  \coordinate (E) at (253,76); \coordinate (B) at (483,63); \coordinate (R) at (783,87);
+  \coordinate (M) at (428,171); \coordinate (T) at (184,215); \coordinate (S) at (350,290);
+  \coordinate (A) at (602,315); \coordinate (O) at (785,248);
+  \draw (E)--(B) (B)--(R) (E)--(T) (E)--(M) (B)--(M) (R)--(M) (T)--(M) (M)--(O) (R)--(O)
+        (T)--(S) (S)--(M) (M)--(A) (S)--(A) (A)--(O);
+  \foreach \p in {E,B,R,M,T,S,A,O} \fill (\p) circle[radius=6];
+  \node at (366,50) {$7$}; \node at (642,57) {$8$}; \node at (204,133) {$6$}; \node at (345,106) {$11$};
+  \node at (484,115) {$12$}; \node at (648,138) {$13$}; \node at (282,177) {$7$}; \node at (659,203) {$11$};
+  \node at (799,168) {$5$}; \node at (250,265) {$3$}; \node at (399,247) {$9$}; \node at (555,250) {$12$};
+  \node at (467,323) {$5$}; \node at (713,299) {$6$};
+  \node at (228,49) {Eccles $(E)$}; \node at (509,39) {Bury $(B)$}; \node[anchor=west] at (800,86) {Rochdale $(R)$};
+  \node at (590,173) {Manchester $(M)$}; \node at (118,239) {Trafford $(T)$}; \node at (328,318) {Sale $(S)$};
+  \node at (623,342) {Ashton $(A)$}; \node[anchor=west] at (800,254) {Oldham $(O)$};
 \end{tikzpicture}
 \end{document}

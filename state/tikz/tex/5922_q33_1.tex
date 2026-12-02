@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.6845cm,y=0.6312cm]
+\foreach \h in {0.5,1.5,...,9.5} \draw[black!12,line width=0.4pt] (0,\h)--(10,\h);
+\foreach \h in {1,...,10} \draw[black!28,line width=0.4pt] (0,\h)--(10,\h);
+\foreach \t in {1,...,10} \draw[black!28,line width=0.4pt] (\t,0)--(\t,10);
+\draw[->] (0,0)--(10.43,0); \draw[->] (0,0)--(0,10.42);
+\foreach \t in {1,...,10} {\draw (\t,0.12)--(\t,-0.12); \node[font=\large] at (\t,-0.72) {\t};}
+\foreach \h in {1,...,10} {\draw (0,\h)--(-0.12,\h); \node[font=\large,anchor=east] at (-0.16,\h) {\h};}
+\foreach \h in {0.5,1.5,...,9.5} \draw (0,\h)--(-0.07,\h);
+\foreach \t/\h in {1/0.7,2/1.4,3/2.4,4/3.5,6/6.6,7/7.9,8/8.65,9/9.5} \node[pt,inner sep=1.5pt] at (\t,\h) {};
+\node[font=\large] at (5.2,-1.45) {Years};
+\node[font=\large,rotate=90] at (-1.32,5.03) {Height (m)};
+\end{tikzpicture}
+\end{document}

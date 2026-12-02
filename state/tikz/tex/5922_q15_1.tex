@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \begin{scope}[shift={(88,993)}, x=0.29845cm, y=0.048565cm]
+    \foreach \v in {1,...,40} \draw[black!15, line width=0.4pt] (\v,0) -- (\v,250);
+    \foreach \v in {5,15,...,245} \draw[black!15, line width=0.4pt] (0,\v) -- (40,\v);
+    \foreach \v in {5,10,...,40} \draw[black!40, line width=0.4pt] (\v,0) -- (\v,250);
+    \foreach \v in {10,20,...,250} \draw[black!40, line width=0.4pt] (0,\v) -- (40,\v);
+    \draw[->] (0,0) -- (41.2,0);
+    \draw[->] (0,0) -- (0,256);
+    \foreach \v in {1,...,40} \draw (\v,-1.2) -- (\v,1.2);
+    \foreach \v in {5,10,...,40} \node[anchor=north, font=\fontsize{8.5}{10}\selectfont] at (\v,-3) {\v};
+    \foreach \v in {5,10,...,250} \draw (-0.2,\v) -- (0.2,\v);
+    \foreach \v in {10,20,...,250} \node[anchor=east, font=\fontsize{8.5}{10}\selectfont] at (-0.4,\v) {\v};
+    \draw[line width=0.9pt, ->] (0,70) -- (41.15,234.6);
+    \draw[line width=0.9pt, ->] (0,0) -- (34.2,256.5);
+    \node[rotate=33.1, anchor=south] at (5.5,93.5) {$C = 4N + 70$};
+    \node[rotate=50.7, anchor=north] at (8.4,53) {$I = 7.5N$};
+  \end{scope}
+  \node[font=\fontsize{8}{10}\selectfont] at (568,1049) {Number of Cushions Sold};
+  \node[rotate=90, font=\fontsize{8}{10}\selectfont] at (20,513) {Dollars};
+\end{tikzpicture}
+\end{document}

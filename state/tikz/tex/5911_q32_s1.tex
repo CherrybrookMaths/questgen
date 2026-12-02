@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\sx{4.1}\def\ty{102.75}
+\foreach \i in {1,...,24}{\draw[black!22,line width=0.4pt] ({58+\sx*5*\i},47)--({58+\sx*5*\i},458);}
+\foreach \j in {1,...,20}{\draw[black!22,line width=0.4pt] (58,{458-\ty*0.2*\j})--({58+\sx*120},{458-\ty*0.2*\j});}
+\foreach \i in {1,...,6}{\draw[black!50,line width=0.5pt] ({58+\sx*20*\i},47)--({58+\sx*20*\i},458);}
+\foreach \j in {1,...,4}{\draw[black!50,line width=0.5pt] (58,{458-\ty*\j})--({58+\sx*120},{458-\ty*\j});}
+\foreach \i in {1,...,24}{\draw ({58+\sx*5*\i},454)--({58+\sx*5*\i},462);}
+\foreach \j in {1,...,20}{\draw (54,{458-\ty*0.2*\j})--(62,{458-\ty*0.2*\j});}
+\draw[->] (58,458)--(565,458);
+\draw[->] (58,458)--(58,28);
+\node[font=\footnotesize] at (575,458) {$s$};
+\node[font=\footnotesize] at (48,12) {$t$};
+\foreach \v in {0,20,40,60,80,100,120}{\node[font=\footnotesize] at ({58+\sx*\v-(\v==0)*12},480) {$\v$};}
+\foreach \v in {1,2,3,4}{\node[font=\footnotesize] at (40,{458-\ty*\v}) {$\v$};}
+\draw[line width=0.9pt,<->] plot[smooth,domain=17.5:116,samples=90] ({58+\sx*\x},{458-\ty*70/\x});
+\foreach \s in {20,40,60,80,100}{\fill ({58+\sx*\s},{458-\ty*70/\s}) circle (7);}
+\end{tikzpicture}
+\end{document}

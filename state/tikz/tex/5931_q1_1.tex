@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (P) at (274,93);\coordinate (Q) at (137,131);\coordinate (R) at (38,250);
+\coordinate (U) at (196,290);\coordinate (T) at (313,368);\coordinate (S) at (432,290);
+\draw (273,51) circle[radius=40];
+\draw (P)--(Q) (P)--(U) (P)--(T) (P)--(S) (Q)--(R) (Q)--(U) (R)--(U) (U)--(T) (T)--(S);
+\foreach \p in {P,Q,R,U,T,S} \fill (\p) circle[radius=5.5];
+\node[font=\normalsize] at (276,73) {$P$};
+\node[font=\normalsize] at (116,107) {$Q$};
+\node[font=\normalsize] at (18,251) {$R$};
+\node[font=\normalsize] at (173,312) {$U$};
+\node[font=\normalsize] at (313,389) {$T$};
+\node[font=\normalsize] at (455,292) {$S$};
+\end{tikzpicture}
+\end{document}

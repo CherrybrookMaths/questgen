@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (T) at (207,45);
+  \coordinate (O) at (207,378);
+  \coordinate (R) at (359.3,366.5);
+  \coordinate (L) at (54.7,366.5);
+  \draw (L) -- (T) -- (R);
+  \draw (R) arc[start angle=-10.7, end angle=190.7, x radius=155, y radius=62];
+  \draw[aux] (L) arc[start angle=190.7, end angle=349.3, x radius=155, y radius=62];
+  \draw[aux] (T) -- (O) -- (362,378);
+  \draw (207,356) -- (228,356) -- (228,378);
+  \node[anchor=west, inner sep=0pt, font=\fontsize{11}{13}\selectfont] at (121,263) {15 cm};
+  \node[font=\fontsize{11}{13}\selectfont] at (287,399) {6 cm};
+\end{tikzpicture}
+\end{document}

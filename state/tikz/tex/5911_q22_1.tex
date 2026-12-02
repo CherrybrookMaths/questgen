@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % x: n -> 160 + 12.15 n ; y: v -> 429 - 0.384 v
+  \foreach \v in {200,400,600,800,1000}{\draw[black!45] (160,{429-0.384*\v}) -- (889,{429-0.384*\v});}
+  \foreach \n in {20,40,60}{\draw[black!45] ({160+12.15*\n},429) -- ({160+12.15*\n},45);}
+  \draw (160,45) -- (160,429) -- (889,429);
+  \foreach \v in {0,200,...,1000}{\draw (153,{429-0.384*\v}) -- (160,{429-0.384*\v});
+    \node[anchor=east,font=\small] at (148,{429-0.384*\v}) {\v};}
+  \foreach \n in {0,20,40,60}{\draw ({160+12.15*\n},429) -- ({160+12.15*\n},436);
+    \node[anchor=north,font=\small] at ({160+12.15*\n},443) {\n};}
+  \draw[line width=0.9pt] (160,{429-0.384*400}) -- (889,{429-0.384*700});
+  \draw[line width=0.9pt] (160,429) -- (889,{429-0.384*900});
+  \node[anchor=west] at (895,84) {Line $l$};
+  \node[anchor=west] at (895,163) {$C=400+5n$};
+  \node[rotate=90,font=\small] at (42,237) {Amount (\$)};
+  \node[font=\small] at (513,528) {Number of People};
+\end{tikzpicture}
+\end{document}

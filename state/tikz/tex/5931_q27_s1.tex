@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (143,30); \coordinate (B) at (296,30); \coordinate (C) at (38,105);
+\coordinate (D) at (398,107); \coordinate (E) at (143,183); \coordinate (F) at (296,183);
+\draw[dotted] (A)--(B) (B)--(E) (B)--(D) (C)--(E);
+\draw[line width=0.9pt] (A)--(C) (A)--(E) (E)--(F) (F)--(B) (F)--(D);
+\foreach \v in {A,B,C,D,E,F} \node[pt] at (\v) {};
+\node at (143,10) {$A$}; \node at (296,10) {$B$}; \node at (16,105) {$C$};
+\node at (419,107) {$D$}; \node at (143,205) {$E$}; \node at (296,205) {$F$};
+\node at (70,49) {14}; \node at (218,10) {8}; \node at (373,46) {10}; \node at (122,108) {6};
+\node at (192,88) {11}; \node at (277,108) {4}; \node at (70,168) {16}; \node at (218,207) {6}; \node at (366,169) {4};
+\end{tikzpicture}
+\end{document}

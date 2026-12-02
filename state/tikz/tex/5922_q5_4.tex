@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, lab/.style={font=\fontsize{7.5}{9}\selectfont}, box/.style={font=\fontsize{9.5}{11}\selectfont}]
+  \def\r{22}
+  \draw (12,122) rectangle (160,176); \node[box] at (86,149) {Start};
+  \draw (1015,140) rectangle (1163,194); \node[box] at (1089,167) {End};
+  \foreach \p in {(310,150),(525,92),(698,168),(870,168)} \draw \p circle (\r);
+  \begin{scope}[even odd rule]
+    \clip (0,-20) rectangle (1200,320) (310,150) circle (\r) (525,92) circle (\r) (698,168) circle (\r) (870,168) circle (\r);
+    \draw (160,150) -- (310,150);
+    \draw (870,168) -- (1015,168);
+    \draw (310,150) .. controls (360,60) and (460,55) .. (525,92);
+    \draw (310,150) .. controls (420,190) and (580,190) .. (698,168);
+    \draw (525,92) .. controls (620,5) and (820,40) .. (870,168);
+    \draw (525,92) -- (698,168);
+    \draw (698,168) .. controls (740,205) and (830,205) .. (870,168);
+    \draw (310,150) .. controls (370,285) and (600,310) .. (698,168);
+  \end{scope}
+  \node[lab] at (222,135) {$A - 2$};
+  \node[lab] at (419,53) {$B - 3$};
+  \node[lab] at (472,158) {$C - 3$};
+  \node[lab] at (697,19) {$F - 8$};
+  \node[lab] at (632,111) {$D - 3$};
+  \node[lab] at (784,214) {$G - 4$};
+  \node[lab] at (480,284) {$E - 5$};
+  \node[lab] at (950,155) {$H - 2$};
+\end{tikzpicture}
+\end{document}

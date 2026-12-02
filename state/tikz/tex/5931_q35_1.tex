@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{9}{11}\selectfont]
+\coordinate (Q) at (272,41); \coordinate (T) at (509,41); \coordinate (P) at (37,275); \coordinate (R) at (272,275);
+\coordinate (U) at (509,275); \coordinate (W) at (745,275); \coordinate (S) at (272,512); \coordinate (V) at (509,512);
+\draw (P)--(Q)--(T)--(W)--(V)--(S)--(P); \draw (Q)--(S); \draw (T)--(V); \draw (P)--(W); \draw (R)--(T); \draw (S)--(U);
+\foreach \n in {Q,T,P,R,U,W,S,V} \fill (\n) circle (1.8pt);
+\node at (270,14) {$Q$}; \node at (509,14) {$T$}; \node at (14,276) {$P$}; \node at (253,298) {$R$};
+\node at (528,298) {$U$}; \node at (768,276) {$W$}; \node at (272,536) {$S$}; \node at (509,536) {$V$};
+\foreach \x/\y/\w in {136/140/2,390/18/3,255/157/2,373/140/8,527/157/1,645/140/7,155/256/1,390/256/9,627/256/2,
+  136/415/6,255/395/1,373/397/4,527/395/3,645/415/3,390/535/8} \node at (\x,\y) {\w};
+\end{tikzpicture}
+\end{document}

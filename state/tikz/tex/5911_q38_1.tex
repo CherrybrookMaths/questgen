@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \j in {1,...,11}{\draw[black!45,line width=0.5pt] (162,{547-7.667*5*\j})--(985,{547-7.667*5*\j});}
+\foreach \i in {1,...,4}{\draw[black!45,line width=0.5pt] ({162+164.6*\i},87)--({162+164.6*\i},547);}
+\draw (162,87) rectangle (985,547);
+\draw[line width=0.9pt] plot[smooth,domain=0:5,samples=90] ({162+164.6*\x},{547-7.667*(30+29*\x-7*\x*\x)});
+\foreach \t in {0,...,5}{\fill ({162+164.6*\t},{547-7.667*(30+29*\t-7*\t*\t)}) circle (4);}
+\foreach \t in {0,...,5}{\node at ({162+164.6*\t},572) {$\t$};}
+\foreach \v in {0,10,...,60}{\node[anchor=east] at (150,{547-7.667*\v}) {$\v$};}
+\node at (573,32) {Height of Projectile above Ground};
+\node at (573,637) {Time (s)};
+\node[rotate=90] at (48,318) {Height (m)};
+\end{tikzpicture}
+\end{document}

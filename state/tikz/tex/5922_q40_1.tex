@@ -1,0 +1,46 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,minimum size=0.635cm,inner sep=0pt,font=\normalsize},
+  el/.style={ellipse,draw,minimum width=1.778cm,minimum height=0.79cm,inner sep=0pt,font=\fontsize{6}{7}\selectfont},
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  mid/.default=0.58,
+  lb/.style={font=\small,inner sep=1pt}]
+\node[el] (VC) at (83,240) {Visitors Centre};
+\node[el,minimum width=1.83cm,minimum height=0.81cm] (L) at (1340,268) {Lookout};
+\node[nd] (R) at (342,78) {$R$};
+\node[nd] (U) at (598,42) {$U$};
+\node[nd] (V) at (840,112) {$V$};
+\node[nd] (T) at (622,265) {$T$};
+\node[nd] (X) at (1103,270) {$X$};
+\node[nd] (W) at (870,385) {$W$};
+\node[nd] (S) at (370,420) {$S$};
+\draw[mid] (VC)--(R);
+\draw[mid] (VC)--(S);
+\draw[mid] (R)--(U);
+\draw[mid] (R)--(T);
+\draw[mid] (U)--(V);
+\draw[mid] (S)--(T);
+\draw[mid] (T)--(V);
+\draw[mid] (T)--(X);
+\draw[mid] (T)--(W);
+\draw[mid] (V)--(X);
+\draw[mid] (V)--(L.west);
+\draw[mid] (W)--(X);
+\draw[mid] (X)--(L.west);
+\node[lb] at (222,124){84};
+\node[lb] at (258,380){88};
+\node[lb] at (453,37){45};
+\node[lb] at (495,150){45};
+\node[lb] at (712,35){49};
+\node[lb] at (520,360){92};
+\node[lb] at (712,154){23};
+\node[lb] at (915,242){32};
+\node[lb] at (797,328){45};
+\node[lb] at (915,192){28};
+\node[lb] at (1060,140){76};
+\node[lb] at (1035,345){48};
+\node[lb] at (1195,300){84};
+\end{tikzpicture}
+\end{document}

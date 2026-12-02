@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{8.5}{10}\selectfont]
+\foreach \k in {1,...,10} \draw[black!50,line width=0.4pt,dash pattern=on 0.6pt off 2pt] (97,{381-35.4*\k}) -- (458,{381-35.4*\k});
+\foreach \a/\h in {131/194,191/132,250/47,309/18,368/13} \draw[fill=black!18] (\a,381) rectangle ({\a+59},{381-1.77*\h});
+\draw (97,27)--(97,381)--(458,381)--(458,27);
+\foreach \v in {0,25,...,200} \draw (97,{381-1.77*\v}) -- ++(-6,0) node[left,inner sep=2pt]{\v};
+\foreach \v in {0,10,...,100} \draw (458,{381-3.54*\v}) -- ++(6,0) node[right,inner sep=2pt]{\v\%};
+\foreach \c/\t in {161/Chocolate,220.5/Strawberry,279.5/Rainbow,338.5/Pistachio,397.5/Vanilla}
+  \draw (\c,381) -- (\c,387) node[rotate=90,anchor=east,inner sep=2pt]{\t};
+\node[rotate=90] at (24,240) {Number of scoops sold};
+\node[rotate=90] at (546,240) {Cumulative percentage};
+\draw[line width=0.9pt] (161,211.0)--(220.5,95.4)--(279.5,54.2)--(338.5,38.4)--(397.5,27);
+\foreach \p in {(161,211.0),(220.5,95.4),(279.5,54.2),(338.5,38.4),(397.5,27)} \fill \p circle (2.3pt);
+\end{tikzpicture}
+\end{document}

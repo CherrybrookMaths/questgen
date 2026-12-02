@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.2921cm,y=0.2921cm]
+\draw[<->] (-12.8,0)--(13.4,0) node[right=1pt,font=\small]{$x$};
+\draw[->] (0,-5)--(0,13.1) node[above=1pt,font=\small]{$y$};
+\foreach \i in {-12,...,-1,1,2,...,12}{\draw (\i,-0.15)--(\i,0.15);}
+\foreach \j in {-4,...,-1,1,2,...,12}{\draw (-0.15,\j)--(0.15,\j);}
+\foreach \i in {-12,-8,-4,4,8,12}{\node[font=\small,anchor=north,inner sep=1pt] at (\i,-0.3){$\i$};}
+\foreach \j in {4,8,12}{\node[font=\small,anchor=east,inner sep=1pt] at (-0.25,\j){$\j$};}
+\node[font=\small,anchor=west,inner sep=1pt] at (0.25,-4){$-4$};
+\draw[line width=0.9pt] (-12,13)--(13,0.5);
+\draw[line width=0.9pt] (-1,-5)--(8,13);
+\node[pt] at (4,5){};
+\node[font=\small,anchor=west,inner sep=1pt] at (5.7,5.5){$(4,5)$};
+\node[font=\small] at (-8.8,14){$x+2y=14$};
+\node[font=\small] at (10,14){$y=2x-3$};
+\end{tikzpicture}
+\end{document}

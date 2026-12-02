@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\small]
+\draw[name path=road] plot[smooth,tension=0.6] coordinates {(15,50)(55,110)(77,170)(87,230)(84,300)(80,370)(84,440)(105,510)(150,595)};
+\draw (15,50)--(357,50)--(357,595)--(150,595);
+\foreach \yy in {188,323,460} {
+  \path[name path=hl] (0,\yy)--(357,\yy);
+  \draw[aux, name intersections={of=road and hl, by=P}] (P)--(357,\yy);
+}
+\draw[->] (427,300)--(427,50); \draw[->] (427,337)--(427,595);
+\node at (427,318) {100 m};
+\node at (212,22) {120 m}; \node at (213,160) {109 m}; \node at (213,297) {105 m};
+\node at (213,435) {104 m}; \node at (243,622) {90 m};
+\end{tikzpicture}
+\end{document}

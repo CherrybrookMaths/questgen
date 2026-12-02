@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (92,226); \coordinate (B) at (321,72); \coordinate (C) at (668,238);
+  \coordinate (D) at (669,470); \coordinate (E) at (391,478); \coordinate (F) at (239,410);
+  \coordinate (G) at (321,286); \coordinate (H) at (435,365);
+  \draw (F)--(A)--(B)--(G)--(H)--(C); \draw (H)--(E)--(D);
+  \foreach \p in {A,B,C,D,E,F,G,H}{\node[pt] at (\p) {};}
+  \node at (321,42) {$B$}; \node at (62,226) {$A$}; \node at (700,228) {$C$};
+  \node at (292,283) {$G$}; \node at (441,335) {$H$}; \node at (222,441) {$F$};
+  \node at (366,499) {$E$}; \node at (700,481) {$D$};
+  \node at (175,128) {11}; \node at (142,345) {10}; \node at (346,188) {8};
+  \node at (367,345) {3}; \node at (549,280) {4}; \node at (432,428) {3}; \node at (522,499) {7};
+\end{tikzpicture}
+\end{document}

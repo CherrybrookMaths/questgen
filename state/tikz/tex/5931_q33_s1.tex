@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{8.3}{10}\selectfont]
+\foreach \v in {20,40,...,240} {
+  \draw[black!45,line width=0.4pt,dash pattern=on 0.5pt off 2pt] ({67+2.823*\v},743)--({67+2.823*\v},{743-2.764*240});
+  \draw[black!45,line width=0.4pt,dash pattern=on 0.5pt off 2pt] (67,{743-2.764*\v})--({67+2.823*240},{743-2.764*\v});
+  \node[below,inner sep=3pt] at ({67+2.823*\v},746) {\v};
+  \node[left,inner sep=3pt] at (63,{743-2.764*\v}) {\v};}
+\draw[->] (67,743)--(790,743); \draw[->] (67,743)--(67,15);
+\node at (812,760) {$x$}; \node at (52,22) {$y$};
+\draw[line width=0.9pt] (67,{743-2.764*180})--({67+2.823*180},743);
+\draw[line width=0.9pt] (67,{743-2.764*220})--({67+2.823*110},743);
+\node at (183,172) {$2x+y=220$}; \node at (540,617) {$x+y=180$};
+\end{tikzpicture}
+\end{document}

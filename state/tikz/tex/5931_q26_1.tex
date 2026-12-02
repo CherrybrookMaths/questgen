@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4007cm,y=0.08001cm]
+\foreach \i in {2,4,...,20} \draw[black!45,dotted] (\i,0)--(\i,100);
+\foreach \j in {10,20,...,100} \draw[black!45,dotted] (0,\j)--(20,\j);
+\draw (0,100)--(0,0)--(20,0);
+\foreach \i [evaluate=\i as \lab using int(\i+16)] in {0,2,...,20} {\draw (\i,0)--(\i,1.6); \node[below] at (\i,0) {\lab};}
+\foreach \j [evaluate=\j as \lab using int(\j+100)] in {0,10,...,100} {\draw (0,\j)--(0.32,\j); \node[left] at (0,\j) {\lab};}
+\draw[line width=0.9pt] (1.6,0)--(17.6,100);
+\foreach \p in {(3,4),(4,24),(6,22),(6.8,41),(8,38),(9,32),(9.2,43),(10.7,64),(12,90),(14,80),(15.3,80),(15.9,94)}
+  \node[pt, inner sep=1.4pt] at \p {};
+\node at (10,-7.4) {Body Mass Index ($B$)};
+\node[rotate=90] at (-2.8,50) {Cholesterol Level ($C$)};
+\end{tikzpicture}
+\end{document}

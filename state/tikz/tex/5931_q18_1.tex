@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\def\X#1{\fpeval{82+(#1-12)*39.375}}
+\draw[<->] (5,238) -- (790,238);
+\foreach \v in {12,14,...,28} {\draw ({\X{\v}},230) -- ({\X{\v}},246); \node at ({\X{\v}},270) {\v};}
+\node at (397,298) {Temperature ($^\circ$C)};
+\begin{scope}[line width=0.9pt]
+\draw ({\X{17}},15) -- ({\X{17}},79); \draw ({\X{17}},47) -- ({\X{19}},47);
+\draw ({\X{19}},15) rectangle ({\X{25}},79); \draw ({\X{22}},15) -- ({\X{22}},79);
+\draw ({\X{25}},47) -- ({\X{27}},47); \draw ({\X{27}},15) -- ({\X{27}},79);
+\draw ({\X{13}},130) -- ({\X{13}},190); \draw ({\X{13}},160) -- ({\X{16}},160);
+\draw ({\X{16}},130) rectangle ({\X{23}},190); \draw ({\X{18}},130) -- ({\X{18}},190);
+\draw ({\X{23}},160) -- ({\X{27}},160); \draw ({\X{27}},130) -- ({\X{27}},190);
+\end{scope}
+\node[anchor=west] at (684,47) {Sydney};
+\node[anchor=west] at (684,160) {Melbourne};
+\end{tikzpicture}
+\end{document}

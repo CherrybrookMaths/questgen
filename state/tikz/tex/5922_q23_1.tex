@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.0509cm,y=0.16329cm]
+  % grid
+  \foreach \k in {1,...,69}{\draw[black!18,line width=0.4pt] (0,\k)--(12,\k);}
+  \foreach \k in {5,10,...,70}{\draw[black!40,line width=0.4pt] (0,\k)--(12,\k);}
+  \foreach \k in {1,3,...,11}{\draw[black!18,line width=0.4pt] (\k,0)--(\k,70);}
+  \foreach \k in {2,4,...,12}{\draw[black!40,line width=0.4pt] (\k,0)--(\k,70);}
+  % ticks
+  \foreach \k in {1,...,69}{\draw (0,\k)--(-0.07,\k);}
+  \foreach \k in {1,3,...,11}{\draw (\k,0)--(\k,-0.45);}
+  \foreach \k in {2,4,...,12}{\draw (\k,0)--(\k,-0.8);}
+  % axes
+  \draw[->] (0,0)--(12.35,0);
+  \draw[->] (0,0)--(0,70.7);
+  \draw[fill=white] (0,0) circle[radius=1.6pt];
+  \foreach \k in {2,4,...,12}{\node[font=\footnotesize] at (\k,-2.4) {\k};}
+  \foreach \k in {5,10,...,70}{\node[font=\footnotesize,anchor=east] at (-0.15,\k) {\k};}
+  \node[font=\large] at (0,74.2) {$S$};
+  \node[font=\large,anchor=west] at (12.42,0) {$A$};
+  \node[font=\footnotesize,rotate=90] at (-0.8,36.2) {Coordination Score};
+  \node[font=\footnotesize] at (6.13,-4.45) {Age (years)};
+  % lines
+  \draw[aux,->] (0,20)--(12.3,63.05);
+  \draw[dash pattern=on 3pt off 1.5pt on 0.8pt off 1.5pt,->] (0,24)--(12.3,58.4);
+  \node at (13.08,64.9) {Anika's line};
+  \node at (13.32,57.4) {David's line};
+  % points
+  \foreach \p in {(1,23),(2,28),(3,29),(4,34),(4,32),(5,40),(6,42),(7,41),(8,47),(9,56),(9,48),(10,55),(11,59),(11,58)}
+    {\fill \p circle[radius=2.1pt];}
+\end{tikzpicture}
+\end{document}

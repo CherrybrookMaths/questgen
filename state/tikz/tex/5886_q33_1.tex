@@ -1,22 +1,23 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\scriptsize,inner sep=1pt},w/.style={font=\scriptsize,inner sep=1pt}]
-  \coordinate (Pe) at (88,118); \coordinate (Ne) at (565,62); \coordinate (Du) at (472,138);
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{7.5}{9}\selectfont, inner sep=1pt}]
+  \coordinate (Pe) at (88,118); \coordinate (Nc) at (565,62); \coordinate (Du) at (472,138);
   \coordinate (Su) at (573,148); \coordinate (Mi) at (535,246); \coordinate (Ri) at (395,330);
-  \coordinate (Le) at (287,448); \coordinate (Yo) at (452,483);
-  \draw (Pe)--(Ne) (Pe)--(Du) (Pe)--(Mi) (Pe)--(Ri) (Pe)--(Le) (Du)--(Ne) (Ne)--(Su) (Du)--(Su)
-        (Du)--(Mi) (Du)--(Ri) (Su)--(Mi) (Mi)--(Ri) (Mi)--(Yo) (Ri)--(Le) (Ri)--(Yo) (Le)--(Yo);
-  \foreach \p in {Pe,Ne,Du,Su,Mi,Ri,Le,Yo} \fill (\p) circle (5.5);
-  \node[w] at (335,73) {72}; \node[w] at (333,118) {56}; \node[w] at (305,167) {68};
-  \node[w] at (260,217) {69}; \node[w] at (174,296) {84}; \node[w] at (497,97) {13};
-  \node[w] at (588,101) {12}; \node[w] at (530,131) {11}; \node[w] at (515,178) {20};
-  \node[w] at (436,183) {42}; \node[w] at (568,202) {15}; \node[w] at (476,300) {31};
-  \node[w] at (513,365) {46}; \node[w] at (329,378) {26}; \node[w] at (436,396) {22};
-  \node[w] at (372,481) {24};
-  \node[lab] at (60,102) {Penrith}; \node[lab] at (570,42) {Newcastle};
-  \node[lab] at (436,120) {Durham}; \node[lab,anchor=west] at (586,148) {Sunderland};
-  \node[lab,anchor=west] at (549,247) {Middlesbrough}; \node[lab,anchor=west] at (408,339) {Ripon};
-  \node[lab,anchor=east] at (275,453) {Leeds}; \node[lab,anchor=west] at (463,486) {York};
+  \coordinate (Le) at (286,448); \coordinate (Yo) at (451,483);
+  \draw (Pe)--(Nc) (Pe)--(Du) (Pe)--(Mi) (Pe)--(Ri) (Pe)--(Le)
+        (Du)--(Nc) (Nc)--(Su) (Du)--(Su) (Du)--(Mi) (Su)--(Mi) (Du)--(Ri)
+        (Ri)--(Mi) (Mi)--(Yo) (Ri)--(Le) (Ri)--(Yo) (Le)--(Yo);
+  \foreach \p in {Pe,Nc,Du,Su,Mi,Ri,Le,Yo} \fill (\p) circle[radius=5.5];
+  \node at (335,74) {$72$}; \node at (333,117) {$56$}; \node at (304,166) {$68$};
+  \node at (259,217) {$69$}; \node at (174,296) {$84$}; \node at (496,96) {$13$};
+  \node at (588,101) {$12$}; \node at (530,128) {$11$}; \node at (516,178) {$20$};
+  \node at (569,201) {$15$}; \node at (437,184) {$42$}; \node at (476,301) {$31$};
+  \node at (514,366) {$46$}; \node at (328,378) {$26$}; \node at (437,395) {$22$};
+  \node at (372,484) {$24$};
+  \node at (566,42) {Newcastle}; \node at (62,100) {Penrith}; \node at (434,117) {Durham};
+  \node[anchor=west] at (586,148) {Sunderland}; \node[anchor=west] at (549,246) {Middlesbrough};
+  \node[anchor=west] at (408,338) {Ripon}; \node[anchor=east] at (274,455) {Leeds};
+  \node[anchor=west] at (462,485) {York};
 \end{tikzpicture}
 \end{document}

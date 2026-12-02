@@ -1,17 +1,17 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{11}{13}\selectfont}]
   \coordinate (P) at (52,42); \coordinate (Q) at (185,248); \coordinate (R) at (357,248);
   \draw (P) -- (Q) -- (R) -- cycle;
   % angle at P
   \draw[->] ($(P)+(34:55)$) arc[start angle=34, end angle=57.2, radius=55];
-  \draw ($(P)+(42:55)$) -- (113,60);
-  \node[anchor=west, inner sep=1pt] at (113,56) {$23^\circ37'$};
+  \draw ($(P)+(46:55)$) -- (104,62);
+  \node[anchor=west, inner sep=1pt] at (104,57) {$23^\circ37'$};
   % theta
-  \draw[->] ($(Q)+(-122.8:46)$) arc[start angle=-122.8, end angle=0, radius=46];
-  \node at (199,234) {$\theta$};
-  \node at (252,128) {$54.1$ cm};
-  \node at (273,268) {$25$ cm};
+  \draw[->] ($(Q)+(-122.8:52)$) arc[start angle=-122.8, end angle=0, radius=52];
+  \node at (199,232) {$\theta$};
+  \node at (248,128) {$54.1$ cm};
+  \node at (270,268) {$25$ cm};
 \end{tikzpicture}
 \end{document}

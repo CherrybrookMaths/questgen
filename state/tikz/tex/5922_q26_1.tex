@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,minimum size=0.889cm,inner sep=0pt},
+  act/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{>}}}},
+  act/.default=0.55, lab/.style={font=\small}]
+  \node[draw,minimum width=1.70cm,minimum height=0.61cm,font=\large] (St) at (105,159) {Start};
+  \node[draw,minimum width=1.715cm,minimum height=0.61cm,font=\large] (En) at (1182,178) {End};
+  \node[nd] (A) at (313,159) {};
+  \node[nd] (B) at (512,103) {};
+  \node[nd] (C) at (788,85) {};
+  \node[nd] (D) at (675,176) {};
+  \node[nd] (E) at (980,178) {};
+  \node[nd] (F) at (722,295) {};
+  \foreach \n in {A,B,C,D,E,F}{\draw (\n.west)--(\n.east);}
+  \draw[act=0.62] (St.east)--(A.west);
+  \draw[act=0.5] (A.50) .. controls +(20,-38) and +(-50,-5) .. (B.175);
+  \draw[act=0.45] (B.30) .. controls +(50,-20) and +(-55,-12) .. (C.175);
+  \draw[act=0.5] (C.-40) .. controls +(40,15) and +(-30,-25) .. (E.135);
+  \draw[act=0.55] (B.-40) -- (D.140);
+  \draw[act=0.5] (A.-15) .. controls +(90,30) and +(-90,0) .. (D.180);
+  \draw[act=0.5] (D.0) -- (E.180);
+  \draw[act=0.5] (D.-70) -- (F.105);
+  \draw[act=0.45] (A.-45) .. controls +(50,80) and +(-110,0) .. (F.180);
+  \draw[act=0.5] (F.5) .. controls +(90,-5) and +(-25,30) .. (E.-130);
+  \draw[act=0.55] (E.0) -- (En.west);
+  \node[lab] at (225,142) {$M$ - 7};
+  \node[lab] at (422,70) {$N$ - 4};
+  \node[lab] at (708,50) {$R$ - 6};
+  \node[lab] at (895,92) {$V$ - 4};
+  \node[lab] at (632,116) {$Q$ - 3};
+  \node[lab] at (472,163) {$O$ - 3};
+  \node[lab] at (812,157) {$S$ - 9};
+  \node[lab] at (742,232) {$T$ - 3};
+  \node[lab] at (480,304) {$P$ - 5};
+  \node[lab] at (892,297) {$U$ - 5};
+  \node[lab] at (1060,155) {$W$ - 6};
+\end{tikzpicture}
+\end{document}

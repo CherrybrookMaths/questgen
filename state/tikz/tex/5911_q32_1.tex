@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,24}{\draw[black!22,line width=0.4pt] ({91+35*\i},118)--({91+35*\i},818);}
+\foreach \j in {1,...,20}{\draw[black!22,line width=0.4pt] (91,{818-35*\j})--(930,{818-35*\j});}
+\foreach \i in {1,...,6}{\draw[black!50,line width=0.5pt] ({91+140*\i},118)--({91+140*\i},818);}
+\foreach \j in {1,...,4}{\draw[black!50,line width=0.5pt] (91,{818-175*\j})--(930,{818-175*\j});}
+\foreach \i in {1,...,24}{\draw ({91+35*\i},811)--({91+35*\i},825);}
+\foreach \j in {1,...,20}{\draw (84,{818-35*\j})--(98,{818-35*\j});}
+\draw[->] (91,818)--(972,818);
+\draw[->] (91,818)--(91,78);
+\node[font=\large] at (990,816) {$s$};
+\node[font=\large] at (80,45) {$t$};
+\foreach \v/\x in {0/70,20/231,40/371,60/511,80/651,100/791,120/930}{\node[font=\large] at (\x,868) {$\v$};}
+\foreach \v in {1,2,3,4}{\node[font=\large] at (60,{818-175*\v}) {$\v$};}
+\fill (511,{818-175*7/6}) circle (7);
+\end{tikzpicture}
+\end{document}

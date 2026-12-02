@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{9.5}{11}\selectfont, inner sep=1pt}]
+  \coordinate (E) at (130,140); \coordinate (B) at (330,128); \coordinate (R) at (591,148);
+  \coordinate (M) at (283,220); \coordinate (T) at (70,260); \coordinate (S) at (215,323);
+  \coordinate (A) at (433,347); \coordinate (O) at (590,289); \coordinate (X) at (688,98); \coordinate (Y) at (752,192);
+  \draw[line width=0.9pt] plot[smooth cycle, tension=0.6] coordinates {(70,260) (62,190) (85,120) (170,68) (330,46) (520,58) (688,98) (740,135) (752,192) (742,240) (718,292) (660,342) (598,372) (470,395) (300,395) (170,362) (108,318)};
+  \draw (E)--(B) (B)--(R) (E)--(T) (E)--(M) (B)--(M) (R)--(M) (T)--(M) (M)--(O) (R)--(O)
+        (T)--(S) (S)--(M) (M)--(A) (S)--(A) (A)--(O);
+  \draw (R) .. controls (598,130) and (612,126) .. (640,124) .. controls (665,122) and (678,112) .. (X);
+  \draw (R) .. controls (600,170) and (622,178) .. (650,176) .. controls (690,170) and (738,166) .. (Y);
+  \foreach \p in {E,B,R,M,T,S,A,O,X,Y} \fill (\p) circle[radius=6];
+  \node at (462,28) {$25$}; \node at (712,82) {$X$}; \node at (773,136) {$2.5$}; \node[anchor=west] at (764,195) {$Y$};
+  \node at (575,403) {$22$}; \node at (612,110) {$3$}; \node at (690,190) {$5$}; \node at (577,130) {$R$};
+  \node at (47,273) {$T$};
+\end{tikzpicture}
+\end{document}

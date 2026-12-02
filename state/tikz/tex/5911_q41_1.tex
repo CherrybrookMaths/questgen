@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{188}\def\oy{660}\def\sx{72}\def\sy{118.75}
+\foreach \i in {1,...,22}{\draw[black!22,line width=0.4pt] ({\ox+\sx*0.5*\i},{\oy-5*\sy})--({\ox+\sx*0.5*\i},\oy);}
+\foreach \j in {1,...,20}{\draw[black!22,line width=0.4pt] (\ox,{\oy-\sy*0.25*\j})--({\ox+11*\sx},{\oy-\sy*0.25*\j});}
+\foreach \i in {2,4,...,10}{\draw[black!50,line width=0.5pt] ({\ox+\sx*\i},{\oy-5*\sy})--({\ox+\sx*\i},\oy);}
+\foreach \j in {1,...,5}{\draw[black!50,line width=0.5pt] (\ox,{\oy-\sy*\j})--({\ox+11*\sx},{\oy-\sy*\j});}
+\foreach \i in {1,...,22}{\draw ({\ox+\sx*0.5*\i},{\oy-6})--({\ox+\sx*0.5*\i},{\oy+6});}
+\foreach \j in {1,...,20}{\draw ({\ox-6},{\oy-\sy*0.25*\j})--({\ox+6},{\oy-\sy*0.25*\j});}
+\draw[->] (\ox,\oy)--(1015,\oy);
+\draw[->] (\ox,\oy)--(\ox,33);
+\foreach \v in {2,4,6,8,10}{\node at ({\ox+\sx*\v},702) {$\v$};}
+\foreach \v in {1,...,5}{\node at (155,{\oy-\sy*\v}) {$\v$};}
+\foreach \p/\q in {3/0.75,4/1.75,6/2,6/2.5,7/4,8/3.75}{\fill ({\ox+\sx*\p},{\oy-\sy*\q}) circle (7);}
+\node at (540,748) {Length (cm)};
+\node[rotate=90] at (90,360) {Width (cm)};
+\end{tikzpicture}
+\end{document}

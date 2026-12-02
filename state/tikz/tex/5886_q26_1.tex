@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\fontsize{9.5}{11}\selectfont]
+\coordinate (FL) at (85,307); \coordinate (FR) at (302,378); \coordinate (BL) at (259,220); \coordinate (BR) at (465,258);
+\coordinate (O) at (278,291); \coordinate (T) at (278,22);
+% hidden / construction lines
+\draw[aux] (T) -- (O);
+\draw[aux] (T) -- ($(FR)!0.5!(BR)$);
+\draw[aux] ($(FL)!0.5!(BL)$) -- ($(FR)!0.5!(BR)$);
+\draw[dash pattern=on 0.8pt off 1.6pt] ($(FL)!0.5!(FR)$) -- ($(BL)!0.5!(BR)$);
+% base and edges
+\draw (FL) -- (FR) -- (BR) -- (BL) -- cycle;
+\draw (T) -- (FL); \draw (T) -- (FR); \draw (T) -- (BR); \draw (T) -- (BL);
+% labels
+\node at (150,114) {$h$};
+\draw[->] (162,120) -- (272,192);
+\draw[<->] (77,322) -- (282,390);
+\node at (140,372) {24 cm};
+\node at (600,110) {DIAGRAM NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

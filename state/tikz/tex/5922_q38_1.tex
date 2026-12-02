@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.44069cm,y=0.44069cm]
+\draw[<->] (-12.6,0)--(12.6,0) node[right=1pt,font=\small]{$x$};
+\draw[<->] (0,-12.7)--(0,12.6) node[above=1pt,font=\small]{$y$};
+\foreach \i in {-12,...,-1,1,2,...,12}{\draw (\i,-0.12)--(\i,0.12); \draw (-0.12,\i)--(0.12,\i);}
+\foreach \i in {-12,-8,-4,4,8,12}{\node[font=\small,anchor=north,inner sep=1pt] at (\i,-0.25){$\i$}; \node[font=\small,anchor=east,inner sep=1pt] at (-0.25,\i){$\i$};}
+\end{tikzpicture}
+\end{document}

@@ -1,19 +1,19 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,w/.style={font=\footnotesize,inner sep=1pt}]
-  \coordinate (A) at (55,250); \coordinate (B) at (295,75); \coordinate (C) at (352,228);
-  \coordinate (D) at (237,370); \coordinate (E) at (557,108); \coordinate (F) at (525,375);
-  \coordinate (G) at (700,262);
-  \draw[black!45] (B)--(E) (B)--(C) (C)--(E) (D)--(C) (D)--(F);
-  \draw[line width=0.9pt] (A)--(B) (A)--(C) (A)--(D) (C)--(F) (F)--(G) (E)--(G);
-  \foreach \p in {A,B,C,D,E,F,G} \filldraw[fill=white] (\p) circle (26);
-  \node[w] at (60,205) {$A$}; \node[w] at (296,32) {$B$}; \node[w] at (355,178) {$C$};
-  \node[w] at (240,325) {$D$}; \node[w] at (558,63) {$E$}; \node[w] at (525,330) {$F$};
-  \node[w] at (708,213) {$G$};
-  \node[w] at (168,145) {10}; \node[w] at (425,62) {49}; \node[w] at (288,152) {30};
-  \node[w] at (213,216) {22}; \node[w] at (493,200) {10}; \node[w] at (655,148) {2};
-  \node[w] at (123,330) {7}; \node[w] at (322,322) {26}; \node[w] at (410,305) {4};
-  \node[w] at (630,357) {5}; \node[w] at (382,407) {22};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{10}{12}\selectfont, inner sep=1pt},
+  cab/.style={circle, draw, line width=0.6pt, minimum size=0.66cm, inner sep=0pt},
+  mst/.style={line width=0.9pt}, road/.style={line width=0.6pt, black!55}]
+  \node[cab] (A) at (55,251) {}; \node[cab] (B) at (297,78) {}; \node[cab] (C) at (354,233) {};
+  \node[cab] (D) at (240,378) {}; \node[cab] (E) at (560,122) {}; \node[cab] (F) at (527,384) {};
+  \node[cab] (G) at (700,272) {};
+  \draw[road] (B)--(E) (B)--(C) (C)--(E) (C)--(D) (D)--(F);
+  \draw[mst] (A)--(B) (A)--(C) (A)--(D) (C)--(F) (F)--(G) (E)--(G);
+  \node at (60,205) {$A$}; \node at (298,34) {$B$}; \node at (358,187) {$C$}; \node at (243,331) {$D$};
+  \node at (562,77) {$E$}; \node at (527,337) {$F$}; \node at (713,223) {$G$};
+  \node at (166,147) {$10$}; \node at (212,221) {$22$}; \node at (125,334) {$7$};
+  \node at (427,66) {$49$}; \node at (290,158) {$30$}; \node at (497,210) {$10$};
+  \node at (323,328) {$26$}; \node at (410,312) {$4$}; \node at (383,415) {$22$};
+  \node at (657,158) {$2$}; \node at (634,355) {$5$};
 \end{tikzpicture}
 \end{document}

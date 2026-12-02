@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, font=\fontsize{10}{12}\selectfont]
+\coordinate (R) at (352,390); \coordinate (PA) at (540,197); \coordinate (PB) at (165,238);
+% lakes
+\path[shade dense dots] plot[smooth cycle, tension=0.6] coordinates {(530,198) (548,165) (562,128) (600,118) (645,102) (686,95) (690,150) (690,197) (610,197)};
+\draw plot[smooth cycle, tension=0.6] coordinates {(530,198) (548,165) (562,128) (600,118) (645,102) (686,95) (690,150) (690,197) (610,197)};
+\path[shade dense dots] plot[smooth cycle, tension=0.6] coordinates {(36,256) (42,215) (60,185) (100,168) (148,147) (168,200) (186,236) (110,250)};
+\draw plot[smooth cycle, tension=0.6] coordinates {(36,256) (42,215) (60,185) (100,168) (148,147) (168,200) (186,236) (110,250)};
+\node at (612,148) {\halo{$A$}};
+\node at (98,200) {\halo{$B$}};
+% lines
+\draw (90,390) -- (630,390);
+\draw[aux,->] (352,495) -- (352,68);
+\draw (PB) -- (R) -- (PA);
+\draw (PB) -- (PA);
+\draw[->] (352,295) arc[start angle=-90,end angle=-45.8,radius=95];
+\node at (352,44) {North};
+\node at (352,512) {South};
+\node at (368,413) {$R$};
+\node at (212,312) {50 m};
+\node at (478,312) {220 m};
+\node at (376,330) {$55^\circ$};
+\node at (775,282) {DIAGRAM NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,30 +1,35 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  % n -> 163+14.833n ; P(millions) -> 662-73.5P
-  \foreach \i in {1,...,29} {\pgfmathparse{mod(\i,5)==0}\ifnum\pgfmathresult=0
-     \draw[black!35,line width=0.3pt,dash pattern=on 1pt off 1pt] ({163+14.833*\i},662) -- ({163+14.833*\i},74);\fi}
-  \foreach \j in {1,...,39} {\pgfmathparse{mod(\j,5)==0}\ifnum\pgfmathresult=0
-     \draw[black!35,line width=0.3pt,dash pattern=on 1pt off 1pt] (163,{662-14.7*\j}) -- (608,{662-14.7*\j});\fi}
-  \foreach \i in {1,...,6} \draw[black!60,line width=0.4pt] ({163+74.167*\i},662) -- ({163+74.167*\i},74);
-  \foreach \j in {1,...,8} \draw[black!60,line width=0.4pt] (163,{662-73.5*\j}) -- (608,{662-73.5*\j});
-  \draw[->] (163,662) -- (640,662);
-  \draw[->] (163,662) -- (163,38);
-  \node[anchor=south east,font=\small,inner sep=1pt] at (158,42) {$P$};
-  \node[anchor=north west,font=\small,inner sep=1pt] at (646,666) {$n$};
-  \foreach \j/\t in {0/0,1/1\,000\,000,2/2\,000\,000,3/3\,000\,000,4/4\,000\,000,5/5\,000\,000,6/6\,000\,000,7/7\,000\,000,8/8\,000\,000}
-     {\draw (156,{662-73.5*\j}) -- (163,{662-73.5*\j});
-      \node[anchor=east,font=\small,inner sep=2pt] at (154,{662-73.5*\j}) {$\t$};}
-  \foreach \i/\y in {0/2010,10/2020,20/2030,30/2040}
-     {\node[anchor=north,font=\small,align=center,inner sep=2pt] at ({163+14.833*\i},668) {$\i$\\(\y)};}
-  \node[font=\small] at (385,750) {Years};
-  \node[font=\small,rotate=90] at (30,370) {Population};
-  \draw[aux,line width=0.9pt] plot[domain=0:25,samples=90,smooth] ({163+14.833*\x},{662-220.5*1.04^\x});
-  \draw[line width=0.9pt] plot[domain=0:30,samples=90,smooth] ({163+14.833*\x},{662-220.5*1.02^\x});
-  \node[font=\small,anchor=south] at (522,52) {\halo{$P=A(1.04)^n$}};
-  \node[font=\small,anchor=south] at (565,198) {\halo{$P=A(b)^n$}};
-  \draw[aux] (100,815) -- (158,815); \node[anchor=west,font=\small] at (166,815) {Predicted population if the policy had not been introduced};
-  \draw (100,845) -- (158,845); \node[anchor=west,font=\small] at (166,845) {Predicted population with the policy introduced};
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\fontsize{8.5}{10}\selectfont, inner sep=1pt}]
+  % minor grid
+  \foreach \n in {1,...,30} {\pgfmathparse{mod(\n,5)==0?1:0}\ifnum\pgfmathresult=0
+    \draw[black!22, line width=0.3pt] ({162+14.767*\n},662) -- ({162+14.767*\n},75);\fi}
+  \foreach \k in {1,...,40} {\pgfmathparse{mod(\k,5)==0?1:0}\ifnum\pgfmathresult=0
+    \draw[black!22, line width=0.3pt] (162,{662-73.375*\k/5}) -- (605,{662-73.375*\k/5});\fi}
+  % major grid
+  \foreach \n in {5,10,...,30} \draw[black!50, line width=0.5pt] ({162+14.767*\n},662) -- ({162+14.767*\n},75);
+  \foreach \k in {1,...,8} \draw[black!50, line width=0.5pt] (162,{662-73.375*\k}) -- (605,{662-73.375*\k});
+  % axes
+  \draw[->] (162,662) -- (162,30);
+  \draw[->] (162,662) -- (642,662);
+  \foreach \k/\t in {0/0,1/1\,000\,000,2/2\,000\,000,3/3\,000\,000,4/4\,000\,000,5/5\,000\,000,6/6\,000\,000,7/7\,000\,000,8/8\,000\,000}
+    {\draw (156,{662-73.375*\k}) -- (162,{662-73.375*\k});
+     \node[anchor=east] at (153,{662-73.375*\k}) {$\t$};}
+  \foreach \n/\yr in {0/2010,10/2020,20/2030,30/2040}
+    {\draw ({162+14.767*\n},662) -- ({162+14.767*\n},668);
+     \node at ({162+14.767*\n},690) {$\n$};
+     \node at ({162+14.767*\n},713) {$(\yr)$};}
+  \node at (152,32) {$P$}; \node at (672,677) {$n$};
+  \node at (385,736) {Years};
+  \node[rotate=90] at (32,370) {Population};
+  % curves
+  \draw[aux, line width=0.9pt] plot[domain=0:25, samples=60, smooth] ({162+14.767*\x},{662-73.375*3*1.04^\x});
+  \draw[line width=0.9pt] plot[domain=0:30, samples=60, smooth] ({162+14.767*\x},{662-73.375*3*1.02^\x});
+  \node at (533,53) {$P=A(1.04)^n$};
+  \node at (614,243) {$P=A(b)^n$};
+  % legend
+  \draw[aux] (105,783) -- (150,783); \node[anchor=west, font=\fontsize{7.6}{9}\selectfont] at (156,783) {Predicted population if the policy had not been introduced};
+  \draw (105,818) -- (150,818); \node[anchor=west, font=\fontsize{7.6}{9}\selectfont] at (156,818) {Predicted population with the policy introduced};
 \end{tikzpicture}
 \end{document}

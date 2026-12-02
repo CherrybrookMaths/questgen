@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (157,30);
+  \coordinate (C) at (157,322);
+  \coordinate (B) at (352,322);
+  \draw (A) -- (C) -- (B) -- cycle;
+  \draw (157,294) -- (185,294) -- (185,322);
+  \draw (B) ++(-28,0) arc[start angle=180, end angle=236.3, radius=28];
+  \node at (298,303) {$75^\circ$};
+  \node at (117,186) {5 m};
+  \node[rotate=-56.3] at (283,180) {ladder};
+\end{tikzpicture}
+\end{document}

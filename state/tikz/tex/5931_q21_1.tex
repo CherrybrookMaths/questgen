@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\draw (104,305) -- (104,22) .. controls (195,20) and (255,128) .. (340,132)
+  .. controls (430,134) and (520,146) .. (577,155)
+  .. controls (680,170) and (775,240) .. (812,305) -- cycle;
+\draw[aux] (340,132) -- (340,305); \draw[aux] (577,155) -- (577,305);
+\foreach \x in {104,340,577} \draw (\x,289) -- (\x+16,289) -- (\x+16,305);
+\foreach \x in {222,459,694} \draw (\x,305) -- (\x,295);
+\draw (104,312) -- (104,332); \draw (812,312) -- (812,332);
+\draw (104,322) -- (405,322); \draw (476,322) -- (812,322);
+\node at (440,322) {30 m};
+\node at (60,162) {3.6 m};
+\node at (303,246) {2.2 m};
+\node at (538,236) {1.9 m};
+\end{tikzpicture}
+\end{document}

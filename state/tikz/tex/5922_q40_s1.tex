@@ -1,0 +1,72 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  nd/.style={circle,draw,minimum size=0.4318cm,inner sep=0pt,font=\footnotesize},
+  el/.style={ellipse,draw,minimum width=1.27cm,minimum height=0.52cm,inner sep=0pt,font=\fontsize{5}{6}\selectfont},
+  mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}},
+  mid/.default=0.58,
+  lb/.style={font=\scriptsize,inner sep=1pt},
+  cv/.style={font=\scriptsize\bfseries\itshape,inner sep=1pt,anchor=north}]
+\node[el] (VC) at (45,172) {Visitors Centre};
+\node[el,minimum width=0.98cm] (L) at (842,190) {Lookout};
+\node[nd] (R) at (218,70) {$R$};
+\node[nd] (U) at (383,47) {$U$};
+\node[nd] (V) at (537,88) {$V$};
+\node[nd] (T) at (397,186) {$T$};
+\node[nd] (X) at (705,190) {$X$};
+\node[nd] (W) at (558,265) {$W$};
+\node[nd] (S) at (233,280) {$S$};
+\draw[mid] (VC)--(R);
+\draw[mid] (VC)--(S);
+\draw[mid] (R)--(U);
+\draw[mid] (R)--(T);
+\draw[mid] (U)--(V);
+\draw[mid] (S)--(T);
+\draw[mid] (T)--(V);
+\draw[mid] (T)--(X);
+\draw[mid] (T)--(W);
+\draw[mid] (V)--(X);
+\draw[mid] (V)--(L.west);
+\draw[mid] (W)--(X);
+\draw[mid] (X)--(L.west);
+\node[lb] at (135,95){84};
+\node[lb] at (165,262){88};
+\node[lb] at (290,40){45};
+\node[lb] at (330,106){45};
+\node[lb] at (470,43){49};
+\node[lb] at (334,250){92};
+\node[lb] at (430,115){23};
+\node[lb] at (630,174){32};
+\node[lb] at (488,250){45};
+\node[lb] at (537,140){28};
+\node[lb] at (645,108){76};
+\node[lb] at (612,262){48};
+\node[lb] at (745,207){84};
+% minimum cuts
+\begin{scope}[aux]
+\draw plot[smooth] coordinates {(152,12) (168,70) (165,140) (152,200) (140,240)};
+\draw plot[smooth] coordinates {(275,12) (245,100) (215,190) (190,282)};
+\draw plot[smooth] coordinates {(190,62) (200,130) (230,200) (268,298)};
+\draw plot[smooth] coordinates {(305,12) (310,100) (300,200) (292,305)};
+\draw plot[smooth] coordinates {(345,10) (400,15) (418,50) (395,110) (365,160) (365,215) (378,252)};
+\draw plot[smooth] coordinates {(355,12) (360,60) (430,150) (440,200) (425,292)};
+\draw plot[smooth] coordinates {(440,10) (455,80) (462,160) (455,220) (450,262)};
+\draw plot[smooth] coordinates {(575,12) (585,100) (550,170) (510,250) (500,290)};
+\draw plot[smooth] coordinates {(612,10) (625,60) (600,130) (580,220) (588,312)};
+\draw plot[smooth] coordinates {(650,60) (680,150) (690,265)};
+\draw plot[smooth] coordinates {(780,135) (775,190) (762,248)};
+\end{scope}
+\node[cv] at (140,244){172};
+\node[cv] at (188,286){178};
+\node[cv] at (268,302){176};
+\node[cv] at (292,309){182};
+\node[cv] at (378,256){186};
+\node[cv] at (425,296){145};
+\node[cv] at (450,266){149};
+\node[cv] at (500,294){181};
+\node[cv] at (588,316){152};
+\node[cv] at (690,269){184};
+\node[cv] at (762,252){160};
+\end{tikzpicture}
+\end{document}

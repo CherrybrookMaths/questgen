@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4559cm,y=0.08636cm]
+\foreach \n in {1,...,29} {\pgfmathtruncatemacro\r{mod(\n,10)}\ifnum\r=0\else\draw[black!15,line width=0.4pt] (\n,0)--(\n,140);\fi}
+\foreach \c in {2,4,...,138} {\pgfmathtruncatemacro\r{mod(\c,10)}\ifnum\r=0\else\draw[black!15,line width=0.4pt] (0,\c)--(30,\c);\fi}
+\foreach \n in {10,20,30} \draw[black!35,line width=0.4pt] (\n,0)--(\n,140);
+\foreach \c in {10,20,...,140} \draw[black!35,line width=0.4pt] (0,\c)--(30,\c);
+\draw[->] (0,0)--(30.65,0); \draw[->] (0,0)--(0,143.5);
+\foreach \n in {1,...,29} \draw (\n,0.9)--(\n,-0.9);
+\foreach \c in {2,4,...,140} \draw (-0.12,\c)--(0.12,\c);
+\foreach \n in {10,20,30} \node[font=\scriptsize] at (\n,-3.6) {\n};
+\foreach \c in {10,20,...,140} \node[font=\scriptsize,anchor=east] at (-0.15,\c) {\c};
+\node[open pt,inner sep=1.2pt] at (0,0) {};
+\draw[line width=0.9pt,->] (0,0)--(22.2,144.3);
+\node[font=\large] at (0,147) {$C$}; \node[font=\large] at (31.3,0) {$N$};
+\end{tikzpicture}
+\end{document}

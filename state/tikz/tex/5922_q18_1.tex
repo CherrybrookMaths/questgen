@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \begin{scope}[shift={(127,626)}, x=0.30226cm, y=0.30353cm]
+    \foreach \v in {1,...,25} \draw[black!20, line width=0.4pt] (\v,0) -- (\v,25);
+    \foreach \v in {1,...,25} \draw[black!20, line width=0.4pt] (0,\v) -- (25,\v);
+    \draw[->] (0,0) -- (26,0) node[right, inner sep=1pt] {$x$};
+    \draw[->] (0,0) -- (0,25.7);
+    \foreach \v in {1,...,25} \draw (\v,-0.15) -- (\v,0.15);
+    \foreach \v in {2,4,...,24} \draw (\v,-0.3) -- (\v,0.3);
+    \foreach \v in {1,...,25} \draw (-0.15,\v) -- (0.15,\v);
+    \foreach \v in {5,10,...,25} {\draw (-0.3,\v) -- (0.3,\v); \node[anchor=east, font=\fontsize{10}{12}\selectfont] at (-0.35,\v) {\v};}
+    \foreach \s in {24,28,...,40} \node[anchor=north, font=\fontsize{8.5}{10}\selectfont] at (\s-18,-0.32) {\s};
+    \draw[line width=0.9pt] (4,0) -- (4,8) -- (8,8) -- (8,0)
+      (8,14) -- (12,14) -- (12,0) (8,8) -- (8,14)
+      (12,14) -- (12,19) -- (16,19) -- (16,0)
+      (16,19) -- (16,23) -- (20,23) -- (20,0)
+      (20,23) -- (20,25) -- (24,25) -- (24,0);
+  \end{scope}
+  \node[font=\fontsize{10}{12}\selectfont] at (433,692) {Score};
+  \node[rotate=90, font=\fontsize{10}{12}\selectfont] at (70,345) {Cumulative Frequency};
+\end{tikzpicture}
+\end{document}

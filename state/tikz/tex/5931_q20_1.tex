@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\coordinate (A) at (163,18); \coordinate (O) at (163,293);
+\draw (28,293) -- (A) -- (298,293);
+\draw[aux] (298,293) arc[start angle=0,end angle=-180,x radius=135,y radius=30];
+\draw (28,293) arc[start angle=180,end angle=360,x radius=135,y radius=30];
+\draw[aux] (A) -- (O);
+\draw (O) -- (298,293);
+\draw (163,279) -- (177,279) -- (177,293);
+\node at (268,135) {17 cm};
+\node at (130,200) {$h$ cm};
+\node at (230,307) {8 cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (12,235)--(1032,235);
+\foreach \v/\n in {0/3,1/2,2/4,3/2,4/2,5/1}{
+  \node[font=\large] at ({95+171*\v},262) {$\v$};
+  \foreach \k in {1,...,\n}{\fill ({95+171*\v},{261-52*\k}) circle (6);}}
+\end{tikzpicture}
+\end{document}

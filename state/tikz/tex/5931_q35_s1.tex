@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{8.6}{10}\selectfont]
+\coordinate (Q) at (240,100); \coordinate (T) at (440,100); \coordinate (P) at (38,300); \coordinate (R) at (240,300);
+\coordinate (U) at (440,300); \coordinate (W) at (640,300); \coordinate (S) at (240,500); \coordinate (V) at (440,500);
+\draw (P)--(Q)--(T)--(W)--(V)--(S)--(P); \draw (Q)--(S); \draw (T)--(V); \draw (P)--(W); \draw (R)--(T); \draw (S)--(U);
+\foreach \n in {Q,T,P,R,U,W,S,V} \fill (\n) circle (1.7pt);
+\node at (238,73) {$Q$}; \node at (440,73) {$T$}; \node at (17,301) {$P$}; \node at (222,322) {$R$};
+\node at (459,322) {$U$}; \node at (660,301) {$W$}; \node at (240,526) {$S$}; \node at (440,526) {$V$};
+\foreach \x/\y/\w in {115/180/2,340/80/3,222/200/2,319/180/8,459/200/1,562/180/7,140/282/1,340/282/9,541/282/2,
+  120/423/6,222/405/1,320/407/4,459/405/3,562/423/3,340/526/8} \node at (\x,\y) {\w};
+\foreach \x/\y/\w in {247/27/2,440/27/5,184/358/1,497/358/6,247/602/2,440/602/9}
+  \node[draw,minimum size=0.43cm,inner sep=0pt] at (\x,\y) {\w};
+\end{tikzpicture}
+\end{document}
