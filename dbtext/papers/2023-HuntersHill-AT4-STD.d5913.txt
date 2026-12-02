@@ -58,9 +58,9 @@ document
     needs_review: 0
     data_table 5913_q1_t1
       caption: stem-and-leaf plot of ages of players at the tennis centre
-      header_rows: 0
+      header_rows: 1
       label_col: 1
-      rows_json: [["0", "7 9"], ["1", "2 4 5 8 8 9"], ["2", "0 2 4 5 6 6 6 8"], ["3", "0 2 6 8"], ["4", "1 3 5"]]
+      rows_json: [["\\text{Stem}", "\\text{Leaf}"], ["0", "7 9"], ["1", "2 4 5 8 8 9"], ["2", "0 2 4 5 6 6 6 8"], ["3", "0 2 6 8"], ["4", "1 3 5"]]
       spans_json: []
     tag 2024 S11-098
       focus_area: Data analysis
@@ -692,7 +692,7 @@ document
     is_correct: 0
     key_source: extracted
   option B
-    latex: \$2251.50
+    latex: \$2251.05
     is_correct: 1
     key_source: extracted
   option C
@@ -748,12 +748,12 @@ document
       latex: |
         Profit is the selling amount minus the selling fee minus the purchase cost.
         $$\begin{aligned} \text{Cost} &= 950\times 5.80 = \$5510 \\ \text{Sale} &= 950\times 8.20 = \$7790 \\ \text{Profit} &= 7790-28.95-5510 \\ &= \$2251.05 \end{aligned}$$
-        The closest option is B, $\$2251.50$.
+        $\therefore$ B, $\$2251.05$.
       source_document_id: 5913
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"confidence": 0.8, "generated_note": "Calculation gives $2251.05 but option B reads $2251.50 (likely a transposition typo in the source); B is the keyed and nearest option. Possible source error to flag.", "self_check": "Recomputed with python-style arithmetic: 7790-5510-28.95=2251.05, not 2251.50."}
+      meta_json: {"confidence": 0.8, "edited_from_original": "Option B read $2251.50 in the paper (a transposed typo); corrected to $2251.05, the profit worked out in the solution. Checker 3 Dec: \"Correct answer b) to $2251.05 to match with the solution answer.\"", "self_check": "Recomputed with python-style arithmetic: 7790-5510-28.95=2251.05, not 2251.50."}
     difficulty
       band: 3
       wm: UF
@@ -1765,7 +1765,7 @@ document
     caption: trapezium with semicircle; top 10 cm, bottom 17 cm, diameter 24 cm
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Trapezium (top 10 cm, bottom 17 cm, slanted left side) with a semicircle on the right, diameter 24 cm. The two short dashed segments of the diameter use house aux dashes (rule 3), and the 10 cm and 17 cm split dimension arrows have filled heads (rule 4). The crop's red is drawn in black (rule 6). I drew the semicircle as a true circle of radius half of 190 px; the crop's curve bulges slightly wider, which is the leftover red/blue on the right. Label check passes.
+    redraw_notes: Trapezium (top 10 cm, bottom 17 cm, slanted left side) with a semicircle on the right, diameter 24 cm. The two short dashed segments of the diameter use house aux dashes (rule 3), and the 10 cm and 17 cm split dimension arrows have filled heads (rule 4). The crop's red is drawn in black (rule 6). I drew the semicircle as a true circle of radius half of 190 px; the crop's curve bulges slightly wider, which is the leftover red/blue on the right. Label check passes. Checker 3 Dec (2023-HuntersHill-AT4-STD-Q19): "Make the dotted line continue through the whole shape and move the label "24" next to the dotted line" -> the dashed diameter now runs the full height from top to bottom and "24 cm" sits just left of it, inside the trapezium (the semicircle side is too narrow to clear the arc).
   part -  id 14898
     ordinal: 1
     latex: |
@@ -3198,7 +3198,7 @@ document
     caption: bearings diagram C, L, W
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Triangle C, L, W at the crop's positions (not to true bearings, rule 1). North arrows are 0.6pt lines with filled latex heads (the crop's heavy arrows are thinned, rules 3 and 4). The 65° and 165° marks are dotted arcs centred on the vertex, running from north to the leg. Labels: '16 km', '19 km', bold N, and bold italic C, L, W. Rules 1, 3, 4, 14, 22.
+    redraw_notes: Triangle C, L, W at the crop's positions (not to true bearings, rule 1). North arrows are 0.6pt lines with filled latex heads (the crop's heavy arrows are thinned, rules 3 and 4). The 65° and 165° marks are dotted arcs centred on the vertex, running from north to the leg. Labels: '16 km', '19 km', bold N, and bold italic C, L, W. Rules 1, 3, 4, 14, 22. Checker 3 Dec (2023-HuntersHill-AT4-STD-Q29): "Instead of using dotted lines to show the angles, use a solid line." -> the 65 and 165 degree angle arcs are now solid 0.6pt lines instead of dotted.
   part a  id 14920
     ordinal: 1
     latex: Show that the size of $\angle CLW$ is $80^\circ$.

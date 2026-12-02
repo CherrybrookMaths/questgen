@@ -1929,14 +1929,11 @@ document
     source_document_id: 6035
     prompt_version: parse-v1
     criteria_json: [[4, "Correct answer"], [3, "Finds the lower fence, or equivalent merit"], [2, "Finds $Q_1$, $Q_3$ and the $IQR$, or equivalent merit"], [1, "Finds the median, or equivalent merit"]]
-    meta_json: {"format_note": "Rubric written by us. Stem-and-leaf table not visible, values as in source."}
+    meta_json: {"edited_from_original": "Checker 3 Dec: the stem-and-leaf plot now carries its \"Messages\" title and Stem/Leaf headings, as in the paper.", "format_note": "Rubric written by us. Stem-and-leaf table not visible, values as in source."}
   part -  id 15215
     ordinal: 1
     latex: |
       Data was collected from 20 people on the number of messages they sent in the last month. The set of data collected is displayed in the stem and leaf plot.
-
-      Messages
-
       \extable{6035_q22_t1}
 
       Is 20 an outlier for this set of data? Justify your answer using suitable calculations.
@@ -1944,10 +1941,10 @@ document
     needs_review: 0
     data_table 6035_q22_t1
       caption: stem-and-leaf plot of messages sent
-      header_rows: 0
+      header_rows: 2
       label_col: 1
-      rows_json: [["2", "0"], ["3", "0 2"], ["4", "0 0 0 2 5 5 6"], ["5", "0 0 0 1 2 2 2"], ["6", "0 2"], ["7", "0"]]
-      spans_json: []
+      rows_json: [["\\text{Messages}", ""], ["\\text{Stem}", "\\text{Leaf}"], ["2", "0"], ["3", "0 2"], ["4", "0 0 0 2 5 5 6"], ["5", "0 0 0 1 2 2 2"], ["6", "0 2"], ["7", "0"]]
+      spans_json: [[0, 0, 2]]
     tag 2024 S11-098
       focus_area: Data analysis
       dot_point: Interpret and analyse dot plots, line graphs, sector graphs, stem-and-leaf plots, back-to-back stem-and-leaf plots and divided bar charts related to real-world applications
@@ -2869,11 +2866,11 @@ document
     source_document_id: 6035
     prompt_version: parse-v1
     criteria_json: [[3, "Correct answer"], [2, "Finds the time difference and applies it, or equivalent merit"], [1, "Finds the time difference, or equivalent merit"]]
-    meta_json: {"format_note": "I changed the source's '16 hrs behind' to 14 hrs to match the answer; check.", "source_flag": "Source states Chicago is 16 hrs behind then 14 hrs ahead; the final answer (7 pm Saturday 26th) uses a 14 hour difference. Wording kept consistent with the 14 hour result, but the source's '16 hrs behind' looks inconsistent."}
+    meta_json: {"edited_from_original": "The paper printed Sydney as 151°W; corrected to 151°E (checker 3 Dec).", "format_note": "I changed the source's '16 hrs behind' to 14 hrs to match the answer; check.", "source_flag": "Source states Chicago is 16 hrs behind then 14 hrs ahead; the final answer (7 pm Saturday 26th) uses a 14 hour difference. Wording kept consistent with the 14 hour result, but the source's '16 hrs behind' looks inconsistent."}
   part -  id 15228
     ordinal: 1
     latex: |
-      Sandy is on a holiday in Chicago ($088^{0}W$) and wants to stream a Matilda's World Cup match which is played in Sydney ($151^{0}W$) on Sunday 27th August and starts at 9:00 am.
+      Sandy is on a holiday in Chicago ($088^{0}W$) and wants to stream a Matilda's World Cup match which is played in Sydney ($151^{0}E$) on Sunday 27th August and starts at 9:00 am.
 
       Chicago is located at UTC $-5$ and Sydney at UTC $+10$.
 
@@ -3252,7 +3249,7 @@ document
       caption: solution sketch: hand-drawn weighted network of campsites with spanning tree highlighted
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Hand-drawn weighted network redrawn cleanly: vertices C, D, E, F, G as dots (instead of the hand-drawn ovals) at the sketch's positions, all 7 weighted edges from the solution. The minimum spanning tree CD 3, CF 3, FE 2, GE 5 (total 13) is drawn at 0.9pt with a parallel 0.6pt line, like the teacher's double lines. Weights 6, 7 and 5 moved slightly off their edges (rule 11). G's label is below its vertex instead of above, to keep it clear of edges CG and FG. The score is low because of the handwriting, hand-drawn oval vertices and wobbly double strokes, which were deliberately not copied (rules 10, 17). A third render only moved the label 5 so the label check passes.
+      redraw_notes: Hand-drawn weighted network redrawn cleanly: vertices C, D, E, F, G as dots (instead of the hand-drawn ovals) at the sketch's positions, all 7 weighted edges from the solution. The minimum spanning tree CD 3, CF 3, FE 2, GE 5 (total 13) is drawn at 0.9pt with a parallel 0.6pt line, like the teacher's double lines. Weights 6, 7 and 5 moved slightly off their edges (rule 11). G's label is below its vertex instead of above, to keep it clear of edges CG and FG. The score is low because of the handwriting, hand-drawn oval vertices and wobbly double strokes, which were deliberately not copied (rules 10, 17). A third render only moved the label 5 so the label check passes. Checker 3 Dec (2023-StGeorge-AT4-STD-Q33): "Remove the extra lines, the connection between each letter should only have one line" -> Removed the parallel second line on the four spanning-tree edges; each connection is now one line, the tree edges still 0.9pt.
     difficulty
       band: 2
       wm: UF
