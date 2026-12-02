@@ -264,7 +264,7 @@ def run_rounds(api, jobs):
             except Exception as e:
                 if billing_error(e): raise BillingStop(f'BILLING STOP (round {rnd}): {e}')
                 raise
-            json.dump({'batch_id': mb.id, 'ids': sorted(ids), 'submitted': sub}, open(infl, 'w'))
+            os.makedirs(os.path.dirname(infl), exist_ok=True); json.dump({'batch_id': mb.id, 'ids': sorted(ids), 'submitted': sub}, open(infl, 'w'))
             print(f'  round {rnd}: {len(ids)} requests, batch {mb.id}', flush=True)
         while mb.processing_status != 'ended':
             time.sleep(15)
