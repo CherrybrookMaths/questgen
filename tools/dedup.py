@@ -422,6 +422,7 @@ def recheck(db, docs=None, dry=False, quiet=False, floor=None):
         s = pair_score(db, a, b)
         new, why = classify(db, a, b, s, floor)
         new = new or rel   # a recorded pair stays linked
+        if rel in ('duplicate', 'check') and new not in ('duplicate', 'check'): new = 'check'   # owner 2 Dec (main): never let a recorded or waiting pair through
         out.append((a, b, s, rel, new, why))
         if not dry and (new != rel or round(s, 3) != sim):
             db.execute('update related_questions set relation=?, similarity=? where question_id=? and related_id=?', (new, round(s, 3), a, b))
@@ -514,6 +515,17 @@ def main(argv):
     for (a, b), s in sorted(cand.items()):
         rel, why = classify(db, a, b, s, floor)
         if rel: rows.append((a, b, round(s, 3), rel, why))
+    # owner 2 Dec: "there are still old flags back open" / "This should never allow duplicates through. be conservative": a pair already
+    # recorded as a duplicate (its copy hidden, never reviewed on its own) is never let through as different by a later run: at worst it goes
+    # to the checker ('check'), so an old paper never reopens with a copy nobody reviewed
+    olddup = {tuple(sorted(r[:2])): r[2] for r in db.execute("select question_id, related_id, similarity from related_questions where relation in ('duplicate', 'check')")}   # a pair waiting for the checker stays there too: only his call clears it
+    if NEW: olddup = {k: v for k, v in olddup.items() if k[0] in newq or k[1] in newq}
+    seen = set()
+    for i, r in enumerate(rows):
+        k = tuple(sorted(r[:2])); seen.add(k)
+        if k in olddup and r[3] not in ('duplicate', 'check'): rows[i] = (r[0], r[1], r[2], 'check', 'was a recorded duplicate (owner 2 Dec)')
+    for (a, b), sim in olddup.items():
+        if (a, b) not in seen: rows.append((a, b, sim, 'check', 'was a recorded duplicate (owner 2 Dec)'))
     if not dry:
         if NEW:
             _ids = ','.join(map(str, newq)) or '0'
