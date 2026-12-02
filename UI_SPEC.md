@@ -133,6 +133,9 @@ See also the table rules in IMPORT_PLAYBOOK.
 - Headers wrap only where the paper wraps them.
 - Columns are equal width only in number tables.
 - Split corner cells look like the paper ("table needs to look identical with that split down the cell"). Keep the period/rate box small.
+  2 Dec (checker on 2026 HSC Q27: "period rate column very wide"; owner: "fix the page code."): the corner column is 1.4x the wider label
+  (it was both labels side by side, 24 Nov), and the cell grows taller only as far as needed to keep each label 5 px clear of the slanted
+  line (01_core.js fitDiag). Measured on the 19 split-corner tables of the Standard bank: 15-28% narrower, most rows the same height.
   Checker 24 Nov (2026 HSC Std Q27): "Fix the labels as they are touching the slanted line": the two labels sit in opposite corners of a
   2x2 grid with equal columns and a gap, so the corner-to-corner line runs between them (page_src/css/03_question.css `.dgw`).
   Checker 24 Nov, fourth round (2021 Ryde AT4 Q12): "NO NO NO. I want noel to sit left of the line but right of the diagonal line like the
