@@ -242,14 +242,19 @@ const DUPQ={i:0,sig:'',
   hold(q){return (q.dq||[]).some(([id])=>{const o=QG.byId.get(id);if(!o)return false;const v=DUPQ.call(q,o);return v!=='different'&&!(v==='same'&&DUPQ.keepOf(q,o)===(q.key||'q'+q.id))})},
   // every pair waiting, in bank order (a paper's pairs together): q the newer copy (held), o the older one, s the wording score
   pairs(){return B.questions.filter(q=>q.dq&&!q.dup_of).flatMap(q=>DUPQ.pending(q).map(([o,s])=>({q,o,s})))},
-  side(x,tag){return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag}</span></h3>${qBody(x,'bank')}</section>`},
+  // owner 2 Dec ("What if we choose the question which is newer but it hasn't been approved yet?" -> "yes I want that"): each side says
+  //   whether that copy is approved; keeping a copy that is not approved hides the approved one, so the question leaves the Bank and
+  //   exams until it is approved, and the keep button says so
+  ok(x){return qState(x)==='approved'},
+  side(x,tag){const a=DUPQ.ok(x);return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag} · <span class="rv-cp-st ${a?'ok':'warn'}">${a?'approved':'not approved yet'}</span></span></h3>${qBody(x,'bank')}</section>`},
+  keepBtn(n,x,other){const warn=!DUPQ.ok(x)&&DUPQ.ok(other);return `<button class="act ${warn?'warn':'ok'}" type="button" data-cpkeep="${n}"${warn?' title="This copy is not approved yet: the approved one is hidden, so the question leaves the Bank and exams until this copy is approved"':''}><kbd>${n}</kbd> Keep ${n===1?'left':'right'}${warn?' (not approved yet: out of the Bank until approved)':''}</button>`},
   render(){const box=$('#copiesBox');if(!box||!B)return;const P=DUPQ.pairs(),N=P.length;DUPQ.i=Math.min(Math.max(0,DUPQ.i),Math.max(0,N-1));const x=P[DUPQ.i];
     const sig=N+'|'+(x?x.q.id+'~'+x.o.id:'');if(sig===DUPQ.sig&&box.firstElementChild)return;DUPQ.sig=sig;   // a live snapshot with nothing new redraws nothing
     if(!x){box.innerHTML='<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div>';return}
     box.innerHTML=`<div class="rv-cp-top"><h2>Possible copies</h2><span class="rv-cp-n">Pair ${DUPQ.i+1} of ${N} · ${Math.round(x.s*100)}% the same wording</span>
       <span class="rv-cp-nav"><button class="act ghost" type="button" data-cpnav="-1"${DUPQ.i?'':' disabled'} title="Previous pair (J or ←)">←</button><button class="act ghost" type="button" data-cpnav="1"${DUPQ.i<N-1?'':' disabled'} title="Next pair (K or →)">→</button></span></div>
       <div class="rv-cp-pair">${DUPQ.side(x.o,'older')}${DUPQ.side(x.q,'newer · out of exams until you decide')}</div>
-      <div class="row rv-cp-act">${DUPQ.picking?`<span class="rv-cp-ask">Same question. Keep which one?</span><button class="act ok" type="button" data-cpkeep="1"><kbd>1</kbd> Keep left</button><button class="act ok" type="button" data-cpkeep="2"><kbd>2</kbd> Keep right</button><button class="act ghost" type="button" data-cpkeep="0"><kbd>Esc</kbd> Back</button>`
+      <div class="row rv-cp-act">${DUPQ.picking?`<span class="rv-cp-ask">Same question. Keep which one?</span>${DUPQ.keepBtn(1,x.o,x.q)}${DUPQ.keepBtn(2,x.q,x.o)}<button class="act ghost" type="button" data-cpkeep="0"><kbd>Esc</kbd> Back</button>`
         :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}</div>`;
     $$('#copiesBox [data-cpq]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.cpq),'bank'));typeset(box);
     const nx=P[DUPQ.i+1];if(nx)QG.need([nx.q,nx.o])},   // the next pair's text loads while this one is read

@@ -1820,6 +1820,9 @@ what the page does with the middle one ('check').
   S no longer stores the call at once; it asks "Keep which one?" with 1 (keep left, the older copy) and 2 (keep right, the newer copy),
   Esc goes back. The call stores `keep` = the kept copy's key; build_bank hides the other one, and that choice beats both the usual
   score and the paper-filed-twice flip. Kept newer: it is free for exams at once.
+  Each side also says "approved" or "not approved yet" (owner 2 Dec: "What if we choose the question which is newer but it hasn't
+  been approved yet?" -> "yes I want that"). Keeping a copy that is not approved hides the approved one, so the question leaves the Bank
+  and exams until that copy is approved; its keep button says so.
 - **An approval carries across courses** (owner 2 Dec, on Standard papers reopened by the copies above: "carry it over, come on."). A
   question with the same key in the other course (`q.xc` = [twin id, twin's paper key], build_bank.py) counts as approved, its own
   diagrams included, once the twin is approved: the shared k_ doc says approved, or the twin's paper was approved in one click. Not while
