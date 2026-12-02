@@ -50,10 +50,12 @@ function slpLeaves(c,right){const toks=_slpT(c).replace(/\\[ ;:,!]|\\quad|~/g,' 
 function slpHTML(t){const rows=t.rows||[];if(!rows.length)return '';const h0=rows[0].map(c=>_slpT(c).toLowerCase());
   const head2=h0.length>=2&&h0[0]==='stem'&&h0[1].startsWith('leaf'), mi=h0.indexOf('stem'), head3=h0.length===3&&mi===1;
   const capOK=/stem.?and.?leaf/i.test(t.cap||'');if(!capOK&&!head2&&!head3)return '';
+  // checker 2 Dec (2022 Pymble AT4 Q32): "There is no title \"jumping height (cm)\" in the stem plot.": a back-to-back plot's middle
+  //   heading (the variable over the stems, as printed) is shown; only a bare "Stem" stays hidden
   const back=head3||/back.?to.?back/i.test(t.cap||'');
   const hasHead=head2||head3||(t.hr>0&&rows[0].some(c=>/[a-z]{2}/i.test(_slpT(c))));
   const body=hasHead?rows.slice(1):rows, lab=hasHead?rows[0].map(_slpT):null;
-  if(back){const hd=lab?`<thead><tr><th class="l">${esc(lab[0]==='Leaf'?'':lab[0])}</th><th class="s"></th><th class="r">${esc(lab[2]==='Leaf'?'':lab[2]||'')}</th></tr></thead>`:'';
+  if(back){const hd=lab?`<thead><tr><th class="l">${esc(lab[0]==='Leaf'?'':lab[0])}</th><th class="s">${esc(/^stem$/i.test(lab[1]||'')?'':lab[1]||'')}</th><th class="r">${esc(lab[2]==='Leaf'?'':lab[2]||'')}</th></tr></thead>`:'';
     return `<div class="dtwrap"><table class="slp slp2">${hd}<tbody>${body.map(r=>`<tr><td class="l">${slpLeaves(r[0])}</td><th scope="row" class="s">${esc(_slpT(r[1]))}</th><td class="r">${slpLeaves(r.slice(2).join(' '))}</td></tr>`).join('')}</tbody></table></div>`}
   const hd=lab?`<thead><tr><th class="s">${esc(lab[0]||'Stem')}</th><th class="r">${esc(lab[1]||'Leaf')}</th></tr></thead>`:'';
   return `<div class="dtwrap"><table class="slp">${hd}<tbody>${body.map(r=>`<tr><th scope="row">${esc(_slpT(r[0]))}</th><td>${slpLeaves(r.slice(1).filter(x=>_slpT(x)!=='').join(' '))}</td></tr>`).join('')}</tbody></table></div>`}
