@@ -43,6 +43,11 @@ ACTIVE = ('requested', 'running')
 
 def read(src, coll, db, table):
     """[(key, doc)] from the export folder (src/<coll>/*.json), else (no such folder in it) the page_<coll> mirror."""
+    # 2 Dec: CLAUDE.md L3 passes the collection folder itself (work/pagedb_export_<date>/reviews); read() looked for reviews/reviews,
+    # fell back to the stale page_reviews mirror without a word and image_lifecycle found 0 of 99 papers cleared (37 were): the
+    # s21 publish came out 282.8 MB, over the 256 MB version limit. Either form works now, and a missing folder is said out loud.
+    if src and os.path.basename(os.path.normpath(src)) == coll and not os.path.isdir(os.path.join(src, coll)): src = os.path.dirname(os.path.normpath(src))
+    if src and not os.path.isdir(os.path.join(src, coll)): print(f'import_next.read: no {coll}/ folder in {src}; using the {table} mirror', file=sys.stderr)
     if src and os.path.isdir(os.path.join(src, coll)):
         out = []
         for f in sorted(glob.glob(os.path.join(src, coll, '*.json'))):
