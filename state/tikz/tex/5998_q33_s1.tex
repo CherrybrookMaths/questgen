@@ -11,8 +11,8 @@
 \draw[mid] (A)--(B); \draw[mid] (C)--(B); \draw[mid] (C)--(E); \draw[mid] (B)--(E);
 \draw[mid] (B)--(D); \draw[mid] (D)--(E); \draw[mid] (E)--(F);
 \foreach \p in {S,A,C,F,T,B,E,D} \node[v] at (\p) {};
-% capacity | flow boxes (checker 3 Dec), and names
-\newcommand\fc[3]{\node[inner sep=0pt] at (#1) {\setlength\arrayrulewidth{0.6pt}\setlength\tabcolsep{3pt}\begin{tabular}{|c|c|}\hline $#2$ & $\mathbf{#3}$\\\hline\end{tabular}};}
+% capacity crossed out, flow written beside it (checker 3 Dec; 4 Dec: no boxes)
+\newcommand\fc[3]{\node[inner sep=1pt] (o) at ($(#1)+(-12,0)$) {\sbox0{$#2$}\kern1pt\rlap{\usebox0}\kern-1pt\rule[0.6ex]{\dimexpr\wd0+2pt}{0.6pt}}; \node[inner sep=1pt,anchor=west] at ($(o.east)+(6,0)$) {$\mathbf{#3}$};}
 \node at (283,90) {$A$}; \node at (686,93) {$C$}; \node at (932,95) {$F$};
 \node[anchor=east] at (97,113) {Start}; \node[anchor=west] at (1107,117) {Finish};
 \node at (335,290) {$B$}; \node at (710,292) {$E$}; \node at (522,433) {$D$};

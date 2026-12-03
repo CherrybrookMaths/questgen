@@ -1,6 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
-\newcommand\st[1]{\ooalign{$#1$\cr\hidewidth\raisebox{0.15ex}{\rotatebox{32}{\scalebox{1.7}[0.7]{--}}}\hidewidth\cr}}
+% 4 Dec checker: "Make the line that crosses out the numbers clearer and bolder.": the strike is a 0.9pt rule (house maximum)
+\newcommand\st[1]{\ooalign{$#1$\cr\hidewidth\raisebox{0.6ex}{\rotatebox[origin=c]{32}{\rule[-0.45pt]{1.35em}{0.9pt}}}\hidewidth\cr}}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
   \tikzset{mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}}

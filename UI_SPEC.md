@@ -146,6 +146,7 @@ See also the table rules in IMPORT_PLAYBOOK.
   sized for both labels side by side plus a gap (01_core.js cellMinW, flag check 3:30 pm): sized for one label, 2026 HSC Std Q27's
   "Periods (n)" crossed the slanted line by 3.3 px.
 - A stem-and-leaf plot renders as a plot ("the stem and leaf is not a table").
+  Checker 4 Dec (2023 St George AT4 Q22): "You do not need the first \"Leaf\" title. Just make the overarching title \"Messages\" and have the \"Stem and leaf\" titles underneath."; (2020 Caringbah AT4 Q18) "Include the overarching title \"heart rate\"": a title row stored above the Stem | Leaf heading row prints centred above the plot as its title.
 - Captions use LaTeX text mode ("I can see \textbf in the table heading").
 - Solution diagrams Claude drew have no original to compare against, so they are shown alone ("I cannot see the x-axis").
 

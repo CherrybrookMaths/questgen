@@ -27,8 +27,10 @@
   \draw[act=0.55] (E.0) -- (En.west);
   \foreach \n/\u/\d in {A/7/7,B/11/11,C/17/19,D/14/14,E/23/23,F/17/18}{
     \node[num,anchor=south] at ($(\n)+(0,-4)$) {\u};\node[num,anchor=north] at ($(\n)+(0,4)$) {\d};}
-  \node[num] at (52,108) {0};\node[num] at (52,180) {0};
-  \node[num] at (878,122) {29};\node[num] at (878,193) {29};
+  % start and end times: one box each, value over value with a dividing line (4 Dec checker)
+  \foreach \x/\y/\v in {72/82/0,868/96/29}{
+    \draw (\x-23,\y-33) rectangle (\x+23,\y+33); \draw (\x-23,\y)--(\x+23,\y);
+    \node[num] at (\x,\y-16) {\v};\node[num] at (\x,\y+16) {\v};}
   \node[lab] at (160,126) {$M$ - 7};
   \node[lab] at (303,76) {$N$ - 4};
   \node[lab] at (518,62) {$R$ - 6};

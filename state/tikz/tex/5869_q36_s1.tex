@@ -2,20 +2,24 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\draw (138,56) -- (634,56);
-\foreach \v in {24,26,...,36} {
-  \pgfmathsetmacro\X{148+(\v-24)*39.67}
-  \draw (\X,51) -- (\X,61);
-  \node at (\X,80) {\v};
+% the question's axis and Team B box plot (5869_q36_1), with the Team A answer (24, 27, 30, 32, 35) drawn on it
+\draw[->] (66,210) -- (830,210);
+\foreach \v in {14,16,...,46} {
+  \pgfmathsetmacro\X{109+(\v-14)*21.28}
+  \draw (\X,203) -- (\X,217);
+  \node[font=\fontsize{8}{10}\selectfont] at (\X,234) {\v};
 }
-\foreach \v in {25,27,...,35} {
-  \pgfmathsetmacro\X{148+(\v-24)*39.67}
-  \draw (\X,53) -- (\X,59);
-}
+\node[anchor=west, font=\fontsize{9}{11}\selectfont] at (24,38) {Team $A$};
+\node[anchor=west, font=\fontsize{9}{11}\selectfont] at (24,129) {Team $B$};
 \begin{scope}[line width=0.9pt]
-\draw (148,10) -- (148,38); \draw (148,24) -- (267,24);
-\draw (267,8) rectangle (466,40); \draw (387,8) -- (387,40);
-\draw (466,24) -- (545,24); \draw (545,10) -- (545,38);
+% Team B: 15, 23, 30, 35, 45
+\draw (130,113) -- (130,146); \draw (130,129) -- (301,129);
+\draw (301,112) rectangle (555,146); \draw (450,112) -- (450,146);
+\draw (555,129) -- (768,129); \draw (768,113) -- (768,146);
+% Team A: min 24, Q1 27, median 30, Q3 32, max 35 (x = 109 + (v-14)*21.28)
+\draw (322,22) -- (322,55); \draw (322,38) -- (386,38);
+\draw (386,21) rectangle (492,55); \draw (450,21) -- (450,55);
+\draw (492,38) -- (556,38); \draw (556,22) -- (556,55);
 \end{scope}
 \end{tikzpicture}
 \end{document}

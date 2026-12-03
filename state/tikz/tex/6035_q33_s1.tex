@@ -5,7 +5,8 @@
 \newcommand\crit[2]{\draw[line width=0.9pt] (#1)--(#2);}
 \coordinate (C) at (85,210); \coordinate (D) at (297,85); \coordinate (E) at (540,208);
 \coordinate (F) at (337,292); \coordinate (G) at (285,438);
-\draw (D)--(E); \draw (C)--(G); \draw (F)--(G);
+% other edges grey so the path D-C-F-E-G stands out (checker 4 Dec)
+\draw[black!40] (D)--(E); \draw[black!40] (C)--(G); \draw[black!40] (F)--(G);
 \crit{C}{D}\crit{C}{F}\crit{F}{E}\crit{G}{E}
 \foreach \p in {C,D,E,F,G} \node[pt] at (\p) {};
 \node at (42,208) {$C$};

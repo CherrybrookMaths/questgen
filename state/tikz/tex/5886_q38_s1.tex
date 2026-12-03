@@ -7,6 +7,13 @@
   \node[cab] (A) at (55,251) {}; \node[cab] (B) at (297,78) {}; \node[cab] (C) at (354,233) {};
   \node[cab] (D) at (240,378) {}; \node[cab] (E) at (560,122) {}; \node[cab] (F) at (527,384) {};
   \node[cab] (G) at (700,272) {};
+  % highlighted path B-A-C-F-G-E and A-D: a light grey band under each edge (like the highlighter on the sketch)
+  \fill[black!20] (82,243) -- (280,101) -- (270,86) -- (72,228) -- cycle;
+  \fill[black!20] (82,258) -- (328,244) -- (327,226) -- (81,240) -- cycle;
+  \fill[black!20] (72,274) -- (213,370) -- (223,355) -- (82,259) -- cycle;
+  \fill[black!20] (368,258) -- (501,373) -- (513,359) -- (380,244) -- cycle;
+  \fill[black!20] (555,377) -- (682,294) -- (672,279) -- (545,362) -- cycle;
+  \fill[black!20] (572,148) -- (675,258) -- (688,246) -- (585,136) -- cycle;
   \draw[road] (B)--(E) (B)--(C) (C)--(E) (C)--(D) (D)--(F);
   \draw[mst] (A)--(B) (A)--(C) (A)--(D) (C)--(F) (F)--(G) (E)--(G);
   \node at (60,205) {$A$}; \node at (298,34) {$B$}; \node at (358,187) {$C$}; \node at (243,331) {$D$};
