@@ -1853,7 +1853,7 @@ document
       caption: solution sketch: box plot with min 0, Q1 1, median 1.5, Q3 3, max 5
       redraw_status: ok
       redraw_class: statistical
-      redraw_notes: Box plot at 0.9pt (rule 9) over a number line from 0 to 5. Five-number summary: min 0, Q1 1, median 1.5, Q3 3, max 5. The median line is placed at the true value 1.5; the hand-drawn one sat slightly right of it (rule 16). I removed the teacher's stray tick at 1.5 (rule 17). Tick labels are \LARGE to match the handwritten size. Remaining red is the wobbly handwritten digits and pen strokes.
+      redraw_notes: Box plot at 0.9pt (rule 9) over a number line from 0 to 5. Five-number summary: min 0, Q1 1, median 1.5, Q3 3, max 5. The median line is placed at the true value 1.5; the hand-drawn one sat slightly right of it (rule 16). I removed the teacher's stray tick at 1.5 (rule 17). Tick labels are \LARGE to match the handwritten size. Remaining red is the wobbly handwritten digits and pen strokes. 4 Dec flags: Checker: added short half-unit dashes on the number line at 0.5 to 4.5.
     difficulty
       band: 3
       wm: UF
@@ -2531,7 +2531,7 @@ document
     caption: irregular paddock with wall of 150 m, offsets 32 m and 184 m
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Paddock: straight bottom edge (184 m) and top edge (32 m), an irregular left/top boundary as one smooth curve following the crop's outline without the scan's pen wobble (rules 10, 3a), and the wall strip stippled with shade dots (rule 5). Dimension arrows are broken around their labels, '150 m' is beside the vertical arrow as on the paper, and NOT TO SCALE is at top left. The vertical scale was corrected in round 2. The remaining overlay colour is the crop's heavier strokes and small boundary wiggles. Label check passes.
+    redraw_notes: Paddock: straight bottom edge (184 m) and top edge (32 m), an irregular left/top boundary as one smooth curve following the crop's outline without the scan's pen wobble (rules 10, 3a), and the wall strip stippled with shade dots (rule 5). Dimension arrows are broken around their labels, '150 m' is beside the vertical arrow as on the paper, and NOT TO SCALE is at top left. The vertical scale was corrected in round 2. The remaining overlay colour is the crop's heavier strokes and small boundary wiggles. Label check passes. 4 Dec flags: Checker: added dotted extension lines from the ends of the 32 m arrow down to the top edge.
   part a  id 16975
     ordinal: 1
     latex: Use the trapezoidal rule to estimate the area of the paddock.
@@ -3194,7 +3194,7 @@ document
     redraw_status: ok
     redraw_class: graph
     redraw_notes: h=-3t^2+12t+18 is plotted from the equation at 0.9pt with arrows at both ends, on the crop's grid (t -1 to 5.5 by 0.25, h -5 to 35 by 1, darker majors). Ticks are drawn once each. The 10 and 15 tick labels sit on the curve in the original, so they moved to the mirror (right) side of the h axis (21 Nov rule / rule 11). Negative labels use a true minus. Rules 3a, 4, 9, 11, 24.
-  part a  id 16986
+  part i  id 16986
     ordinal: 1
     latex: What is the maximum height \textbf{above sea level} that the golf ball will reach?
     marks: 1
@@ -3264,7 +3264,7 @@ document
       band_ai: 2
       wm_ai: UF
       source: model
-  part b  id 16987
+  part ii  id 16987
     ordinal: 2
     latex: After how many seconds does the golf ball land on the green?
     marks: 1
@@ -3307,7 +3307,7 @@ document
       band_ai: 3
       wm_ai: UF
       source: model
-  part c  id 16988
+  part iii  id 16988
     ordinal: 3
     latex: What is the height of the ball above the \textbf{green} after 3 seconds?
     marks: 1
@@ -3582,15 +3582,18 @@ document
     solution 16344
       source: extracted
       latex: |
-        Using the sine rule in $\triangle ABC$:
-        $$\dfrac{\sin ABC}{312} = \dfrac{\sin 45^\circ}{223}$$
-        $$\begin{aligned} \angle ABC &= \sin^{-1}\left(\dfrac{312\sin 45^\circ}{223}\right) \\ &= 81.6168\ldots^\circ \end{aligned}$$
-        The obtuse angle is the supplement of this angle.
-        $$\begin{aligned} \therefore\ \text{obtuse } \angle ABC &= 180^\circ - 81.616\ldots^\circ \\ &= 98.38\ldots^\circ \\ &\approx 98^\circ \end{aligned}$$
+        Carry forward the full calculator value $BC = 223.4739\ldots$ m from part (ii).
+
+        To avoid the ambiguous case of the sine rule, first find the smallest angle, $\angle ACB$, which is opposite the shortest side ($185$ m), so it is acute.
+        $$\dfrac{\sin C}{185} = \dfrac{\sin 45^\circ}{223.4739\ldots}$$
+        $$\begin{aligned} \sin C &= \dfrac{185\sin 45^\circ}{223.4739\ldots} \\ &= 0.58537\ldots \\ C &= 35.83\ldots^\circ \end{aligned}$$
+        Using the angle sum of $\triangle ABC$:
+        $$\begin{aligned} \therefore\ \angle ABC &= 180^\circ - 45^\circ - 35.83\ldots^\circ \\ &= 99.17\ldots^\circ \\ &\approx 99^\circ \end{aligned}$$
+        Note: using the rounded $BC = 223$ m gives $98^\circ$, so the unrounded value should be carried forward.
       source_document_id: 6028
       prompt_version: parse-v1
-      criteria_json: [[3, "Correct answer"], [2, "Finds the acute angle $81.6\\ldots^\\circ$, or equivalent merit"], [1, "Writes the sine rule with correct substitution, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      criteria_json: [[3, "Correct answer: $99^\\circ$ (accept $98^\\circ$ from $BC = 223$ m)"], [2, "Finds $\\angle ACB = 35.83\\ldots^\\circ$ (or the acute angle at $B$), or equivalent merit"], [1, "Writes the sine rule with correct substitution, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Answer changed from 98 to 99 degrees: with the unrounded BC = 223.47... the angle is 99.17 (the cosine rule agrees); working now finds the acute angle C = 35.83 first to avoid the ambiguous case, and 98 is accepted from BC = 223 m. Checker 4 Dec: \"please change the answer from 98° to 99°\"", "format_note": "Rubric written by us."}
     difficulty
       band: 4
       wm: UF

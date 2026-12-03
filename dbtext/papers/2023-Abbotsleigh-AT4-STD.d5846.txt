@@ -916,7 +916,7 @@ document
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"confidence": 0.5, "generated_note": "Possible error in source key: the scatterplot looks strongly positive (estimated r about 0.92 from the figure), but the key is D (weak positive). Kept the key; owner to confirm.", "self_check": "Followed the source key (D). Estimated coordinates from the figure give r of about 0.92, which would normally be called strong positive (B), so the keyed answer looks doubtful."}
+      meta_json: {"checker_confirmed": "Checker 4 Dec: \"The answer is D.\" The earlier doubt about the key (estimated r about 0.92 from the figure) is withdrawn.", "confidence": 0.9, "self_check": "Follows the source key (D), confirmed by the checker 4 Dec."}
     difficulty
       band: 2
       wm: UF
@@ -3137,7 +3137,7 @@ document
     caption: floor plan of bedroom 1, bathroom and hallway
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Floor plan redrawn at the crop's pixel positions: walls, windows, both door swings as true quarter arcs, bath, WC, partition, vanity, T/T/LN fixtures, and Hallway rotated as on the paper. The checkered tile floor is drawn as a light flat grey (black!12, rule 5: flat grey pattern goes to grey), with the WC and Bathroom labels written with \halo (rule 5b). Walls are 0.6pt (rule 3); the scan's walls are heavier. Room names are upright words, as printed. The label check passes.
+    redraw_notes: Floor plan redrawn at the crop's pixel positions: walls, windows, both door swings as true quarter arcs, bath, WC, partition, vanity, T/T/LN fixtures, and Hallway rotated as on the paper. The checkered tile floor is drawn as a light flat grey (black!12, rule 5: flat grey pattern goes to grey), with the WC and Bathroom labels written with \halo (rule 5b). Walls are 0.6pt (rule 3); the scan's walls are heavier. Room names are upright words, as printed. The label check passes. 4 Dec flags: Checker: added the bathroom door leaf line from the end of its arc to the hallway wall.
   figure 5846_q27_s1.png
     page: 57
     bbox: [310, 405, 515, 715]
@@ -3146,7 +3146,7 @@ document
     caption: solution sketch: floor plan with 60 mm and 104 mm measurements marked
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Same floor plan as q27_1 at the solution crop's position. Kept the solution's measurements as clean typeset labels: '60 mm' under the top wall and '104 mm' rotated along the left wall. Left out the teacher's scribbles (the '3...m^2' working) and the dotted answer lines from the page (rule 17). The remaining red in the overlay is that handwriting, the answer-line dots and the scan's grey stipple, not geometry. The label check passes.
+    redraw_notes: Same floor plan as q27_1 at the solution crop's position. Kept the solution's measurements as clean typeset labels: '60 mm' under the top wall and '104 mm' rotated along the left wall. Left out the teacher's scribbles (the '3...m^2' working) and the dotted answer lines from the page (rule 17). The remaining red in the overlay is that handwriting, the answer-line dots and the scan's grey stipple, not geometry. The label check passes. 4 Dec flags: Checker: added the bathroom door leaf line, and dimension arrows for the 60 mm width and 104 mm length.
   part -  id 14735
     ordinal: 1
     latex: |
@@ -4471,11 +4471,11 @@ document
       prompt_version: tag-v2.2
     solution 14251
       source: extracted
-      latex: The correlation is weak, negative and linear.
+      latex: The correlation is moderate, negative and linear.
       source_document_id: 5846
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Gives one correct feature of the correlation, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      meta_json: {"edited_from_original": "Changed from \"weak, negative and linear\". Checker 4 Dec: \"Change solution to \\\"moderate, negative and linear\\\"\"", "format_note": "Rubric written by us."}
     difficulty
       band: 2
       wm: UF

@@ -4369,17 +4369,26 @@ document
 
         $\therefore$ The maximum flow through this network is $50$ people per minute.
 
+        This flow is achievable: $A$ passes $10$ ($A\to W$ $5$, $A\to Z$ $5$), $B$ passes $25$ ($B\to W$ $10$, $B\to X$ $15$) and $D$ passes $15$.
+
         Alternatively, find the minimum cut.
 
         \exfigure{5935_q37_s2}
 
-        $$\begin{aligned}\text{Capacity of cut 1}&=15+30+10+15+10\\&=80\text{ people per minute}\\\text{Capacity of cut 2}&=10+10+15+15\\&=50\text{ people per minute}\\\text{Capacity of cut 3}&=5+15+30+5\\&=55\text{ people per minute}\\\text{Capacity of cut 4}&=5+10+30+5\\&=50\text{ people per minute}\end{aligned}$$
+        $$\begin{aligned}\text{Capacity of cut 1}&=15+30+10+15+10\\&=80\text{ people per minute}\\\text{Capacity of cut 2}&=10+10+15+15\\&=50\text{ people per minute}\\\text{Capacity of cut 3}&=5+15+30+5\\&=55\text{ people per minute}\end{aligned}$$
 
-        $\therefore$ Using the maximum flow-minimum cut theorem, the maximum flow through this network is $50$ people per minute.
+        Cut 4 is not a minimum cut: it crosses $D\to Z$, $S\to A$, $S\to B$ and $D\to Y$, which puts $D$ on the source side, so $D\to C$ ($20$) also crosses it and its capacity is at least $70$.
+
+        A valid $50$ cut separates $\{S, B\}$ from the rest (this is cut 2):
+        $$\begin{aligned}S\to A + S\to D + B\to W + B\to X &= 10+15+10+15\\&=50\text{ people per minute}\end{aligned}$$
+        Another separates $\{S, A, B\}$ from the rest:
+        $$\begin{aligned}S\to D + A\to W + A\to Z + B\to W + B\to X &= 15+5+5+10+15\\&=50\text{ people per minute}\end{aligned}$$
+
+        $\therefore$ The flow of $50$ equals the minimum cut of $50$, so by the maximum flow-minimum cut theorem the maximum flow through this network is $50$ people per minute.
       source_document_id: 5935
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Finds a valid flow or cut, or equivalent merit"]]
-      meta_json: {"format_note": "Source wrote 'minimum flow-maximum cut theorem'; corrected the name to maximum flow-minimum cut. Rubric written by us."}
+      meta_json: {"edited_from_original": "Removed the invalid cut 4 total (it also crosses D->C, 20, so it is at least 70) and replaced it with valid 50 cuts {S, B} and {S, A, B}, plus a line showing the flow of 50 is achievable; answer 50 unchanged. Checker 4 Dec: \"The alternative cut in the working is invalid.\"", "format_note": "Source wrote 'minimum flow-maximum cut theorem'; corrected the name to maximum flow-minimum cut. Rubric written by us."}
       data_table Ts14872_1
         header_rows: 0
         label_col: 0
@@ -4443,10 +4452,12 @@ document
         Edge $SB$ is below capacity, while edges $BW$ and $BX$ are at capacity. Either of these two edges could be increased by $5$ people per minute to improve the maximum flow.
 
         Alternatively, the outflow at $D$ is $30$ people per minute while the inflow from $S$ is only $15$ people per minute. Increasing the capacity of edge $SD$ by up to $15$ people per minute will also increase the overall flow of the network.
+
+        Increasing $SA$ would not help, because $A$ can only pass on $10$ people per minute ($A\to W$ $5$, $A\to Z$ $5$).
       source_document_id: 5935
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      criteria_json: [[1, "Correct answer: $SD$ (also accept $BW$ or $BX$)"]]
+      meta_json: {"edited_from_original": "Added that increasing S->A would not help because A can only pass on 10; criteria now name SD and accept BW or BX. Checker 4 Dec: \"For part (c), add that increasing S->A would not help, because A can only pass on 10.\"", "format_note": "Rubric written by us."}
     difficulty
       band: 4
       wm: PR

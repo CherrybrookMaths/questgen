@@ -2149,7 +2149,7 @@ document
       source: model
   part c  id 16568
     ordinal: 3
-    latex: Calculate the percentage dividend yield for selling the shares at \$4 per share.
+    latex: The company pays a dividend of \$0.75 per share. Calculate the percentage dividend yield based on the selling price of \$4 per share.
     marks: 1
     needs_review: 1
     tag 2024 S2-12-037
@@ -2171,13 +2171,13 @@ document
     solution 16000
       source: extracted
       latex: |
-        $$\begin{aligned} \text{Dividend yield} &= \dfrac{0.75}{4} \\ &= 0.1875 \end{aligned}$$
+        $$\begin{aligned} \text{Dividend yield} &= \dfrac{\text{dividend per share}}{\text{share price}}\times 100\% \\ &= \dfrac{0.75}{4}\times 100\% \\ &= 18.75\% \end{aligned}$$
         $$\therefore\ \text{percentage dividend yield} = 18.75\%$$
       marks_breakdown: 1: correct solution provided
       source_document_id: 5911
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "The dividend of \\$0.75 per share is not stated in the question shown; source value kept."}
+      meta_json: {"edited_from_original": "Part (c) reworded to state the dividend of $0.75 per share (the original never gave a dividend, and the $0.75 was the capital gain); working rewritten as dividend / share price x 100%, answer 18.75% unchanged. Checker 4 Dec: \"please reword the question so it's answerable, keeping the stored answer of 18.75%\"", "format_note": "The dividend of \\$0.75 per share is now stated in part (c) (reworded at the checker's request, 4 Dec)."}
     difficulty
       band: 3
       wm: UF
@@ -4571,8 +4571,8 @@ document
       marks_breakdown: 3: correct gradient and $y$-intercept calculated with equation of line; 2: correct gradient or $y$-intercept calculated; 1: attempt to use any formulae
       source_document_id: 5911
       prompt_version: parse-v1
-      criteria_json: [[3, "Correct answer"], [2, "Correct gradient or correct $y$-intercept, or equivalent merit"], [1, "Attempts to use either formula, or equivalent merit"]]
-      meta_json: {"corrected": "Corrected from source: the line $2.46-0.6115\\times5.67\\approx-1.00$ is false ($-1.0072$); $-1.00$ comes from the rounded gradient $0.61$, which the working now uses.", "marker_note": "Error carried forward from an incorrect gradient, or use of $0.925$ from (a), is accepted.", "overwritten_from_source": "Corrected from source: the line $2.46-0.6115\\times5.67\\approx-1.00$ is false ($-1.0072$); $-1.00$ comes from the rounded gradient $0.61$, which the working now uses.", "source_original": {"criteria": [[3, "Correct answer"], [2, "Correct gradient or correct $y$-intercept, or equivalent merit"], [1, "Attempts to use either formula, or equivalent merit"]], "latex": "Using the given formulae with $r=0.92$:\n\n$$\\text{Gradient}=0.92\\times\\dfrac{1.13}{1.7}\\approx 0.6115$$\n\n$$y\\text{-intercept}=2.46-0.6115\\times 5.67\\approx -1.00$$\n\nSo the least-squares line of best fit is\n\n$$y=0.61x-1.00$$"}}
+      criteria_json: [[3, "Correct answer (accept a gradient of $0.61$ or $0.62$ and a $y$-intercept from $-1.00$ to $-1.03$, with correct working)"], [2, "Correct gradient or correct $y$-intercept, or equivalent merit"], [1, "Attempts to use either formula, or equivalent merit"]]
+      meta_json: {"corrected": "Corrected from source: the line $2.46-0.6115\\times5.67\\approx-1.00$ is false ($-1.0072$); $-1.00$ comes from the rounded gradient $0.61$, which the working now uses.", "edited_from_original": "Criteria accept gradient 0.61 or 0.62 and intercept -1.00 to -1.03 (rounding differences: rounded gradient gives -1.00, unrounded 0.6115... gives -1.01, the calculator regression on the raw data gives y = 0.62x - 1.03). Checker 4 Dec: \"accept a gradient of 0.61 or 0.62 and a y-intercept from -1.00 to -1.03\"", "marker_note": "Error carried forward from an incorrect gradient, or use of $0.925$ from (a), is accepted.", "overwritten_from_source": "Corrected from source: the line $2.46-0.6115\\times5.67\\approx-1.00$ is false ($-1.0072$); $-1.00$ comes from the rounded gradient $0.61$, which the working now uses.", "source_original": {"criteria": [[3, "Correct answer"], [2, "Correct gradient or correct $y$-intercept, or equivalent merit"], [1, "Attempts to use either formula, or equivalent merit"]], "latex": "Using the given formulae with $r=0.92$:\n\n$$\\text{Gradient}=0.92\\times\\dfrac{1.13}{1.7}\\approx 0.6115$$\n\n$$y\\text{-intercept}=2.46-0.6115\\times 5.67\\approx -1.00$$\n\nSo the least-squares line of best fit is\n\n$$y=0.61x-1.00$$"}}
     difficulty
       band: 3
       wm: UF

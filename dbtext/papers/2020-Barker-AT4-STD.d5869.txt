@@ -2723,10 +2723,11 @@ document
         The angle sum of a triangle gives
         $$\begin{aligned} \angle ABC &= 180^\circ - 72^\circ - 43^\circ \\ &= 65^\circ \end{aligned}$$
         $$\begin{aligned} A &= \dfrac{1}{2}\times 10\times 14\times\sin 65^\circ \\ &\approx 63 \text{ cm}^2 \end{aligned}$$
+        Using the unrounded angle from part (i) ($\angle ACB=42.79\ldots^\circ$, so $\angle ABC=65.20\ldots^\circ$) gives $63.54\ldots\approx 64\text{ cm}^2$. Both answers are accepted.
       source_document_id: 5869
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Source had no criteria; rubric written by us."}
+      criteria_json: [[1, "Correct answer ($63\\text{ cm}^2$ using $43^\\circ$ from part (i), or $64\\text{ cm}^2$ using the unrounded angle)"]]
+      meta_json: {"edited_from_original": "Both answers accepted: 63 cm^2 from the rounded 43 degrees, 64 cm^2 from the unrounded angle. Checker 4 Dec: \"Approve both answers with rounding or using the working from part i\"", "format_note": "Source had no criteria; rubric written by us."}
     difficulty
       band: 3
       wm: UF
@@ -3474,17 +3475,17 @@ document
     solution 16160
       source: extracted
       latex: |
-        Test successive values of $t$.
+        Test whole values of $t$, since $t$ is the number of years since the start of 2010.
 
-        $$\begin{aligned} t=2:\quad N &= 416.5 \\ t=3:\quad N &= 291.6 \end{aligned}$$
+        $$\begin{aligned} t=2 \text{ (start of 2012)}:\quad N &= 850\times 0.7^2 \\ &= 416.5 \quad (\text{more than } 400) \\ t=3 \text{ (start of 2013)}:\quad N &= 850\times 0.7^3 \\ &= 291.55 \quad (\text{less than } 400) \end{aligned}$$
 
-        So $N$ drops below $400$ between $t=2$ (the start of 2012) and $t=3$ (the start of 2013): $850(0.7)^t=400$ at $t\approx2.11$.
+        $$\therefore\ \text{the first year with fewer than } 400 \text{ penguins is } 2013$$
 
-        $$\therefore \text{during 2012}$$
+        Note: the population actually passes $400$ partway through 2012 ($850(0.7)^t=400$ at $t\approx2.11$), so 2012 is also accepted with correct working.
       source_document_id: 5869
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct answer"], [1, "Calculates $N$ for $t=2$ or $t=3$, or equivalent merit"]]
-      meta_json: {"corrected": "Corrected from source: the working said $N<400$ \"first happens when $t=3$\", which is the start of 2013; $N$ passes $400$ at $t\\approx2.11$, during 2012 (answer unchanged).", "format_note": "Rubric written by us. Source gives 'during 2012', kept (t between 2 and 3 years after start of 2010 is in 2012 to 2013 boundary; kept as source).", "overwritten_from_source": "Corrected from source: the working said $N<400$ \"first happens when $t=3$\", which is the start of 2013; $N$ passes $400$ at $t\\approx2.11$, during 2012 (answer unchanged).", "source_original": {"criteria": [[2, "Correct answer"], [1, "Calculates $N$ for $t=2$ or $t=3$, or equivalent merit"]], "latex": "Test successive values of $t$.\n\n$$\\begin{aligned} t=2:\\quad N &= 416.5 \\\\ t=3:\\quad N &= 291.6 \\end{aligned}$$\n\n$N<400$ first happens when $t=3$.\n\n$$\\therefore \\text{during 2012}$$"}}
+      criteria_json: [[2, "Correct answer (2013; accept 2012 with correct working, since $N$ passes $400$ at $t\\approx2.11$)"], [1, "Calculates $N$ for $t=2$ or $t=3$, or equivalent merit"]]
+      meta_json: {"corrected": "Corrected from source: the working said $N<400$ \"first happens when $t=3$\", which is the start of 2013; $N$ passes $400$ at $t\\approx2.11$, during 2012 (answer unchanged).", "edited_from_original": "Answer changed from 'during 2012' to 2013 to match the whole-year working (t = 2 gives 416.5, t = 3 gives 291.55), with a note that N passes 400 at t = 2.11, so 2012 is also accepted. Checker 4 Dec: \"please make the working and the answer consistent. Use whole values of t\"", "format_note": "Rubric written by us. Source gives 'during 2012', kept (t between 2 and 3 years after start of 2010 is in 2012 to 2013 boundary; kept as source).", "overwritten_from_source": "Corrected from source: the working said $N<400$ \"first happens when $t=3$\", which is the start of 2013; $N$ passes $400$ at $t\\approx2.11$, during 2012 (answer unchanged).", "source_original": {"criteria": [[2, "Correct answer"], [1, "Calculates $N$ for $t=2$ or $t=3$, or equivalent merit"]], "latex": "Test successive values of $t$.\n\n$$\\begin{aligned} t=2:\\quad N &= 416.5 \\\\ t=3:\\quad N &= 291.6 \\end{aligned}$$\n\n$N<400$ first happens when $t=3$.\n\n$$\\therefore \\text{during 2012}$$"}}
     difficulty
       band: 4
       wm: PR
@@ -3788,7 +3789,7 @@ document
       caption: solution sketch: box-plot for Team A drawn on axis
       redraw_status: ok
       redraw_class: statistical
-      redraw_notes: Clean redraw of the handwritten Team A box plot (24, 27, 30, 32, 35) on a 24–36 axis at the crop's scale: major ticks with labels every 2, minor ticks at odd values. The box plot is 0.9pt. Left out: the 'ii)' marker, the notebook ruling, the stray pen marks and the partly visible text below. The axis has no arrowhead, as in the crop. The low overlay is mostly the ruled notebook line and the handwriting. Rules 9, 10, 17.
+      redraw_notes: Clean redraw of the handwritten Team A box plot (24, 27, 30, 32, 35) on a 24–36 axis at the crop's scale: major ticks with labels every 2, minor ticks at odd values. The box plot is 0.9pt. Left out: the 'ii)' marker, the notebook ruling, the stray pen marks and the partly visible text below. The axis has no arrowhead, as in the crop. The low overlay is mostly the ruled notebook line and the handwriting. Rules 9, 10, 17. 4 Dec flags: Checker: Team A's right whisker now ends at 35, and Team A (24, 27, 30, 32, 35) is drawn above Team B on the question's own 14-46 axis.
     difficulty
       band: 2
       wm: UF

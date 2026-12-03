@@ -279,20 +279,20 @@ document
   home_source: computed
   option A
     latex: Categorical nominal
-    is_correct: 0
-    key_source: extracted
+    is_correct: 1
+    key_source: corrected
   option B
     latex: Categorical ordinal
-    is_correct: 1
-    key_source: extracted
+    is_correct: 0
+    key_source: corrected
   option C
     latex: Quantitative continuous
     is_correct: 0
-    key_source: extracted
+    key_source: corrected
   option D
     latex: Quantitative discrete
     is_correct: 0
-    key_source: extracted
+    key_source: corrected
   related 10814 (2019-SydneyGrammar-AT4-STD-Q13) check 0.545
   part -  id 16418
     ordinal: 1
@@ -330,14 +330,14 @@ document
       latex: |
         The data are the names of cakes, so the data are categorical, not numerical.
 
-        The survey ranks the five most popular cakes, so the categories have a natural order (first, second, and so on).
+        The cake names are labels with no natural order of their own (a survey of the most popular cakes records which cake each sale was; the cake types themselves are not ranked categories), so the data are nominal.
 
-        Categorical data with an order is categorical ordinal, which is option B.
+        Categorical data with no natural order is categorical nominal, which is option A.
       source_document_id: 5874
       model: claude-sonnet-5-5
       prompt_version: gen-v2
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"confidence": 0.7, "generated_note": "Worked solution written for MCQ.", "self_check": "Matches the given key; reasoning rests on the ranking of popularity."}
+      meta_json: {"confidence": 0.7, "edited_from_original": "Answer changed from B (categorical ordinal) to A (categorical nominal). Checker 4 Dec: \"Solution is categorical nominal. Ans A\"", "generated_note": "Worked solution written for MCQ.", "self_check": "Matches the given key; reasoning rests on the ranking of popularity."}
     difficulty
       band: 2
       wm: UF
@@ -487,9 +487,9 @@ document
     png_path: figures/5874_q6_1.png
     tikz_path: tikz/tex/5874_q6_1.tex
     caption: Pareto chart of orders by month
-    redraw_status: approx
+    redraw_status: ok
     redraw_class: statistical
-    redraw_notes: Pareto chart: bars 25.2, 8.9, 7.55, 5.3, 2.6 measured from the crop, filled black!30 (rule 5: lighter than the scan's dark grey). Cumulative line 0.9pt with dots, light grey grid, left and right axes with ticks, rotated month labels and rotated axis titles. LOOK: the Mar cumulative point is drawn at about 79% (orders value 23.8), but the crop has it at about 84%. Change 23.8 to 25.3 (twice) in the .tex. It was not fixed because the 2-round limit was reached. The low original score is the large solid fill compared with the lighter grey. Rules 5, 6, 9, 3, 4.
+    redraw_notes: Pareto chart: bars 25.2, 8.9, 7.55, 5.3, 2.6 measured from the crop, filled black!30 (rule 5: lighter than the scan's dark grey). Cumulative line 0.9pt with dots, light grey grid, left and right axes with ticks, rotated month labels and rotated axis titles. LOOK: the Mar cumulative point is drawn at about 79% (orders value 23.8), but the crop has it at about 84%. Change 23.8 to 25.3 (twice) in the .tex. It was not fixed because the 2-round limit was reached. The low original score is the large solid fill compared with the lighter grey. Rules 5, 6, 9, 3, 4. 4 Dec flags: Checker: the March point on the cumulative line is moved up to just above 25 (about 84%), as on the original graph.
   part -  id 16420
     ordinal: 1
     latex: |
@@ -3272,8 +3272,8 @@ document
       marks_breakdown: 2: equation of the line (accepts y = 1.4x + 2.6 or y = 1.5x + 2.5)
       source_document_id: 5874
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct answer ($y=1.4x+2.6$ or $y=1.5x+2.5$)"], [1, "Finds the gradient or the intercept, or equivalent merit"]]
-      meta_json: {"corrected": "Corrected from source: the extra working used the rounded gradient: $5.7-1.4\\times2.1625=2.6725$ rounds to $2.7$, not the $2.6$ given; with $m=1.4371\\ldots$, $c=2.592\\ldots\\approx2.6$; and $s_x=0.8788\\ldots$ was written $0.87$.", "format_note": "Second criterion row added by us for a 2-mark part. Source working includes alternative values from the plotted line; kept.", "overwritten_from_source": "Corrected from source: the extra working used the rounded gradient: $5.7-1.4\\times2.1625=2.6725$ rounds to $2.7$, not the $2.6$ given; with $m=1.4371\\ldots$, $c=2.592\\ldots\\approx2.6$; and $s_x=0.8788\\ldots$ was written $0.87$.", "source_original": {"criteria": [[2, "Correct answer ($y=1.4x+2.6$ or $y=1.5x+2.5$)"], [1, "Finds the gradient or the intercept, or equivalent merit"]], "latex": "Using regression on the data, $y=A+Bx$ with\n$$A=2.5920\\ldots,\\quad B=1.4371\\ldots$$\nRounding to two significant figures:\n$$y=1.4x+2.6$$\nAlternatively, from the plotted line:\n$$m=\\dfrac{5.5-4}{2-1}=1.5$$\n$$\\begin{aligned} y-4 &= 1.5(x-1) \\\\ y &= 1.5x+2.5 \\end{aligned}$$\nWorking for the regression line: the gradient is $m=r\\dfrac{s_y}{s_x}$ with $s_y=1.299$ (or $1.389$), $s_x=0.87$ (or $0.94$) and $r=0.972$, so $m=1.4$.\n$$\\begin{aligned} c &= \\bar y-m\\bar x \\\\ &= 5.7-1.4(2.1625) \\\\ &= 2.6725 \\end{aligned}$$"}}
+      criteria_json: [[2, "Correct answer ($y=1.4x+2.6$ or $y=1.5x+2.5$; also accept $y=1.4x+2.7$ with correct working, from rounding the gradient to $1.4$ before finding the intercept)"], [1, "Finds the gradient or the intercept, or equivalent merit"]]
+      meta_json: {"corrected": "Corrected from source: the extra working used the rounded gradient: $5.7-1.4\\times2.1625=2.6725$ rounds to $2.7$, not the $2.6$ given; with $m=1.4371\\ldots$, $c=2.592\\ldots\\approx2.6$; and $s_x=0.8788\\ldots$ was written $0.87$.", "edited_from_original": "Criteria also accept y = 1.4x + 2.7 with correct working (gradient rounded to 1.4 before the intercept: 5.7 - 1.4 x 2.1625 = 2.67). Checker 4 Dec: \"accept y = 1.4x + 2.7 with correct working\"", "format_note": "Second criterion row added by us for a 2-mark part. Source working includes alternative values from the plotted line; kept.", "overwritten_from_source": "Corrected from source: the extra working used the rounded gradient: $5.7-1.4\\times2.1625=2.6725$ rounds to $2.7$, not the $2.6$ given; with $m=1.4371\\ldots$, $c=2.592\\ldots\\approx2.6$; and $s_x=0.8788\\ldots$ was written $0.87$.", "source_original": {"criteria": [[2, "Correct answer ($y=1.4x+2.6$ or $y=1.5x+2.5$)"], [1, "Finds the gradient or the intercept, or equivalent merit"]], "latex": "Using regression on the data, $y=A+Bx$ with\n$$A=2.5920\\ldots,\\quad B=1.4371\\ldots$$\nRounding to two significant figures:\n$$y=1.4x+2.6$$\nAlternatively, from the plotted line:\n$$m=\\dfrac{5.5-4}{2-1}=1.5$$\n$$\\begin{aligned} y-4 &= 1.5(x-1) \\\\ y &= 1.5x+2.5 \\end{aligned}$$\nWorking for the regression line: the gradient is $m=r\\dfrac{s_y}{s_x}$ with $s_y=1.299$ (or $1.389$), $s_x=0.87$ (or $0.94$) and $r=0.972$, so $m=1.4$.\n$$\\begin{aligned} c &= \\bar y-m\\bar x \\\\ &= 5.7-1.4(2.1625) \\\\ &= 2.6725 \\end{aligned}$$"}}
     difficulty
       band: 3
       wm: UF
@@ -3321,8 +3321,8 @@ document
       marks_breakdown: 1: predicted yield from the equation in (b)
       source_document_id: 5874
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {}
+      criteria_json: [[1, "Correct answer ($5.68$ kg from $y=1.4x+2.6$, $5.8$ kg from $y=1.5x+2.5$, or $5.78\\approx5.8$ kg carried forward from $y=1.4x+2.7$)"]]
+      meta_json: {"edited_from_original": "Criteria accept 5.8 kg carried forward from y = 1.4x + 2.7. Checker 4 Dec: \"In part (c), accept 5.8 kg from students who carry forward y = 1.4x + 2.7\""}
     difficulty
       band: 2
       wm: UF
@@ -4107,13 +4107,15 @@ document
       latex: |
         Her BAC is zero when the numerator is zero, with $10N=24$.
         $$0=\dfrac{24-7.5H}{5.5(56)}$$
-        $$\begin{aligned} 24-7.5H &= 0 \\ 24 &= 7.5H \\ H &= 3.2 \end{aligned}$$
-        She has already been drinking for $2.5$ hours, so she must wait a further $3.2-2.5=0.7$ hours.
+        $$\begin{aligned} 24-7.5H &= 0 \\ 24 &= 7.5H \\ H &= 3.2 \text{ hours} \end{aligned}$$
+        This is the total time since Janet started drinking. She has already been drinking for $2.5$ hours.
+        $$\begin{aligned} \text{Time to wait} &= 3.2-2.5 \\ &= 0.7 \text{ hours} \\ &= 0.7\times 60 \text{ minutes} \\ &= 42 \text{ minutes} \end{aligned}$$
+        $$\therefore\ \text{Janet must wait about } 0.7 \text{ hours (42 minutes) longer.}$$
       marks_breakdown: 2: as annotated by the school (no marks shown on the page)
       source_document_id: 5874
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct answer"], [1, "Finds $H=3.2$, or equivalent merit"]]
-      meta_json: {"format_note": "Source guideline shows no marks on the page; 2 marks as per question.", "source_flag": "Source answer is 3.2 hours, but the question asks how much longer she must wait after 2.5 hours; the correct answer would appear to be 0.7 hours. I added the 0.7 line, which differs from the source answer."}
+      criteria_json: [[2, "Correct answer: $0.7$ hours ($42$ minutes)"], [1, "Finds $H=3.2$ hours, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Final answer made 0.7 hours (42 minutes): H = 3.2 is the total time since she started drinking, and the question asks how much longer after 2.5 hours. Checker 4 Dec: \"please make 0.7 hours (42 minutes) the final answer, not 3.2 hours\"", "format_note": "Source guideline shows no marks on the page; 2 marks as per question.", "source_flag": "Source answer is 3.2 hours, but the question asks how much longer she must wait after 2.5 hours; the correct answer would appear to be 0.7 hours. I added the 0.7 line, which differs from the source answer."}
     difficulty
       band: 4
       wm: PR

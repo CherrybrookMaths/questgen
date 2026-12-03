@@ -257,6 +257,8 @@ table.dt th.dg .dgw{display:block;position:relative;min-height:2.9em}
 table.dt th.dg .dgtr{position:absolute;top:0;right:0;white-space:nowrap;text-align:right}
 table.dt th.dg .dgbl{position:absolute;bottom:0;left:0;white-space:nowrap;text-align:left}
 table.slp{border-collapse:collapse;margin:6px auto;font-family:var(--serif,serif);font-size:1.05em}
+/* checker 4 Dec (2023 St George AT4 Q22, 2020 Caringbah AT4 Q18): the overarching title printed above a stem-and-leaf plot */
+.slpt{text-align:center;font-family:var(--serif,serif);font-size:1.05em;margin:6px auto -2px}
 table.slp th{font-weight:400;text-align:right;padding:3px 12px 3px 4px;border-right:1.5px solid currentColor}
 table.slp td{text-align:left;padding:3px 4px 3px 12px;white-space:pre;word-spacing:.35em}
 /* owner 30 Nov ("better stem and leaf plot"): labels over the plot with a rule under them; back-to-back: rules either side of the stems */
@@ -2574,7 +2576,13 @@ function diagSplit(c){c=String(c||'').trim(); if(!c.startsWith('\\diag{')) retur
 const _slpT=c=>String(c??'').replace(/\\text\{([^{}]*)\}/g,'$1').trim();
 function slpLeaves(c,right){const toks=_slpT(c).replace(/\\[ ;:,!]|\\quad|~/g,' ').split(/\s+/).filter(Boolean);
   return toks.map(x=>/\\|^[a-z]$/i.test(x)?esc('$'+x+'$'):esc(x)).join(' ')}
+// checker 4 Dec (2023 St George AT4 Q22): "You do not need the first \"Leaf\" title. Just make the overarching title \"Messages\" and have the
+//   \"Stem and leaf\" titles underneath."; (2020 Caringbah AT4 Q18) "Include the overarching title \"heart rate\"": a title row stored above
+//   the Stem | Leaf (or Leaf | Stem | Leaf) heading row prints as the plot's title, centred over it, not as a heading cell
+const _slpH=h=>(h.length>=2&&h[0]==='stem'&&h[1].startsWith('leaf'))||(h.length===3&&h[1]==='stem');
 function slpHTML(t){const rows=t.rows||[];if(!rows.length)return '';const h0=rows[0].map(c=>_slpT(c).toLowerCase());
+  if(rows.length>1&&!_slpH(h0)&&_slpH(rows[1].map(c=>_slpT(c).toLowerCase()))){const ttl=rows[0].map(_slpT).filter(Boolean).join(' '),
+    inner=slpHTML({...t,rows:rows.slice(1),hr:Math.max(0,(t.hr||0)-1)});return inner&&ttl?inner.replace('<div class="dtwrap">',`<div class="dtwrap"><div class="slpt">${esc(ttl)}</div>`):inner}
   const head2=h0.length>=2&&h0[0]==='stem'&&h0[1].startsWith('leaf'), mi=h0.indexOf('stem'), head3=h0.length===3&&mi===1;
   const capOK=/stem.?and.?leaf/i.test(t.cap||'');if(!capOK&&!head2&&!head3)return '';
   // checker 2 Dec (2022 Pymble AT4 Q32): "There is no title \"jumping height (cm)\" in the stem plot.": a back-to-back plot's middle
@@ -7392,7 +7400,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'be4c28b1ccce677b',stale:false,t:null,at:0,
+const FRESH={build:'b3f9be76bbb040cc',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}

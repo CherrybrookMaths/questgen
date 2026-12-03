@@ -2291,9 +2291,9 @@ document
     needs_review: 0
     data_table 5957_q27_t1
       caption: stem-and-leaf plot of scores
-      header_rows: 0
+      header_rows: 1
       label_col: 1
-      rows_json: [["1", "1"], ["2", "9"], ["3", "4 6 7"], ["4", "5 5 6 7"]]
+      rows_json: [["\\text{Stem}", "\\text{Leaf}"], ["1", "1"], ["2", "9"], ["3", "4 6 7"], ["4", "5 5 6 7"]]
       spans_json: []
     tag 2024 S11-097
       focus_area: Data analysis
@@ -2612,11 +2612,18 @@ document
       prompt_version: tag-v2.2
     solution 16270
       source: extracted
-      latex: Time cannot be negative, so the model only applies for $t \ge 0$.
+      latex: |
+        The model only applies from when the ball is thrown until it hits the ground.
+
+        The ball hits the ground when $H=0$.
+        $$\begin{aligned} 40 + 30t - 10t^2 &= 0 \\ t^2 - 3t - 4 &= 0 \\ (t-4)(t+1) &= 0 \\ t &= 4 \quad (t=-1 \text{ is rejected}) \end{aligned}$$
+        Negative times are before the ball was thrown, and after $t=4$ the model gives negative heights, but in reality the ball stops at the ground.
+        $$\therefore\ \text{the model only applies for } 0 \le t \le 4$$
+        The model also ignores air resistance.
       source_document_id: 5957
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      criteria_json: [[1, "Gives a valid limitation: $t \\ge 0$, or the model fails after the ball lands at $t=4$, or the model ignores air resistance, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Solution expanded to give both limits of the model, 0 <= t <= 4, with t = 4 found by solving H = 0; criteria accept either limit or air resistance. Checker 4 Dec: \"please expand the solution to include the upper limit of the model\"", "format_note": "Rubric written by us."}
     difficulty
       band: 3
       wm: PR
@@ -3589,7 +3596,7 @@ document
       caption: solution sketch: hand-drawn network diagram with earliest and latest times
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Hand-drawn activity network redrawn cleanly: the A, F, G chain is drawn level (rule 1), the B/C and D/E diamond keeps the crop's node positions, and there are no arrows (as in the crop). Each node has a box with earliest time over latest time, sized so no number touches the box (label check passes). The answer frame and the 'Minimum time = 13 days' line are left out, since that line repeats the solution text (rule 17), and this drags the overlay down. Activity labels are in maths italic.
+      redraw_notes: Hand-drawn activity network redrawn cleanly: the A, F, G chain is drawn level (rule 1), the B/C and D/E diamond keeps the crop's node positions, and there are no arrows (as in the crop). Each node has a box with earliest time over latest time, sized so no number touches the box (label check passes). The answer frame and the 'Minimum time = 13 days' line are left out, since that line repeats the solution text (rule 17), and this drags the overlay down. Activity labels are in maths italic. 4 Dec flags: Checker: added the 'Minimum time = ... 13 days ...' answer line under the network, as in the original.
     difficulty
       band: 4
       wm: UF
@@ -3859,16 +3866,17 @@ document
     source: extracted
     latex: |
       Using the cosine rule to find the angle $\theta$ opposite the side of length $465$:
-      $$\begin{aligned} \cos\theta &= \dfrac{350^2 + 417^2 - 465^2}{2\times 350\times 417} \\ &= 0.2746\ldots \end{aligned}$$
-      $$\theta = 74.06\ldots^\circ$$
-      Using the area formula with the included angle:
-      $$\begin{aligned} A &= \dfrac{1}{2}\times 417\times 350\times\sin 74.06\ldots^\circ \\ &= 70\,169 \text{ m}^2 \end{aligned}$$
-      The other angles marked on the diagram are $\alpha = 60^\circ$ and $\beta = 46^\circ$.
+      $$\begin{aligned} \cos\theta &= \dfrac{350^2 + 417^2 - 465^2}{2\times 350\times 417} \\ &= 0.274628\ldots \end{aligned}$$
+      $$\theta = 74.0601\ldots^\circ$$
+      Keep the full calculator value of $\theta$ (do not round it) and use it in the area formula with the included angle:
+      $$\begin{aligned} A &= \dfrac{1}{2}\times 417\times 350\times\sin 74.0601\ldots^\circ \\ &= 70\,169.145\ldots \end{aligned}$$
+      $$\therefore\ A \approx 70\,169 \text{ m}^2$$
+      The other two angles of the triangle are $59.575\ldots^\circ$ and $46.364\ldots^\circ$.
     marks_breakdown: 1: cosine rule; 1: angle; 1: area formula; 1: area
     source_document_id: 5957
     prompt_version: parse-v1
-    criteria_json: [[4, "Correct answer"], [3, "Finds the angle and substitutes into the area formula, or equivalent merit"], [2, "Finds the angle, or equivalent merit"], [1, "Substitutes into the cosine rule, or equivalent merit"]]
-    meta_json: {"corrected": "Corrected from source: the area line used $\\theta=74^\\circ$ but gave $70\\,169$ m$^2$, which needs the unrounded $74.06^\\circ$ (with $74^\\circ$: $70\\,148$ m$^2$).", "format_note": "Rubric rewritten top-down. Source note on angles $\\alpha$, $\\beta$ kept.", "overwritten_from_source": "Corrected from source: the area line used $\\theta=74^\\circ$ but gave $70\\,169$ m$^2$, which needs the unrounded $74.06^\\circ$ (with $74^\\circ$: $70\\,148$ m$^2$).", "source_original": {"criteria": [[4, "Correct answer"], [3, "Finds the angle and substitutes into the area formula, or equivalent merit"], [2, "Finds the angle, or equivalent merit"], [1, "Substitutes into the cosine rule, or equivalent merit"]], "latex": "Using the cosine rule to find the angle $\\theta$ opposite the side of length $465$:\n$$\\begin{aligned} \\cos\\theta &= \\dfrac{350^2 + 417^2 - 465^2}{2\\times 350\\times 417} \\\\ &= 0.2746\\ldots \\end{aligned}$$\n$$\\theta = 74^\\circ \\text{ (nearest degree)}$$\nUsing the area formula with the included angle:\n$$\\begin{aligned} A &= \\dfrac{1}{2}\\times 417\\times 350\\times\\sin 74^\\circ \\\\ &= 70\\,169 \\text{ m}^2 \\end{aligned}$$\nThe other angles marked on the diagram are $\\alpha = 60^\\circ$ and $\\beta = 46^\\circ$."}}
+    criteria_json: [[4, "Correct answer using the unrounded angle"], [3, "Finds the angle and substitutes into the area formula, or equivalent merit"], [2, "Finds the angle, or equivalent merit"], [1, "Substitutes into the cosine rule, or equivalent merit"]]
+    meta_json: {"corrected": "Corrected from source: the area line used $\\theta=74^\\circ$ but gave $70\\,169$ m$^2$, which needs the unrounded $74.06^\\circ$ (with $74^\\circ$: $70\\,148$ m$^2$).", "edited_from_original": "Working now carries the full calculator value of the angle (74.0601...) to the area, 70 169 m^2, and the other angles are given unrounded; full marks only for the answer from the unrounded angle. Checker 4 Dec: \"Students should not be rounding, have the answer use the unrounded solution.\"", "format_note": "Rubric rewritten top-down. Source note on angles $\\alpha$, $\\beta$ kept.", "overwritten_from_source": "Corrected from source: the area line used $\\theta=74^\\circ$ but gave $70\\,169$ m$^2$, which needs the unrounded $74.06^\\circ$ (with $74^\\circ$: $70\\,148$ m$^2$).", "source_original": {"criteria": [[4, "Correct answer"], [3, "Finds the angle and substitutes into the area formula, or equivalent merit"], [2, "Finds the angle, or equivalent merit"], [1, "Substitutes into the cosine rule, or equivalent merit"]], "latex": "Using the cosine rule to find the angle $\\theta$ opposite the side of length $465$:\n$$\\begin{aligned} \\cos\\theta &= \\dfrac{350^2 + 417^2 - 465^2}{2\\times 350\\times 417} \\\\ &= 0.2746\\ldots \\end{aligned}$$\n$$\\theta = 74^\\circ \\text{ (nearest degree)}$$\nUsing the area formula with the included angle:\n$$\\begin{aligned} A &= \\dfrac{1}{2}\\times 417\\times 350\\times\\sin 74^\\circ \\\\ &= 70\\,169 \\text{ m}^2 \\end{aligned}$$\nThe other angles marked on the diagram are $\\alpha = 60^\\circ$ and $\\beta = 46^\\circ$."}}
   figure 5957_q42_1.png
     page: 25
     bbox: [189, 105, 423, 220]

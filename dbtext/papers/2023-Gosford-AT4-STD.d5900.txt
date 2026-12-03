@@ -1240,7 +1240,7 @@ document
   solution 14679
     source: generated
     latex: |
-      A bushwalker can walk every track exactly once and return to the start when every lookout has an even number of tracks. A walk without returning needs exactly two odd vertices.
+      A bushwalker can walk every track exactly once and return to the starting point (an Euler circuit) only when every lookout has an even number of tracks, and the network is still connected.
 
       From the diagram, the degrees are:
       $$\begin{aligned} A&=3 & B&=4 & C&=4 \\ D&=2 & E&=3 & F&=4 \end{aligned}$$
@@ -1248,18 +1248,18 @@ document
 
       Option A: removing $AB$ and $BE$ gives $A=2$, $B=2$, $E=2$, with $C=4$, $D=2$, $F=4$. All degrees are even, and every lookout is still joined to the others, so every remaining track can be walked exactly once.
 
-      Option B: removing $BC$ and $BF$ leaves $A$, $C$, $E$ and $F$ with odd degree (four odd vertices), so it fails.
+      Option B: removing $BC$ and $BF$ leaves $A$, $C$, $E$ and $F$ with odd degree, so there is no circuit.
 
       Option C: removing $CD$ and $DF$ leaves $D$ with no tracks, so that lookout cannot be visited.
 
-      Option D: removing $EC$ and $BF$ leaves $A$, $B$, $C$ and $F$ with odd degree, so it fails.
+      Option D: removing $EC$ and $BF$ leaves $A$, $B$, $C$ and $F$ with odd degree, so there is no circuit.
 
       Hence the edges to remove are $AB$ and $BE$.
     source_document_id: 5900
     model: claude-sonnet-5-5
     prompt_version: gen-v2
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {"confidence": 0.85, "generated_note": "MCQ working written; key A already given. The original graph already has exactly two odd vertices (A and E), so a trail exists without removing any edge; the keyed option is the one that makes all vertices even.", "self_check": "Read the edges from the figure: AB, AC, AF, BC, BE, BF, CD, CE, DF, EF (10 edges). Checked degrees after each removal."}
+    meta_json: {"confidence": 0.85, "edited_from_original": "Question reworded so the walk returns to its starting point (an Euler circuit), which makes A the only answer; solution follows. Checker 4 Dec: \"Change the wording of the last sentence ... return to their starting point and still visit every lookout\"", "generated_note": "MCQ working written; key A already given. The original graph already has exactly two odd vertices (A and E), so a trail exists without removing any edge; the keyed option is the one that makes all vertices even.", "self_check": "Read the edges from the figure: AB, AC, AF, BC, BE, BF, CD, CE, DF, EF (10 edges). Checked degrees after each removal."}
   figure 5900_q14_1.png
     page: 6
     bbox: [192, 431, 403, 601]
@@ -1272,7 +1272,7 @@ document
   part -  id 14833
     ordinal: 1
     latex: |
-      A collection of bushwalking tracks is modelled by the network below. There are 6 lookout points, labelled A, B, C, D, E and F. Which two edges should be removed so that a bushwalker can walk along every track exactly once and still visit every lookout?
+      A collection of bushwalking tracks is modelled by the network below. There are 6 lookout points, labelled A, B, C, D, E and F. Which two edges should be removed so that a bushwalker can walk along every track exactly once, return to their starting point and still visit every lookout?
 
       \exfigure{5900_q14_1}
     marks: 1
@@ -1749,17 +1749,17 @@ document
       wm_ai: UF
       source: model
 
-## Q20(a)  key 2023-Gosford-AT4-STD-Q20a  id 9388
+## Q20  key 2023-Gosford-AT4-STD-Q20a  id 9388
   section: II
   question_type: short
-  marks_total: 1
+  marks_total: 2
   page_start: 10
   page_end: 10
   needs_review: 0
   review_status: unreviewed
   home_topic: sub:12|Relative frequency and probability|Probability basics
   home_source: computed
-  part -  id 14839
+  part a  id 14839
     ordinal: 1
     latex: |
       The probability that Arabella will score more than 100 points in a game of bowling is $\dfrac{21}{30}$.
@@ -1810,6 +1810,21 @@ document
       band_ai: 4
       wm_ai: PR
       source: model
+  part b  id 50000002
+    ordinal: 2
+    latex: Arabella plays two games of bowling. What is the probability that she scores more than 100 points in the first game and then again in the second game?
+    marks: 1
+    needs_review: 0
+    src_label: b
+    solution 50000002
+      source: extracted
+      latex: |
+        The games are independent, so multiply the probabilities.
+        $$\begin{aligned} P(\text{more than 100 twice}) &= \dfrac{21}{30} \times \dfrac{21}{30} \\ &= \dfrac{49}{100} \\ &= 49\% \end{aligned}$$
+      source_document_id: 5900
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"edited_from_original": "Part (b) moved here from the separate question 20(b), so it follows part (a), which gives the probability 21/30 it uses. Checker 4 Dec: \"Remember there are two parts to this question\""}
 
 ## Q20(b)  key 2023-Gosford-AT4-STD-Q20b  id 9648
   section: II
@@ -2849,7 +2864,7 @@ document
     caption: floor plan with rumpus room and bathroom, dimensions in mm
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Floor plan redrawn to scale in crop pixels: thick walls are solid fills, windows are thin outlined rectangles, the bathroom has a door arc, basin, toilet and a shower with an X, and the stair treads have an arrow. A-B is a dashed line with a filled -latex arrowhead at each end. All dimension chains keep their slash ticks and the vertical labels stay rotated as in the crop. N arrow and the measurements note are included. Text is in the house serif font, not the crop's sans. Round 1 failed to compile because of a foreach body; round 2 moved B up off the wall (label check now passes). Rules 1, 3, 4, 6a, 11, 19 applied.
+    redraw_notes: Floor plan redrawn to scale in crop pixels: thick walls are solid fills, windows are thin outlined rectangles, the bathroom has a door arc, basin, toilet and a shower with an X, and the stair treads have an arrow. A-B is a dashed line with a filled -latex arrowhead at each end. All dimension chains keep their slash ticks and the vertical labels stay rotated as in the crop. N arrow and the measurements note are included. Text is in the house serif font, not the crop's sans. Round 1 failed to compile because of a foreach body; round 2 moved B up off the wall (label check now passes). Rules 1, 3, 4, 6a, 11, 19 applied. 4 Dec flags: Checker: added the missing extension line on the top right, running from the 1200 dimension down through the 240 to the 2000/240 row, as in the original.
   part a  id 14853
     ordinal: 1
     latex: Use the plan, the to find the dimensions of the bathroom, in millimetres?
@@ -3198,7 +3213,7 @@ document
     The marks, out of 10, are shown in the dot plot.
 
     \exfigure{5900_q35_1}
-  marks_total: 4
+  marks_total: 3
   page_start: 18
   page_end: 18
   needs_review: 1
