@@ -182,5 +182,23 @@
   },
   "notes": "No import running (progress/jobs held a Flag fixes job from 21:38, kept). Lock free (last: import lane released 22:14, s21 not published: over the 256 MB version limit, waiting for Steve); taken 22:14, released 'nothing to publish' 22:23. Restored questions_20261202-1712 (= v398); s20 delta already applied. Fetch (91 files + 40 asset packs) and rescan (ancestors query, 8 pages, 7,067 items) by subagents. Rescan 0 new, 31 missing. Images 0 cleared. Difficulty 225, database unchanged. Lean: 0 CSS; reviewer agent 6 findings -> note lean-20261202. Rebuild changed only bank.json 'built' stamp: site reverted, nothing published. First full test 160/99 STOPPED EARLY: caused by this run, no page_test fixture (prepublish builds it; it was never run) and page_test_fixture.py hit the system Pillow shadowing again (fixed with python3 -m pip install --force-reinstall pillow). Rerun: 303 passed. Database unchanged: no backup.",
   "effort": "light; the first full test was wasted by the missing fixture: run page_test_fixture.py before 4b when nothing was published"
+ },
+ {
+  "night": "2026-12-03",
+  "started": "2026-12-03T22:12+11:00",
+  "finished": "2026-12-03T23:16+11:00",
+  "minutes": {
+   "setup_restore_fetch": 8,
+   "requests": 2,
+   "folder_rescan": 30,
+   "images": 2,
+   "difficulty": 3,
+   "lean": 3,
+   "prepublish_publish": 20,
+   "full_page_test": 17,
+   "backup_push": 2
+  },
+  "notes": "Lock held by flags-20261203-1136-9b30 since 12:15 (until 14:10): stale, taken over 22:13; that flag run (runs/flags_1796250840948, running since 11:40) never published; put back to 'requested' for the Fri 9:04 check (36 flags open). Restored questions_20261203-1053 (= v402); s20/s21 already applied. Fetch 74 files + 40 asset packs. Rescan by subagent (search per folder, 7,067 items): 0 new, 31 missing (30 Abbotsleigh records under old paths, 1 Kings X2 AT1 2024). Images: 2 cleared papers (5941, 5997) lost scans, crop g5 re-uploaded. Difficulty 225, database unchanged. Lean: 0 CSS; reviewer 3 findings -> note lean-20261203. Prepublish failed once on a broken system Pillow (fixed with pip --ignore-installed pillow), then 0 blockers after the g5 upload; published v403; backup questions_20261203-2302 (same bytes as 1053). Full test OOM at --jobs 4 (Target crashed), passed 304/304 at --jobs 1.",
+  "effort": "moderate: the long part was the folder walk (subagent, ~30 min) and two environment snags (Pillow, OOM)."
  }
 ]
