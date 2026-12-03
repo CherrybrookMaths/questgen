@@ -1,6 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% checker 3 Dec: "Diagram 1: make sure you include the line that connects the curve of the door to the hallway, just like the original. Diagram 2: Use arrows to indicate the length and width of the room."
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \begin{scope}[shift={(34,4)}]
 \fill[fill=black!12] (250,450)--(393,450)--(393,749)--(326,749)--(326,772)--(245,772)--(245,794)--(116,794)--(116,624)--(38,624)--(38,554)--(250,554)--cycle;
@@ -14,7 +15,7 @@
 \draw (38,554)--(250,554)--(250,450); \draw (78,474) rectangle (233,541);
 \draw[fill=white] (308,452) rectangle (358,464); \draw[fill=white] (333,494) ellipse (13 and 22);
 \draw (291,581)--(393,581);
-\draw (393,712) arc (90:180:113);
+\draw (393,712) arc (90:180:113); \draw (280,599)--(393,599);
 \draw (38,624)--(116,624)--(116,840); \draw (58,677) rectangle (100,733);
 \draw (116,794)--(233,794)--(233,840); \draw (175,794)--(175,840);
 \draw (245,840)--(245,772)--(321,772)--(321,840);
@@ -25,8 +26,10 @@
 \node at (333,550) {\halo{WC}};
 \node at (208,701) {\halo{Bathroom}};
 \node[rotate=-90] at (453,614) {Hallway};
-\node at (326,70) {60 mm};
-\node[rotate=90] at (8,470) {104 mm};
+\draw (38,8)--(38,-20); \draw (506,16)--(506,-20);
+\draw[<->] (38,-12)--(506,-12) node[midway,above=2pt] {60 mm};
+\draw (24,22)--(-12,22); \draw (24,840)--(-12,840);
+\draw[<->] (-4,22)--(-4,840); \node[rotate=90] at (-30,431) {104 mm};
 \end{scope}
 \end{tikzpicture}
 \end{document}

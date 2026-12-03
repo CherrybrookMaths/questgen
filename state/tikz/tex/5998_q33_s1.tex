@@ -1,6 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% checker 3 Dec: "The numbers shouldn't be in boxes. On the original diagram, the new numbers are supposed to replace the ones next to them. E.g. 14 (crossed out) and replaced with 11. 2 (crossed out) and replaced with 0. Etc."
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
   mid/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2mm,width=1.3mm]}}}}, mid/.default=0.53,
   v/.style={circle,fill,inner sep=1.5pt}]
@@ -11,8 +12,9 @@
 \draw[mid] (A)--(B); \draw[mid] (C)--(B); \draw[mid] (C)--(E); \draw[mid] (B)--(E);
 \draw[mid] (B)--(D); \draw[mid] (D)--(E); \draw[mid] (E)--(F);
 \foreach \p in {S,A,C,F,T,B,E,D} \node[v] at (\p) {};
-% capacity | flow boxes (checker 3 Dec), and names
-\newcommand\fc[3]{\node[inner sep=0pt] at (#1) {\setlength\arrayrulewidth{0.6pt}\setlength\tabcolsep{3pt}\begin{tabular}{|c|c|}\hline $#2$ & $\mathbf{#3}$\\\hline\end{tabular}};}
+% old capacity struck through, new flow beside it (checker 3 Dec), and names
+\newcommand\strike[1]{\setbox0\hbox{$#1$}\rlap{\hskip-1.5pt\rule[0.55ex]{\dimexpr\wd0+3pt\relax}{0.6pt}}\box0}
+\newcommand\fc[3]{\node[inner sep=0pt] at (#1) {\strike{#2}\,\,$\mathbf{#3}$};}
 \node at (283,90) {$A$}; \node at (686,93) {$C$}; \node at (932,95) {$F$};
 \node[anchor=east] at (97,113) {Start}; \node[anchor=west] at (1107,117) {Finish};
 \node at (335,290) {$B$}; \node at (710,292) {$E$}; \node at (522,433) {$D$};

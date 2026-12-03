@@ -113,6 +113,10 @@ Setting it up (a supervised session, once; the tasks cannot be switched in place
      the paper are fixed (PARSE_SPEC "Mistakes in the paper are fixed"); record the change in the solution meta (`edited_from_original` /
      `overwritten_from_source`). When every fix is in: `python3 tools/flag_edits.py record <run> --base <that archive copy>` (owner 30 Nov,
      lanes: the script, not this session's database, is what reaches the publish).
+   - An explicit formatting ask on one question (bolder line, remove a label's white outline, drop an arrowhead) is DONE for that drawing
+     only, even where DIAGRAM_SPEC says otherwise (owner 3 Dec: "if you're asked to make those specific changes, you really should, anything that is said as leave for steve, that can go somewhere else, but if explicitly told to format a certin way in a question, make it a change ONLY for that question."; DIAGRAM_SPEC "Checker asks beat the house style"). It is not a
+     'needs the owner' item. A checker note that says "Leave for Steve" is not Claude's: leave it alone; the page shows it under
+     'Waiting for Steve', not 'Waiting for Claude'.
    - A flag that needs the owner's judgement (it would undo a recorded ruling, or the request is unclear): do not guess. Leave it
      flagged and write `fixed: {note: 'Claude <time>: needs the owner: <why>'}` so the checker sees why it is still open.
 3. **Publish** (CLAUDE.md "Publish procedure", lanes, `--lane flags`): lock (wait for it, never fail for it), begin (newest backup + the flag

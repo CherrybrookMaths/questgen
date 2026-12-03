@@ -47,7 +47,13 @@ function diagSplit(c){c=String(c||'').trim(); if(!c.startsWith('\\diag{')) retur
 const _slpT=c=>String(c??'').replace(/\\text\{([^{}]*)\}/g,'$1').trim();
 function slpLeaves(c,right){const toks=_slpT(c).replace(/\\[ ;:,!]|\\quad|~/g,' ').split(/\s+/).filter(Boolean);
   return toks.map(x=>/\\|^[a-z]$/i.test(x)?esc('$'+x+'$'):esc(x)).join(' ')}
-function slpHTML(t){const rows=t.rows||[];if(!rows.length)return '';const h0=rows[0].map(c=>_slpT(c).toLowerCase());
+function slpHTML(t){let rows=t.rows||[];if(!rows.length)return '';
+  // checker 3 Dec (2023 St George Q22): "You do not need the first \"Leaf\" title. Just make the overarching title \"Messages\" and have the
+  //   \"Stem and leaf\" titles underneath.": a first row holding one label over a Stem | Leaf row is the plot's title, set above the headings
+  const r1=(rows[1]||[]).map(c=>_slpT(c).toLowerCase()), t0=rows[0].map(_slpT).filter(Boolean);
+  const title=rows.length>2&&t0.length===1&&/[a-z]{2}/i.test(t0[0])&&r1.includes('stem')&&!/^stem$/i.test(t0[0])?t0[0]:'';
+  if(title){rows=rows.slice(1);const h=slpHTML({...t,rows});return h?h.replace(/<thead>/,`<caption class="slpt">${esc(title)}</caption><thead>`):h}
+  const h0=rows[0].map(c=>_slpT(c).toLowerCase());
   const head2=h0.length>=2&&h0[0]==='stem'&&h0[1].startsWith('leaf'), mi=h0.indexOf('stem'), head3=h0.length===3&&mi===1;
   const capOK=/stem.?and.?leaf/i.test(t.cap||'');if(!capOK&&!head2&&!head3)return '';
   // checker 2 Dec (2022 Pymble AT4 Q32): "There is no title \"jumping height (cm)\" in the stem plot.": a back-to-back plot's middle

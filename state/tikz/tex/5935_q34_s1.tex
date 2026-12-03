@@ -1,12 +1,13 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% owner 3 Dec: "if explicitly told to format a certin way in a question, make it a change ONLY for that question." Checker: "make the line from A-C-D-E-G-H-I a lot more darker"
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \coordinate (A) at (108,281); \coordinate (B) at (250,97); \coordinate (C) at (250,464);
 \coordinate (D) at (392,281); \coordinate (E) at (675,281); \coordinate (F) at (816,97);
 \coordinate (G) at (816,281); \coordinate (H) at (816,464); \coordinate (I) at (958,281);
 \draw (A)--(B)--(D) (A)--(D) (E)--(F)--(I)--(G) (E)--(H) (F)--(G);
-\draw[line width=0.9pt] (A)--(C)--(D)--(E)--(G)--(H)--(I);
+\draw[line width=1.6pt] (A)--(C)--(D)--(E)--(G)--(H)--(I);
 \foreach \p in {A,B,C,D,E,F,G,H,I} \fill (\p) circle (5.5);
 \node at (250,75) {$B$}; \node at (87,283) {$A$}; \node at (250,488) {$C$};
 \node at (415,304) {$D$}; \node at (653,304) {$E$}; \node at (816,75) {$F$};

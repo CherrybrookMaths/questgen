@@ -1,6 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% checker 3 Dec: "The arrows for the labels 13, 10, 10 and 7 should refer to the length from the corner to the end of the lake right? The arrow right now are not pointing to the exact end of the lake. Put the arrows and values on the outside of the diagram to show this exactly."
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \path[shade dots, stipple color=black!70] (190,258) .. controls (330,195) and (420,165) .. (482,172) .. controls (560,180) and (620,290) .. (700,278) .. controls (735,272) and (760,245) .. (775,230) -- (775,413) .. controls (700,480) and (580,546) .. (470,548) .. controls (380,550) and (250,470) .. (190,355) -- cycle;
 \draw (190,258) .. controls (330,195) and (420,165) .. (482,172) .. controls (560,180) and (620,290) .. (700,278) .. controls (735,272) and (760,245) .. (775,230);
@@ -8,13 +9,16 @@
 \draw (190,48) rectangle (775,548);
 \draw[aux] (482,48)--(482,172);
 \node[align=center] at (485,320) {\halo{Lake}\\\halo{Jindabyne}};
-% offset arrows: box edge to the lake edge (checker 3 Dec)
-\draw[<->] (214,48)--(214,247.3); \draw[<->] (751,48)--(751,252.6);
-\draw[<->] (214,548)--(214,394.2); \draw[<->] (751,548)--(751,433.2);
-\node[anchor=west] at (222,150) {13}; \node at (497,133) {8}; \node[anchor=east] at (743,146) {10};
-\node[anchor=west] at (222,470) {10}; \node[anchor=east] at (743,500) {7};
-\node at (75,163) {North side}; \node at (75,465) {South side};
+% offset dimensions outside the box: corner to where the lake meets that side (checker 3 Dec)
+\draw (184,48)--(140,48); \draw (184,258)--(140,258); \draw (184,355)--(140,355); \draw (184,548)--(140,548);
+\draw[<->] (150,48)--(150,258); \draw[<->] (150,355)--(150,548);
+\node[anchor=east] at (142,153) {13}; \node[anchor=east] at (142,451.5) {10};
+\draw (781,48)--(825,48); \draw (781,230)--(825,230); \draw (781,413)--(825,413); \draw (781,548)--(825,548);
+\draw[<->] (815,48)--(815,230); \draw[<->] (815,413)--(815,548);
+\node[anchor=west] at (823,139) {10}; \node[anchor=west] at (823,480.5) {7};
+\node at (497,133) {8};
+\node[anchor=east] at (50,163) {North side}; \node[anchor=east] at (50,465) {South side};
 \draw[<-] (190,15)--(430,15); \draw[->] (535,15)--(775,15); \node at (482,15) {24 km};
-\draw[<-] (855,48)--(855,272); \draw[->] (855,328)--(855,548); \node at (855,300) {30 km};
+\draw[<-] (930,48)--(930,272); \draw[->] (930,328)--(930,548); \node at (930,300) {30 km};
 \end{tikzpicture}
 \end{document}

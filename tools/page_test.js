@@ -4105,9 +4105,11 @@ async function trig1125(browser, base, seed) {
       const T = {a: {cap: null, hr: 1, lc: 0, rows: [['\\text{Stem}', '\\text{Leaf}'], ['1', '2\\;3\\;5'], ['2', '\\text{0 4}']]},
         b: {cap: 'stem-and-leaf plot of wages', hr: 0, lc: 1, rows: [['4', '0\\ 0\\ 2'], ['5', '1']]},
         c: {cap: 'back-to-back stem-and-leaf plot', hr: 1, lc: 0, rows: [['11 A', 'Stem', '11 B'], ['8 7 5', '5', '9'], ['', '6', '4 4']]},
-        d: {cap: null, hr: 1, lc: 1, rows: [['x', '1', '2'], ['P(X=x)', '0.5', '0.5']]}};
+        d: {cap: null, hr: 1, lc: 1, rows: [['x', '1', '2'], ['P(X=x)', '0.5', '0.5']]},
+        // checker 3 Dec (2023 St George Q22): a title row over Stem | Leaf is the plot's title, not a "Messages | Leaf" heading
+        e: {cap: 'stem-and-leaf plot of messages sent', hr: 2, lc: 1, rows: [['\\text{Messages}', ''], ['\\text{Stem}', '\\text{Leaf}'], ['2', '0'], ['3', '0 2']]}};
       const out = {}; for (const [k, t] of Object.entries(T)) { B.tables['__slp_' + k] = t; const d = document.createElement('div'); d.innerHTML = dtHTML('__slp_' + k);
-        const tb = d.querySelector('table'); out[k] = {slp: tb.classList.contains('slp'), two: tb.classList.contains('slp2'), text: [...d.querySelectorAll('th,td')].map(c => c.textContent.trim()).filter(Boolean).join(' '), head: !!d.querySelector('thead')}; delete B.tables['__slp_' + k] }
+        const tb = d.querySelector('table'); out[k] = {cap: d.querySelector('caption')?.textContent || '', slp: tb.classList.contains('slp'), two: tb.classList.contains('slp2'), text: [...d.querySelectorAll('th,td')].map(c => c.textContent.trim()).filter(Boolean).join(' '), head: !!d.querySelector('thead')}; delete B.tables['__slp_' + k] }
       const why = document.createElement('div'); why.className = 'why decide'; why.textContent = 'x'; const ro = document.getElementById('rout'); ro.prepend(why);
       out.sticky = innerWidth >= 900 ? getComputedStyle(why).position : 'sticky';
       // owner 30 Nov: "the top gets covered when you scroll down": the box sticks below the header, never under it
@@ -4118,6 +4120,7 @@ async function trig1125(browser, base, seed) {
     assert(r.b.slp && !r.b.head && r.b.text === '4 0 0 2 5 1', `spaced leaves: ${JSON.stringify(r.b)}`);
     assert(r.c.slp && r.c.two && /11 A/.test(r.c.text) && /11 B/.test(r.c.text), `back-to-back: ${JSON.stringify(r.c)}`);
     assert(!r.d.slp, `an ordinary table stays a table: ${JSON.stringify(r.d)}`);
+    assert(r.e.slp && r.e.cap === 'Messages' && /^Stem Leaf 2 0 3 0 2$/.test(r.e.text), `title row over Stem | Leaf: ${JSON.stringify(r.e)}`);
     assert(r.sticky === 'sticky', `Why this is here is not sticky: ${r.sticky}`);
     assert(r.clear, `Why this is here sticks under the header (top ${r.top}px, header ${r.hb}px)`);
     return 'three plot shapes render as plots, a probability table stays a table, the Why box sticks';
@@ -4139,6 +4142,27 @@ async function trig1125(browser, base, seed) {
     assert(r.b.todo, `a call Claude fixed must come back to the checker (QID ${r.id}): ${JSON.stringify(r)}`);
     assert(!r.a.refl.todo && r.a.refl.wait > 0 && r.a.refl.box, `re-flagged after an old fix: still counted as the checker's (QID ${r.id}): ${JSON.stringify(r)}`);
     return `QID ${r.id}: flagged = waiting on Claude; fixed = his again`;
+  });
+  // owner 3 Dec: "anything that is said as leave for steve, that can go somewhere else"
+  await check('review: "Leave for Steve" and "needs the owner" items wait for Steve, not for Claude, and are not back for the checker', page, async () => {
+    const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length); if (!q) return {none: true};
+      const k = 'q' + q.id, was = reviews[k], f = figKeys(q).all[0], out = {id: q.id};
+      reviews[k] = {...(was || {}), status: 'approved', fixed: null, fig: {[f]: 'changes'}, fig_notes: {[f]: 'Leave for Steve'}};
+      out.fig = {wait: waitQ(q), steve: steveQ(q), list: inFilter(q, 'steve'), box: /Waiting for Steve/.test(backBoxHTML(q, reviews[k]))};
+      reviews[k] = {...reviews[k], fig: {}, fig_notes: {}, status: 'flagged', note: 'too hard', fixed: {note: 'Claude 3 Dec 11:00: needs the owner: a ruling'}};
+      out.owner = {wait: waitQ(q), steve: steveQ(q), back: backQ(q)};
+      reviews[k] = {...reviews[k], fixed: {note: 'Claude 3 Dec 11:00: fixed. Approve if right.'}};
+      out.fixed = {steve: steveQ(q), back: backQ(q)};
+      reviews[k] = {...reviews[k], fixed: null, note: 'Wrong answer'};
+      out.open = {wait: waitQ(q), steve: steveQ(q)};
+      if (was === undefined) delete reviews[k]; else reviews[k] = was;
+      return out });
+    assert(!r.none, 'no question with a drawing in the fixture');
+    assert(!r.fig.wait && r.fig.steve && r.fig.list && r.fig.box, `a "Leave for Steve" drawing note must wait for Steve only: ${JSON.stringify(r)}`);
+    assert(!r.owner.wait && r.owner.steve && !r.owner.back, `a "needs the owner" flag must wait for Steve, not come back to the checker: ${JSON.stringify(r)}`);
+    assert(!r.fixed.steve && r.fixed.back, `a fixed flag is back for the checker: ${JSON.stringify(r)}`);
+    assert(r.open.wait && !r.open.steve, `an ordinary open flag waits for Claude: ${JSON.stringify(r)}`);
+    return `QID ${r.id}: Steve's items kept apart from Claude's`;
   });
   // owner 30 Nov: "the stupid STILL TO DO is also broken" (a question waiting on Claude for one drawing, another drawing back for approval)
   await check('review: a question waiting on Claude for one drawing counts wholly as waiting, not as the checker\'s work', page, async () => {

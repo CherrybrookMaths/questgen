@@ -1835,3 +1835,14 @@ what the page does with the middle one ('check').
   and "review: Possible copies shows each pair side by side; S / D store the call by key and move on; J / K step"; the sweep draws
   `#review/copies`. The fixture still answers the pairs of the Review workload papers 'different' (page_test_fixture.py dup_calls) so their
   questions stay in their walks.
+
+**Waiting for Steve (3 Dec).** Owner: "if you're asked to make those specific changes, you really should, anything that is said as leave
+for steve, that can go somewhere else, but if explicitly told to format a certin way in a question, make it a change ONLY for that question."
+- A drawing note or question flag that says "Leave for Steve", and a flag Claude answered with "needs the owner: ...", is Steve's: it is
+  listed in Review › "Waiting for Steve" (an Inbox card while any wait; Other lists › Waiting for Steve) and its question shows a
+  "Waiting for Steve" box with the note (and Claude's reason). It is never counted in "Flags waiting for Claude", never sent in a flag run,
+  and never shown as "Fixed and back for you". Steve answers with the usual controls: approve, or flag it back to Claude (08_review.js
+  steveR; page test "Leave for Steve ... wait for Steve").
+- An explicit formatting ask on one question is done by Claude on that drawing only (DIAGRAM_SPEC "Checker asks beat the house style").
+- Stem-and-leaf plots (checker 3 Dec, 2023 St George Q22): a first row holding one label over a Stem | Leaf row is the plot's title, set
+  above the headings ("Messages", then Stem | Leaf), not a "Messages | Leaf" heading row.

@@ -1,6 +1,8 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% checker 3 Dec: "Is the original diagram cropped out? Why are there 8 shapes on the redrawn but only 6 in the original?"
+% 3 Dec: the source sketch (PDF page 29) has 8 trees in 4 rows + "8 altogether C."; the stored crop bbox [470,525,580,625] cuts off row 4 (needs y1 ~672)
 \begin{tikzpicture}[x=0.6cm, y=0.6cm]
 % vertices as in the question graph: L, T, R, B ; edges a=LT, b=TR, c=RB, d=BL, e=TB (1 = in the tree)
 \newcommand\tree[7]{%
@@ -10,7 +12,7 @@
     \ifnum#6=1 \draw (B)--(L);\fi \ifnum#7=1 \draw (T)--(B);\fi
     \foreach \p in {L,T,R,B} \fill (\p) circle (0.09);
   \end{scope}}
-% same order as the solution sketch (row by row), then the two trees the sketch lacks
+% same order and direction as the solution sketch, row by row (all 8 are in the sketch; row 4 = the two zigzags with the middle edge)
 \tree{0}{0}{1}{1}{0}{0}{1}     \tree{3}{0}{0}{0}{1}{1}{1}
 \tree{0}{-1.7}{1}{0}{1}{1}{0}  \tree{3}{-1.7}{1}{1}{0}{1}{0}
 \tree{0}{-3.4}{1}{1}{1}{0}{0}  \tree{3}{-3.4}{0}{1}{1}{1}{0}

@@ -1,20 +1,21 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% checker 3 Dec: "Move the diagram down more so that there is more space for the labels "C, 2, 2, G" as they are a bit too crowded."
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
   \draw (8,6) rectangle (1088,648);
-  \coordinate (A) at (175,152); \coordinate (B) at (352,148); \coordinate (E) at (360,312);
-  \coordinate (D) at (525,268); \coordinate (F) at (615,148); \coordinate (C) at (590,45);
-  \coordinate (G) at (757,58); \coordinate (H) at (780,192);
+  \coordinate (A) at (175,272); \coordinate (B) at (352,268); \coordinate (E) at (360,432);
+  \coordinate (D) at (525,388); \coordinate (F) at (615,268); \coordinate (C) at (575,103);
+  \coordinate (G) at (800,151); \coordinate (H) at (823,285);
   \draw (A)--(B)--(E)--(D)--(F)--(C); \draw (F)--(G)--(H);
   \foreach \p in {A,B,C,D,E,F,G,H} \fill (\p) circle (1.8pt);
-  \node[font=\Large] at (128,152) {$A$}; \node[font=\Large] at (340,113) {$B$};
-  \node[font=\Large] at (352,350) {$E$}; \node[font=\Large] at (530,302) {$D$};
-  \node[font=\Large] at (640,175) {$F$}; \node[font=\Large] at (620,28) {$C$};
-  \node[font=\Large] at (762,30) {$G$}; \node[font=\Large] at (812,190) {$H$};
-  \node[font=\Large] at (222,118) {2}; \node[font=\Large] at (387,220) {3};
-  \node[font=\Large] at (450,322) {2}; \node[font=\Large] at (545,188) {2};
-  \node[font=\Large] at (624,68) {2}; \node[font=\Large] at (680,72) {2};
-  \node[font=\Large] at (792,108) {1};
+  \node[font=\Large] at (128,272) {$A$}; \node[font=\Large] at (340,233) {$B$};
+  \node[font=\Large] at (352,470) {$E$}; \node[font=\Large] at (530,422) {$D$};
+  \node[font=\Large] at (640,295) {$F$}; \node[font=\Large] at (575,68) {$C$};
+  \node[font=\Large] at (805,118) {$G$}; \node[font=\Large] at (858,285) {$H$};
+  \node[font=\Large] at (222,238) {2}; \node[font=\Large] at (387,340) {3};
+  \node[font=\Large] at (450,442) {2}; \node[font=\Large] at (545,308) {2};
+  \node[font=\Large] at (620,175) {2}; \node[font=\Large] at (695,180) {2};
+  \node[font=\Large] at (843,215) {1};
 \end{tikzpicture}
 \end{document}
