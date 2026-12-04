@@ -1,21 +1,24 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={px(\n)=262+7.42*\n; py(\v)=960-14.733*\v;}]
-\foreach \i in {1,...,15}{\draw[black!45,line width=0.5pt] ({px(10*\i)},{py(0)}) -- ({px(10*\i)},{py(60)});}
-\foreach \j in {1,...,12}{\draw[black!45,line width=0.5pt] ({px(0)},{py(5*\j)}) -- ({px(150)},{py(5*\j)});}
-\draw[->] (262,960) -- (1410,960);
-\draw[->] (262,960) -- (262,40);
-\foreach \i in {1,...,15}{\pgfmathtruncatemacro\v{10*\i}\draw ({px(\v)},960) -- ({px(\v)},968) node[anchor=north,inner sep=2pt] {$\v$};}
-\foreach \j/\t in {10/10\,000,20/20\,000,30/30\,000,40/40\,000,50/50\,000,60/60\,000}{\draw (262,{py(\j)}) -- (254,{py(\j)}) node[anchor=east,inner sep=3pt] {$\t$};}
-\node[anchor=east,inner sep=3pt] at (254,{py(42.5)}) {$42\,500$};
-\node[rotate=90] at (60,520) {Cost \& Revenue (\$)};
-\node at (805,1075) {Number of surfboards};
-\node[anchor=west] at (1418,960) {$n$};
-\draw[line width=0.9pt] ({px(0)},{py(0)}) -- ({px(135)},{py(62.775)});
-\draw[line width=0.9pt] ({px(0)},{py(42.5)}) -- ({px(140)},{py(60)});
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={px(\n)=262+3.8267*\n; py(\v)=960-6.5*\v;}]
+% checker 4 Dec: full domain 0 <= n <= 300; v in thousands of dollars
+\foreach \i in {1,...,12}{\draw[black!45,line width=0.5pt] ({px(25*\i)},{py(0)}) -- ({px(25*\i)},{py(140)});}
+\foreach \j in {1,...,14}{\draw[black!45,line width=0.5pt] ({px(0)},{py(10*\j)}) -- ({px(300)},{py(10*\j)});}
+\draw[->] (262,960) -- ({px(300)+50},960);
+\draw[->] (262,960) -- (262,{py(140)-50});
+\node[anchor=north,inner sep=2pt] at (262,968) {$0$};
+\foreach \v in {50,100,...,300}{\draw ({px(\v)},960) -- ({px(\v)},968) node[anchor=north,inner sep=2pt] {$\v$};}
+\node[anchor=east,inner sep=3pt] at (254,{py(0)-14}) {$0$};
+\foreach \j/\t in {20/20\,000,40/40\,000,60/60\,000,80/80\,000,100/100\,000,120/120\,000,140/140\,000}{\draw (262,{py(\j)}) -- (254,{py(\j)}) node[anchor=east,inner sep=3pt] {$\t$};}
+\node[rotate=90] at (70,{py(70)}) {Cost \& Revenue (\$)};
+\node at ({px(150)},1040) {Number of surfboards ($n$)};
+\node[anchor=west] at ({px(300)+58},960) {$n$};
+\draw[line width=0.9pt] ({px(0)},{py(0)}) -- ({px(300)},{py(139.5)});
+\draw[line width=0.9pt] ({px(0)},{py(42.5)}) -- ({px(300)},{py(80)});
 \draw[aux] ({px(125)},{py(58.125)}) -- ({px(125)},960);
 \fill ({px(125)},{py(58.125)}) circle (3.2);
-\node[rotate=42.7,anchor=north,inner sep=4pt] at ({px(32)},{py(14.88)}) {$R(n)=465n$};
+\node[rotate=38.3,anchor=south,inner sep=5pt] at ({px(205)},{py(95.325)}) {$R(n)=465n$};
+\node[rotate=12.0,anchor=south,inner sep=5pt] at ({px(225)},{py(70.625)}) {$C(n)=125n+42\,500$};
 \end{tikzpicture}
 \end{document}
