@@ -883,7 +883,7 @@ document
     caption: solution sketch: network annotated with earliest and latest start times
     redraw_status: approx
     redraw_class: other
-    redraw_notes: Worked-solution scan (a small hand-annotated photocopy with page rules and a circled '11'). Redrawn as a clean diagram on the question figure's layout and size (same as 5868_q11_1), with the earliest and latest start-time pairs typeset beside each node: 0 0, 3 3, 7 13, 11 17, 9 11, 12 12, 15 15, 21 21, 24 24. The page rules, question number and scribbles are left out (rule 17). It is drawn larger than the tiny scan on purpose so the numbers are readable (rule 22), which is why the overlay score is low.
+    redraw_notes: Worked-solution scan (a small hand-annotated photocopy with page rules and a circled '11'). Redrawn as a clean diagram on the question figure's layout and size (same as 5868_q11_1), with the earliest and latest start-time pairs typeset beside each node: 0 0, 3 3, 7 13, 11 17, 9 11, 12 12, 15 15, 21 21, 24 24. The page rules, question number and scribbles are left out (rule 17). It is drawn larger than the tiny scan on purpose so the numbers are readable (rule 22), which is why the overlay score is low. Checker 4 Dec (2019-Barker-AT4-STD-Q11): "The numbers should have boxes around them separated with a line in the middle." -> each earliest/latest pair in a box split by a line.
   part -  id 17193
     ordinal: 1
     latex: |
@@ -3805,7 +3805,7 @@ document
       caption: solution sketch: two possible maximum flow solutions
       redraw_status: ok
       redraw_class: other
-      redraw_notes: Two max-flow networks (A,B,C,P,W) with the flow on each edge and arrowheads mid-edge, drawn level with both diagrams the same shape. I left out the exam-paper ruled lines and scan marks (rule 17). The bottom P→C flow is written as 500, not the sketch's 600, because flow must balance at C (in 500, out 0+500) and the total is 1500 (rule 18). Some flow labels moved to the other side of their edge (100/0 on CB, 500 on CW, 0 on AC, C below its point) to pass the label check (rules 6a/11). It took 4 rounds instead of 2 because the label check had to pass. The low overlay score comes from the ruled lines and handwritten numbers.
+      redraw_notes: Two max-flow networks (A,B,C,P,W) with the flow on each edge and arrowheads mid-edge, drawn level with both diagrams the same shape. I left out the exam-paper ruled lines and scan marks (rule 17). The bottom P→C flow is written as 500, not the sketch's 600, because flow must balance at C (in 500, out 0+500) and the total is 1500 (rule 18). Some flow labels moved to the other side of their edge (100/0 on CB, 500 on CW, 0 on AC, C below its point) to pass the label check (rules 6a/11). It took 4 rounds instead of 2 because the label check had to pass. The low overlay score comes from the ruled lines and handwritten numbers. Checker 4 Dec (2019-Barker-AT4-STD-Q19a): "0" closer to its line; "500 should be 600?" -> the 0 on AC sits just under AC in both diagrams; PC stays 500 in the second diagram (into C 500+0 = out of C 0+500; the scan's 600 is a slip).
     difficulty
       band: 4
       wm: PR
@@ -4698,11 +4698,15 @@ document
 
       $y = \text{gradient} \times x + y\text{-intercept}$
 
-      $\text{gradient} = r \times \dfrac{\text{standard deviation of } y \text{ scores}}{\text{standard deviation of } x \text{ scores}}$
+      $\text{gradient} = r \times \dfrac{s_y}{s_x}$
 
       $y\text{-intercept} = \bar{y} - (\text{gradient} \times \bar{x})$
 
       $r$ is correlation coefficient
+
+      $s_x$ is standard deviation of $x$ scores
+
+      $s_y$ is standard deviation of $y$ scores
 
       $\bar{x}$ is mean of $x$ scores
 
@@ -4738,7 +4742,7 @@ document
       source_document_id: 5868
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Finds the gradient or $y$-intercept, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us.", "source_flag": "Source uses $\\bar{y}=74.5$ and $\\bar{x}=181.5$ in the intercept, and then substitutes 85 for $y$ in part (c) to find $x$, with $x$ as weight; roles of x and y (height/weight) look inconsistent with part (c) wording."}
+      meta_json: {"edited_from_original": "Checker 4 Dec: the question's formula box ran past its border; the gradient formula now reads r x s_y/s_x with s_x and s_y defined below it (same formula).", "format_note": "Rubric written by us.", "source_flag": "Source uses $\\bar{y}=74.5$ and $\\bar{x}=181.5$ in the intercept, and then substitutes 85 for $y$ in part (c) to find $x$, with $x$ as weight; roles of x and y (height/weight) look inconsistent with part (c) wording.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Finds the gradient or $y$-intercept, or equivalent merit"]], "latex": "Using the given formula for the gradient:\n$$\\begin{aligned} \\text{gradient} &= 0.61 \\times \\dfrac{8.64}{8.32} \\\\ &= 0.63 \\end{aligned}$$\nThen the $y$-intercept is\n$$\\begin{aligned} y\\text{-intercept} &= 74.5 - (0.63 \\times 181.5) \\\\ &= -39.85 \\end{aligned}$$\n$$\\therefore\\ y = 0.63x - 39.85$$"}}
     difficulty
       band: 3
       wm: UF
@@ -4792,14 +4796,14 @@ document
     solution 16576
       source: extracted
       latex: |
-        Substitute $85$ into the line of best fit, as in the source working.
-        $$\begin{aligned} 85 &= 0.63x - 39.85 \\ x &= 198.17 \text{ cm} \end{aligned}$$
-        $$\therefore\ \text{predicted height} = 198.17 \text{ cm}$$
-        This is extrapolation, and the correlation coefficient is not strong, so the prediction is unreliable, not accurate.
+        Here $x$ is height (cm) and $y$ is weight (kg), as in the table. Substitute the weight $y = 85$ into the line of best fit and solve for the height $x$.
+        $$\begin{aligned} 85 &= 0.63x - 39.85 \\ x &= \dfrac{85 + 39.85}{0.63} \\ &\approx 198 \text{ cm} \end{aligned}$$
+        $$\therefore\ \text{predicted height} \approx 198 \text{ cm}$$
+        The prediction is not very reliable: $r = 0.61$ is only a moderate positive correlation, and the predicted height of $198$ cm is slightly above the tallest height in the data ($196$ cm), so it is an extrapolation.
       source_document_id: 5868
       prompt_version: parse-v1
       criteria_json: [[3, "Correct answer"], [2, "Finds the predicted height, or equivalent merit"], [1, "Substitutes into the equation, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      meta_json: {"edited_from_original": "Checker 4 Dec: x named as height and y as weight; accuracy comment says r = 0.61 is only moderate and 198 cm is above the tallest height in the data (196 cm).", "format_note": "Rubric written by us.", "source_original": {"criteria": [[3, "Correct answer"], [2, "Finds the predicted height, or equivalent merit"], [1, "Substitutes into the equation, or equivalent merit"]], "latex": "Substitute $85$ into the line of best fit, as in the source working.\n$$\\begin{aligned} 85 &= 0.63x - 39.85 \\\\ x &= 198.17 \\text{ cm} \\end{aligned}$$\n$$\\therefore\\ \\text{predicted height} = 198.17 \\text{ cm}$$\nThis is extrapolation, and the correlation coefficient is not strong, so the prediction is unreliable, not accurate."}}
     difficulty
       band: 4
       wm: PR

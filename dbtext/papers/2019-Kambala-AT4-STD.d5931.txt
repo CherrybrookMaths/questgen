@@ -2683,7 +2683,7 @@ document
     caption: scatterplot of cholesterol level against BMI with line of best fit
     redraw_status: ok
     redraw_class: statistical
-    redraw_notes: Scatterplot with a light dotted grid, the 12 data points measured from the crop (only (22,122) has C<130 and 21<B<28, which agrees with part b), and the line of best fit C=6.25B-10 from (17.6,100) to (33.6,200), drawn at 0.9pt (rule 9). The axes, points and line overlay closely. The lower score comes from tick-label glyph positions and the x-axis title sitting about 3 mm higher than in the crop. The round limit was reached, so this was not fixed; please check the axis-title spacing.
+    redraw_notes: Scatterplot with a light dotted grid, the 12 data points measured from the crop (only (22,122) has C<130 and 21<B<28, which agrees with part b), and the line of best fit C=6.25B-10 from (17.6,100) to (33.6,200), drawn at 0.9pt (rule 9). The axes, points and line overlay closely. The lower score comes from tick-label glyph positions and the x-axis title sitting about 3 mm higher than in the crop. The round limit was reached, so this was not fixed; please check the axis-title spacing. Checker 4 Dec (2019-Kambala-AT4-STD-Q26): axis title "Body Mass Index" moved lower, away from the graph.
   part a  id 17291
     ordinal: 1
     latex: Explain why the line of best fit has been suitably placed for the recorded data.
@@ -3333,14 +3333,15 @@ document
     solution 16622
       source: extracted
       latex: |
-        Energy out per day is BMR $\times$ PAL.
-        $$\begin{aligned} \text{Energy out per day} &= 5997 \times 12.8 \\ &= 76\,761.6 \text{ kJ} \end{aligned}$$
+        Energy out per day is BMR $\times$ PAL. Using the unrounded BMR from part (a),
+        $$\begin{aligned} \text{Energy out per day} &= 5997.3 \times 12.8 \\ &= 76\,765.44 \text{ kJ} \end{aligned}$$
         Dividing by $24$ hours,
-        $$\begin{aligned} \text{Energy out per hour} &= 76\,761.6 \div 24 \\ &= 3198.4 \\ &\approx 3198 \text{ kJ} \end{aligned}$$
+        $$\begin{aligned} \text{Energy out per hour} &= 76\,765.44 \div 24 \\ &= 3198.56 \\ &\approx 3199 \text{ kJ} \end{aligned}$$
+        Carrying forward the rounded BMR of $5997$ kJ/day gives $5997 \times 12.8 \div 24 = 3198.4 \approx 3198$ kJ, which is also accepted.
       source_document_id: 5931
       prompt_version: parse-v1
-      criteria_json: [[2, "Correct answer"], [1, "Finds the energy output per day, or equivalent merit"]]
-      meta_json: {"format_note": "Rubric written by us."}
+      criteria_json: [[2, "Correct answer (3199 kJ; also accept 3198 kJ, from the rounded BMR of 5997 kJ/day)"], [1, "Finds the energy output per day, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Checker 4 Dec: model answer uses the unrounded BMR 5997.3 (3199 kJ); 3198 kJ from the rounded BMR also accepted.", "format_note": "Rubric written by us.", "source_original": {"criteria": [[2, "Correct answer"], [1, "Finds the energy output per day, or equivalent merit"]], "latex": "Energy out per day is BMR $\\times$ PAL.\n$$\\begin{aligned} \\text{Energy out per day} &= 5997 \\times 12.8 \\\\ &= 76\\,761.6 \\text{ kJ} \\end{aligned}$$\nDividing by $24$ hours,\n$$\\begin{aligned} \\text{Energy out per hour} &= 76\\,761.6 \\div 24 \\\\ &= 3198.4 \\\\ &\\approx 3198 \\text{ kJ} \\end{aligned}$$"}}
     difficulty
       band: 3
       wm: UF

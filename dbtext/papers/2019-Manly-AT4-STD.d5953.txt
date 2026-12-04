@@ -1268,7 +1268,7 @@ document
     caption: solution sketch: exponential graph with x = 4.2 read to y = 5.5
     redraw_status: ok
     redraw_class: graph
-    redraw_notes: y=a^x drawn from the maths with a=5.5^(1/4.2) (about 1.5), so the curve passes exactly through (4.2,5.5) where the reading arrows meet it (rules 10, 12, 16). Curve 0.9pt, axes 0.6pt, filled Latex heads. Grid: 0.25 by 0.5 minor, integer by 2 major, light grey. The crop's '6' tick label sat on top of the '5.5' reading, so I left it out (rule 11/17). '4.2' is now in the tick-label row, just right of the reading line, so it no longer overlaps '4' (rule 24). Labels are maths italic (rule 19). The low redraw score is only the faint grey grid; every line and label lines up. Label check passes.
+    redraw_notes: y=a^x drawn from the maths with a=5.5^(1/4.2) (about 1.5), so the curve passes exactly through (4.2,5.5) where the reading arrows meet it (rules 10, 12, 16). Curve 0.9pt, axes 0.6pt, filled Latex heads. Grid: 0.25 by 0.5 minor, integer by 2 major, light grey. The crop's '6' tick label sat on top of the '5.5' reading, so I left it out (rule 11/17). '4.2' is now in the tick-label row, just right of the reading line, so it no longer overlaps '4' (rule 24). Labels are maths italic (rule 19). The low redraw score is only the faint grey grid; every line and label lines up. Label check passes. Checker 4 Dec (2019-Manly-AT4-STD-Q14): 4.2 under the arrow line; longer main ticks on both axes like the original.
   part -  id 17085
     ordinal: 1
     latex: |
@@ -3154,14 +3154,14 @@ document
       source: extracted
       latex: |
         $$7 \text{ hours}$$
-        Using the diagram, $R$ is 7 hours ahead of $P$.
+        Using the time zones in the question, $P$ is UTC$+3$ and $R$ is UTC$-4$, so the time difference is $3 - (-4) = 7$ hours, with $P$ ahead of $R$.
 
-        Using the text in the question, $R$ is 7 hours behind $P$.
+        Note: the question is inconsistent. The longitudes in the diagram put $R$ 7 hours ahead of $P$ instead; that is also accepted.
       marks_breakdown: 1 mark
       source_document_id: 5953
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {"source_flag": "Question is inconsistent: the diagram puts R 7 hours ahead of P, but the stated time zones (P UTC+3, R UTC-4) put R 7 hours behind P. The guideline accepts both."}
+      criteria_json: [[1, "Correct answer (7 hours, with P ahead of R; also accept R 7 hours ahead of P, from the longitudes)"]]
+      meta_json: {"edited_from_original": "Checker 4 Dec: main answer follows the stated time zones (P 7 hours ahead of R); the longitude case is kept as an accepted answer.", "source_flag": "Question is inconsistent: the longitudes put R 7 hours ahead of P, but the stated time zones (P UTC+3, R UTC-4) put R 7 hours behind P. The main answer follows the stated time zones; both are accepted.", "source_original": {"criteria": [[1, "Correct answer"]], "latex": "$$7 \\text{ hours}$$\nUsing the diagram, $R$ is 7 hours ahead of $P$.\n\nUsing the text in the question, $R$ is 7 hours behind $P$."}}
     difficulty
       band: 2
       wm: UF
@@ -3209,30 +3209,24 @@ document
     solution 16452
       source: extracted
       latex: |
-        Case 1: using the diagram, $R$ is 7 hours ahead of $P$.
+        Using the time zones in the question, $P$ is 7 hours ahead of $R$.
 
-        $11\text{ pm}$ at $R$ is $4\text{ pm}$ at $P$. The trip takes 10.5 hours, so the plane must leave $P$ before $4\text{ pm} - 10.5\text{ h} = 5{:}30\text{ am}$.
+        $6\text{ am}$ at $R$ is $1\text{ pm}$ at $P$. The plane must leave $P$ no earlier than $1\text{ pm} - 10.5\text{ h} = 2{:}30\text{ am}$.
 
-        $6\text{ am}$ at $R$ is $11\text{ pm}$ at $P$. The plane must leave $P$ after $11\text{ pm} - 10.5\text{ h} = 12{:}30\text{ pm}$.
+        $11\text{ pm}$ at $R$ is $6\text{ am}$ the next day at $P$. The plane must leave $P$ no later than $6\text{ am} - 10.5\text{ h} = 7{:}30\text{ pm}$ the previous day.
 
-        The plane must leave after $12{:}30\text{ pm}$ and before $5{:}30\text{ am}$.
+        $\therefore$ The plane must leave $P$ between $2{:}30\text{ am}$ and $7{:}30\text{ pm}$ ($P$ time).
 
-        If it leaves $P$ between $5{:}30\text{ am}$ and $12{:}30\text{ pm}$ it cannot land at $R$.
+        Also accepted: using the longitudes in the diagram, $R$ is 7 hours ahead of $P$.
 
-        Case 2: using the text, $R$ is 7 hours behind $P$.
+        $6\text{ am}$ at $R$ is $11\text{ pm}$ the previous day at $P$, and $11\text{ pm} - 10.5\text{ h} = 12{:}30\text{ pm}$. $11\text{ pm}$ at $R$ is $4\text{ pm}$ at $P$, and $4\text{ pm} - 10.5\text{ h} = 5{:}30\text{ am}$.
 
-        $11\text{ pm}$ at $R$ is $6\text{ am}$ at $P$. The plane must leave $P$ before $6\text{ am} - 10.5\text{ h} = 7{:}30\text{ pm}$.
-
-        $6\text{ am}$ at $R$ is $1\text{ pm}$ at $P$. The plane must leave $P$ after $1\text{ pm} - 10.5\text{ h} = 2{:}30\text{ am}$.
-
-        The plane must leave after $2{:}30\text{ am}$ and before $7{:}30\text{ pm}$.
-
-        If it leaves $P$ between $7{:}30\text{ pm}$ and $2{:}30\text{ am}$ it cannot land at $R$.
+        So the plane must leave $P$ between $12{:}30\text{ pm}$ and $5{:}30\text{ am}$ the next morning. This window runs overnight: leaving at $12{:}30\text{ pm}$ lands at $6\text{ am}$ $R$ time, and leaving at $5{:}30\text{ am}$ lands at $11\text{ pm}$ $R$ time.
       marks_breakdown: 1: first time limit; 1: second time limit; 1: correct statement of times of day
       source_document_id: 5953
       prompt_version: parse-v1
-      criteria_json: [[3, "Correct answer"], [2, "Finds both time limits, or equivalent merit"], [1, "Finds one time limit, or equivalent merit"]]
-      meta_json: {"source_flag": "Case 1: 11 pm at R is 4 pm at P, minus 10.5 h gives 5:30 am; and 6 am at R is 11 pm at P, minus 10.5 h gives 12:30 pm. These limits are inconsistent with the stated restriction (landing windows swapped) and the case 1 answer 'after 12:30pm and before 5:30am' is as in source."}
+      criteria_json: [[3, "Correct answer (leave P between 2:30 am and 7:30 pm; also accept between 12:30 pm and 5:30 am the next morning, from the longitudes)"], [2, "Finds both time limits, or equivalent merit"], [1, "Finds one time limit, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Checker 4 Dec: main answer follows the stated time zones (leave P between 2:30 am and 7:30 pm); the longitude case (12:30 pm to 5:30 am the next morning, overnight) kept as an accepted answer; the old note calling that case swapped was wrong.", "source_flag": "Question is inconsistent: the longitudes put R 7 hours ahead of P, the stated time zones put R 7 hours behind. The main answer follows the stated time zones; the longitude case is accepted.", "source_original": {"criteria": [[3, "Correct answer"], [2, "Finds both time limits, or equivalent merit"], [1, "Finds one time limit, or equivalent merit"]], "latex": "Case 1: using the diagram, $R$ is 7 hours ahead of $P$.\n\n$11\\text{ pm}$ at $R$ is $4\\text{ pm}$ at $P$. The trip takes 10.5 hours, so the plane must leave $P$ before $4\\text{ pm} - 10.5\\text{ h} = 5{:}30\\text{ am}$.\n\n$6\\text{ am}$ at $R$ is $11\\text{ pm}$ at $P$. The plane must leave $P$ after $11\\text{ pm} - 10.5\\text{ h} = 12{:}30\\text{ pm}$.\n\nThe plane must leave after $12{:}30\\text{ pm}$ and before $5{:}30\\text{ am}$.\n\nIf it leaves $P$ between $5{:}30\\text{ am}$ and $12{:}30\\text{ pm}$ it cannot land at $R$.\n\nCase 2: using the text, $R$ is 7 hours behind $P$.\n\n$11\\text{ pm}$ at $R$ is $6\\text{ am}$ at $P$. The plane must leave $P$ before $6\\text{ am} - 10.5\\text{ h} = 7{:}30\\text{ pm}$.\n\n$6\\text{ am}$ at $R$ is $1\\text{ pm}$ at $P$. The plane must leave $P$ after $1\\text{ pm} - 10.5\\text{ h} = 2{:}30\\text{ am}$.\n\nThe plane must leave after $2{:}30\\text{ am}$ and before $7{:}30\\text{ pm}$.\n\nIf it leaves $P$ between $7{:}30\\text{ pm}$ and $2{:}30\\text{ am}$ it cannot land at $R$."}}
     difficulty
       band: 5
       wm: PR
@@ -3793,7 +3787,7 @@ document
       caption: solution sketch: intersection at (6,3) with right triangle
       redraw_status: ok
       redraw_class: graph
-      redraw_notes: Parabola and y=x/2 on a grid. The right triangle (0,0)-(6,0)-(6,3) is in bold, with legs labelled 6 and 3. The dot is at the computed intersection (6,3), and a leader runs to a black-outlined callout box 'Point of Intersection (6,3)' (the original is olive; drawn in black). The 0 label moved below-right of the origin, clear of the curve. The redraw score is lower because of the faint grid and callout text spacing. Rules 6, 9, 11, 12, 16.
+      redraw_notes: Parabola and y=x/2 on a grid. The right triangle (0,0)-(6,0)-(6,3) is in bold, with legs labelled 6 and 3. The dot is at the computed intersection (6,3), and a leader runs to a black-outlined callout box 'Point of Intersection (6,3)' (the original is olive; drawn in black). The 0 label moved below-right of the origin, clear of the curve. The redraw score is lower because of the faint grid and callout text spacing. Rules 6, 9, 11, 12, 16. Checker 4 Dec (2019-Manly-AT4-STD-Q32): "Point of Intersection" box filled white so the grid does not show through.
     difficulty
       band: 4
       wm: PR
