@@ -200,5 +200,18 @@
   },
   "notes": "Lock held by flags-20261203-1136-9b30 since 12:15 (until 14:10): stale, taken over 22:13; that flag run (runs/flags_1796250840948, running since 11:40) never published; put back to 'requested' for the Fri 9:04 check (36 flags open). Restored questions_20261203-1053 (= v402); s20/s21 already applied. Fetch 74 files + 40 asset packs. Rescan by subagent (search per folder, 7,067 items): 0 new, 31 missing (30 Abbotsleigh records under old paths, 1 Kings X2 AT1 2024). Images: 2 cleared papers (5941, 5997) lost scans, crop g5 re-uploaded. Difficulty 225, database unchanged. Lean: 0 CSS; reviewer 3 findings -> note lean-20261203. Prepublish failed once on a broken system Pillow (fixed with pip --ignore-installed pillow), then 0 blockers after the g5 upload; published v403; backup questions_20261203-2302 (same bytes as 1053). Full test OOM at --jobs 4 (Target crashed), passed 304/304 at --jobs 1.",
   "effort": "moderate: the long part was the folder walk (subagent, ~30 min) and two environment snags (Pillow, OOM)."
+ },
+ {
+  "night": "2026-12-04",
+  "started": "2026-12-04T22:12+11:00",
+  "finished": "2026-12-04T22:30+11:00",
+  "minutes": {
+   "setup_restore_fetch": 12,
+   "lock_check": 2,
+   "full_page_test": 25,
+   "results": 3
+  },
+  "notes": "Lock progress/publish held by flags-20261204-1338-bed5 (stale since 14:29): that run published v409 (St George 2023 Q22 stem-plot title, page_src 02_text.js + 03_question.css) and backed up questions_20261204-1357, but its git push was refused; commits e4a0033 + cda85cd are on no GitHub branch. Did NOT take over the lock: a lane publish from main would undo v409. Skipped steps 1-5 (no requests anyway). Restored questions_20261204-1357, fetched 64 files + 40 asset packs. Full test first failed 10 because the live v409 version.json sat beside the v408 page (stale bar); after build_page.py locally 304/304 passed at --jobs 2. System Pillow broken again (pip --ignore-installed pillow); pymupdf needed python3 -m pip.",
+  "effort": "light; the only snag was the version.json mismatch from fetching the live v409 files onto a v408 checkout."
  }
 ]
