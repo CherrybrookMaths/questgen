@@ -15,8 +15,10 @@
 \draw (47,12) .. controls (32,14) and (26,28) .. (22,48);
 \fill (47,10) .. controls (34,8) and (26,20) .. (26,38) .. controls (32,30) and (40,26) .. (48,24) -- cycle;
 \fill (64,36)--(38,98)--(88,92)--cycle;
-\draw (70,50)--(104,74)--(110,84);
-\draw (82,92)--(110,92)--(104,114);
-\draw (74,96)--(86,112)--(80,118);
+% arm: one straight line from the dress down to the plank, as printed
+\draw[line cap=round] (77,77)--(110,93);
+% legs hang below the plank, each bent at the knee (checker 4 Dec: "The legs are not rendered properly")
+\draw[line cap=round,line join=round] (63,104)--(78,119)--(84,111);
+\draw[line cap=round,line join=round] (66,99)--(101,117)--(104,106);
 \end{tikzpicture}
 \end{document}
