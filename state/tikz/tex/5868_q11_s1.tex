@@ -27,16 +27,18 @@
   \node at (628,318) {$H(6)$};
   \node at (775,328) {$K(7)$};
   \node at (470,422) {$F(3)$};
-  % earliest / latest start times
-  \node at (82,160) {$0\;\;0$};
-  \node at (200,158) {$3\;\;3$};
-  \node at (320,18) {$7\;\;13$};
-  \node at (592,18) {$11\;\;17$};
-  \node at (750,230) {$21\;\;21$};
-  \node at (492,332) {$9\;\;11$};
-  \node at (300,421) {$12\;\;12$};
-  \node at (650,421) {$15\;\;15$};
-  \node at (900,178) {$24\;\;24$};
+  % earliest / latest start times, each pair in a box split by a line
+  \tikzset{eb/.style={draw,line width=0.6pt,minimum width=0.5cm,minimum height=0.42cm,inner sep=1pt}}
+  \def\pr(#1,#2)#3#4{\node[eb,anchor=east] at (#1,#2) {$#3$}; \node[eb,anchor=west] at (#1,#2) {$#4$};}
+  \pr(62,152){0}{0}
+  \pr(190,148){3}{3}
+  \pr(320,8){7}{13}
+  \pr(580,8){11}{17}
+  \pr(748,236){21}{21}
+  \pr(492,336){9}{11}
+  \pr(300,425){12}{12}
+  \pr(650,425){15}{15}
+  \pr(905,172){24}{24}
   \end{scope}
 \end{tikzpicture}
 \end{document}
