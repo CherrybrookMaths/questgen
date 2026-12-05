@@ -50,10 +50,12 @@ function slpLeaves(c,right){const toks=_slpT(c).replace(/\\[ ;:,!]|\\quad|~/g,' 
 // checker 4 Dec (2023 St George AT4 Q22): "You do not need the first \"Leaf\" title. Just make the overarching title \"Messages\" and have the
 //   \"Stem and leaf\" titles underneath."; (2020 Caringbah AT4 Q18) "Include the overarching title \"heart rate\"": a title row stored above
 //   the Stem | Leaf (or Leaf | Stem | Leaf) heading row prints as the plot's title, centred over it, not as a heading cell
+// checker 4 Dec, 1:23 pm (same question): "Put the title \"Messages\" above the stem and leaf plot, not next to it.": .dtwrap is a flex
+//   row, so the title sat beside the plot; the titled wrapper (slpw) stacks title over plot (03_question.css)
 const _slpH=h=>(h.length>=2&&h[0]==='stem'&&h[1].startsWith('leaf'))||(h.length===3&&h[1]==='stem');
 function slpHTML(t){const rows=t.rows||[];if(!rows.length)return '';const h0=rows[0].map(c=>_slpT(c).toLowerCase());
   if(rows.length>1&&!_slpH(h0)&&_slpH(rows[1].map(c=>_slpT(c).toLowerCase()))){const ttl=rows[0].map(_slpT).filter(Boolean).join(' '),
-    inner=slpHTML({...t,rows:rows.slice(1),hr:Math.max(0,(t.hr||0)-1)});return inner&&ttl?inner.replace('<div class="dtwrap">',`<div class="dtwrap"><div class="slpt">${esc(ttl)}</div>`):inner}
+    inner=slpHTML({...t,rows:rows.slice(1),hr:Math.max(0,(t.hr||0)-1)});return inner&&ttl?inner.replace('<div class="dtwrap">',`<div class="dtwrap slpw"><div class="slpt">${esc(ttl)}</div>`):inner}
   const head2=h0.length>=2&&h0[0]==='stem'&&h0[1].startsWith('leaf'), mi=h0.indexOf('stem'), head3=h0.length===3&&mi===1;
   const capOK=/stem.?and.?leaf/i.test(t.cap||'');if(!capOK&&!head2&&!head3)return '';
   // checker 2 Dec (2022 Pymble AT4 Q32): "There is no title \"jumping height (cm)\" in the stem plot.": a back-to-back plot's middle

@@ -219,6 +219,8 @@ table.ot thead th.oth{font-style:italic;font-weight:500}
 /* data tables: label column separate, all value columns identical width */
 .dtwrap{overflow-x:auto;margin:8px 0;max-width:100%;display:flex}
 .dtwrap>table{margin:0 auto;flex:none}
+/* checker 4 Dec (2023 St George AT4 Q22): "Put the title \"Messages\" above the stem and leaf plot, not next to it." */
+.dtwrap.slpw{flex-direction:column;align-items:center}
 table.dt{border-collapse:collapse;table-layout:fixed;background:var(--panel)}
 table.dt caption{caption-side:top;text-align:center;font-weight:600;font-size:13.5px;padding-bottom:4px}
 table.dt th,table.dt td{border:1px solid var(--line2);padding:5px 8px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
@@ -2579,10 +2581,12 @@ function slpLeaves(c,right){const toks=_slpT(c).replace(/\\[ ;:,!]|\\quad|~/g,' 
 // checker 4 Dec (2023 St George AT4 Q22): "You do not need the first \"Leaf\" title. Just make the overarching title \"Messages\" and have the
 //   \"Stem and leaf\" titles underneath."; (2020 Caringbah AT4 Q18) "Include the overarching title \"heart rate\"": a title row stored above
 //   the Stem | Leaf (or Leaf | Stem | Leaf) heading row prints as the plot's title, centred over it, not as a heading cell
+// checker 4 Dec, 1:23 pm (same question): "Put the title \"Messages\" above the stem and leaf plot, not next to it.": .dtwrap is a flex
+//   row, so the title sat beside the plot; the titled wrapper (slpw) stacks title over plot (03_question.css)
 const _slpH=h=>(h.length>=2&&h[0]==='stem'&&h[1].startsWith('leaf'))||(h.length===3&&h[1]==='stem');
 function slpHTML(t){const rows=t.rows||[];if(!rows.length)return '';const h0=rows[0].map(c=>_slpT(c).toLowerCase());
   if(rows.length>1&&!_slpH(h0)&&_slpH(rows[1].map(c=>_slpT(c).toLowerCase()))){const ttl=rows[0].map(_slpT).filter(Boolean).join(' '),
-    inner=slpHTML({...t,rows:rows.slice(1),hr:Math.max(0,(t.hr||0)-1)});return inner&&ttl?inner.replace('<div class="dtwrap">',`<div class="dtwrap"><div class="slpt">${esc(ttl)}</div>`):inner}
+    inner=slpHTML({...t,rows:rows.slice(1),hr:Math.max(0,(t.hr||0)-1)});return inner&&ttl?inner.replace('<div class="dtwrap">',`<div class="dtwrap slpw"><div class="slpt">${esc(ttl)}</div>`):inner}
   const head2=h0.length>=2&&h0[0]==='stem'&&h0[1].startsWith('leaf'), mi=h0.indexOf('stem'), head3=h0.length===3&&mi===1;
   const capOK=/stem.?and.?leaf/i.test(t.cap||'');if(!capOK&&!head2&&!head3)return '';
   // checker 2 Dec (2022 Pymble AT4 Q32): "There is no title \"jumping height (cm)\" in the stem plot.": a back-to-back plot's middle
@@ -7400,7 +7404,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'9507c200e19f7a8b',stale:false,t:null,at:0,
+const FRESH={build:'c4bea2a0dc23dc0a',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
