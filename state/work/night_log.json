@@ -200,5 +200,22 @@
   },
   "notes": "Lock held by flags-20261203-1136-9b30 since 12:15 (until 14:10): stale, taken over 22:13; that flag run (runs/flags_1796250840948, running since 11:40) never published; put back to 'requested' for the Fri 9:04 check (36 flags open). Restored questions_20261203-1053 (= v402); s20/s21 already applied. Fetch 74 files + 40 asset packs. Rescan by subagent (search per folder, 7,067 items): 0 new, 31 missing (30 Abbotsleigh records under old paths, 1 Kings X2 AT1 2024). Images: 2 cleared papers (5941, 5997) lost scans, crop g5 re-uploaded. Difficulty 225, database unchanged. Lean: 0 CSS; reviewer 3 findings -> note lean-20261203. Prepublish failed once on a broken system Pillow (fixed with pip --ignore-installed pillow), then 0 blockers after the g5 upload; published v403; backup questions_20261203-2302 (same bytes as 1053). Full test OOM at --jobs 4 (Target crashed), passed 304/304 at --jobs 1.",
   "effort": "moderate: the long part was the folder walk (subagent, ~30 min) and two environment snags (Pillow, OOM)."
+ },
+ {
+  "night": "2026-12-06",
+  "started": "2026-12-06T22:11+11:00",
+  "finished": "2026-12-06T23:05+11:00",
+  "minutes": {
+   "setup_restore_fetch": 8,
+   "requests": 0,
+   "folder_rescan": 30,
+   "images": 3,
+   "difficulty": 1,
+   "lean": 2,
+   "prepublish_publish": 0,
+   "full_page_test": 14,
+   "backup_push": 2
+  },
+  "notes": "Lock free (v410 released by Steve's session 10:56); taken 22:14, released 22:45 'nothing to publish'. Restored questions_20261205-2241 (= v410); s20/s21 already applied, flag scripts all in. Fetched 64 files + 40 asset packs. No requests. Rescan by subagent (70 search_files calls): 6,022 PDFs, 0 new, 0 moved, 31 missing (same as before). Images: 0 cleared. Difficulty: 225 ratings, already in, DB byte-identical. Lean: nothing (only code change since last night is the 2-line stem-plot fix). Nothing changed -> no publish, no backup. Full page test: first run 10 failures caused by this session (reverted review.html build hash vs rebuilt version.json -> page stale); rebuilt, rerun 304 passed. Effort: moderate; the folder walk and the reviews export (8 pages) are most of the tokens."
  }
 ]
