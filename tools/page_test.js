@@ -4140,6 +4140,27 @@ async function trig1125(browser, base, seed) {
     assert(!r.a.refl.todo && r.a.refl.wait > 0 && r.a.refl.box, `re-flagged after an old fix: still counted as the checker's (QID ${r.id}): ${JSON.stringify(r)}`);
     return `QID ${r.id}: flagged = waiting on Claude; fixed = his again`;
   });
+  // owner 3 Dec: "anything that is said as leave for steve, that can go somewhere else"
+  await check('review: "Leave for Steve" and "needs the owner" items wait for Steve, not for Claude, and are not back for the checker', page, async () => {
+    const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length); if (!q) return {none: true};
+      const k = 'q' + q.id, was = reviews[k], f = figKeys(q).all[0], out = {id: q.id};
+      reviews[k] = {...(was || {}), status: 'approved', fixed: null, fig: {[f]: 'changes'}, fig_notes: {[f]: 'Leave for Steve'}};
+      out.fig = {wait: waitQ(q), steve: steveQ(q), list: inFilter(q, 'steve'), box: /Waiting for Steve/.test(backBoxHTML(q, reviews[k]))};
+      reviews[k] = {...reviews[k], fig: {}, fig_notes: {}, status: 'flagged', note: 'too hard', fixed: {note: 'Claude 3 Dec 11:00: needs the owner: a ruling'}};
+      out.owner = {wait: waitQ(q), steve: steveQ(q), back: backQ(q)};
+      reviews[k] = {...reviews[k], fixed: {note: 'Claude 3 Dec 11:00: fixed. Approve if right.'}};
+      out.fixed = {steve: steveQ(q), back: backQ(q)};
+      reviews[k] = {...reviews[k], fixed: null, note: 'Wrong answer'};
+      out.open = {wait: waitQ(q), steve: steveQ(q)};
+      if (was === undefined) delete reviews[k]; else reviews[k] = was;
+      return out });
+    assert(!r.none, 'no question with a drawing in the fixture');
+    assert(!r.fig.wait && r.fig.steve && r.fig.list && r.fig.box, `a "Leave for Steve" drawing note must wait for Steve only: ${JSON.stringify(r)}`);
+    assert(!r.owner.wait && r.owner.steve && !r.owner.back, `a "needs the owner" flag must wait for Steve, not come back to the checker: ${JSON.stringify(r)}`);
+    assert(!r.fixed.steve && r.fixed.back, `a fixed flag is back for the checker: ${JSON.stringify(r)}`);
+    assert(r.open.wait && !r.open.steve, `an ordinary open flag waits for Claude: ${JSON.stringify(r)}`);
+    return `QID ${r.id}: Steve's items kept apart from Claude's`;
+  });
   // owner 30 Nov: "the stupid STILL TO DO is also broken" (a question waiting on Claude for one drawing, another drawing back for approval)
   await check('review: a question waiting on Claude for one drawing counts wholly as waiting, not as the checker\'s work', page, async () => {
     const r = await page.evaluate(() => { const q = B.questions.find(q => !q.dup_of && figKeys(q).all.length >= 2 && chkFigs(q).length >= 2); if (!q) return {none: true};

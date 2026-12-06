@@ -28,6 +28,12 @@ Working in the crop's own pixel units is easiest: `x=0.0127cm, y=-0.0127cm` make
 
 ## Rules (grouped by topic; numbers kept so older notes still match)
 
+**Checker asks beat the house style, for that drawing only (owner 3 Dec: "if you're asked to make those specific changes, you really should, anything that is said as leave for steve, that can go somewhere else, but if explicitly told to format a certin way in a question, make it a change ONLY for that question.").** When the checker explicitly asks for a
+formatting change on one question (bolder path, no white outline on a label, no arrowhead, ...), make it, on that drawing only, even
+where a rule below says otherwise; the rule stays for every other drawing. Record each one under its rule as "Exception (checker, owner
+3 Dec ruling)". Never copy an exception into another drawing unasked. A label whose outline is removed must still read clearly.
+
+
 **Line weights (owner 12 Nov: "The original was gray because it was a scan, it should be black"; "0.6 would be best").** 0.4pt read as grey on screen. Every line 0.6pt; graphs, box plots and tree branches that must stand out 0.9pt; grid lines stay light grey.
 
 ### Faithful to the paper, cleaned up
@@ -51,12 +57,18 @@ Working in the crop's own pixel units is easiest: `x=0.0127cm, y=-0.0127cm` make
 9. **Curves stand out from axes (owner: "the graph needs to be a bit thicker ... to show which is graph, which is axis"; "make the box plots a bit thicker").** Rule 3 stays for axes, grids and construction lines (0.6pt). A plotted graph that runs along or touches an axis, and every box plot (box, median, whiskers), is drawn at 0.9pt so it reads as the graph.
    Exception (owner 24 Nov: "allow this one exception"): 2019 HSC Standard 2 Q31 (5832_q31_1), the bolded section of the curve is 1.6pt
    (checker: "Make the bolded section bolder"). No other drawing goes above 0.9pt.
+   Exception (checker, owner 3 Dec ruling): at 1.6pt on the checker's explicit ask, each on that drawing only: 2021 Sydney Grammar Q20
+   (6044_q20_s1), 2023 Kambala Q34 (5935_q34_s1, the A-C-D-E-G-H-I path), 2021 William Clarke AT4 Qd9 (3300_qD9_s1), 2020 Knox AT3
+   Q2d (2843_q2d_s1), 2019 King's AT2 Q7c (1227_q7_s4), 2023 St George Q33 (6035_q33_s1, the D-C-F-E-G path).
 3a. **Smooth curves (owner: "looks fuzzy").** Plot functions with `smooth` and about 90 samples, not hundreds of straight
    segments, and stop an asymptotic tail before it runs into the axis arrowhead. A curve traced from the crop is never drawn through every traced pixel point (owner: "bumpy"):
    run `python3 tools/desmooth.py tikz/tex/<id>.tex` to refit it as one smooth spline within 0.25% of the trace.
 4. **Arrows: filled `-latex` heads everywhere (owner).** Axes, curve ends, dimension arrows, bearings: always
    `Latex[length=2mm,width=1.3mm]` (the house default `>`; `open arrow` is now the same head). Never Straight Barb,
    Stealth, To or open chevrons, even where the crop has them. Match which ends have arrows.
+   Exception (checker, owner 3 Dec ruling): 2019 CTHS AP3 Q6 (706_q6_1), the bearing arc has no arrowhead (the N line keeps its arrow).
+   Exception (checker, owner 3 Dec ruling): 2023 Pymble Q33 (5998_q33_s1), every edge's old number is struck through with the new one
+   beside it (the paper strikes only one).
 4a. **Each tick drawn once (owner: minor ticks showing behind major ticks).** Minor tick lists skip the major
    positions, and `extra ticks` positions are left out of `xtick`/`ytick`. Check with `python3 tools/tickdup.py '<id>.svg'`.
 12. **Things that meet must meet (owner: "the x and the dotted line must meet at the graph"; "the first part of the piecewise is not connected"; "the line with bearing 56 should line up with OA").** Guide/dotted lines end exactly on the curve at the marked point; pieces of a continuous piecewise function join; a line drawn along a named segment lies exactly on it.
@@ -89,6 +101,8 @@ Working in the crop's own pixel units is easiest: `x=0.0127cm, y=-0.0127cm` make
    Exception (owner 24 Nov, on the checker's flags "remove the white outline on the labels"): "yes remove the halos, hand them back":
    2020 Grafton AT4 Q26 (1277_q26_1) and 2020 Hunters Hill AT4 Q26 (1279_q26_1) write their labels on the grey without `\halo`.
    Also 2026 Baulkham Hills AT4 Q5 (1763_q5_1, the -a label), owner 24 Nov on the same request: "yes to this".
+   Exception (checker, owner 3 Dec ruling): no `\halo` on 2020 CTHS AP4 Q29 (708_q29_1), 2020 William Clarke AT4 Q32 (3297_q32_1) and
+   2024 Abbotsleigh Q20 (5847_q20_s1).
 5c. **Transparent background.** Diagrams never carry a white background, so they work on dark pages and any paper.
 27. **Shading matches the region the question defines (owner: "shading seems wrong").** Compute the bounded region from the question before shading; shade exactly that region.
 6. **Black and white only.** Draw coloured originals (blue bars, red lines) in black/grey.
