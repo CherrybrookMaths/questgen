@@ -3330,7 +3330,7 @@ let st; $('#q').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#bank"]');if(!a||e.button||e.metaKey||e.ctrlKey)return;
   sel=null;search='';const qi=$('#q');if(qi)qi.value='';save('sel','');if(view==='bank'){e.preventDefault();renderBank();window.scrollTo({top:0})}},true);
 /* ---------- Review ---------- */
-const FILTERS=[['back','Fixed and back for you'],['waiting','Flags waiting for Claude'],['recent','Recently approved (newest first)'],['decide','Needs your decision'],['scanqs','Scans: question + solution'],['digitalqs','Digital: quick skim'],['diagrams','Diagrams to approve'],['generated','Generated solutions'],['review','Parse flagged'],['no_match','No match'],['removed','Old syllabus'],['standard','Standard course'],['scan','Scans'],['duplicate','Near-duplicates'],['audited','Self-audited'],['changes','Diagram changes requested'],['redone','Redrawn from your notes'],['all','All questions']];
+const FILTERS=[['back','Fixed and back for you'],['waiting','Flags waiting for Claude'],['steve','Waiting for Steve'],['recent','Recently approved (newest first)'],['decide','Needs your decision'],['scanqs','Scans: question + solution'],['digitalqs','Digital: quick skim'],['diagrams','Diagrams to approve'],['generated','Generated solutions'],['review','Parse flagged'],['no_match','No match'],['removed','Old syllabus'],['standard','Standard course'],['scan','Scans'],['duplicate','Near-duplicates'],['audited','Self-audited'],['changes','Diagram changes requested'],['redone','Redrawn from your notes'],['all','All questions']];
 const qFigs=q=>figKeys(q).all.filter(redrawable);
 const qGen=q=>q.solutions.filter(s=>s.source==='generated');
 // owner 12 Nov: "way too many pills, not sure what I'm meant to check and in what order". Steps, in order.
@@ -3435,23 +3435,34 @@ function approvedAt(q){const r=reviews['q'+q.id];if(r?.status==='approved')retur
 // owner 17 Nov: "two of them had to get RE flagged, they should dissappear and be added to flags waiting for claude. Make the
 // flags waiting a drop down too so we can see": a question with a flag Claude has not fixed yet, or a diagram change request,
 // is waiting for Claude (waitQ) and is never "back", even when an older fix of it is still recorded.
-const waitR=r=>!!r&&((r.status==='flagged'&&!r.fixed)||Object.values(r.fig||{}).includes('changes'));
+// owner 3 Dec: "anything that is said as leave for steve, that can go somewhere else": a checker note saying "Leave for Steve", and a
+//   flag Claude left as "needs the owner", is Steve's, not Claude's: it sits in "Waiting for Steve" (steveR), never in "Waiting for Claude"
+//   or "Fixed and back for you", and a flag run does not count it
+// checker 2 Dec (2021 Shore Q30): "Save for Steve, there is not original diagram.": "save" counts like "leave"
+const STEVE_RE=/(?:leave|save)\s+(?:it\s+|this\s+)?for\s+steve/i, OWNER_RE=/needs the owner/i;
+const steveFig=(r,k)=>r?.fig?.[k]==='changes'&&STEVE_RE.test(r.fig_notes?.[k]||'');
+const steveR=r=>!!r&&((r.status==='flagged'&&(r.fixed?OWNER_RE.test(r.fixed.note||''):STEVE_RE.test(r.note||'')))||Object.keys(r.fig||{}).some(k=>steveFig(r,k)));
+const waitR=r=>!!r&&((r.status==='flagged'&&!r.fixed&&!STEVE_RE.test(r.note||''))||Object.entries(r.fig||{}).some(([k,v])=>v==='changes'&&!steveFig(r,k)));
 // owner 30 Nov (QID 6841, 2022 Knox AT3 Q1(c): "This is still showing as a still to do, so is quite a few Year 12 std Batch 21 eaxms"): a
 //   flagged question whose OLD fix note is still recorded but which carries a new request (re-flagged, or a diagram change) is waiting on
 //   Claude too: the same test as the "Waiting for Claude" box (waitR), so the tag and the box never disagree
 const waitFlag=r=>!!r&&r.status==='flagged'&&waitR(r);
 function waitQ(q){return !q.dup_of&&waitR(reviews['q'+q.id])}
+function steveQ(q){return !q.dup_of&&steveR(reviews['q'+q.id])}
+function steveBoxHTML(r){const rows=[];if(r.status==='flagged')rows.push(['Question',r.note||'(no note written)',r.fixed?fixTxt(r.fixed.note).replace(/^needs the owner:\s*/i,''):'']);
+  for(const k of Object.keys(r.fig||{}))if(steveFig(r,k))rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',r.fig_notes[k],'']);
+  return `<div class="backbox wait"><h4>Waiting for Steve</h4><table><tbody>${rows.map(([w,a,c])=>`<tr><th>${esc(w)}</th><td>${noteTxt(a)}${c?`<br><span class="muted">Claude: ${esc(c)}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`}
 function waitBoxHTML(r){const rows=[];if(r.status==='flagged'&&!r.fixed)rows.push(['Question',r.note||'(no note written)']);
   for(const [k,v] of Object.entries(r.fig||{}))if(v==='changes')rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',r.fig_notes?.[k]||'(no request written)']);
   return `<div class="backbox wait"><h4>Waiting for Claude: your flag</h4><table><tbody>${rows.map(([w,a])=>`<tr><th>${esc(w)}</th><td>${esc(a)}</td></tr>`).join('')}</tbody></table></div>`}
 function backQ(q){if(q.dup_of)return false;const r=reviews['q'+q.id];if(!r||waitR(r))return false;
-  return (r.status==='flagged'&&!!r.fixed)||doneOpen(r,q).length>0}
-function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
+  return (r.status==='flagged'&&!!r.fixed&&!OWNER_RE.test(r.fixed.note||''))||doneOpen(r,q).length>0}
+function inFilter(q,f){if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='steve')return steveQ(q);if(f==='recent')return !q.dup_of&&approvedAt(q)!=null;if(f==='tags')return homeNeed(q);if(f==='all')return !q.dup_of;if(f==='check'||f==='sample')return !q.dup_of&&q.tri?.tier===f;if(f==='decide')return !q.dup_of&&needsDecision(q);if(f==='diagrams')return !q.dup_of&&chkFigs(q).length>0;if(f==='scanqs')return !q.dup_of&&q.queues.includes('scan');if(f==='digitalqs')return !q.dup_of&&!q.queues.includes('scan');if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).length>0;if(f==='generated')return !q.dup_of&&qGen(q).length>0;return !q.dup_of&&q.queues.includes(f)}   // owner: hidden duplicate copies never count in a queue ("they are misleading")
 function isTodo(q,f){if(q.dup_of)return false;if(DUPQ.pending(q).length)return false;   // owner 2 Dec: "not OPEN those exams again": a question waiting on a possible-copy call is parked in Review › Possible copies, never work in its paper
   if(f==='tags')return !reviews['q'+q.id]?.home&&!partsDone(q);   // a hidden copy follows the copy that was reviewed
   // owner 30 Nov: "but for ex 2026 blacktown boys AT4 in std 2 still has still to do when its only wsaiting for cluade": a call the checker
   //   FLAGGED waits on Claude (it comes back as fixed), so it is not an open decision for him; once Claude's fix is back it is again
-  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)}if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
+  if(f==='decide'){const r=reviews['q'+q.id];return (r?.status!=='approved'&&!waitFlag(r))||callOpen(q)}if(f==='diagrams')return chkFigs(q).some(k=>!reviews['q'+q.id]?.fig?.[k]);if(f==='check'||f==='sample')return !reviews['q'+q.id]?.status;if(f==='back')return backQ(q);if(f==='waiting')return waitQ(q);if(f==='steve')return steveQ(q);if(f==='redone')return Object.keys(reviews['q'+q.id]?.fig_done||{}).some(k=>!figDec(q,k));if(f==='changes')return qFigs(q).some(k=>figDec(q,k)==='changes');if(f==='generated')return qGen(q).some(s=>!solDec(q,s));return !reviews['q'+q.id]?.status}
 function statusOK(q){const r=reviews['q'+(q.dup_of||q.id)];if(rstatus==='any')return true;if(rstatus==='todo')return isTodo(q,rfilter);return r?.status===rstatus}
 let pendingOpen=null;
 // owner 12 Nov: diagram confidence by type, from first-look flag rates (297 reviewed then). Riskiest first in the Diagrams queue.
@@ -3577,6 +3588,7 @@ function renderInbox(){const box=$('#inboxBox');if(!box||!B)return;
     ${card('papers',W.length,'Papers to review','Open one and walk it top to bottom.','#review/papers','all approved',
       readyHTML()+`${list}<a class="imore" href="#review/papers">${more?`${more} more · `:''}Show all papers →</a>`)}
     ${(n=>n?card('copies',n,'Possible copies','Same question or not? Side by side.','#review/copies',''):'')(DUPQ.pairs().length)}
+    ${(n=>n?card('steve',n,'Waiting for Steve','Left for Steve: approve, or flag back to Claude.','#review/list/steve',''):'')(B.questions.filter(steveQ).length)}
     <div class="ipair">${card('reports',rep,'Reports','Reported from exam papers: resolve or dismiss.','#review/reports','nothing open')}
     ${card('difficulty',lv,'Difficulty','Agree or change HSC reference ratings.','#review/difficulty','check plan finished')}</div>
     ${handoffHTML(true)}<div class="ifoot"><a href="#review/list/recent">Recently approved</a><span aria-hidden="true">·</span><label>Other lists ${otherListsHTML('')}</label></div>`}
@@ -3643,7 +3655,7 @@ function doneHTML(done,ask){const d=splitDone(done,ask);
 // original flag or request beside what Claude changed, before the question, so the checker reads it first.
 // owner 17 Nov: "why does fixewd and back tou have approved questions?": an approved question is listed when a diagram was
 // redrawn after the approval; the badge says "text approved · redrawn diagram needs your OK" instead of "approved".
-function backBoxHTML(q,r){if(waitR(r)&&!q.dup_of)return waitBoxHTML(r);if(!r||!backQ(q))return '';const rows=[];
+function backBoxHTML(q,r){if(waitR(r)&&!q.dup_of)return waitBoxHTML(r);if(steveR(r)&&!q.dup_of&&!backQ(q))return steveBoxHTML(r);if(!r||!backQ(q))return '';const rows=[];
   if(r.status==='flagged'&&r.fixed)rows.push(['Question',r.note||'(no note written)',fixTxt(r.fixed.note)]);
   for(const k of doneOpen(r,q)){const done=r.fig_done[k];const d=splitDone(done,r.fig_notes?.[k]);
     rows.push([/_s\d+$/.test(k)?'Solution diagram':'Diagram',d.ask||'none: redrawn by Claude in a rule sweep',d.fix||'redrawn '+d.when])}
@@ -3742,7 +3754,7 @@ document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.close
 // owner 18 Nov: "Why does it say both 11 and 20?" -> count per bank question, as the Flags card does: the reviews index holds each
 //   question's decision under its k_ key and again under q<id>, so walking the raw docs counted every request twice
 //   and text flags were left out; now flags = diagram requests + open text flags, questions = the card's waitQ count
-function pendingFlags(){let n=0,nq=0;(B?.questions||[]).forEach(q=>{if(!waitQ(q))return;const r=reviews['q'+q.id];n+=Object.values(r?.fig||{}).filter(v=>v==='changes').length+(r.status==='flagged'&&!r.fixed?1:0);nq++});return [n,nq]}
+function pendingFlags(){let n=0,nq=0;(B?.questions||[]).forEach(q=>{if(!waitQ(q))return;const r=reviews['q'+q.id];n+=Object.keys(r?.fig||{}).filter(k=>r.fig[k]==='changes'&&!steveFig(r,k)).length+(r.status==='flagged'&&!r.fixed&&!STEVE_RE.test(r.note||'')?1:0);nq++});return [n,nq]}
 // owner 19 Nov: "I need a way for the reviewer to run flags, he couldn't do it all of his last shift" -> "Button + checks in shift",
 // "monday, tuesday, wednesday, friday 9-5 all those days": the button writes runs/<id> {kind:'flags', status:'requested'}; a scheduled
 // session checks hourly in those hours (the platform's minimum) (FLAGS.md "Scheduled check"), the night run clears what is left
@@ -7404,7 +7416,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'c4bea2a0dc23dc0a',stale:false,t:null,at:0,
+const FRESH={build:'ce30d1d80b924b84',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
