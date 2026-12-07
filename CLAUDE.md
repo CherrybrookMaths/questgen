@@ -61,6 +61,9 @@ In short: flaws first, [Certain]/[Likely]/[Guessing], no filler praise.
   2 Dec: restarts of the idle session's machine killed the batch-mode run three times; owner: "do the normal way and create a fix so on the
   next import I can use batch import for the next few pls." s21 finished in normal mode; the driver now keeps each run's turns on disk and
   resumes from the last turn after a restart (IMPORT_PLAYBOOK "Restarts (2 Dec)"). Batch mode is the plan for the next few imports.
+- **3 Advanced batches 7 Dec** (owner 7 Dec: "ok in the background import 3 new batches of advanced. Using normal import here"): lane
+  Batches 17, 18, 19 (advanced|12, the next current-syllabus batches), normal mode (not Message Batches), supervised in this session,
+  each published through the lanes as it finishes; stop at the first billing error. After these 3 the pause stands again until he says otherwise.
 - **src/ holds the exam PDFs**: never move, publish or delete them (untracked; absent in a fresh clone).
 - **Page code only in page_src/**, then `python3 tools/build_page.py`. Never edit site/review.html.
 - **CODE_HEALTH.md every round**: follow its rules, list exceptions in the report, reviewers check the diff against it.
