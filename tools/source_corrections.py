@@ -1964,3 +1964,22 @@ for sid, lat, crit, note, extra in C40:
 # 2026 Hurlstone AT4 Q14 stem (question 11104): \ldots outside maths shows as raw LaTeX on the page (page test, 7 Dec)
 db.execute(r"update questions set stem_latex=replace(stem_latex, 'years 2, 3, \ldots, 8', 'years $2, 3, \ldots, 8$') where id=11104")
 db.commit(); print('done C40 (b22)')
+
+# C41 (b23, 7 Dec): verifier findings in Advanced Batch 18, each checked by hand before the fix
+def _c41(sid, old, new):
+    t = db.execute('select latex from solutions where id=?', (sid,)).fetchone()[0]
+    assert t.count(old) == 1, (sid, old, t.count(old))
+    db.execute('update solutions set latex=? where id=?', (t.replace(old, new), sid))
+_c41(17519, r'&=1.75 \end{aligned}', r'&=1.7475 \\ &\approx 1.75 \end{aligned}')                    # 2024 Barker AT1 Q9(ii): 4.15-1.55^2=1.7475
+_c41(17278, 'So the minimum occurs just after 6 months, that is around July.',
+     'So the minimum occurs at $x\\approx 6.17$, nearest to $x=6$: $T(6)\\approx 6.02$ and $T(7)\\approx 6.71$, so the lowest average monthly temperature is in June.')   # 2025 Baulkham Hills AT3 Q8(c): x=1 is January
+_c41(17290, r'\$265402.27', r'\$265702.27')                                                     # 2025 Baulkham Hills AT3 Q12(b): 20000(1.005^120-1)/(1.005^12-1)
+_c41(17393, r'\approx 0.6$', r'\approx 0.55$')                                                    # 2025 Burwood Girls AT4 Q32: ln3/2=0.549
+_c41(17532, 'Options A and D have period $4\\pi$', 'Options A and D have period $2\\pi$')          # 2025 Glenwood AT4 Q5: cos x and -cos x
+_c41(17422, r'\dfrac{CP}{\sin70^\circ}', r'\dfrac{CP}{\sin40^\circ}')                             # 2025 Glenwood AT4 Q19(c): CP is opposite angle PTC=40
+_c41(17422, r'\dfrac{4\times\sin70^\circ}{\sin75^\circ}', r'\dfrac{4\times\sin40^\circ}{\sin75^\circ}')
+_c41(17422, r'&\approx 2.7 \text{ (1 d.p.)}', r'&\approx 2.662')
+_c41(17422, r'PQ &= 5.3-2.7 \\ &= 2.6 \text{ km}', r'PQ &= 5.316-2.662 \\ &= 2.654 \\ &\approx 2.7 \text{ km (1 d.p.)}')   # unrounded values
+_c41(17502, r'=2.559\ldots', r'=2.5559\ldots')                                                    # 2025 William Clarke AT2 Q3(c)
+_c41(17502, r't\approx 3.15\text{ am (nearest minute)}', r't\approx 3{:}15\text{ am (nearest minute)}')
+db.commit(); print('done C41 (b23)')
