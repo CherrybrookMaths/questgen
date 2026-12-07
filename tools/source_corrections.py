@@ -1961,4 +1961,6 @@ for sid, lat, crit, note, extra in C40:
     apply(sid, lat, crit, note, extra)
     m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# 2026 Hurlstone AT4 Q14 stem (question 11104): \ldots outside maths shows as raw LaTeX on the page (page test, 7 Dec)
+db.execute(r"update questions set stem_latex=replace(stem_latex, 'years 2, 3, \ldots, 8', 'years $2, 3, \ldots, 8$') where id=11104")
 db.commit(); print('done C40 (b22)')
