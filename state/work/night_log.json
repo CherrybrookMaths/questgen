@@ -217,5 +217,23 @@
    "backup_push": 2
   },
   "notes": "Lock free (v410 released by Steve's session 10:56); taken 22:14, released 22:45 'nothing to publish'. Restored questions_20261205-2241 (= v410); s20/s21 already applied, flag scripts all in. Fetched 64 files + 40 asset packs. No requests. Rescan by subagent (70 search_files calls): 6,022 PDFs, 0 new, 0 moved, 31 missing (same as before). Images: 0 cleared. Difficulty: 225 ratings, already in, DB byte-identical. Lean: nothing (only code change since last night is the 2-line stem-plot fix). Nothing changed -> no publish, no backup. Full page test: first run 10 failures caused by this session (reverted review.html build hash vs rebuilt version.json -> page stale); rebuilt, rerun 304 passed. Effort: moderate; the folder walk and the reviews export (8 pages) are most of the tokens."
+ },
+ {
+  "night": "2026-12-07",
+  "started": "2026-12-07T22:11+11:00",
+  "finished": "2026-12-07T22:38+11:00",
+  "minutes": {
+   "setup_restore_fetch": 4,
+   "requests": 0,
+   "folder_rescan": 14,
+   "images": 1,
+   "difficulty": 1,
+   "lean": 2,
+   "prepublish_publish": 2,
+   "full_page_test": 6,
+   "backup_push": 3
+  },
+  "notes": "Lock free (v416 released by import session 18:53); taken 22:13, released 22:31 'nothing published'. Restored questions_20261207-1850 (= v416); replayed flag script 20261207-1906_b23homes (206 rows). Fetched 55 files + 40 asset packs. No requests. Rescan by subagent with one ancestors query (69 pages, 7,104 items): 6,056 PDFs, 34 new (Meriden), 0 moved, 0 copies, 31 missing (same). Images 0 cleared. 225 ratings already in. Lean: 0 CSS; reviewer 4 duplication findings -> note lean-20261207. begin --only build STOPPED: fetch_published --verify reports data/bank/advanced/other.json missing (bank_split archived the emptied 'other' topic; verify has no exemption) -> not published, note verify-other-json-1207. Backup questions_20261207-2230 uploaded, 1850 set renamed superseded. Full page test 305/305 (325 s, --jobs 4).",
+  "effort": "moderate: the folder walk is the bulk; a tool gap blocked the publish"
  }
 ]
