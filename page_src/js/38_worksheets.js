@@ -10,7 +10,8 @@
    - "This worksheet should follow the rule order, it should only appear in one like before remember? Like can't do bearings without having
      the earlier skills and so forth": a question's home is the LAST skill it needs in the signed-off skill order (QG.skillOrder; earlier
      skills are assumed), so it is in one skill's worksheets only. Basic skills count only when a question needs nothing else.
-   - Hand-picking: "a bit too overkill": the button builds the sheet and opens it; Swap / Remove / + Add on the sheet.
+   - Hand-picking: "a bit too overkill": the button builds the sheet and opens it; Swap / Remove / + Add on the sheet. (Owner 7 Dec, "Add as
+     an option": Pick from the bank on the sheet, WS.pk below; Make worksheet is unchanged.)
    - "we should avoid live generation of anything": every question comes from the bank.
    - "1 is the best so far but not sure if ti will work for wider questions, also should be lines and not boxes for working"; "the
      worksheet should really conserve space": A4, no cover, no sections, no time, a one-line header, two columns, ruled lines (about one a
@@ -73,7 +74,9 @@ const WS={view:(load('ws_view')||'mine'),setupFor:null,open:new Set(),m:null,
   add(k){const S=WS.S(),on=new Set(EX.items),have=new Map();EX.items.forEach(i=>{const q=xq(i),h=q&&WS.home(q);if(h)have.set(h,(have.get(h)||0)+1)});
     const qs=WS.pick(WS.pool(S).keep.filter(q=>!on.has(q.id)&&!XA_SWAPPED.has(q.id)),k,S,xaRng((Math.random()*2**31)>>>0),have);
     if(!qs.length){toast('No more questions for these skills'+(S.avoid?' that are not in your saved exams and worksheets':''));return}
-    EX.items=S.order==='mine'?[...EX.items,...qs.map(q=>q.id)]:WS.sort([...EX.items.map(xq).filter(Boolean),...qs]).map(q=>q.id);xsave();exRelayout();toast(`Added ${qs.length} question${qs.length===1?'':'s'}`)},
+    WS.put(qs);toast(`Added ${qs.length} question${qs.length===1?'':'s'}`)},
+  // questions onto the sheet (+ Add, Pick from the bank): at the end in My order; in Fit the page in the skill order, then packed (WS.fit)
+  put(qs){const S=WS.S();EX.items=S.order==='mine'?[...EX.items,...qs.map(q=>q.id)]:WS.sort([...EX.items.map(xq).filter(Boolean),...qs]).map(q=>q.id);xsave();exRelayout()},
   // Swap: another question with the same home skill, not on the sheet, not swapped out before, not used before (when skipping)
   swap(id){const q=xq(id),h=q&&WS.home(q);if(!h)return;const S=WS.S(),on=new Set(EX.items);
     const c=WS.pick(WS.pool({...S,skills:[h]}).keep.filter(x=>!on.has(x.id)&&!XA_SWAPPED.has(x.id)),1,S,xaRng((Math.random()*2**31)>>>0),new Map());
@@ -144,7 +147,7 @@ const WS={view:(load('ws_view')||'mine'),setupFor:null,open:new Set(),m:null,
   bar(doc){const D=[['exam','Worksheet'],['guide','Worked solutions'],['answers','With answers',"The worksheet with each question's answer under it, in place of the lines"],['stack','Solutions at the back','The worksheet, then the worked solutions from a new page, in one file: for students to check their own work']];
     return `<div class="xtool"><div class="xseg">${D.map(([k,t,ti])=>`<button data-xdoc="${k}" aria-pressed="${doc===k}"${ti?` title="${esc(ti)}"`:''}>${t}</button>`).join('')}</div>${doc==='answers'?EXSEC.ansSeg():''}
       <span class="xinfo" id="xInfo">Laying out pages…</span><span class="sp"></span><span class="xpvsave" id="xPvSave"></span>
-      <span class="xmenu"><button class="act" data-xmenu aria-expanded="false">Worksheet</button><span class="xmenu-pop" hidden><button class="act" id="wsPvSet" title="Change the skills, number of questions or level and make the worksheet again">Settings…</button><button class="act" data-wsadd="1">+ Add a question</button><button class="act" data-wsadd="5">+ Add 5</button><span class="ws-ordl">Order of the questions</span>${[['fit','Fit the page','Questions placed to fill both columns and use as few pages as possible'],['mine','My order','Your own order: move questions with ↑ ↓ on the sheet']].map(([k,t,ti])=>`<button class="act" data-wsord="${k}" aria-pressed="${WS.S().order===k}" title="${ti}">${t}</button>`).join('')}</span></span>
+      <span class="xmenu"><button class="act" data-xmenu aria-expanded="false">Worksheet</button><span class="xmenu-pop" hidden><button class="act" id="wsPvSet" title="Change the skills, number of questions or level and make the worksheet again">Settings…</button><button class="act" data-wsadd="1">+ Add a question</button><button class="act" data-wsadd="5">+ Add 5</button><button class="act" data-wspk title="Choose questions yourself from the bank list, by topic, skill, band, type or search">Pick from the bank…</button><span class="ws-ordl">Order of the questions</span>${[['fit','Fit the page','Questions placed to fill both columns and use as few pages as possible'],['mine','My order','Your own order: move questions with ↑ ↓ on the sheet']].map(([k,t,ti])=>`<button class="act" data-wsord="${k}" aria-pressed="${WS.S().order===k}" title="${ti}">${t}</button>`).join('')}</span></span>
       <button class="act" id="wsPvAnother" title="A new worksheet with the same settings and none of the questions in your saved exams and worksheets">Make another like this</button>
       <span class="xmenu"><button class="act ok" data-xmenu aria-expanded="false">Download</button><span class="xmenu-pop" hidden><button class="act" id="xDl" disabled>HTML</button></span></span><button class="act ghost" id="xPvClose">Close</button></div>
       <div class="expvbody"><div class="xpages" id="xPages"></div><aside class="expvside" id="exGSide" aria-label="Questions"></aside></div>`},
@@ -201,6 +204,81 @@ const WS={view:(load('ws_view')||'mine'),setupFor:null,open:new Set(),m:null,
       if(used+h>H&&cur.length)start(b.part);band={els:[el],hs:[h],k:1,h};cur.push(band)});
     return sheets.map(s=>{const o=s.map(x=>{if(!x.els)return x;const d=document.createElement('div');d.className='ws-band';const c=[0,1].map(()=>{const e=document.createElement('div');e.className='ws-col';d.appendChild(e);return e});
       x.els.forEach((e,j)=>c[j<x.k?0:1].appendChild(e));return d});o.part=s.part;return o})},
+  /* ---------- Pick from the bank (owner 7 Dec) ----------
+     Asked: "The prototype's core is hand-picking from a filtered bank list (topic/skill/band/type/search, tick or drag onto the sheet). On 26
+     Nov you ruled hand-picking for worksheets 'a bit too overkill' ... What do you want?", he chose "Add as an option": Make worksheet stays
+     as it is, and the sheet's Worksheet menu gets "Pick from the bank…" (lifts the 26 Nov ruling for this panel only; UI_SPEC "Pick from
+     the bank (7 Dec)"). A panel in the grading panel's place (#exGSide) lists the worksheet pool (WS.base) as Bank cards; used-before and
+     gated questions are listed and marked, not hidden (the pick is the tutor's); Add at random skips them. Picks go where + Add puts them. */
+  pk:{on:false,sel:new Set(),limit:20,n:5,all:[],F:{fa:'',sk:'',band:'all',type:'all',q:'',ans:false,hide:false},
+    // a skill's topic: its row's focus area, 'year|focus area' as xaTree keys it
+    fa(name){const r=WS.model().by.get(name)?.row;return r?r.slice(4).split('|').slice(0,2).join('|'):''},
+    // learnt (skill gates): the worksheet's own rows and the rows of the questions on it
+    L(){const M=WS.model();return XG.learnt([...WS.extra(WS.S()),...EX.items.map(i=>{const q=xq(i);return q&&M.by.get(WS.home(q))?.row})]).L},
+    list(){const F=WS.pk.F,on=new Set(EX.items),s=F.q.toLowerCase();
+      return WS.sort(WS.base().filter(q=>{const h=WS.home(q);return (!F.fa||WS.pk.fa(h)===F.fa)&&(!F.sk||h===F.sk)&&(F.band==='all'||qDifOK(q,{band:F.band}))
+        &&(F.type==='all'||(F.type==='mcq')===(q.type==='mcq'))&&(!s||QG.hayOf(q).includes(s))&&!(F.hide&&on.has(q.id))}))},
+    // what Add at random may take: shown by the filters, not on the sheet, not swapped out, not used before (Skip on), learnt topics only
+    rpool(){const on=new Set(EX.items),av=WS.S().avoid?xaSavedIds():null,L=WS.pk.L();return WS.pk.all.filter(q=>!on.has(q.id)&&!XA_SWAPPED.has(q.id)&&!(av&&av.has(q.id))&&XG.ok(q,L))},
+    // Topic and Skill lists, with the questions each holds (skills under their topic, or under their rows once a topic is chosen)
+    opts(){const F=WS.pk.F,M=WS.model(),tr=xaTree(),base=WS.base(),c=new Map();base.forEach(q=>{const h=WS.home(q);c.set(h,(c.get(h)||0)+1)});
+      const n=ss=>ss.reduce((t,s)=>t+(c.get(s.name)||0),0),o=(v,t,k,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(t)} (${k})</option>`;
+      if(F.sk&&(!c.get(F.sk)||F.fa&&WS.pk.fa(F.sk)!==F.fa))F.sk='';
+      let fa='',sk='',nf=0;
+      [12,11].forEach(y=>{const g=[...tr[y]].map(([f,ks])=>[f,ks,ks.flatMap(k=>M.rows.get(k)||[])]).filter(([,,ss])=>n(ss));if(!g.length)return;
+        fa+=`<optgroup label="Year ${y}">${g.map(([f,,ss])=>o(y+'|'+f,f,n(ss),F.fa)).join('')}</optgroup>`;
+        g.forEach(([f,ks,ss])=>{if(F.fa&&F.fa!==y+'|'+f)return;nf+=n(ss);
+          (F.fa?ks.map(k=>[subName(k),M.rows.get(k)||[]]):[[f,ss]]).forEach(([lab,xs])=>{const live=xs.filter(x=>c.get(x.name));
+            if(live.length)sk+=`<optgroup label="${esc(lab)}">${live.map(x=>o(x.name,x.name,c.get(x.name),F.sk)).join('')}</optgroup>`})})});
+      const a=$('#wsPkFa'),b=$('#wsPkSk');if(a)a.innerHTML=`<option value="">All topics (${base.length})</option>`+fa;if(b)b.innerHTML=`<option value="">All skills (${nf})</option>`+sk},
+    render(){const el=$('#exGSide');if(!el)return;const F=WS.pk.F,sel=(id,lab,v,os)=>`<label>${lab}<select id="${id}">${os.map(([k,t])=>`<option value="${k}"${v===k?' selected':''}>${t}</option>`).join('')}</select></label>`;
+      el.classList.add('ws-pk');el.setAttribute('aria-label','Pick from the bank');
+      el.innerHTML=`<div class="gtop"><h3>Pick from the bank</h3><button type="button" class="linkbtn" data-wspkx>Close</button></div>
+        <div class="wspk-f"><label>Topic<select id="wsPkFa"></select></label><label>Skill<select id="wsPkSk"></select></label>
+          ${sel('wsPkBand','Band',F.band,[['all','Any band'],['lo','Band 2–3'],['mid','Band 4'],['hi','Band 5–6']])}${sel('wsPkType','Type',F.type,[['all','Any type'],['mcq','Multiple choice'],['written','Written']])}
+          <input type="search" id="wsPkQ" placeholder="Search words or a QID" aria-label="Search the bank" value="${esc(F.q)}">
+          <div class="wspk-ck"><label class="exck"><input type="checkbox" id="wsPkAns"${F.ans?' checked':''}> Show answers</label><label class="exck"><input type="checkbox" id="wsPkHide"${F.hide?' checked':''}> Hide ones on the sheet</label><button type="button" class="linkbtn" data-wspkclr>Clear filters</button></div></div>
+        <div class="wspk-rand"><input type="number" id="wsPkN" min="1" max="40" value="${WS.pk.n}" aria-label="How many questions at random"><button type="button" class="act" data-wspkrand>Add at random</button><span id="wsPkRn"></span></div>
+        <label class="exck wspk-av"><input type="checkbox" id="wsPkAvoid"${WS.S().avoid?' checked':''}> Skip questions already in my saved exams and worksheets</label>
+        <div class="wspk-bar"><span id="wsPkSel"></span><button type="button" class="act ok" data-wspkadds>Add selected to sheet</button><button type="button" class="linkbtn" data-wspknone>Clear selection</button></div>
+        <div class="wspk-lh"><span id="wsPkCount"></span><button type="button" class="linkbtn" data-wspkall>Select all shown</button></div>
+        <div class="wspk-cards" id="wsPkCards"></div><button type="button" class="act exmore" id="wsPkMore" hidden>Show more</button>`;
+      WS.pk.opts();WS.pk.cards(true)},
+    // the cards, 20 at a time; their topic files load first, and a search reads the Bank's search file (as exList and the Bank do)
+    cards(reset){const box=$('#wsPkCards');if(!box)return;const P=WS.pk,F=P.F;if(reset)P.limit=20;
+      const g=P._g=(P._g||0)+1,again=()=>{if(P._g===g&&P.on)P.cards(reset)};
+      if(F.q&&(!QG.srch||!QG.detOK)){if(QG.srchFail||QG.detFail){box.innerHTML='<div class="exempty">The search did not load. <button type="button" class="act" data-wspkretry>Try again</button></div>';return}
+        box.innerHTML='<div class="exempty">Searching…</div>';Promise.all([QG.search(),QG.det()]).then(again);return}
+      P.all=P.list();const show=P.all.slice(0,P.limit);
+      if(show.some(q=>!QG.has(q)&&!QG.failed.has(q.h))){if(reset)box.innerHTML='<div class="exempty">Loading questions…</div>';QG.need(show).then(again);return}
+      const have=new Set($$('#wsPkCards > .card').map(c=>+c.dataset.q));if(reset){box.innerHTML='';have.clear()}
+      const L=P.L(),tmp=document.createElement('div');tmp.innerHTML=show.filter(q=>!have.has(q.id)).map(q=>cardHTML(q,F.ans?{open:true}:null)).join('');
+      [...tmp.children].forEach(c=>{box.appendChild(c);P.deck(c,L)});
+      if(!P.all.length)box.innerHTML='<div class="exempty">No questions match. Clear a filter.</div>';
+      const m=$('#wsPkMore');m.hidden=P.all.length<=P.limit;m.textContent=`Show more (${P.all.length-P.limit} left)`;P.marks()},
+    // one card: a tick and + Add in its header, its skill and where it was used before above, what it needs under the header
+    deck(c,L){const q=xq(+c.dataset.q),hd=c.querySelector('.hd');hydrate(c,q,'bank');TSIO.observe(c);XG.note(c,q,L,true);
+      hd.insertAdjacentHTML('afterbegin',`<input type="checkbox" class="wspk-tk" data-wspkq="${q.id}" aria-label="Select ${qid(q)}">`);
+      hd.insertAdjacentHTML('beforeend',`<button type="button" class="act ok wspk-add" data-wspkadd="${q.id}">+ Add</button>`);
+      c.insertAdjacentHTML('afterbegin',`<div class="wspk-sk">Skill: <b>${esc(WS.home(q))}</b>${EXAS.usedTag(q)}</div>`)},
+    // on the sheet / selected, the selection and the counts (after every change to the sheet)
+    marks(){const P=WS.pk,on=new Set(EX.items);P.sel.forEach(i=>{if(on.has(i))P.sel.delete(i)});
+      $$('#wsPkCards > .card').forEach(c=>{const id=+c.dataset.q,o=on.has(id),tk=c.querySelector('.wspk-tk'),b=c.querySelector('.wspk-add');c.classList.toggle('wspk-on',o);c.classList.toggle('wspk-picked',P.sel.has(id));
+        if(tk){tk.checked=P.sel.has(id);tk.disabled=o;tk.title=o?'Already on the sheet':''}if(b){b.disabled=o;b.textContent=o?'✓ On the sheet':'+ Add'}});
+      const n=P.sel.size,nOn=P.all.filter(q=>on.has(q.id)).length,r=P.rpool().length,s=$('#wsPkSel'),a=$('[data-wspkadds]'),c=$('#wsPkCount'),rn=$('#wsPkRn');
+      if(s)s.innerHTML=`<b>${n}</b> selected`;if(a)a.disabled=!n;$('[data-wspknone]')?.toggleAttribute('disabled',!n);
+      if(c)c.textContent=`${P.all.length} question${P.all.length===1?'':'s'}${nOn?` · ${nOn} on the sheet`:''}`;
+      if(rn){rn.textContent=`${r} can come in`;rn.title=`Of the ${P.all.length} questions these filters show: not on the sheet${WS.S().avoid?', not in your saved exams and worksheets':''}, and needing only topics learnt`}},
+    add(qs,msg){const on=new Set(EX.items);qs=qs.filter(q=>q&&!on.has(q.id));if(!qs.length){toast('Already on the sheet');return}
+      qs.forEach(q=>WS.pk.sel.delete(q.id));WS.put(qs);WS.pk.marks();toast(msg||(qs.length===1?`Added ${qid(qs[0])}`:`Added ${qs.length} questions`))},
+    random(){const n=WS.pk.n,R=xaRng((Math.random()*2**31)>>>0),p=WS.pk.rpool().map(q=>[R(),q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+      if(!p.length){toast('No question left to add from these filters'+(WS.S().avoid?' (Skip leaves out those in your saved exams and worksheets)':''));return}
+      WS.pk.add(p,`Added ${p.length} question${p.length===1?'':'s'} at random${p.length<n?` (only ${p.length} could come in)`:''}`)},
+    open(){WS.pk.on=true;$('#xPv')?.classList.remove('grade-off');WS.pk.render();exZoom()},
+    close(){WS.pk.on=false;$('#xPv')?.classList.add('grade-off');WS.pk.sync();exZoom()},
+    // after the sheet is laid out (xPreview): the panel drawn once, then only its marks (or its list, while on-sheet ones are hidden)
+    sync(){const el=$('#exGSide');if(!el)return;if(!WS.pk.on){el.classList.remove('ws-pk');el.innerHTML='';return}
+      if(!$('#wsPkCards'))WS.pk.render();else if(WS.pk.F.hide)WS.pk.cards(true);else WS.pk.marks()}},
   info(n,doc){const qs=EX.items.map(xq).filter(Boolean),m=xMarks(qs),L=EX.ws?.last,sh=L&&L.n===qs.length?WS.short(L):'';
     return `${n} page${n===1?'':'s'} · ${qs.length} question${qs.length===1?'':'s'} · ${m} mark${m===1?'':'s'} · ${WS.S().order==='mine'?'My order':'Fit the page'}${doc==='answers'&&EXV.ans!=='worked'&&EXV.fb?` · ${EXV.fb} written part${EXV.fb===1?' has':'s have'} no short answer recorded, so ${EXV.fb===1?'it shows its':'they show their'} worked solution`:''}${sh?' · '+sh:''}`}};
 
@@ -235,3 +313,25 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
   if(b.dataset.wsmv)WS.move(+b.dataset.id,+b.dataset.wsmv);else if(b.dataset.wsord)WS.setOrder(b.dataset.wsord);else if(b.dataset.wsswap)WS.swap(+b.dataset.wsswap);else if(b.dataset.wsrm)WS.remove(+b.dataset.wsrm);else if(b.dataset.wsadd)WS.add(+b.dataset.wsadd);
   else if(b.id==='wsPvAnother')WS.another();
   else{exClosePv();WS.view='setup';WS.setupFor=EX.id||'open';save('ws_view','setup');WS.render();window.scrollTo({top:0})}},true);
+// Pick from the bank (owner 7 Dec: "Add as an option"): the menu item, the panel's buttons and its cards' Show answer
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#xPv')||EX.kind!=='worksheet')return;const P=WS.pk;
+  const b=t.closest('[data-wspk],[data-wspkx],[data-wspkadd],[data-wspkadds],[data-wspknone],[data-wspkall],[data-wspkclr],[data-wspkrand],[data-wspkretry],#wsPkMore,#exGSide [data-reveal]');if(!b)return;e.stopImmediatePropagation();if(b.disabled)return;
+  if(b.matches('[data-wspk]'))P.open();else if(b.matches('[data-wspkx]'))P.close();
+  else if(b.dataset.wspkadd)P.add([xq(+b.dataset.wspkadd)]);
+  else if(b.matches('[data-wspkadds]'))P.add([...P.sel].map(xq));
+  else if(b.matches('[data-wspknone]')){P.sel.clear();P.marks()}
+  else if(b.matches('[data-wspkall]')){const on=new Set(EX.items),add=P.all.filter(q=>!on.has(q.id)&&!P.sel.has(q.id));if(!add.length){toast('Everything shown is already selected or on the sheet');return}add.forEach(q=>P.sel.add(q.id));P.marks()}
+  else if(b.matches('[data-wspkclr]')){Object.assign(P.F,{fa:'',sk:'',band:'all',type:'all',q:''});P.render()}
+  else if(b.matches('[data-wspkrand]'))P.random();
+  else if(b.matches('[data-wspkretry]')){QG.srchFail=false;QG.detFail=false;P.cards(true)}
+  else if(b.id==='wsPkMore'){P.limit+=20;P.cards(false)}
+  else{const id=+b.dataset.reveal,c=b.closest('.card'),q=xq(id);revealed.has(id)?revealed.delete(id):revealed.add(id);const tmp=document.createElement('div');tmp.innerHTML=cardHTML(q,P.F.ans?{open:true}:null);
+    const nc=tmp.firstElementChild;c.replaceWith(nc);P.deck(nc,P.L());P.marks()}},true);
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#exGSide.ws-pk'))return;const P=WS.pk,F=P.F;
+  if(t.matches('.wspk-tk')){const id=+t.dataset.wspkq;t.checked?P.sel.add(id):P.sel.delete(id);P.marks();return}
+  if(t.id==='wsPkAvoid'){WS.S().avoid=t.checked;xaSave();P.marks();return}
+  if(t.id==='wsPkN'){P.n=Math.max(1,Math.min(40,Math.round(+t.value)||5));t.value=P.n;return}
+  if(t.id==='wsPkFa'){F.fa=t.value;F.sk='';P.opts()}else if(t.id==='wsPkSk')F.sk=t.value;else if(t.id==='wsPkBand')F.band=t.value;else if(t.id==='wsPkType')F.type=t.value;
+  else if(t.id==='wsPkAns')F.ans=t.checked;else if(t.id==='wsPkHide')F.hide=t.checked;else return;
+  P.cards(true)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id!=='wsPkQ')return;clearTimeout(t._h);t._h=setTimeout(()=>{WS.pk.F.q=t.value.trim();WS.pk.cards(true)},250)});

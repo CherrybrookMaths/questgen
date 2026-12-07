@@ -512,8 +512,9 @@ async function xPreview(doc,opts={}){exA();EXV.doc=doc;let ov=$('#xPv');
       <div class="expvbody"><div class="xpages" id="xPages"></div><aside class="expvside" id="exGSide" aria-label="Question grading"></aside></div>`}
   else{$$('[data-xdoc]',ov).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.xdoc===doc)));$('#xInfo').textContent='Laying out pages…'}
   if(!opts.keep){EXV.grade=!ws&&innerWidth>1000;EXV.undo=null}   // phones: the grading panel is a slide-over, closed until asked for
+  if(ws&&!document.body.classList.contains('xpv-on'))WS.pk.on=false;   // a worksheet opens without its Pick from the bank panel (owner 7 Dec)
   if(!document.body.classList.contains('xpv-on')){EXV.pageY=scrollY;window.scrollTo(0,0)}   // a scrolled page underneath misplaces the fixed panels on phones
-  ov.hidden=false;document.body.classList.add('xpv-on');ov.classList.toggle('grade-off',!EXV.grade);$('#exGrade')?.setAttribute('aria-pressed',String(EXV.grade));
+  ov.hidden=false;document.body.classList.add('xpv-on');ov.classList.toggle('grade-off',!(ws?WS.pk.on:EXV.grade));$('#exGrade')?.setAttribute('aria-pressed',String(EXV.grade));
   await QG.need(EX.items.map(xq));   // Fix 1 (owner 14 Nov: "Ok we should run Fix 1 and 2"): the paper's questions' topic files, before layout
   // the cache key names the block's own document ('stack' holds paper and guide blocks of one question) and the answers mode
   if(ws)await WS.fit();   // owner 26 Nov: "yes but option for user to order as well": Fit the page orders the questions first (38_worksheets.js)
@@ -575,7 +576,7 @@ async function xPreview(doc,opts={}){exA();EXV.doc=doc;let ov=$('#xPv');
   const qs=EX.items.map(xq).filter(Boolean),tot=xMarks(qs);let F=0,P=0,w=0;qs.forEach(q=>{const e=exEst(q);if(e){F+=e.fl;P+=e.ps;w+=e.d*e.m}});
   $('#xInfo').textContent=ws?WS.info(sheets.length,doc):`${sheets.length} page${sheets.length===1?'':'s'} · ${qs.length} questions · ${tot} marks${F+P?` · ${Math.round(P/(F+P)*100)}% problem solving · average band ${(w/(F+P)).toFixed(1)}`:''}${doc==='answers'&&EXV.ans!=='worked'&&EXV.fb?` · ${EXV.fb} written part${EXV.fb===1?' has':'s have'} no short answer recorded, so ${EXV.fb===1?'it shows its':'they show their'} worked solution`:''}`;
   $('#xDl').disabled=false;$('#xDl').dataset.doc=doc;EXAS.bar();
-  if(!ws)exGrading();if(opts.keep)ov.scrollTop=keepScroll;else ov.scrollTop=0;
+  if(ws)WS.pk.sync();else exGrading();if(opts.keep)ov.scrollTop=keepScroll;else ov.scrollTop=0;
   // owner 14 Nov ("make it so we can export pdfs from here"): PDF (29_pdf.js) and Word (30_word.js) join HTML in the Download menu
   // once the pages are laid out
   const dlb=$('#xDl');
@@ -584,7 +585,7 @@ async function xPreview(doc,opts={}){exA();EXV.doc=doc;let ov=$('#xPv');
   // owner 17 Nov: "Add a disclaimer the word one is not tested on the user side." Owner 19 Nov: "remove Word export is not yet tested by
   // users: check the file before you print or send it." (the line beside the button is gone; the button keeps "(beta)" and its tooltip)
   if(pb&&!$('#xWord'))pb.insertAdjacentHTML('afterend',`<button class="act" id="xWord" type="button" title="Save as a Word document with editable equations. Not yet tested by users: check the file before you print or send it.">Word (beta)</button>`)}
-function exZoom(){const h=$('#xPages');if(!h)return;const tb=$('#xPv .xtool');if(tb)$('#xPv').style.setProperty('--tool',tb.offsetHeight+'px');const side=EXV.grade&&innerWidth>1000?380:0,avail=innerWidth-side-24;const z=Math.min(1,avail/800);h.style.zoom=z<.999?String(Math.max(.4,z)):'';
+function exZoom(){const h=$('#xPages');if(!h)return;const tb=$('#xPv .xtool');if(tb)$('#xPv').style.setProperty('--tool',tb.offsetHeight+'px');const sd=$('#exGSide'),side=innerWidth>1000&&sd&&!$('#xPv').classList.contains('grade-off')?sd.offsetWidth+10:0,avail=innerWidth-side-24;const z=Math.min(1,avail/800);h.style.zoom=z<.999?String(Math.max(.4,z)):'';
   // owner 14 Nov (ⓘ, diagram handle): screen-only controls on a scaled paper divide by this, so they keep a usable size on a phone
   h.style.setProperty('--xz',z<.999?String(Math.max(.4,z)):'1')}
 addEventListener('resize',()=>{if(!document.body.classList.contains('xpv-on'))return;if(innerWidth>1000&&!EXV.grade&&EX.kind!=='worksheet'){EXV.grade=true;$('#xPv').classList.remove('grade-off')}exZoom()});

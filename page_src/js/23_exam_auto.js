@@ -102,8 +102,9 @@ const XG={on:[],off:[],show:false,open:{setup:true,pick:false},src:null,dirty:fa
   save(){XG.dirty=true;const v={on:XG.on.slice(),off:XG.off.slice()};save('qg_learnt',JSON.stringify(v));
     clearTimeout(XG._t);XG._t=setTimeout(()=>{if(!QG.db||!QG.me)return;const w={...v,at:new Date().toISOString()};
       XG._w=(XG._w||Promise.resolve()).then(()=>QG.db.doc(XG.path()).set(w)).catch(()=>{})},700)},
-  // a card shown by the switch says what it still needs (owner 17 Nov skill gates)
-  note(c,q,L){if(!XG.show||!c||!L)return;const m=XG.miss(q,L);if(!m.length)return;const hd=c.querySelector('.hd');
+  // a card shown by the switch says what it still needs (owner 17 Nov skill gates); all: every card (the worksheet's Pick from the bank
+  // lists them all and marks them, owner 7 Dec)
+  note(c,q,L,all){if(!(XG.show||all)||!c||!L)return;const m=XG.miss(q,L);if(!m.length)return;const hd=c.querySelector('.hd');
     const h=`<div class="xl-need">needs: ${m.map(k=>esc(XG.label(k))).join(' · ')}</div>`;hd?hd.insertAdjacentHTML('afterend',h):c.insertAdjacentHTML('afterbegin',h)},
   /* ---- the Already learnt block, the switch and the left-out line (both builders) ---- */
   html(ctx,g,sp){const tree=xaTree(),c=k=>XG.checked(k,g),all=y=>[...tree[y].values()].flat(),n=y=>all(y).filter(c).length,y11=all(11).every(c);

@@ -99,6 +99,9 @@ Object.assign(QG,{
   needAll(){return QG.need(QG.bank.questions)},
   // the search words (owner 25 Nov: "Question search is slow and capped"): one file, read once, on the first search
   search(){return QG.srchP||(QG.srchP=QG.get(QG.courseData.search,3).then(d=>{QG.srch=d.q||{};QG.srchFail=false;QG.hay=new Map()},e=>{QG.srchP=null;QG.srchFail=true}))},
+  // a question's search text: its QID, paper, own words (the search file), dot points and skills, lower case, built once (the Bank's
+  // search and the worksheet's Pick from the bank; needs QG.search() and the details)
+  hayOf(q){let h=QG.hay.get(q.id);if(h==null){h=[qid(q),qid(q).replace(' ',''),String(q.id),srcLine(q),QG.srch?.[q.id]||'',...q.parts.flatMap(p=>(p.t24||[]).map(t=>(DM[t.id]?.sub||'')+' '+(DM[t.id]?.text||'')+' '+(DM[t.id]?.short||''))),...q.parts.flatMap(p=>p.skills||[])].join(' ').toLowerCase();QG.hay.set(q.id,h)}return h},
   // a box as the page lays it out (CSS px): under the viewer's page zoom the browser reports boxes scaled by QG.zf (owner 25 Nov, zoom)
   rect(el){const r=el.getBoundingClientRect(),f=QG.zf||1;return f===1?r:{left:r.left/f,top:r.top/f,right:r.right/f,bottom:r.bottom/f,width:r.width/f,height:r.height/f}},
   pending(q,mode){QG.need([q]).then(QG.fill);const bad=QG.failed.has(q.h)||QG.detFail;

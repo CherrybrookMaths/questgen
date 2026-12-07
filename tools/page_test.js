@@ -4816,6 +4816,111 @@ async function worksheets(browser, base, seed) {
     assert(n >= 3, `${n} saved worksheets`);
     return `“${r.sub}”: ${r.n} questions, none from the first; Settings → “${s.t.replace('Back to the sheet', '').trim()}” and back`;
   });
+  // owner 7 Dec, asked about the prototype's hand-picking ("On 26 Nov you ruled hand-picking for worksheets 'a bit too overkill' ... What do
+  // you want?"): "Add as an option". Worksheet ▾ › Pick from the bank…: a panel beside the sheet (38_worksheets.js WS.pk)
+  const pk = () => page.evaluate(() => { const cs = [...document.querySelectorAll('#wsPkCards > .card')].map(c => +c.dataset.q);
+    return {cs, n: WS.pk.all.length, count: document.querySelector('#wsPkCount')?.textContent, base: WS.base().length} });
+  const pkWait = async () => { await page.waitForFunction(() => document.querySelector('#wsPkCards > .card, #wsPkCards .exempty:not(:empty)') && !/Loading|Searching/.test(document.querySelector('#wsPkCards').textContent.slice(0, 40)), null, {timeout: 60000}); await settle(page, 1500, 2) };
+  const pkSearch = async v => { await page.fill('#wsPkQ', v); await page.waitForFunction(x => WS.pk.F.q === x, v, {timeout: 5000}); await pkWait() };
+  await check('worksheets: Pick from the bank opens beside the sheet with the worksheet pool; topic, skill, band, type and search filter it', page, async () => {
+    await pvClick(page, '#xPv [data-wspk]'); await pkWait();
+    const r0 = await page.evaluate(() => { const side = document.querySelector('#exGSide'), base = new Set(WS.base().map(q => q.id)), cs = [...document.querySelectorAll('#wsPkCards > .card')];
+      return {vis: side.classList.contains('ws-pk') && side.offsetWidth > 300 && !document.querySelector('#xPv').classList.contains('grade-off'), h: side.querySelector('h3')?.textContent, n: WS.pk.all.length, base: base.size,
+        out: cs.filter(c => !base.has(+c.dataset.q)).length, onBad: cs.filter(c => c.classList.contains('wspk-on') !== EX.items.includes(+c.dataset.q)).length, cards: cs.length,
+        tick: cs.every(c => c.querySelector('.wspk-tk') && c.querySelector('[data-wspkadd]')), sk: cs.every(c => c.querySelector('.wspk-sk b')?.textContent === WS.home(xq(+c.dataset.q))),
+        sheet: document.querySelectorAll('#xPages .sheet').length, items: EX.items.length} });
+    await page.screenshot({path: path.join(SHOTS, 'worksheets_pick.png')});
+    assert(r0.vis && r0.h === 'Pick from the bank' && r0.sheet > 0, `panel: ${JSON.stringify(r0)}`);
+    assert(r0.n === r0.base && r0.cards === Math.min(20, r0.n) && !r0.out && !r0.onBad && r0.tick && r0.sk, `list: ${JSON.stringify(r0)}`);
+    // topic, then skill: every card has that home skill and the list is the pool's
+    await page.selectOption('#wsPkFa', '12|Trigonometry'); await pkWait();
+    const fa = await page.evaluate(() => ({n: WS.pk.all.length, bad: WS.pk.all.filter(q => WS.pk.fa(WS.home(q)) !== '12|Trigonometry').length, sk: [...document.querySelectorAll('#wsPkSk option')].map(o => o.value).filter(Boolean)}));
+    await page.selectOption('#wsPkSk', 'True and compass bearings'); await pkWait();
+    const sk = await page.evaluate(() => ({n: WS.pk.all.length, want: WS.base().filter(q => WS.home(q) === 'True and compass bearings').length, cards: [...document.querySelectorAll('#wsPkCards > .card')].map(c => WS.home(xq(+c.dataset.q)))}));
+    await page.selectOption('#wsPkBand', 'lo'); await pkWait();
+    const lo = await page.evaluate(() => ({n: WS.pk.all.length, bad: WS.pk.all.filter(q => !qDifOK(q, {band: 'lo'}) || WS.home(q) !== 'True and compass bearings').length}));
+    await page.selectOption('#wsPkBand', 'all'); await page.selectOption('#wsPkType', 'mcq'); await pkWait();
+    const mc = await page.evaluate(() => ({n: WS.pk.all.length, bad: WS.pk.all.filter(q => q.type !== 'mcq').length}));
+    // Show answers: the Bank card with its answer marked and its solution open
+    await page.check('#wsPkAns'); await pkWait();
+    const ans = await page.evaluate(() => { const cs = [...document.querySelectorAll('#wsPkCards > .card')]; return {cards: cs.length, keyed: cs.filter(c => c.querySelector('.opt.show.correct, .ocell.correct, .badge.b-ok, .badge.b-gen')).length, open: cs.filter(c => c.querySelector('details.solbox[open]')).length} });
+    await page.uncheck('#wsPkAns'); await pkWait();
+    await page.click('#exGSide [data-wspkclr]'); await pkWait();
+    const target = await page.evaluate(() => { const q = WS.base().find(x => !EX.items.includes(x.id)); return {id: q.id, qid: qid(q)} });
+    await pkSearch(target.qid);
+    const s = await pk();
+    errs();
+    assert(fa.n > 0 && !fa.bad && fa.sk.includes('True and compass bearings') && fa.sk.includes('Cosine rule (side)') && fa.n < r0.n, `topic: ${JSON.stringify(fa)}`);
+    assert(sk.n === sk.want && sk.n > 0 && sk.cards.every(h => h === 'True and compass bearings'), `skill: ${JSON.stringify(sk).slice(0, 300)}`);
+    assert(lo.n > 0 && lo.n < sk.n && !lo.bad, `band 2–3: ${JSON.stringify(lo)}`);
+    assert(mc.n > 0 && !mc.bad, `multiple choice: ${JSON.stringify(mc)}`);
+    assert(ans.cards && ans.keyed === ans.cards, `Show answers: ${JSON.stringify(ans)}`);
+    assert(s.cs[0] === target.id && s.n >= 1 && s.n <= 3, `search “${target.qid}”: ${JSON.stringify(s)}`);
+    return `${r0.n} questions (the worksheet pool); Trigonometry ${fa.n} · bearings ${sk.n} · band 2–3 ${lo.n} · multiple choice ${mc.n} (Show answers marks ${ans.keyed}, ${ans.open} with the solution open); “${target.qid}” finds it`;
+  });
+  await check('worksheets: Pick from the bank: tick + Add selected, + Add, Add at random from the filters; used-before and gate markers; Swap on a picked question; saved', page, async () => {
+    await pkSearch(''); await page.selectOption('#wsPkFa', '12|Trigonometry'); await pkWait();
+    const n0 = await page.evaluate(() => EX.items.length);
+    const two = await page.evaluate(() => [...document.querySelectorAll('#wsPkCards > .card:not(.wspk-on)')].slice(0, 2).map(c => +c.dataset.q));
+    for (const id of two) await page.click(`#wsPkCards .wspk-tk[data-wspkq="${id}"]`);
+    const selTxt = await page.evaluate(() => document.querySelector('#wsPkSel').textContent);
+    await page.click('#exGSide [data-wspkadds]'); await waitPv();
+    const a = await page.evaluate(ids => ({n: EX.items.length, has: ids.every(i => EX.items.includes(i)), on: ids.every(i => document.querySelector(`#wsPkCards > .card[data-q="${i}"]`)?.classList.contains('wspk-on')), sel: WS.pk.sel.size, onSheet: ids.every(i => document.querySelector(`#xPages section.xq[data-q="${i}"]`))}), two);
+    // My order: a picked question goes to the end
+    await pvClick(page, '#xPv [data-wsord="mine"]'); await waitPv();
+    const one = await page.evaluate(() => +document.querySelector('#wsPkCards > .card:not(.wspk-on)').dataset.q);
+    await page.click(`#wsPkCards [data-wspkadd="${one}"]`); await waitPv();
+    const b = await page.evaluate(id => ({last: EX.items[EX.items.length - 1] === id, n: EX.items.length, btn: document.querySelector(`#wsPkCards [data-wspkadd="${id}"]`)?.textContent}), one);
+    // Add at random: 3 from the filters (the Trigonometry skill with the most left to give), none on the sheet before, none in a saved exam
+    // or worksheet (Skip on)
+    const rsk = await page.evaluate(() => { const sv = xaSavedIds(), L = WS.pk.L(), c = new Map();
+      WS.base().forEach(q => { const h = WS.home(q); if (WS.pk.fa(h) !== '12|Trigonometry' || EX.items.includes(q.id) || sv.has(q.id) || XA_SWAPPED.has(q.id) || !XG.ok(q, L)) return; c.set(h, (c.get(h) || 0) + 1) });
+      return [...c].sort((x, y) => y[1] - x[1])[0]?.[0] || '' });
+    await page.selectOption('#wsPkSk', rsk); await pkWait();
+    const before = await page.evaluate(() => ({items: EX.items.slice(), saved: [...xaSavedIds()], avoid: WS.S().avoid, can: WS.pk.rpool().length}));
+    await page.fill('#wsPkN', '3'); await page.dispatchEvent('#wsPkN', 'change'); await page.click('#exGSide [data-wspkrand]'); await waitPv();
+    const c = await page.evaluate(b4 => { const nw = EX.items.filter(i => !b4.items.includes(i)); return {nw, homes: nw.map(i => WS.home(xq(i))), used: nw.filter(i => b4.saved.includes(i)).length, dup: EX.items.length - new Set(EX.items).size} }, before);
+    // used before: shown with where, not hidden
+    const used = await page.evaluate(() => { const sv = xaSavedIds(), q = WS.base().find(x => sv.has(x.id) && !EX.items.includes(x.id)); return q ? {id: q.id, qid: qid(q), inList: null} : null });
+    let u = null;
+    if (used) { await page.click('#exGSide [data-wspkclr]'); await pkWait(); await pkSearch(used.qid);
+      u = await page.evaluate(id => { const c = document.querySelector(`#wsPkCards > .card[data-q="${id}"]`); return {card: !!c, tag: c?.querySelector('.wspk-sk .exused')?.textContent || '', inAll: WS.pk.all.some(q => q.id === id), rand: WS.pk.rpool().some(q => q.id === id)} }, used.id) }
+    // a question needing topics not yet learnt says what it needs
+    const gq = await page.evaluate(() => { const L = WS.pk.L(), q = WS.base().find(x => XG.miss(x, L).length && !EX.items.includes(x.id)); return q ? {id: q.id, qid: qid(q)} : null });
+    let gt = null;
+    if (gq) { await pkSearch(gq.qid); gt = await page.evaluate(id => ({need: document.querySelector(`#wsPkCards > .card[data-q="${id}"] .xl-need`)?.textContent || '', rand: WS.pk.rpool().some(q => q.id === id)}), gq.id) }
+    // Swap on a hand-picked question: another with the same home skill
+    const sw = await page.evaluate(ids => { const id = ids.find(i => { const h = WS.home(xq(i)); return WS.pool({...WS.S(), skills: [h]}).keep.some(x => !EX.items.includes(x.id) && !XA_SWAPPED.has(x.id)) }); return id ? {id, h: WS.home(xq(id)), items: EX.items.slice()} : null }, [...two, one]);
+    let swr = null;
+    if (sw) { await page.click(`#xPages [data-wsswap="${sw.id}"]`); await waitPv();
+      swr = await page.evaluate(s => { const nw = EX.items.filter(i => !s.items.includes(i)); return {gone: !EX.items.includes(s.id), nw, h: nw.map(i => WS.home(xq(i)))} }, sw) }
+    await page.waitForFunction(() => EX.id && exmState() === 'saved', null, {timeout: 15000});
+    const saved = await page.evaluate(k => JSON.parse(JSON.stringify(window.__pt.store.get(k))), 'exams/' + await page.evaluate(() => EX.id));
+    const fin = await page.evaluate(() => EX.items.slice());
+    await page.screenshot({path: path.join(SHOTS, 'worksheets_pick_added.png')});
+    errs();
+    assert(/^2 selected/.test(selTxt) && a.n === n0 + 2 && a.has && a.on && !a.sel && a.onSheet, `Add selected: “${selTxt}” ${JSON.stringify(a)}`);
+    assert(b.last && b.n === a.n + 1 && /On the sheet/.test(b.btn), `+ Add in My order: ${JSON.stringify(b)}`);
+    assert(before.avoid && c.nw.length === Math.min(3, before.can) && c.nw.length > 0 && c.homes.every(h => h === rsk) && !c.used && !c.dup, `Add at random: ${JSON.stringify(c)} (${before.can} could come in)`);
+    assert(!used || (u.card && /Used in/.test(u.tag) && u.inAll && !u.rand), `used before: ${JSON.stringify({used, u})}`);
+    assert(!gq || (/needs:/.test(gt.need) && !gt.rand), `gate: ${JSON.stringify({gq, gt})}`);
+    assert(!sw || (swr.gone && swr.nw.length === 1 && swr.h[0] === sw.h), `swap of a picked question: ${JSON.stringify({sw: sw && sw.id, swr})}`);
+    assert(saved.kind === 'worksheet' && JSON.stringify(saved.items) === JSON.stringify(fin) && saved.ws.order === 'mine', `saved: ${JSON.stringify({kind: saved.kind, n: saved.items.length, order: saved.ws.order})}`);
+    return `+2 selected, +1 at the end (My order), +${c.nw.length} at random (${rsk}, none used before); used before: ${u ? `“${u.tag}”, listed, not random` : 'none in the pool'}; gate: ${gt ? `“${gt.need}”` : 'none in the pool'}; swap: ${swr ? `${sw.id} → ${swr.nw[0]} (${sw.h})` : 'no alternative'}; saved ${fin.length} questions`;
+  });
+  await check('worksheets: Pick from the bank at phone width: a slide-over, no sideways scroll', page, async () => {
+    await page.setViewportSize({width: 390, height: 844}); await settle(page, 1500, 2);
+    const r = await page.evaluate(() => { const s = document.querySelector('#exGSide'), b = s.getBoundingClientRect(), ov = document.querySelector('#xPv');
+      const wide = [...s.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && e.getClientRects().length).map(e => e.tagName + '.' + e.className).slice(0, 4);
+      return {w: innerWidth, left: Math.round(b.left), right: Math.round(b.right), doc: document.documentElement.scrollWidth, ov: ov.scrollWidth - ov.clientWidth, sw: s.scrollWidth - s.clientWidth, wide} });
+    await page.screenshot({path: path.join(SHOTS, 'worksheets_pick_phone.png')});
+    await page.click('#exGSide [data-wspkx]'); await settle(page, 1000, 2);
+    const closed = await page.evaluate(() => ({cls: document.querySelector('#xPv').classList.contains('grade-off'), empty: !document.querySelector('#exGSide').children.length}));
+    await page.setViewportSize({width: 1280, height: 900}); errs();
+    assert(r.right <= r.w && r.left >= 0 && r.doc <= r.w && r.ov <= 0 && r.sw <= 0 && !r.wide.length, `phone: ${JSON.stringify(r)}`);
+    assert(closed.cls && closed.empty, `Close: ${JSON.stringify(closed)}`);
+    return `panel ${r.left}–${r.right} px of ${r.w}; no sideways scroll; Close hides it`;
+  });
   await page.context().close();
   // Advanced: its own skill list (161, in the order signed off), homes, a sheet
   const pa = await newPage(browser, base, seed, {width: 1280, theme: 'light'});

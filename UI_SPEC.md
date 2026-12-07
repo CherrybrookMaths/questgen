@@ -1668,13 +1668,14 @@ where the answers are attched after all the questions, for students to self chec
   Measured 26 Nov, Standard: Cosine rule (side) is the home of 6 questions though 39 use it; True and compass bearings of 49 (52 use it);
   of the 19 questions using both, none is filed under the cosine rule. Advanced: Chain rule home of 12 questions of the 290 that use it.
   Only approved, unreported questions with a topic home (the exam builder's pool: not old syllabus, not a duplicate) are used.
-- **Make worksheet** builds the sheet and opens it (no hand-picking, nothing generated live: every question is from the bank). The chosen
+- **Make worksheet** builds the sheet and opens it (no hand-picking, nothing generated live: every question is from the bank; hand-picking
+  came back on the sheet only, as an option, 7 Dec: "Pick from the bank" below). The chosen
   skills share the sheet (the next question comes from the skill with the fewest so far); on the sheet questions follow the skill order,
   each skill easiest first. Fewer questions than asked: a shorter sheet, and the info line and a toast say so plainly ("Only 6 questions
   exist for these skills, so the worksheet has 6 instead of 10.", or "are left … (n already in your saved exams and worksheets, k need
   topics not yet learnt)").
 - **On the sheet** (the exam paper view, its bar for a worksheet): Worksheet / Worked solutions / With answers / Solutions at the back;
-  Save state; **Worksheet ▾** (Settings…, + Add a question, + Add 5); **Make another like this** (same settings, none of the questions in
+  Save state; **Worksheet ▾** (Settings…, + Add a question, + Add 5, Pick from the bank… (7 Dec, below)); **Make another like this** (same settings, none of the questions in
   any saved exam or worksheet, this one included, named "<name> (version 2)"); Download ▾ (PDF, Word (beta), HTML); Close (or Escape:
   saves, back to My worksheets). Each question has **Swap** (another question with the same home skill, not on the sheet, not swapped out
   before, not used before while Skip is on) and **Remove** beside its QID (screen only). + Add takes more from the chosen skills by the
@@ -1717,6 +1718,38 @@ where the answers are attched after all the questions, for students to self chec
   xPreview (bar, two-column packing, `ws-sheet`), xDownload, xPdf, xWord (two-column sections), EXAS (autosave, guard, close, version
   names), renderMine (My exams' list, by kind), XG (gates and Already learnt), xaHomes, xaSwap, qDifOK / qDiff, EXSEC.ord, xaRng.
   Tests: the `worksheets: …` checks in tools/page_test.js (group worksheets), and the sweep's worksheets-mine / worksheets-setup tabs.
+
+### Pick from the bank (7 Dec)
+Owner 7 Dec. His original ask: "Can u also integrate https://claude.ai/artifact/PoTZbLPc5casz5ETiQ271g into our current worksheet builder? Use
+our design style of course." Asked: "The prototype's core is hand-picking from a filtered bank list (topic/skill/band/type/search, tick or
+drag onto the sheet). On 26 Nov you ruled hand-picking for worksheets 'a bit too overkill' ... What do you want?", he chose: "Add as an
+option". So **Make worksheet stays exactly as it is**, and hand-picking is another way to add questions on the sheet. This lifts the 26 Nov
+"a bit too overkill" ruling **for this panel only**, by the owner's choice; everything else in the prototype is parked (not built):
+per-worksheet text editing, choosing parts, undo/redo, student-name tracking, sheet header settings, and its drag-and-drop. Its styling,
+data files and storage (localStorage, a `worksheets` collection) are not used: the panel uses the page's look (Bank cards), the course's bank
+files and the worksheet's own `exams` document.
+- **Where.** Worksheet ▾ on the sheet: **Pick from the bank…** (after + Add a question / + Add 5). The panel opens beside the sheet, in the
+  place of the exam paper's Questions panel (440 px; the sheet zooms to fit beside it); at 1000 px and below it is the same slide-over as
+  that panel (no sideways scroll at 390 px). Close shows the sheet alone again; it closes when the sheet is closed. Nothing is generated live.
+- **The list.** The worksheet builder's own pool (approved, unreported, a topic home, not old syllabus, not a duplicate, a home skill), as
+  Bank cards in the skill order (each skill easiest first), 20 at a time with Show more. Each card shows its home skill, a tick and **+ Add**
+  in its header (✓ On the sheet, greyed, for a question already on it), "Used in …" (the exam builder's marker) for a question in a saved
+  exam or worksheet, which is listed (the hand pick is the teacher's choice), and "needs: …" (the skill gates' marker) for one needing
+  topics not yet learnt (learnt: the worksheet's skills' rows and the rows of the questions on it, as Already learnt counts them).
+- **Filters.** Topic (Year 12 / Year 11 topics, the questions each holds); Skill (home skills, in the course's skill order, under their topic,
+  or under their rows once a topic is chosen); Band (Band 2–3 / Band 4 / Band 5–6, the exam builder's bands, qDifOK); Type (multiple choice /
+  written); search (words, a QID: the Bank's search text); **Show answers** (the answer marked and the solutions open on every card); **Hide
+  ones on the sheet**; **Clear filters**.
+- **Adding.** Ticks and "N selected" with **Add selected to sheet** and **Clear selection** (kept in reach at the top while the list scrolls);
+  **Select all shown** (every question the filters show that is not on the sheet); + Add on a card; **Add at random** N (1 to 40, 5 to
+  start) from the questions the filters show, leaving out those on the sheet, swapped out, in saved exams and worksheets while **Skip
+  questions already in my saved exams and worksheets** is ticked (the worksheet's own Skip setting, shown again in the panel), and those
+  needing topics not yet learnt; "n can come in" beside it says how many. Added questions go where + Add puts them: at the end in My order,
+  in the skill order and then packed in Fit the page. They are saved, autosaved and count as used before like any other; Swap on one takes
+  another question with the same home skill. The worksheet's settings (its chosen skills) do not change.
+- Code: 38_worksheets.js `WS.pk` (and WS.put, shared with + Add), css/24_worksheets.css `.ws-pk`; reused: cardHTML (an `o.open` for Show
+  answers), hydrate, QG.hayOf (the Bank's search text, moved out of renderBank), XG.note (an `all` flag), EXAS.usedTag, qDifOK, xaRng, the
+  grading panel's slot (#exGSide; exZoom now measures it). Tests: the three `worksheets: Pick from the bank …` checks (group worksheets).
 
 ## Final answers for written parts (26 Nov)
 The bank had a short answer only for multiple choice, so "Final answer" printed the working for written parts. Owner 26 Nov: "Lets run

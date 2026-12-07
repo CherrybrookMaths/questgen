@@ -280,11 +280,12 @@ const qLeaves=q=>q.parts.filter(p=>leaf(q,p));
 const qSkills=q=>[...new Set(qLeaves(q).flatMap(p=>p.skills||[]))];
 const qYear=q=>Math.max(0,...qLeaves(q).flatMap(p=>effTags(q,p).map(t=>DM[t.id]?.yl||0)));
 const qPri=q=>[...new Set(qLeaves(q).flatMap(p=>effTags(q,p).filter(t=>t.primary&&DM[t.id]).map(t=>t.id)))];
-function cardHTML(q){
-  const d=B.docs[q.doc]; const r=reviews['q'+q.id];
+// o.open: answers shown and solutions open (the worksheet's Pick from the bank, Show answers), as qBody's
+function cardHTML(q,o){
+  const r=reviews['q'+q.id];
   return `<article class="card" data-q="${q.id}"><div class="hd"><span class="qn">${qid(q)}</span><span class="src">${esc(srcLine(q))}</span>
     ${q.type==='mcq'?'<span class="badge">Multiple choice</span>':''}${r?.status==='flagged'?'<span class="badge b-bad">flagged</span>':''}${q.old?'<span class="badge b-old">Old syllabus</span>':''}${q.std?'<span class="badge b-std">Standard course</span>':''}
-    <span class="mk">${q.marks!=null?q.marks+(q.marks===1?' mark':' marks'):''}</span></div>${q.old?`<div class="oldsyl"><b>Old syllabus (2017 only):</b> ${tex(q.old)}</div>`:''}${q.std?`<div class="stdsyl"><b>Mathematics Standard, not ${esc(QG.courseData.short)}:</b> ${esc(q.std)}</div>`:''}${dupLine(q)}${qBody(q,'bank')}
+    <span class="mk">${q.marks!=null?q.marks+(q.marks===1?' mark':' marks'):''}</span></div>${q.old?`<div class="oldsyl"><b>Old syllabus (2017 only):</b> ${tex(q.old)}</div>`:''}${q.std?`<div class="stdsyl"><b>Mathematics Standard, not ${esc(QG.courseData.short)}:</b> ${esc(q.std)}</div>`:''}${dupLine(q)}${qBody(q,'bank',o)}
     <div class="cfoot">${q.type==='mcq'?`<button class="act ghost" data-reveal="${q.id}">${revealed.has(q.id)?'Hide answer':'Show answer'}</button>`:''}<span class="meta">${(sk=>sk.length?'Needs: '+sk.map(esc).join(' · '):'')(qSkills(q))}${qYear(q)?`${qSkills(q).length?' · ':''}Year ${qYear(q)}`:''}${(l=>l?((qSkills(q).length||qYear(q))?' · ':'')+l:'')(typeof qDifLabel==='function'?qDifLabel(q):'')}</span><a class="act ghost edonly" href="#review/list/all" data-open="${q.id}">Open in Review</a><button type="button" class="act ghost" data-crep="${q.id}" title="Report a problem with this question">Report</button></div></article>`;
 }
 // owner 12 Nov ("make the bank more usable and clean ... looks really dead" -> warm editorial; topic -> subheadings -> questions)
@@ -353,13 +354,11 @@ function renderBank(){
       if(QG.srchFail||QG.detFail){L0.innerHTML=hd+'</div><div class="empty">The search did not load. <button class="act" type="button" data-sretry="1">Try again</button></div>';return}
       L0.innerHTML=hd+'<span class="crumb">Searching…</span></div>';
       Promise.all([QG.search(),QG.det()]).then(()=>{if(search===s0&&view==='bank')renderBank()});return}
-    // a question's search text: its QID, paper, own words (the search file), dot points and skills, lower case, built once
-    const hay=q=>{let h=QG.hay.get(q.id);if(h==null){h=[qid(q),qid(q).replace(' ',''),String(q.id),srcLine(q),QG.srch[q.id]||'',...q.parts.flatMap(p=>(p.t24||[]).map(t=>(DM[t.id]?.sub||'')+' '+(DM[t.id]?.text||'')+' '+(DM[t.id]?.short||''))),...q.parts.flatMap(p=>p.skills||[])].join(' ').toLowerCase();QG.hay.set(q.id,h)}return h};
     const s=search.toLowerCase();
     // matches in the sidebar's topic order (Year 12 first), newest paper first within a topic, as a topic's own list: the first 60 then
     // come from a few topic files, so their text arrives sooner than from 60 papers spread over every topic
     if(!TOPICS)buildTopics();const rk=new Map(Object.keys(TOPICS.byKey).map((k,i)=>[k,i])),rank=q=>rk.get([...qPlaces(q)][0])??1e9;
-    qs=B.questions.filter(inBank).filter(q=>hay(q).includes(s)).map(q=>[rank(q),q]).sort((a,b)=>a[0]-b[0]||B.docs[b[1].doc].label.localeCompare(B.docs[a[1].doc].label)||parseInt(a[1].number)-parseInt(b[1].number)).map(x=>x[1]);
+    qs=B.questions.filter(inBank).filter(q=>QG.hayOf(q).includes(s)).map(q=>[rank(q),q]).sort((a,b)=>a[0]-b[0]||B.docs[b[1].doc].label.localeCompare(B.docs[a[1].doc].label)||parseInt(a[1].number)-parseInt(b[1].number)).map(x=>x[1]);
     if(BSEL.sq!==search)Object.assign(BSEL,{sq:search,sn:60});
     head=`${hd}<span class="crumb">${qs.length.toLocaleString()} ${qs.length===1?'match':'matches'}</span></div>`;
   } else if(sel&&TOPICS.byKey[sel]){

@@ -36,3 +36,30 @@
 /* the order of the questions, in the Worksheet menu (owner 26 Nov: "yes but option for user to order as well") */
 .xmenu-pop .ws-ordl{display:block;padding:8px 10px 2px;font:600 11px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .xmenu-pop [data-wsord][aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* ---------- Pick from the bank (owner 7 Dec: "Add as an option"): in the grading panel's place beside the sheet, a slide-over on phones
+   (12_exams.css .expvside); its cards are the Bank's (.card), with a tick and + Add in the header ---------- */
+@media (min-width:1001px){.expv .expvside.ws-pk{width:440px}}
+.ws-pk .wspk-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 4px}
+.ws-pk .wspk-f>label{display:flex;flex-direction:column;gap:3px;min-width:0;font:500 12px var(--sans);color:var(--muted)}
+.ws-pk :is(.wspk-f select,.wspk-f input[type=search],.wspk-rand input){min-width:0;max-width:100%;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink);font:13px var(--sans)}
+.ws-pk .wspk-f input[type=search]{grid-column:1/-1;font-size:14px}
+.ws-pk .wspk-ck{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.ws-pk .exck{margin:0;font-size:13px;color:var(--muted)}
+.ws-pk .wspk-ck .linkbtn{margin-left:auto}
+.ws-pk .wspk-rand{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.ws-pk .wspk-rand input{width:58px;text-align:center}
+.ws-pk .wspk-av{display:block;margin:8px 0 0}
+/* the selection stays in reach while the list scrolls */
+.ws-pk .wspk-bar{position:sticky;top:-16px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px -16px 0;padding:8px 16px;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}
+.ws-pk .wspk-bar span{margin-right:auto}
+.ws-pk .wspk-lh{display:flex;align-items:baseline;gap:8px;margin:10px 0 8px;font-size:12px;color:var(--muted)}.ws-pk .wspk-lh span{margin-right:auto}
+.ws-pk .wspk-cards{display:grid;gap:10px}
+.ws-pk .card{padding:12px 14px 10px}
+.ws-pk .card .hd{margin-bottom:8px;padding-bottom:8px}
+.ws-pk .card [data-open]{display:none}
+.ws-pk .card img.fig{max-width:100%;height:auto}
+.ws-pk .wspk-tk{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.ws-pk .card .hd .wspk-add{margin-left:4px;flex:none;padding:3px 10px;font-size:12.5px}
+.ws-pk .card.wspk-picked{border-color:var(--accent)}
+.ws-pk .card.wspk-on{background:var(--bg)}.ws-pk .card.wspk-on .qbody{opacity:.55}
+.ws-pk .wspk-sk{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-bottom:6px;font-size:12px;color:var(--muted)}.ws-pk .wspk-sk .exused{margin:0}
