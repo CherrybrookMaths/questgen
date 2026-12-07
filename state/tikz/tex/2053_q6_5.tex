@@ -5,7 +5,7 @@
   \def\yz{278}\def\ys{0.442}
   \foreach \v [count=\i] in {0,5,22,70,127,182,211,227,238,253,276,292,312,368,422,472,512,528,531,533} {
     \pgfmathsetmacro\xc{118+(\i-1)*23.6}
-    \ifnum\v>0 \filldraw[fill=black!35, draw=black!60] (\xc-10.6,\yz) rectangle (\xc+10.6,\yz-\v*\ys);\fi
+    \ifnum\v>0 \filldraw[fill=white, draw=black] (\xc-10.6,\yz) rectangle (\xc+10.6,\yz-\v*\ys);\fi
     \node[font=\fontsize{6.5}{8}\selectfont, anchor=base] at (\xc,304) {\i};
   }
   \draw[->] (106,\yz) -- (590,\yz);

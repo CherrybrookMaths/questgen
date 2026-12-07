@@ -660,7 +660,7 @@ document
     is_correct: 0
     key_source: extracted
   option C
-    latex: The majority of the curve $y=h(x)$ is below the $x$-axis for $a\le x\le b$
+    latex: The area between the curve $y=h(x)$ and the $x$-axis is greater below the axis than above it, for $a\le x\le b$
     is_correct: 1
     key_source: extracted
   option D
@@ -670,21 +670,23 @@ document
   solution 17194
     source: extracted
     latex: |
-      The integral is the net signed area: area above the axis minus area below.
+      The integral is the net signed area: the area above the $x$-axis minus the area below it (since $a<b$).
 
-      Since $\displaystyle\int_a^b h(x)\,dx<0$, there is more area below the axis than above.
+      Since $\displaystyle\int_a^b h(x)\,dx<0$, the area below the axis is greater than the area above it, so C is always true.
 
-      Hence the majority of the curve is below the $x$-axis, but not necessarily all of it, and nothing is implied about $a$, $b$ or the gradient.
+      B need not hold: part of the curve can be above the axis as long as more area lies below. A and D need not hold: the integral says nothing about the signs of $a$ and $b$ or the gradient of the curve.
+
+      The answer is C.
     source_document_id: 1701
     prompt_version: parse-v1
     criteria_json: [[1, "Correct answer"]]
-    meta_json: {}
+    meta_json: {"edited_from_original": "Printed: stem without \"and $a<b$\", and option C \"The majority of the curve $y=h(x)$ is below the $x$-axis for $a\\le x\\le b$\". As printed no option was always true (a narrow deep dip below the axis can make the integral negative while most of the curve is above it). Now: $a<b$ added and C reworded to the area statement, which is always true. Checker flag 7 Dec: \"make it so that the question works\"."}
   part -  id 17739
     ordinal: 1
     latex: |
-      For the function $y=h(x)$ it is given that $\displaystyle\int_a^b h(x)\,dx<0$.
+      For the function $y=h(x)$ and $a<b$, it is given that $\displaystyle\int_a^b h(x)\,dx<0$.
 
-      Which of the following MUST always be true:
+      Which of the following MUST always be true?
     marks: 1
     needs_review: 0
     tag 2024 Y12-278
@@ -3080,7 +3082,7 @@ document
       caption: solution sketch: hand-drawn sketch of y = x^3 - x^4/4 with (2,4), (3,6.75), x-intercept 4
       redraw_status: approx
       redraw_class: graph
-      redraw_notes: Clean redraw of a hand sketch of y=x^3-x^4/4, plotted from the equation (rule 10) at 35 px per unit in x and 11.85 px per unit in y. The max (3,6.75), the inflexion point (2,4) and the inflexion point at the origin are dots at their true coordinates (rule 16). The x-intercept 4, both-ended axis arrows and curve-end arrows match the sketch (rule 4). Dropped the solution frame, the question number and the teacher's circle at the origin (rule 17). The sketch put the max too far left; on the true curve the (2,4) label had to go above-left of its point to stay clear of the curve and the y-axis (rule 11). The low scores come from the handwriting, the frame and the sketch's wrong curve proportions. Used 4 rounds, over the 2-round limit, only to clear the label check (rule 3a). Labels are normal size, not the sketch's large handwriting, so they fit clear.
+      redraw_notes: Checker 7 Dec (2025-Barker-AT4-Q30): "move the point labels closer to their point". (3,6.75) now directly above the maximum; (2,4) just above-left of its point, clear of the y-axis and curve (label_overlap 0). Earlier: Clean redraw of a hand sketch of y=x^3-x^4/4, plotted from the equation (rule 10) at 35 px per unit in x and 11.85 px per unit in y. The max (3,6.75), the inflexion point (2,4) and the inflexion point at the origin are dots at their true coordinates (rule 16). The x-intercept 4, both-ended axis arrows and curve-end arrows match the sketch (rule 4). Dropped the solution frame, the question number and the teacher's circle at the origin (rule 17). The sketch put the max too far left; on the true curve the (2,4) label had to go above-left of its point to stay clear of the curve and the y-axis (rule 11). The low scores come from the handwriting, the frame and the sketch's wrong curve proportions. Used 4 rounds, over the 2-round limit, only to clear the label check (rule 3a). Labels are normal size, not the sketch's large handwriting, so they fit clear.
     difficulty
       band: 3
       wm: UF

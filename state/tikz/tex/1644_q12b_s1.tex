@@ -4,10 +4,10 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \coordinate (C) at (120,530); \coordinate (Q) at (120,155); \coordinate (P) at (120,290); \coordinate (T) at (428,458);
 \coordinate (Nt) at (428,350); \coordinate (St) at (428,565); \coordinate (Nc) at (120,45);
-\draw[aux,->] (C) -- (Nc);
-\draw[aux] (C)--(T) (Q)--(T) (P)--(T);
-\draw[aux,->] (T)--(Nt);
-\draw[aux] (T)--(St);
+\draw[->] (C) -- (Nc);
+\draw (C)--(T) (Q)--(T) (P)--(T);
+\draw[->] (T)--(Nt);
+\draw (T)--(St);
 \node[anchor=west] at (128,52) {$N$};
 \node[anchor=south] at (428,345) {$N$};
 \node[anchor=north] at (428,568) {$S$};
@@ -16,7 +16,7 @@
 \node[anchor=north east] at (112,545) {$C$};
 \node at (463,474) {$T$};
 % angle marks
-\pic[draw,aux,angle radius=0.95cm]{angle=T--C--Nc};
+\pic[draw,angle radius=0.95cm]{angle=T--C--Nc};
 \node at ($(C)+(308:50)$) {$65^\circ$};
 \pic[draw,angle radius=0.36cm]{angle=C--Q--T};
 \node at ($(Q)+(67:75)$) {$45^\circ$};
