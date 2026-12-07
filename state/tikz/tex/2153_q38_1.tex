@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% cone
+\draw (20,376) -- (190,38) -- (360,376);
+\draw (20,376) arc[start angle=180,end angle=0,x radius=170,y radius=30];
+\draw[aux] (20,376) arc[start angle=180,end angle=360,x radius=170,y radius=30];
+% cylinder
+\draw (104,212) arc[start angle=180,end angle=0,x radius=86,y radius=12];
+\draw[aux] (104,212) arc[start angle=180,end angle=360,x radius=86,y radius=12];
+\draw (104,376) arc[start angle=180,end angle=0,x radius=86,y radius=12];
+\draw[aux] (104,376) arc[start angle=180,end angle=360,x radius=86,y radius=12];
+\draw (104,212) -- (104,376);
+\draw (276,212) -- (276,376);
+% dashed axis and radii
+\draw[aux] (190,38) -- (190,376);
+\draw[aux] (190,212) -- (276,212);
+\draw[aux] (190,376) -- (360,376);
+% dimensions
+\draw (370,38) -- (370,376);
+\draw (362,38) -- (378,38);
+\draw (362,376) -- (378,376);
+\draw (190,432) -- (360,432);
+\draw (190,424) -- (190,440);
+\draw (360,424) -- (360,440);
+% labels
+\node at (396,208) {$H$};
+\node at (275,456) {$R$};
+\node at (237,185) {$x$};
+\node at (262,292) {$y$};
+\end{tikzpicture}
+\end{document}

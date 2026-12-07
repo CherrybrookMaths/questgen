@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.6064cm,y=0.6064cm]% 1 unit = 47.75 crop px
+\def\g(#1){-2.5*sin(25.714*(#1))}
+\def\f(#1){-0.239*(#1)^2+0.00923*(#1)^4}
+% shading: B = [0,2] between axis and g; A = [2,4] between axis and f; C = [2,4] between f and g
+\fill[black!20] (0,0) -- plot[smooth,samples=30,domain=0:2,variable=\t] (\t,{\g(\t)}) -- (2,0) -- cycle;
+\fill[black!12] (2,0) -- plot[smooth,samples=30,domain=2:4,variable=\t] (\t,{\f(\t)}) -- (4,0) -- cycle;
+\fill[black!6] plot[smooth,samples=30,domain=2:4,variable=\t] (\t,{\f(\t)}) -- plot[smooth,samples=30,domain=4:2,variable=\t] (\t,{\g(\t)}) -- cycle;
+\draw (2,0) -- (2,{\g(2)});
+\draw (4,0) -- (4,{\g(4)});
+% axes
+\draw (-4.8,0) -- (4.95,0);
+\draw (0,-2.88) -- (0,2.88);
+\foreach \x in {-4,...,4} \draw (\x,0) -- (\x,-0.07);
+\foreach \y in {-2,-1,1,2} \draw (0,\y) -- (-0.07,\y);
+\foreach \x in {-4,-3,-2} \node[font=\scriptsize] at (\x,-0.27) {$\x$};
+\foreach \x in {-1,1,2,3,4} \node[font=\scriptsize] at (\x+0.08,0.27) {$\x$};
+\node[font=\scriptsize] at (-0.24,-0.3) {$0$};
+\foreach \y in {2,1} \node[font=\scriptsize] at (-0.26,\y) {$\y$};
+\foreach \y in {-1,-2} \node[font=\scriptsize] at (-0.36,\y) {$\y$};
+% curves
+\draw[line width=0.9pt,smooth,samples=90,domain=-4.8:4.95,variable=\t] plot (\t,{\g(\t)});
+\draw[line width=0.9pt,smooth,samples=90,domain=-4.8:4.95,variable=\t] plot (\t,{\f(\t)});
+% labels
+\node at (1.45,-0.97) {\halo{$B$}};
+\node at (3.25,-0.62) {\halo{$A$}};
+\node at (3.05,-2.0) {\halo{$C$}};
+\end{tikzpicture}
+\end{document}

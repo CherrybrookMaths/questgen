@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={PX(\t)=457+35*\t; PY(\t)=252-5.81*(exp(2*\t*ln(3))-10*exp(\t*ln(3))+9);}]
+\fill[shade] plot[domain=0:2,samples=60,smooth] ({PX(\x)},{PY(\x)}) -- cycle;
+\draw[<->] (75,252) -- (840,252) node[right,font=\small]{$x$};
+\draw[<->] (457,455) -- (457,45) node[above,font=\small]{$y$};
+\draw[line width=0.9pt,<->] plot[domain=-10.9:-1.5,samples=25,smooth] ({PX(\x)},{PY(\x)}) -- plot[domain=-1.5:2.273,samples=80,smooth] ({PX(\x)},{PY(\x)});
+\node[font=\small] at (305,160) {$3^{2x}-10(3^x)+9$};
+\end{tikzpicture}
+\end{document}

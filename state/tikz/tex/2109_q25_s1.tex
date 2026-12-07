@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \draw[->] (10,235) -- (566,235);
+  \draw[<->] (25,258) -- (25,22);
+  \node at (25,8) {$x$};
+  \node[anchor=west] at (568,235) {$t$};
+  \foreach \t/\l in {155/{\dfrac{\pi}{4}},285/{\dfrac{\pi}{2}},415/{\dfrac{3\pi}{4}}} {
+    \draw (\t,229) -- (\t,241);
+    \node[anchor=north] at (\t,246) {$\l$};
+  }
+  \draw (545,229) -- (545,241);
+  \node[anchor=north] at (545,246) {$\pi$};
+  \draw (19,136.5) -- (31,136.5) (19,38) -- (31,38);
+  \draw (21,186) -- (29,186) (21,87) -- (29,87);
+  \node at (9,137) {$1$};
+  \node at (9,38) {$2$};
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=0:pi,variable=\t] ({25+\t*520/pi},{235-98.5*(1-cos(2*\t r))});
+\end{tikzpicture}
+\end{document}

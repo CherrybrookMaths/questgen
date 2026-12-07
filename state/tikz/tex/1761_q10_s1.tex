@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.3404cm,y=0.4877cm]
+  \draw[black!20,line width=0.3pt,xstep=0.5,ystep=0.2] (0,5) grid (12.4,10.3);
+  \draw[black!50,line width=0.4pt,xstep=2,ystep=1] (0,5) grid (12.4,10.3);
+  \draw[black!20,line width=0.3pt] (0,5) rectangle (12.4,10.3);
+  % y-axis with break
+  \draw (0,3.88) -- (0,4.48);
+  \draw[->] (0,4.68) -- (0,10.5) node[anchor=south,inner sep=2pt] {$h$};
+  \draw (-0.3,4.40) -- (0.3,4.56);
+  \draw (-0.3,4.60) -- (0.3,4.76);
+  % x-axis
+  \draw[->] (0,3.88) -- (13.35,3.88) node[anchor=west,inner sep=2pt] {$t$};
+  \foreach \t in {0.5,1,...,12.5} \draw (\t,3.81) -- (\t,3.95);
+  \foreach \t in {2,4,...,12} \node[anchor=north,inner sep=2pt] at (\t,3.58) {$\t$};
+  \foreach \h in {5,...,10} \node[anchor=east,inner sep=2pt] at (-0.2,\h) {$\h$};
+  \draw[line width=0.9pt,->] (0,7) -- (13,7);
+  \draw[line width=0.9pt,->,smooth,samples=90,domain=0:13] plot (\x,{2*sin(30*\x)+8});
+\end{tikzpicture}
+\end{document}

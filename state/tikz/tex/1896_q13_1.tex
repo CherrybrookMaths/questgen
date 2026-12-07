@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (165,281);
+  % angle 119.3 deg measured from the crop (y downwards: use negative angles)
+  \fill[shade] (O) -- ++(0:265) arc[start angle=0, end angle=-119.3, radius=265] -- cycle;
+  \draw (O) -- ++(0:265) arc[start angle=0, end angle=-119.3, radius=265] -- cycle;
+  \draw (O) ++(0:88) arc[start angle=0, end angle=-119.3, radius=88];
+  \node at (186,240) {\halo{$\dfrac{4\pi}{5}$}};
+  \node at (22,38) {$A$};
+  \node at (452,283) {$B$};
+  \node at (144,289) {$O$};
+  \node at (48,162) {$r$ cm};
+  \node at (291,309) {$r$ cm};
+  \node at (352,22) {$8\pi$ cm};
+\end{tikzpicture}
+\end{document}

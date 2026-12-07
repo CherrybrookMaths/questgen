@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% 1 deg = 1.7 px, 1 unit = 67 px; origin (32,262)
+% grid
+\foreach \v in {1,2,3,-1} \draw (32,{262-67*\v}) -- (644,{262-67*\v});
+\foreach \d in {60,120,...,360} {
+  \draw ({32+1.7*\d},62) -- ({32+1.7*\d},262);
+  \draw ({32+1.7*\d},289) -- ({32+1.7*\d},329);
+  \node[font=\scriptsize] at ({32+1.7*\d},278) {$\d$};
+}
+% axes
+\draw[->] (32,355) -- (32,32);
+\draw[->] (32,262) -- (682,262);
+\node[font=\small] at (32,14) {$y$};
+\node[font=\small] at (692,262) {$x$};
+\node[font=\small] at (15,262) {$O$};
+\foreach \v/\l in {1/1,2/2,3/3,-1/-1} \node[font=\small] at (15,{262-67*\v}) {$\l$};
+% curve y = 1 + 2 sin 3x
+\draw[line width=0.9pt,smooth,samples=180,domain=0:360,variable=\t] plot ({32+1.7*\t},{262-67*(1+2*sin(3*\t))});
+\end{tikzpicture}
+\end{document}

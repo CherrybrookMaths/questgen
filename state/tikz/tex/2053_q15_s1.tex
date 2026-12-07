@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[shade] plot[domain=30:330,samples=90,smooth] ({282+140*cos(\x)},{160-140*sin(\x)}) -- cycle;
+  \draw[aux,black!45] plot[domain=-30:30,samples=20,smooth] ({282+140*cos(\x)},{160-140*sin(\x)});
+  \draw[aux] ({282+140*cos(30)},{160-140*sin(30)}) -- (282,160) -- ({282+140*cos(30)},{160+140*sin(30)});
+  \node[font=\large] at (262,166){$O$};
+  \node[font=\large] at (422,72){$A$};
+  \node[font=\large] at (416,250){$B$};
+  \draw[aux,<->] (462,92)--(462,235);
+  \node[anchor=west] at (472,162){$0.8$ m};
+  \draw[aux,<->] (127,165)--(127,300);
+  \draw[aux] (98,300)--(308,300);
+  \node[anchor=east] at (116,225){$0.8$ m};
+\end{tikzpicture}
+\end{document}

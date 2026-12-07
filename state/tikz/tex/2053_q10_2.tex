@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (12,232) -- (385,232) node[right] {$x$};
+  \draw[->] (202,418) -- (202,40) node[above] {$y$};
+  \draw[<->, line width=0.9pt] plot[domain=135:202, samples=45, smooth] (\x,{232-160*(abs(\x-202)/66)^1.9})
+     -- plot[domain=202:388, samples=60, smooth] (\x,{232-62*(1-exp(-((\x-202)/75)^2))});
+  \node at (65,75) {$y=g(x)$};
+\end{tikzpicture}
+\end{document}

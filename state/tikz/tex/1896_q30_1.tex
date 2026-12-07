@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (25,200) -- (360,200);
+\draw (25,200) -- (322,55) -- (657,55) -- (360,200);
+\draw[domain=0:180, samples=60, variable=\t] plot ({192.5+167.5*cos(\t)},{200+167.5*sin(\t)});
+\draw[domain=0:63.98, samples=30, variable=\t] plot ({489.5+167.5*cos(\t)},{55+167.5*sin(\t)});
+\draw (266,350.5) -- (563,205.5);
+\draw[aux,<->] (322,38) -- (657,38);
+\node[anchor=south] at (489.5,32) {$2r$};
+\draw[aux,<->] (366,207) -- (659,64);
+\node at (520,162) {$h$};
+\node[align=center, font=\footnotesize, anchor=north] at (70,22) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

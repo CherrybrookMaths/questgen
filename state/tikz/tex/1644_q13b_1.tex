@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (190,245)--(690,245);
+\draw[->] (350,650)--(350,15);
+\foreach \i in {-2,-1,1,2,3,4,5} \draw ({350+58.8*\i},245)--({350+58.8*\i},237);
+\foreach \v in {10,-10,-20} \draw (350,{245-19*\v})--(358,{245-19*\v});
+\draw[line width=0.9pt,smooth,samples=90,domain=-2.72:4.35] plot ({350+58.8*\x},{245-19*(\x+1)^2*(\x-4)});
+\foreach \i in {-2,-1,1,2,3,5} \node[font=\small,anchor=north] at ({350+58.8*\i},252) {$\i$};
+\node[font=\small,anchor=south east] at (582,239) {$4$};
+\node[font=\small] at (366,264) {$O$};
+\node[font=\small,anchor=east] at (344,55) {$10$};
+\node[font=\small,anchor=east] at (344,435) {$-10$};
+\node[font=\small,anchor=east] at (344,625) {$-20$};
+\node[anchor=north] at (682,252) {$x$};
+\node[anchor=east] at (346,14) {$y$};
+\end{tikzpicture}
+\end{document}

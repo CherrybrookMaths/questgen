@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4604cm,y=0.2845cm]
+  \draw[black!20,line width=0.3pt,xstep=0.5,ystep=1] (-7,-10) grid (7,10);
+  \draw[black!40,line width=0.4pt,xstep=2,ystep=5] (-7,-10) grid (7,10);
+  \draw[black!40,line width=0.4pt] (-7,-10) rectangle (7,10);
+  \draw[<->] (-8.1,0) -- (8.1,0) node[anchor=west,inner sep=2pt] {$x$};
+  \draw[<->] (0,-11.3) -- (0,11.3) node[anchor=south,inner sep=2pt] {$y$};
+  \draw[aux] (-2,-11.2) -- (-2,11.2);
+  \draw[aux] (2,-11.2) -- (2,11.2);
+  \foreach \v in {-6,-4} \node[anchor=north,inner sep=2pt] at (\v,-0.4) {\halo{$\v$}};
+  \foreach \v in {4,6} \node[anchor=north,inner sep=2pt] at (\v,-0.4) {\halo{$\v$}};
+  \node[anchor=north west,inner sep=2pt] at (-1.92,-0.4) {\halo{$-2$}};
+  \node[anchor=north east,inner sep=2pt] at (1.92,-0.4) {\halo{$2$}};
+  \foreach \v in {10,5} \node[anchor=east,inner sep=2pt] at (-0.15,\v) {\halo{$\v$}};
+  \node[anchor=east,inner sep=1pt] at (-0.07,-5) {\halo{$-5$}};
+  \node[anchor=east,inner sep=1pt] at (-2.12,-10) {\halo{$-10$}};
+  \draw[line width=0.9pt,<->,smooth,samples=100,domain=-7.6:-2.262] plot (\x,{12/(\x*\x-4)});
+  \draw[line width=0.9pt,<->,smooth,samples=100,domain=2.262:7.6] plot (\x,{12/(\x*\x-4)});
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-1.70:1.70] plot (\x,{12/(\x*\x-4)});
+\end{tikzpicture}
+\end{document}

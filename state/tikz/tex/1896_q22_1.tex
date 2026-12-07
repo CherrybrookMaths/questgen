@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (18,326) -- (542,326);
+\draw[->] (395,476) -- (395,18);
+\node[anchor=west] at (546,330) {$x$};
+\node[anchor=east] at (389,16) {$y$};
+\node[anchor=north east] at (390,332) {$0$};
+\draw[line width=0.9pt, domain=-2.47:1.45, samples=90, smooth, variable=\t] plot ({395+97*\t},{326-108*(1+\t+exp(-1-\t))});
+\draw[line width=0.9pt, domain=-3.89:0.61, samples=90, smooth, variable=\t] plot ({395+97*\t},{326-108*(3+\t-exp(\t+1))});
+\node[anchor=east] at (237,214) {$R(p,1)$};
+\node[anchor=west] at (478,118) {$f(x)=1+x+e^{a-x}$};
+\node[anchor=west] at (478,420) {$g(x)=b+x-e^{-a+x}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (27,618)--(27,62) node[above,font=\large,inner sep=2pt]{$x$};
+  \draw[->] (27,341)--(1125,341) node[right,font=\large,inner sep=2pt]{$t$};
+  \foreach \k/\l in {1/\pi,2/2\pi,3/3\pi}{
+    \draw ({27+335*\k},341)--({27+335*\k},332);
+    \node[font=\large] at ({27+335*\k},383){$\l$};}
+\end{tikzpicture}
+\end{document}

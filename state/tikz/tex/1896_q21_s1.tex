@@ -1,0 +1,67 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% sign / variation table
+\draw (120,0) -- (120,255);
+\foreach \yy in {55,107,160} \draw (0,\yy) -- (850,\yy);
+\node at (55,28) {$x$};
+\node at (55,81) {$f''(x)$};
+\node at (55,133) {$f'(x)$};
+\node at (55,205) {$f(x)$};
+\node at (155,28) {$-\infty$};
+\node at (278,28) {$-\mkern-4mu\sqrt3$};
+\node at (383,28) {$-1$};
+\node at (477,28) {$0$};
+\node at (580,28) {$1$};
+\node at (672,28) {$\sqrt3$};
+\node at (800,28) {$+\infty$};
+\node at (255,81) {$+$};
+\node at (383,81) {$0$};
+\node at (430,81) {$-$};
+\node at (525,81) {$-$};
+\node at (580,81) {$0$};
+\node at (705,81) {$+$};
+\node at (278,133) {$0$};
+\node at (383,133) {$8$};
+\node at (477,133) {$0$};
+\node at (580,133) {$-8$};
+\node at (672,133) {$0$};
+\node at (150,180) {$+\infty$};
+\node at (272,240) {$-9$};
+\node at (380,205) {$-5$};
+\node at (477,180) {$(0,0)$};
+\node at (580,205) {$-5$};
+\node at (672,240) {$-9$};
+\node at (808,180) {$+\infty$};
+\draw[->] (175,192) -- (248,232);
+\draw[->] (300,232) -- (355,212);
+\draw[->] (405,198) -- (440,188);
+\draw[->] (515,188) -- (555,198);
+\draw[->] (605,212) -- (645,232);
+\draw[->] (700,232) -- (778,192);
+% graph
+\draw[->] (35,437) -- (885,437);
+\draw[->] (477,598) -- (477,245);
+\node[anchor=north west] at (877,443) {$x$};
+\node[anchor=west] at (482,255) {$y$};
+\foreach \xx in {-2.4495,-1.7321,-1,1,1.7321,2.4495} \draw ({477+112*\xx},431) -- ({477+112*\xx},443);
+\node[anchor=north east] at (199,441) {$-\mkern-4mu\sqrt6$};
+\node[anchor=south] at (283,428) {$-\mkern-4mu\sqrt3$};
+\node[anchor=south] at (365,428) {$-1$};
+\node[anchor=south] at (589,428) {$1$};
+\node[anchor=south] at (671,428) {$\sqrt3$};
+\node[anchor=north west] at (755,441) {$\sqrt6$};
+\node[anchor=south east] at (473,435) {$0$};
+\draw[aux] (365,517) -- (589,517);
+\draw[aux] (283,581) -- (671,581);
+\node[anchor=south west] at (481,514) {$-5$};
+\node[anchor=south west] at (481,578) {$-9$};
+\draw[line width=0.9pt, domain=-2.729:2.729, samples=90, smooth, variable=\x] plot ({477+112*\x},{437-16*(\x*\x*\x*\x-6*\x*\x)});
+\draw[<->] (246,581) -- (320,581);
+\draw[<->] (634,581) -- (708,581);
+\draw[<->] (344,541) -- (386,493);
+\draw[<->] (568,493) -- (610,541);
+\foreach \p in {(283,581),(671,581),(365,517),(589,517),(477,437)} \node[pt] at \p {};
+\end{tikzpicture}
+\end{document}

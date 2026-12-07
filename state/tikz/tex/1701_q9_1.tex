@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (48,255)--(527,255);
+  \draw[->] (205,640)--(205,40);
+  \foreach \t in {-2,-1,1,2,3,4,5} \draw ({205+56.5*\t},249)--({205+56.5*\t},261);
+  \foreach \t in {10,-10,-20} \draw (199,{255-18.2*\t})--(211,{255-18.2*\t});
+  \foreach \t in {-2,-1,1,2,3,5} \node[font=\small] at ({205+56.5*\t},282) {$\t$};
+  \node[font=\small] at (442,282) {$4$};
+  \foreach \t in {10,-10,-20} \node[font=\small,anchor=east] at (197,{255-18.2*\t}) {$\t$};
+  \node[font=\small] at (221,281) {$O$};
+  \node[font=\small] at (521,280) {$x$};
+  \node[font=\small] at (193,24) {$y$};
+  \draw[line width=0.9pt] plot[domain=-2.72:4.35,samples=90,smooth]
+    ({205+56.5*\x},{255-18.2*(\x+1)*(\x+1)*(\x-4)});
+\end{tikzpicture}
+\end{document}

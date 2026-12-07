@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (5,452) -- (592,452);
+\draw[->] (72,492) -- (72,12);
+\node[anchor=north west] at (594,458) {$x$};
+\node[anchor=east] at (64,20) {$y$};
+\draw[domain=28:453, samples=90, smooth, variable=\t] plot ({72+\t},{452-10575/\t});
+\draw (45,287.64) -- (412,482.85);
+\draw[aux] (213,377) -- (213,452);
+\node[pt] at (72,302) {};
+\node[pt] at (213,377) {};
+\node[pt] at (354,452) {};
+\node[anchor=east] at (62,330) {$N$};
+\node[anchor=north east] at (64,460) {$O$};
+\node[anchor=north] at (213,460) {$a$};
+\node[anchor=north] at (349,461) {$M$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.8923cm,y=1.905cm]
+\draw[->] (-0.97,0) -- (2.89,0);
+\draw[->] (0,-0.155) -- (0,1.46);
+\draw (1,-0.05) -- (1,0.05) (2,-0.05) -- (2,0.05) (-0.045,1) -- (0.045,1);
+\node at (2.81,-0.16) {$x$};
+\node at (-0.094,1.413) {$y$};
+\node at (1,-0.17) {$1$};
+\node at (2,-0.17) {$2$};
+\node at (-0.127,-0.155) {$O$};
+\node at (-0.12,1) {$1$};
+\draw[line width=0.9pt] (-0.85,0) -- (1,0) -- plot[domain=1:1.8, smooth, samples=40] (\x,{25/116*(\x*\x+3*\x-4)}) -- (2.65,1);
+\end{tikzpicture}
+\end{document}

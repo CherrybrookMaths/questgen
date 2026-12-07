@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4229cm,y=0.3334cm]
+  \draw[<->] (-10.87,0) -- (10.75,0) node[anchor=west,inner sep=2pt] {$x$};
+  \draw[<->] (0,-10.93) -- (0,11.9) node[anchor=south,inner sep=2pt] {$y$};
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-0.745:4.55] plot (\x,{\x*(\x-3)^2});
+  \node[anchor=south west,inner sep=2pt] at (0.15,4.45) {$(1,\,4)$};
+  \node[anchor=north,inner sep=2pt] at (3,-0.35) {$(3,\,0)$};
+\end{tikzpicture}
+\end{document}

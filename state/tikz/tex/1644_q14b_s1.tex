@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  declare function={f(\t)=(\t)^3-9*(\t)^2+15*(\t)+14; G(\v)=((\v)>=0)*9.14*(\v)-((\v)<0)*667*ln(1+abs(\v)/73); X(\t)=540+78*(\t); Y(\t)=400-G(f(\t));}]
+\draw[->] (10,400)--(1195,400);
+\draw[->] (540,825)--(540,50);
+\node[anchor=west] at (1197,400) {$x$};
+\node[anchor=south] at (540,48) {$y$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5,6} \draw ({540+78*\i},394)--({540+78*\i},406);
+\node[anchor=north] at (384,410) {$-2$};
+\node[anchor=south] at (1008,390) {$6$};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-2:6] ({X(\x)},{Y(\x)});
+\foreach \t in {-2,1,3,5,6} \node[pt] at ({X(\t)},{Y(\t)}) {};
+\node[anchor=south] at ({X(1)},{Y(1)-10}) {$(1,21)$};
+\node[anchor=south west] at ({X(3)+8},{Y(3)+2}) {$(3,5)$};
+\node[anchor=north] at ({X(5)},{Y(5)+12}) {$(5,-11)$};
+\node[anchor=north west] at ({X(6)+10},{Y(6)+12}) {$(6,-4)$};
+\node[anchor=east] at ({X(-2)-14},{Y(-2)}) {$(-2,-60)$};
+\end{tikzpicture}
+\end{document}

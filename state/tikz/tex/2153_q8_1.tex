@@ -1,0 +1,57 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\fpts{(38,0) (55,95) (70,180) (88,240) (115,305) (160,357) (198,367) (240,355) (291,302) (340,262) (380,244) (410,240) (440,244) (480,262) (545,318) (600,362) (650,370) (690,345) (740,240) (765,140) (790,0)}
+\def\gpts{(10,262) (40,218) (73,172) (133,100) (170,68) (205,51) (238,45) (265,54) (291,75) (330,122) (370,180) (410,240) (450,300) (495,365) (545,412) (575,432) (605,438) (640,428) (671,408) (720,350) (760,295) (800,240) (830,205)}
+% shading
+\begin{scope}\clip (160,240) rectangle (291,600);
+  \clip plot[smooth] coordinates {\fpts} -- (790,-100) -- (38,-100) -- cycle;
+  \fill[shade] (0,0) rectangle (900,600);
+\end{scope}
+\begin{scope}\clip (291,-50) rectangle (410,240);
+  \clip plot[smooth] coordinates {\gpts} -- (830,600) -- (10,600) -- cycle;
+  \fill[shade] (0,0) rectangle (900,600);
+\end{scope}
+\begin{scope}\clip (545,-50) rectangle (671,600);
+  \clip plot[smooth] coordinates {\fpts} -- (790,600) -- (38,600) -- cycle;
+  \clip plot[smooth] coordinates {\gpts} -- (830,-100) -- (10,-100) -- cycle;
+  \fill[shade] (0,0) rectangle (900,600);
+\end{scope}
+% axes
+\draw[->] (5,240) -- (845,240);
+\draw[->] (410,450) -- (410,-12);
+\node at (840,265) {$x$};
+\node at (428,-14) {$y$};
+% curves
+\draw[line width=0.9pt,name path=f] plot[smooth] coordinates {\fpts};
+\draw[line width=0.9pt,name path=g] plot[smooth] coordinates {\gpts};
+% region edges
+\path[name path=v1] (160,-50) -- (160,600);
+\path[name path=v2] (291,-50) -- (291,600);
+\path[name path=v3] (545,-50) -- (545,600);
+\path[name path=v4] (671,-50) -- (671,600);
+\path[name intersections={of=v1 and f,by=a}];
+\path[name intersections={of=v2 and f,by=b}];
+\path[name intersections={of=v2 and g,by=k}];
+\path[name intersections={of=v3 and f,by=c}];
+\path[name intersections={of=v3 and g,by=e}];
+\path[name intersections={of=v4 and f,by=d}];
+\path[name intersections={of=v4 and g,by=h}];
+\draw (160,240) -- (a);
+\draw (k) -- (b);
+\draw (c) -- (e);
+\draw (d) -- (h);
+% labels
+\node[anchor=east] at (157,256) {$-4$};
+\node[anchor=east] at (286,257) {\halo{$-2$}};
+\node at (545,258) {$2$};
+\node at (671,258) {$4$};
+\node at (394,258) {$O$};
+\node at (215,310) {\halo{$A$}};
+\node at (338,192) {\halo{$B$}};
+\node at (605,400) {\halo{$C$}};
+\node[rotate=80] at (806,82) {$y=f(x)$};
+\node[rotate=58] at (766,333) {$y=g(x)$};
+\end{tikzpicture}
+\end{document}

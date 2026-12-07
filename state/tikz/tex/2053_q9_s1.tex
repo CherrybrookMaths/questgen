@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % shaded regions
+  \fill[shade] (120,270) rectangle (608,340);
+  \path[shade dots] (333,340) -- plot[domain=180:360, samples=90, smooth] ({470.5+137.5*cos(\x)},{340-137.5*sin(\x)}) -- cycle;
+  \path[shade hatch] (608,270) -- (608,340) -- (678,270) -- cycle;
+  \path[shade hatch] (678,270) -- (746,270) -- (746,202) -- cycle;
+  % construction lines
+  \draw[aux] (120,270) -- (120,340);
+  \draw[aux] (608,270) -- (608,340);
+  \draw[aux] (746,270) -- (746,202);
+  \draw[aux] (333,340) -- (608,340);
+  % axes
+  \draw[->] (40,270) -- (830,270) node[right] {$x$};
+  \draw[->] (402,505) -- (402,40) node[above] {$y$};
+  % graph
+  \draw[line width=0.9pt] (120,340) -- (333,340)
+     plot[domain=180:360, samples=90, smooth] ({470.5+137.5*cos(\x)},{340-137.5*sin(\x)}) -- (746,202);
+  \foreach \p in {(120,340),(333,340),(608,340),(746,202)} \fill \p circle (3.5);
+  % labels
+  \node at (695,82) {$y=f(x)$};
+  \node at (768,173) {$(5,1)$};
+  \node at (100,374) {$(-3,-1)$};
+  \node at (657,374) {$(3,-1)$};
+  \node at (318,318) {\halo{$(-1,-1)$}};
+  \node at (445,308) {\halo{$A_1$}};
+  \node at (487,435) {\halo{$A_2$}};
+  \node (a3) at (632,222) {$A_3$};
+  \draw[->] (628,240) -- (624,298);
+  \node at (727,250) {\halo{$A_4$}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \node[font=\large] at (28,55) {A.};
+  \draw[->] (168,447)--(530,447);
+  \draw[->] (210,490)--(210,125);
+  \node at (191,123) {$t$};
+  \node at (533,468) {$n$};
+  \node at (185,472) {$O$};
+  \draw[line width=0.9pt, smooth, domain=0:2.81, samples=60] plot ({211+100*\x},{447-36.22*\x*\x});
+  \node[pt] at (422,287.3) {};
+  \node[anchor=east] at (408,279) {$(40,\,16)$};
+\end{tikzpicture}
+\end{document}

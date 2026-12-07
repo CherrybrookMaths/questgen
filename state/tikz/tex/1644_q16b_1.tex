@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[fill=black!30] (290.8,173.0)--(333.5,13.6)-- plot[smooth,domain=75:4,samples=40] ({268+253*cos(\x)},{258-253*sin(\x)}) --(355.8,251.9)--cycle;
+\draw (268,258) circle[radius=253];
+\draw (268,258) circle[radius=88];
+\draw (268,258)--(333.5,13.6);
+\draw (268,258)--(520.4,240.4);
+\draw (290.8,173.0)--(355.8,251.9);
+\fill (268,258) circle[radius=4];
+\node[align=center] at (700,258) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

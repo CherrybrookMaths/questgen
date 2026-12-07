@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid: 62 px per pi/6, 76.5 px per row; origin (36,322)
+\foreach \k in {1,...,17} {
+  \pgfmathsetmacro\xx{36+62*\k}
+  \ifnum\k=6 \draw[black!25,line width=0.4pt] (\xx,0) -- (\xx,331) (\xx,357) -- (\xx,675);
+  \else\ifnum\k=12 \draw[black!25,line width=0.4pt] (\xx,0) -- (\xx,331) (\xx,357) -- (\xx,675);
+  \else \draw[black!25,line width=0.4pt] (\xx,0) -- (\xx,675); \fi\fi
+}
+\foreach \r in {-4,-3,-2,-1,1,2,3,4} \draw[black!25,line width=0.4pt] (0,{322+76.5*\r}) -- (1100,{322+76.5*\r});
+% axes
+\draw (0,322) -- (1100,322);
+\draw[->] (36,675) -- (36,-2);
+\node at (408,343) {$\pi$};
+\node at (780,343) {$2\pi$};
+\end{tikzpicture}
+\end{document}

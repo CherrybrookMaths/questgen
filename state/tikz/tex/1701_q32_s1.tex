@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\draw[->] (87,210) -- (87,25);
+\draw[->] (87,198) -- (380,198);
+\draw[line width=0.9pt] (87,198) -- (175,198);
+\draw[line width=0.9pt,->] plot[domain=10:18,samples=60,smooth] ({175+11.25*(\x-10)},{198-73*(\x*\x-12*\x+20)/128}) -- (370,125);
+\draw[aux] (265,125) -- (265,198);
+\node at (172,222) {$10$};
+\node at (265,222) {$18$};
+\node[anchor=west] at (384,204) {$x$};
+\node at (45,34) {$F(x)$};
+\end{tikzpicture}
+\end{document}

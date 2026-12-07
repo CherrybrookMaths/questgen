@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.616cm,y=0.0127cm,font=\small]
+\fill[shade] (-1,0) -- plot[smooth,samples=60,domain=-1:4.1] (\x,{198*exp(-(\x)^2/2)}) -- (4.1,0) -- cycle;
+\draw[<->] (-4.4,0)--(4.4,0) node[right]{$z$};
+\draw[->] (0,0)--(0,270);
+\foreach \i in {-4,...,-1,1,2,3,4} {\draw (\i,0)--(\i,-7); \node[below=4pt] at (\i,0) {$\i$};}
+\draw[aux] plot[smooth,samples=40,domain=-4.1:-1] (\x,{198*exp(-(\x)^2/2)});
+\draw[line width=0.9pt] plot[smooth,samples=70,domain=-1:4.1] (\x,{198*exp(-(\x)^2/2)});
+\draw[aux] (-1,0)--(-1,{198*exp(-0.5)});
+\end{tikzpicture}
+\end{document}

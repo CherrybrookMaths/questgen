@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% shaded region
+\fill[black!30] (238,450) -- (238,133) -- (405.6,260.8)
+  -- plot[smooth,domain=2:1,samples=30] ({238+83.8*\x},{450-63.4*(-\x*\x+6*\x-5)}) -- cycle;
+% axes
+\draw[<->] (25,450) -- (785,450) node[anchor=west] {$x$};
+\draw[<->] (238,545) -- (238,15);
+\node[anchor=west] at (246,22) {$y$};
+\foreach \j in {-1,1,2,...,6} \draw (233,{450-63.4*\j}) -- (243,{450-63.4*\j});
+\foreach \j in {-1,1,2,3,4,6} \node[anchor=east,font=\small] at (228,{450-63.4*\j}) {$\j$};
+\node[anchor=east,font=\small] at (222,135) {$5$};
+% line and parabola
+\draw[<->,line width=0.9pt] plot[domain=-1.43:6.47,samples=2] ({238+83.8*\x},{450-63.4*(5-\x)});
+\draw[<->,line width=0.9pt] plot[smooth,domain=0.66:5.34,samples=90] ({238+83.8*\x},{450-63.4*(-\x*\x+6*\x-5)});
+% labels
+\node at (331,476) {$A$};
+\node at (643,476) {$B$};
+\node at (399,227) {$C$};
+\end{tikzpicture}
+\end{document}

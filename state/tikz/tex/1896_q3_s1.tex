@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % true scale: 5.435 px per mark, 63 at x=248
+  \draw[->] (0,113)--(567,113);
+  \foreach \x in {248,373,427.4} \draw (\x,104)--(\x,122);
+  \node[anchor=north, font=\large] at (248,130) {$63$};
+  \node[anchor=north, font=\large] at (373,130) {$86$};
+  \node[anchor=north, font=\large] at (427.4,130) {$96$};
+  \begin{scope}[line width=0.9pt]
+    \draw (123,38) rectangle (373,88);
+    \draw (248,38)--(248,88);
+    \draw (68.6,63)--(123,63);
+    \draw (373,63)--(427.4,63);
+    \draw (68.6,42)--(68.6,84);
+    \draw (427.4,42)--(427.4,84);
+  \end{scope}
+  \draw[->] (123,228)--(123,115);
+  \node[anchor=west, font=\large] at (100,250) {$63-(86-63)=40$};
+  \draw[->] (85,325)--(68.6,325)--(68.6,115);
+  \node[anchor=west, font=\large] at (88,325) {$40-(96-86)=30$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (15,420)--(1393,420);
+  \draw[->] (716,800)--(716,42) node[above,inner sep=2pt]{$y$};
+  \foreach \k in {-10,...,-1,1,2,...,9} \draw ({716+68*\k},420)--({716+68*\k},412);
+  \foreach \k in {-5,...,-1,1,2,3,4} \draw (716,{420-75*\k})--(724,{420-75*\k});
+  \draw[<->,line width=0.9pt] plot[domain=-2.456:8,samples=90,smooth] ({716+68*\x},{420-75*(\x+1)*(\x-5)*(\x-5)/16});
+  \node[pt] at (648,420){}; \node[pt] at (784,270){}; \node[pt] at (1056,420){};
+  \node at (785,238){$(1,2)$};
+  \node[anchor=south east,inner sep=1pt] at (640,404){$(-1,0)$};
+  \node at (1060,388){$(5,0)$};
+  \node at (1178,92){$y=f(x)$};
+\end{tikzpicture}
+\end{document}

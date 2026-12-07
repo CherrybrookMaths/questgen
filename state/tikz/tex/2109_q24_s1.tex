@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \coordinate (P) at (288,295);
+  \coordinate (R) at (45,197);
+  \coordinate (G) at (486,40);
+  \draw (R) -- (P) -- (G);
+  \draw[aux] (R) -- (G);
+  \draw[->] (P) -- (288,178);
+  \draw[->] (P) -- (288,360);
+  \draw[->] (P) -- (222,295);
+  \draw[->] (P) -- (355,295);
+  \foreach \p in {P,R,G} \fill (\p) circle (4);
+  \node at (288,162) {\textbf{N}};
+  \node at (268,316) {$P$};
+  \node at (45,177) {$R$};
+  \node at (490,20) {$G$};
+  \node at (106,264) {140 km};
+  \node at (446,175) {120 km};
+  \node at (262,262) {$75^\circ$};
+  \node at (313,232) {$30^\circ$};
+  \node[anchor=west] at (40,386) {$\angle GPR = 75^\circ + 30^\circ$};
+  \node[anchor=west] at (122,428) {$= 105^\circ$};
+\end{tikzpicture}
+\end{document}

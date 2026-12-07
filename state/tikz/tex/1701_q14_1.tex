@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (28,390);
+  \coordinate (B) at (415,390);
+  \coordinate (C) at (310,35);
+  \draw (A)--(B)--(C)--cycle;
+  \pic[draw, angle radius=0.81cm] {angle = B--A--C};
+  \pic[draw, angle radius=0.76cm] {angle = C--B--A};
+  \pic[draw, angle radius=0.8cm] {angle = A--C--B};
+  \node[font=\Large] at (129,343) {$48^\circ$};
+  \node[font=\Large] at (293,136) {$67^\circ$};
+  \node[font=\Large] at (393,207) {$x$};
+  \node[font=\Large] at (258,425) {$24$ cm};
+\end{tikzpicture}
+\end{document}

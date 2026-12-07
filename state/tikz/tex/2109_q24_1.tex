@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \coordinate (P) at (348,332);
+  \coordinate (R) at (88,228);
+  \coordinate (G) at (558,58);
+  \draw (R) -- (P) -- (G);
+  \draw[->] (P) -- (348,264);
+  \draw[->] (P) -- (348,400);
+  \draw[->] (P) -- (278,332);
+  \draw[->] (P) -- (418,332);
+  \foreach \p in {P,R,G} \fill (\p) circle (4);
+  \node at (347,247) {\textbf{N}};
+  \node at (325,355) {$P$};
+  \node at (88,208) {$R$};
+  \node at (562,38) {$G$};
+  \node[align=center,font=\small] at (704,210) {NOT TO\\[-2pt]SCALE};
+\end{tikzpicture}
+\end{document}

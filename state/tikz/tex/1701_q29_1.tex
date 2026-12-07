@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade] (90,406) -- plot[domain=0:2,samples=60,smooth,variable=\t] ({90+68*\t*\t},{406-68*\t}) -- plot[domain=4:8,samples=40,smooth] ({90+68*\x},{406-544/\x}) -- (634,406) -- cycle;
+\draw[->] (50,406) -- (705,406);
+\draw[->] (90,438) -- (90,65);
+\draw (634,283) -- (634,476);
+\draw[line width=0.9pt] plot[domain=0:2.895,samples=90,smooth,variable=\t] ({90+68*\t*\t},{406-68*\t});
+\draw[line width=0.9pt] plot[domain=1.9:8.38,samples=90,smooth] ({90+68*\x},{406-544/\x});
+\fill (362,270) circle (3.5);
+\node at (72,75) {$y$};
+\node at (692,430) {$x$};
+\node at (617,424) {$8$};
+\node[anchor=south] at (362,246) {$(4,2)$};
+\node at (215,80) {$y=\dfrac{8}{x}$};
+\node[anchor=west] at (676,204) {$y=\sqrt{x}$};
+\end{tikzpicture}
+\end{document}

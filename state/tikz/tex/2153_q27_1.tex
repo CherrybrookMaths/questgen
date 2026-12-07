@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% region P (lined)
+\path[shade hatch] (92,178) -- (622,178)
+  -- plot[smooth,domain=1:0,samples=40] ({357+265*\x},{377-63*exp(1.1506*\x)})
+  -- plot[smooth,domain=0:-1,samples=40] ({357+265*\x},{377-63*exp(-1.1506*\x)}) -- cycle;
+% region Q (solid shaded)
+\fill[shade] (357,314)
+  -- plot[smooth,domain=0:1,samples=40] ({357+265*\x},{377-63*exp(1.1506*\x)})
+  -- plot[smooth,domain=1:0,samples=40] ({357+265*\x},{377-63*exp(-1.1506*\x)}) -- cycle;
+% axes
+\draw[->] (28,377) -- (735,377) node[anchor=west] {$x$};
+\draw[->] (357,377) -- (357,45) node[anchor=south] {$y$};
+% lines
+\draw (28,178) -- (725,178);
+\draw (622,178) -- (622,377);
+% curves
+\draw[line width=0.9pt] plot[smooth,domain=-1.23:1.3,samples=90] ({357+265*\x},{377-63*exp(1.1506*\x)});
+\draw[line width=0.9pt] plot[smooth,domain=-1.3:1.23,samples=90] ({357+265*\x},{377-63*exp(-1.1506*\x)});
+% labels
+\node at (625,95) {$y=e^{x}$};
+\node at (433,158) {$y=e$};
+\node at (670,207) {$(1,e)$};
+\node at (418,232) {\halo{$P$}};
+\node at (563,298) {\halo{$Q$}};
+\node at (692,328) {$y=e^{-x}$};
+\node at (314,358) {$1$};
+\draw[->] (325,350) -- (351,320);
+\node at (333,400) {$O$};
+\node at (622,405) {$1$};
+\end{tikzpicture}
+\end{document}

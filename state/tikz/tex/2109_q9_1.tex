@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+  \coordinate (O) at (255,268);
+  \coordinate (A) at (140.4,110.2);
+  \coordinate (C) at (103.3,59.3);
+  \coordinate (B) at (369.6,110.2);
+  \coordinate (D) at (406.7,59.3);
+  \fill[fill=black!30] (A) -- (C) arc[start angle=234,end angle=306,radius=258] -- (B) arc[start angle=306,end angle=234,radius=195] -- cycle;
+  \draw (A) -- (C) arc[start angle=234,end angle=306,radius=258] -- (B) arc[start angle=306,end angle=234,radius=195];
+  \draw (C) -- (O) -- (D);
+  \foreach \p in {A,B,C,D,O} \fill (\p) circle (3.2);
+  % cross mark printed in the region
+  \draw (359,72) -- (371,84) (359,84) -- (371,72);
+  % angle at O
+  \draw[->] (O) ++(234:38) arc[start angle=234,end angle=306,radius=38];
+  \node at (255,194) {$\dfrac{2\pi}{3}$};
+  % 11 cm dimension
+  \draw (67.7,85.2) -- (104.8,136.1);
+  \draw (67.7,85.2) ++(-6.5,4.7) -- ++(13,-9.4);
+  \draw (104.8,136.1) ++(-6.5,4.7) -- ++(13,-9.4);
+  \node[rotate=-54] at (47,140) {11 cm};
+  \node at (86,50) {$C$};
+  \node at (127,127) {$A$};
+  \node at (384,128) {$B$};
+  \node at (437,66) {$D$};
+  \node at (255,296) {$O$};
+\end{tikzpicture}
+\end{document}

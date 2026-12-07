@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[black!20,line width=0.4pt] (382,24)--(382,545) (677,24)--(677,545) (30,258)--(720,258) (30,55)--(720,55);
+\draw (30,461)--(720,461);
+\draw (88,545)--(88,24);
+\draw (382,455)--(382,467) (677,455)--(677,467) (82,258)--(94,258) (82,55)--(94,55);
+\draw[line width=0.9pt] plot[domain=0:1.8094,samples=90,smooth] ({88+294.5*\x},{461-203*(2*\x-0.3375*\x*\x*\x*\x)});
+\draw[aux] (88,461) -- (578.3,311.55) -- (578.3,461);
+\draw (556.3,461) -- (556.3,439) -- (578.3,439);
+\draw (88,461) circle (14);
+\node at (382,484) {$1$};
+\node at (677,484) {$2$};
+\node at (572,484) {$g$};
+\node at (66,258) {$1$};
+\node at (66,55) {$2$};
+\node[anchor=south] at (88,22) {$y$};
+\node[anchor=west] at (724,466) {$x$};
+\end{tikzpicture}
+\end{document}

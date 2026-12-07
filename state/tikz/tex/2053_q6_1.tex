@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\yz{273}\def\ys{2.59}
+  \foreach \v [count=\i] in {1,4,14,24,64,89,79,64,55,39,24,17,11,10,9,7,4,2,1,1} {
+    \pgfmathsetmacro\xc{117+(\i-1)*23.1}
+    \filldraw[fill=black!35, draw=black!60] (\xc-10.3,\yz) rectangle (\xc+10.3,\yz-\v*\ys);
+    \node[font=\fontsize{6.5}{8}\selectfont, anchor=base] at (\xc,301) {\i};
+  }
+  \draw[->] (103,\yz) -- (585,\yz);
+  \draw[->] (103,\yz) -- (103,8);
+  \foreach \t in {0,20,...,100} \node[font=\fontsize{6.5}{8}\selectfont, anchor=east] at (96,\yz-\t*\ys) {\t};
+  \node[font=\fontsize{8.5}{10}\selectfont] at (330,326) {Day};
+  \node[font=\fontsize{8.5}{10}\selectfont, rotate=90, align=center] at (32,155) {Number of mobile phone\\offences each day};
+\end{tikzpicture}
+\end{document}

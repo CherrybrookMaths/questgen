@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\newcommand\ansbox{{\setlength\fboxrule{0.6pt}\setlength\fboxsep{0pt}\fbox{\rule{0pt}{1.5cm}\hspace{1.2cm}}}}
+\setlength\treeL{3.3cm}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$C$}\treewidth{1}{$D$}\treewidth{2}{$C$}\treewidth{2}{$D$}
+  \treecolumns{2}
+  \treeroot{R}{0cm}
+  \treenode{C}{1}{2.5cm}{$C$}
+  \treenode{D}{1}{-2.5cm}{$D$}
+  \treenode{CC}{2}{3.65cm}{$C$}
+  \treenode{CD}{2}{1.35cm}{$D$}
+  \treenode{DC}{2}{-1.35cm}{$C$}
+  \treenode{DD}{2}{-3.65cm}{$D$}
+  \treebranch{R}{C}{$0.93$}
+  \treebranch{R}{D}{\ansbox}
+  \treebranch{C}{CC}{$0.96$}
+  \treebranch{C}{CD}{\ansbox}
+  \treebranch{D}{DC}{\ansbox}
+  \treebranch{D}{DD}{\ansbox}
+\end{tikzpicture}
+\end{document}

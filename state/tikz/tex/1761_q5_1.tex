@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(295,291)}]
+\begin{scope}[x=0.46355cm,y=0.28702cm]
+  % grid
+  \foreach \i in {-7,-6.5,...,7.01} \draw[black!18, line width=0.3pt] (\i,-10) -- (\i,10);
+  \foreach \j in {-10,...,10} \draw[black!18, line width=0.3pt] (-7,\j) -- (7,\j);
+  \foreach \i in {-6,-4,-2,2,4,6} \draw[black!40, line width=0.4pt] (\i,-10) -- (\i,10);
+  \foreach \j in {-10,-5,5,10} \draw[black!40, line width=0.4pt] (-7,\j) -- (7,\j);
+  % axes
+  \draw[<->] (-7.7,0) -- (7.7,0) node[right] {$x$};
+  \draw[<->] (0,-11) -- (0,11) node[above, inner sep=1pt] {$y$};
+  \foreach \i in {-7,-6.5,...,-0.4,0.5,1,...,7.01} \draw (\i,-0.25) -- (\i,0.25);
+  \foreach \j in {-10,...,-1,1,2,...,10} \draw (-0.1,\j) -- (0.1,\j);
+  % asymptotes
+  \draw[aux] (-2,-11.2) -- (-2,11.2);
+  \draw[aux] (2,-11.2) -- (2,11.2);
+  \draw[aux] (-7.9,-3) -- (7.8,-3);
+  % tick labels
+  \foreach \i in {-6,-4,4,6} \node[anchor=north] at (\i,-0.3) {$\i$};
+  \node[anchor=north east] at (-2,-0.3) {$-2$};
+  \node[anchor=north east] at (2,-0.3) {$2$};
+  \foreach \j in {-10,-5,5,10} \node[anchor=east] at (-0.1,\j) {$\j$};
+  % curve
+  \draw[line width=0.9pt, <->, smooth, samples=90, domain=-1.773:1.773] plot (\x,{3*\x*\x/(4-\x*\x)});
+  \draw[line width=0.9pt, <->, smooth, samples=90, domain=-7.9:-2.345] plot (\x,{3*\x*\x/(4-\x*\x)});
+  \draw[line width=0.9pt, <->, smooth, samples=90, domain=2.345:7.8] plot (\x,{3*\x*\x/(4-\x*\x)});
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

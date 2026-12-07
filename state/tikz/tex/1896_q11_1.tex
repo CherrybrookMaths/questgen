@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\X(#1){88+7.32*(#1-70)}
+  \draw[<->] (28,118) -- (743,118);
+  \foreach \v in {70,80,...,150} {
+    \draw ({\X(\v)},111) -- ({\X(\v)},125);
+    \node[anchor=north, font=\small] at ({\X(\v)},128) {\v};
+  }
+  \begin{scope}[line width=0.9pt]
+    \draw[shade] ({\X(80)},8) rectangle ({\X(120)},81);
+    \draw ({\X(90)},8) -- ({\X(90)},81);
+    \draw ({\X(70)},44.5) -- ({\X(80)},44.5);
+    \draw ({\X(120)},44.5) -- ({\X(145)},44.5);
+    \draw ({\X(70)},27) -- ({\X(70)},62);
+    \draw ({\X(145)},27) -- ({\X(145)},62);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

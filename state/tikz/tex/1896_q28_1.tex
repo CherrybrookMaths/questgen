@@ -1,0 +1,33 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (42,457);
+\coordinate (D) at (363,45);
+\coordinate (C) at (363,356);
+\coordinate (B) at (607,435);
+\coordinate (A) at (607,635);
+\draw (O) -- (D) -- (C) -- (O) -- (B) -- (A) -- (O);
+\draw (D) -- (B);
+\draw (C) -- (A);
+% right angles
+\draw (363,338) -- ({363-18*0.954},{338+18*0.300}) -- ({363-18*0.954},{356+18*0.300});
+\draw ({363-18*0.954},{356+18*0.300}) -- ({363-18*0.954+18*0.658},{356+18*0.300+18*0.753}) -- ({363+18*0.658},{356+18*0.753});
+\draw (607,617) -- ({607-18*0.658},{617-18*0.753}) -- ({607-18*0.658},{635-18*0.753});
+% angle arcs
+\draw[domain=-52.07:-17.47, samples=30, variable=\t] plot ({42+105*cos(\t)},{457+105*sin(\t)});
+\draw[domain=-2.23:17.49, samples=30, variable=\t] plot ({42+165*cos(\t)},{457+165*sin(\t)});
+\node at ({42+75*cos(-34.77)},{457+75*sin(-34.77)}) {$\alpha^\circ$};
+\node at (167,474) {$30^\circ$};
+% labels
+\node[anchor=south] at (363,40) {$D$};
+\node[anchor=west] at (370,346) {$C$};
+\node[anchor=east] at (36,457) {$O$};
+\node[anchor=west] at (615,437) {$B$};
+\node[anchor=north west] at (605,628) {$A$};
+\node at (330,218) {$2h$};
+\node at (225,342) {$\dfrac{3}{4}\,d$};
+\node at (462,508) {$d$};
+\node at (624,527) {$h$};
+\end{tikzpicture}
+\end{document}

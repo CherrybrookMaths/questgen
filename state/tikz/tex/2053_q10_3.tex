@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (12,232) -- (385,232) node[right] {$x$};
+  \draw[->] (202,418) -- (202,40) node[above] {$y$};
+  \draw[<->, line width=0.9pt]
+        plot[domain=15:145, samples=50, smooth] (\x,{232-62*(1-exp(-((\x-145)/75)^2))})
+     -- plot[domain=145:202, samples=30, smooth] (\x,{232-110*(abs(\x-145)/57)^2.4})
+     -- plot[domain=202:259, samples=30, smooth] (\x,{232-110*(abs(\x-259)/57)^2.4})
+     -- plot[domain=259:389, samples=50, smooth] (\x,{232-62*(1-exp(-((\x-259)/75)^2))});
+\end{tikzpicture}
+\end{document}

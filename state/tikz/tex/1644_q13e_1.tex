@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.4097cm,y=0.7963cm]
+\draw[black!15,line width=0.4pt] (-5,-6) grid[xstep=0.5,ystep=0.5] (6,5);
+\foreach \k in {-4,-2,2,4} {\draw[black!35,line width=0.4pt] (\k,-6)--(\k,5); \draw[black!35,line width=0.4pt] (-5,\k)--(6,\k);}
+\draw[<->] (-5.13,0)--(6.17,0);
+\draw[->] (0,-6)--(0,5.23);
+\foreach \i in {-5,-4.5,...,-0.5,0.5,1,...,6} \draw (\i,0.07)--(\i,-0.07);
+\foreach \j in {-6,-5.5,...,-0.5,0.5,1,...,5} \draw (0.035,\j)--(-0.035,\j);
+\foreach \i in {-4,-2} \node[anchor=north] at (\i,-0.12) {$\i$};
+\foreach \i in {2,4,6} \node[anchor=north] at (\i,-0.12) {$\i$};
+\foreach \j in {-6,-4,-2,2,4} \node[anchor=east] at (-0.06,\j) {$\j$};
+\node[anchor=west] at (6.17,0) {$x$};
+\node[anchor=south] at (0,5.23) {$y$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-6:1.7918] ({exp(\x)},\x);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{callout/.style={draw,fill=black!10,inner sep=5pt,font=\small}}
+  \draw[->] (18,233)--(595,233) node[right,font=\large,inner sep=2pt]{$x$};
+  \draw[->] (172,345)--(172,62) node[above,font=\large,inner sep=2pt]{$y$};
+  \draw[aux] (300,62)--(300,352);
+  \draw[aux] (18,157)--(585,157);
+  \node[font=\large] at (160,183){$4$};
+  \node[font=\large] at (286,255){$2$};
+  \draw[<->,line width=0.9pt] plot[domain=-1.48:1.609,samples=90,smooth] ({172+64*(2-exp(-\x))},{233-19*(4+exp(\x))});
+  \draw[<->,line width=0.9pt] plot[domain=2.31:-1.49,samples=90,smooth] ({172+64*(2+exp(-\x))},{233-19*(4-exp(\x))});
+  \node[callout] (a) at (82,58){$\left(0\,,\,\dfrac{9}{2}\right)$};
+  \node[callout] (b) at (432,320){$\left(\dfrac{9}{4}\,,\,0\right)$};
+  \draw[->] ([xshift=0.44cm]a.south) -- (166,143);
+  \draw[->] ([yshift=0.38cm]b.west) -- (322,240);
+\end{tikzpicture}
+\end{document}

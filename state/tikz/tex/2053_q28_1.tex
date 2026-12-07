@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\s{68}
+\path[shade dots] (72,270) -- plot[smooth,samples=60,domain=72:402] (\x,{270-222*exp(-((\x-325)/\s)^2/2)}) -- (402,270) -- cycle;
+\draw[<->] (15,270)--(635,270);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=72:578] (\x,{270-222*exp(-((\x-325)/\s)^2/2)});
+\draw (402,270)--(402,{270-222*exp(-((402-325)/\s)^2/2)});
+\draw (325,270)--(325,278);
+\draw (402,270)--(402,278);
+\node[below=6pt] at (325,270) {$0$};
+\node[below=6pt] at (402,270) {$z$};
+\end{tikzpicture}
+\end{document}

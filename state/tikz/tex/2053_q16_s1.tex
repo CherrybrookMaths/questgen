@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \tikzset{callout/.style={draw,fill=black!10,inner sep=4pt,font=\small}}
+  \draw[->] (18,760)--(18,178) node[above,font=\large,inner sep=2pt]{$x$};
+  \draw[->] (18,408)--(955,408) node[right,font=\large,inner sep=2pt]{$t$};
+  \foreach \k/\l in {1/\pi,2/2\pi,3/3\pi}{
+    \draw ({18+288*\k},408)--({18+288*\k},398);
+    \node[font=\large] at ({18+288*\k},442){$\l$};}
+  \draw[line width=0.9pt] plot[domain=0:3*pi,samples=90,smooth] ({18+91.67*\x},{408-42.5*(\x/2+sin(\x r))});
+  \node[pt] at (210.0,326.7){}; \node[pt] at (402.0,355.8){}; \node[pt] at (786.0,193.2){};
+  \draw (304.2,333.4)--(307.8,349.0);
+  \draw (589.4,267.9)--(598.6,281.1);
+  \draw (880.2,199.9)--(883.8,215.5);
+  \node[callout] (a) at (129,173){$\left(\dfrac{2\pi}{3}\,,\,1.913\right)$};
+  \node[callout] (b) at (288,148){$\left(\pi\,,\,\dfrac{\pi}{2}\right)$};
+  \node[callout] (c) at (474,200){$\left(\dfrac{4\pi}{3}\,,\,1.228\right)$};
+  \node[callout] (d) at (670,131){$(\,2\pi\,,\,\pi\,)$};
+  \node[callout] (e) at (822,48){$\left(\dfrac{8\pi}{3}\,,\,5.055\right)$};
+  \node[callout] (f) at (985,57){$\left(3\pi,\dfrac{3\pi}{2}\right)$};
+  \draw[->] ([xshift=0.33cm]a.south) -- (203,316);
+  \draw[->] ([xshift=0.14cm]b.south) -- (305,328);
+  \draw[->] ([xshift=-0.28cm]c.south) -- (409,345);
+  \draw[->] ([xshift=-0.1cm]d.south) -- (600,263);
+  \draw[->] ([xshift=-0.41cm]e.south) -- (787,181);
+  \draw[->] ([xshift=-0.45cm]f.south) -- (892,197);
+\end{tikzpicture}
+\end{document}

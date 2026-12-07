@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (12,278) -- (805,278) node[right, inner sep=3pt] {$x$};
+  \draw[->] (376,578) -- (376,50) node[above, inner sep=2pt] {$y$};
+  \draw[line width=0.9pt] (96,348) -- (307,348) arc[start angle=180, end angle=360, x radius=137.5, y radius=-137.5] -- (720,210);
+  \foreach \p in {(96,348),(307,348),(582,348),(720,210)} \fill \p circle (2.2);
+  \node at (78,380) {$(-3,-1)$};
+  \node at (298,327) {$(-1,-1)$};
+  \node at (632,378) {$(3,-1)$};
+  \node at (746,184) {$(5,1)$};
+  \node at (668,98) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

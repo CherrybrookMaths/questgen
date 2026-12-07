@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[black!20,line width=0.4pt] (323,40)--(323,480) (578,40)--(578,480) (20,253)--(610,253) (20,80)--(610,80);
+\fill[shade] (68,426) -- plot[domain=0:1.8094,samples=90,smooth] ({68+255*\x},{426-173*(2*\x-0.3375*\x*\x*\x*\x)}) -- cycle;
+\draw (20,426)--(610,426);
+\draw (68,480)--(68,40);
+\draw (323,420)--(323,432) (578,420)--(578,432) (62,253)--(74,253) (62,80)--(74,80);
+\draw[line width=0.9pt] plot[domain=0:1.8094,samples=90,smooth] ({68+255*\x},{426-173*(2*\x-0.3375*\x*\x*\x*\x)});
+\draw (68,426) circle (12);
+\node at (323,450) {$1$};
+\node at (578,450) {$2$};
+\node at (47,253) {$1$};
+\node at (47,80) {$2$};
+\node at (48,40) {$y$};
+\node at (632,450) {$x$};
+\node[font=\Large] at (330,303) {\halo{Parkland}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (0,355) -- (372,355);
+\draw[->] (95,380) -- (95,35);
+\node[anchor=west] at (375,355) {$x$};
+\node[anchor=south] at (95,33) {$y$};
+\draw[line width=0.9pt, <->, domain=15:295, samples=90, smooth, variable=\t] plot ({\t},{238-405.6*(cosh((\t-155)/150)-1)});
+\node[anchor=west, font=\small] at (284,150) {$f(x)=e^{nx}+ke^{-nx}$};
+\end{tikzpicture}
+\end{document}

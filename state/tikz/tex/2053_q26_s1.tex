@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.524cm,y=0.546cm,font=\tiny]
+\draw[->] (-10.3,0)--(10.3,0) node[right,font=\scriptsize]{$x$};
+\draw[->] (0,-5.3)--(0,5.4) node[above,font=\scriptsize]{$y$};
+\foreach \i in {-10,...,-1,1,2,...,9} \draw (\i,-0.08)--(\i,0.08);
+\foreach \j in {-5,...,-1,1,2,...,5} \draw (-0.08,\j)--(0.08,\j);
+\draw[black!45,line width=0.9pt,<->] plot[smooth,samples=90,domain=-2.5:8] (\x,{(\x+1)*(\x-5)^2/16});
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-6:4.5] (\x,{(3-\x)*(\x+3)^2/16});
+\foreach \p in {(-1,0),(1,2),(5,0),(3,0),(-3,0)} \node[pt,inner sep=0.9pt] at \p {};
+\node[above=3pt] at (1,2) {$(1,2)$};
+\node[anchor=north,inner sep=1pt] at (-3.3,-0.22) {$(-3,0)$};
+\node[anchor=north east,inner sep=1pt] at (-1.25,-0.22) {$(-1,0)$};
+\node[anchor=north west,inner sep=1pt] at (3.3,-0.22) {$(3,0)$};
+\node[above=3pt] at (5,0) {$(5,0)$};
+\node[anchor=west,font=\scriptsize] at (5.4,4.5) {$y=f(x)$};
+\node[anchor=west,font=\scriptsize] at (4.3,-4.1) {$y=f(2-x)$};
+\end{tikzpicture}
+\end{document}

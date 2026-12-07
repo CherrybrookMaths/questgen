@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % light grid
+  \foreach \gx in {390,622,852,1083} \draw[black!20,line width=0.4pt] (\gx,0)--(\gx,595);
+  \foreach \gy in {45,108.5,172,235.5,299,362,426,553} \draw[black!20,line width=0.4pt] (10,\gy)--(1270,\gy);
+  % axes
+  \draw (10,490)--(1268,490);
+  \draw (160,40)--(160,595);
+  \draw (160,490) circle (28);
+  \foreach \gx in {390,622,852,1083} \draw (\gx,481)--(\gx,499);
+  \foreach \gy in {45,108.5,172,235.5,299,362,426,553} \draw (154,\gy)--(166,\gy);
+  % guides
+  \draw[aux] (552.7,490)--(552.7,363);
+  \draw[aux] (760.6,490)--(760.6,236);
+  \draw[aux] (1153.3,490)--(1153.3,109);
+  % pdf
+  \draw[line width=0.9pt] plot[domain=1.7:4.3,samples=90,smooth]
+    ({160+231*\x},{490-635*(0.4+0.365*((\x-2.6)*(\x-2.6)*(\x-2.6)/3-0.377*(\x-2.6)*(\x-2.6)))});
+  % labels
+  \node[font=\large] at (553,537) {$1.7$};
+  \node[font=\large] at (757,537) {$2.6$};
+  \node[font=\large] at (1150,537) {$4.3$};
+  \node[font=\large] at (92,108.5) {$0.6$};
+  \node[font=\large] at (92,235.5) {$0.4$};
+  \node[font=\large] at (92,362) {$0.2$};
+  \node[font=\large] at (97,36) {$f(x)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\f(#1){289-51.498*((#1-302)/100)^2*((#1-494)/100)}
+  % shaded region: y-axis, x-axis, curve from a to b, tangent line
+  \fill[fill=black!30] (175,289) -- (302,289) -- plot[smooth, domain=302:247, samples=30] (\x,{\f(\x)}) -- (175,327) -- cycle;
+  % axes
+  \draw[<->] (25,327) -- (565,327) node[right] {$x$};
+  \draw[<->] (175,610) -- (175,62) node[above, inner sep=1pt] {$y$};
+  % tangent line
+  \draw[line width=0.9pt] (25,289) -- (537,289);
+  % curve
+  \draw[line width=0.9pt, ->] plot[smooth, domain=175:560, samples=90] (\x,{\f(\x)});
+  \node[pt] at (247,327) {};
+  \node[pt] at (302,289) {};
+  \node[anchor=south] at (313,284) {$(b,\ f(b))$};
+  \node[anchor=north west] at (231,333) {$(a,\ 0)$};
+\end{tikzpicture}
+\end{document}

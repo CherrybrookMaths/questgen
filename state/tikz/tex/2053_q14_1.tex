@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[shade] plot[domain=-2:3,samples=60,smooth] ({322+67*\x},{203-26.5*(2-\x*\x)}) -- cycle;
+  \draw[->] (22,203)--(688,203) node[right,font=\large,inner sep=2pt]{$x$};
+  \draw[->] (322,410)--(322,75) node[above,font=\large,inner sep=2pt]{$y$};
+  \draw[<->,line width=0.9pt] plot[domain=-3.13:3.13,samples=90,smooth] ({322+67*\x},{203-26.5*(2-\x*\x)});
+  \draw[<->,line width=0.9pt] ({322+67*(-4.48)},{203-26.5*0.48}) -- ({322+67*3.88},{203+26.5*7.88});
+\end{tikzpicture}
+\end{document}

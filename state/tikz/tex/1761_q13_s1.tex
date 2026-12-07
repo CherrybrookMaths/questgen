@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4229cm,y=0.3353cm]
+  \draw[<->] (-10.6,0) -- (10.6,0) node[anchor=west,inner sep=2pt] {$x$};
+  \draw[<->] (0,-11.2) -- (0,11.2) node[anchor=south,inner sep=2pt] {$y$};
+  \foreach \v in {-10,...,-1,1,2,...,10} {
+    \draw (\v,-0.19) -- (\v,0.19);
+    \draw (-0.15,\v) -- (0.15,\v);
+  }
+  \foreach \v in {-10,-5,5,10} {
+    \node[anchor=north,inner sep=2pt] at (\v,-0.35) {$\v$};
+    \node[anchor=east,inner sep=2pt] at (-0.3,\v) {$\v$};
+  }
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-3.05:7.505] plot (\x,{(3-\x/2)*\x*\x/4});
+  \node[anchor=south,inner sep=2pt] at (4,4.35) {$(4,\,4)$};
+  \node[anchor=south west,inner sep=2pt] at (6.15,0.45) {$(6,\,0)$};
+\end{tikzpicture}
+\end{document}

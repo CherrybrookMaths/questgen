@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.44cm,y=0.495cm,font=\large]
+\fill[shade] (0,0) -- plot[smooth,samples=40,domain=0:2.7726] (\x,{exp(\x/2)}) -- (10.7726,0) -- cycle;
+\draw[->] (-3.95,0)--(14.7,0) node[right]{$x$};
+\draw[->] (0,-3.6)--(0,9.4) node[above]{$y$};
+\draw[<-] plot[smooth,samples=90,domain=-3.9:4.35] (\x,{exp(\x/2)});
+\draw[<->] (-3.9,7.336)--(14.6,-1.914);
+\draw[aux] (2.7726,4)--(2.7726,0);
+\node[pt] at (2.7726,4) {};
+\node[pt] at (10.7726,0) {};
+\node[anchor=west] at (2.85,4.25) {$P(\log_e 16,\,4)$};
+\node[anchor=south west,inner sep=1pt] at (10.75,0.3) {$R$};
+\node[anchor=west] at (4.5,8.2) {$y=e^{\frac{x}{2}}$};
+\node[below=3pt] at (2.7726,0) {$\ln(16)$};
+\node[anchor=north east,inner sep=2pt] at (10.75,-0.25) {$8+\ln(16)$};
+\end{tikzpicture}
+\end{document}

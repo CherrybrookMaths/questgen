@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[line width=0.9pt,smooth,samples=90,domain=45:615,variable=\t] plot (\t,{205-190*cos((\t-192)*0.642857)});
+\fill ({254},{205-190*cos((254-192)*0.642857)}) circle (5);
+\node[font=\Large] at (292,48) {$A$};
+\end{tikzpicture}
+\end{document}

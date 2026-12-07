@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (70,185) -- (400,185);
+\draw[<->] (215,270) -- (215,40);
+\draw[line width=0.9pt,<->] plot[domain=-1.68:4.35,samples=90,smooth] ({215+35*\x},{185-11.85*(\x*\x*\x-0.25*\x*\x*\x*\x)});
+\fill (285,137.6) circle (3);
+\fill (320,105) circle (3);
+\fill (215,185) circle (3);
+\node[anchor=west] at (222,44) {$y$};
+\node[anchor=west] at (405,187) {$x$};
+\node[anchor=south] at (334,76) {$(3,6.75)$};
+\node[anchor=south east] at (302,107) {$(2,4)$};
+\node[anchor=south west] at (362,180) {$4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (88,215) -- (662,215) node[right, inner sep=3pt] {$x$};
+  \draw[->] (462,330) -- (462,35) node[above, inner sep=2pt] {$y$};
+  \draw[line width=0.9pt, <->, smooth, samples=90, domain=168:595]
+    plot (\x, {215 - 46.8*((\x-198)/100)*((\x-372)/100)*((\x-552)/100)});
+\end{tikzpicture}
+\end{document}

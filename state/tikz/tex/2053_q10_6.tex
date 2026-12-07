@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (12,232) -- (385,232) node[right] {$x$};
+  \draw[->] (202,418) -- (202,40) node[above] {$y$};
+  \draw[<->, line width=0.9pt] plot[domain=15:388, samples=90, smooth] (\x,{232-63*(1-exp(-((\x-202)/78)^2))});
+\end{tikzpicture}
+\end{document}

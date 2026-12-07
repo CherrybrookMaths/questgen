@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.2573cm,y=0.37338cm]
+\draw[black!15, line width=0.4pt] foreach \i in {-1.5,-1,...,4.5} {(\i,-2.07) -- (\i,10.51)};
+\draw[black!15, line width=0.4pt] foreach \j in {-2,...,10} {(-1.71,\j) -- (4.91,\j)};
+\draw[->] (-1.71,0) -- (4.91,0) node[right]{$x$};
+\draw[->] (0,-2.07) -- (0,10.6) node[above]{$y$};
+\draw[line width=0.9pt, smooth, samples=90, domain=-0.43:4.29] plot (\x, {(\x)*(\x)*(\x)-6*(\x)*(\x)+9*(\x)+3});
+\node[font=\small] at (-0.14,-0.6) {$0$};
+\node[font=\small] at (2,-0.6) {$2$};
+\node[font=\small] at (4,-0.6) {$4$};
+\node[font=\small] at (-0.17,5) {$5$};
+\node[font=\small,anchor=east] at (-0.06,10) {$10$};
+\node[pt] at (0,3) {}; \node[pt] at (1,7) {}; \node[pt] at (3,3) {};
+\node[font=\large] at (0.62,1.6) {$(0,3)$};
+\node[font=\large] at (0.82,8.4) {$(1,7)$};
+\node[font=\large] at (3.55,1.6) {$(3,3)$};
+\end{tikzpicture}
+\end{document}

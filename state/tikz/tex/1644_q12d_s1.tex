@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (30,433)--(780,433);
+\draw[<->] (403,745)--(403,50);
+\foreach \i in {1,...,8} \draw ({403+39*\i},433)--({403+39*\i},426);
+\foreach \i in {1,...,5} \draw (403,{433-39*\i})--(410,{433-39*\i});
+\draw[line width=0.9pt,smooth,samples=90,domain=0:180] plot ({598+117*cos(\x)},{433-117*sin(\x)});
+\node[font=\large] at (481,488) {$2$};
+\node[font=\large] at (598,488) {$5$};
+\node[font=\large] at (715,488) {$8$};
+\node[font=\large] at (350,316) {$3$};
+\node[anchor=west] at (782,435) {$x$};
+\node[anchor=south] at (403,48) {$y$};
+\end{tikzpicture}
+\end{document}

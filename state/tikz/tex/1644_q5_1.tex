@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (170,205);
+  \coordinate (P1) at ($(O)+(-116.4:160)$);
+  \coordinate (P2) at ($(O)+(-52.3:160)$);
+  \fill[shade] (P1) arc[start angle=-116.4, end angle=-52.3, radius=160] -- cycle;
+  \draw (O) circle[radius=160];
+  \draw (P1) -- (P2);
+  \draw (P1) -- (O) -- (P2);
+  \draw ($(O)+(-116.4:22)$) arc[start angle=-116.4, end angle=-52.3, radius=22];
+  \fill (O) circle[radius=2.6];
+  \node at (115,140) {$r$};
+  \node at (245,150) {$r$};
+  \node at (176,157) {$30^\circ$};
+  \node[align=center] at (470,232) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\yz{278}\def\ys{0.442}
+  \foreach \v [count=\i] in {0,5,22,70,127,182,211,227,238,253,276,292,312,368,422,472,512,528,531,533} {
+    \pgfmathsetmacro\xc{118+(\i-1)*23.6}
+    \ifnum\v>0 \filldraw[fill=black!35, draw=black!60] (\xc-10.6,\yz) rectangle (\xc+10.6,\yz-\v*\ys);\fi
+    \node[font=\fontsize{6.5}{8}\selectfont, anchor=base] at (\xc,304) {\i};
+  }
+  \draw[->] (106,\yz) -- (590,\yz);
+  \draw[->] (106,\yz) -- (106,8);
+  \foreach \t in {0,100,...,600} \node[font=\fontsize{6.5}{8}\selectfont, anchor=east] at (98,\yz-\t*\ys) {\t};
+  \node[font=\fontsize{8.5}{10}\selectfont] at (336,329) {Day};
+  \node[font=\fontsize{8.5}{10}\selectfont, rotate=90, align=center] at (32,152) {Cumulitive number of\\mobile phone offences each day};
+\end{tikzpicture}
+\end{document}

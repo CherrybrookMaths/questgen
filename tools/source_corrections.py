@@ -1919,3 +1919,46 @@ _r = db.execute("select rows_json from data_tables where id='Tp17134_1'").fetcho
 if _r and '[2mm] ' in _r[0]:
     db.execute("update data_tables set rows_json=? where id='Tp17134_1'", (_r[0].replace('[2mm] ', ''),))
 db.commit(); print('done C39 (s21)')
+
+# b22 (Advanced lane Batch 17, 7 Dec; owner 7 Dec: "ok in the background import 3 new batches of advanced. Using normal import here"):
+# verifier findings, 11. Fixed below: 9. Left for review (question flawed, the school's key kept): 2025 Abbotsleigh AT4 Q16(b) (at
+# r = sqrt3/pi the area formula is negative: no real minimum), 2025 Barker AT4 Q8 (strictly no option must be true; key C as the school),
+# and the 2026 Hunters Hill AT4 Q27(c) sketch does not label the point of inflection (2, 5).
+C40 = [
+ # 2025 Abbotsleigh AT4 Q12(b)(c): PQ from the unrounded lengths
+ (17155, [(r'CP &= \dfrac{4\sin 40^\circ}{\sin 75^\circ} \\ &\approx 2.7 \text{ km} \end{aligned}$$', r'CP &= \dfrac{4\sin 40^\circ}{\sin 75^\circ} \\ &= 2.6618\ldots \text{ km} \end{aligned}$$'),
+          (r'PQ &= CQ-CP \\ &= 5.3-2.7 \\ &= 2.6 \text{ km} \end{aligned}$$', r'PQ &= CQ-CP \\ &= 5.3157\ldots-2.6618\ldots \\ &= 2.6538\ldots \\ &\approx 2.65 \text{ km} \end{aligned}$$')], [],
+  r'$PQ$ was found as $5.3-2.7=2.6$ km from the rounded lengths; unrounded, $5.3157\ldots-2.6618\ldots=2.654\ldots\approx2.65$ km ($2.7$ km to 1 d.p.)', None),
+ # 2025 Barker AT4 Q14(ii): the unrounded side
+ (17201, [(r'Using $\text{Area}=\dfrac{1}{2}ab\sin C$ with the sides $24$ and $19.38$:', r'Using $\text{Area}=\dfrac{1}{2}ab\sin C$ with the sides $24$ and $19.3758\ldots$ (from (i), unrounded):'),
+          (r'\dfrac{1}{2}\times 24\times 19.38\times\sin 65^\circ \\ &\approx 210.77 \text{ cm}^2', r'\dfrac{1}{2}\times 24\times 19.3758\ldots\times\sin 65^\circ \\ &\approx 210.72 \text{ cm}^2')], [],
+  r'the area used the rounded side $19.38$ and gave $210.77$ cm$^2$; with the unrounded $19.3758\ldots$ it is $210.72$ cm$^2$ to 2 d.p.', None),
+ # 2025 Barker AT4 Q32(iii): the pdf with its domain
+ (17231, [(r'$$F'"'"r'(x)=\dfrac{1}{128}(2x-12)$$', r'$$F'"'"r'(x)=\dfrac{1}{128}(2x-12)=\dfrac{x-6}{64}$$' + '\n' + r'$$\therefore\ f(x)=\begin{cases}\dfrac{x-6}{64}, & 10\le x\le 18\\[1mm] 0, & \text{otherwise}\end{cases}$$')], [],
+  r'the working stopped at $F'"'"r'(x)$ with no domain; the pdf is $f(x)=\dfrac{x-6}{64}$ for $10\le x\le18$ and $0$ otherwise', None),
+ # 2025 Baulkham Hills AT1 Q15(b): negative m
+ (17259, [('If $m$ is negative, there are no solutions.', r'If $m$ is negative there is at most one solution (for $m<-2$ the line meets the left branch once).')], [],
+  r'the working said negative $m$ gives no solutions; for $m<-2$ there is exactly one (e.g. $m=-3$, $x=-7$) (answer unchanged)', None),
+ # 2026 Fort Street AT4 Q29: 2 decimal places
+ (16976, [(r'&= 0.68+\dfrac{0.997-0.68}{2} \\ &= 83.85\% \end{aligned}$$', r'&= 0.68+\dfrac{0.997-0.68}{2} \\ &= 0.8385 \\ &\approx 0.84 \end{aligned}$$')], [],
+  r'the answer was given as $83.85\%$; the question asks for the probability to 2 decimal places: $0.84$', None),
+ # 2026 Gosford AT4 Q27(c): editorial lines left in the working
+ (17022, [(r'plus the triangle under the normal from $x=\ln16$ to $R$ (base $8$ is the horizontal distance from the $y$ axis to $R$ less... see note), height $4$.' + '\n\n' + r'The source uses the triangle with base $8$ and height $4$.',
+           r'plus the triangle under the normal from $x=\ln16$ to $R(8+\ln16,\,0)$: base $(8+\ln16)-\ln16=8$, height $4$.')], [],
+  r'the working held a garbled line ("base $8$ is the horizontal distance from the $y$ axis to $R$ less... see note") and an editorial note; the base is the distance from $x=\ln16$ to $R$ (answer $22$ unchanged)', None),
+ # 2026 Hunters Hill AT4 Q23(c): 160.62 rounds to 161
+ (17058, [(r'&= 160.62 \\ &\approx 160 \text{ ml} \end{aligned}$$' + '\n' + r'$$\therefore\ \text{the predicted evaporation is about } 160 \text{ ml}$$',
+           r'&= 160.62 \\ &\approx 161 \text{ ml} \end{aligned}$$' + '\n' + r'$$\therefore\ \text{the predicted evaporation is about } 161 \text{ ml}$$')], [],
+  r'$160.62$ was rounded to $160$; it rounds to $161$ (the unrounded line gives $160.75\approx161$ ml)', None),
+ # 2026 Hunters Hill AT4 Q27(a): y''(3)
+ (17068, [(r"y'' &= 6(3) - 12 = 24 > 0", r"y'' &= 6(3) - 12 = 6 > 0")], [], r"the line read $y''=6(3)-12=24$; it is $6$ (nature unchanged)", None),
+ # 2026 Hunters Hill AT4 Q10: the square roots are absolute values
+ (17041, [(r'&= \sqrt{(x+1)^2}-\sqrt{(x-1)^2} \\ &= (x+1)-(x-1) \\ &= 2 \end{aligned}$$', r'&= \sqrt{(x+1)^2}-\sqrt{(x-1)^2} \\ &= |x+1|-|x-1| \\ &= (x+1)-(x-1) \quad (x\ge 1) \\ &= 2 \end{aligned}$$' + '\n' + r'(For $-1\le x\le 1$ the expression is $2x$, and for $x\le-1$ it is $-2$; the intended answer, $2$, takes $x\ge1$.)')], [],
+  r'the working dropped the absolute values: $\sqrt{(x+1)^2}-\sqrt{(x-1)^2}=|x+1|-|x-1|$, which is $2$ only for $x\ge1$ (key unchanged)', None),
+]
+for sid, lat, crit, note, extra in C40:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+db.commit(); print('done C40 (b22)')
