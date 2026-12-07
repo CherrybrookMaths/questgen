@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-10,...,10}{\pgfmathsetmacro\X{490+45*\i}\draw[black!22,line width=0.4pt] (\X,63)--(\X,670);}
+\foreach \j in {-10,...,20}{\pgfmathsetmacro\Y{467.7-20.23*\j}\draw[black!22,line width=0.4pt] (40,\Y)--(940,\Y);}
+\foreach \i in {-10,-5,5,10}{\pgfmathsetmacro\X{490+45*\i}\draw[black!50,line width=0.4pt] (\X,63)--(\X,670);}
+\foreach \j in {-10,-5,5,10,15,20}{\pgfmathsetmacro\Y{467.7-20.23*\j}\draw[black!50,line width=0.4pt] (40,\Y)--(940,\Y);}
+\draw[<->] (22,467.7)--(960,467.7);
+\draw[<->] (490,690)--(490,40);
+\foreach \i in {-10,...,10}{\pgfmathsetmacro\X{490+45*\i}\draw (\X,463.7)--(\X,471.7);}
+\foreach \j in {-10,...,20}{\pgfmathsetmacro\Y{467.7-20.23*\j}\draw (486,\Y)--(494,\Y);}
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-0.42:8.42] ({490+45*\x},{467.7-20.23*((\x-4)^2+2)});
+\draw[line width=0.9pt,<->] ({490+45*(-4)},{467.7-20.23*21}) -- ({490+45*10.55},{467.7-20.23*(13-2*10.55)});
+\begin{scope}[every node/.style={font=\small,inner sep=1pt}]
+\foreach \i in {-10,-5,5,10}{\node[anchor=north] at ({490+45*\i},474) {$\i$};}
+\node[anchor=east] at (472,{467.7-20.23*20}) {$20$};
+\node[anchor=south east] at (486,{467.7-20.23*15+4}) {$15$};
+\foreach \j in {10,5,-5,-10}{\node[anchor=east] at (483,{467.7-20.23*\j}) {$\j$};}
+\node[anchor=west] at (964,467.7) {$x$};
+\node[anchor=south] at (490,37) {$y$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

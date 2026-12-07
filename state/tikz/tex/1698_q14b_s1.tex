@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4813cm,y=0.2508cm]
+\def\xe{6.468}
+\foreach \k in {1,...,16} \draw[black!15,line width=0.3pt] ({\k*pi/8},-4) -- ({\k*pi/8},4);
+\foreach \j in {-8,...,8} \draw[black!15,line width=0.3pt] (0,\j/2) -- (\xe,\j/2);
+\foreach \k in {2,4,...,16} \draw[black!35,line width=0.4pt] ({\k*pi/8},-4) -- ({\k*pi/8},4);
+\foreach \j in {-4,-2,2,4} \draw[black!35,line width=0.4pt] (0,\j) -- (\xe,\j);
+\draw[->] (0,0) -- (6.75,0) node[anchor=west,font=\tiny,inner sep=1pt] {$x$};
+\draw[<->] (0,-4.4) -- (0,4.4) node[anchor=south west,font=\tiny,inner sep=1pt] {$y$};
+\foreach \j/\t in {4/4,2/2,-2/{-2},-4/{-4}} \node[anchor=east,font=\tiny,inner sep=1pt] at (-0.12,\j) {$\t$};
+\draw[line width=0.9pt] plot[domain=0:\xe,samples=90,smooth] (\x,{3*cos(2*\x r)});
+\draw[line width=0.9pt] (0,-2) -- (6.49,{6.49/2-2});
+\node[anchor=south west,font=\tiny,inner sep=1pt] at ({pi/4},0.45) {$\dfrac{\pi}{4}$};
+\node[anchor=south,font=\tiny,inner sep=1pt] at ({pi/2},0.45) {$\dfrac{\pi}{2}$};
+\node[anchor=south east,font=\tiny,inner sep=1pt] at ({3*pi/4},0.45) {$\dfrac{3\pi}{4}$};
+\node[anchor=south,font=\tiny,inner sep=1pt] at ({pi},0.45) {$\pi$};
+\node[anchor=south west,font=\tiny,inner sep=1pt] at ({5*pi/4+0.06},0.6) {$\dfrac{5\pi}{4}$};
+\node[anchor=north,font=\tiny,inner sep=1pt] at ({3*pi/2},-0.3) {$\dfrac{3\pi}{2}$};
+\node[anchor=north west,font=\tiny,inner sep=1pt] at ({7*pi/4+0.06},-0.3) {$\dfrac{7\pi}{4}$};
+\node[anchor=north west,font=\tiny,inner sep=1pt] at ({2*pi+0.06},-0.3) {$2\pi$};
+\node[anchor=west,font=\scriptsize] at (7.0,1.6) {$g(x)=\dfrac{x}{2}-2$};
+\end{tikzpicture}
+\end{document}

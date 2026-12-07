@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (48,170) -- (160,15) -- (415,170) -- cycle;
+  \draw plot[domain=0:31.3,samples=30,smooth] ({415-70*cos(\x)},{170-70*sin(\x)});
+  \node[font=\scriptsize] at (72,85) {$10cm$};
+  \node[font=\scriptsize] at (290,60) {$y\ cm$};
+  \node[font=\scriptsize] at (213,188) {$x\ cm$};
+  \node[font=\scriptsize] at (88,156) {$\theta$};
+  \node[font=\scriptsize] at (330,146) {$\dfrac{\pi}{6}$};
+\end{tikzpicture}
+\end{document}

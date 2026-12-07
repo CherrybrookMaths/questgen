@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-10,...,8}{\pgfmathsetmacro\X{240+21.5*\i}\draw[black!25,line width=0.4pt] (\X,56)--(\X,443);}
+\foreach \j in {-10,...,8}{\pgfmathsetmacro\Y{228-21.5*\j}\draw[black!25,line width=0.4pt] (25,\Y)--(412,\Y);}
+\draw[<->] (10,228)--(420,228);
+\draw[<->] (240,468)--(240,33);
+\draw[aux] (10,185)--(420,185);
+\draw[aux] (304.5,35)--(304.5,470);
+\draw[line width=0.9pt,<->] plot[smooth,samples=40,domain=-10.6:1.5] ({240+21.5*\x},{228-21.5*(2-4/(\x-3))}) -- plot[smooth,samples=40,domain=1.5:2.51] ({240+21.5*\x},{228-21.5*(2-4/(\x-3))});
+\draw[line width=0.9pt,<->] plot[smooth,samples=40,domain=3.30:4.2] ({240+21.5*\x},{228-21.5*(2-4/(\x-3))}) -- plot[smooth,samples=40,domain=4.2:8.3] ({240+21.5*\x},{228-21.5*(2-4/(\x-3))});
+\fill (240,156.3) circle (3.2);
+\begin{scope}[every node/.style={font=\small,inner sep=1pt}]
+\node[anchor=south east] at (235,147) {$\dfrac{10}{3}$};
+\node[anchor=north east] at (236,189) {$2$};
+\node[anchor=north east] at (300,232) {$3$};
+\node[anchor=west] at (424,228) {$x$};
+\node[anchor=south] at (240,30) {$y$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

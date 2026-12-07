@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.016cm,y=0.9906cm]
+\fill[shade] (0,0) -- plot[smooth,domain=0:1,samples=40] (\x,{2*\x*\x}) -- plot[smooth,domain=1:1.7320508,samples=40] (\x,{3-\x*\x}) -- cycle;
+\draw (-2.31,0) -- (4.35,0);
+\draw (0,-2.08) -- (0,4.72);
+\draw[line width=0.9pt] plot[smooth,domain=0:1.536,samples=60] (\x,{2*\x*\x});
+\draw[line width=0.9pt] plot[smooth,domain=0:2,samples=60] (\x,{3-\x*\x});
+\draw[line width=0.9pt] (0,0) -- (1.7320508,0);
+\node[anchor=west] at (1.4,3.42) {$y=2x^2$};
+\node[anchor=west] at (1.12,2.05) {$A$};
+\node at (-0.375,-0.37) {$O$};
+\node at (1.475,-0.37) {$B$};
+\node[anchor=west] at (2.3,-1.09) {$y=3-x^2$};
+\end{tikzpicture}
+\end{document}

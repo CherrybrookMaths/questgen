@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8382cm,y=0.8382cm,font=\small]
+  \fill[shade] (0,0) -- plot[smooth,domain=0:1.7320508,samples=40] ({\x*\x/3},\x) arc[start angle=60,end angle=0,radius=2] -- cycle;
+  \draw[->] (-3.12,0) -- (4.85,0);
+  \draw[->] (0,-3.6) -- (0,4.0);
+  \draw[line width=0.9pt] (0,0) circle (2);
+  \draw[line width=0.9pt] plot[smooth,domain=-3.6:3.85,samples=90] ({\x*\x/3},\x);
+  \draw[line width=0.9pt] (-2.05,-3.551) -- (2.33,4.036);
+  \node[pt] at (1,1.7320508) {};
+  \node[anchor=west] at (0.1,3.9) {$y$};
+  \node[anchor=south] at (4.4,0.05) {$x$};
+  \node at (1.70,3.67) {$L_1$};
+  \node at (3.85,2.76) {$3x=y^2$};
+  \node at (-1.95,2.0) {$x^2+y^2=4$};
+  \node[anchor=west,inner sep=0pt] at (1.42,1.76) {$(1,\sqrt{3})$};
+\end{tikzpicture}
+\end{document}

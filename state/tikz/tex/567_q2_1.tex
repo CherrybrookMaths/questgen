@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-12,...,12}{\pgfmathsetmacro\X{497+\i*392/12}\draw[black!22,line width=0.4pt] (\X,80)--(\X,535);}
+\foreach \j in {-10,...,10}{\pgfmathsetmacro\Y{307-\j*22.75}\draw[black!22,line width=0.4pt] (105,\Y)--(889,\Y);}
+\foreach \i in {-4,...,4}{\pgfmathsetmacro\X{497+\i*98}\draw[black!45,line width=0.4pt] (\X,80)--(\X,535);}
+\foreach \j in {-2,...,2}{\pgfmathsetmacro\Y{307-\j*113.75}\draw[black!45,line width=0.4pt] (105,\Y)--(889,\Y);}
+\draw[<->] (57,307)--(940,307);
+\draw[<->] (497,560)--(497,45);
+\foreach \i in {-12,...,12}{\pgfmathsetmacro\X{497+\i*392/12}\draw (\X,303)--(\X,311);}
+\foreach \j in {-10,...,10}{\pgfmathsetmacro\Y{307-\j*22.75}\draw (493,\Y)--(501,\Y);}
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-1.115:1.13,variable=\t] ({497+392*\t},{307-113.5*cos(360*\t)});
+\begin{scope}[every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[anchor=north east] at (199,313) {$-\dfrac{3\pi}{4}$};
+\node[anchor=north] at (301,313) {$-\dfrac{\pi}{2}$};
+\node[anchor=north west] at (403,313) {$-\dfrac{\pi}{4}$};
+\node[anchor=north east] at (591,313) {$\dfrac{\pi}{4}$};
+\node[anchor=north] at (693,313) {$\dfrac{\pi}{2}$};
+\node[anchor=north west] at (795,313) {$\dfrac{3\pi}{4}$};
+\node[anchor=north] at (889,313) {$\pi$};
+\node[anchor=east] at (489,80) {$2$};
+\node[anchor=south east] at (491,188) {$1$};
+\node[anchor=east] at (489,420) {$-1$};
+\node[anchor=east] at (489,535) {$-2$};
+\node[anchor=north east] at (494,311) {$O$};
+\node[anchor=west] at (944,307) {$x$};
+\node[anchor=south] at (497,41) {$y$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\net{(137,198)--(137,8) arc[start angle=-90,end angle=0,x radius=295,y radius=190]--cycle}
+  \path[shade hatch] \net;
+  \path[shade hatch reverse] \net;
+  \draw \net;
+  \draw[aux] (272,198)--(272,13.5);
+  \node at (288,116) {\halo{$h$}};
+  \node[align=center,font=\small] at (75,108) {$2.4$\\metres};
+  % dimensions
+  \draw (137,204)--(137,240);
+  \draw (272,204)--(272,230);
+  \draw (432,204)--(432,240);
+  \draw[->] (168,215)--(137,215);
+  \draw (244,215)--(272,215);
+  \node[font=\small] at (206,215) {$1.5\text{ m}$};
+  \draw (272,215)--(314,215);
+  \draw[->] (390,215)--(432,215);
+  \node[font=\small] at (352,215) {$1.5\text{ m}$};
+\end{tikzpicture}
+\end{document}

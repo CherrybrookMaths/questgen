@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.92075cm,y=0.92075cm]
+\draw[black!10,line width=0.4pt] (-0.8,-0.8) grid[step=0.2] (4,3.8);
+\draw[black!25,line width=0.6pt] (-0.8,-0.8) grid[step=1] (4,3.8);
+\path[shade dense dots,stipple color=black!60] (0,3) -- (1,1) -- plot[domain=1:0,samples=40,smooth] ({\x*\x},\x) -- cycle;
+\draw[<->] (-1,0)--(4.2,0) node[right,font=\scriptsize]{$x$};
+\draw[->] (0,-0.85)--(0,4.05) node[above,font=\scriptsize]{$y$};
+\draw[<->,line width=0.9pt] (-0.5,4)--(2,-1);
+\draw[->,line width=0.9pt] plot[domain=0:2.05,samples=90,smooth] ({\x*\x},\x);
+\foreach \k in {1,2,3,4} \node[anchor=north west,font=\scriptsize,inner sep=1pt] at (\k+0.02,-0.06) {$\k$};
+\foreach \k in {1,2,3,4} \node[anchor=north east,font=\scriptsize,inner sep=1pt] at (-0.05,\k-0.03) {$\k$};
+\end{tikzpicture}
+\end{document}

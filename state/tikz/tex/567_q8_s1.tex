@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (10,418)--(855,418);
+\draw[<->] (226,520)--(226,50);
+\foreach \k in {-2,...,9}{\pgfmathsetmacro\X{226+84*\k*pi/4}\draw (\X,412)--(\X,424);}
+\foreach \j in {-1,1,2,3,4,5}{\pgfmathsetmacro\Y{418-66*\j}\draw (221,\Y)--(231,\Y);}
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0:2*pi] ({226+84*\x},{418-66*(3-cos(2*\x r))});
+\fill (226,286) circle (10);
+\fill ({226+84*2*pi},286) circle (10);
+\begin{scope}[every node/.style={inner sep=1pt}]
+\foreach \j in {-1,1,2,3,4,5}{\pgfmathsetmacro\Y{418-66*\j}\node[anchor=east] at (198,\Y) {$\j$};}
+\node[anchor=north east] at (219,424) {$0$};
+\node[anchor=north] at ({226+84*pi/2},428) {$\dfrac{\pi}{2}$};
+\node[anchor=north] at ({226+84*pi},428) {$\pi$};
+\node[anchor=north] at ({226+84*3*pi/2},428) {$\dfrac{3\pi}{2}$};
+\node[anchor=north] at ({226+84*2*pi},428) {$2\pi$};
+\node[anchor=west] at (861,418) {$x$};
+\node[anchor=south] at (226,46) {$y$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

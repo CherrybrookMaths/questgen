@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{1.4cm}
+\treewidth{1}{PB}\treewidth{1}{No PB}
+\treewidth{2}{PB}\treewidth{2}{No PB}
+\treewidth{3}{PB}\treewidth{3}{No PB}
+\treecolumns{3}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{a}{1}{1.98cm}{PB}
+  \treenode{b}{1}{-1.98cm}{No PB}
+  \treenode{aa}{2}{2.97cm}{PB}
+  \treenode{ab}{2}{0.99cm}{No PB}
+  \treenode{ba}{2}{-0.99cm}{PB}
+  \treenode{bb}{2}{-2.97cm}{No PB}
+  \treenode{aaa}{3}{3.67cm}{PB}
+  \treenode{aab}{3}{2.27cm}{No PB}
+  \treenode{aba}{3}{1.69cm}{PB}
+  \treenode{abb}{3}{0.29cm}{No PB}
+  \treenode{baa}{3}{-0.29cm}{PB}
+  \treenode{bab}{3}{-1.69cm}{No PB}
+  \treenode{bba}{3}{-2.27cm}{PB}
+  \treenode{bbb}{3}{-3.67cm}{No PB}
+  \treebranch{r}{a}{}\treebranch{r}{b}{}
+  \treebranch{a}{aa}{}\treebranch{a}{ab}{}\treebranch{b}{ba}{}\treebranch{b}{bb}{}
+  \treebranch{aa}{aaa}{}\treebranch{aa}{aab}{}\treebranch{ab}{aba}{}\treebranch{ab}{abb}{}
+  \treebranch{ba}{baa}{}\treebranch{ba}{bab}{}\treebranch{bb}{bba}{}\treebranch{bb}{bbb}{}
+  \treehead{1}{4.6cm}{\fontsize{13}{15}\selectfont\bfseries Race 1}
+  \treehead{2}{4.6cm}{\fontsize{13}{15}\selectfont\bfseries Race 2}
+  \treehead{3}{4.6cm}{\fontsize{13}{15}\selectfont\bfseries Race 3}
+\end{tikzpicture}
+\end{document}

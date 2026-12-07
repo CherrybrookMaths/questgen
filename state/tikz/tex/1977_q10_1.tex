@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (10,212)--(510,212) node[right,font=\footnotesize]{$x$};
+\draw[->] (165,355)--(165,35) node[above,font=\footnotesize]{$y$};
+\draw (30,330)--(165,212)--(300,330);
+\draw plot[smooth, tension=0.5] coordinates {(132,47) (137,85) (142,120) (150,165) (165,212) (180,236) (200,250) (222,255) (245,249) (262,236) (274,222) (282,207) (288,180) (295,130) (302,47)};
+\node[anchor=west,font=\footnotesize] at (330,64) {$y=f(x)$};
+\node[anchor=west,font=\footnotesize] at (302,299) {$y=g(x)$};
+\node[font=\footnotesize] at (178,197) {$O$};
+\end{tikzpicture}
+\end{document}

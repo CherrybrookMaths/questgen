@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{card/.style={fill=black!12, draw, rounded corners=1.5pt, line join=round}}
+\def\th{0.07}
+\newcommand\plate[3]{%
+  \draw[card] (#1,#3,-0.05) -- (#2,#3,-0.05) -- (#2,#3,1.05) -- (#2,#3-\th,1.05) -- (#1,#3-\th,1.05) -- (#1,#3-\th,-0.05) -- cycle;
+  \draw (#1,#3,1.05) -- (#2,#3,1.05);}
+\newcommand\lcard[2]{\draw[card] (#1,#2,0) -- (#1+1,#2+1,0) -- (#1+1,#2+1,1) -- (#1,#2,1) -- cycle;}
+\newcommand\rcard[2]{\draw[card] (#1+1,#2+1,0) -- (#1+2,#2,0) -- (#1+2,#2,1) -- (#1+1,#2+1,1) -- cycle;}
+\newcommand\tent[2]{\rcard{#1}{#2}\lcard{#1}{#2}}
+\begin{scope}[shift={(2.667cm,-2.413cm)}, x={(0.8128cm,0.2540cm)}, y={(0cm,1.7526cm)}, z={(0.6096cm,-0.5080cm)}]
+% bottom row
+\plate{1.85}{4.15}{-2.14}\plate{-0.15}{2.15}{-2.14}\plate{-2.15}{0.15}{-2.14}
+\tent{2}{-2.14}\tent{0}{-2.14}\tent{-2}{-2.14}
+% middle row
+\plate{0.85}{3.15}{-1.07}\plate{-1.15}{1.15}{-1.07}
+\tent{1}{-1.07}\tent{-1}{-1.07}
+% top row
+\plate{-0.15}{2.15}{0}
+\tent{0}{0}
+\end{scope}
+\end{tikzpicture}
+\end{document}

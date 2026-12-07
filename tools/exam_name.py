@@ -38,7 +38,8 @@ def main():
     bad = []
     for i, y, s, t in db.execute('select id, year, school_formal, task_code from documents where id in (%s)' % ','.join(map(str, used))):
         probs = []
-        if not (y and re.fullmatch(r'20\d\d', str(y))): probs.append('year missing')
+        # 7 Dec (b24): old-syllabus papers go back to the 1990s (1810 is the 1994 Cheltenham Girls trial), so 19xx is a year too
+        if not (y and re.fullmatch(r'(19|20)\d\d', str(y))): probs.append('year missing')
         if not (t and TASK.match(t)): probs.append('task must be AT1-AT4 (Trials are AT4), AP1-AP4 (CTHS assessment periods) or HSC')
         if not s: probs.append('school missing')
         elif s not in names:

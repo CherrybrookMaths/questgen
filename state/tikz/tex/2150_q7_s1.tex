@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-8,-6,...,8} \draw[black!22,line width=0.5pt] ({265+26.8*\i},0)--({265+26.8*\i},1140);
+\foreach \j in {-20,-18,...,22} {\pgfmathsetmacro\c{ifthenelse(mod(\j,10)==0,55,22)}
+  \draw[black!\c,line width=0.5pt] (0,{588-26.65*\j})--(490,{588-26.65*\j});}
+\draw (0,588)--(490,588);
+\draw (265,0)--(265,1140);
+\foreach \j in {20,10,-20} \node[anchor=east,font=\small] at (260,{588-26.65*\j}) {\halo{$\j$}};
+\node[anchor=west,font=\small] at (270,{588-26.65*(-10)}) {\halo{$-10$}};
+\node[anchor=north east,font=\small] at (260,592) {\halo{$0$}};
+\node[anchor=north east,font=\small] at (222,8) {$y$};
+\draw[line width=0.9pt] plot[domain=-4.13:4.145,samples=90,smooth] ({265+26.8*\x},{588-26.65*(-\x*\x*\x+12*\x+1)});
+\foreach \p/\q in {2/17,0/1,-2/-15} \node[pt,inner sep=1.6pt] at ({265+26.8*\p},{588-26.65*\q}) {};
+\node[anchor=west] at (355,135) {$(2,17)$};
+\node[anchor=east] at (257,520) {$(0,1)$};
+\node[anchor=north east] at (205,1005) {$(-2,-15)$};
+\end{tikzpicture}
+\end{document}

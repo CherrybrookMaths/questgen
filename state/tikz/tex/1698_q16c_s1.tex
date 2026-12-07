@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (25,145) -- (262,145) node[anchor=west,font=\scriptsize,inner sep=2pt] {$x$};
+\draw[<->] (140,272) -- (140,38) node[anchor=south,font=\scriptsize,inner sep=2pt] {$y$};
+% f'(x) (given)
+\draw[<->] plot[domain=65.5:214,samples=90,smooth] (\x,{145-595*((\x-100)/100)^2*(0.98-(\x-100)/100)});
+% f(x) (possible)
+\draw[line width=0.9pt,<->] plot[domain=40:242,samples=90,smooth] (\x,{145-741*(0.98*((\x-100)/100)^3/3-((\x-100)/100)^4/4)});
+\draw[aux] (165.3,62) -- (165.3,111.3);
+\draw[aux] (198,88) -- (198,145);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (102,172) {hor.\\POI};
+\node[font=\scriptsize,inner sep=0pt] at (175,134) {POI};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (222,64) {max\\TP};
+\node[font=\footnotesize,align=center] at (315,100) {possible\\solution};
+\end{tikzpicture}
+\end{document}

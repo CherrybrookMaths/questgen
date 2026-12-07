@@ -1989,3 +1989,20 @@ if not db.execute("select 1 from data_tables where id='1986_q21_s1_t'").fetchone
                ('1986_q21_s1_t', 'solutions', 17426, 'completed table of values of t against N', 0, 1,
                 '[["N", "10", "30", "60", "120"], ["t", "120", "40", "20", "10"]]', None, '[]'))
 db.commit(); print('done C41b (b23)')
+# C42 (b24, 7 Dec): verifier findings in Advanced Batch 19, each checked by hand before the fix
+def _c42(sid, old, new):
+    t = db.execute('select latex from solutions where id=?', (sid,)).fetchone()[0]
+    assert t.count(old) == 1, (sid, old, t.count(old))
+    db.execute('update solutions set latex=? where id=?', (t.replace(old, new), sid))
+_c42(17854, r'\sigma^2 = 1.29$$', r'\sigma^2 = 1.29 \approx 1.3 \text{ (1 d.p.)}$$')
+_c42(17872, r'&\approx 478\,203 \\', r'&\approx 478\,202 \\')
+_c42(17737, r'$$\therefore\ RA=13.3\text{ m}$$', r'$$\therefore\ RA\approx 13.296\text{ m}$$' + '\n' + r'The distance from the goalkeeper $G$ is the side adjacent to the $5^\circ$ angle in the right-angled triangle $RGA$:' + '\n' + r'$$RG=RA\cos5^\circ\approx 13.25\text{ m}$$')
+_c42(17758, 'Setting this to zero gives $\\theta=2$.', 'Setting this to zero gives $\\theta=2$.\n\nFor $0<\\theta<2$, $\\dfrac{dA}{d\\theta}>0$, and for $\\theta>2$, $\\dfrac{dA}{d\\theta}<0$, so $\\theta=2$ gives a maximum.\n$$A=\\dfrac{72\\times 2}{(2+2)^2}=\\dfrac{144}{16}=9$$\nSo the maximum area is 9 units$^2$.')
+_c42(17827, 'The curve $y=f(x)$ has a point of inflection at $A$ and is decreasing there, so $f\'(x)<0$.\n\nOn the graph of $y=f\'(x)$ there is a minimum turning point at $A$, so $f\'(x)$ has a positive gradient there. Hence $f\'\'(x)>0$.', 'The curve $y=f(x)$ is decreasing at $A$, so $f\'(x)<0$.\n\n$A$ lies past the point of inflection, on the part of the curve that is concave up as it falls towards the minimum turning point. Hence $f\'\'(x)>0$.')
+_c42(17710, 'Substituting into $g(x)=13-2x$ gives $y=11$ or $y=3$... \n\nCheck: $g(1)=11$ and $g(5)=3$.', 'Substituting into $g(x)=13-2x$: $g(1)=11$ and $g(5)=3$, so the points of intersection are $(1,11)$ and $(5,3)$.\n\nFrom the graph, the parabola lies below the line between these points, so $(x-4)^2+2<13-2x$ for\n$$1<x<5$$')
+db.commit(); print('done C42 (b24)')
+# C42b (b24, 7 Dec): \quad outside maths shows as raw text on the page (02_text.js renders only $...$ as maths): put it in maths
+for _t, _i in [('parts', 18136), ('mcq_options', 15493), ('mcq_options', 15494), ('mcq_options', 15495), ('mcq_options', 15496)]:
+    _s = db.execute(f'select latex from {_t} where id=?', (_i,)).fetchone()[0]
+    if _s.count('$ \\quad ') == 1: db.execute(f'update {_t} set latex=? where id=?', (_s.replace('$ \\quad ', '$ $\\quad$ '), _i))
+db.commit(); print('done C42b (b24)')

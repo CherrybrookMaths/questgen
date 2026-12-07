@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \draw[aux] (40,238) -- (780,238);
+  \draw[aux] (15,0) -- (252,0);
+  \draw[aux] (570,0) -- (810,0);
+  \draw (40,238) -- (252,0) -- (570,0) -- (780,238);
+  \draw[aux] (252,0) -- (252,238);
+  \draw (252,218) -- (232,218) -- (232,238);
+  \node[anchor=east] at (247,135) {$h$ m};
+  \node at (52,142) {0.6 m};
+  \node at (775,146) {0.6 m};
+  \node[anchor=west,font=\footnotesize] at (792,226) {NOT TO SCALE};
+  \draw[->] (252,0) ++(131.7:100) arc[start angle=131.7,end angle=180,radius=100];
+  \draw[->] (570,0) ++(0:100) arc[start angle=0,end angle=48.6,radius=100];
+  \node at ($(252,0)+(150:76)$) {$\theta$};
+  \node at ($(570,0)+(30:76)$) {$\theta$};
+  \draw[<-] (255,-40) -- (372,-40);
+  \node at (411,-40) {1.2 m};
+  \draw[->] (450,-40) -- (568,-40);
+\end{tikzpicture}
+\end{document}

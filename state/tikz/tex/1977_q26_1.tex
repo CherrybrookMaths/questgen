@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % front face
+  \draw (35,97) -- (35,305) -- (590,305) -- (590,97);
+  \draw plot[smooth,samples=90,domain=0:1,variable=\s] ({35+555*\s},{305-8.67*(20+4*cos(360*\s))});
+  % back top edge and depth edges
+  \draw plot[smooth,samples=90,domain=0:1,variable=\s] ({170+555*\s},{235-8.67*(20+4*cos(360*\s))});
+  \draw (35,97) -- (170,27);
+  \draw (590,97) -- (725,27) -- (725,235) -- (590,305);
+  \draw (590,166.3) -- (725,96.3);
+  % gold surface C
+  \draw plot[smooth] coordinates {(35,235.6) (104.4,201) (173.8,235.6) (312.5,270.3) (451.3,201) (515,235.6) (590,166.3)};
+  \node at (250,205) {MUD};
+  \node at (95,275) {GOLD};
+  % width
+  \draw (35,333) -- (35,357);
+  \draw (590,333) -- (590,357);
+  \draw[<-] (35,345) -- (268,345);
+  \node at (310,345) {$4\pi$};
+  \draw[->] (352,345) -- (590,345);
+  \node[rotate=27.4] at (672,312) {$15$\,m};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.946cm,y=0.927cm]
+\draw[->] (-4.6,0)--(3.85,0) node[right]{\large$x$};
+\draw[->] (0,-0.95)--(0,2.95) node[above]{\large$y$};
+\foreach \i in {-4,-3,-2,-1,1,2,3} {\draw (\i,0.07)--(\i,-0.07); \node[font=\large] at (\i,-0.58) {$\i$};}
+\foreach \j in {1,2} {\draw (-0.07,\j)--(0.07,\j); \node[font=\large] at (-0.3,\j) {$\j$};}
+\node[font=\large] at (-0.44,-0.4) {$O$};
+\draw[line width=0.9pt] (-4,0.75) arc[start angle=180,end angle=0,radius=1] arc[start angle=180,end angle=360,radius=1];
+\draw[line width=0.9pt] (0,2)--(1,0)--(3,2);
+\node[pt] at (0,2) {};
+\node[open pt] at (0,0.75) {};
+\end{tikzpicture}
+\end{document}

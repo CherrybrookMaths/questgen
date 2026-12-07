@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (30,200)--(410,200) node[below left=1pt and -4pt]{$x$};
+\draw[->] (230,385)--(230,20) node[left=2pt, pos=0.97]{$y$};
+\node at (212,220) {$O$};
+\draw[<->] plot[domain=-175:175, samples=90, smooth] ({\x+230}, {200 + 56*ln(\x/60 + sqrt((\x/60)^2+1))});
+\end{tikzpicture}
+\end{document}

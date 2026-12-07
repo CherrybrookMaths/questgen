@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5cm,y=0.65cm]
+\draw[<->] (-4.5,0)--(4.6,0);
+\draw[<->] (0,-2.9)--(0,2.9);
+\draw[aux] (-4.5,1)--(4.9,1) node[right,font=\scriptsize]{$y=1$};
+\draw[aux] (-2,2.8)--(-2,-2.8) node[below,font=\scriptsize]{$x=-2$};
+\draw[line width=0.9pt] plot[domain=-4.2:-2.625,samples=60,smooth] (\x,{1-1/(\x+2)});
+\draw[<-,line width=0.9pt] plot[domain=-1.7222:4.0,samples=90,smooth] (\x,{1-1/(\x+2)});
+\node[anchor=south east,font=\scriptsize,inner sep=0.5pt] at (-1.04,0.08) {$-1$};
+\node[anchor=south east,font=\scriptsize,inner sep=0.5pt] at (-0.08,0.55) {$0.5$};
+\end{tikzpicture}
+\end{document}

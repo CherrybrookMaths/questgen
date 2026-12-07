@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (10,218) -- (535,218) node[right] {$x$};
+\draw[->] (143,290) -- (143,15) node[above] {$y$};
+\foreach \v in {-1,1,2,3,4} {
+  \draw ({143+82*\v},213) -- ({143+82*\v},223);
+  \node[anchor=north] at ({143+82*\v},225) {$\v$};
+}
+\foreach \v in {1,2} {
+  \draw (138,{218-65*\v}) -- (148,{218-65*\v});
+  \node[anchor=west] at (151,{218-65*\v}) {$\v$};
+}
+\fill (225,218) circle (4);
+\fill (471,218) circle (4);
+\fill (143,88) circle (4);
+\node[anchor=north east] at (211,225) {$A$};
+\node[anchor=south] at (471,206) {$B$};
+\node[anchor=east] at (131,88) {$C$};
+\end{tikzpicture}
+\end{document}

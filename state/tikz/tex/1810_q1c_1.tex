@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (178,58);
+\coordinate (FL) at (18,355);
+\coordinate (FR) at (238,368);
+\coordinate (BR) at (333,280);
+\coordinate (BL) at (115,270);
+\coordinate (X) at (176,318);
+% hidden edges
+\draw[aux] (A)--(BL) (BL)--(FL) (BL)--(BR);
+% visible edges
+\draw (FL)--(FR)--(BR)--(A)--cycle (A)--(FR);
+% height and half-diagonal
+\draw[dash pattern=on 0.6pt off 1.6pt, line width=0.8pt] (A)--(X) (FL)--(X);
+% right angle at X
+\draw (176,302) -- (160.4,305.7) -- (160.4,321.7);
+\fill (X) circle (2.2);
+\node[anchor=south west] at (190,48) {$A$};
+\node at (176,340) {$X$};
+\node[rotate=61] at (75,203) {11 cm};
+\node at (130,388) {6 cm};
+\node[anchor=west] at (292,335) {6 cm};
+\end{tikzpicture}
+\end{document}

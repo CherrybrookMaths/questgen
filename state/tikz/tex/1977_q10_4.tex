@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\useasboundingbox (0,0) rectangle (400,320);
+\draw[->] (25,172) -- (340,172) node[right]{$x$};
+\draw[->] (145,290) -- (145,38) node[above]{$y$};
+\node at (156,158) {$O$};
+\draw[line width=0.9pt] plot[domain=80:145,samples=40,smooth] (\x,{172+1.087*abs((\x-145)/10*(\x-247)/10)});
+\draw[line width=0.9pt] plot[domain=145:247,samples=50,smooth] (\x,{172+1.087*abs((\x-145)/10*(\x-247)/10)});
+\draw[line width=0.9pt] plot[domain=247:312,samples=40,smooth] (\x,{172+1.087*abs((\x-145)/10*(\x-247)/10)});
+\end{tikzpicture}
+\end{document}

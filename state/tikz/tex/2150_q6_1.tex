@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-10,...,6} {\pgfmathsetmacro\c{ifthenelse(mod(\i,5)==0,55,40)}
+  \draw[black!\c,line width=0.5pt] ({425+39.4*\i},0)--({425+39.4*\i},725);}
+\foreach \j in {-6,...,11} {\pgfmathsetmacro\c{ifthenelse(mod(\j,5)==0,55,40)}
+  \draw[black!\c,line width=0.5pt] (0,{467-40.9*\j})--(695,{467-40.9*\j});}
+\draw (0,467)--(695,467);
+\draw (425,0)--(425,725);
+\draw[line width=0.9pt] ({425+39.4*(-10.79)},{467-40.9*8.79})--({425+39.4*(-2)},467)--({425+39.4*6.85},{467-40.9*8.85});
+\foreach \i in {-10,-5,5} \node[anchor=north] at ({425+39.4*\i},472) {\halo{$\i$}};
+\node[anchor=north east] at (421,472) {\halo{$0$}};
+\foreach \j in {10,5,-5} \node[anchor=east] at (421,{467-40.9*\j}) {\halo{$\j$}};
+\end{tikzpicture}
+\end{document}

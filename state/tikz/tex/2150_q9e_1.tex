@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8509cm,y=0.4219cm]
+\draw[->] (-8.77,0) -- (8.81,0) node[anchor=north west,inner sep=2pt,yshift=-1pt] {$x$};
+\draw[->] (0,-5.1) -- (0,5.6) node[anchor=north east,xshift=-3pt,yshift=2pt] {$y$};
+\foreach \k in {-8,-6,-4,-2,2,4,6,8} \draw (\k,0) -- (\k,-0.25);
+\foreach \k in {-4,-2,2,4} \draw (0,\k) -- (-0.1,\k);
+\draw[line width=0.9pt] plot[smooth,domain=-8.22:8.27,samples=120] (\x,{4*sin(60*\x)});
+\foreach \k in {-8,-4,-2,2,4,8} \node[anchor=north] at (\k,-0.4) {$\k\pi$};
+\node[anchor=north west] at (-5.92,-0.4) {$-6\pi$};
+\node[anchor=north west] at (6.08,-0.4) {$6\pi$};
+\node[anchor=east] at (-0.15,4) {$4$};
+\node[anchor=east] at (-0.15,2) {$2$};
+\node[anchor=east] at (-0.15,-4) {$-4$};
+\node[anchor=west] at (0.08,-2) {$-2$};
+\end{tikzpicture}
+\end{document}

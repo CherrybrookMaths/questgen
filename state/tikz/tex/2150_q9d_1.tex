@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.66294cm,y=0.57912cm]
+\begin{scope}
+\clip (-2.51,-4.74) rectangle (8.03,6.49);
+\foreach \i in {-12,...,40} {\pgfmathparse{int(mod(\i+100,5))}\ifnum\pgfmathresult=0\else \draw[black!15,line width=0.3pt] (\i/5,-4.74) -- (\i/5,6.49);\fi}
+\foreach \i in {-9,...,12} {\pgfmathparse{int(mod(\i+100,2))}\ifnum\pgfmathresult=0\else \draw[black!15,line width=0.3pt] (-2.51,\i/2) -- (8.03,\i/2);\fi}
+\foreach \i in {-2,-1,1,2,...,8} \draw[black!35,line width=0.4pt] (\i,-4.74) -- (\i,6.49);
+\foreach \i in {-4,...,6} \draw[black!35,line width=0.4pt] (-2.51,\i) -- (8.03,\i);
+\draw (-2.51,0) -- (8.03,0);
+\draw (0,-4.74) -- (0,6.49);
+\draw[line width=0.9pt] plot[smooth,domain=-0.24:6.24,samples=90] (\x,{\x*\x-6*\x+5});
+\end{scope}
+\begin{scope}[font=\scriptsize]
+\foreach \i in {-2,-1,2,3,4,6,7,8} \node[anchor=north] at (\i,-0.12) {$\i$};
+\node[anchor=north east] at (-0.03,-0.12) {$0$};
+\node[anchor=north east] at (0.96,-0.12) {$1$};
+\node[anchor=north west] at (5.04,-0.12) {$5$};
+\node[anchor=east] at (-0.08,5) {$5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

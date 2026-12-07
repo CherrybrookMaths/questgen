@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\useasboundingbox (0,0) rectangle (400,320);
+\draw[->] (25,168) -- (365,168) node[right]{$x$};
+\draw[->] (153,290) -- (153,22) node[above]{$y$};
+\node at (166,186) {$O$};
+\draw[line width=0.9pt] plot[domain=-76:76,samples=90,smooth] ({153+\x},{168-128*(\x/76)^2});
+\end{tikzpicture}
+\end{document}

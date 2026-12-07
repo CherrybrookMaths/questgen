@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (R) at (133,440); \coordinate (P) at (420,440);
+  \coordinate (G) at (843,440); \coordinate (A) at (843,117);
+  \draw (R)--(G)--(A)--cycle;
+  \draw (P)--(A);
+  \draw (831,440)--(831,428)--(843,428);
+  \draw (R) ++(50,0) arc[start angle=0,end angle=-24.46,radius=50];
+  \draw (P) ++(100,0) arc[start angle=0,end angle=-37.36,radius=100];
+  \node at (122,413) {$R$};
+  \node at (442,466) {$P$};
+  \node at (866,120) {$A$};
+  \node at (873,425) {$G$};
+  \node at (226,422) {$5^\circ$};
+  \node at (494,416) {$8^\circ$};
+  % 5 m dimension
+  \draw (133,452)--(133,498);
+  \draw (420,452)--(420,488);
+  \draw[->] (238,476)--(133,476);
+  \draw[->] (306,476)--(420,476);
+  \node at (272,476) {$5\text{ m}$};
+\end{tikzpicture}
+\end{document}

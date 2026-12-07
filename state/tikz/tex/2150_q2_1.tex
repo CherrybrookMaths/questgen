@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (10,376)--(765,376);
+\draw[<->] (425,455)--(425,20);
+\foreach \i in {-5,-4,-3,-2,-1,1,2,3,4} \draw (425+74.25*\i,370)--(425+74.25*\i,382);
+\foreach \i in {-4,-2,4} \node[anchor=north,font=\footnotesize] at (425+74.25*\i,384) {$\i$};
+\node[anchor=north east,font=\footnotesize] at (571,384) {$2$};
+\node[anchor=west,font=\footnotesize] at (770,384) {$x$};
+\node[anchor=south,font=\footnotesize] at (425,16) {$y$};
+\draw[<->,line width=0.9pt] plot[domain=-5.5:2.25,samples=90,smooth] ({425+74.25*\x},{376-8.22*(\x+4)^2*(2-\x)});
+\node[font=\large] at (657,128) {$\boldsymbol{y=f'(x)}$};
+\draw[->] (628,152)--(548,252);
+\end{tikzpicture}
+\end{document}

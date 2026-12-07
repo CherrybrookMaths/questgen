@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (15,375)--(750,375) node[below left=1pt and -4pt]{$x$};
+\draw[->] (395,400)--(395,25) node[left=2pt, pos=0.97]{$y$};
+\draw[aux] (15,330)--(725,330) node[right]{$y=1$};
+\node at (375,393) {$O$};
+\draw[<->] plot[domain=-370:345, samples=90, smooth] ({\x+395}, {330 - (124/(1+(\x/52)^2) + 29/(1+(\x/400)^2))});
+\end{tikzpicture}
+\end{document}

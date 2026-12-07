@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (40,188); \coordinate (Q) at (210,188); \coordinate (P) at (127.6,42.3);
+\draw (O)--(Q); \draw (O)--(P); \draw (P)--(Q);
+\draw (Q) arc[start angle=0,end angle=-59,radius=170];
+\draw (77.8,111.6)--(89.8,118.8);
+\draw (125,181)--(125,195);
+\foreach \p in {O,P,Q} \fill (\p) circle[radius=3];
+\node[above=1pt,font=\small] at (P) {$P$};
+\node[left=2pt,font=\small] at (O) {$O$};
+\node[below right=1pt,font=\small] at (Q) {$Q$};
+\node[anchor=north,font=\small,inner sep=1pt] at (125,197) {$5.4$ cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.473cm,y=1.467cm]
+  % shading between x=0 and x=1
+  \fill[shade] plot[domain=0:1,samples=60,smooth] (\x,{ln(8)*2^(\x)}) -- plot[domain=1:0,samples=60,smooth] (\x,{ln(3)*3^(\x)}) -- cycle;
+  % grid
+  \draw[black!12,line width=0.4pt] (-1.0,-0.37) grid[step=0.2] (4.9,4.26);
+  \draw[black!35,line width=0.4pt] (-1.0,-0.37) grid[step=1] (4.9,4.26);
+  % axes
+  \draw (-1.0,0) -- (4.9,0);
+  \draw (0,-0.37) -- (0,4.26);
+  % tick labels
+  \foreach \t in {-1,1,2,3,4} \node[font=\tiny,anchor=north] at (\t,-0.03) {$\t$};
+  \node[font=\tiny,anchor=north east] at (-0.03,-0.03) {$0$};
+  \foreach \t in {2,3,4} \node[font=\tiny,anchor=east] at (-0.03,\t) {$\t$};
+  \node[font=\tiny,anchor=north east] at (-0.03,0.94) {$1$};
+  % curves
+  \draw[line width=0.9pt] plot[domain=-1:1.035,samples=90,smooth] (\x,{ln(8)*2^(\x)});
+  \draw[line width=0.9pt] plot[domain=-1:1.234,samples=90,smooth] (\x,{ln(3)*3^(\x)});
+  \draw[line width=0.6pt] (1,{ln(3)*3}) -- (1,{ln(8)*2});
+  \node[font=\scriptsize] at (-0.52,1.74) {$f(x)$};
+  \node[font=\scriptsize] at (-0.24,0.58) {$g(x)$};
+\end{tikzpicture}
+\end{document}

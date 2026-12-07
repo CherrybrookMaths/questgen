@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\node at (152,40) {1\textsuperscript{st} Spinner};
+\node at (545,40) {2\textsuperscript{nd} Spinner};
+% spinner 1
+\coordinate (A) at (155,248);
+\draw (A) circle[radius=1.651cm];
+\foreach \a in {90,210,330} \draw (A) -- ++(\a:1.651cm);
+\node[font=\small] at ($(A)+(152:0.95cm)$) {$1$};
+\node[font=\small] at ($(A)+(30:0.88cm)$) {$2$};
+\node[font=\small] at ($(A)+(270:1.08cm)$) {$3$};
+\draw[->] (A) -- ++(130:0.85cm);
+\fill (A) circle (2pt);
+% spinner 2
+\coordinate (B) at (545,245);
+\draw (B) circle[radius=1.676cm];
+\foreach \a in {0,30,60,90,120,150} \draw ($(B)+(\a:1.676cm)$) -- ($(B)+(\a+180:1.676cm)$);
+\foreach \a/\v in {15/3,45/3,75/1,105/1,135/1,165/1,195/7,225/7,255/5,285/5,315/5,345/3}
+  \node[font=\small] at ($(B)+(\a:1.35cm)$) {$\v$};
+\draw[->] (B) -- ++(-12:1.08cm);
+\end{tikzpicture}
+\end{document}

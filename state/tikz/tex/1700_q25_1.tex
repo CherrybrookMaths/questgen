@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm,font=\large]
+  \draw[->] (5,-377) -- (795,-377);
+  \draw[->] (75,-440) -- (75,-10);
+  \node at (42,-30) {$y$};
+  \node at (800,-405) {$x$};
+  \draw[aux] (537,-108) -- (537,-377);
+  \draw[line width=0.9pt,<->] (5,-377) -- plot[smooth,domain=0:1,samples=60] ({238+299*\x},{-377+269*(0.65*\x*\x+0.35*\x*\x*\x)}) -- (780,-108);
+  \node[pt] at (238,-377) {};
+  \node[pt] at (537,-108) {};
+  \node[pt] at (75,-108) {};
+  \node[anchor=east] at (70,-108) {$1$};
+  \node[anchor=north] at (238,-388) {$1$};
+  \node[anchor=north] at (537,-388) {$A$};
+  \node at (640,-72) {$y=F(x)$};
+  \node[align=left,anchor=west] at (835,-200) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

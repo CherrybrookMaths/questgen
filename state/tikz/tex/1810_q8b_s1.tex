@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (0,60) -- (470,60) node[right] {$x$};
+\draw[->] (225,345) -- (225,0) node[above] {$y$};
+\foreach \v/\py in {-5/125,-10/190,-15/255,-20/320} {
+  \draw (220,\py) -- (230,\py);
+  \node[anchor=west, font=\small] at (232,\py) {$\v$};
+}
+\draw (45,55) -- (45,65);
+\node[anchor=north, font=\small] at (45,67) {$-2$};
+\draw[line width=0.9pt,<->] plot[domain=-2.2:2.2, samples=90, smooth] ({225+90*\x},{60+65*\x*\x});
+\draw[line width=0.9pt,<->] (13.5,411) -- (153,8);
+\fill (45,320) circle (4);
+\node[anchor=east] at (103,128) {$y=20x+20$};
+\node[anchor=west] at (392,240) {$y=-5x^2$};
+\end{tikzpicture}
+\end{document}

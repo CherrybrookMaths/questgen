@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.19622cm,y=0.19622cm,lab/.style={font=\tiny,inner sep=1pt}]
+\def\xl{-12.62}\def\xr{11.07}\def\yb{-10.36}\def\yt{10.49}
+\draw[black!10,line width=0.4pt] (\xl,\yb) grid[step=1] (\xr,\yt);
+\draw[black!28,line width=0.6pt] (\xl,\yb) grid[step=5] (\xr,\yt);
+\draw (\xl,0)--(\xr,0); \draw (0,\yb)--(0,\yt);
+\node[lab,anchor=north east] at (-10.15,-0.3) {$-10$};
+\foreach \k in {-5,5,10} \node[lab,anchor=north] at (\k,-0.3) {$\k$};
+\foreach \k in {10,5,-5,-10} \node[lab,anchor=west] at (0.3,\k) {$\k$};
+\node[lab,anchor=north east] at (-0.3,-0.3) {$0$};
+\begin{scope}\clip (\xl,\yb) rectangle (\xr,\yt);
+\draw[line width=0.9pt] plot[domain=-13:11.4,samples=90,smooth] (\x,{-0.01602*(\x+0.94)*(\x+0.94)*(\x+0.94)+1.270*(\x+0.94)});
+\end{scope}
+\end{tikzpicture}
+\end{document}

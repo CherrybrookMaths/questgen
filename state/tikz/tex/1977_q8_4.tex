@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (148,226)--(520,226) node[below left=1pt and -4pt]{$x$};
+\draw[->] (337,400)--(337,50) node[left=2pt, pos=0.97]{$y$};
+\draw[dash pattern=on 4pt off 2pt, line width=0.9pt] (148,226)--(500,226);
+\draw[<->] plot[smooth, tension=0.55] coordinates {(172,240) (220,237) (258,226) (285,150) (303,92) (313,80) (322,100) (331,180) (337,226) (343,285) (350,350) (358,375) (368,360) (385,310) (405,250) (420,226) (440,215) (497,212)};
+\node[anchor=west] at (35,268) {asymptote at $y=0$};
+\node at (313,247) {$O$};
+\end{tikzpicture}
+\end{document}

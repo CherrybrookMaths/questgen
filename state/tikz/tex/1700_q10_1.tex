@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\large]
+  % 6.6 px per x-unit, 36.6 px per y-unit, origin (180,628)
+  \draw[->] (40,628) -- (1045,628);
+  \draw[->] (180,730) -- (180,10);
+  \node at (1022,607) {$x$};
+  \node at (208,40) {$y$};
+  \node at (163,505) {$3$};
+  % tangent y = x/12 + 3 at P(36,6)
+  \draw ({180+6.6*(-21.2)},{628-36.6*(-21.2/12+3)}) -- ({180+6.6*131.06},{628-36.6*(131.06/12+3)});
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:11.448] plot ({180+6.6*\x*\x},{628-36.6*\x});
+  \node[pt] at ({180+6.6*36},{628-36.6*6}) {};
+  \node at (423,383) {$P$};
+  \node at (762,190) {$y = ax + 3$};
+  \node at (860,296) {$y = \sqrt{x}$};
+\end{tikzpicture}
+\end{document}

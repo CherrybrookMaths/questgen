@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (258,408);
+\draw (A) -- ++(-123:398) coordinate (B) arc[start angle=-123, end angle=-57, radius=398] coordinate (C) -- cycle;
+\draw (A) ++(-123:80) arc[start angle=-123, end angle=-57, radius=80];
+\node at ($(A)+(-90:54)$) {$\theta^{c}$};
+\node[left=3pt] at ($(A)+(-123:200)$) {$r$};
+\node[right=3pt] at ($(A)+(-57:200)$) {$r$};
+\fill (A) circle (4);
+\node[anchor=west] at (268,412) {$A$};
+\node[anchor=south east] at (B) {$B$};
+\node[anchor=west] at ($(C)+(6,0)$) {$C$};
+\end{tikzpicture}
+\end{document}

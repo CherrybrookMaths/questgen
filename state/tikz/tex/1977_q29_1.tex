@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.537cm,y=1.537cm]
+  \fill[black!30] (0,0) -- (0,2) -- (2.71828,1) -- plot[smooth,samples=40,domain=2.71828:1] (\x,{ln(\x)}) -- cycle;
+  \begin{scope}
+    \clip (-0.75,-1.74) rectangle (5.08,3.97);
+    \draw[black!15,line width=0.4pt] (-0.8,-1.8) grid[step=0.2] (5.2,4.0);
+    \draw[black!35,line width=0.4pt] (-0.8,-1.8) grid[step=1] (5.2,4.0);
+  \end{scope}
+  \draw (-0.75,0) -- (5.08,0);
+  \draw (0,-1.74) -- (0,3.97);
+  \foreach \k in {1,...,5} \node[font=\small] at (\k+0.03,-0.18) {\halo{$\k$}};
+  \node[font=\small] at (-0.17,-0.18) {\halo{$0$}};
+  \foreach \k in {1,3} \node[font=\small,anchor=east] at (-0.04,\k) {\halo{$\k$}};
+  \node[font=\small,anchor=east] at (-0.04,1.84) {\halo{$2$}};
+  \node[font=\small,anchor=east] at (-0.04,-1) {\halo{$-1$}};
+  \node at (-0.42,3.62) {\halo{$y$}};
+  \node at (4.83,-0.41) {\halo{$x$}};
+  \draw[line width=0.9pt] (-0.95,{2+0.95/2.71828}) -- (5.1,{2-5.1/2.71828});
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=0.175:5.1] (\x,{ln(\x)});
+  \node[anchor=west,font=\large] at (5.2,1.88) {$y=\ln x$};
+  \node[anchor=west,font=\large] at (5.2,0.17) {$y=2-\dfrac{x}{e}$};
+\end{tikzpicture}
+\end{document}

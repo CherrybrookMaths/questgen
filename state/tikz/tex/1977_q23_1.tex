@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\coordinate (M) at (247,33); \coordinate (P) at (648,87);
+\coordinate (L) at (247,228); \coordinate (Q) at (648,282);
+\coordinate (N) at (55,313); \coordinate (R) at (456,367);
+\draw (M) -- (P) -- (Q) -- (R) -- (N) -- (M) -- (R) -- (P);
+\draw[aux] (M) -- (L) -- (N);
+\draw[aux] (L) -- (Q);
+% right angle at Q
+\draw ($(Q)+(0,-14)$) -- ($(Q)+(0,-14)+(-12.6,5.7)$) -- ($(Q)+(-12.6,5.7)$);
+% 30 degree arc at R
+\draw ([shift={(R)}]24.4:0.62cm) arc[start angle=24.4,end angle=55.4,radius=0.62cm];
+\node at ($(R)+(38:1.05cm)$) {$30^\circ$};
+\node[anchor=south] at (M) {$M$};
+\node[anchor=south west] at ($(P)+(2,-2)$) {$P$};
+\node[anchor=west] at ($(Q)+(8,2)$) {$Q$};
+\node[anchor=north] at ($(R)+(0,4)$) {$R$};
+\node[anchor=east] at ($(N)+(-4,4)$) {$N$};
+\node[anchor=south west] at ($(L)+(3,-1)$) {$L$};
+\node[anchor=south] at (448,58) {$12\,\text{cm}$};
+\node[anchor=east] at (560,205) {$20\,\text{cm}$};
+\end{tikzpicture}
+\end{document}

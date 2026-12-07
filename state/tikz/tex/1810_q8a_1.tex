@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (10,358) -- (810,358);
+\draw (309,191) circle [radius=167];
+\draw[<->] (568,24) -- (568,356);
+\draw (555,22) -- (582,22);
+\node[anchor=west] at (585,190) {$h$ metres};
+\draw[->] (309,191) ++(202:142) arc[start angle=202, end angle=167, radius=142];
+\draw[->] (309,191) ++(0:135) arc[start angle=0, end angle=-28, radius=135];
+\draw[->] (20,325) -- (78,325);
+\draw[->] (437,340) -- (505,340);
+\foreach \cx in {99,129,159,189,219,249,279}
+  \node[draw, line width=0.6pt, minimum width=0.33cm, minimum height=0.14cm, inner sep=0pt] at (\cx,349) {};
+\foreach \t in {90,79,68,57,46,35,24}
+  \node[draw, line width=0.6pt, minimum width=0.33cm, minimum height=0.14cm, inner sep=0pt, rotate=90-\t] at ($(309,191)+(\t:158)$) {};
+\end{tikzpicture}
+\end{document}

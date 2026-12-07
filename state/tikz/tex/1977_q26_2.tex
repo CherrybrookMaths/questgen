@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % grid
+  \foreach \v in {4,8,...,24} \draw[black!30,line width=0.4pt] (97,{312-10.92*\v}) -- (815,{312-10.92*\v});
+  \foreach \k in {1,2,3,4} \draw[black!30,line width=0.4pt] ({97+175*\k},325) -- ({97+175*\k},40);
+  % axes
+  \draw[->] (97,312) -- (845,312);
+  \draw[->] (97,325) -- (97,10);
+  \foreach \v in {0,4,8,...,24} \node[left,font=\small] at (92,{312-10.92*\v}) {$\v$};
+  \node[below] at (272,322) {$\pi$};
+  \foreach \k in {2,3,4} \node[below] at ({97+175*\k},322) {$\k\pi$};
+  % mud top
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=0:360,variable=\u] ({97+1.9444*\u},{312-10.92*(20+4*cos(\u))});
+  % gold top C
+  \draw[line width=0.9pt] plot[smooth] coordinates {(97,224.6) (184.5,181) (272,224.6) (447,268.3) (622,181) (700.75,224.6) (797,137.3)};
+  \foreach \k/\a/\b in {0/24/8,1/20/8,2/16/4,3/20/12,4/24/16} {
+    \fill ({97+175*\k},{312-10.92*\a}) circle (3);
+    \fill ({97+175*\k},{312-10.92*\b}) circle (3);
+  }
+  \node[font=\small] at (445,77) {\halo{$y=20+4\cos\left(\dfrac{x}{2}\right)$}};
+  \node[font=\small] at (360,183) {\halo{MUD}};
+  \node[font=\small] at (178,270) {\halo{GOLD}};
+  \node at (440,232) {$C$};
+\end{tikzpicture}
+\end{document}

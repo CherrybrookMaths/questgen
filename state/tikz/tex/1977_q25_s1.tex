@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (190,543) -- (1270,543) node[right] {$x$};
+  \draw[->] (455,720) -- (455,105) node[above] {$y$};
+  \foreach \k in {1,2,3} {
+    \draw ({455+121*\k},533) -- ({455+121*\k},553);
+    \node[below] at ({455+121*\k},555) {$\k$};
+  }
+  \draw (445,427) -- (465,427);
+  \node[left] at (443,427) {$1$};
+  \draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=0.18:4.67,variable=\t] ({455+121*\t},{543-116*ln(\t)*ln(\t)});
+  \fill (576,543) circle (2.6);
+  \fill ({455+121*2.71828},427) circle (2.6);
+  \node[anchor=south east] at (782,412) {$(e,1)$};
+\end{tikzpicture}
+\end{document}

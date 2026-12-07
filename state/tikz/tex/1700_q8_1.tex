@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  % grid: 65.3 px per pi horizontally, 57 px per unit vertically; origin (557,367)
+  \foreach \t in {-8,...,8} \draw[black!20, line width=0.4pt] ({557+65.3*\t},0) -- ({557+65.3*\t},675);
+  \foreach \v in {-5,...,6} \draw[black!20, line width=0.4pt] (0,{367-57*\v}) -- (1136,{367-57*\v});
+  \draw[->] (0,367) -- (1136,367);
+  \draw[->] (557,675) -- (557,0);
+  % y tick labels (left of axis)
+  \foreach \v in {4,5,6} \node[anchor=east] at (553,{367-57*\v}) {$\v$};
+  \node[anchor=east] at (541,{367-57*3}) {$3$};
+  \node at (545,{367-57*2}) {$2$};
+  \node[anchor=east] at (553,{367-57*1}) {$1$};
+  \foreach \v in {-1,-2,-3,-4,-5} \node[anchor=east] at (553,{367-57*\v}) {$\v$};
+  \node[anchor=north east] at (553,371) {$0$};
+  % x tick labels below axis, nudged away from where the curve crosses
+  \foreach \t/\lab in {-8/-8\pi,-5/-5\pi,-2/-2\pi}
+    \node[anchor=north west, inner sep=1pt] at ({557+65.3*\t-9},372) {$\lab$};
+  \foreach \t/\lab in {1/\pi,4/4\pi,7/7\pi}
+    \node[anchor=north west, inner sep=1pt] at ({557+65.3*\t-6},372) {$\lab$};
+  % these three would touch their neighbours below: mirrored above the axis (21 Nov rule)
+  \foreach \t/\lab in {-7/-7\pi,-4/-4\pi,-1/-\pi}
+    \node[anchor=south east, inner sep=1pt] at ({557+65.3*\t+9},362) {$\lab$};
+  \foreach \t/\lab in {2/2\pi,5/5\pi,8/8\pi}
+    \node[anchor=north east, inner sep=1pt] at ({557+65.3*\t+6},372) {$\lab$};
+  \foreach \t/\lab in {-6/-6\pi,-3/-3\pi,3/3\pi,6/6\pi}
+    \node[anchor=north, inner sep=1pt] at ({557+65.3*\t},372) {$\lab$};
+  \draw[line width=0.9pt, smooth, samples=241, domain=-8.53:8.87] plot ({557+65.3*\x},{367-171*cos(120*\x)});
+\end{tikzpicture}
+\end{document}

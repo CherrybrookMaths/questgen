@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % axes (no arrowheads, as in the crop)
+  \draw (85,77) -- (188,77);
+  \draw (118,8) -- (118,162);
+  % asymptote y=-3
+  \draw[aux] (25,100) -- (248,100);
+  % hyperbola Y = 100 - 782/(X-118)
+  \draw[line width=0.9pt,<->] plot[domain=126.5:205,samples=90,smooth] (\x,{100-782/(\x-118)});
+  \draw[line width=0.9pt,<->] plot[domain=28:105,samples=90,smooth] (\x,{100+782/(118-\x)});
+  \fill (152,77) circle (1.6);
+  \node[font=\scriptsize] at (160,64) {$2$};
+  \node[font=\scriptsize] at (230,116) {$y=-3$};
+  \node[font=\scriptsize,anchor=west] at (122,158) {$x=0$};
+\end{tikzpicture}
+\end{document}

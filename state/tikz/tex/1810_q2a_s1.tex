@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+% region y < sqrt(81-x^2): below the semicircle, |x|<=9, unbounded below
+\path[shade hatch] (10,183) arc[start angle=180, end angle=360, radius=92] -- (194,275) -- (10,275) -- cycle;
+\draw[aux] (10,183) arc[start angle=180, end angle=360, radius=92];
+\draw[->] (0,183) -- (225,183) node[right] {$x$};
+\draw[->] (102,310) -- (102,55) node[above] {$y$};
+\draw[->] (150,282) -- (150,318);
+\node[anchor=south east] at (99,91) {\halo{$9$}};
+\node[anchor=north west] at (196,186) {\halo{$9$}};
+\end{tikzpicture}
+\end{document}

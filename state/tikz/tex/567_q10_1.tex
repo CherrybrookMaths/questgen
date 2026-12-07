@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-10,...,20}{\pgfmathsetmacro\X{350+31.25*\i}\draw[black!22,line width=0.4pt] (\X,65.5)--(\X,797.9);}
+\foreach \j in {-7,...,20}{\pgfmathsetmacro\Y{608-27.125*\j}\draw[black!22,line width=0.4pt] (37.5,\Y)--(975,\Y);}
+\foreach \i in {-8,-4,4,8,12,16,20}{\pgfmathsetmacro\X{350+31.25*\i}\draw[black!50,line width=0.4pt] (\X,65.5)--(\X,797.9);}
+\foreach \j in {-4,4,8,12,16,20}{\pgfmathsetmacro\Y{608-27.125*\j}\draw[black!50,line width=0.4pt] (37.5,\Y)--(975,\Y);}
+\draw[<->] (10,608)--(1000,608);
+\draw[<->] (350,810)--(350,40);
+\node[anchor=west,inner sep=1pt] at (1004,608) {$x$};
+\node[anchor=south,inner sep=1pt] at (350,36) {$y$};
+\end{tikzpicture}
+\end{document}

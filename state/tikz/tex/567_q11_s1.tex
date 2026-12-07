@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (15,405)--(860,405);
+\draw[<->] (437,760)--(437,50);
+\foreach \i in {-10,...,10}{\pgfmathsetmacro\X{437+38*\i}\draw (\X,400)--(\X,410);}
+\foreach \j in {-10,...,10}{\pgfmathsetmacro\Y{405-31.2*\j}\draw (432,\Y)--(442,\Y);}
+\draw[aux] (475,50)--(475,760);
+\draw[aux] (551,50)--(551,760);
+\def\f#1{(5-3*#1)/((#1-1)*(#1-3))}
+\draw[line width=0.9pt,<->] plot[smooth,samples=40,domain=-10.8:0] ({437+38*\x},{405-31.2*\f{\x}}) -- plot[smooth,samples=50,domain=0:0.904] ({437+38*\x},{405-31.2*\f{\x}});
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=1.0803:2.833] ({437+38*\x},{405-31.2*\f{\x}});
+\draw[line width=0.9pt,<->] plot[smooth,samples=50,domain=3.183:4.5] ({437+38*\x},{405-31.2*\f{\x}}) -- plot[smooth,samples=40,domain=4.5:11] ({437+38*\x},{405-31.2*\f{\x}});
+\begin{scope}[every node/.style={font=\small,inner sep=1pt}]
+\foreach \i in {-10,-5,5}{\node[anchor=north] at ({437+38*\i},412) {$\i$};}
+\node[anchor=south] at ({437+38*10},398) {$10$};
+\foreach \j in {10,5,-5,-10}{\node[anchor=east] at (429,{405-31.2*\j}) {$\j$};}
+\node[anchor=west] at (866,405) {$x$};
+\node[anchor=south] at (437,46) {$y$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

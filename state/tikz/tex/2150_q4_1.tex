@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path[shade hatch reverse] (145,265) -- plot[domain=0:6,samples=90,smooth] ({145+66.3*\x},{265-10.2*(\x*\x-2*\x-8)}) -- (543,265) -- cycle;
+\draw (543,265)--(543,{265-10.2*16});
+\draw[->] (85,265)--(605,265);
+\draw[->] (145,362)--(145,38);
+\draw (543,265)--(543,274);
+\node[anchor=north,font=\small] at (543,276) {$6$};
+\node[anchor=west,font=\small] at (608,265) {$x$};
+\node[anchor=south,font=\small] at (145,34) {$y$};
+\draw[->,line width=0.9pt] plot[domain=0:6.53,samples=90,smooth] ({145+66.3*\x},{265-10.2*(\x*\x-2*\x-8)});
+\end{tikzpicture}
+\end{document}
