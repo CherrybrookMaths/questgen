@@ -1983,3 +1983,9 @@ _c41(17422, r'PQ &= 5.3-2.7 \\ &= 2.6 \text{ km}', r'PQ &= 5.316-2.662 \\ &= 2.6
 _c41(17502, r'=2.559\ldots', r'=2.5559\ldots')                                                    # 2025 William Clarke AT2 Q3(c)
 _c41(17502, r't\approx 3.15\text{ am (nearest minute)}', r't\approx 3{:}15\text{ am (nearest minute)}')
 db.commit(); print('done C41 (b23)')
+# C41b (b23, 7 Dec): 2025 Glenwood AT4 Q21 solution names a completed table that the import never made (integrity blocker); values from the solution's own line t = 1200/N
+if not db.execute("select 1 from data_tables where id='1986_q21_s1_t'").fetchone():
+    db.execute("insert into data_tables (id, owner_table, owner_id, caption, header_rows, label_col, rows_json, source_latex, spans_json) values (?,?,?,?,?,?,?,?,?)",
+               ('1986_q21_s1_t', 'solutions', 17426, 'completed table of values of t against N', 0, 1,
+                '[["N", "10", "30", "60", "120"], ["t", "120", "40", "20", "10"]]', None, '[]'))
+db.commit(); print('done C41b (b23)')
