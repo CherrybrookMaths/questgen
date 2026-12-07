@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.44704cm, y=0.42418cm]
+  \foreach \i in {-5,...,5} \draw[black!30, line width=0.5pt] (\i,-5) -- (\i,5);
+  \foreach \j in {-5,-4.5,...,5} \draw[black!30, line width=0.5pt] (-5,\j) -- (5,\j);
+  \draw[<->] (-5.4,0) -- (5.4,0);
+  \draw[<->] (0,-5.4) -- (0,5.2);
+  \node[anchor=west, inner sep=1pt, font=\scriptsize] at (5.42,0) {$x$};
+  \node[anchor=south, inner sep=1pt, font=\scriptsize] at (-0.15,5.25) {$y$};
+  \foreach \i in {-5,...,-1,2,3,4,5} {
+    \draw (\i,-0.12) -- (\i,0.12);
+    \node[font=\scriptsize] at (\i,-0.45) {$\i$};
+  }
+  \draw (1,-0.12) -- (1,0.12);
+  \node[font=\scriptsize] at (1,0.45) {$1$};
+  \foreach \j in {-5,-4.5,...,-0.5,0.5,1,...,5} \draw (-0.12,\j) -- (0.12,\j);
+  \foreach \j in {-5,-4,2,3,4,5}
+    \node[anchor=east, font=\scriptsize, inner sep=1pt] at (-0.15,\j) {$\j$};
+  \node[anchor=east, font=\scriptsize, inner sep=1pt] at (-0.45,-1) {$-1$};
+  \foreach \j in {-3,-2,1}
+    \node[anchor=west, font=\scriptsize, inner sep=1pt] at (0.15,\j) {$\j$};
+  \draw (0,0) circle[radius=0.07cm];
+  % given y=f(x) (grey) and y=2f(x)-4 (black)
+  \draw[black!55, line width=0.9pt, <-] plot[domain=-2.9:5.4, samples=90, smooth] (\x,{2+(\x-2)^3/16});
+  \draw[line width=0.9pt, <->] plot[domain=-1.42:5, samples=90, smooth] (\x,{(\x-2)^3/8});
+  \foreach \p in {(0,-1),(2,0),(4,1)} \fill \p circle[radius=1.4pt];
+\end{tikzpicture}
+\end{document}

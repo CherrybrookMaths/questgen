@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % minor grid every 0.4 student
+  \foreach \k in {1,...,49} {
+    \pgfmathsetmacro\yy{828-38.65*0.4*\k}
+    \draw[black!30, line width=0.25pt] (157,\yy) -- (930,\yy);
+  }
+  \foreach \k in {1,...,10} {
+    \pgfmathsetmacro\yy{828-38.65*2*\k}
+    \draw[black!60, line width=0.4pt] (157,\yy) -- (930,\yy);
+  }
+  \foreach \xx in {310,387.5,465,542.5,620,697.5,775,852.5} \draw[black!60, line width=0.4pt] (\xx,55) -- (\xx,828);
+  % bar
+  \draw[fill=black!25] (172,828) rectangle (294,55);
+  % axes
+  \draw (157,55) -- (157,828) -- (930,828) -- (930,55);
+  \foreach \k in {0,...,10} {
+    \pgfmathsetmacro\yy{828-38.65*2*\k}
+    \draw (149,\yy) -- (157,\yy);
+    \draw (930,\yy) -- (938,\yy);
+    \pgfmathtruncatemacro\lab{2*\k}
+    \pgfmathtruncatemacro\pc{10*\k}
+    \node[anchor=east] at (143,\yy) {\lab};
+    \node[anchor=west] at (943,\yy) {\pc\%};
+  }
+  % cumulative line
+  \draw[line width=0.9pt] (233,518.8) -- (388,302.4) -- (543,178.7) -- (698,85.9) -- (853,55);
+  \foreach \p in {(233,518.8),(388,302.4),(543,178.7),(698,85.9),(853,55)} \fill \p circle (4);
+  \node at (238,560) {\halo{40\%}};
+  \node at (350,280) {\halo{68\%}};
+  \node at (505,157) {\halo{84\%}};
+  \node at (664,58) {\halo{96\%}};
+  \node at (848,24) {100\%};
+  % category labels
+  \foreach \xx/\t in {233/Dogs,388/Cats,543/Birds,698/Goats,853/Fish} \node[font=\footnotesize\bfseries] at (\xx,866) {\t};
+  \node at (540,930) {Favourite pet};
+  \node[rotate=90] at (20,440) {Students};
+  \node[rotate=90] at (1072,440) {Cumulative Percentage};
+\end{tikzpicture}
+\end{document}

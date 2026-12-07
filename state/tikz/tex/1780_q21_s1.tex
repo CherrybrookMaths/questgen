@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor grid (R every 0.2, T every 2)
+\foreach \i in {1,...,30} {\ifnum\numexpr\i-(\i/5)*5\relax=0\else
+  \draw[black!15,line width=0.3pt] ({93+23.4*\i},741)--({93+23.4*\i},38);\fi}
+\foreach \v in {2,4,...,40} {\ifnum\numexpr\v-(\v/10)*10\relax=0\else
+  \draw[black!15,line width=0.3pt] (93,{741-16.975*\v})--(807,{741-16.975*\v});\fi}
+% major grid
+\foreach \v in {1,...,6} \draw[black!45,line width=0.4pt] ({93+117*\v},741)--({93+117*\v},38);
+\foreach \v in {10,20,30,40} \draw[black!45,line width=0.4pt] (93,{741-16.975*\v})--(807,{741-16.975*\v});
+% axes
+\draw[->] (93,741)--(814,741);
+\draw[->] (93,741)--(93,26);
+\foreach \i in {1,...,30} \draw ({93+23.4*\i},741)--({93+23.4*\i},747);
+\foreach \v in {2,4,...,40} \draw (93,{741-16.975*\v})--(87,{741-16.975*\v});
+\foreach \v in {0,...,6} \node[font=\scriptsize] at ({93+117*\v},770) {\v};
+\foreach \v in {0,10,20,30,40} \node[font=\scriptsize,anchor=east] at (79,{741-16.975*\v}) {\v};
+\node[font=\large] at (74,26) {$T$};
+\node[font=\large] at (808,714) {$R$};
+% T = 36/R
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=0.92:6.45,variable=\r] ({93+117*\r},{741-16.975*36/\r});
+\foreach \r in {1,...,6} \fill ({93+117*\r},{741-16.975*36/\r}) circle[radius=1.4pt];
+\end{tikzpicture}
+\end{document}

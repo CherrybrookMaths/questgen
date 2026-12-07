@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade] plot[domain=0:2,smooth,samples=60] ({152+235*\x},{399-140*\x*(\x-1)}) -- cycle;
+\draw[->] (35,399) -- (775,399);
+\draw[->] (152,470) -- (152,45);
+\draw[line width=0.9pt] plot[domain=-0.5:2.16,smooth,samples=90] ({152+235*\x},{399-140*\x*(\x-1)});
+\draw[line width=0.9pt] (34.5,469) -- (739.5,49);
+\node[anchor=west] at (780,402) {$x$};
+\node[anchor=south] at (152,42) {$y$};
+\node at (88,415) {$O$};
+\node[anchor=south east] at (614,116) {$P$};
+\node[anchor=west] at (668,112) {$y=kx$};
+\node[anchor=west] at (516,296) {$y=x(x-k)$};
+\end{tikzpicture}
+\end{document}

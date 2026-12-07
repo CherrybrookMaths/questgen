@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.4135cm,y=1.2cm]
+\draw[black!10,line width=0.3pt,step=0.2] (-4.07,-6.06) grid (6.08,4.09);
+\draw[black!35,line width=0.4pt,step=1] (-4.07,-6.06) grid (6.08,4.09);
+\draw[->] (-4.1,0) -- (6.13,0);
+\draw[->] (0,-6.1) -- (0,4.13);
+\node[anchor=west] at (6.15,0) {$x$};
+\node[anchor=south] at (0,4.15) {$y$};
+\foreach \k in {-4,-3,-2,-1,1,2,3,4,5,6} \node[anchor=north] at (\k,-0.08) {$\k$};
+\foreach \k in {-6,-5,-4,-3,-2,-1,1,2,3,4} \node[anchor=east] at (-0.1,\k) {$\k$};
+\draw[line width=0.9pt] plot[domain=-6.06:1.7918,smooth,samples=90,variable=\t] ({exp(\t)},{\t});
+\end{tikzpicture}
+\end{document}

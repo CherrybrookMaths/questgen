@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  tickmark/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw (0,-4pt) -- (0,4pt);}}}]
+  % triangle AXO
+  \draw (373,173) -- (496,173) -- (496,30) -- cycle;
+  \node[font=\large] at (518,28) {$O$};
+  \node[font=\large] at (514,176) {$X$};
+  \node[font=\large] at (356,173) {$A$};
+  \node[font=\large] at (418,88) {$1$};
+  \node[font=\large] at (514,100) {$x$};
+  \node at (434,200) {$\sqrt{1-x^2}$};
+  % square base ABCD
+  \draw[tickmark] (82,435) -- (266,435);
+  \draw[tickmark] (266,435) -- (266,249);
+  \draw[tickmark] (266,249) -- (82,249);
+  \draw[tickmark] (82,249) -- (82,435);
+  \draw[aux] (82,435) -- (266,249);
+  \node[pt] at (174,342) {};
+  \node[font=\large] at (198,350) {$X$};
+  \node[font=\large] at (58,243) {$D$};
+  \node[font=\large] at (284,240) {$C$};
+  \node[font=\large] at (60,455) {$A$};
+  \node[font=\large] at (282,455) {$B$};
+  % right triangle ABC
+  \draw[tickmark] (350,391) -- (479,391);
+  \draw[tickmark] (479,391) -- (479,272);
+  \draw (350,391) -- (479,272);
+  \draw (467,391) -- (467,379) -- (479,379);
+  \node[font=\large] at (330,400) {$A$};
+  \node[font=\large] at (496,400) {$B$};
+  \node[font=\large] at (496,258) {$C$};
+  \node[rotate=42.7] at (395,312) {$2\sqrt{1-x^2}$};
+\end{tikzpicture}
+\end{document}

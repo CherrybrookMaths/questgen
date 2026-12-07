@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={v(\t)=(\t-395)/100;}]
+  \draw[<->] (12,252)--(570,252);
+  \draw[<->] (160,468)--(160,36);
+  \node at (583,254) {$t$};
+  \node at (160,16) {$x$};
+  \draw (153,105)--(167,105); \node[anchor=west] at (169,105) {$4$};
+  \draw (258,246)--(258,258); \node at (258,282) {$2$};
+  \draw (395,246)--(395,258); \node at (395,282) {$4$};
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=153:470] plot (\x,{252+390*(v(\x)*v(\x)*v(\x)/3+0.715*v(\x)*v(\x))});
+\end{tikzpicture}
+\end{document}

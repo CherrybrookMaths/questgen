@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (C) at (0,0);
+  \coordinate (A) at ({3.5*cos(-160)},{3.5*sin(-160)});
+  \coordinate (B) at ({6*cos(-40)},{6*sin(-40)});
+  \draw (A) -- (C) -- (B) -- cycle;
+  \draw[->] (C) -- (0,2.1) node[anchor=south] {N};
+  % angle ACB
+  \draw (C) ++(200:0.45) arc[start angle=200, end angle=320, radius=0.45];
+  \node at (270:0.82) {$120^\circ$};
+  % bearings
+  \draw[->] (0,0.6) arc[start angle=90, end angle=-40, radius=0.6];
+  \node at (45:1.1) {$130^\circ$};
+  \draw[->] (0,1.6) arc[start angle=90, end angle=-160, radius=1.6];
+  \node at (-150:2.25) {$250^\circ$};
+  % labels
+  \node[anchor=east] at ($(A)+(-0.08,0)$) {$A$};
+  \node[anchor=west] at ($(B)+(0.08,0)$) {$B$};
+  \node[anchor=south east] at (-0.1,0.08) {$C$};
+  \node[anchor=south east] at (-2.3,-0.65) {$x$ km};
+  \node[anchor=south west] at (2.5,-1.9) {$3x$ km};
+  \node[anchor=north east] at (0.4,-2.75) {$100\sqrt{13}$ km};
+  \node[anchor=north west, font=\small\bfseries] at (-3.6,2.3) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

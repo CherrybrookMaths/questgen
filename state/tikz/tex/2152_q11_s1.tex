@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(478,162)},x=158*0.0127cm,y=158*0.0127cm]
+  \foreach \i in {-30,...,9} \draw[black!10,line width=0.4pt] (\i/10,-1.38) -- (\i/10,1.025);
+  \foreach \j in {-13,...,10} \draw[black!10,line width=0.4pt] (-3.03,\j/10) -- (0.96,\j/10);
+  \foreach \i in {-6,...,-1,1} \draw[black!30,line width=0.4pt] (\i/2,-1.38) -- (\i/2,1.025);
+  \foreach \j in {-2,-1,1,2} \draw[black!30,line width=0.4pt] (-3.03,\j/2) -- (0.96,\j/2);
+  \draw (-3.03,0) -- (0.96,0);
+  \draw (0,-1.38) -- (0,1.025);
+  \foreach \i in {-2.5,-1.5,-1,-0.5,0.5} \node[anchor=north,font=\scriptsize,inner sep=0pt] at (\i,-0.05) {$\i$};
+  \node[anchor=north east,font=\scriptsize,inner sep=0pt] at (-2.025,-0.03) {$-2$};
+  \node[anchor=north east,font=\scriptsize,inner sep=0pt] at (-0.1,-0.03) {$0$};
+  \foreach \j in {1,0.5,-1} \node[anchor=east,font=\scriptsize,inner sep=0pt] at (-0.04,\j) {$\j$};
+  \node[anchor=west,font=\scriptsize,inner sep=0pt] at (0.04,-0.5) {$-0.5$};
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=-2.42:0.42] (\x,{\x*(\x+2)});
+\end{scope}
+\end{tikzpicture}
+\end{document}

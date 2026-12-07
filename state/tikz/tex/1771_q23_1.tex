@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (H) at (315,270);
+\draw (H) circle[radius=245];
+\draw (H) -- (188,560);
+\draw (H) -- (442,560);
+\foreach \k in {1,...,15} \draw[fill=white] ($(H)+({90+22.5*\k}:245)$) ellipse[x radius=20,y radius=12];
+\draw[fill=black!40] (284,518) rectangle (349,560);
+\draw[fill=white] (316,510) ellipse[x radius=18,y radius=10];
+\fill (316,514) circle[radius=3.5];
+\fill (H) circle[radius=7];
+\draw (30,560) -- (588,560);
+\node[anchor=west,font=\footnotesize] at (592,557) {ground level};
+\draw[->] (462,535) -- (352,535);
+\node[anchor=west,font=\footnotesize] at (466,535) {platform};
+\node at (320,450) {Car $C$};
+\draw[->] (320,463) -- (318,499);
+\node at (253,458) {$X$};
+\draw (268,476) -- (312,512);
+\node[anchor=south] at (316,10) {$Z$};
+\draw[->] (505,292) .. controls (505,180) and (430,100) .. (302,100);
+\end{tikzpicture}
+\end{document}

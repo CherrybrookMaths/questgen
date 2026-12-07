@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{38.81}
+\foreach \k in {0,...,21} \draw[black!35,line width=0.5pt] ({150+\k*\u},10) -- ({150+\k*\u},230);
+\draw[black!35,line width=0.5pt] (150,10) -- (965,10);
+\draw[black!35,line width=0.5pt] (150,118) -- (965,118);
+\draw (150,230) -- (965,230);
+\foreach \k in {0,...,21} {\draw ({150+\k*\u},230) -- ({150+\k*\u},243);
+  \node at ({150+\k*\u},274) {$\k$};}
+\node at (557,330) {Number of eggs per day};
+\node at (85,60) {Flock 1};
+\node at (85,174) {Flock 2};
+\begin{scope}[line width=0.9pt]
+\draw ({150+4*\u},60) -- ({150+7*\u},60) ({150+15*\u},60) -- ({150+18*\u},60);
+\draw ({150+4*\u},38) -- ({150+4*\u},82) ({150+18*\u},38) -- ({150+18*\u},82);
+\draw ({150+7*\u},17) rectangle ({150+15*\u},102);
+\draw ({150+11*\u},17) -- ({150+11*\u},102);
+\draw ({150+6*\u},174) -- ({150+8*\u},174) ({150+16*\u},174) -- ({150+20*\u},174);
+\draw ({150+6*\u},152) -- ({150+6*\u},196) ({150+20*\u},152) -- ({150+20*\u},196);
+\draw ({150+8*\u},132) rectangle ({150+16*\u},215);
+\draw ({150+10*\u},132) -- ({150+10*\u},215);
+\end{scope}
+\end{tikzpicture}
+\end{document}

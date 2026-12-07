@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% table of values
+\draw (312,18) rectangle (838,172);
+\draw (312,96)--(838,96);
+\foreach \x in {418,522,628,733} \draw (\x,18)--(\x,172);
+\node at (365,57) {$N$};
+\node at (365,134) {$t$};
+\node at (470,57) {10};
+\node at (575,57) {30};
+\node at (680,57) {60};
+\node at (785,57) {120};
+\node at (470,134) {120};
+% grid
+\foreach \i in {1,...,14} \draw[black!35, line width=0.5pt] (220,{808-42.214*\i}) -- (929,{808-42.214*\i});
+\foreach \i in {1,2,4,5,7,8,10,11,12} \draw[black!35, line width=0.5pt] ({220+59.083*\i},808) -- ({220+59.083*\i},217);
+\foreach \i in {3,6,9} \draw ({220+59.083*\i},808) -- ({220+59.083*\i},217);
+\draw (220,217) -- (220,808) -- (929,808);
+% ticks and tick labels
+\foreach \j in {0,...,7} {
+  \draw (205,{808-84.428*\j}) -- (220,{808-84.428*\j});
+  \pgfmathtruncatemacro\v{20*\j}
+  \node[anchor=east] at (198,{808-84.428*\j}) {\v};
+}
+\foreach \i in {0,...,12} \draw ({220+59.083*\i},808) -- ({220+59.083*\i},823);
+\foreach \j in {0,...,4} {
+  \pgfmathtruncatemacro\v{30*\j}
+  \node at ({220+177.25*\j},858) {\v};
+}
+\node[rotate=90] at (35,510) {Time in minutes ($t$)};
+\node at (560,928) {Number of ants, $N$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={g(\x)=461-403*exp(-0.5*((\x-414)/102)^2);}]
+\fill[shade] (5,461) -- plot[domain=5:517,smooth,samples=70] (\x,{g(\x)}) -- (517,461) -- cycle;
+\draw[->] (5,461) -- (828,461);
+\draw[->] (414,508) -- (414,5);
+\draw[line width=0.9pt] plot[domain=5:815,smooth,samples=90] (\x,{g(\x)});
+\draw[line width=0.9pt] (517,461) -- (517,{g(517)});
+\node at (517,490) {$z$};
+\end{tikzpicture}
+\end{document}

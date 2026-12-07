@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X{32.44}\def\Y{49.17}
+\foreach \k in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24} \draw[black!25,line width=0.4pt] ({57+\k*\X},72) -- ({57+\k*\X},662);
+\foreach \k in {5,10,15,20,25} \draw[black!55,line width=0.5pt] ({57+\k*\X},72) -- ({57+\k*\X},662);
+\foreach \k in {1,...,12} \draw[black!55,line width=0.5pt] (57,{662-\k*\Y}) -- (868,{662-\k*\Y});
+\draw[->] (40,662) -- (895,662);
+\draw[->] (57,675) -- (57,48);
+\foreach \k in {1,...,24} \draw ({57+\k*\X},652) -- ({57+\k*\X},672);
+\foreach \k in {5,10,...,25} \node at ({57+\k*\X},692) {$\k$};
+\foreach \k in {1,...,12} {\draw (47,{662-\k*\Y}) -- (67,{662-\k*\Y}); \node[anchor=east] at (45,{662-\k*\Y}) {$\k$};}
+\node at (57,22) {$D$};
+\node at (907,664) {$t$};
+\end{tikzpicture}
+\end{document}

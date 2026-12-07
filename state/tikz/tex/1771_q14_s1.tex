@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.9685cm,y=0.9906cm,font=\large]
+\fill[shade hatch] (-1,0)--(-1,6)--(0.5,0)--cycle;
+\fill[shade hatch] (0.5,0)--(3,10)--(3,0)--cycle;
+\draw[aux] (-1,0)--(-1,6);
+\draw[aux] (3,0)--(3,10);
+\draw[->] (-2.6,0)--(4.6,0) node[right]{$x$};
+\draw[->] (0,-0.9)--(0,11.4) node[above]{$y$};
+\foreach \x in {-2,-1,1,2,3,4} \draw (\x,0.12)--(\x,-0.12) node[below]{$\x$};
+\draw (0.5,0.12)--(0.5,-0.12) node[below]{$\dfrac{1}{2}$};
+\foreach \y in {4,...,10} {\draw (0.05,\y)--(-0.05,\y); \node[anchor=east,inner sep=2pt] at (-0.06,\y) {$\y$};}
+\draw (0.05,3)--(-0.05,3); \node[anchor=west,inner sep=2pt] at (0.06,3) {$3$};
+\foreach \y in {1,2} {\draw (0.05,\y)--(-0.05,\y); \node[anchor=east,inner sep=2pt] at (-0.06,\y) {\halo{$\y$}};}
+\draw[line width=0.9pt] (-1.7,8.8)--(0.5,0)--(3.15,10.6);
+\node[pt] at (-1,6) {}; \node[pt] at (2,6) {}; \node[pt] at (3,10) {}; \node[pt] at (0,2) {}; \node[pt] at (0.5,0) {};
+\node[anchor=north east] at (-1.03,5.95) {$(-1,6)$};
+\node[anchor=south east] at (1.97,6.05) {$(2,6)$};
+\node[anchor=north west] at (3.03,9.95) {$(3,10)$};
+\end{tikzpicture}
+\end{document}

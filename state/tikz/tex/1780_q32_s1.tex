@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.355cm,y=1.143cm]
+\draw[black!10,line width=0.3pt,step=0.2] (-4.07,-6.04) grid (6.07,4.03);
+\draw[black!35,line width=0.4pt,step=1] (-4.07,-6.04) grid (6.07,4.03);
+\draw[->] (-4.1,0) -- (6.12,0);
+\draw[->] (0,-6.1) -- (0,4.12);
+\node[anchor=west] at (6.14,0) {$x$};
+\node[anchor=south] at (0,4.14) {$y$};
+\foreach \k in {-4,-2,-1,1,2,3,4,5,6} \node[anchor=north] at (\k,-0.08) {$\k$};
+\node[anchor=north east] at (-3.04,-0.08) {$-3$};
+\foreach \k in {-6,-5,-4,-3,-2,-1,1,2,3,4} \node[anchor=east] at (-0.1,\k) {$\k$};
+\draw[aux] (-3,4.25) -- (-3,-6.1);
+\node[anchor=south] at (-3,4.27) {$x=-3$};
+\draw[line width=0.9pt] plot[domain=-6.04:1.7918,smooth,samples=90,variable=\t] ({exp(\t)},{\t});
+\draw[line width=0.9pt] plot[domain=-12:2.1972,smooth,samples=90,variable=\t] ({-3+exp(\t)},{\t/2});
+\node[pt] at (-2,0) {};
+\node[pt] at (0,0.5493) {};
+\node[anchor=west] at (6.15,1.95) {$y=\ln x$};
+\node[anchor=west] at (6.15,1.0) {$y=\dfrac{\ln(x+3)}{2}$};
+\end{tikzpicture}
+\end{document}

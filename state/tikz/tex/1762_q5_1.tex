@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={v(\t)=(\t-420)/100;}]
+  \draw[<->] (10,369)--(808,369);
+  \draw[<->] (408,695)--(408,40);
+  \node at (821,370) {$t$};
+  \node at (408,20) {$v$};
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=322:716] plot (\x,{373+286.5*(v(\x)*v(\x)*v(\x)/3-0.86*v(\x)*v(\x))});
+  \fill (625,160.3) circle [radius=5];
+  \node[anchor=west] at (634,158) {$\boldsymbol{P}$};
+\end{tikzpicture}
+\end{document}

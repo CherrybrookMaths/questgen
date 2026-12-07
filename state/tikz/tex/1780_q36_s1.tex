@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+ declare function={hl(\u)=480*(sqrt(0.6+\u*\u)-0.774597)+5.3*pow(tan(\u r),2);
+ hr(\u)=65*(6*pow(\u/0.7854,2)-8*pow(\u/0.7854,3)+3*pow(\u/0.7854,4));
+ hs(\u)=65+179*pow(\u-0.7854,3)*sqrt(tan(\u r));}]
+\draw[aux] (107,50) -- (107,930);
+\draw[aux] (959.6,50) -- (959.6,930);
+\draw[->] (95,570) -- (1015,570);
+\draw[->] (533,915) -- (533,105);
+\node[anchor=west] at (1018,570) {$x$};
+\node[anchor=south] at (533,100) {$y$};
+\foreach \xx in {107,319.4,746.6,959.6} \draw (\xx,562) -- (\xx,578);
+\node[anchor=north east] at (103,582) {$-\dfrac{\pi}{2}$};
+\node[anchor=north] at (319.4,582) {$-\dfrac{\pi}{4}$};
+\node[anchor=north] at (746.6,582) {$\dfrac{\pi}{4}$};
+\node[anchor=north west] at (964,582) {$\dfrac{\pi}{2}$};
+\node[anchor=north east] at (526,576) {$0$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=50,domain=-1.353:0] ({533+272*\x},{570-hl(\x)})
+  -- plot[smooth,samples=30,domain=0:0.7854] ({533+272*\x},{570-hr(\x)})
+  -- plot[smooth,samples=40,domain=0.7854:1.52] ({533+272*\x},{570-hs(\x)});
+\node[pt] at (533,570) {};
+\node[pt] at (746.6,505) {};
+\node[anchor=south] at (746.6,488) {$\left(\dfrac{\pi}{4},e^{-\pi}\right)$};
+\end{tikzpicture}
+\end{document}

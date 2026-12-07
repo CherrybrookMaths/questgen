@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{21.65}
+\fill[shade] plot[domain=-1:4,samples=60,smooth] ({162+\u*\x},{497-\u*(17-\x*\x)}) -- plot[domain=4:-1,samples=60,smooth] ({162+\u*\x},{497-\u*((\x-3)*(\x-3))}) -- cycle;
+\foreach \k in {-3,...,7} \draw[black!25,line width=0.4pt] ({162+43.3*\k},0) -- ({162+43.3*\k},585);
+\foreach \k in {-2,...,11} \draw[black!25,line width=0.4pt] (30,{497-43.3*\k}) -- (465,{497-43.3*\k});
+\draw[<->] (162,585) -- (162,8);
+\draw[->] (30,497) -- (470,497);
+\draw[line width=0.9pt] plot[domain=-3:4.6,samples=90,smooth] ({162+\u*\x},{497-\u*(17-\x*\x)});
+\draw[line width=0.9pt] plot[domain=-1.74:5,samples=90,smooth] ({162+\u*\x},{497-\u*((\x-3)*(\x-3))});
+\node at (146,45) {$y$};
+\node at (437,517) {$x$};
+\node at (143,527) {$0$};
+\end{tikzpicture}
+\end{document}

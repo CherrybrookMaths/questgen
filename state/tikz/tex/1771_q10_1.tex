@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (235,769) -- (860,769);
+\draw[<->] (458,908) -- (458,5);
+\foreach \x/\t in {284/-2,806/4} {\draw (\x,763)--(\x,775); \node[font=\scriptsize] at (\x,788) {$\t$};}
+\draw (632,763)--(632,775); \node[font=\scriptsize] at (619,788) {$2$};
+\node[font=\scriptsize] at (446,788) {$0$};
+\foreach \y/\t in {595/2,421/4,247/6,73/8} {\draw (452,\y)--(464,\y); \node[font=\scriptsize] at (443,\y) {$\t$};}
+\node[font=\small] at (836,812) {$x$};
+\node[font=\small] at (428,36) {$y$};
+\node[font=\fontsize{16}{19}\selectfont] at (275,328) {$y=f'(x)$};
+\draw[<->,line width=0.9pt] (380,13) -- (675,902);
+\end{tikzpicture}
+\end{document}

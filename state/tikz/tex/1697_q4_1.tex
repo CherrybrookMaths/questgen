@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % axes and plot-area rules
+  \draw (63,14) -- (63,350);
+  \draw (63,14) -- (737,14);
+  \draw (63,181) -- (737,181);
+  \draw (63,350) -- (737,350);
+  \foreach \v in {-100,-80,...,100} {
+    \draw (59,{181-1.68*\v}) -- (63,{181-1.68*\v});
+    \node[anchor=east, inner sep=1pt, font=\fontsize{4.2}{5}\selectfont] at (56,{181-1.68*\v}) {$\v$};
+  }
+  \foreach \n in {1,...,20} \draw ({64+35.375*(\n-1)},181) -- ({64+35.375*(\n-1)},185);
+  \foreach \n in {3,9,11,13,15,17,19}
+    \node[font=\fontsize{4.2}{5}\selectfont] at ({64+35.375*(\n-1)},193) {$\n$};
+  \foreach \n in {5,7}
+    \node[font=\fontsize{4.2}{5}\selectfont] at ({64+35.375*(\n-1)},171) {$\n$};
+  % title centred over the plot area
+  \node[font=\fontsize{4.8}{6}\selectfont\bfseries] at (400,41) {Arithmetic Terms and Sums};
+  % term
+  \draw[line width=0.9pt] plot[domain=1:20, samples=20] ({64+35.375*(\x-1)},{181-1.68*(3*\x-23)});
+  \foreach \n in {1,...,20}
+    \node[diamond, fill, inner sep=0.9pt] at ({64+35.375*(\n-1)},{181-1.68*(3*\n-23)}) {};
+  % sum
+  \draw[aux, line width=0.9pt] plot[domain=1:18, samples=18] ({64+35.375*(\x-1)},{181-1.68*(\x*(3*\x-43)/2)});
+  \foreach \n in {1,...,18}
+    \node[rectangle, fill, inner sep=1.1pt] at ({64+35.375*(\n-1)},{181-1.68*(\n*(3*\n-43)/2)}) {};
+  % legend
+  \draw (600,208) rectangle (690,240);
+  \draw[line width=0.9pt] (606,217) -- (638,217);
+  \node[diamond, fill, inner sep=0.9pt] at (622,217) {};
+  \node[anchor=west, inner sep=1pt, font=\fontsize{4.2}{5}\selectfont] at (647,217) {Term};
+  \draw[aux, line width=0.9pt] (606,233) -- (638,233);
+  \node[rectangle, fill, inner sep=1.1pt] at (622,233) {};
+  \node[anchor=west, inner sep=1pt, font=\fontsize{4.2}{5}\selectfont] at (647,233) {Sum};
+\end{tikzpicture}
+\end{document}

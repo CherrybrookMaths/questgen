@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (512,38); \coordinate (B) at (178,205); \coordinate (C) at (512,205);
+\coordinate (D) at (178,370); \coordinate (E) at (512,370); \coordinate (F) at (97,535);
+\fill[shade] (D) -- (F) -- (E) -- cycle;
+\draw[aux] (88,205) -- (C);
+\draw[aux] (88,370) -- (D);
+\draw (D) -- (E);
+\draw (A) -- (B) -- (D);
+\draw (A) -- (E);
+\draw (F) -- (B); \draw (F) -- (A); \draw (F) -- (D); \draw (F) -- (E);
+\draw (497,205) -- (497,190) -- (512,190);
+\draw (497,370) -- (497,355) -- (512,355);
+% 8 m
+\draw[->] (97,270) -- (97,205); \draw[->] (97,306) -- (97,370);
+\node at (97,288) {$8$ m};
+% 11 m
+\draw[->] (578,204) -- (578,38); \draw[->] (578,240) -- (578,370);
+\draw (566,38) -- (590,38); \draw (566,370) -- (590,370);
+\node at (578,222) {$11$ m};
+% angles
+\draw (F) ++(-63.85:90) arc[start angle=-63.85,end angle=-76.2,radius=90];
+\draw[->] (82,450) -- (126,450);
+\node[anchor=east] at (82,450) {$65^\circ$};
+\draw (F) ++(-21.7:80) arc[start angle=-21.7,end angle=-50.1,radius=80];
+\node at (204,460) {\halo{$55^\circ$}};
+% labels
+\node[anchor=south east] at (507,36) {$A$};
+\node[anchor=south east] at (174,203) {$B$};
+\node[anchor=west] at (520,190) {$C$};
+\node[anchor=south west] at (182,368) {$D$};
+\node[anchor=west] at (518,362) {$E$};
+\node[anchor=north] at (97,539) {$F$};
+\node[font=\small] at (594,493) {(NOT TO SCALE)};
+\end{tikzpicture}
+\end{document}

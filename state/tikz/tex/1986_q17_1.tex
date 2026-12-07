@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade hatch] (157,414) -- plot[domain=1:2,samples=30,smooth] ({20+137*\x},{414-114/\x}) -- (294,414) -- cycle;
+\draw[->] (20,414) -- (452,414);
+\draw[->] (20,414) -- (20,50);
+\node[anchor=west] at (452,416) {$x$};
+\node[anchor=south] at (16,48) {$y$};
+\draw[->] (157,414) -- (157,55);
+\draw[->] (294,414) -- (294,55);
+\draw[<->, line width=0.9pt] plot[domain=0.33:3.1,samples=90,smooth] ({20+137*\x},{414-114/\x});
+\node at (157,442) {$1$};
+\node at (294,442) {$2$};
+\end{tikzpicture}
+\end{document}

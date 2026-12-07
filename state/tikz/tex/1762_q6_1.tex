@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,10} {\draw[black!45] ({299+(\i-1)*97.1},40)--({299+(\i-1)*97.1},478);
+     \node[font=\large] at ({299+(\i-1)*97.1},507) {$\i$};}
+  \draw[black!45] (203,74)--(1197,74) (203,275)--(1197,275);
+  \draw[->] (203,518)--(203,18);
+  \draw[->] (203,478)--(1228,478);
+  \node[font=\large,anchor=east] at (182,74) {$10$};
+  \node[font=\large,anchor=east] at (182,275) {$5$};
+  \node[font=\large,anchor=east] at (182,481) {$0$};
+  \node[font=\large] at (703,578) {Years};
+  \node[font=\large,rotate=90] at (65,275) {Height (m)};
+  \foreach \i/\h in {1/0.7,2/1.4,3/2.4,4/3.5,6/6.6,7/7.9,8/8.7,9/9.5}
+    \fill[black!55] ({299+(\i-1)*97.1},{478-40.4*\h}) circle [radius=11];
+\end{tikzpicture}
+\end{document}

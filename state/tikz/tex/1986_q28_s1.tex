@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X{120.5}\def\Y{13.1}
+\draw[->] (10,487) -- (1070,487);
+\draw[->] (458,870) -- (458,10);
+\draw[line width=0.9pt] plot[domain=-1.1:4.2,samples=90,smooth] ({458+\X*\x},{487-\Y*(\x*\x*\x*(4-\x))});
+\foreach \a/\b in {0/0,2/16,3/27,4/0} \node[pt,inner sep=1.6pt] at ({458+\X*\a},{487-\Y*\b}) {};
+\node[anchor=south,font=\LARGE] at ({458+3*\X},110) {$(3,27)$};
+\node[anchor=north west,font=\LARGE] at ({458+2*\X+14},{487-16*\Y+12}) {$(2,16)$};
+\node[anchor=north west,font=\LARGE] at (470,505) {$(0,0)$};
+\node[anchor=north west,font=\LARGE] at (972,497) {$4$};
+\end{tikzpicture}
+\end{document}

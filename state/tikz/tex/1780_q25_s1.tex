@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (127,465);
+\coordinate (Q) at (127,160);
+\coordinate (P) at (127,238);
+\coordinate (T) at (493,343);
+\draw[aux,->] (C) -- (127,50);
+\draw[aux] (Q) -- (T);
+\draw[aux] (P) -- (T);
+\draw[aux,->] (C) -- (T);
+\node at (100,45) {$N$};
+\node at (103,155) {$Q$};
+\node at (103,238) {$P$};
+\node at (103,468) {$C$};
+\node[anchor=west] at (503,343) {$T$};
+\node at (312,437) {4 km};
+% 65 bearing at C
+\draw[->] (127,415) arc[start angle=-90,end angle=-18.43,radius=50];
+\node at (180,402) {$65^\circ$};
+% 45 at Q
+\draw (Q) ++(26.57:30) arc[start angle=26.57,end angle=90,radius=30];
+\node at (157,204) {$45^\circ$};
+% 75 at P
+\draw (P) ++(16:30) arc[start angle=16,end angle=90,radius=30];
+\node at (162,282) {$75^\circ$};
+% 40 at T
+\draw (T) ++(161.57:55) arc[start angle=161.57,end angle=196,radius=55];
+\node at (411,344) {$40^\circ$};
+% 30 at T
+\draw (T) ++(196:200) arc[start angle=196,end angle=206.57,radius=200];
+\node at (272,257) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

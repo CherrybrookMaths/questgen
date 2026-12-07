@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (52,233);
+  \draw ({52+178*cos(-87.4)},{233+178*sin(-87.4)}) -- (O) -- ({52+178*cos(44.3)},{233+178*sin(44.3)});
+  \draw plot[smooth, samples=90, domain=-87.4:44.3] ({52+178*cos(\x)},{233+178*sin(\x)});
+  \draw plot[smooth, samples=60, domain=-87.4:44.3] ({52+58*cos(\x)},{233+58*sin(\x)});
+  \fill (O) circle (4);
+  \node at (28,238) {$O$};
+  \node at (40,52) {$A$};
+  \node at (192,373) {$B$};
+  \node[font=\Large] at (33,143) {$r$};
+  \node at (78,224) {$\theta$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (33,226) -- (508,226);
+  \draw (245,8) -- (245,445);
+  \draw[line width=0.9pt,domain=65:444,samples=90,smooth]
+    plot (\x,{226+59*((\x-245)/100+1.27)*((\x-245)/100-0.45)*((\x-245)/100-1.25)});
+\end{tikzpicture}
+\end{document}

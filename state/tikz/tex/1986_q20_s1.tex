@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+\draw[->] (20,245) -- (700,245);
+\draw[->] (300,475) -- (300,15);
+\node at (735,280) {$x$};
+\node[anchor=west] at (308,20) {$y$};
+\draw[aux] (500,125) -- (500,245);
+\foreach \k in {2,4,5,6,8} {
+  \draw ({300+40*\k},239) -- ({300+40*\k},251);
+  \node at ({300+40*\k},272) {$\k$};
+}
+\draw[line width=0.9pt] (380,245) arc[start angle=180,end angle=360,radius=120];
+\node[pt] at (500,125) {};
+\node[anchor=south] at (494,112) {$(5,3)$};
+\node[anchor=west] at (565,100) {$y=\sqrt{-x^2+10x-16}$};
+\end{tikzpicture}
+\end{document}

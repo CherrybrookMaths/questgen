@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(258,783)},x=218*0.0127cm,y=217.7*0.0127cm]
+  \foreach \i in {-5,...,13} \draw[black!12,line width=0.4pt] (\i/5,-0.51) -- (\i/5,3.6);
+  \foreach \j in {-2,...,18} \draw[black!12,line width=0.4pt] (-1.18,\j/5) -- (2.65,\j/5);
+  \foreach \i in {-1,1,2} \draw[black!35,line width=0.4pt] (\i,-0.51) -- (\i,3.6);
+  \foreach \j in {1,2,3} \draw[black!35,line width=0.4pt] (-1.18,\j) -- (2.65,\j);
+  \draw (-1.18,0) -- (2.65,0);
+  \draw (0,-0.51) -- (0,3.6);
+  \foreach \i in {-1,1,2} \node[anchor=north,font=\footnotesize,inner sep=0pt] at (\i,-0.04) {$\i$};
+  \node[anchor=north east,font=\footnotesize,inner sep=0pt] at (-0.04,-0.04) {$0$};
+  \foreach \j in {1,2} \node[anchor=east,font=\footnotesize,inner sep=0pt] at (-0.05,\j) {$\j$};
+  \node[anchor=north east,font=\footnotesize,inner sep=0pt] at (-0.05,2.97) {$3$};
+  \draw[line width=0.9pt] (-0.15,3.6) -- (0.75,0) -- (1.65,3.6);
+  \node[pt] at (0,3) {};
+  \node[pt] at (0.75,0) {};
+  \node[font=\Large] at (0.33,3.23) {$(0,3)$};
+  \node[font=\Large] at (0.638,-0.26) {$(0.75,0)$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

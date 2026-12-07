@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,16} \draw[black!35, line width=0.5pt] (135,{635-34.25*\i}) -- (943,{635-34.25*\i});
+\foreach \i in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,20} \draw[black!35, line width=0.5pt] ({135+40.4*\i},635) -- ({135+40.4*\i},87);
+\foreach \i in {5,10,15} \draw ({135+40.4*\i},635) -- ({135+40.4*\i},87);
+\draw[->] (135,635) -- (1035,635);
+\draw[->] (135,635) -- (135,18);
+\foreach \j in {0,...,8} {
+  \draw (125,{635-68.5*\j}) -- (135,{635-68.5*\j});
+  \pgfmathtruncatemacro\v{2*\j}
+  \node[anchor=east] at (120,{635-68.5*\j}) {\v};
+}
+\foreach \i in {1,...,20} \draw ({135+40.4*\i},635) -- ({135+40.4*\i},645);
+\foreach \j in {0,...,4} {
+  \pgfmathtruncatemacro\v{5*\j}
+  \node at ({135+202*\j},680) {\v};
+}
+\node at (1025,670) {$x$};
+\node at (103,30) {$y$};
+\node at (540,755) {Length of employment (weeks)};
+\node[rotate=90] at (32,355) {Number of times they ask for assistance};
+\foreach \p/\q in {2/15,6/10,10/6,17/3} \node[pt, inner sep=1.5pt] at ({135+40.4*\p},{635-34.25*\q}) {};
+\end{tikzpicture}
+\end{document}

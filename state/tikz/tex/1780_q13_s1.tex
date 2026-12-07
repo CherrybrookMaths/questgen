@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (143,68); \coordinate (B) at (706,141); \coordinate (C) at (434,456); \coordinate (D) at (70,455);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (D)--(B);
+\foreach \p in {A,B,C,D} \fill (\p) circle[radius=1.2pt];
+\node at (358,25) {\textbf{NOT TO SCALE}};
+\node at (425,84) {18 cm};
+\node at (193,104) {$107^\circ$};
+\node at (54,265) {24 cm};
+\node at (624,300) {20 cm};
+\node at (383,424) {$124^\circ$};
+\node at (252,478) {15 cm};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{118}\def\oy{372}\def\sx{70}\def\sy{155}
+  \draw[->] (15,372) -- (668,372);
+  \draw[->] (118,416) -- (118,12);
+  \node at (657,392) {$x$};
+  \node at (101,21) {$y$};
+  \draw[line width=0.9pt] plot[domain=-0.89:7.2, samples=90, smooth] ({\ox+\sx*\x},{\oy-\sy*\x*\x*exp(-\x)});
+  % inflection points x = 2 -/+ sqrt2
+  \pgfmathsetmacro\xp{2-sqrt(2)}\pgfmathsetmacro\xq{2+sqrt(2)}
+  \pgfmathsetmacro\Px{\ox+\sx*\xp}\pgfmathsetmacro\Py{\oy-\sy*\xp*\xp*exp(-\xp)}
+  \pgfmathsetmacro\Qx{\ox+\sx*\xq}\pgfmathsetmacro\Qy{\oy-\sy*\xq*\xq*exp(-\xq)}
+  \draw[aux] (\Px,\Py) -- (\Px,372);
+  \draw[aux] (\Qx,\Qy) -- (\Qx,372);
+  \fill (\Px,\Py) circle (1.8pt);
+  \fill (\Qx,\Qy) circle (1.8pt);
+  \node[anchor=south east, inner sep=1pt] at (\Px-8,\Py-6) {$P$};
+  \node[anchor=south west, inner sep=1pt] at (\Qx+8,\Qy-6) {$Q$};
+  \draw[<->] (\Px+1,387) -- (\Qx-1,387);
+  \node at ({(\Px+\Qx)/2},410) {$d$};
+\end{tikzpicture}
+\end{document}

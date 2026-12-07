@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.98425cm,y=0.635cm]
+  \fill[shade] (-2.35,-2.9) rectangle (0,8.5);
+  \fill[shade] (3,-2.9) rectangle (5.07,8.5);
+  \draw[->] (-2.35,0) -- (5.3,0) node[right]{$x$};
+  \draw[->] (0,-2.9) -- (0,8.4) node[above]{$y$};
+  \draw[aux,->] (3,-2.9) -- (3,8.4);
+  \foreach \t in {-2,-1,1,2,3,4,5} \draw (\t,-0.15) -- (\t,0.15);
+  \foreach \t in {-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5,4.5} \draw (\t,-0.08) -- (\t,0.08);
+  \foreach \t in {-2,-1,1,2,3,4,5,6,7,8} \draw (-0.1,\t) -- (0.1,\t);
+  \foreach \t in {-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5} \draw (-0.05,\t) -- (0.05,\t);
+  \foreach \t in {-2,-1,4,5} \node[anchor=north,inner sep=2pt] at (\t,-0.15) {\halo{$\t$}};
+  \foreach \t in {1,2} \node[anchor=north,inner sep=2pt] at (\t,-0.15) {$\t$};
+  \node[anchor=north west,inner sep=2pt] at (3.04,-0.15) {\halo{$3$}};
+  \node[anchor=north east,inner sep=2pt] at (-0.06,-0.15) {\halo{$0$}};
+  \foreach \t in {-2,1,2,3,4,5,6,7} \node[anchor=west,inner sep=2pt] at (0.12,\t) {$\t$};
+  \draw[line width=0.9pt,<->,domain=-1.73:4.73,samples=90,smooth] plot (\x,{\x*(\x-3)});
+\end{tikzpicture}
+\end{document}

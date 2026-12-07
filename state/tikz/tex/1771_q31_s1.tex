@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(835,657)}]
+\draw[<->] (-695,0) -- (580,0) node[anchor=west] {$x$};
+\draw[->] (0,350) -- (0,-410) node[anchor=west] {$y$};
+\foreach \t in {-4,-3,-2,-1,1,2,3} {\draw ({157*\t},-6) -- ({157*\t},6); \node[anchor=north] at ({157*\t},10) {$\t$};}
+\foreach \t in {-20,-15,-10,-5,10,15,20} {\draw (-6,{-15.8*\t}) -- (6,{-15.8*\t}); \node[anchor=east] at (-9,{-15.8*\t}) {$\t$};}
+\draw (-6,-79) -- (6,-79); \node[anchor=west] at (9,-79) {$5$};
+\node[anchor=north east] at (-4,4) {$O$};
+\draw[line width=0.9pt] plot[domain=-4:3,samples=90,smooth] ({157*\x},{-15.8*(\x*\x*\x-12*\x+2)});
+\node[pt] at ({-157*2},{-15.8*18}) {};
+\node[pt] at (0,{-15.8*2}) {};
+\node[pt] at ({157*2},{15.8*14}) {};
+\node[pt] at ({157*3},{15.8*7}) {};
+\node[pt] at ({-157*4},{15.8*14}) {};
+\node[anchor=south] at ({-157*2},{-15.8*18-8}) {$(-2,18)$};
+\node[anchor=west] at (22,{-15.8*2}) {$(0,2)$};
+\node[anchor=north] at ({157*2},{15.8*14+10}) {$(2,-14)$};
+\node[anchor=north west] at ({157*3+6},{15.8*7+6}) {$(3,-7)$};
+\node[anchor=east] at ({-157*4-10},{15.8*14}) {$(-4,-14)$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={f(\x)=10+(0.1219*(\x-228))^2+(0.0504*max(\x-348,0))^3;}]
+\draw plot[domain=97:418,samples=90,smooth] (\x,{f(\x)});
+\foreach \x in {97,163,228,292,357} \draw (\x,592) -- (\x,{f(\x)});
+\foreach \x/\t in {68/5.5,138/8.3,203/9.8,268/8.1,333/5.6} \node[font=\footnotesize\bfseries] at (\x,438) {\t};
+\foreach \x in {120,185,250,315,378} \node[font=\footnotesize\bfseries] at (\x,627) {3};
+\end{tikzpicture}
+\end{document}

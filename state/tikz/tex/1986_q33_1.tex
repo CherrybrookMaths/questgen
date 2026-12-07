@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X{122}\def\Y{70}
+\fill[shade] (118,138) -- plot[domain=0:2,samples=60,smooth] ({118+\X*\x},{138-\Y*sqrt(\x/2)}) -- ({118+1.5*\X},138) -- cycle;
+\draw (0,138) -- (443,138);
+\draw (118,0) -- (118,388);
+\draw[line width=0.9pt] plot[domain=0:2.65,samples=90,smooth] ({118+\X*\x},{138-\Y*sqrt(\x/2)});
+\draw[line width=0.9pt] ({118+\X*(-0.285)},{138+\Y*3.57}) -- ({118+\X*2.45},{138-\Y*1.9});
+\node[pt] at ({118+2*\X},{138-\Y}) {};
+\node at (352,42) {$A$};
+\end{tikzpicture}
+\end{document}

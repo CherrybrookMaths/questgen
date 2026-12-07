@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (35,272) -- (565,272);
+  \draw[->] (297,525) -- (297,26);
+  \draw[aux] (100,30) -- (100,525);
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=-3.56:1.924,variable=\t] ({297+65.7*(exp(\t)-3)},{272+68*\t});
+  \node[pt,inner sep=1pt] at (165.7,272) {};
+  \node at (186,243) {$-2$};
+  \node at (278,301) {$O$};
+  \node at (546,304) {$x$};
+  \node at (268,42) {$y$};
+\end{tikzpicture}
+\end{document}

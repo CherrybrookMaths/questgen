@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \k in {0,...,4} \draw (212+41.2*\k,44) circle (20.5);
+  \foreach \k in {0,...,5} \draw (191+41.2*\k,85) circle (20.5);
+  \foreach \k in {0,...,6} \draw (170+41.2*\k,128) circle (20.5);
+  \foreach \k in {0,1,2} \draw (61+41.2*\k,274) circle (20.5);
+  \foreach \k in {0,1,2} \draw (440+41.2*\k,274) circle (20.5);
+  \draw[aux,<->] (167,168) -- (167,236);
+  \draw[aux,<->] (420,168) -- (420,236);
+  \draw[aux,->] (276,274) -- (186,274);
+  \draw[aux,->] (318,274) -- (400,274);
+  \node at (293,210) {?};
+  \node at (288,276) {?};
+  \node[anchor=west,font=\footnotesize] at (460,41) {Top Layer};
+  \node[anchor=west,font=\footnotesize] at (574,276) {$n$th Layer};
+\end{tikzpicture}
+\end{document}

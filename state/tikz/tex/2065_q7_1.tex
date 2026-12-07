@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (25,412) -- (708,412);
+  \draw[->] (233,565) -- (233,10);
+  \node at (700,440) {$x$};
+  \node at (212,22) {$y$};
+  \draw[line width=0.9pt] plot[smooth, samples=90, domain=106:614] (\x,{412-290*(1-((\x-360)/217)^2)});
+  \node[pt] at (360,122) {};
+  \draw[->] (428,72) -- (374,110);
+  \node[anchor=west] at (424,64) {turning point};
+  \node at (101,442) {$-2$};
+  \node at (565,442) {$4$};
+  \node[anchor=north west, align=left] at (752,165) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (47,427)--(960,427);
+\draw[<->] (512,522)--(512,8);
+\draw[aux] (47,276)--(960,276);
+\draw[line width=0.9pt,<->] plot[domain=-22.9:22.4, samples=90, smooth] ({512+20.3*\x},{427-75.3*(2+12*\x/(9+\x*\x))});
+\node[font=\footnotesize] at (576,108) {$(3,4)$};
+\node[font=\footnotesize] at (474,258) {$(0,2)$};
+\node[font=\footnotesize] at (462,458) {$(-3,0)$};
+\node[font=\footnotesize] at (762,155) {$y=f(x)$};
+\node[font=\footnotesize, anchor=west] at (968,284) {$y=2$};
+\node[font=\footnotesize, anchor=west] at (964,427) {$x$};
+\node[font=\footnotesize, anchor=west] at (517,14) {$y$};
+\end{tikzpicture}
+\end{document}

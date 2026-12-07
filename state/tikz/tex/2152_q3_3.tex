@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (20,230) -- (480,230);
+  \draw (244,8) -- (244,468);
+  \draw[line width=0.9pt,domain=66:432,samples=90,smooth]
+    plot (\x,{230-66*((\x-244)/100+1.22)*((\x-244)/100-0.41)*((\x-244)/100-1.16)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor grid
+\foreach \v in {2,4,...,100} {\ifnum\numexpr\v-(\v/10)*10\relax=0\else
+  \draw[black!12,line width=0.3pt] ({88+10.35*\v},781)--({88+10.35*\v},46);\fi}
+\foreach \v in {5,15,...,155} \draw[black!12,line width=0.3pt] (88,{781-4.5375*\v})--(1128,{781-4.5375*\v});
+% major grid
+\foreach \v in {10,20,...,100} \draw[black!40,line width=0.4pt] ({88+10.35*\v},781)--({88+10.35*\v},46);
+\foreach \v in {10,20,...,160} \draw[black!40,line width=0.4pt] (88,{781-4.5375*\v})--(1128,{781-4.5375*\v});
+% axes
+\draw[->] (88,781)--(1142,781);
+\draw[->] (88,781)--(88,30);
+\foreach \v in {2,4,...,100} \draw ({88+10.35*\v},781)--({88+10.35*\v},787);
+\foreach \v in {5,10,...,160} \draw (88,{781-4.5375*\v})--(82,{781-4.5375*\v});
+\foreach \v in {0,10,...,100} \node[font=\scriptsize] at ({88+10.35*\v},810) {\v};
+\foreach \v in {0,10,...,160} \node[font=\scriptsize,anchor=east] at (74,{781-4.5375*\v}) {\v};
+\node at (1161,781) {$x$};
+\node at (88,12) {$y$};
+% lines
+\draw[line width=0.9pt] (88,{781-4.5375*190/3})--({88+10.35*95},781);
+\draw[line width=0.9pt] (88,{781-4.5375*155})--({88+10.35*62},781);
+\fill ({88+10.35*50},{781-4.5375*30}) circle[radius=1.4pt];
+\fill (88,{781-4.5375*155}) circle[radius=1.4pt];
+\fill ({88+10.35*62},781) circle[radius=1.4pt];
+\node[anchor=south west] at ({88+10.35*50+8},{781-4.5375*30-12}) {$(50,\,30)$};
+\end{tikzpicture}
+\end{document}

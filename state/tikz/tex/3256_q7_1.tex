@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (117,460);
+  \coordinate (B) at (345,478);
+  \coordinate (C) at (445,340);
+  \coordinate (D) at (218,323);
+  \coordinate (X) at (intersection of A--C and D--B);
+  \path (0,284) coordinate (h) (0,48) coordinate (t);
+  \coordinate (O) at (X |- h);
+  \coordinate (T) at (X |- t);
+  % sphere and equator
+  \draw (285,312) circle [radius=266];
+  \draw[aux] (285,404) ellipse [x radius=248, y radius=84];
+  % pyramid
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (T) -- (A) (T) -- (B) (T) -- (C) (T) -- (D);
+  \draw[aux] (T) -- (X) (A) -- (C) (D) -- (B);
+  \node[pt] at (O) {};
+  \node at (287,24) {$T$};
+  \node at (262,285) {$O$};
+  \node at (200,310) {$D$};
+  \node at (463,326) {$C$};
+  \node at (268,428) {$X$};
+  \node at (118,486) {$A$};
+  \node at (348,507) {$B$};
+\end{tikzpicture}
+\end{document}

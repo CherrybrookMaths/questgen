@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (8,8) rectangle (1122,662);
+  % level 1
+  \draw (355,290) -- (538,160);
+  \draw (355,290) -- (538,420);
+  \node[anchor=west] at (548,160) {$W$};
+  \node[anchor=west] at (548,420) {$L$};
+  % level 2
+  \draw (603,160) -- (782,103);
+  \draw (603,160) -- (782,217);
+  \draw (603,420) -- (782,363);
+  \draw (603,420) -- (782,477);
+  \node[anchor=west] at (800,103) {$W$};
+  \node[anchor=west] at (800,217) {$L$};
+  \node[anchor=west] at (800,363) {$W$};
+  \node[anchor=west] at (800,477) {$L$};
+  % probabilities
+  \node at (440,178) {$\dfrac{2}{7}$};
+  \node at (686,74) {$\dfrac{3}{5}$};
+  % answer boxes
+  \draw (408,388) rectangle (474,466);
+  \draw (655,203) rectangle (719,280);
+  \draw (655,295) rectangle (719,372);
+  \draw (655,460) rectangle (719,538);
+  \node[anchor=base west] at (50,620) {The probability that Cody loses both sets is};
+  \draw (655,626) -- (1088,626);
+\end{tikzpicture}
+\end{document}

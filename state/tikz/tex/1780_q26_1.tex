@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{Odd}\treewidth{1}{Even}%
+\treewidth{2}{Odd}\treewidth{2}{Even}%
+\treecolumns{2}%
+\begin{tikzpicture}
+\treeroot{R}{0cm}
+\treenode{A}{1}{1.1cm}{Odd}
+\treenode{B}{1}{-1.1cm}{Even}
+\treenode{AA}{2}{1.8cm}{Odd}
+\treenode{AB}{2}{0.4cm}{Even}
+\treenode{BA}{2}{-0.4cm}{Odd}
+\treenode{BB}{2}{-1.8cm}{Even}
+\treebranch{R}{A}{}
+\treebranch{R}{B}{}
+\treebranch{A}{AA}{}
+\treebranch{A}{AB}{}
+\treebranch{B}{BA}{}
+\treebranch{B}{BB}{}
+\treehead{1}{2.45cm}{\textit{First number}}
+\treehead{2}{2.45cm}{\textit{Second number}}
+\end{tikzpicture}
+\end{document}

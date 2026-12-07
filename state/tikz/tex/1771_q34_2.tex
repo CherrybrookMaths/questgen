@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% hidden edges
+\draw[aux] (10,272) -- (110,167) -- (350,167);
+\draw[aux] (110,5) -- (110,167);
+% tunnel
+\draw[aux] (127,73) -- (127,235) -- (208,235) -- (237,199) -- (160,199) -- (127,235);
+\draw[aux] (208,73) -- (208,235);
+\draw[aux] (237,37) -- (237,199);
+\draw[aux] (160,73) -- (160,199);
+% visible
+\draw (10,110) rectangle (250,272);
+\draw (10,110) -- (110,5) -- (350,5) -- (250,110);
+\draw (350,5) -- (350,167) -- (250,272);
+\draw (127,73) -- (160,37) -- (237,37) -- (208,73) -- cycle;
+\draw (160,37) -- (160,73);
+\node[font=\small] at (38,45) {$3x$};
+\node[font=\small] at (198,21) {$x$};
+\node[anchor=west,font=\small] at (358,78) {$h$};
+\end{tikzpicture}
+\end{document}

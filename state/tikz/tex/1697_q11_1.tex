@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.6223cm, y=0.59436cm]
+  % grid: vertical lines every unit, horizontal every half unit
+  \foreach \i in {-5,...,5} \draw[black!30, line width=0.5pt] (\i,-5) -- (\i,5);
+  \foreach \j in {-5,-4.5,...,5} \draw[black!30, line width=0.5pt] (-5,\j) -- (5,\j);
+  % axes
+  \draw[<->] (-5.41,0) -- (5.47,0);
+  \draw[<->] (0,-5.3) -- (0,5.38);
+  \node[anchor=west, inner sep=1pt] at (5.5,0) {$x$};
+  \node[anchor=south, inner sep=1pt] at (-0.16,5.5) {$y$};
+  \foreach \i in {-5,...,-1,1,2,3,4,5} {
+    \draw (\i,-0.1) -- (\i,0.1);
+    \node[font=\small] at (\i,-0.58) {$\i$};
+  }
+  \foreach \j in {-5,-4.5,...,-0.5,0.5,1,...,5} \draw (-0.1,\j) -- (0.1,\j);
+  \foreach \j in {-5,-4,-3,-2,-1,2,3,4,5}
+    \node[anchor=east, font=\small, inner sep=1pt] at (-0.17,\j) {$\j$};
+  \node[anchor=west, font=\small, inner sep=1pt] at (0.17,1) {$1$};
+  \draw (0,0) circle[radius=0.08cm];
+  % curve
+  \draw[line width=0.9pt, <->] plot[domain=-2.92:5.45, samples=90, smooth] (\x,{2+(\x-2)^3/16});
+\end{tikzpicture}
+\end{document}

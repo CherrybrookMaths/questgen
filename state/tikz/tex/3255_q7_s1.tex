@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{Bella plays}\treewidth{1}{Bella doesn't play}%
+\treewidth{2}{$W$}\treewidth{2}{$D$}\treewidth{2}{$L$}%
+\treecolumns{2}%
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{b}{1}{1.9cm}{Bella plays}
+  \treenode{n}{1}{-1.9cm}{Bella doesn't play}
+  \treenode{bw}{2}{2.9cm}{$W$}
+  \treenode{bd}{2}{1.9cm}{$D$}
+  \treenode{bl}{2}{0.9cm}{$L$}
+  \treenode{nw}{2}{-0.9cm}{$W$}
+  \treenode{nd}{2}{-1.9cm}{$D$}
+  \treenode{nl}{2}{-2.9cm}{$L$}
+  \treebranch{r}{b}{$80\%$}
+  \treebranch{r}{n}{$20\%$}
+  \treebranch{b}{bw}{$64\%$}
+  \treebranch{b}{bd}{$30\%$}
+  \treebranch{b}{bl}{$6\%$}
+  \treebranch{n}{nw}{$55\%$}
+  \treebranch{n}{nd}{$25\%$}
+  \treebranch{n}{nl}{$20\%$}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (413,386);
+\draw (O) circle[radius=4cm];
+\draw[aux] (18,386)--(808,386);
+\node[anchor=west] at (814,386) {Equator};
+\draw (O)--(710,19);
+\draw (O)--(668,780);
+\coordinate (D) at (611.2,141.2);
+\coordinate (P) at (584.6,650.2);
+\foreach \p in {O,D,P} \fill (\p) circle[radius=1.4pt];
+\node at (388,411) {$O$};
+\node[anchor=west] at (622,142) {$D$};
+\node[anchor=west] at (596,651) {$P$};
+\node at (492,355) {$51^\circ$};
+\node at (492,420) {$57^\circ$};
+\end{tikzpicture}
+\end{document}

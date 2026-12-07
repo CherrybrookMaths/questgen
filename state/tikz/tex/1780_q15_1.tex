@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (126,368)--(1228,368);
+\foreach \v in {34,...,48} {
+  \pgfmathsetmacro\px{126+78.714*(\v-34)}
+  \draw (\px,368)--(\px,380);
+  \node at (\px,408) {\v};
+}
+\begin{scope}[line width=0.9pt]
+% Store X: 38, 39, 41, 43, 46
+\draw (440.9,54)--(519.6,54); \draw (834.4,54)--(1070.6,54);
+\draw (440.9,40)--(440.9,68); \draw (1070.6,40)--(1070.6,68);
+\draw (519.6,31) rectangle (834.4,77);
+\draw (677.0,31)--(677.0,77);
+% Store Y: 35, 38, 39, 40, 44
+\draw (204.7,212)--(440.9,212); \draw (598.3,212)--(913.1,212);
+\draw (204.7,198)--(204.7,226); \draw (913.1,198)--(913.1,226);
+\draw (440.9,188) rectangle (598.3,235);
+\draw (519.6,188)--(519.6,235);
+\end{scope}
+\node[anchor=west] at (4,54) {Store X};
+\node[anchor=west] at (4,212) {Store Y};
+\end{tikzpicture}
+\end{document}

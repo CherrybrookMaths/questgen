@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+\coordinate (C) at (0,0);
+\coordinate (T) at ({4*sin(65)},{4*cos(65)});
+\coordinate (P) at (0,{4*cos(65)+4*sin(65)*tan(15)});
+\coordinate (Q) at (0,{4*cos(65)+4*sin(65)});
+\draw[->] (0,-0.4) -- (0,7.0) node[above] {N};
+\draw[->] ($(T)+(0,-0.6)$) -- ($(T)+(0,2.2)$) node[above] {N};
+\draw (C) -- (T) -- (Q);
+\draw (T) -- (P);
+\foreach \p in {C,T,P,Q} \fill (\p) circle (1.3pt);
+\node[below left] at (C) {$C$};
+\node[right=3pt] at (T) {$T$};
+\node[left=3pt] at (P) {$P$};
+\node[left=3pt] at (Q) {$Q$};
+\node[below right] at ($(C)!0.5!(T)$) {$4$};
+\draw (0,0.8) arc[start angle=90,end angle=25,radius=0.8];
+\node at ({1.15*cos(57.5)},{1.15*sin(57.5)}) {$65^\circ$};
+\draw ($(T)+({cos(205)},{sin(205)})$) arc[start angle=205,end angle=165,radius=1];
+\node at ($(T)+({1.4*cos(185)},{1.4*sin(185)})$) {$40^\circ$};
+\draw ($(T)+({1.9*cos(205)},{1.9*sin(205)})$) arc[start angle=205,end angle=135,radius=1.9];
+\node at ($(T)+({2.3*cos(150)},{2.3*sin(150)})$) {$70^\circ$};
+\end{tikzpicture}
+\end{document}

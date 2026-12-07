@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (238,215);
+\path[shade hatch reverse] ($(O)+(60:209)$) arc[start angle=60,end angle=120,radius=209] -- cycle;
+\draw (O) circle[radius=209];
+\draw ($(O)+(60:209)$) -- ($(O)+(120:209)$);
+\draw[aux] ($(O)+(60:209)$) -- (O) -- ($(O)+(120:209)$);
+\draw ($(O)+(60:42)$) arc[start angle=60,end angle=120,radius=42];
+\node[anchor=south] at (238,207) {$O$};
+\node[anchor=north,font=\footnotesize] at (238,262) {$\dfrac{\pi}{3}$};
+\node at (165,292) {$r$};
+\node at (312,292) {$r$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\X{32.48}\def\Y{49.33}
+\foreach \k in {1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24} \draw[black!25,line width=0.4pt] ({68+\k*\X},73) -- ({68+\k*\X},665);
+\foreach \k in {5,10,15,20,25} \draw[black!55,line width=0.5pt] ({68+\k*\X},73) -- ({68+\k*\X},665);
+\foreach \k in {1,...,12} \draw[black!55,line width=0.5pt] (68,{665-\k*\Y}) -- (880,{665-\k*\Y});
+\draw[->] (51,665) -- (905,665);
+\draw[->] (68,678) -- (68,50);
+\foreach \k in {1,...,24} \draw ({68+\k*\X},655) -- ({68+\k*\X},675);
+\foreach \k in {5,10,...,25} \node at ({68+\k*\X},697) {$\k$};
+\foreach \k in {1,...,12} {\draw (58,{665-\k*\Y}) -- (78,{665-\k*\Y}); \node[anchor=east] at (56,{665-\k*\Y}) {$\k$};}
+\node at (68,22) {$D$};
+\node at (917,667) {$t$};
+\draw[aux] (68,{665-8*\Y}) -- (880,{665-8*\Y});
+\draw[line width=0.9pt] plot[domain=0:25,samples=90,smooth] ({68+\X*\x},{665-\Y*(8+2*cos(deg(4*pi*\x/25)))});
+\foreach \t/\d in {0/10,6.25/6,12.5/10,18.75/6,25/10} \node[pt] at ({68+\X*\t},{665-\Y*\d}) {};
+\node[anchor=south west,font=\large] at (480,150) {$(12.5,10)$};
+\node[anchor=west,font=\large] at (888,172) {$(25,10)$};
+\node[anchor=north,font=\large] at (271,384) {$(6.25,6)$};
+\node[anchor=north,font=\large] at (677,384) {$(18.75,6)$};
+\end{tikzpicture}
+\end{document}

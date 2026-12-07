@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(526,518)},x=82.7*0.0127cm,y=82.7*0.0127cm]
+  \foreach \i in {-6,...,10} \draw[black!40,line width=0.4pt] (\i,-6.23) -- (\i,6.26);
+  \foreach \j in {-6,...,6} \draw[black!40,line width=0.4pt] (-6.36,\j) -- (10.2,\j);
+  \draw (-6.36,0) -- (10.2,0);
+  \draw (0,-6.23) -- (0,6.26);
+  \foreach \i in {-6,...,-1,1,2,...,10} \node[anchor=north,font=\scriptsize,inner sep=1pt] at (\i,-0.05) {$\i$};
+  \foreach \j in {-6,...,-1,1,2,...,6} \node[anchor=east,font=\scriptsize,inner sep=1pt] at (-0.05,\j) {$\j$};
+  \node[anchor=north east,font=\scriptsize,inner sep=1pt] at (-0.05,-0.05) {$0$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

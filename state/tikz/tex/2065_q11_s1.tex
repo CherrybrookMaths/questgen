@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$W$}\treewidth{1}{$L$}
+  \treewidth{2}{$W$}\treewidth{2}{$L$}
+  \treecolumns{2}
+  \treeroot{r}{0cm}
+  \treenode{a}{1}{2cm}{$W$}
+  \treenode{b}{1}{-2cm}{$L$}
+  \treenode{aa}{2}{3.1cm}{$W$}
+  \treenode{ab}{2}{0.9cm}{$L$}
+  \treenode{ba}{2}{-0.9cm}{$W$}
+  \treenode{bb}{2}{-3.1cm}{$L$}
+  \treebranch{r}{a}{$\dfrac{2}{7}$}
+  \treebranch{r}{b}{$\dfrac{5}{7}$}
+  \treebranch{a}{aa}{$\dfrac{3}{5}$}
+  \treebranch{a}{ab}{$\dfrac{2}{5}$}
+  \treebranch{b}{ba}{$\dfrac{1}{5}$}
+  \treebranch{b}{bb}{$\dfrac{4}{5}$}
+  \treeresult{3.1cm}{$WW$}
+  \treeresult{0.9cm}{$WL$}
+  \treeresult{-0.9cm}{$LW$}
+  \treeresult{-3.1cm}{$LL\quad \dfrac{5}{7}\times\dfrac{4}{5}=\dfrac{4}{7}$}
+\end{tikzpicture}
+\end{document}

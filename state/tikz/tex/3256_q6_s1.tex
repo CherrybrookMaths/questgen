@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (323,302);
+  \coordinate (Q) at (192.9,171.9);
+  % axes
+  \draw[->] (35,302) -- (540,302);
+  \draw[->] (323,372) -- (323,88);
+  % semicircle y = sqrt(16 - x^2), radius 4 = 184 px
+  \draw[line width=0.9pt] (139,302) arc[start angle=180, end angle=360, radius=184];
+  % tangent y = x + 4 sqrt2 (slope 1, tangent at Q)
+  \draw[<->, line width=0.9pt] (43,322) -- (363,2);
+  % guides from Q to the axes
+  \draw (Q) -- (192.9,302);
+  \draw (Q) -- (323,171.9);
+  % radius
+  \draw[aux] (Q) -- (O);
+  \node[pt] at (Q) {};
+  \node[font=\large] at (170,146) {$Q$};
+  \node[font=\large] at (192.9,330) {$x$};
+  \node[font=\large, anchor=west] at (334,171.9) {$y$};
+  \node[font=\large] at (272,222) {$4$};
+  \node[font=\large, anchor=west] at (348,42) {tangent};
+\end{tikzpicture}
+\end{document}

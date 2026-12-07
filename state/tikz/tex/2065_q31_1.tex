@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade] (68,410) -- plot[domain=0:2, samples=40, smooth] ({68+77.25*\x*\x},{410-76*\x}) -- plot[domain=4:8, samples=40, smooth] ({68+77.25*\x},{410-76*8/\x}) -- (686,410) -- cycle;
+\draw[->] (40,410) -- (750,410);
+\draw[->] (68,440) -- (68,45);
+\draw[line width=0.9pt] plot[domain=0:2.896, samples=60, smooth] ({68+77.25*\x*\x},{410-76*\x});
+\draw[line width=0.9pt] plot[domain=1.84:8.39, samples=90, smooth] ({68+77.25*\x},{410-76*8/\x});
+\draw (686,270) -- (686,465);
+\node[pt] at (377,258) {};
+\node at (377,222) {$(4,2)$};
+\node at (210,42) {$y=\dfrac{8}{x}$};
+\node[anchor=west] at (730,180) {$y=\sqrt{x}$};
+\node at (668,433) {$8$};
+\node at (752,440) {$x$};
+\node at (48,50) {$y$};
+\end{tikzpicture}
+\end{document}

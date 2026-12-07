@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+% table
+\draw (292,5) rectangle (776,148);
+\draw (292,77) -- (776,77);
+\foreach \c in {388,486,582,680} \draw (\c,5) -- (\c,148);
+\node at (340,41) {$N$}; \node at (340,113) {$t$};
+\foreach \c/\a/\b in {437/10/120,534/30/40,631/60/20,728/120/10} {\node at (\c,41) {$\a$}; \node at (\c,113) {$\b$};}
+% grid
+\foreach \t in {10,20,...,140} \draw[black!35,line width=0.4pt] (208,{733-3.893*\t}) -- (860,{733-3.893*\t});
+\foreach \n in {10,20,40,50,70,80,100,110,120} \draw[black!35,line width=0.4pt] ({208+5.4333*\n},733) -- ({208+5.4333*\n},188);
+\foreach \n in {30,60,90} \draw ({208+5.4333*\n},733) -- ({208+5.4333*\n},188);
+\draw (208,188) -- (208,733) -- (860,733);
+\foreach \n in {0,10,...,120} \draw ({208+5.4333*\n},733) -- ({208+5.4333*\n},745);
+\foreach \t in {0,20,...,140} {\draw (196,{733-3.893*\t}) -- (208,{733-3.893*\t});
+  \node[anchor=east] at (188,{733-3.893*\t}) {$\t$};}
+\foreach \n in {0,30,60,90,120} \node at ({208+5.4333*\n},778) {$\n$};
+\node[rotate=90] at (35,460) {Time in minutes ($t$)};
+\node at (535,843) {Number of ants, $N$};
+% curve
+\draw[line width=0.9pt] plot[domain=10:120,samples=90,smooth] ({208+5.4333*\x},{733-3.893*1200/\x});
+\foreach \n in {10,30,60,120} \node[pt] at ({208+5.4333*\n},{733-3.893*1200/\n}) {};
+\end{tikzpicture}
+\end{document}

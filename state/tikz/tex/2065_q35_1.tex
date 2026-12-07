@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (H) at (333,62);
+  \coordinate (F) at (35,192);
+  \coordinate (G) at (528,193);
+  \coordinate (A) at (42,430);
+  \coordinate (B) at (530,430);
+  \coordinate (C) at (333,297);
+  \draw[aux] (H) -- (F);
+  \draw[aux] (H) -- (G);
+  \draw[aux] (H) -- (A);
+  \draw[aux] (H) -- (B);
+  \draw[aux] (H) -- (C);
+  \draw (A) -- (C) -- (B);
+  \draw (A) -- (B);
+  % right-angle marks at C
+  \draw (333,277) -- (315,285) -- (315,305);
+  \draw (333,277) -- (350,288) -- (350,308);
+  % north arrow through C
+  \draw[->] (290,365) -- (375,237);
+  \node at (392,249) {N};
+  % angles of depression
+  \draw[->] plot[domain=128.3:156.8, samples=30, smooth] ({333+107*cos(\x)},{62+107*sin(\x)});
+  \draw[->] plot[domain=33.9:61.8, samples=30, smooth] ({333+106*cos(\x)},{62+106*sin(\x)});
+  \node at (225,147) {$60^\circ$};
+  \node at (425,167) {$30^\circ$};
+  % labels
+  \node at (330,38) {$H$};
+  \node at (22,207) {$F$};
+  \node at (553,202) {$G$};
+  \node at (40,449) {$A$};
+  \node at (540,452) {$B$};
+  \node at (342,336) {$C$};
+  \node at (190,324) {$x$\,km};
+  \node at (313,462) {$100\sqrt{13}$\,km};
+  \node[font=\bfseries] at (536,33) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

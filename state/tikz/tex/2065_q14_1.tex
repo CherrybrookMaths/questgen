@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (133,319) -- (1005,319);
+  \foreach \k in {0,...,30} \draw ({145+28.333*\k},314) -- ({145+28.333*\k},324);
+  \foreach \v in {20,25,...,50} \node[font=\footnotesize] at ({145+28.333*(\v-20)},342) {$\v$};
+  \begin{scope}[line width=0.9pt]
+    \draw (400,10) rectangle (740,113);
+    \draw (570,10) -- (570,113);
+    \draw (230,62) -- (400,62);
+    \draw (740,62) -- (910,62);
+    \draw (230,35) -- (230,89);
+    \draw (910,35) -- (910,89);
+  \end{scope}
+  \node[anchor=west] at (6,54) {Group $A$};
+  \node[anchor=west] at (6,209) {Group $X$};
+\end{tikzpicture}
+\end{document}

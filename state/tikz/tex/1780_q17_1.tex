@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% minor grid
+\foreach \v in {2,4,...,100} {\ifnum\numexpr\v-(\v/10)*10\relax=0\else
+  \draw[black!10,line width=0.25pt] ({82+10.75*\v},819)--({82+10.75*\v},38);\fi}
+\foreach \v in {5,15,...,165} \draw[black!10,line width=0.25pt] (82,{819-4.73125*\v})--(1178,{819-4.73125*\v});
+% major grid
+\foreach \v in {10,20,...,100} \draw[black!30,line width=0.3pt] ({82+10.75*\v},819)--({82+10.75*\v},38);
+\foreach \v in {10,20,...,160} \draw[black!30,line width=0.3pt] (82,{819-4.73125*\v})--(1178,{819-4.73125*\v});
+% axes
+\draw[->] (82,819)--(1182,819);
+\draw[->] (82,819)--(82,34);
+\foreach \v in {2,4,...,100} \draw ({82+10.75*\v},819)--({82+10.75*\v},826);
+\foreach \v in {5,10,...,160} \draw (82,{819-4.73125*\v})--(75,{819-4.73125*\v});
+\foreach \v in {0,10,...,100} \node[font=\footnotesize] at ({82+10.75*\v},851) {\v};
+\foreach \v in {0,10,...,160} \node[font=\footnotesize,anchor=east] at (66,{819-4.73125*\v}) {\v};
+\node[font=\large] at (1199,817) {$x$};
+\node[font=\large] at (75,13) {$y$};
+% 2x+3y=190
+\draw[line width=0.9pt] (82,{819-4.73125*190/3})--({82+10.75*95},819);
+\end{tikzpicture}
+\end{document}

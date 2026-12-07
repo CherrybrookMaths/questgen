@@ -1,0 +1,45 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  tickmark/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\draw (0,-4pt) -- (0,4pt);}}}]
+  \begin{scope}[shift={(0,32)}]
+  \coordinate (A) at (117,460);
+  \coordinate (B) at (345,478);
+  \coordinate (C) at (445,340);
+  \coordinate (D) at (218,323);
+  \coordinate (X) at (intersection of A--C and D--B);
+  \path (0,284) coordinate (h) (0,48) coordinate (t);
+  \coordinate (O) at (X |- h);
+  \coordinate (T) at (X |- t);
+  \draw (285,312) circle [radius=266];
+  \draw[aux] (285,404) ellipse [x radius=248, y radius=84];
+  \draw[tickmark] (A) -- (B);
+  \draw[tickmark] (B) -- (C);
+  \draw[tickmark] (C) -- (D);
+  \draw[tickmark] (D) -- (A);
+  \draw (T) -- (A) (T) -- (B) (T) -- (C) (T) -- (D);
+  \draw[aux] (A) -- (C) (D) -- (B);
+  % annotations: TO = 1, OX = x, triangle AOX, radius 1 m
+  \draw (T) -- (O) -- (X) -- (A) -- cycle;
+  \draw (A) -- (O);
+  \draw[->] (O) -- ($(O)+(206,-141)$);
+  \node[pt] at (O) {};
+  \node at (287,24) {$T$};
+  \node at (262,285) {$O$};
+  \node at (200,310) {$D$};
+  \node at (463,326) {$C$};
+  \node at (268,428) {$X$};
+  \node at (118,486) {$A$};
+  \node at (348,507) {$B$};
+  \node at (267,210) {$1$};
+  \node at (299,343) {$x$};
+  \node[rotate=34.4] at (396,180) {$1\text{ m}$};
+  \end{scope}
+  % TX shown separately
+  \draw (493,46) -- (575,322);
+  \node[font=\large] at (487,26) {$T$};
+  \node[font=\large] at (582,342) {$X$};
+  \node[font=\large, anchor=west] at (552,150) {$x+1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (H) at (333,65); \coordinate (A) at (45,437); \coordinate (B) at (524,437);
+\coordinate (C) at (333,300); \coordinate (F) at (40,213); \coordinate (G) at (527,197);
+\draw[aux] (H) -- (F); \draw[aux] (H) -- (G); \draw[aux] (H) -- (A); \draw[aux] (H) -- (B); \draw[aux] (H) -- (C);
+\draw (A) -- (C) -- (B) -- cycle;
+\draw[->] (290,370) -- (372,240);
+\draw (313,309) -- (313,291) -- (333,284) -- (353,291) -- (353,310);
+\draw[->] plot[domain=128:153.3,samples=25] ({333+118*cos(\x)},{65+118*sin(\x)});
+\draw[->] plot[domain=34.5:62.7,samples=25] ({333+120*cos(\x)},{65+120*sin(\x)});
+\node at (330,43) {$H$};
+\node[font=\small\bfseries] at (560,40) {NOT TO SCALE};
+\node at (218,160) {$60^\circ$};
+\node at (440,180) {$30^\circ$};
+\node at (22,213) {$F$};
+\node at (552,207) {$G$};
+\node at (392,250) {N};
+\node at (345,340) {$C$};
+\node at (193,320) {$x$ km};
+\node at (40,456) {A};
+\node at (537,458) {$B$};
+\node at (308,467) {$100\sqrt{13}$ km};
+\end{tikzpicture}
+\end{document}
