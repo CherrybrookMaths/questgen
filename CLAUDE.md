@@ -64,6 +64,12 @@ In short: flaws first, [Certain]/[Likely]/[Guessing], no filler praise.
 - **3 Advanced batches 7 Dec** (owner 7 Dec: "ok in the background import 3 new batches of advanced. Using normal import here"): lane
   Batches 17, 18, 19 (advanced|12, the next current-syllabus batches), normal mode (not Message Batches), supervised in this session,
   each published through the lanes as it finishes; stop at the first billing error. After these 3 the pause stands again until he says otherwise.
+- **3 more Advanced batches 8 Dec, batch mode** (owner 8 Dec: "I need you to run another 3 batches of advanced please, using batch is fine,
+  not needed until tomorrow. Find a way to not need my approval on anything until tomorrow morning. 162 aud left. is that enough?"): lane
+  Batches 20, 21, 22 as ONE Message Batches run b25 (25 papers; 1831 Cranbrook 2023 AT4 recorded as a copy of 2023 CSSA AT4, so 24),
+  published once when it finishes; run stop US$85 (QG_RUN_STOP_USD; ~A$162 is about US$105); stop at the first billing error. Hourly
+  check-in into this session (scheduled task "Questgen b25 import check-in", trig_01RGJ1VY4Jd7NfkiKdrGVXDe) resumes the driver after a
+  restart and runs the publish; delete it when b25 is live. After b25 the pause stands again until he says otherwise.
 - **src/ holds the exam PDFs**: never move, publish or delete them (untracked; absent in a fresh clone).
 - **Page code only in page_src/**, then `python3 tools/build_page.py`. Never edit site/review.html.
 - **CODE_HEALTH.md every round**: follow its rules, list exceptions in the report, reviewers check the diff against it.
