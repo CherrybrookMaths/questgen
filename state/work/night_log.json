@@ -235,5 +235,23 @@
   },
   "notes": "Lock free (v416 released by import session 18:53); taken 22:13, released 22:31 'nothing published'. Restored questions_20261207-1850 (= v416); replayed flag script 20261207-1906_b23homes (206 rows). Fetched 55 files + 40 asset packs. No requests. Rescan by subagent with one ancestors query (69 pages, 7,104 items): 6,056 PDFs, 34 new (Meriden), 0 moved, 0 copies, 31 missing (same). Images 0 cleared. 225 ratings already in. Lean: 0 CSS; reviewer 4 duplication findings -> note lean-20261207. begin --only build STOPPED: fetch_published --verify reports data/bank/advanced/other.json missing (bank_split archived the emptied 'other' topic; verify has no exemption) -> not published, note verify-other-json-1207. Backup questions_20261207-2230 uploaded, 1850 set renamed superseded. Full page test 305/305 (325 s, --jobs 4).",
   "effort": "moderate: the folder walk is the bulk; a tool gap blocked the publish"
+ },
+ {
+  "night": "2026-12-08",
+  "started": "2026-12-08T22:11+11:00",
+  "finished": "2026-12-08T22:35+11:00",
+  "minutes": {
+   "setup_restore_fetch": 5,
+   "requests": 0,
+   "folder_rescan": 11,
+   "images": 1,
+   "difficulty": 1,
+   "lean": 2,
+   "prepublish_publish": 0,
+   "full_page_test": 7,
+   "backup_push": 2
+  },
+  "notes": "Import b25 (Advanced 20-22, batch mode, started 21:08) running in another session: added Night run to progress/jobs beside it. Lock free (v417 released 13:26); taken 22:12, released 22:26 'nothing to publish'. Restored questions_20261208-1324 (= v417); all flag scripts and deltas b22-b24, s20, s21 already in. Fetched 63 files + 40 asset packs (first paths read hit the 64 MB per-call cap: 2 calls). No requests. Rescan by subagent, one ancestors query (72 pages, 7,104 items): 6,056 PDFs, 0 new, 0 moved, 0 copies, 31 missing (same). Reviews export 8 pages (7,540) + difficulty 225 by subagent. Images 0 cleared. Difficulty: DB byte-identical. Rebuilt bank differed only in build stamp/src hash: reverted to the published copies. Lean: 0 CSS; reviewer 1 duplication finding -> note lean-20261208; ticked verify-other-json-1207 (fixed 14955af, v417 published). Nothing changed -> no publish, no backup. Full page test 305/305 (440 s, --jobs 4).",
+  "effort": "light: nothing changed; the folder walk and the exports are most of the tokens (delegated)"
  }
 ]
