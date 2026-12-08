@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.60325cm,y=0.065405cm]
+  \draw[black!22,line width=0.4pt] (0,0) grid[xstep=0.5,ystep=5] (15,100);
+  \draw[black!50,line width=0.5pt] (0,0) grid[xstep=2,ystep=20] (15,100);
+  \draw[->] (0,0)--(15.94,0);
+  \draw[->] (0,0)--(0,106);
+  \foreach \i in {0.5,1,...,14.5} \draw (\i,-1)--(\i,1);
+  \foreach \j in {5,10,...,95} \draw (-0.17,\j)--(0,\j);
+  \draw (0,0) circle[radius=0.115cm];
+  \foreach \i in {2,4,...,14} \node[anchor=north,inner sep=1pt] at (\i,-6) {$\i$};
+  \foreach \j in {20,40,...,100} \node[anchor=east,inner sep=1pt] at (-0.25,\j) {$\j$};
+  \node at (-0.05,110) {$W$};
+  \node at (16.3,0) {$r$};
+\end{tikzpicture}
+\end{document}

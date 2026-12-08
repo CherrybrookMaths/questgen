@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % bars
+  \foreach \a/\b/\v in {101/202/185, 233/335/116, 366/468/100, 499/600/65, 631/733/36}
+    \fill[black!15] (\a,778) rectangle (\b,{778-3.63*\v});
+  % grid
+  \foreach \k in {1,...,10} \draw[black!45,line width=0.5pt] (85,{778-72.6*\k})--(748,{778-72.6*\k});
+  \foreach \x in {217,350,483,616} \draw[black!45,line width=0.5pt] (\x,52)--(\x,778);
+  % axes
+  \draw (85,45)--(85,778)--(748,778)--(748,45);
+  \foreach \k in {0,...,10} {
+    \draw (78,{778-72.6*\k})--(85,{778-72.6*\k});
+    \draw (748,{778-72.6*\k})--(756,{778-72.6*\k});
+    \pgfmathtruncatemacro\lab{20*\k}\pgfmathtruncatemacro\pc{10*\k}
+    \node[font=\small,anchor=east,inner sep=1pt] at (72,{778-72.6*\k}) {\lab};
+    \node[font=\small,anchor=west,inner sep=1pt] at (762,{778-72.6*\k}) {\pc\%};
+  }
+  \foreach \k in {0,...,9} \foreach \m in {1,2,3} \draw (81,{778-72.6*\k-18.15*\m})--(85,{778-72.6*\k-18.15*\m});
+  % cumulative line
+  \draw (145,511)--(284,344)--(416,199)--(551,113)--(684,52);
+  \foreach \p in {(145,511),(284,344),(416,199),(551,113),(684,52)} \fill \p circle (5);
+  % category labels
+  \foreach \x/\t in {151/Bali, 284/Fiji, 417/New, 549/America, 682/Europe}
+    \node[font=\small,anchor=base] at (\x,818) {\t};
+  \node[font=\small,anchor=base] at (417,858) {Zealand};
+  \node[font=\small\bfseries,rotate=90] at (888,415) {Cumulative Percentage};
+\end{tikzpicture}
+\end{document}

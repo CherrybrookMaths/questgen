@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% grid every 0.5
+\foreach \k in {-0,...,13}{\draw[black!12,line width=0.4pt] ({19+39.5*\k},0)--({19+39.5*\k},390);}
+\foreach \k in {-7,...,7}{\draw[black!12,line width=0.4pt] (0,{196+27.75*\k})--(550,{196+27.75*\k});}
+\foreach \k in {1,2,3}{\draw[black!30,line width=0.4pt] ({19+158*\k},0)--({19+158*\k},390);}
+\foreach \k in {-1,1}{\draw[black!30,line width=0.4pt] (0,{196+111*\k})--(550,{196+111*\k});}
+% axes
+\draw[->] (0,196)--(549,196);
+\draw[<->] (19,388)--(19,0);
+% curve y = sin x - cos x
+\draw[line width=0.9pt,domain=0:6.2832,samples=90,smooth,variable=\t] plot ({19+79*\t},{196-55.5*(sin(\t r)-cos(\t r))});
+% points
+\foreach \p in {1.5708,3.1416,4.7124,6.2832}{\fill ({19+79*\p},196) circle (3.6);}
+\fill ({19+79*2.3562},{196-55.5*1.41421}) circle (3.6);
+\fill ({19+79*5.4978},{196+55.5*1.41421}) circle (3.6);
+% tick labels
+\node[font=\footnotesize] at (8,209) {$0$};
+\node[font=\footnotesize] at (177,209) {$2$};
+\node[font=\footnotesize] at (341,183) {$4$};
+\node[font=\footnotesize] at (493,209) {$6$};
+\node[font=\footnotesize,anchor=east] at (15,85) {$2$};
+\node[font=\footnotesize,anchor=east] at (15,307) {$-2$};
+% point labels
+\node[font=\footnotesize] at (114,233) {$\left(\dfrac{\pi}{2},0\right)$};
+\node[font=\footnotesize] at (232,178) {$(\pi,0)$};
+\node[font=\footnotesize] at (400,154) {$\left(\dfrac{3\pi}{2},0\right)$};
+\node[font=\footnotesize] at (496,176) {$(2\pi,0)$};
+\end{tikzpicture}
+\end{document}

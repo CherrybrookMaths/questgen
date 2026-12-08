@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (40,205) -- (615,205);
+\draw[<->] (303,15) -- (303,440);
+\draw (232,197)--(232,213); \draw (432,197)--(432,213);
+\node at (232,236) {$a$};
+\node at (440,238) {$b$};
+\node at (601,228) {$x$};
+\node at (348,28) {$f(x)$};
+\draw[<->, line width=0.9pt] plot[smooth] coordinates {(30,203)(100,245)(170,285)(240,310)(275,298)(303,262)(335,205)(370,140)(400,98)(425,85)(450,90)(480,125)(520,205)(546,252)};
+\node[anchor=west] at (520,73) {$y=f(x)$};
+\draw[->] (518,76) -- (472,97);
+\end{tikzpicture}
+\end{document}

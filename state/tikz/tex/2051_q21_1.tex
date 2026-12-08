@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (45,230); \coordinate (X) at (430,60); \coordinate (Y) at (430,400);
+\draw (O)--(X); \draw (O)--(Y);
+\draw plot[domain=-55.8:55.8, samples=60, smooth] ({314.4+205.6*cos(\x)},{230+205.6*sin(\x)});
+\draw[aux] (X)--(Y);
+% equal-length ticks
+\draw (233.5,135.9)--(241.5,154.1);
+\draw (241.5,305.9)--(233.5,324.1);
+\node[rotate=23.8] at (186,114) {1200 mm};
+\node[rotate=-23.8] at (190,348) {1200 mm};
+\node at (180,228) {$\dfrac{5\pi}{18}$};
+\node[anchor=east] at (36,230) {$O$};
+\node[anchor=south] at (430,52) {$X$};
+\node[anchor=north] at (430,408) {$Y$};
+\node[align=center] at (680,265) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (100,655)--(100,22);
+\draw[->] (82,634)--(778,634);
+\foreach \t in {0.5,1,1.5,2,2.5,3} {\draw (100+210*\t,628)--(100+210*\t,640); \node[below,font=\small] at (100+210*\t,642) {$\t$};}
+\foreach \t in {0.2,0.4,0.6,0.8} {\draw (94,634-574*\t)--(106,634-574*\t); \node[left,font=\small] at (91,634-574*\t) {$\t$};}
+\draw (310,634) rectangle (415,347);
+\draw (415,634) rectangle (520,442.67);
+\draw (310,442.67)--(415,442.67);
+\draw (415,490.5)--(520,490.5);
+\draw[line width=0.9pt,<->] plot[domain=0.485:3.2,samples=90,smooth] ({100+210*\x},{634-287/\x});
+\node[font=\small] at (335,215) {$y=\dfrac{1}{2x}$};
+\node at (90,10) {$y$};
+\node at (790,632) {$x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (20,452) -- (905,452);
+  \draw[<->] (335,805) -- (335,72);
+  \foreach \t in {-4,-2,2,4,6} \draw ({335+65.5*\t},446) -- ({335+65.5*\t},458);
+  \foreach \t in {-2,2,4} \draw (329,{452-56*\t}) -- (341,{452-56*\t});
+  \draw[<->] plot[domain=-4.3:5.3,samples=90,smooth] ({335+65.5*\x},{452-112*sin(45*\x)});
+  \draw[line width=0.9pt,<->] plot[domain=-2.6:6.9,samples=90,smooth] ({335+65.5*\x},{452-56*(2*sin(45*(\x-2))+2)});
+  \foreach \t in {-2,0,2,4,6} \node[pt] at ({335+65.5*\t},{452-56*(2*sin(45*(\t-2))+2)}) {};
+  \node at (322,82) {$y$};
+  \node at (925,452) {$x$};
+  \node at (56,478) {$-4$};
+  \node at (204,478) {$-2$};
+  \node at (466,478) {$2$};
+  \node at (585,478) {$4$};
+  \node at (728,478) {$6$};
+  \node at (316,340) {$2$};
+  \node at (316,228) {$4$};
+  \node at (310,564) {$-2$};
+  \node at (178,255) {$y=f(x-2)+2$};
+  \node at (775,590) {$y=f(x)$};
+  \node at (150,377) {$(-2,2)$};
+  \node at (382,478) {$(0,0)$};
+  \node at (432,310) {$(2,2)$};
+  \node at (655,203) {$(4,4)$};
+  \node at (792,342) {$(6,2)$};
+\end{tikzpicture}
+\end{document}

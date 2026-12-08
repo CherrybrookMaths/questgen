@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{7}{9}\selectfont]
+% t = 0 at x=77, 24.7 px per hour; h = 10 at y=196, 24.5 px per metre
+\draw[->] (77,268) -- (508,268);
+\draw[->] (77,268) -- (77,263) -- (81.5,259.5) -- (72.5,254.5) -- (77,251) -- (77,36);
+\foreach \t in {1,...,16} \draw ({77+24.7*\t},265) -- ({77+24.7*\t},271);
+\foreach \h in {8,...,16} \draw (74,{441-24.5*\h}) -- (80,{441-24.5*\h});
+\foreach \t in {0,5,10,15} \node[anchor=base] at ({77+24.7*\t},300) {$\t$};
+\foreach \h in {8,10,12,14,16} \node[anchor=east,inner sep=2pt] at (58,{441-24.5*\h}) {$\h$};
+\node[anchor=west] at (512,268) {$t\,$(hours)};
+\node[anchor=base west] at (60,17) {$h\,$(metres)};
+\draw[->,line width=0.9pt] plot[domain=0:16.45,smooth,samples=90] ({77+24.7*\x},{441-24.5*(13-3*cos(30*\x))});
+\end{tikzpicture}
+\end{document}

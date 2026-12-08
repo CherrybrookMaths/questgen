@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5258cm,y=0.2604cm]
+\draw[->] (-5.5,0)--(6.2,0);
+\draw[->] (0,-4.9)--(0,22);
+\foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5,6} \draw (\x,0.146)--(\x,-0.146);
+\foreach \y in {5,10,15,20} \draw (-0.072,\y)--(0.072,\y);
+\foreach \x in {-5,-4,-3,-2,-1,1,2,4,5,6} \node[below,font=\tiny,inner sep=1.5pt] at (\x,-0.146) {$\x$};
+\node[anchor=north east,font=\tiny,inner sep=1.5pt] at (2.92,-0.146) {$3$};
+\node[anchor=north east,font=\tiny,inner sep=1.5pt] at (-0.06,-0.146) {$0$};
+\foreach \y in {5,15,20} \node[left,font=\tiny,inner sep=1.5pt] at (-0.072,\y) {$\y$};
+\node[right,font=\tiny,inner sep=1.5pt] at (0.072,10) {$10$};
+\draw[line width=0.9pt,smooth,samples=90,domain=-3.77:3.18] plot (\x,{(3-\x)*(\x+2)^2});
+\end{tikzpicture}
+\end{document}

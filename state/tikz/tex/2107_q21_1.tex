@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (C) at (93,437); \coordinate (L) at (474,208); \coordinate (W) at (789,568);
+\draw (C) -- (L) -- (W) -- cycle;
+\draw[->] (C) -- (93,262); \node at (94,242) {$N$};
+\draw[->] (L) -- (474,32); \node at (474,12) {$N$};
+\draw[->] (W) -- (789,393); \node at (789,373) {$N$};
+\draw[aux] (93,405) arc[start angle=-90,end angle=-31,radius=32];
+\draw[aux] (474,180) arc[start angle=-90,end angle=48.8,radius=28];
+\node at (130,393) {$65^\circ$};
+\node at (540,200) {$165^\circ$};
+\node at (62,443) {$C$};
+\node at (452,197) {$L$};
+\node at (807,592) {$W$};
+\node at (252,292) {$16\text{ km}$};
+\node at (646,340) {$19\text{ km}$};
+\end{tikzpicture}
+\end{document}

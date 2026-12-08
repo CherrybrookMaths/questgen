@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\N(#1){205-187*exp(-(((#1)-228)/60)^2/2)}
+  \fill[shade hatch] (288,205) -- plot[smooth, samples=30, domain=288:348] (\x,{\N(\x)}) -- (348,205) -- cycle;
+  \draw (22,205) -- (490,205);
+  \foreach \p/\v in {48/12,108/23,168/34,228/45,288/56,348/67,408/78}
+    { \draw (\p,198) -- (\p,212); \node[anchor=north] at (\p,214) {$\v$}; }
+  \draw[aux] (108,205) -- (108,{\N(108)});
+  \draw[aux] (168,205) -- (168,{\N(168)});
+  \draw (288,205) -- (288,{\N(288)});
+  \draw (348,205) -- (348,{\N(348)});
+  \draw[line width=0.9pt] plot[smooth, samples=90, domain=38:418] (\x,{\N(\x)});
+  \node at (405,55) {$0.135$};
+  \draw[->] (383,74) -- (324,165);
+\end{tikzpicture}
+\end{document}

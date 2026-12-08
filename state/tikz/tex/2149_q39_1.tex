@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=0.0127cm]
+  \coordinate (A) at (128,-262);
+  \coordinate (O) at (415,-262);
+  \coordinate (T) at (415,-58);
+  \coordinate (B) at (467,-358);
+  % compass lines
+  \draw[<->] (60,-262) -- (622,-262);
+  \draw[<->] (290,-385) -- (560,-118);
+  % triangle edges
+  \draw (A) -- (T) -- (O);
+  \draw (T) -- (B);
+  \draw (A) -- (B);
+  \draw[aux] (O) -- (B);
+  % 23 deg at A
+  \draw (A) ++(0:40) arc[start angle=0, end angle=35.4, radius=40];
+  \draw (120,-226) -- ($(A)+(18:40)$);
+  \node[anchor=south, inner sep=1.5pt] at (112,-226) {$23^\circ$};
+  % 153 deg bearing at O, clockwise from N
+  \draw[->] (O) ++(44.8:28) arc[start angle=44.8, end angle=-61.6, radius=28];
+  \draw (484,-234) -- ($(O)+(25:28)$);
+  \node[anchor=west, inner sep=1.5pt] at (484,-232) {$153^\circ$};
+  % 18 deg at B
+  \draw (B) ++(99.8:38) arc[start angle=99.8, end angle=118.4, radius=38];
+  \draw (490,-326) -- ($(B)+(105:38)$);
+  \node[anchor=west, inner sep=1.5pt] at (490,-325) {$18^\circ$};
+  % labels
+  \node at (40,-262) {$W$};
+  \node at (640,-264) {$E$};
+  \node at (574,-106) {$N$};
+  \node at (278,-402) {$S$};
+  \node at (122,-288) {$A$};
+  \node at (397,-244) {$O$};
+  \node at (415,-41) {$T$};
+  \node at (472,-380) {$B$};
+  \node at (268,-330) {600\,m};
+\end{tikzpicture}
+\end{document}

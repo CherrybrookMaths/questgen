@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  declare function={F(\x)=327-56.1*((\x/100-1.1)^2*(4.27-\x/100));}]
+  \draw[->] (8,327) -- (568,327);
+  \draw[->] (356,412) -- (356,15);
+  \node at (548,352) {$x$};
+  \node at (380,28) {$y$};
+  \draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=7:441] (\x,{F(\x)});
+  \node at (460,140) {$y=f'(x)$};
+  \node at (110,352) {$a$};
+  \node at (318,352) {$b$};
+  \node at (452,348) {$c$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\draw[<->] (22,-499) -- (1150,-499) node[anchor=west,font=\tiny]{$x$};
+\draw[<->] (765,-668) -- (765,-6) node[anchor=south,font=\tiny,inner sep=1pt]{$y$};
+\foreach \t in {-5.5,-5,-4.5,-3.5,-3,-2.5,-1.5,-1,-0.5,0.5,1,1.5,2.5}{\draw[line width=0.4pt] ({765+121.5*\t},-496) -- ({765+121.5*\t},-502);}
+\foreach \t in {-6,-4,-2,2}{\draw[line width=0.4pt] ({765+121.5*\t},-493) -- ({765+121.5*\t},-505);
+  \node[font=\tiny,anchor=north] at ({765+121.5*\t},-507) {$\t$};}
+\foreach \t in {-1.5,-1,-0.5,0.5,1,1.5,2.5,3,3.5,4.5,5,5.5}{\draw[line width=0.4pt] (762,{-499+80*\t}) -- (768,{-499+80*\t});}
+\foreach \t in {-2,2,4,6}{\draw[line width=0.4pt] (759,{-499+80*\t}) -- (771,{-499+80*\t});
+  \node[font=\tiny,anchor=east] at (757,{-499+80*\t}) {$\t$};}
+\draw[line width=0.9pt,->] plot[domain=-6:1.285,samples=90,smooth] ({765+121.5*\x},{-499+80*\x*\x*exp(\x)});
+\foreach \p/\q in {-6/0.0892,-3.414/0.383,-2/0.541,-0.586/0.191,0/0}{\node[pt,inner sep=1pt] at ({765+121.5*\p},{-499+80*\q}) {};}
+\begin{scope}[font=\tiny]
+\node[anchor=west] at (228,-355) {Point of Inflection};
+\node[anchor=west] at (228,-383) {where};
+\node[anchor=west] at (228,-412) {$x=-2-\sqrt{2}$};
+\draw[line width=0.4pt] (343,-460) -- (322,-425);
+\node[anchor=west] at (463,-302) {Local Maximum};
+\node[anchor=west] at (466,-350) {$\left(-2,\dfrac{4}{e^2}\right)$};
+\draw[line width=0.4pt] (521,-450) -- (521,-378);
+\node[anchor=west] at (586,-527) {Point of Inflection};
+\node[anchor=west] at (586,-554) {where};
+\node[anchor=west] at (586,-583) {$x=-2+\sqrt{2}$};
+\draw[line width=0.4pt] (690,-490) -- (678,-512);
+\node[anchor=west] at (898,-394) {$y$ Intercept and};
+\node[anchor=west] at (898,-420) {Local Minimum};
+\node[anchor=west] at (898,-447) {$(0,0)$};
+\draw[line width=0.4pt] (768,-497) -- (890,-452);
+\node[anchor=west] at (815,-50) {$y=x^2e^x$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

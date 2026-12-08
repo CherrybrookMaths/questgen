@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+\draw[->] (55,208)--(527,208);
+\draw[->] (292,240)--(292,5);
+\draw[aux] (60,183)--(512,183);
+\draw[<->,line width=0.9pt,smooth,samples=90,domain=-232:218] plot ({292+\x},{183-98/(1+(\x/45)^2)^0.7});
+\node[anchor=west] at (518,183) {$y=1$};
+\node at (279,12) {$y$};
+\node at (518,224) {$x$};
+\node at (279,224) {$O$};
+\end{tikzpicture}
+\end{document}

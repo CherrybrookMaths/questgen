@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeL{1.2cm}
+  \treewidth{1}{$B$}\treewidth{1}{$B'$}
+  \treewidth{2}{$D$}\treewidth{2}{$D'$}
+  \treecolumns{2}
+  \treeroot{r}{0cm}
+  \treenode{b}{1}{0.75cm}{$B$}
+  \treenode{bb}{1}{-0.75cm}{$B'$}
+  \treenode{bd}{2}{1.15cm}{$D$}
+  \treenode{bdd}{2}{0.35cm}{$D'$}
+  \treenode{bbd}{2}{-0.35cm}{$D$}
+  \treenode{bbdd}{2}{-1.15cm}{$D'$}
+  \treebranch{r}{b}{$0.7$}
+  \treebranch{r}{bb}{$0.3$}
+  \treebranch{b}{bd}{$0.8$}
+  \treebranch{b}{bdd}{$0.2$}
+  \treebranch{bb}{bbd}{$0.8$}
+  \treebranch{bb}{bbdd}{$0.2$}
+\end{tikzpicture}
+\end{document}

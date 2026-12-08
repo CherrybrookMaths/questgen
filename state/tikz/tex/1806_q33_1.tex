@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.6383cm,y=1.6383cm]
+\foreach \i in {-2,...,32} \draw[black!10,line width=0.4pt] ({0.2*\i},-1.22)--({0.2*\i},5.02);
+\foreach \j in {-6,...,25} \draw[black!10,line width=0.4pt] (-0.53,{0.2*\j})--(6.57,{0.2*\j});
+\foreach \i in {1,...,6} \draw[black!30,line width=0.4pt] (\i,-1.22)--(\i,5.02);
+\foreach \j in {-1,1,2,3,4,5} \draw[black!30,line width=0.4pt] (-0.53,\j)--(6.57,\j);
+\path[shade hatch reverse] (0,0)--(1,0)--plot[domain=1:5,samples=60,smooth] (\x,{2*ln(\x)})--(0,{2*ln(5)})--cycle;
+\draw (0,0)--(1,0);
+\draw (0,{2*ln(5)})--(5,{2*ln(5)});
+\draw[->] (0,-1.22)--(0,5.35);
+\draw[->] (-0.53,0)--(6.85,0);
+\draw (5,-1.22)--(5,5.1);
+\draw[line width=0.9pt] plot[domain=0.549:6.57,samples=90,smooth] (\x,{2*ln(\x)});
+\foreach \i in {1,2,3,4,6} \node[font=\footnotesize] at ({\i+0.06},-0.19) {$\i$};
+\node[font=\footnotesize,anchor=west] at (5.05,-0.19) {$5$};
+\node[font=\footnotesize] at (0.17,-0.19) {$0$};
+\foreach \j in {-1,1,2,3,4,5} \node[font=\footnotesize] at (-0.22,\j) {$\j$};
+\node[font=\Large] at (5.25,3.06) {$Q$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (18,348) -- (640,348);
+\draw[<->] (323,645) -- (323,78);
+\draw[aux] (205,45) -- (205,645);
+\draw[aux] (440,45) -- (440,645);
+\node[font=\footnotesize] at (213,20) {$x=-2$};
+\node[font=\footnotesize] at (440,20) {$x=2$};
+\node[font=\footnotesize,anchor=west] at (643,348) {$x$};
+\node[font=\footnotesize,anchor=south] at (323,76) {$y$};
+\node[font=\footnotesize] at (345,322) {$1$};
+\begin{scope}[line width=0.9pt]
+\draw[<->] plot[smooth,domain=-1.8:1.8,samples=90] ({323+58.75*\x},{348-51*4/(4-\x*\x)});
+\draw[<->] plot[smooth,domain=-5.0:-2.169,samples=90] ({323+58.75*\x},{348-51*4/(4-\x*\x)});
+\draw[<->] plot[smooth,domain=2.169:5.0,samples=90] ({323+58.75*\x},{348-51*4/(4-\x*\x)});
+\end{scope}
+\end{tikzpicture}
+\end{document}

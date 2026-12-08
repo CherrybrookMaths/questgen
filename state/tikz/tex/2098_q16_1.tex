@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade] plot[domain=0:1.0472,samples=40,smooth] ({355+180.5*\x},{467-89/(cos(\x r))^2}) -- (544,{467-89*1.0472}) -- (355,467) -- cycle;
+\draw[<->] (145,467) -- (690,467);
+\draw[<->] (355,575) -- (355,66);
+\node at (702,467) {$x$};
+\node at (352,46) {$y$};
+\foreach \k in {1,2,3,4} \draw (342,{467-89*\k}) -- (368,{467-89*\k});
+\draw (544,455) -- (544,479);
+\node at (322,392) {$1$};
+\foreach \k in {2,3,4} \node at (318,{469-89*\k}) {$\k$};
+\node at (373,490) {$0$};
+\node at (543,538) {$\dfrac{\pi}{3}$};
+\draw[aux] (544,{467-89*1.0472}) -- (544,111);
+\draw[line width=0.9pt,<->] plot[domain=-1.075:1.075,samples=90,smooth] ({355+180.5*\x},{467-89/(cos(\x r))^2});
+\draw[line width=0.9pt,<->] (150,568) -- (683,305);
+\node at (100,175) {$y=\sec^2 x$};
+\node at (740,307) {$y=x$};
+\end{tikzpicture}
+\end{document}

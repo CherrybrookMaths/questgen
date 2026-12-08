@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[fill=black!30] plot[smooth,domain=0:1,samples=60] ({118+234*\x},{393-236*\x*\x}) -- (472,393) -- cycle;
+\fill[fill=black!30] (472,393)--(543,393)--(543,532)--cycle;
+\draw[->] (18,393)--(680,393);
+\draw[->] (118,560)--(118,35);
+\draw[line width=0.9pt] plot[smooth,domain=0:1,samples=60] ({118+234*\x},{393-236*\x*\x}) -- (543,532) -- (543,393);
+\draw[line width=0.9pt] (118,393)--(472,393);
+\node[font=\large,anchor=east] at (110,45) {$y$};
+\node[font=\large] at (660,420) {$x$};
+\node[font=\large] at (95,425) {$O$};
+\node[font=\large] at (350,130) {$P$};
+\node[font=\large] at (543,366) {$R$};
+\node[font=\large] at (563,413) {$2$};
+\node[font=\large] at (543,565) {$Q$};
+\node[font=\large] at (225,215) {$y=x^2$};
+\node[font=\large] at (542,255) {$y=3-2x$};
+\node[font=\sffamily,align=center] at (325,488) {NOT TO\\[3pt]SCALE};
+\end{tikzpicture}
+\end{document}

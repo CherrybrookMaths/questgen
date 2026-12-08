@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % axes
+  \draw[->] (10,463) -- (770,463) node[right] {\large $x$};
+  \draw[->] (355,750) -- (355,55) node[above] {\large $y$};
+  % guide at height k
+  \draw[aux] (355,207) -- (508,207);
+  \draw (349,207) -- (361,207);
+  % y = |2x-k|
+  \draw[<->, line width=0.9pt] (268,60) -- (508,463) -- (746,65);
+  % y = k-|2x-k|
+  \draw[<->, line width=0.9pt] (245,648) -- (508,207) -- (786,672);
+  \fill (508,207) circle (3);
+  % labels
+  \node[anchor=north east, font=\large] at (347,214) {$k$};
+  \node[anchor=south, font=\large] at (508,192) {$\left(\dfrac{k}{2},\,k\right)$};
+  \node[anchor=north west, font=\large] at (362,468) {$0$};
+  \node[anchor=north, font=\large] at (508,472) {$\dfrac{k}{2}$};
+  \node[anchor=north east, font=\large] at (652,468) {$k$};
+  \node[anchor=west, font=\large] at (745,115) {$y=|2x-k|$};
+  \node[anchor=west, font=\large] at (790,605) {$y=k-|2x-k|$};
+\end{tikzpicture}
+\end{document}

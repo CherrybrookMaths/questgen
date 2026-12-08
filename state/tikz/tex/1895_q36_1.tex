@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\coordinate (P) at (33,85); \coordinate (L) at (33,368); \coordinate (Q) at (378,268);
+\draw[->] (L)--(33,8);
+\draw[->] (P)--(512,339.1);
+\draw (L)--(Q);
+\draw[aux,->] (Q)--(378,158);
+\draw[->] ($(P)+(-90:25)$) arc[start angle=-90,end angle=27.9,radius=25];
+\draw[->] ($(Q)+(-90:28)$) arc[start angle=-90,end angle=163.8,radius=28];
+\node[anchor=west] at (52,50) {$160^\circ$};
+\node[anchor=east] at (27,92) {$P$};
+\node at (26,390) {L};
+\node at (325,262) {$Q$};
+\node at (405,313) {$230^\circ$};
+\node[anchor=west] at (450,356) {travelling 15 km/$h$};
+\end{tikzpicture}
+\end{document}

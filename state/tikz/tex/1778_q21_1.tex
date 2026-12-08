@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (10,608) -- (1005,608);
+  \draw[name path=river] (65,283) .. controls (160,352) and (270,431) .. (335,431)
+     .. controls (400,431) and (470,265) .. (535,265)
+     .. controls (610,265) and (695,379) .. (765,379)
+     .. controls (840,379) and (905,150) .. (930,3);
+  % 0
+  \draw (65,283) -- (65,447); \node at (65,483) {$180$ $m$}; \draw (65,519) -- (65,608);
+  % x, 2x, 3x
+  \foreach \px/\top/\lab/\ly/\bot in {289/484/{$70$ $m$}/520/556, 514/520/{$200$ $m$}/553/588, 729/492/{$100$ $m$}/523/554}{
+    \path[name path=v] (\px,0) -- (\px,620);
+    \draw[name intersections={of=river and v}] (intersection-1) -- (\px,\top);
+    \node at (\px,\ly) {\lab};
+    \draw (\px,\bot) -- (\px,608);
+  }
+  % 4x
+  \draw (930,3) -- (930,249); \node at (930,306) {$260$ $m$}; \draw (930,357) -- (930,608);
+  \foreach \px/\lab in {65/{$0$},289/{$x$},514/{$2x$},729/{$3x$},930/{$4x$}} \node at (\px,640) {\lab};
+  \node at (1140,160) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

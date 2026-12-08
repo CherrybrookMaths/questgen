@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\draw[->] (65,210)--(418,210);
+\draw[->] (90,285)--(90,8);
+\draw[line width=0.9pt,smooth,samples=90,domain=-0.295:3.665] plot ({90+72.26*\x},{210-75*cos(deg(2*(\x-pi/6)))});
+\node[pt] at ({90+72.26*11*pi/12},210) {};
+\node at (104,22) {$y$};
+\node at (409,226) {$x$};
+\node at (102,238) {$O$};
+\node at (309,226) {$A$};
+\end{tikzpicture}
+\end{document}

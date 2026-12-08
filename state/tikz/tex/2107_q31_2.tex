@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (0,309) -- (1125,309);
+  \draw (566,0) -- (566,512);
+  \draw[line width=0.9pt] plot[domain=0:1125,samples=90,smooth] (\x,{309-96*sin((\x-566)/149*90)});
+  \draw[line width=0.9pt] plot[domain=0:1125,samples=120,smooth] (\x,{261.5-191.5*cos((\x-601)/301*360)});
+\end{tikzpicture}
+\end{document}

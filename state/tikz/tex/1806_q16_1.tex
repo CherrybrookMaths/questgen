@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {0,...,10} {
+    \draw[black!35] ({52+97*\i},48) -- ({52+97*\i},837);
+    \draw[black!35] (52,{48+78.9*\i}) -- (1022,{48+78.9*\i});
+  }
+  \draw[<->] (8,442.5) -- (1068,442.5);
+  \draw[<->] (537,876) -- (537,9);
+  \foreach \i in {-5,...,5}
+    \node[anchor=north west, inner sep=0pt] at ({537+97*\i+5},452) {$\i$};
+  \foreach \i in {1,...,5}
+    \node[anchor=north west, inner sep=0pt] at (545,{442.5-78.9*\i+6}) {$\i$};
+  \foreach \i in {-1,...,-5}
+    \node[anchor=south west, inner sep=0pt] at (545,{442.5-78.9*\i-6}) {$\i$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {1,...,10}{
+  \draw[black!25,line width=0.4pt] ({55+41.5*\i},440) -- ({55+41.5*\i},30);
+  \draw[black!25,line width=0.4pt] (55,{440-41*\i}) -- (470,{440-41*\i});}
+\draw[->] (55,440) -- (488,440);
+\draw[->] (55,440) -- (55,12);
+\node[font=\scriptsize] at (42,462) {$0$};
+\foreach \v in {2,4,6,8,10}{\node[font=\scriptsize] at ({55+41.5*\v},462) {$\v$};}
+\foreach \v in {2,4,6,8}{\node[font=\scriptsize,anchor=east] at (46,{440-41*\v}) {$\v$};}
+\node[font=\scriptsize,anchor=east] at (46,28) {$10$};
+\node[font=\small] at (73,14) {$y$};
+\node[font=\small] at (480,426) {$x$};
+\foreach \p in {(165,103),(219,99),(204,151),(199,176),(240,139),(289,165),(313,196),(248,281),(286,329),(372,266),(356,320),(337,385),(353,420),(452,385)}{
+  \fill \p circle (6);}
+\end{tikzpicture}
+\end{document}

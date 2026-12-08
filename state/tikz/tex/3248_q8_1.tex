@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (272,235); 261 px per x unit, 122 px per y unit
+  \draw[->] (15,235) -- (785,235);
+  \draw[->] (272,395) -- (272,12);
+  \draw[line width=0.9pt, <->] plot[smooth, domain=-0.27:1.08, samples=90, variable=\t] ({272+261*\t},{235-122*(6*\t*\t-5*\t)});
+  \draw[line width=0.9pt, <->] plot[smooth, domain=-0.225:1.455, samples=90, variable=\t] ({272+261*\t},{235-122*(5*\t-4*\t*\t)});
+  \draw[line width=0.9pt] (272,235) -- (533,113);
+  \node[pt] at (272,235) {};
+  \node[pt] at (533,113) {};
+  \node[font=\large] at (241,214) {$A$};
+  \node[font=\large] at (558,113) {$B$};
+  \node[font=\large] at (402,120) {$A_1$};
+  \node[font=\large] at (402,268) {$A_2$};
+  \node[font=\large] at (773,266) {$x$};
+  \node[font=\large] at (296,20) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (11,128) -- (440,128) node[above left=0pt and -4pt, font=\scriptsize] {$x$};
+  \draw[->] (205,252) -- (205,2) node[right=1pt, font=\scriptsize, yshift=-6pt] {$y$};
+  \foreach \k in {-3,-2,-1,1,2,3} {
+    \draw ({205+56.7*\k},125) -- ({205+56.7*\k},131);
+  }
+  \foreach \k in {-3,-1,1,2,3} \node[below=1pt, font=\tiny] at ({205+56.7*\k},130) {$\k$};
+  \node[anchor=north east, inner sep=1pt, font=\tiny] at ({205-2*56.7+1},131) {$-2$};
+  \node[anchor=south east, inner sep=1pt, font=\tiny] at (202,125) {$0$};
+  \draw[line width=0.9pt] plot[domain=-2.59:3.95, samples=90, smooth]
+    ({205+56.7*\x}, {128+15.8-27.7*(\x*\x*\x/3-\x*\x/2-2*\x)});
+\end{tikzpicture}
+\end{document}

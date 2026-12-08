@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {1,...,9}
+    \draw[black!25] ({102+6.71*10*\i},585) -- ({102+6.71*10*\i},27);
+  \foreach \j in {1,...,12}
+    \draw[black!25] (102,{585-46.5*\j}) -- (706,{585-46.5*\j});
+  \draw[->] (98,585) -- (730,585);
+  \draw[->] (102,589) -- (102,8);
+  \foreach \i in {1,...,9} {
+    \draw ({102+67.1*\i},585) -- ({102+67.1*\i},591);
+    \node[anchor=north, font=\small] at ({102+67.1*\i},598) {$\the\numexpr10*\i\relax$};
+  }
+  \foreach \j in {1,...,12}
+    \draw (96,{585-46.5*\j}) -- (102,{585-46.5*\j});
+  \foreach \j in {2,4,...,12}
+    \node[anchor=east, font=\small] at (89,{585-46.5*\j}) {$\j$};
+  \node[rotate=90, font=\small] at (40,295) {Balance};
+  \node[anchor=north, font=\small] at (414,635) {Age};
+  \foreach \a/\b in {10/10,20/9,20/8,30/8,40/9,40/7,50/7,50/6,50/5,60/5,70/4,80/3,80/2,90/2}
+    \node[pt, inner sep=1.3pt] at ({102+6.71*\a},{585-46.5*\b}) {};
+\end{tikzpicture}
+\end{document}

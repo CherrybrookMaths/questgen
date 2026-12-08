@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.065cm,y=0.065cm]
+\coordinate (U) at (0,0); \coordinate (V) at (57.34,40.15); \coordinate (W) at (98.34,-30.86);
+\draw (U)--node[above left=1pt]{$70$ km}(V)--node[above right=1pt]{$82$ km}(W);
+\draw[aux] (U)--node[below left=1pt]{$UW$}(W);
+\draw[->] (U)--++(0,30) node[above]{$N$};
+\draw[->] (V)--++(0,30) node[above]{$N$};
+\draw ($(U)+(90:10)$) arc[start angle=90,end angle=35,radius=10];
+\node at ($(U)+(62.5:17)$) {$55^\circ$};
+\draw ($(V)+(90:6)$) arc[start angle=90,end angle=-60,radius=6];
+\node[anchor=south west,inner sep=1pt] at ($(V)+(30:7.5)$) {$150^\circ$};
+\draw ($(V)+(90:24)$) arc[start angle=90,end angle=-145,radius=24];
+\node[anchor=west] at ($(V)+(-15:25)$) {$235^\circ$};
+\draw ($(V)+(-145:9)$) arc[start angle=-145,end angle=-60,radius=9];
+\node at ($(V)+(-102.5:14)$) {$85^\circ$};
+\node[below left] at (U) {$U$};
+\node[left=2pt] at (V) {$V$};
+\node[below right] at (W) {$W$};
+\end{tikzpicture}
+\end{document}

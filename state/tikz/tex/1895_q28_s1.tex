@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (40,22) rectangle (1020,715);
+\draw[->] (62,372)--(990,372);
+\draw[->] (522,690)--(522,25);
+\draw[aux] (372,35)--(372,680);
+\draw[aux] (672,35)--(672,680);
+\node[anchor=north east,font=\small] at (366,380) {$-2$};
+\node[anchor=north west,font=\small] at (680,380) {$2$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=2.23:4.8] ({522+75*\x},{372-232*exp(-0.915*(\x-2.23))});
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=2.23:4.8] ({522-75*\x},{372-232*exp(-0.915*(\x-2.23))});
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-1.67:1.67] ({522+75*\x},{470+67*\x*\x});
+\node[pt] at (522,470) {};
+\node[anchor=south east,font=\small,inner sep=1pt] at (512,462) {$-1$};
+\end{tikzpicture}
+\end{document}

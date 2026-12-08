@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={X(\t)=257+96*\t; Y(\t)=497-96*\t;}]
+\path (5,5) rectangle (1293,965);
+\foreach \i in {-1,...,8} \draw[black!20,line width=0.4pt] ({X(\i)},113)--({X(\i)},881);
+\foreach \j in {-4,...,4} \draw[black!20,line width=0.4pt] (85,{Y(\j)})--(1052,{Y(\j)});
+\draw[->] (75,497)--(1068,497);
+\node[anchor=north west,font=\small] at (1070,507) {$x$};
+\draw[->] (257,908)--(257,33);
+\node[anchor=east,font=\small] at (247,38) {$y$};
+\foreach \i in {2,4,6} {\draw ({X(\i)},492)--({X(\i)},502); \node[anchor=north,font=\small] at ({X(\i)-3},508) {$\i$};}
+\node[anchor=north,font=\small] at (871,508) {$2\pi$};
+\draw (252,{Y(3)})--(262,{Y(3)}); \node[anchor=east,font=\small] at (247,{Y(3)}) {$3$};
+\node[anchor=east,font=\small] at (240,{Y(-3)}) {$-3$};
+\draw[aux] ({X(2*pi)},{Y(-3*cos(deg(pi*pi)))})--({X(2*pi)},497);
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0:6.2832] ({X(\x)},{Y(-3*cos(deg(pi*\x/2)))});
+\foreach \a/\b in {1/0,2/3,3/0,4/-3,5/0,6/3} \fill[black!35] ({X(\a)},{Y(\b)}) circle[radius=8];
+\node[open pt,inner sep=2.2pt] at ({X(0)},{Y(-3)}) {};
+\node[open pt,inner sep=2.2pt] at ({X(2*pi)},{Y(-3*cos(deg(pi*pi)))}) {};
+\end{tikzpicture}
+\end{document}

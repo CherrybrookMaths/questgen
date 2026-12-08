@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (38,669)--(541,669)--(541,77)--(38,77)--cycle;
+\draw[->] (38,77)--(38,55);
+\draw[->] (541,669)--(564,669);
+\draw[line width=0.9pt] plot[domain=0:1,samples=90,smooth] ({38+503*\x*\x},{669-592*\x});
+\draw[line width=0.9pt] plot[domain=0:1,samples=90,smooth] ({38+503*\x},{669-592*\x*\x*\x});
+\node[pt] at (38,669) {}; \node[pt] at (38,77) {}; \node[pt] at (541,77) {};
+\node[font=\large] at (38,30) {$y$};
+\node[font=\large] at (578,670) {$x$};
+\node[font=\large] at (610,45) {$(1,1)$};
+\node[font=\large] at (118,179) {$C$};
+\node[font=\large] at (192,246) {$y=\sqrt{x}$};
+\node[font=\large] at (300,495) {$y=x^3$};
+\node[font=\large] at (156,542) {$A$};
+\node[font=\large] at (458,587) {$B$};
+\end{tikzpicture}
+\end{document}

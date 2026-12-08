@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (70,152) -- (478,152);
+  \draw (70,20) -- (70,280);
+  \foreach \k in {1,2,3,4} \draw ({70+100.5*\k},147) -- ({70+100.5*\k},157);
+  \foreach \v in {2,1,-1} \draw (65,{152-59*\v}) -- (75,{152-59*\v});
+  \node[anchor=east, font=\small] at (62,34) {$2$};
+  \node[anchor=east, font=\small] at (62,93) {$1$};
+  \node[anchor=east, font=\small] at (62,211) {$-1$};
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:2*pi] plot ({70+64*\x},{152-59*sin(\x r)});
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:2*pi] plot ({70+64*\x},{152-59*(1+cos(\x r))});
+  \node[anchor=south, font=\small] at (430,24) {$y=1+\cos x$};
+  \node[anchor=north, font=\small] at (432,236) {$y=\sin x$};
+\end{tikzpicture}
+\end{document}

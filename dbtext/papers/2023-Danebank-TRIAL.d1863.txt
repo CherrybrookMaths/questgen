@@ -1,0 +1,4600 @@
+# paper 2023-Danebank-TRIAL (document 1863)
+document
+  id: 1863
+  drive_file_id: 1EV3M2P4t3aUPR0I6eB6HbQK-XT2Y2_2_
+  source_path: Danebank/Yr 12 Adv/Danebank Yr12 MA 2023 AT4.pdf
+  size_bytes: 409442
+  task_type: trial
+  course: advanced
+  classification_method: inferred
+  year_level: 12
+  school: Danebank
+  year: 2023
+  natural_key: trial|2023|danebank|advanced
+  provenance_method: filename
+  bundled_solutions: 0
+  syllabus_version: 2017
+  status: parsed
+  ingested_at: 2026-11-13T20:42:46+11:00
+
+## Q1  key 2023-Danebank-TRIAL-Q1  id 11827
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 1
+  page_end: 1
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Applications of calculus|Rates of change
+  home_source: computed
+  option A
+    latex: The population is increasing at an increasing rate.
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: The population is increasing at a decreasing rate.
+    is_correct: 0
+    key_source: generated
+  option C
+    latex: The population is decreasing at an increasing rate
+    is_correct: 1
+    key_source: generated
+  option D
+    latex: The population is decreasing at a decreasing rate.
+    is_correct: 0
+    key_source: generated
+  figure 1863_q1_1.png
+    page: 1
+    bbox: [130, 115, 265, 225]
+    png_path: figures/1863_q1_1.png
+    tikz_path: tikz/tex/1863_q1_1.tex
+    caption: graph of population P against time t, decreasing and concave down
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Drew the P and t axes with a decreasing, concave-down curve that ends in an arrowhead. The curve is 0.9pt because it starts on the P-axis (rule 9). The scan's slightly tilted t-axis is drawn level (rule 1). Arrowheads are filled -latex (rule 4). The remaining red in the overlay is the scan's tilt and heavy strokes. The first attempt failed to compile (pgfmath overflow); that does not count as a round.
+  part -  id 18780
+    ordinal: 1
+    latex: |
+      The population ($P$) of the town of Marvel, is shown over time ($t$) by the graph below:
+
+      \exfigure{1863_q1_1}
+
+      Which statement best describes the population of Marvel?
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-303
+      focus_area: Applications of calculus
+      dot_point: Use differentiation to find and interpret the first and second derivatives, dQ dt and d2Q dt2 , in practical problems where a quantity Q is a function of time t
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Rates of change
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18685
+      source: generated
+      latex: |
+        The graph is falling, so the population is decreasing.
+
+        The curve starts almost flat and gets steeper as $t$ increases, so the gradient becomes more negative. The curve is concave down.
+
+        Hence the population is decreasing at an increasing rate.
+
+        This is option C.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "MCQ working written from the figure.", "self_check": "Read the shape of the graph: decreasing and concave down."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 262
+      confidence: medium
+      reason: Read decreasing and concavity from a graph and link them to rate
+      area: Y12_Applications_of_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q2  key 2023-Danebank-TRIAL-Q2  id 11828
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 1
+  page_end: 1
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Areas and the definite integral
+  home_source: computed
+  option A
+    latex: 12 square units
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: 13 square units
+    is_correct: 1
+    key_source: generated
+  option C
+    latex: 14 square units
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: 16 square units
+    is_correct: 0
+    key_source: generated
+  figure 1863_q2_1.png
+    page: 1
+    bbox: [89, 381, 323, 603]
+    png_path: figures/1863_q2_1.png
+    tikz_path: tikz/tex/1863_q2_1.tex
+    caption: irregular shaded shape on grid, x from 0 to 4
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Drew the hatched region under a smooth curve from x=0 to 4: f(0)=2, a maximum of about 3.95 near x=1.75, a minimum of about 2.2 near x=3.6, and f(4)≈2.85, with a vertical edge at x=4. Sizes are taken from the crop (1 unit ≈ 76 px). Light-grey unit grid (the question says each square is one unit), ticks and labels 1–4 on both axes, and the curve at 0.9pt (rules 5, 9). The crop includes question text ('...applications of the Trapezoidal rule...', 'square units'). That is not part of the figure, so it is left out. The text and the scan's tilt, which is drawn level, cause the low overlay score; the plot itself matches the crop in cmp.
+  part -  id 18781
+    ordinal: 1
+    latex: |
+      Using two applications of the Trapezoidal rule, find an estimate for the area of the irregular shape shown below. (Each square on the grid is one square unit.)
+
+      \exfigure{1863_q2_1}
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-285
+      focus_area: Integral calculus
+      dot_point: Use the Trapezoidal rule to approximate integrals
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Trapezoidal rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18686
+      source: generated
+      latex: |
+        Two applications of the trapezoidal rule on $0 \le x \le 4$ means two strips of width
+        $$h = \dfrac{4-0}{2} = 2$$
+        so the function values are needed at $x = 0, 2, 4$.
+
+        From the grid, $y(0) = 2$, $y(2) \approx 4$ and $y(4) \approx 3$.
+
+        Using the trapezoidal rule, $A \approx \dfrac{h}{2}\big(y_0 + 2y_1 + y_2\big)$:
+        $$\begin{aligned} A &\approx \dfrac{2}{2}\big(2 + 2(4) + 3\big) \\ &= 13 \text{ square units} \end{aligned}$$
+        This is option B.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.85, "generated_note": "Values read from the figure; y(2)=4 and y(4)=3 (approximately).", "self_check": "Recomputed: 2+8+3=13; reading y(4) as 2.8 gives 12.8, still closest to 13."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 219
+      confidence: high
+      reason: Two-strip trapezoidal rule with values read off a grid
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: shifted
+
+## Q3  key 2023-Danebank-TRIAL-Q3  id 11829
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 2
+  page_end: 2
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  standard_topic: Mathematics Standard Year 12, Investment, loans and annuities (MST-12-S2-02/03): future value of an annuity table
+  home_topic: special:removed
+  home_source: computed
+  option A
+    latex: \$550.80
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: \$1396.80
+    is_correct: 1
+    key_source: generated
+  option C
+    latex: \$12 196.80
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: \$22 996.80
+    is_correct: 0
+    key_source: generated
+  figure 1863_q3_1.png
+    page: 2
+    bbox: [45, 75, 430, 262]
+    png_path: figures/1863_q3_1.png
+    caption: future value of $1 annuity table
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Future value of $1 annuity table, transcribed as on the paper, including the '1.00' and '6.55' entries. The title row spans all 8 columns. Italics follow the paper (rule 6b).
+    redraw_table_id: Tf7582
+  part -  id 18782
+    ordinal: 1
+    latex: |
+      The table below shows the future value of a \$1 annuity.
+
+      \exfigure{1863_q3_1}
+
+      Oscar deposits \$3 600 into an investment account every 6 months over a period of 3 years. Interest is added to Oscar's account at the rate of 5% p.a., compounded biannually.
+
+      How much interest will Oscar earn on his investment ?
+    marks: 1
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-M1.1
+      dot_point: Future value of an annuity read from an interest-factor table (2024 Advanced uses the GP formula only)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18687
+      source: generated
+      latex: |
+        Deposits are made every 6 months for 3 years, so there are $3 \times 2 = 6$ periods.
+
+        The rate per period is $\dfrac{5\%}{2} = 2.5\%$.
+
+        From the table, the future value of a \$1 annuity for 6 periods at $2.5\%$ is $6.388$.
+        $$\begin{aligned} \text{Future value} &= 3600 \times 6.388 \\ &= \$22\,996.80 \end{aligned}$$
+        Total deposited:
+        $$\begin{aligned} 6 \times 3600 &= \$21\,600 \end{aligned}$$
+        Interest earned:
+        $$\begin{aligned} 22\,996.80 - 21\,600 &= \$1396.80 \end{aligned}$$
+        This is option B.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "MCQ working.", "self_check": "3600*6.388=22996.8; minus 21600 = 1396.8."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 341
+      confidence: medium
+      reason: Annuity table lookup, then subtract the total deposits to get interest
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q4  key 2023-Danebank-TRIAL-Q4  id 11830
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 2
+  page_end: 2
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription; options C and D print e^2/2 where ex would be expected
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Integration with exponential functions
+  home_source: computed
+  option A
+    latex: $ex+2e^{2x}+C$
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: $ex+\dfrac{1}{2}e^{2x}+C$
+    is_correct: 1
+    key_source: generated
+  option C
+    latex: $\dfrac{e^{2}}{2}+2e^{2x}+C$
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: $\dfrac{e^{2}}{2}+\dfrac{1}{2}e^{2x}+C$
+    is_correct: 0
+    key_source: generated
+  part -  id 18783
+    ordinal: 1
+    latex: What is $\displaystyle\int e + e^{2x}\,dx$ ?
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-247
+      focus_area: Integral calculus
+      dot_point: Determine the primitive of a given function f(x), where f(x) is a sum of functions of the form kxn for all real n ≠―1
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-265
+      focus_area: Integral calculus
+      dot_point: Establish and use the formula ∫eax+bdx = 1 a eax+b + C, where a and b are constants and a ≠0
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Indefinite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Integrals of exponential functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18688
+      source: generated
+      latex: |
+        The integral is
+        $$\displaystyle\int \big(e + e^{2x}\big)\,dx$$
+        Here $e$ is a constant, so $\displaystyle\int e\,dx = ex$.
+
+        Using $\displaystyle\int e^{ax}\,dx = \dfrac{1}{a}e^{ax}$, we get $\displaystyle\int e^{2x}\,dx = \dfrac{1}{2}e^{2x}$.
+        $$\therefore\ \int \big(e + e^{2x}\big)\,dx = ex + \dfrac{1}{2}e^{2x} + C$$
+        This is option B.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "MCQ working.", "self_check": "Differentiating ex+e^{2x}/2 gives e+e^{2x}."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 308
+      confidence: high
+      reason: Direct standard integral, almost identical to anchor
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q5  key 2025-NorthSydneyGirls-AT4-Q9  id 11831
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 3
+  page_end: 3
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:11|Graph transformations|Apply reflections, translations and dilations to functions
+  home_source: computed
+  option A
+    latex: $y=\ln\left(\dfrac{x}{3}+\pi\right)$
+    is_correct: 1
+    key_source: generated
+  option B
+    latex: $y=\ln\left(\dfrac{x}{3}-\pi\right)$
+    is_correct: 0
+    key_source: generated
+  option C
+    latex: $y=3\ln(x+\pi)$
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: $y=\ln\left(\dfrac{x+\pi}{3}\right)$
+    is_correct: 0
+    key_source: generated
+  related 11940 (2025-NorthSydneyGirls-AT4-Q9) duplicate 0.941
+  part -  id 18784
+    ordinal: 1
+    latex: |
+      The curve $y=\ln x$ is translated to the left by $\pi$ units and then dilated horizontally by a scale factor of 3.
+
+      What is the equation which describes this new curve?
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-160
+      focus_area: Exponential and logarithmic functions
+      dot_point: Graph the logarithmic function y = loga x for a > 0 and a ≠1
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-163
+      focus_area: Graph transformations
+      dot_point: Establish using graphing applications that replacing x by x ― a in the equation of a graph corresponds to a horizontal translation of a graph by a, that replacing y by y ― b corresponds to a vertical translation by b, and recognise that the sign of a and b determines the direction of the translation
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-165
+      focus_area: Graph transformations
+      dot_point: Establish using graphing applications that replacing x by x k in the equation of a graph corresponds to a horizontal dilation of a graph by a factor of k, that replacing y by y l corresponds to a vertical dilation by a factor of l, and determine the effects on the graph when the magnitude of the dilation factor lies between 0 and 1
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-167
+      focus_area: Graph transformations
+      dot_point: Apply reflections, translations and dilations to functions within the scope of the Mathematics Advanced course, excluding trigonometric functions, determine the function rule and the graph of the transformed function, the domain and range of the transformed graph, any intercepts, asymptotes and discontinuities where appropriate, and describe which transformations have been applied
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-171
+      focus_area: Graph transformations
+      dot_point: Recognise that the order in which individual transformations are applied to functions is important
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Combined transformations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Dilations of graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Equations of transformed functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Transformations of exponential and logarithmic graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Translations of graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18689
+      source: generated
+      latex: |
+        Translating $y = \ln x$ to the left by $\pi$ replaces $x$ with $x + \pi$:
+        $$y = \ln(x + \pi)$$
+        A horizontal dilation by scale factor $3$ replaces $x$ with $\dfrac{x}{3}$:
+        $$y = \ln\left(\dfrac{x}{3} + \pi\right)$$
+        The dilation is applied to the whole variable $x$ in $\ln(x+\pi)$, so $\pi$ is not divided by $3$ in the bracket. Option D wrongly divides $\pi$ by $3$, and option C is a vertical dilation.
+
+        This is option A.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.93, "generated_note": "MCQ working.", "self_check": "Order: translate first, then replace x by x/3."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 748
+      confidence: medium
+      reason: Two transformations applied in order; dilation trap with pi
+      area: Y11_Graph_transformations
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q6  key 2023-Danebank-TRIAL-Q6  id 11832
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 3
+  page_end: 3
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Applications of calculus|Rates of change
+  home_source: computed
+  option A
+    latex: $t=0$
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: $t=1$ and $t=4$
+    is_correct: 0
+    key_source: generated
+  option C
+    latex: $t=2$ and $t=4$
+    is_correct: 1
+    key_source: generated
+  option D
+    latex: $t=1, t=2$ and $t=4$
+    is_correct: 0
+    key_source: generated
+  figure 1863_q6_1.png
+    page: 3
+    bbox: [30, 285, 260, 440]
+    png_path: figures/1863_q6_1.png
+    tikz_path: tikz/tex/1863_q6_1.tex
+    caption: displacement-time graph of x against t
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Drew the displacement–time graph as x = a(t−1)(t−4)² scaled to the crop. It cuts the axis at t=1, has a local maximum at t=2 and touches the axis at t=4; stationary points are at t=2 and t=4, matching answer C. It starts below the origin, ends with an arrowhead near t=6.25, and is 0.9pt (rules 9, 10). The x-axis has arrows at both ends, as in the crop. Tick labels 0–6 sit below the axis, with the '1' moved right of the crossing so it clears the curve (rule 11). The scan is tilted about 4°; I drew it level (rule 1), and that tilt is the main cause of the low overlay score.
+  part -  id 18785
+    ordinal: 1
+    latex: |
+      The displacement, $x$ metres, from the origin of a particle moving in a straight line at any time, $t$ seconds, is shown in the graph below.
+
+      \exfigure{1863_q6_1}
+
+      When was the particle at rest?
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-110
+      focus_area: Introduction to differentiation
+      dot_point: Relate the instantaneous speed of an object to the gradient of the tangent at that point on its distance–time graph
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-312
+      focus_area: Applications of calculus
+      dot_point: Solve problems relating to the motion of a particle moving in a straight line, using both differentiation and integration to connect the concepts of displacement, velocity and acceleration
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Motion graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Particles at rest and changing direction
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18690
+      source: generated
+      latex: |
+        The particle is at rest when its velocity is zero, that is, when the gradient of the displacement graph is zero.
+
+        The graph has horizontal tangents (a local maximum and a local minimum) at $t = 2$ and $t = 4$.
+
+        At $t = 0$ the graph is rising, and at $t = 1$ it only crosses the axis with non-zero gradient, so the particle is moving at those times.
+
+        Hence the particle is at rest when $t = 2$ and $t = 4$.
+
+        This is option C.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.93, "generated_note": "MCQ working from the figure.", "self_check": "At rest means v = dx/dt = 0, i.e. stationary points on the graph."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 877
+      confidence: high
+      reason: Rest means zero gradient; read stationary points off the graph
+      area: Y12_Applications_of_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q7  key 2023-Danebank-TRIAL-Q7  id 11833
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 4
+  page_end: 4
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription; final expression of the question (-f(-x)) is blurry in the scan
+  options_layout: text
+  home_topic: sub:11|Graph transformations|Apply reflections, translations and dilations to functions
+  home_source: computed
+  option A
+    latex: $D: x>3$
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: $D: x<3$
+    is_correct: 0
+    key_source: generated
+  option C
+    latex: $D: x>-3$
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: $D: x<-3$
+    is_correct: 1
+    key_source: generated
+  figure 1863_q7_1.png
+    page: 4
+    bbox: [60, 68, 335, 220]
+    png_path: figures/1863_q7_1.png
+    tikz_path: tikz/tex/1863_q7_1.tex
+    caption: graph of f(x) with vertical asymptote x=3
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Drew a log-type curve with a dashed vertical asymptote at x=3 (house aux dashes). The curve falls steeply near the asymptote to about y=−10.5, crosses the x-axis near x≈3.7, and rises to about y≈1.8 at x=10 with an arrowhead. Both axes have arrows at both ends, as in the crop (filled -latex, rule 4), with unit minor ticks and labels at ±5 and ±10. The curve is 0.9pt (rule 9). The scan's tilted asymptote is drawn vertical. The remaining overlay colour is mostly the heavy scan strokes and bold digits.
+  part -  id 18786
+    ordinal: 1
+    latex: |
+      The graph of $f(x)$ is shown below, $x=3$ is an asymptote. What is the domain for $-f(-x)$ ?
+
+      \exfigure{1863_q7_1}
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-055
+      focus_area: Working with functions
+      dot_point: Determine and describe the domain and range of functions and relations, using interval notation, inequalities or worded descriptions
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-162
+      focus_area: Graph transformations
+      dot_point: Establish using graphing applications that replacing x by ―x in the equation of a graph corresponds to the reflection of the graph in the y-axis, and that replacing y by ―y corresponds to a reflection in the x-axis
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-167
+      focus_area: Graph transformations
+      dot_point: Apply reflections, translations and dilations to functions within the scope of the Mathematics Advanced course, excluding trigonometric functions, determine the function rule and the graph of the transformed function, the domain and range of the transformed graph, any intercepts, asymptotes and discontinuities where appropriate, and describe which transformations have been applied
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Domain and range
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Reflections of graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18691
+      source: generated
+      latex: |
+        From the graph, $f(x)$ is defined for $x > 3$.
+
+        For $-f(-x)$ to be defined, the input of $f$ must satisfy
+        $$-x > 3$$
+        $$x < -3$$
+        The graph of $-f(-x)$ is the reflection of $f(x)$ in both axes (a rotation of $180^\circ$ about the origin), so the asymptote moves to $x = -3$ and the curve lies to its left.
+
+        Hence the domain is $x < -3$.
+
+        This is option D.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "MCQ working.", "self_check": "Domain of f is x>3; replace x by -x gives x<-3; the negative in front does not affect the domain."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 797
+      confidence: medium
+      reason: Domain under reflection in both axes; reverse the inequality
+      area: Y11_Graph_transformations
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q8  key 2023-WesternMathematics-AT4-Q8  id 11834
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 4
+  page_end: 4
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Differential calculus|Using derivatives
+  home_source: computed
+  option A
+    latex: $\sin\left(\dfrac{1}{x}\right)-\dfrac{1}{x}\cos\left(\dfrac{1}{x}\right)$
+    is_correct: 1
+    key_source: generated
+  option B
+    latex: $\cos\left(\dfrac{1}{x}\right)-\dfrac{1}{x}\sin\left(\dfrac{1}{x}\right)$
+    is_correct: 0
+    key_source: generated
+  option C
+    latex: $\sin\left(\dfrac{1}{x}\right)+\dfrac{1}{x}\cos\left(\dfrac{1}{x}\right)$
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: $x\cos\left(\dfrac{1}{x}\right)$
+    is_correct: 0
+    key_source: generated
+  related 11941 (2023-WesternMathematics-AT4-Q8) duplicate 1.0
+  part -  id 18787
+    ordinal: 1
+    latex: Differentiate $x\sin\left(\dfrac{1}{x}\right)$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-239
+      focus_area: Differential calculus
+      dot_point: Use the chain rule to differentiate functions of the form sin f(x), cos f(x) and tan f(x)
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-240
+      focus_area: Differential calculus
+      dot_point: Apply the product, quotient and chain rules to differentiate functions of the form f(x)g(x), f(x) g(x) or f(g(x)), where f(x) and g(x) are any of the functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Chain rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Derivatives of trigonometric functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Product rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18692
+      source: generated
+      latex: |
+        Using the product rule, $\dfrac{d}{dx}(uv) = u'v + uv'$, with
+        $$\begin{aligned} u &= x & v &= \sin\left(\dfrac{1}{x}\right) \\ u' &= 1 & v' &= -\dfrac{1}{x^2}\cos\left(\dfrac{1}{x}\right) \end{aligned}$$
+        For $v'$ we used the chain rule, with $\dfrac{d}{dx}\left(\dfrac{1}{x}\right) = -\dfrac{1}{x^2}$.
+        $$\begin{aligned} \dfrac{d}{dx}\left[x\sin\left(\dfrac{1}{x}\right)\right] &= \sin\left(\dfrac{1}{x}\right) + x\left(-\dfrac{1}{x^2}\right)\cos\left(\dfrac{1}{x}\right) \\ &= \sin\left(\dfrac{1}{x}\right) - \dfrac{1}{x}\cos\left(\dfrac{1}{x}\right) \end{aligned}$$
+        This is option A.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "MCQ working.", "self_check": "Product and chain rule applied by hand."}
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 169
+      confidence: medium
+      reason: Product rule combined with chain rule on sin(1/x)
+      area: Y12_Differential_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: shifted
+
+## Q9  key 2023-Danebank-TRIAL-Q9  id 11835
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 5
+  page_end: 5
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Integration with exponential functions
+  home_source: computed
+  option A
+    latex: $\dfrac{1}{\ln 5\cdot 5^{x}}+c$
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: $\dfrac{-1}{\ln 5\cdot 5^{x}}+c$
+    is_correct: 1
+    key_source: generated
+  option C
+    latex: $\dfrac{-1}{\ln\frac{1}{5}\cdot\left(\frac{1}{5}\right)^{x}}+c$
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: $\dfrac{1}{5\ln x}+c$
+    is_correct: 0
+    key_source: generated
+  part -  id 18788
+    ordinal: 1
+    latex: $\displaystyle\int\left(\dfrac{1}{5}\right)^{x}dx=$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-266
+      focus_area: Integral calculus
+      dot_point: Establish and use the formula ∫axdx = ax ln a + C, where a is a constant and a > 0
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Integrals of exponential functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18693
+      source: generated
+      latex: |
+        Using $\displaystyle\int a^{x}\,dx = \dfrac{a^{x}}{\ln a} + c$ with $a = \dfrac{1}{5}$:
+        $$\begin{aligned} \int \left(\dfrac{1}{5}\right)^{x} dx &= \dfrac{\left(\frac{1}{5}\right)^{x}}{\ln\frac{1}{5}} + c \\ &= \dfrac{5^{-x}}{-\ln 5} + c \\ &= \dfrac{-1}{\ln 5 \cdot 5^{x}} + c \end{aligned}$$
+        This uses $\ln\dfrac{1}{5} = -\ln 5$ and $\left(\dfrac{1}{5}\right)^{x} = 5^{-x}$.
+
+        This is option B. (Option C has the exponential in the denominator instead of the numerator.)
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "MCQ working.", "self_check": "Differentiating -5^{-x}/ln5 gives 5^{-x}."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 210
+      confidence: medium
+      reason: Integral of a^x with a negative log, then simplify
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q10  key 2023-WesternMathematics-AT4-Q5  id 11836
+  section: I
+  question_type: mcq
+  marks_total: 1
+  page_start: 5
+  page_end: 5
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Further graph transformations and modelling|Transformations of trigonometric functions
+  home_source: computed
+  option A
+    latex: $\left[-\dfrac{3}{2},\dfrac{3}{2}\right]$
+    is_correct: 0
+    key_source: generated
+  option B
+    latex: $[-1,2]$
+    is_correct: 1
+    key_source: generated
+  option C
+    latex: $[-1,1]$
+    is_correct: 0
+    key_source: generated
+  option D
+    latex: $\left[-\dfrac{1}{2},\dfrac{1}{2}\right]$
+    is_correct: 0
+    key_source: generated
+  solution 18694
+    source: generated
+    latex: |
+      The sine function satisfies $-1 \le \sin\left(2x+\dfrac{\pi}{3}\right) \le 1$. Work outwards one operation per line.
+      $$\begin{aligned} -1 &\le \sin\left(2x+\dfrac{\pi}{3}\right) \le 1 \\ -\dfrac{3}{2} &\le -\dfrac{3}{2}\sin\left(2x+\dfrac{\pi}{3}\right) \le \dfrac{3}{2} &&(\text{multiply by } -\dfrac{3}{2}\text{, reversing the order}) \\ -1 &\le \dfrac{1}{2}-\dfrac{3}{2}\sin\left(2x+\dfrac{\pi}{3}\right) \le 2 &&(\text{add } \dfrac{1}{2}) \end{aligned}$$
+      Hence the range is $[-1, 2]$, which is option B.
+    source_document_id: 1863
+    model: claude-sonnet-5-5
+    prompt_version: gen-v2
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {"confidence": 0.98, "generated_note": "MCQ key B added.", "self_check": "Amplitude 3/2 about centre 1/2 gives min -1, max 2."}
+  part -  id 18789
+    ordinal: 1
+    latex: Find the range of $y=\dfrac{1}{2}-\dfrac{3}{2}\sin\left(2x+\dfrac{\pi}{3}\right)$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-203
+      focus_area: Further graph transformations and modelling
+      dot_point: Apply the principles of transformations to graph transformations of the trigonometric functions f(x)= sin x, f(x)= cos x and f(x) = tan x, describe which transformations have been applied to y = f(x) and determine the domain, range, horizontal translation, vertical translation, dilation factor, period and amplitude when applicable
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Amplitude, period and phase
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 310
+      confidence: medium
+      reason: Range of a transformed sine; negative coefficient flips the bounds
+      area: Y12_Further_graph_transformations_and_modelling
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q11  key 2023-Danebank-TRIAL-Q11  id 11837
+  section: II
+  question_type: short
+  stem_latex: Given that $f(x)=x^2-x$ and $h(x)=2x+1$, find:
+  marks_total: 3
+  page_start: 6
+  page_end: 6
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:11|Working with functions|Introduction to functions and relations
+  home_source: computed
+  part a  id 18790
+    ordinal: 1
+    latex: $f(-2)$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-011
+      focus_area: Working with functions
+      dot_point: Use the notation f(x) to identify the unique value of y associated with x when working with functions, and refer to it as the value of f at x
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-013
+      focus_area: Working with functions
+      dot_point: Substitute numeric and algebraic expressions into the formulas of functions
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Function notation
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18695
+      source: generated
+      latex: |
+        Substitute $x=-2$ into $f(x)=x^2-x$.
+        $$\begin{aligned} f(-2) &= (-2)^2-(-2) \\ &= 4+2 \\ &= 6 \end{aligned}$$
+        $$\therefore\ f(-2)=6$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.99, "generated_note": "", "self_check": "Direct substitution."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 166
+      confidence: high
+      reason: Direct substitution into a quadratic
+      area: Y11_Working_with_functions
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18791
+    ordinal: 2
+    latex: $f(h(x))$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-059
+      focus_area: Working with functions
+      dot_point: Use the composite function f g(x) , where the output of g(x) becomes the input of f(x)
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-060
+      focus_area: Working with functions
+      dot_point: Determine the equations of composite functions
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Composite functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18696
+      source: generated
+      latex: |
+        For $f(h(x))$, replace $x$ in $f(x)$ by $h(x)=2x+1$.
+        $$\begin{aligned} f(h(x)) &= (2x+1)^2-(2x+1) \\ &= 4x^2+4x+1-2x-1 \\ &= 4x^2+2x \end{aligned}$$
+        $$\therefore\ f(h(x))=4x^2+2x$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.99, "generated_note": "", "self_check": "Expanded and simplified; check x=0 gives f(1)=0."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 166
+      confidence: high
+      reason: Routine composite function substitution and expansion
+      area: Y11_Working_with_functions
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part c  id 18792
+    ordinal: 3
+    latex: $x$ where $h(x)=0$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-011
+      focus_area: Working with functions
+      dot_point: Use the notation f(x) to identify the unique value of y associated with x when working with functions, and refer to it as the value of f at x
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.7
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-017
+      focus_area: Working with functions
+      dot_point: Refer to a value in the domain of a function at which the function is 0 as a zero of the function
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.7
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-026
+      focus_area: Working with functions
+      dot_point: Solve linear inequalities and graph the solution on a number line
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.7
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Function notation
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Linear equations and inequalities
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18697
+      source: generated
+      latex: |
+        Set $h(x)=0$.
+        $$\begin{aligned} 2x+1 &= 0 \\ 2x &= -1 \\ x &= -\dfrac{1}{2} \end{aligned}$$
+        $$\therefore\ x=-\dfrac{1}{2}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.99, "generated_note": "", "self_check": "h(-1/2)=0."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 166
+      confidence: high
+      reason: Solve a one-step linear equation
+      area: Y11_Working_with_functions
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q12  key 2023-Danebank-TRIAL-Q12  id 11838
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 6
+  page_end: 6
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:11|Introduction to differentiation|Calculations with the derivative
+  home_source: computed
+  part -  id 18793
+    ordinal: 1
+    latex: |
+      Find the equation of the normal to the curve $y=2(5x-4)^4$ at $x=1$.
+
+      Express your answer in general form $ax+by+c=0$.
+    marks: 3
+    needs_review: 1
+    tag 2024 Y11-128
+      focus_area: Introduction to differentiation
+      dot_point: Use the rules for differentiation to find equations of tangents and normals to a curve at points on the curve
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-133
+      focus_area: Introduction to differentiation
+      dot_point: Apply the chain rule: if y is a differentiable function of u, and u is a differentiable function of x, then dy dx = dy du × du dx or if h(x)= f g(x) for differentiable functions f(x) and g(x) then h'(x)= f' g(x) g'(x)
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Chain rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Tangents and normals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18698
+      source: generated
+      latex: |
+        Differentiate using the chain rule.
+        $$\begin{aligned} \dfrac{dy}{dx} &= 2\times 4(5x-4)^3\times 5 \\ &= 40(5x-4)^3 \end{aligned}$$
+        At $x=1$:
+        $$\begin{aligned} y &= 2(1)^4 = 2 \\ \dfrac{dy}{dx} &= 40(1)^3 = 40 \end{aligned}$$
+        The tangent has gradient $40$, so the normal has gradient $-\dfrac{1}{40}$ (the product of the gradients is $-1$).
+
+        The normal passes through $(1,2)$.
+        $$\begin{aligned} y-2 &= -\dfrac{1}{40}(x-1) \\ 40y-80 &= -x+1 \\ x+40y-81 &= 0 \end{aligned}$$
+        $$\therefore\ x+40y-81=0$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Finds the gradient of the normal and the point on the curve, or equivalent merit"], [1, "Finds $\\dfrac{dy}{dx}$ correctly, or equivalent merit"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Point (1,2) satisfies 1+80-81=0."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 271
+      confidence: high
+      reason: Chain rule, normal gradient, then line in general form
+      area: Y11_Introduction_to_differentiation
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q13  key 2023-Danebank-TRIAL-Q13  id 11839
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 7
+  page_end: 7
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  standard_topic: Mathematics Standard Year 12, Investment, loans and annuities (MST-12-S2-02/03): compound interest with regular deposits (recurrence relation)
+  home_topic: sub:12|Financial mathematics|Annuities
+  home_source: computed
+  part -  id 18794
+    ordinal: 1
+    latex: |
+      An investment is modelled by the recurrence relation: $V_{n+1}=V_n(1+r)+D$
+
+      Where $V_{n+1}$ is the value of the investment after $(n+1)$ time periods
+
+      $V_n$ is the value of the investment after $n$ time periods
+
+      $r$ is the rate of interest
+
+      $D$ is the deposit made per compounding period.
+
+      George initially invests \$1 200, earning compound interest annually at a rate of 4% p.a. and he also makes a deposit of \$150 at the end of every year. How many years will it take for the George's investment to accumulate to \$1 818 ?
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-356
+      focus_area: Financial mathematics
+      dot_point: Identify an annuity as either an investment account with regular, equal contributions and interest compounding at the end of each period, or as a single sum investment from which regular equal withdrawals are made
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-357
+      focus_area: Financial mathematics
+      dot_point: Define and model the future value of an annuity as the sum of all the payments, together with the interest they have earned
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Annuities: contributions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Geometric series
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Recurrence relations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18699
+      source: generated
+      latex: |
+        Here $V_0=1200$, $r=0.04$ and $D=150$, so $V_{n+1}=1.04V_n+150$. Apply it year by year.
+        $$\begin{aligned} V_1 &= 1.04(1200)+150 = 1398 \\ V_2 &= 1.04(1398)+150 = 1603.92 \\ V_3 &= 1.04(1603.92)+150 \approx 1818.08 \end{aligned}$$
+        $V_2<1818$ and $V_3\ge 1818$.
+
+        $$\therefore\ \text{it takes 3 years}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Applies the recurrence relation correctly at least once, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "V3 is $1818.08$, slightly above the target $1818$, so the answer is 3 years.", "self_check": "Recomputed iteratively; V3=1818.0768."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 341
+      confidence: medium
+      reason: Iterate the given recurrence until the target value is reached
+      area: Y12_Financial_mathematics
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q14  key 2023-Danebank-TRIAL-Q14  id 11840
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 7
+  page_end: 7
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Further graph transformations and modelling|Transformations of trigonometric functions
+  home_source: computed
+  part -  id 18795
+    ordinal: 1
+    latex: For what values of $x$, in the interval $0\le x\le\dfrac{\pi}{2}$, does the line $y=1$ intersect the graph of $y=2\sin 3x$ ?
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-204
+      focus_area: Further graph transformations and modelling
+      dot_point: Solve equations and graphical problems involving transformations of the trigonometric functions f(x)= sin x, f(x)= cos x or f(x) = tan x, using graphing applications or otherwise, within a specified domain
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Trigonometric equations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18700
+      source: generated
+      latex: |
+        The line meets the curve where $2\sin 3x=1$.
+        $$\sin 3x=\dfrac{1}{2}$$
+        Since $0\le x\le\dfrac{\pi}{2}$, we have $0\le 3x\le\dfrac{3\pi}{2}$.
+
+        In this interval, $\sin 3x=\dfrac{1}{2}$ gives
+        $$3x=\dfrac{\pi}{6} \text{ or } \dfrac{5\pi}{6}$$
+        The next solution, $\dfrac{13\pi}{6}$, is outside the interval.
+        $$\therefore\ x=\dfrac{\pi}{18} \text{ or } x=\dfrac{5\pi}{18}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Obtains $\\sin 3x=\\dfrac{1}{2}$ and one correct solution, or equivalent merit"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "2 sin(π/6)=1 and 2 sin(5π/6)=1."}
+    difficulty
+      band: 4
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 179
+      confidence: high
+      reason: Trig equation with adjusted domain; near copy of anchor
+      area: Y12_Further_graph_transformations_and_modelling
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: shifted
+
+## Q15  key 2023-Danebank-TRIAL-Q15  id 11841
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 8
+  page_end: 8
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Areas and the definite integral
+  home_source: computed
+  part -  id 18796
+    ordinal: 1
+    latex: Evaluate $\displaystyle\int_{-3}^{0}\sqrt{3x+9}\,dx$
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-248
+      focus_area: Integral calculus
+      dot_point: Determine the primitive function for functions of the form f(x)= (ax + b)n, for all real n ≠―1, where a and b are constants
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-275
+      focus_area: Integral calculus
+      dot_point: Apply ∫b a f(x) dx = F(b)― F(a), where F(x) is a primitive of f(x), to calculate definite integrals and solve related theoretical problems involving functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Definite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Reverse chain rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18701
+      source: generated
+      latex: |
+        Write the integrand as a power and integrate.
+        $$\begin{aligned} \displaystyle\int_{-3}^{0}(3x+9)^{\frac{1}{2}}\,dx &= \left[\dfrac{1}{3}\cdot\dfrac{2}{3}(3x+9)^{\frac{3}{2}}\right]_{-3}^{0} \\ &= \dfrac{2}{9}\left(9^{\frac{3}{2}}-0\right) \\ &= \dfrac{2}{9}\times 27 \\ &= 6 \end{aligned}$$
+        $$\therefore\ \text{the value is } 6$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Finds a correct primitive, or equivalent merit"]]
+      meta_json: {"confidence": 0.98, "generated_note": "", "self_check": "Numerical integration gives 6."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 171
+      confidence: high
+      reason: Reverse chain rule definite integral; near copy of anchor
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q16  key 2023-Danebank-TRIAL-Q16  id 11842
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 8
+  page_end: 8
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:11|Exponential and logarithmic functions|Logarithmic functions
+  home_source: computed
+  part -  id 18797
+    ordinal: 1
+    latex: Solve the equation $2\ln(x+2)-\ln x=\ln(2x+1)$ where $x>0$
+    marks: 3
+    needs_review: 1
+    tag 2024 Y11-154
+      focus_area: Exponential and logarithmic functions
+      dot_point: Explain that y = ax is equivalent to x = loga y for a > 0 and a ≠1, and use the equivalence to solve equations of the form ax = b, for a > 0
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-156
+      focus_area: Exponential and logarithmic functions
+      dot_point: Derive the laws of logarithms from the laws of indices loga m + loga n = loga(mn), loga m ― loga n = loga m n and loga(mn) = n loga m
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-158
+      focus_area: Exponential and logarithmic functions
+      dot_point: Apply the logarithmic laws and results to simplify expressions, solve equations and prove results, using digital tools where necessary
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Logarithm laws
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Logarithmic equations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18702
+      source: generated
+      latex: |
+        Apply the log laws, $n\ln a=\ln a^n$ and $\ln a-\ln b=\ln\dfrac{a}{b}$.
+        $$\ln\dfrac{(x+2)^2}{x}=\ln(2x+1)$$
+        So
+        $$\begin{aligned} (x+2)^2 &= x(2x+1) \\ x^2+4x+4 &= 2x^2+x \\ 0 &= x^2-3x-4 \\ 0 &= (x-4)(x+1) \end{aligned}$$
+        This gives $x=4$ or $x=-1$. Since $x>0$, reject $x=-1$.
+        $$\therefore\ x=4$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Obtains the quadratic $x^2-3x-4=0$, or equivalent merit"], [1, "Combines the logarithms correctly, or equivalent merit"]]
+      meta_json: {"confidence": 0.98, "generated_note": "", "self_check": "x=4: 2ln6-ln4=ln9=ln(2*4+1)."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 264
+      confidence: medium
+      reason: Log laws to a quadratic, then reject the invalid root
+      area: Y11_Exponential_and_logarithmic_functions
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q17  key 2023-Danebank-TRIAL-Q17  id 11843
+  section: II
+  question_type: extended
+  stem_latex: |
+    There are 30 paintings in a warehouse. The box-and-whisker diagram below shows the prices of the paintings inside the warehouse.
+
+    \exfigure{1863_q17_1}
+  marks_total: 5
+  page_start: 9
+  page_end: 9
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription; box plot axis labels are small and blurry
+  options_layout: text
+  old_syllabus: Statistics of a data set (interquartile range, outliers, box plot, mean and median): 2017 content with no 2024 Advanced dot point
+  home_topic: special:removed
+  home_source: computed
+  related 11886 (2023-FortStreet-TRIAL-Q23) numbers_changed 0.712
+  related 11957 (2023-Glenwood-TRIAL-Q24) check 0.894
+  figure 1863_q17_1.png
+    page: 9
+    bbox: [27, 63, 473, 164]
+    png_path: figures/1863_q17_1.png
+    tikz_path: tikz/tex/1863_q17_1.tex
+    caption: box-and-whisker diagram of painting prices
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Drew the box plot on a price axis from 2000 to 9000, with labels every 500, light-grey vertical guide lines and 'Price ($)' at the right end of the axis. Values read from the crop: min 2300, Q1 4200, median 5400, Q3 6400, max 8700. The box plot is 0.9pt (rule 9). The scan is clearly tilted; I drew it level (rule 1). The question text in the crop ('the paintings inside the warehouse', 'a) Find the interquartile range', '1') is left out. Text and tilt cause the low overlay score. There was a third render: round 2 used the wrong scale, so I put back the crop's 155 px per $1000 (rule 2).
+  part a  id 18798
+    ordinal: 1
+    latex: Find the interquartile range.
+    marks: 1
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.1
+      dot_point: Interquartile range from a box plot (removed from 2024 Advanced; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18703
+      source: generated
+      latex: |
+        Reading the box plot, $Q_1=4200$ and $Q_3=6400$.
+        $$\begin{aligned} \text{IQR} &= Q_3-Q_1 \\ &= 6400-4200 \\ &= 2200 \end{aligned}$$
+        $$\therefore\ \text{IQR}=\$2200$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.85, "generated_note": "Values read from the figure.", "self_check": "Values read from the printed scale: Q1 about 4200, Q3 about 6400."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 215
+      confidence: high
+      reason: Read the quartiles off a box plot and subtract
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18799
+    ordinal: 2
+    latex: Show there are no outliers.
+    marks: 2
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.1
+      dot_point: Outliers using the IQR rule (removed from 2024 Advanced; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18704
+      source: generated
+      latex: |
+        An outlier is a price below $Q_1-1.5\times\text{IQR}$ or above $Q_3+1.5\times\text{IQR}$.
+        $$\begin{aligned} 1.5\times\text{IQR} &= 1.5\times 2200 = 3300 \\ \text{Lower fence} &= 4200-3300 = 900 \\ \text{Upper fence} &= 6400+3300 = 9700 \end{aligned}$$
+        The lowest price is about $\$2300$, which is above $\$900$.
+
+        The highest price is about $\$8700$, which is below $\$9700$.
+
+        $\therefore$ all prices lie within the fences, so there are no outliers.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Calculates the upper or lower fence, or equivalent merit"]]
+      meta_json: {"confidence": 0.85, "generated_note": "Whisker ends read from the figure.", "self_check": "Fences are far from the whisker ends."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 216
+      confidence: medium
+      reason: Compute the outlier fences and compare them with the extremes
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part c  id 18800
+    ordinal: 3
+    latex: It is given that the mean is \$5 500 dollars. Four paintings of respective prices \$3 400, \$3 500, \$5 700 and \$6 800 are now donated to an art gallery. Find the mean and the median of the prices of the remaining paintings in the warehouse.
+    marks: 2
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.6
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.1
+      dot_point: Mean and median of a data set from a box plot after removing values (removed summary statistics; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18705
+      source: generated
+      latex: |
+        The original total is $30\times 5500=165\,000$.
+
+        The four donated paintings total
+        $$3400+3500+5700+6800=19\,400$$
+        The remaining $26$ paintings have total $165\,000-19\,400=145\,600$.
+        $$\begin{aligned} \text{Mean} &= \dfrac{145\,600}{26} \\ &= 5600 \end{aligned}$$
+        The original median is $\$5400$. Two of the donated paintings ($\$3400$, $\$3500$) are below it and two ($\$5700$, $\$6800$) are above it.
+
+        So equal numbers are removed from each side of the middle, and the median is unchanged.
+
+        $$\therefore\ \text{mean}=\$5600,\ \text{median}=\$5400$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Finds the new mean or the new median correctly, or equivalent merit"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Median 5400 read from the box plot.", "self_check": "145600/26=5600 exactly; median argument by symmetry of removals."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 301
+      confidence: medium
+      reason: Recompute the mean from totals; reason that the median is unchanged
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q18  key 2023-Danebank-TRIAL-Q18  id 11844
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 10
+  page_end: 10
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription; printed diagram shows no visible shading
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Areas and the definite integral
+  home_source: computed
+  related 11897 (2023-FortStreet-TRIAL-Q34) check 1.0
+  figure 1863_q18_1.png
+    page: 10
+    bbox: [35, 77, 358, 344]
+    png_path: figures/1863_q18_1.png
+    tikz_path: tikz/tex/1863_q18_1.tex
+    caption: graph of y=4x/(x^2+1) with line x=2
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Drew y=4x/(x^2+1) from its equation at the crop's scale (99.5 px per x unit, 95 px per y unit), with arrows at both curve ends, the x=2 line ending on the curve at (2,1.6) (rule 12), and ticks from -4 to 4 and -3 to 3. The curve is 0.9pt because it passes through the axis (rule 9). Both axes have filled arrowheads at both ends. Added light grey shading for the region from 0 to 2: the question says this region is shaded but the scan shows no shading (rule 27). Moved the y tick label -1 to the right of the axis because on the left the curve runs through it (21 Nov rule). The low original-side score comes from the question text included in the crop below the graph and is not part of the diagram. The curve, axes and ticks match the crop.
+  part -  id 18801
+    ordinal: 1
+    latex: |
+      The diagram below shows the graph of $y=\dfrac{4x}{x^2+1}$.
+
+      \exfigure{1863_q18_1}
+
+      The region enclosed by the graph, the $x$ axis and the line $x=2$ is shaded.
+
+      Calculate the exact value of the area of the shaded region.
+    marks: 3
+    needs_review: 1
+    tag 2024 Y12-271
+      focus_area: Integral calculus
+      dot_point: Establish and use ∫u' u dx = ln|u| + C, where u is a function of x, or ∫f'(x) f(x) dx = ln |f(x)| + C, on a domain where f(x)≠0
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-275
+      focus_area: Integral calculus
+      dot_point: Apply ∫b a f(x) dx = F(b)― F(a), where F(x) is a primitive of f(x), to calculate definite integrals and solve related theoretical problems involving functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-279
+      focus_area: Integral calculus
+      dot_point: Use definite integrals to solve problems involving the areas of regions bounded by the graph of the continuous function y = f(x), the x-axis and the lines x = a and x = b, in cases where f(x)≥0 throughout a ≤x ≤b, f(x)≤0 throughout a ≤x ≤b or where f(x) changes sign in the interval a ≤x ≤b, with or without the graph provided
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area under a curve
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Definite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Integrals giving logarithms
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18706
+      source: generated
+      latex: |
+        The curve is above the $x$ axis from $x=0$ to $x=2$, so the area is
+        $$A=\displaystyle\int_0^2\dfrac{4x}{x^2+1}\,dx$$
+        The numerator is a multiple of the derivative of the denominator, since $\dfrac{d}{dx}(x^2+1)=2x$.
+        $$\begin{aligned} A &= 2\displaystyle\int_0^2\dfrac{2x}{x^2+1}\,dx \\ &= 2\Big[\ln(x^2+1)\Big]_0^2 \\ &= 2(\ln 5-\ln 1) \\ &= 2\ln 5 \end{aligned}$$
+        $$\therefore\ \text{area}=2\ln 5 \text{ units}^2$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Finds the primitive $2\\ln(x^2+1)$, or equivalent merit"], [1, "Writes the correct integral with limits $0$ and $2$, or equivalent merit"]]
+      meta_json: {"confidence": 0.98, "generated_note": "", "self_check": "Numeric integral approx 3.219 = 2 ln5."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 327
+      confidence: high
+      reason: Area via the f'/f log integral, exact value
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q19  key 2023-Danebank-TRIAL-Q19  id 11845
+  section: II
+  question_type: extended
+  stem_latex: |
+    The table below shows the present value of a \$1 annuity.
+
+    \exfigure{1863_q19_1}
+  marks_total: 4
+  page_start: 11
+  page_end: 11
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  standard_topic: Mathematics Standard Year 12, Investment, loans and annuities (MST-12-S2-02/03): present value of an annuity, loan repayments
+  home_topic: special:removed
+  home_source: computed
+  figure 1863_q19_1.png
+    page: 11
+    bbox: [27, 17, 358, 191]
+    png_path: figures/1863_q19_1.png
+    caption: present value of a $1 annuity table
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Present-value annuity table, transcribed. 'Number of periods' spans both header rows and 'Interest rate per period as a decimal' spans all five rate columns (rule 15). The header line break is kept as on the paper (rule 6b).
+    redraw_table_id: Tf7587
+  part a  id 18802
+    ordinal: 1
+    latex: What would be the present value of a \$2 000 per month annuity at 1.2% per annum for 25 years, with interest compounding monthly ?
+    marks: 2
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-M1.1
+      dot_point: Present value of an annuity from an interest-factor table (2024 Advanced uses the GP formula only)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18707
+      source: generated
+      latex: |
+        Monthly payments for 25 years give $n=25\times 12=300$ periods.
+
+        The rate per period is
+        $$r=\dfrac{1.2\%}{12}=0.1\%=0.001$$
+        From the table (300 periods, $0.001$), the present value of a \$1 annuity is $259.0707$.
+        $$\begin{aligned} PV &= 2000\times 259.0707 \\ &= \$518\,141.40 \end{aligned}$$
+        $$\therefore\ \text{the present value is } \$518\,141.40$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Identifies $n=300$ and $r=0.001$, or the table factor $259.0707$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Generated from table values.", "self_check": "2000*259.0707 computed in python"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 341
+      confidence: medium
+      reason: Find periods and rate, look up the table, multiply
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18803
+    ordinal: 2
+    latex: |
+      Thomas borrowed \$600 000 to purchase a home, with interest charged at 1.5% per annum compounding monthly. He agrees to repay the loan by making equal monthly payments over a 30-year period.
+
+      What is the monthly payment ? Answer correct to the nearest cent.
+    marks: 2
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-M1.1
+      dot_point: Loan repayment using a present value interest-factor table (2024 Advanced uses the GP formula only)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18708
+      source: generated
+      latex: |
+        Monthly payments for 30 years give $n=30\times 12=360$ periods.
+
+        The rate per period is
+        $$r=\dfrac{1.5\%}{12}=0.125\%=0.00125$$
+        From the table (360 periods, $0.00125$), the present value of a \$1 annuity is $289.7541$.
+
+        The loan equals the present value of the repayments $M$:
+        $$\begin{aligned} 600\,000 &= M\times 289.7541 \\ M &= \dfrac{600\,000}{289.7541} \\ &\approx 2070.72 \end{aligned}$$
+        $$\therefore\ \text{the monthly payment is } \$2070.72$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Uses the factor $289.7541$ and sets up $600\\,000=M\\times 289.7541$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Generated from table values.", "self_check": "600000/289.7541=2070.72 in python"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 341
+      confidence: medium
+      reason: Present value table used in reverse to find the repayment
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q20  key 2023-Danebank-TRIAL-Q20  id 11846
+  section: II
+  question_type: extended
+  stem_latex: Differentiate with respect to $x$:
+  marks_total: 6
+  page_start: 12
+  page_end: 12
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Differential calculus|Differentiation with trigonometric functions
+  home_source: computed
+  part a  id 18804
+    ordinal: 1
+    latex: $\dfrac{3x+1}{x+4}$
+    marks: 2
+    needs_review: 1
+    tag 2024 Y11-132
+      focus_area: Introduction to differentiation
+      dot_point: Apply the quotient rule: if y = u v, where u and v are both differentiable functions of x, then dy dx = v du dx―u dv dx v2 or if h(x)= f(x) g(x) then h'(x)= g(x)f'(x)―f(x)g'(x) [g(x)]2
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Quotient rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18709
+      source: generated
+      latex: |
+        Using the quotient rule, $\dfrac{d}{dx}\left(\dfrac{u}{v}\right)=\dfrac{u'v-uv'}{v^2}$, with
+        $$\begin{aligned} u&=3x+1 & v&=x+4\\ u'&=3 & v'&=1\end{aligned}$$
+        $$\begin{aligned} \dfrac{dy}{dx} &= \dfrac{3(x+4)-(3x+1)\cdot 1}{(x+4)^2} \\ &= \dfrac{3x+12-3x-1}{(x+4)^2} \\ &= \dfrac{11}{(x+4)^2} \end{aligned}$$
+        $$\therefore\ \dfrac{dy}{dx}=\dfrac{11}{(x+4)^2}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Applies the quotient rule correctly, or equivalent merit"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Differentiated by hand and checked simplification"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 869
+      confidence: high
+      reason: Routine quotient rule with simple linear factors
+      area: Y11_Introduction_to_differentiation
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: shifted
+  part b  id 18805
+    ordinal: 2
+    latex: $\ln\sqrt{4x^2-1}$
+    marks: 2
+    needs_review: 1
+    tag 2024 Y11-158
+      focus_area: Exponential and logarithmic functions
+      dot_point: Apply the logarithmic laws and results to simplify expressions, solve equations and prove results, using digital tools where necessary
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-235
+      focus_area: Differential calculus
+      dot_point: Use the chain rule to differentiate functions of the form ln f(x)
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-240
+      focus_area: Differential calculus
+      dot_point: Apply the product, quotient and chain rules to differentiate functions of the form f(x)g(x), f(x) g(x) or f(g(x)), where f(x) and g(x) are any of the functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Chain rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Derivatives of logarithmic functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Logarithm laws in differentiation
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18710
+      source: generated
+      latex: |
+        Using the log law $\ln\sqrt{A}=\dfrac{1}{2}\ln A$:
+        $$\ln\sqrt{4x^2-1}=\dfrac{1}{2}\ln(4x^2-1)$$
+        Using $\dfrac{d}{dx}\ln f(x)=\dfrac{f'(x)}{f(x)}$:
+        $$\begin{aligned} \dfrac{dy}{dx} &= \dfrac{1}{2}\cdot\dfrac{8x}{4x^2-1} \\ &= \dfrac{4x}{4x^2-1} \end{aligned}$$
+        $$\therefore\ \dfrac{dy}{dx}=\dfrac{4x}{4x^2-1}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Rewrites as $\\dfrac{1}{2}\\ln(4x^2-1)$, or differentiates using $\\dfrac{f'}{f}$, or equivalent merit"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Hand differentiation"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 858
+      confidence: medium
+      reason: Log law simplification then log derivative with chain rule
+      area: Y12_Differential_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part c  id 18806
+    ordinal: 3
+    latex: $\sec^2 x$
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-238
+      focus_area: Differential calculus
+      dot_point: Use the rules of differentiation to find the derivatives of cosec x, sec x and cot x
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-240
+      focus_area: Differential calculus
+      dot_point: Apply the product, quotient and chain rules to differentiate functions of the form f(x)g(x), f(x) g(x) or f(g(x)), where f(x) and g(x) are any of the functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Chain rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Derivatives of trigonometric functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Reciprocal trigonometric ratios
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18711
+      source: generated
+      latex: |
+        Write $\sec^2 x=(\sec x)^2$ and use the chain rule with $\dfrac{d}{dx}(\sec x)=\sec x\tan x$:
+        $$\begin{aligned} \dfrac{d}{dx}(\sec x)^2 &= 2\sec x\cdot\sec x\tan x \\ &= 2\sec^2 x\tan x \end{aligned}$$
+        $$\therefore\ \dfrac{dy}{dx}=2\sec^2 x\tan x$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Applies the chain rule with $2\\sec x$, or uses $\\dfrac{d}{dx}(\\sec x)=\\sec x\\tan x$, or equivalent merit"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Standard result"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 858
+      confidence: medium
+      reason: Chain rule with the sec x derivative
+      area: Y12_Differential_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q21  key 2023-Danebank-TRIAL-Q21  id 11847
+  section: II
+  question_type: short
+  stem_latex: Let $f(x)$ be a function such that $\displaystyle\int_0^3 f(x)\,dx=8$.
+  marks_total: 2
+  page_start: 13
+  page_end: 13
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription; integral limits are very small in scan
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Areas and the definite integral
+  home_source: computed
+  part a  id 18807
+    ordinal: 1
+    latex: Find the value of $\displaystyle\int_0^3 2f(x)\,dx$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-262
+      focus_area: Integral calculus
+      dot_point: Use the identities ∫f(x)+ g(x) dx = ∫f(x)dx + ∫g(x)dx and ∫kf(x)dx = k∫f(x)dx for primitives
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-275
+      focus_area: Integral calculus
+      dot_point: Apply ∫b a f(x) dx = F(b)― F(a), where F(x) is a primitive of f(x), to calculate definite integrals and solve related theoretical problems involving functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Properties of definite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18712
+      source: generated
+      latex: |
+        A constant factor comes out of the integral:
+        $$\begin{aligned} \int_0^3 2f(x)\,dx &= 2\int_0^3 f(x)\,dx \\ &= 2\times 8 \\ &= 16 \end{aligned}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.98, "generated_note": "", "self_check": "Linearity"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 308
+      confidence: high
+      reason: Take a constant factor out of a known integral
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18808
+    ordinal: 2
+    latex: |
+      Find the values of $c$ and $d$ if
+
+      $\displaystyle\int_c^d f(x-2)\,dx=8$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-163
+      focus_area: Graph transformations
+      dot_point: Establish using graphing applications that replacing x by x ― a in the equation of a graph corresponds to a horizontal translation of a graph by a, that replacing y by y ― b corresponds to a vertical translation by b, and recognise that the sign of a and b determines the direction of the translation
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.65
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-275
+      focus_area: Integral calculus
+      dot_point: Apply ∫b a f(x) dx = F(b)― F(a), where F(x) is a primitive of f(x), to calculate definite integrals and solve related theoretical problems involving functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.65
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Properties of definite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Translations of graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18713
+      source: generated
+      latex: |
+        The graph of $f(x-2)$ is the graph of $f(x)$ shifted $2$ units to the right, so the area over $0\le x\le 3$ for $f(x)$ is the area over $2\le x\le 5$ for $f(x-2)$.
+
+        Check with the substitution $u=x-2$: $x=c$ gives $u=0$ and $x=d$ gives $u=3$, so $c-2=0$ and $d-2=3$.
+        $$\therefore\ c=2,\ d=5$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Other pairs could exist for some f; the intended answer is c=2, d=5.", "self_check": "Substitution u=x-2"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 212
+      confidence: medium
+      reason: Horizontal shift of the integrand moves the integration limits
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q22  key 2023-Danebank-TRIAL-Q22  id 11848
+  section: II
+  question_type: short
+  stem_latex: The positive numbers $3, k, \dfrac{3}{2}$, form the start of a geometric sequence.
+  marks_total: 2
+  page_start: 13
+  page_end: 13
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Sequences and series|Geometric sequences and series
+  home_source: computed
+  part a  id 18809
+    ordinal: 1
+    latex: Show that $k=\dfrac{3}{\sqrt{2}}$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-221
+      focus_area: Sequences and series
+      dot_point: Define a sequence an to be a geometric sequence, or geometric progression (GP), if every ratio an an―1 of successive terms is the same where n ≥2, that is an = ran―1 for some non-zero real number r called the common ratio
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Testing for arithmetic and geometric sequences
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18714
+      source: generated
+      latex: |
+        In a geometric sequence consecutive terms have a common ratio:
+        $$\dfrac{k}{3}=\dfrac{\frac{3}{2}}{k}$$
+        $$\begin{aligned} k^2 &= 3\times\dfrac{3}{2}=\dfrac{9}{2} \\ k &= \dfrac{3}{\sqrt{2}} \end{aligned}$$
+        The numbers are positive, so $k>0$ and the negative root is rejected.
+        $$\therefore\ k=\dfrac{3}{\sqrt{2}}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Algebra"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 267
+      confidence: high
+      reason: Equate common ratios, one square root step
+      area: Y12_Sequences_and_series
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18810
+    ordinal: 2
+    latex: Find the 7th term of this sequence
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-222
+      focus_area: Sequences and series
+      dot_point: Develop the formula an = arn―1 for the nth term of a GP, where a is the first term and n ≥1, and use it to solve problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Terms of a geometric sequence
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18715
+      source: generated
+      latex: |
+        The first term is $a=3$ and the common ratio is
+        $$r=\dfrac{k}{3}=\dfrac{1}{\sqrt{2}}$$
+        Using $T_n=ar^{n-1}$:
+        $$\begin{aligned} T_7 &= 3\left(\dfrac{1}{\sqrt{2}}\right)^6 \\ &= 3\times\dfrac{1}{8} \\ &= \dfrac{3}{8} \end{aligned}$$
+        $$\therefore\ T_7=\dfrac{3}{8}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Checked (1/sqrt2)^6=1/8"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 267
+      confidence: high
+      reason: Direct substitution into geometric nth term formula
+      area: Y12_Sequences_and_series
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q23  key 2023-Danebank-TRIAL-Q23  id 11849
+  section: II
+  question_type: extended
+  stem_latex: |
+    A helicopter leaves Utopia and flies 70 km on a bearing of 055$^\circ$ to Vanna Beach.
+
+    It then flies 82 km on a bearing of 150$^\circ$ to Weston.
+
+    The diagram below illustrates the journey.
+
+    \exfigure{1863_q23_1}
+  marks_total: 4
+  page_start: 14
+  page_end: 14
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:11|Trigonometry and measure of angles|Trigonometry with angles of any magnitude
+  home_source: computed
+  related 11948 (2023-Glenwood-TRIAL-Q15) check 0.7
+  figure 1863_q23_1.png
+    page: 14
+    bbox: [20, 90, 265, 265]
+    png_path: figures/1863_q23_1.png
+    tikz_path: tikz/tex/1863_q23_1.tex
+    caption: journey diagram U to V to W with bearings 55 and 150 degrees
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Bearing diagram U-V-W. Vertex positions and leg directions follow the crop (rule 1: the sketch is not to scale). The north lines are dashed (aux) with filled arrowheads. The bearing arcs are drawn with aux dashes as circular arcs from north to each leg (rule 22). The 55° and 150° values sit inside their arcs, and 70 km and 82 km are rotated along their legs as on the paper. Round 2 moved W up to the crop's position and moved the 150° label clear of the arc (label check passes). The remaining red is the scan's heavy dotted strokes and the bold scan font.
+  figure 1863_q23_s1.png
+    page: 0
+    bbox: []
+    png_path: figures/1863_q23_s1.png
+    tikz_path: tikz/tex/1863_q23_s1.tex
+    caption: solution diagram (drawn by Claude)
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: New sketch built from the bearings: U at the origin, V at 70 km on bearing 055°, W at 82 km on bearing 150° from V. The interior angle UVW therefore comes out at 85° exactly. North arrows at U and V. Arcs: 55° at U; 150° at V (small radius); the 235° bearing of U from V as a larger arc ending on VU; the interior 85° arc. UW is dashed and labelled UW as the context says. Side lengths are centred on their sides. Label check passes. Rules 6a, 11, 14, 22.
+  figure 1863_q23_s2.png
+    page: 0
+    bbox: []
+    png_path: figures/1863_q23_s2.png
+    tikz_path: tikz/tex/1863_q23_s2.tex
+    caption: solution diagram (drawn by Claude)
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Same triangle (true bearings) with sides 70, 82 and 103 km. North arrow at W. The reflex 287° bearing arc runs clockwise from north and ends on WU, which is exactly where the 43° angle UWV starts (rule 22). The 43° arc lies between WU and WV. Round 2 moved the W label outside the bearing arc because the label check flagged it touching. Rules 11, 14, 22.
+  part a  id 18811
+    ordinal: 1
+    latex: The helicopter then plans to fly back to Utopia. Calculate, to the nearest km, the distance that it will fly from Weston to Utopia.
+    marks: 2
+    needs_review: 1
+    tag 2024 Y11-073
+      focus_area: Trigonometry and measure of angles
+      dot_point: Apply trigonometry to solve problems involving right-angled triangles in two dimensions, true and compass bearings, and angles of elevation and depression
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-083
+      focus_area: Trigonometry and measure of angles
+      dot_point: Apply the sine rule, cosine rule and formula for the area of a triangle to solve problems where angles are measured in degrees, or degrees and minutes
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Bearings
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Cosine rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18716
+      source: generated
+      latex: |
+        \exfigure{1863_q23_s1}
+
+        The bearing of $U$ from $V$ is $55^\circ+180^\circ=235^\circ$ (co-interior angles with the parallel north lines).
+
+        The bearing of $W$ from $V$ is $150^\circ$, so
+        $$\angle UVW=235^\circ-150^\circ=85^\circ$$
+        Using the cosine rule in $\triangle UVW$:
+        $$\begin{aligned} UW^2 &= 70^2+82^2-2\times 70\times 82\cos 85^\circ \\ &\approx 10\,623 \\ UW &\approx 103.07 \end{aligned}$$
+        $$\therefore\ \text{the distance is about } 103 \text{ km}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Finds $\\angle UVW=85^\\circ$, or substitutes correctly into the cosine rule, or equivalent merit"]]
+      meta_json: {"confidence": 0.93, "generated_note": "Diagram of the triangle with the 85 degree angle added.", "self_check": "Coordinates and cosine rule in python: UW=103.07"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 324
+      confidence: high
+      reason: Find included angle from bearings, then cosine rule
+      area: Y11_Trigonometry_and_measure_of_angles
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 18812
+    ordinal: 2
+    latex: |
+      Determine the bearing from Weston on which it should fly to return to Utopia.
+
+      Give your answer to the nearest degree.
+    marks: 2
+    needs_review: 1
+    tag 2024 Y11-073
+      focus_area: Trigonometry and measure of angles
+      dot_point: Apply trigonometry to solve problems involving right-angled triangles in two dimensions, true and compass bearings, and angles of elevation and depression
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-083
+      focus_area: Trigonometry and measure of angles
+      dot_point: Apply the sine rule, cosine rule and formula for the area of a triangle to solve problems where angles are measured in degrees, or degrees and minutes
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Bearings
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Cosine rule
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Sine rule
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18717
+      source: generated
+      latex: |
+        \exfigure{1863_q23_s2}
+
+        Using the sine rule in $\triangle UVW$ to find $\angle UWV$:
+        $$\begin{aligned} \dfrac{\sin\angle UWV}{70} &= \dfrac{\sin 85^\circ}{103.07} \\ \sin\angle UWV &= \dfrac{70\sin 85^\circ}{103.07}\approx 0.6766 \\ \angle UWV &\approx 42.6^\circ \end{aligned}$$
+        $UW$ is the longest side, opposite $85^\circ$, so $\angle UWV$ is acute.
+
+        The bearing of $V$ from $W$ is $150^\circ+180^\circ=330^\circ$. $U$ lies anticlockwise from $WV$ (to the west), so
+        $$\begin{aligned} \text{bearing of } U \text{ from } W &= 330^\circ-42.6^\circ \\ &\approx 287^\circ \end{aligned}$$
+        $$\therefore\ \text{the bearing is } 287^\circ$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Finds $\\angle UWV\\approx 43^\\circ$, or the bearing $330^\\circ$ of $V$ from $W$, or equivalent merit"]]
+      meta_json: {"confidence": 0.92, "generated_note": "Diagram showing the bearing from W.", "self_check": "Coordinates: W to U bearing 287.4"}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 325
+      confidence: high
+      reason: Sine rule angle then converting to a true bearing
+      area: Y11_Trigonometry_and_measure_of_angles
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q24  key 2023-Danebank-TRIAL-Q24  id 11850
+  section: II
+  question_type: short
+  stem_latex: Daniel has a bag that contains 5 red, and 8 black balls. Two balls are drawn randomly from the bag.
+  marks_total: 2
+  page_start: 15
+  page_end: 15
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:11|Probability and data|Probability
+  home_source: computed
+  part a  id 18813
+    ordinal: 1
+    latex: Find the probability that the first ball drawn is red.
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-184
+      focus_area: Probability and data
+      dot_point: Define the probability of each outcome to be 1 |S| when all the outcomes are equally likely and the probability of the event A to be P(A)= |A| |S|
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Sample spaces and equally likely outcomes
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18718
+      source: generated
+      latex: |
+        There are $5+8=13$ balls, of which $5$ are red.
+        $$P(\text{first red})=\dfrac{5}{13}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.98, "generated_note": "", "self_check": "Direct"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 258
+      confidence: high
+      reason: Single direct probability count
+      area: Y11_Probability_and_data
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18814
+    ordinal: 2
+    latex: Find the probability that both balls drawn are the same colour.
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-188
+      focus_area: Probability and data
+      dot_point: Use arrays and tree diagrams to determine the outcomes and probabilities for multistage events
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Multistage events and tree diagrams
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18719
+      source: generated
+      latex: |
+        The balls are drawn without replacement. Same colour means both red or both black:
+        $$\begin{aligned} P(\text{same}) &= \dfrac{5}{13}\times\dfrac{4}{12}+\dfrac{8}{13}\times\dfrac{7}{12} \\ &= \dfrac{20+56}{156} \\ &= \dfrac{19}{39} \end{aligned}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Assumes drawing without replacement, as the question says two balls are drawn from the bag.", "self_check": "76/156=19/39"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 161
+      confidence: high
+      reason: Two cases without replacement, multiply and add
+      area: Y11_Probability_and_data
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q25  key 2023-Danebank-TRIAL-Q25  id 11851
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 15
+  page_end: 15
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Primitive functions
+  home_source: computed
+  part -  id 18815
+    ordinal: 1
+    latex: |
+      The gradient of a curve is given by $y'=1-6\sin 3x$
+
+      The curve passes through the point $(0,7)$. Find the equation of the curve?
+    marks: 3
+    needs_review: 1
+    tag 2024 Y12-247
+      focus_area: Integral calculus
+      dot_point: Determine the primitive of a given function f(x), where f(x) is a sum of functions of the form kxn for all real n ≠―1
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-250
+      focus_area: Integral calculus
+      dot_point: Determine f(x), given f'(x) and an initial condition f(a) = b where a and b are constants
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-273
+      focus_area: Integral calculus
+      dot_point: Establish and use indefinite integrals of the form ∫f(ax + b)dx, where a and b are constants and a ≠0, and f(x)= sin x, f(x)= cos x and f(x)= sec2 x
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Indefinite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Integrals of trigonometric functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Primitives with initial conditions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18720
+      source: generated
+      latex: |
+        Integrate the gradient:
+        $$\begin{aligned} y &= \int(1-6\sin 3x)\,dx \\ &= x+2\cos 3x+C \end{aligned}$$
+        The curve passes through $(0,7)$:
+        $$\begin{aligned} 7 &= 0+2\cos 0+C \\ 7 &= 2+C \\ C &= 5 \end{aligned}$$
+        $$\therefore\ y=x+2\cos 3x+5$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Integrates correctly to $y=x+2\\cos 3x+C$, or equivalent merit"], [1, "Integrates one term correctly, or equivalent merit"]]
+      meta_json: {"confidence": 0.97, "generated_note": "", "self_check": "Differentiating y gives 1-6 sin3x; y(0)=7"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 270
+      confidence: high
+      reason: Integrate trig gradient, find constant from point
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q26  key 2023-Danebank-TRIAL-Q26  id 11852
+  section: II
+  question_type: short
+  marks_total: 1
+  page_start: 15
+  page_end: 15
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  standard_topic: Mathematics Standard Year 12, Bivariate data analysis (MST-12-S1-06 / MST-12-S2-08): Pearson's correlation coefficient
+  home_topic: special:removed
+  home_source: computed
+  part -  id 18816
+    ordinal: 1
+    latex: |
+      The Pearson's correlation coefficient between two variables $x$ and $y$ is 0.10.
+
+      What is the meaning of this correlation ?
+    marks: 1
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.2
+      dot_point: Interpreting a Pearson's correlation coefficient (bivariate data removed from 2024 Advanced; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18721
+      source: generated
+      latex: |
+        A coefficient of $r=0.10$ is close to $0$ and positive.
+
+        There is a very weak positive correlation between $x$ and $y$: there is almost no linear relationship.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.9, "generated_note": "", "self_check": "Standard interpretation"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 215
+      confidence: medium
+      reason: Recall meaning of a small correlation coefficient
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q27  key 2023-Danebank-TRIAL-Q27  id 11853
+  section: II
+  question_type: extended
+  stem_latex: |
+    At various times during her walk, Sarah took her pulse and recorded the results in a table and created a scatter graph.
+
+    \extable{1863_q27_t1}
+
+    \exfigure{1863_q27_1}
+  marks_total: 4
+  page_start: 16
+  page_end: 16
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  standard_topic: Mathematics Standard Year 12, Bivariate data analysis (MST-12-S1-06 / MST-12-S2-08): scatter graph, line of best fit, correlation coefficient, regression line
+  home_topic: special:removed
+  home_source: computed
+  data_table 1863_q27_t1
+    header_rows: 0
+    label_col: 1
+    rows_json: [["t \\text{ (time since walk started in minutes)}", "2", "5", "8", "16", "20", "30", "42", "48", "53"], ["b \\text{ (heart rate in beats / minute)}", "72", "80", "68", "72", "80", "84", "77", "90", "99"]]
+    spans_json: []
+  figure 1863_q27_1.png
+    page: 16
+    bbox: [45, 125, 275, 400]
+    png_path: figures/1863_q27_1.png
+    tikz_path: tikz/tex/1863_q27_1.tex
+    caption: scatter graph of heart rate b against time t
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Scatter graph of b against t on grid paper. Major grid lines every 20 (mid grey) and minor grid lines every 5 for t and every 10 for b (light grey) replace the scan's mix of heavy, dashed and dotted lines, because grid lines stay light grey. The nine points are at the crop's positions (t,b ≈ (2,72),(5,80),(8,68),(16,72),(20,80),(30,84),(42,77),(48,90),(53,99)). Tick labels are small, as on the paper, with b labels on the left and t labels below. The remaining red is the scan's heavy black grid lines and dotted grid noise.
+  figure 1863_q27_s1.png
+    page: 0
+    bbox: []
+    png_path: figures/1863_q27_s1.png
+    tikz_path: tikz/tex/1863_q27_s1.tex
+    caption: solution diagram (drawn by Claude)
+    redraw_status: ok
+    redraw_class: statistical
+    redraw_notes: Scatter plot: t from 0 to 60 (ticks every 10), b from 0 to 100 (every 20), light grey grid. The 9 points are plotted as crosses. Line of best fit b=0.404t+70.175 drawn at 0.9pt from t=0 to t=60, with its equation written clear of the points. The mean point is not marked separately. Label check passes.
+  part a  id 18817
+    ordinal: 1
+    latex: Draw a line of best fit by eye on this scatter graph.
+    marks: 1
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.2
+      dot_point: Line of best fit by eye on a scatter graph (bivariate data removed; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18722
+      source: generated
+      latex: |
+        A line of best fit passes close to the points with about as many above as below it. It goes through the mean point $(24.9,\,80.2)$ and rises from about $(0,70)$ to about $(60,94)$.
+
+        \exfigure{1863_q27_s1}
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.85, "generated_note": "Any reasonable line is accepted.", "self_check": "Line taken from the regression line"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 215
+      confidence: medium
+      reason: Draw line of best fit by eye
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18818
+    ordinal: 2
+    latex: Find the value of $r$, the correlation coefficient, correct to 2 decimal places.
+    marks: 1
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.2
+      dot_point: Calculating a correlation coefficient (bivariate data removed; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18723
+      source: generated
+      latex: |
+        Enter the nine pairs $(t,b)$ in the statistics mode of a calculator:
+        $$r\approx 0.797$$
+        $$\therefore\ r\approx 0.80$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "", "self_check": "numpy corrcoef 0.7967"}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 215
+      confidence: medium
+      reason: Calculator computation of r
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part c  id 18819
+    ordinal: 3
+    latex: Using the variables in the table, find the equation of the line of best fit. ( round your calculations to 3 decimal places)
+    marks: 2
+    needs_review: 1
+    tag 2024
+      coverage: removed
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag note MA-S2.2
+      dot_point: Least-squares regression line (bivariate data removed; Mathematics Standard)
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18724
+      source: generated
+      latex: |
+        The line of best fit is $b=mt+c$. From the calculator regression, the gradient and intercept are
+        $$m\approx 0.404,\qquad c\approx 70.175$$
+        The means are $\bar t\approx 24.889$ and $\bar b\approx 80.222$, and the line passes through $(\bar t,\bar b)$.
+        $$\therefore\ b=0.404t+70.175$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Finds the gradient $0.404$ or the intercept $70.175$, or equivalent merit"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Intercept 70.175 from unrounded gradient; using rounded 0.404 with the means gives 70.167, which should also be accepted.", "self_check": "numpy polyfit: slope 0.40368, intercept 70.175"}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 216
+      confidence: medium
+      reason: Calculator regression and writing equation in context variables
+      area: Unhomed
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q28  key 2023-Danebank-TRIAL-Q28  id 11854
+  section: II
+  question_type: short
+  stem_latex: |
+    A rational function $f(x)$ has the following properties,
+
+    \begin{itemize}
+    \item The horizontal asymptote of its graph is $y=0$
+    \item The vertical asymptotes of its graph are $x=-2$ and $x=2$
+    \item The table below shows the first and second derivates at various points.
+
+    \exfigure{1863_q28_1}
+    \end{itemize}
+  marks_total: 3
+  page_start: 17
+  page_end: 17
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Applications of calculus|Turning points, inflections and graphing
+  home_source: computed
+  related 11891 (2023-FortStreet-TRIAL-Q28) check 0.75
+  related 12053 (2023-HuntersHill-TRIAL-Q22) check 0.519
+  figure 1863_q28_1.png
+    page: 17
+    bbox: [100, 125, 415, 235]
+    png_path: figures/1863_q28_1.png
+    caption: table of f(x), f'(x), f''(x) over intervals
+    redraw_status: table
+    redraw_class: table
+    redraw_notes: Sign table for f, f' and f'', transcribed. I dropped the stray full stop after the last entry ('<0.'); it is a typo on the paper.
+    redraw_table_id: Tf7590
+  figure 1863_q28_s1.png
+    page: 0
+    bbox: []
+    png_path: figures/1863_q28_s1.png
+    tikz_path: tikz/tex/1863_q28_s1.tex
+    caption: solution diagram (drawn by Claude)
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: y=4/(4-x^2) drawn from its equation as three branches at 0.9pt. Asymptotes x=±2 are fine dashed lines (aux) labelled at the top; the asymptote y=0 is the x-axis and is labelled at the left. The minimum (0,1) is a dot with its label, and O is at the origin. The tails stop before the axis arrowheads (rule 3a). No numeric tick labels, so the dashed lines never run through a label. Label check passes.
+  part -  id 18820
+    ordinal: 1
+    latex: Sketch the graph of $y=f(x)$ in the space below, using the properties in the table above.
+    marks: 3
+    needs_review: 1
+    tag 2024 Y12-291
+      focus_area: Applications of calculus
+      dot_point: Analyse the stationary points of a function by testing values for f'(x), then classify the stationary points as local minima or local maxima where gradients change around the point, or horizontal points of inflection where gradients have the same sign on both sides of the point
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-294
+      focus_area: Applications of calculus
+      dot_point: Analyse the value of f''(x) either side of the roots of f''(x)= 0, and use the resulting concavities to identify which zeroes of f''(x) are points of inflection
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-296
+      focus_area: Applications of calculus
+      dot_point: Graph a function by determining local maxima and minima and points of inflection, horizontal and non-horizontal, considering any even or odd symmetry, the domain, any vertical asymptotes or other discontinuities, and where applicable, the behaviour of a function as x→± ∞
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Asymptotes and limiting behaviour
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Concavity and points of inflection
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Curve sketching using calculus
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Stationary points and their nature
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18725
+      source: generated
+      latex: |
+        Vertical asymptotes at $x=\pm 2$ and horizontal asymptote $y=0$ split the graph into three pieces. Use the table to find each piece.
+
+        For $x<-2$: $f'<0$ (decreasing) and $f''<0$ (concave down). The curve approaches $y=0$ as $x\to-\infty$ and decreases, so it lies below the $x$-axis and tends to $-\infty$ as $x\to -2^-$.
+
+        For $-2<x<2$: $f'(0)=0$ and $f''(0)>0$, so there is a minimum at $(0,1)$. The curve is decreasing and concave up on $-2<x<0$, increasing and concave up on $0<x<2$, and tends to $+\infty$ at both asymptotes.
+
+        For $x>2$: $f'>0$ (increasing) and $f''<0$ (concave down). The curve rises from $-\infty$ as $x\to 2^+$ and approaches $y=0$ from below as $x\to\infty$.
+
+        \exfigure{1863_q28_s1}
+
+        There is no point of inflection, since $f''$ does not change sign at a point where $f$ is defined (it changes sign only across the asymptotes).
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Sketches the middle branch with minimum $(0,1)$ and both vertical asymptotes, and one outer branch correct, or equivalent merit"], [1, "Draws the asymptotes $x=\\pm2$ and $y=0$, or the minimum at $(0,1)$, or equivalent merit"]]
+      meta_json: {"confidence": 0.85, "generated_note": "Source gave no worked solution; sketch to be drawn.", "self_check": "Checked table signs against f(x)=4/(4-x^2), which has the same properties."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 866
+      confidence: medium
+      reason: Build three-branch sketch from derivative sign table and asymptotes
+      area: Y12_Applications_of_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q29  key 2024-HornsbyGirls-AT4-Q32  id 11855
+  section: II
+  question_type: short
+  stem_latex: Let $f(x)=e^{-kx}+3x$ where $k$ is a positive rational number.
+  marks_total: 3
+  page_start: 18
+  page_end: 18
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Differential calculus|Differentiation with exponential functions
+  home_source: computed
+  part a  id 18821
+    ordinal: 1
+    latex: Find, in terms of $k$, the $x$-coordinate of the stationary point of the graph of $y=f(x)$.
+    marks: 2
+    needs_review: 1
+    tag 2024 Y11-136
+      focus_area: Introduction to differentiation
+      dot_point: Describe the behaviour of a function at a point as stationary when the tangent at the point is parallel to the x-axis, and recognise that f(x) is stationary at x = c when f'(c)= 0
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-154
+      focus_area: Exponential and logarithmic functions
+      dot_point: Explain that y = ax is equivalent to x = loga y for a > 0 and a ≠1, and use the equivalence to solve equations of the form ax = b, for a > 0
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-229
+      focus_area: Differential calculus
+      dot_point: Apply the rules of differentiation to find the derivative of f(x)= keax, where k and a are constants
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Derivatives of exponential functions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Exponential equations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Stationary points and their nature
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18726
+      source: generated
+      latex: |
+        A stationary point occurs where $f'(x)=0$.
+        $$f'(x)=-ke^{-kx}+3$$
+        Set $f'(x)=0$:
+        $$\begin{aligned} -ke^{-kx}+3&=0\\ e^{-kx}&=\dfrac{3}{k}\\ -kx&=\ln\left(\dfrac{3}{k}\right)\\ x&=-\dfrac{1}{k}\ln\left(\dfrac{3}{k}\right)\end{aligned}$$
+        $$\therefore\ x=\dfrac{1}{k}\ln\left(\dfrac{k}{3}\right)$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Finds $f'(x)=-ke^{-kx}+3$ and sets it equal to zero, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "Solved f'(x)=0 symbolically; x=ln(k/3)/k."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 172
+      confidence: medium
+      reason: Differentiate exponential, solve with logs in terms of parameter
+      area: Y11_Introduction_to_differentiation
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 18822
+    ordinal: 2
+    latex: State the values of $k$ such that the $x$-coordinate of this stationary point is a positive number.
+    marks: 1
+    needs_review: 1
+    tag 2024 Y11-136
+      focus_area: Introduction to differentiation
+      dot_point: Describe the behaviour of a function at a point as stationary when the tangent at the point is parallel to the x-axis, and recognise that f(x) is stationary at x = c when f'(c)= 0
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.55
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-160
+      focus_area: Exponential and logarithmic functions
+      dot_point: Graph the logarithmic function y = loga x for a > 0 and a ≠1
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.55
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Graphs of exponential and logarithmic functions
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: e and natural logarithms
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18727
+      source: generated
+      latex: |
+        Since $k>0$, the factor $\dfrac{1}{k}$ is positive, so the sign of $x$ is the sign of $\ln\left(\dfrac{k}{3}\right)$.
+        $$\begin{aligned}\ln\left(\dfrac{k}{3}\right)&>0\\ \dfrac{k}{3}&>1\end{aligned}$$
+        $$\therefore\ k>3$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "k=6 gives x=ln2/6>0; k=2 gives negative x."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 264
+      confidence: medium
+      reason: Sign of logarithm gives simple inequality
+      area: Y11_Exponential_and_logarithmic_functions
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q30  key 2023-Danebank-TRIAL-Q30  id 11856
+  section: II
+  question_type: short
+  stem_latex: |
+    The population, $P$, of parrots, is decreasing at a rate proportional to $P$ :
+
+    $$\dfrac{dP}{dt}=-kP$$
+
+    In August 2003 there were 3 000 parrots and by August 2013 the population had decreased to 2 750.
+  marks_total: 3
+  page_start: 18
+  page_end: 18
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Applications of calculus|Rates of change
+  home_source: computed
+  part a  id 18823
+    ordinal: 1
+    latex: Find the value the $k$ (Answer correct to four decimal places).
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-306
+      focus_area: Applications of calculus
+      dot_point: Explain that if the rate of change of a positive quantity Q over time t is proportional to the size of Q, then this may be represented by dQ dt = kQ where k is the constant of proportionality, and if k > 0 the quantity Q is increasing at a rate proportional to the value of Q at time t, while if k < 0 the quantity Q is decreasing at a rate proportional to the value of Q at time t
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-310
+      focus_area: Applications of calculus
+      dot_point: Model and solve growth and decay problems in various contexts using dQ dt = kQ, Q = Aekt and the graph of Q = Aekt for t ≥0, and justify conclusions in the context of the problem
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Exponential growth and decay
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18728
+      source: generated
+      latex: |
+        The solution of $\dfrac{dP}{dt}=-kP$ is $P=P_0e^{-kt}$, with $t$ in years from August 2003 and $P_0=3000$.
+
+        In August 2013, $t=10$ and $P=2750$:
+        $$\begin{aligned}2750&=3000e^{-10k}\\ e^{-10k}&=\dfrac{11}{12}\\ -10k&=\ln\left(\dfrac{11}{12}\right)\\ k&=\dfrac{1}{10}\ln\left(\dfrac{12}{11}\right)\\ &\approx 0.0087\end{aligned}$$
+        $$\therefore\ k\approx 0.0087$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Uses $P=3000e^{-kt}$ with $t=10$ and $P=2750$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "Computed k=0.008701 in python."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 874
+      confidence: high
+      reason: Standard decay constant from two data points using logs
+      area: Y12_Applications_of_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 18824
+    ordinal: 2
+    latex: If the population continues to decrease at this rate what will be the expected population in August 2023 ? Answer to the nearest whole number.
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-310
+      focus_area: Applications of calculus
+      dot_point: Model and solve growth and decay problems in various contexts using dQ dt = kQ, Q = Aekt and the graph of Q = Aekt for t ≥0, and justify conclusions in the context of the problem
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Exponential growth and decay
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18729
+      source: generated
+      latex: |
+        August 2023 is $t=20$.
+        $$\begin{aligned}P&=3000e^{-20k}\\ &=3000\left(\dfrac{11}{12}\right)^2\\ &\approx 2520.8\end{aligned}$$
+        $$\therefore\ \text{the expected population is } 2521 \text{ parrots}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "Exact and rounded k (0.0087) both give 2521."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 230
+      confidence: high
+      reason: Substitute t=20 into decay model
+      area: Y12_Applications_of_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+
+## Q31  key 2023-Danebank-TRIAL-Q31  id 11857
+  section: II
+  question_type: extended
+  stem_latex: The function $f(x)=\cos 3x-1$ is defined in the interval $0\le x\le\dfrac{2\pi}{3}$.
+  marks_total: 4
+  page_start: 19
+  page_end: 19
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Further graph transformations and modelling|Transformations of trigonometric functions
+  home_source: computed
+  figure 1863_q31_s1.png
+    page: 0
+    bbox: []
+    png_path: figures/1863_q31_s1.png
+    tikz_path: tikz/tex/1863_q31_s1.tex
+    caption: solution diagram (drawn by Claude)
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: y=cos3x−1 on [0, 2π/3], drawn smooth at 0.9pt. The curve lies below the axis, so the x tick labels π/6, π/3, π/2 sit on one line above it (21 Nov ruling). The tick at 2π/3 carries the endpoint label (2π/3, 0) above the axis instead of a separate tick label. Labels (0,0), (π/3, −2) and y ticks −1, −2 are shown; dashed midline y=−1. Fractions are stacked with dfrac (rule 23). Label check passes.
+  part a  id 18825
+    ordinal: 1
+    latex: What is the amplitude and period of the function ?
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-203
+      focus_area: Further graph transformations and modelling
+      dot_point: Apply the principles of transformations to graph transformations of the trigonometric functions f(x)= sin x, f(x)= cos x and f(x) = tan x, describe which transformations have been applied to y = f(x) and determine the domain, range, horizontal translation, vertical translation, dilation factor, period and amplitude when applicable
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Amplitude, period and phase
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18730
+      source: generated
+      latex: |
+        For $f(x)=\cos 3x-1$, the coefficient of $\cos$ is $1$, and the period is $\dfrac{2\pi}{3}$.
+        $$\therefore\ \text{amplitude}=1,\quad \text{period}=\dfrac{2\pi}{3}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "Standard."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 857
+      confidence: high
+      reason: Read amplitude and period from standard form
+      area: Y12_Further_graph_transformations_and_modelling
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18826
+    ordinal: 2
+    latex: What is the range of the function ?
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-203
+      focus_area: Further graph transformations and modelling
+      dot_point: Apply the principles of transformations to graph transformations of the trigonometric functions f(x)= sin x, f(x)= cos x and f(x) = tan x, describe which transformations have been applied to y = f(x) and determine the domain, range, horizontal translation, vertical translation, dilation factor, period and amplitude when applicable
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Amplitude, period and phase
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18731
+      source: generated
+      latex: |
+        $$\begin{aligned}-1&\le \cos 3x\le 1\\ -2&\le \cos 3x-1\le 0 &&(\text{subtract } 1)\end{aligned}$$
+        $$\therefore\ -2\le f(x)\le 0$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "Range from amplitude 1 and shift down 1."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 310
+      confidence: high
+      reason: Range of shifted cosine, one step
+      area: Y12_Further_graph_transformations_and_modelling
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part c  id 18827
+    ordinal: 3
+    latex: Sketch $f(x)=\cos 3x-1$ in the interval $0\le x\le\dfrac{2\pi}{3}$.
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-203
+      focus_area: Further graph transformations and modelling
+      dot_point: Apply the principles of transformations to graph transformations of the trigonometric functions f(x)= sin x, f(x)= cos x and f(x) = tan x, describe which transformations have been applied to y = f(x) and determine the domain, range, horizontal translation, vertical translation, dilation factor, period and amplitude when applicable
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.9
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Transformations of trigonometric graphs
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18732
+      source: generated
+      latex: |
+        The interval $0\le x\le\dfrac{2\pi}{3}$ is exactly one period. Find the key points where $3x=0,\ \pi,\ 2\pi$:
+        $$\begin{aligned}f(0)&=\cos 0-1=0\\ f\left(\dfrac{\pi}{3}\right)&=\cos\pi-1=-2\\ f\left(\dfrac{2\pi}{3}\right)&=\cos 2\pi-1=0\end{aligned}$$
+        The curve is symmetric about $x=\dfrac{\pi}{3}$ and crosses the midline $y=-1$ at $x=\dfrac{\pi}{6}$ and $x=\dfrac{\pi}{2}$.
+
+        \exfigure{1863_q31_s1}
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Sketches one cosine period with the correct end points or minimum, or equivalent merit"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Source gave no worked solution; sketch to be drawn.", "self_check": "Key points computed directly."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 811
+      confidence: medium
+      reason: Routine sketch of one period of shifted cosine
+      area: Y12_Further_graph_transformations_and_modelling
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: shifted
+
+## Q32  key 2023-Danebank-TRIAL-Q32  id 11858
+  section: II
+  question_type: extended
+  stem_latex: |
+    In the diagram below, $F_1, F_2, F_3$ are square frames. The perimeter of the first frame is 16cm.
+
+    The perimeter of each square frame afterwards is 4cm longer than the perimeter of the previous frame.
+
+    \exfigure{1863_q32_1}
+  marks_total: 4
+  page_start: 19
+  page_end: 20
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Sequences and series|Arithmetic sequences and series
+  home_source: computed
+  figure 1863_q32_1.png
+    page: 19
+    bbox: [35, 525, 265, 635]
+    png_path: figures/1863_q32_1.png
+    tikz_path: tikz/tex/1863_q32_1.tex
+    caption: three square frames F1, F2, F3 of increasing size
+    redraw_status: ok
+    redraw_class: geometry
+    redraw_notes: Three square frames F_1, F_2, F_3 at the crop's positions and sizes (135, 175 and 198 px sides), drawn level and truly square: the scan is tilted and the hand-drawn squares are skewed (rules 1 and 10). Labels are centred above each square. I left out the stray scan dot near F_2. The low scores come only from the tilt and skew removed from the scan and its thick strokes.
+  part a  id 18828
+    ordinal: 1
+    latex: Find the perimeter of $F_{12}$
+    marks: 1
+    needs_review: 1
+    tag 2024 Y12-216
+      focus_area: Sequences and series
+      dot_point: Develop the formula an = a + (n ― 1)d for the nth term of an AP, where a is the first term and n ≥1, and use it to solve problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-220
+      focus_area: Sequences and series
+      dot_point: Apply the formulas for arithmetic sequences and their partial sums to model and solve growth and decay problems involving a quantity that is a linear function of time
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Applications of arithmetic and geometric sequences
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Terms of an arithmetic sequence
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18733
+      source: generated
+      latex: |
+        The perimeters form an arithmetic sequence with first term $a=16$ and common difference $d=4$.
+        $$\begin{aligned}P_{12}&=a+11d\\ &=16+11\times 4\\ &=60\end{aligned}$$
+        $$\therefore\ \text{the perimeter of } F_{12} \text{ is } 60 \text{ cm}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "16+44=60."}
+    difficulty
+      band: 2
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 267
+      confidence: high
+      reason: Arithmetic nth term substitution
+      area: Y12_Sequences_and_series
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 2
+      wm_ai: UF
+      source: model
+  part b  id 18829
+    ordinal: 2
+    latex: A thin metal wire of length 2 000cm is cut into pieces and these pieces are then bent to form the above square frames. Find the greatest number of distinct square frames that can be formed.
+    marks: 3
+    needs_review: 1
+    tag 2024 Y11-036
+      focus_area: Working with functions
+      dot_point: Solve quadratic inequalities
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-219
+      focus_area: Sequences and series
+      dot_point: Develop the formula Sn = n 2[2a +(n ― 1)d] for the nth partial sum of an AP, and use the formula to solve problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-220
+      focus_area: Sequences and series
+      dot_point: Apply the formulas for arithmetic sequences and their partial sums to model and solve growth and decay problems involving a quantity that is a linear function of time
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Applications of arithmetic and geometric sequences
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Arithmetic series
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Quadratic inequalities
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18734
+      source: generated
+      latex: |
+        Each frame needs wire equal to its perimeter, and frames are distinct, so the best use of wire is to make $F_1,F_2,\dots,F_n$. The total wire needed is the sum of the first $n$ terms of the arithmetic sequence:
+        $$\begin{aligned}S_n&=\dfrac{n}{2}\big(2\times 16+(n-1)\times 4\big)\\ &=2n^2+14n\end{aligned}$$
+        We need $S_n\le 2000$:
+        $$\begin{aligned}2n^2+14n&\le 2000\\ n^2+7n-1000&\le 0\end{aligned}$$
+        The positive root is $n=\dfrac{-7+\sqrt{4049}}{2}\approx 28.3$, so $n\le 28$.
+
+        Check:
+        $$\begin{aligned}S_{28}&=2(784)+392=1960\le 2000\\ S_{29}&=2(841)+406=2088>2000\end{aligned}$$
+        $$\therefore\ \text{the greatest number of frames is } 28$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Forms and solves $2n^2+14n\\le 2000$ (or tests values of $S_n$), or equivalent merit"], [1, "Uses the sum of an arithmetic series with $a=16$, $d=4$, or equivalent merit"]]
+      meta_json: {"confidence": 0.85, "generated_note": "Source gave no worked solution. Assumes each frame is made from one piece of wire, using the smallest distinct frames.", "self_check": "S28=1960, S29=2088 checked."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 225
+      confidence: medium
+      reason: Model as arithmetic sum inequality, solve quadratic, interpret integer
+      area: Y12_Sequences_and_series
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q33  key 2023-WesternMathematics-AT4-Q23  id 11859
+  section: II
+  question_type: short
+  marks_total: 2
+  page_start: 20
+  page_end: 20
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Sequences and series|Geometric sequences and series
+  home_source: computed
+  part -  id 18830
+    ordinal: 1
+    latex: |
+      Consider the geometric series below:
+
+      $$\left(\dfrac{4}{x+1}\right)+\left(\dfrac{4}{x+1}\right)^2+\left(\dfrac{4}{x+1}\right)^3+\dots$$
+
+      Show that the series will have a sum to infinity when $x=4$, but not when $x=-4$
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-221
+      focus_area: Sequences and series
+      dot_point: Define a sequence an to be a geometric sequence, or geometric progression (GP), if every ratio an an―1 of successive terms is the same where n ≥2, that is an = ran―1 for some non-zero real number r called the common ratio
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-226
+      focus_area: Sequences and series
+      dot_point: Examine the behaviour of an and Sn as n→∞ for a GP when |r|< 1
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-227
+      focus_area: Sequences and series
+      dot_point: Develop the formula S∞= a 1―r for the limiting sum of a geometric series with |r|< 1, and use this formula to solve problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Limiting sums
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18735
+      source: generated
+      latex: |
+        This is a geometric series with first term $a=\dfrac{4}{x+1}$ and common ratio $r=\dfrac{4}{x+1}$. A sum to infinity exists only when $|r|<1$.
+
+        When $x=4$:
+        $$r=\dfrac{4}{5},\quad |r|=\dfrac{4}{5}<1$$
+        so the series has a sum to infinity.
+
+        When $x=-4$:
+        $$r=\dfrac{4}{-3}=-\dfrac{4}{3},\quad |r|=\dfrac{4}{3}>1$$
+        so the series has no sum to infinity.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Identifies $r=\\dfrac{4}{x+1}$ and the condition $|r|<1$, or evaluates $r$ for one value of $x$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "Direct substitution."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 170
+      confidence: medium
+      reason: Check |r|<1 condition at two values
+      area: Y12_Sequences_and_series
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+
+## Q34  key 2023-Danebank-TRIAL-Q34  id 11860
+  section: II
+  question_type: extended
+  marks_total: 4
+  page_start: 21
+  page_end: 21
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Applications of calculus|Optimisation
+  home_source: computed
+  figure 1863_q34_1.png
+    page: 21
+    bbox: [135, 92, 245, 188]
+    png_path: figures/1863_q34_1.png
+    tikz_path: tikz/tex/1863_q34_1.tex
+    caption: circle with sector of angle theta, radii r, centre O
+    redraw_status: approx
+    redraw_class: geometry
+    redraw_notes: Circle with centre O and a sector between two radii r, with angle θ. On the scan the circle is stretched into an ellipse and cut off at the bottom; I drew a true circle (radius about 120 px) at the crop's centre, with the radii in the crop's directions. Added grey shading in the sector because the question calls it the shaded sector and the scan has lost it (rule 27). θ is written on the shading with \halo (rule 5b). The r labels sit beside their radii as on the paper. The circle size is the main difference from the crop, hence approx.
+  part -  id 18831
+    ordinal: 1
+    latex: |
+      The diagram below shows a shaded sector in a circle with radius $r$ and centre $O$. The sector subtends an angle of $\theta$ at the centre of the circle. The area of the sector is 49 cm$^2$.
+
+      \exfigure{1863_q34_1}
+
+      Show that $\theta=\dfrac{98}{r^2}$ and hence show that the minimum perimeter of the sector will occur when the arc length of the sector is equal to the diameter of the circle.
+    marks: 4
+    needs_review: 1
+    tag 2024 Y11-089
+      focus_area: Trigonometry and measure of angles
+      dot_point: Establish and use the formula l = rθ for the length l of arc subtending an angle θ in radians at the centre of a circle of radius r
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-090
+      focus_area: Trigonometry and measure of angles
+      dot_point: Prove and use the formula A = 1 2 r2θ for the area of a sector with angle θ in radians at the centre of a circle of radius r
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-300
+      focus_area: Applications of calculus
+      dot_point: Model optimisation problems in a variety of contexts by defining variables, noting domain restrictions if necessary, and establishing functions to represent the relationship between variables
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-301
+      focus_area: Applications of calculus
+      dot_point: Solve optimisation problems by using calculus to find local and global maxima and minima of differentiable functions, checking discontinuities of f'(x) and endpoints of the domain if applicable
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-302
+      focus_area: Applications of calculus
+      dot_point: Formulate conclusions to optimisation problems by evaluating solutions given the constraints of the domain
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Arc length
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area of a sector
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Setting up optimisation problems
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Solving optimisation problems
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18736
+      source: generated
+      latex: |
+        The area of a sector is $A=\dfrac{1}{2}r^2\theta$. Set it equal to 49:
+        $$\begin{aligned}\dfrac{1}{2}r^2\theta&=49\\ \theta&=\dfrac{98}{r^2}\end{aligned}$$
+        The perimeter is two radii plus the arc length $r\theta$:
+        $$\begin{aligned}P&=2r+r\theta\\ &=2r+\dfrac{98}{r}\end{aligned}$$
+        Differentiate and set $\dfrac{dP}{dr}=0$:
+        $$\begin{aligned}\dfrac{dP}{dr}&=2-\dfrac{98}{r^2}=0\\ r^2&=49\\ r&=7 &&(r>0)\end{aligned}$$
+        Test the nature:
+        $$\dfrac{d^2P}{dr^2}=\dfrac{196}{r^3}>0 \text{ for } r>0$$
+        so $r=7$ gives a minimum.
+
+        Then $\theta=\dfrac{98}{49}=2$, and the arc length is
+        $$r\theta=7\times 2=14=2r$$
+        $$\therefore\ \text{the perimeter is a minimum when the arc length equals the diameter}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[4, "Correct answer"], [3, "Finds $r=7$ and shows it is a minimum, or equivalent merit"], [2, "Forms $P=2r+\\dfrac{98}{r}$ and differentiates, or equivalent merit"], [1, "Shows $\\theta=\\dfrac{98}{r^2}$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "P(7)=28, P(5)=29.6, P(10)=29.8, consistent with minimum."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 286
+      confidence: medium
+      reason: Set up perimeter function, optimise, interpret arc as diameter
+      area: Y12_Applications_of_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q35  key 2023-Danebank-TRIAL-Q35  id 11861
+  section: II
+  question_type: short
+  marks_total: 3
+  page_start: 22
+  page_end: 22
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Integral calculus|The definite integral
+  home_source: computed
+  figure 1863_q35_1.png
+    page: 22
+    bbox: [42, 72, 346, 345]
+    png_path: figures/1863_q35_1.png
+    tikz_path: tikz/tex/1863_q35_1.tex
+    caption: graph of y=1/(2x) with upper and lower rectangles on [1,2]
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: y=1/(2x) drawn from its equation at the crop's pixel scale (x=210 px/unit, y=574 px/unit), arrows at both ends of the curve, curve at 0.9pt so it stands apart from the rectangles (rule 9). Upper and lower rectangles on [1,1.5] and [1.5,2] placed at the true heights 1/2, 1/3, 1/4. Ticks and labels at 0.5 to 3 and 0.2 to 0.8. Up/down arrows on the y-axis and an arrow on the x-axis as in the crop. The original overlay score is low mainly because the crop includes the question sentence 'By considering the areas…', which I left out because it is question text. The rest is the crop's tiny scanned tick labels against the larger house-font labels. Geometry lines up. Rules 1, 3, 4, 9, 10, 16, 3a.
+  part -  id 18832
+    ordinal: 1
+    latex: |
+      The graph of $f(x)=\dfrac{1}{2x}$ is shown below.
+
+      \exfigure{1863_q35_1}
+
+      By considering the areas of the rectangles, show that $\dfrac{7}{24}<\ln\sqrt{2}<\dfrac{5}{12}$.
+    marks: 3
+    needs_review: 1
+    tag 2024 Y12-251
+      focus_area: Integral calculus
+      dot_point: Examine for a function f(x), which indicates the rate of change of a quantity, the meaning of ∑ b af(x)Δx, where the interval a ≤x ≤b is divided into subintervals of length Δx, and describe ∑ b af(x)Δx as an estimate of the total change in that quantity over the interval a ≤x ≤b
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-255
+      focus_area: Integral calculus
+      dot_point: Use a graphing application to compare different methods of approximating the area, A, of the region between the continuous function y = f(x) and the x-axis, where f(x)≥0 on the interval a ≤x ≤b, by summing the areas of trapezia or rectangles each of width Δx = b ― a n and approximate height f(x) for any x lying in its base, and observe the effect on the precision of the approximation of A as the number n of subintervals of a ≤x ≤b increases, that is as Δx→0
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-270
+      focus_area: Integral calculus
+      dot_point: Establish and use the formula ∫ 1 ax+b dx = 1 a ln|ax + b| + C, where a and b are constants and a ≠0
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-275
+      focus_area: Integral calculus
+      dot_point: Apply ∫b a f(x) dx = F(b)― F(a), where F(x) is a primitive of f(x), to calculate definite integrals and solve related theoretical problems involving functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-276
+      focus_area: Integral calculus
+      dot_point: Describe, in the case where f(x)≥0 for all values of x in the interval a ≤x ≤b, the area bounded by the graph of the continuous function y = f(x), the x-axis and the lines x = a and x = b, as ∫b a f(x) dx
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area under a curve
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Definite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Integrals giving logarithms
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18737
+      source: generated
+      latex: |
+        Each rectangle has width $0.5$. The curve is decreasing, so on each strip the left height gives a rectangle above the curve and the right height gives one below it.
+
+        Heights: $f(1)=\dfrac{1}{2}$, $f(1.5)=\dfrac{1}{3}$, $f(2)=\dfrac{1}{4}$.
+
+        The outer (upper) rectangles have total area
+        $$0.5\left(\dfrac{1}{2}+\dfrac{1}{3}\right)=\dfrac{5}{12}$$
+        The inner (lower) rectangles have total area
+        $$0.5\left(\dfrac{1}{3}+\dfrac{1}{4}\right)=\dfrac{7}{24}$$
+        The area under the curve is
+        $$\begin{aligned}\displaystyle\int_1^2\dfrac{1}{2x}\,dx&=\dfrac{1}{2}\Big[\ln x\Big]_1^2\\ &=\dfrac{1}{2}\ln 2\\ &=\ln\sqrt{2}\end{aligned}$$
+        This area lies between the inner and outer rectangle areas.
+        $$\therefore\ \dfrac{7}{24}<\ln\sqrt{2}<\dfrac{5}{12}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Finds both rectangle sums and the integral, or equivalent merit"], [1, "Finds one rectangle sum, or the integral $\\ln\\sqrt{2}$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "5/12=0.4167, 7/24=0.2917, ln sqrt2=0.3466."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 829
+      confidence: medium
+      reason: Compare upper/lower rectangle sums with log integral to bound
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+
+## Q36  key 2023-Danebank-TRIAL-Q36  id 11862
+  section: II
+  question_type: extended
+  stem_latex: Ronald deposits \$2 000 at the beginning of every month for 35 years into a superannuation account, which pays an interest rate of 3.6% per annum, compounding monthly.
+  marks_total: 7
+  page_start: 23
+  page_end: 24
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription; printed subscript in M_n formula looked like M_a in scan
+  options_layout: text
+  standard_topic: Mathematics Standard Year 12, Investment, loans and annuities (MST-12-S2-02/03): superannuation, annuity with withdrawals
+  home_topic: sub:12|Financial mathematics|Annuities
+  home_source: computed
+  part a  id 18833
+    ordinal: 1
+    latex: Show that when Ronald retires, at the end of the final month, he has $A=\$1\,684\,222.89$ in his account.
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-225
+      focus_area: Sequences and series
+      dot_point: Develop the formula Sn = a(1―rn) 1―r for the sum of the first n terms of a GP where r ≠1, and use this formula to solve problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-357
+      focus_area: Financial mathematics
+      dot_point: Define and model the future value of an annuity as the sum of all the payments, together with the interest they have earned
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-359
+      focus_area: Financial mathematics
+      dot_point: Solve problems involving annuities in which payments are made at the end of each time period and the future value of an annuity is calculated at the end of one of these periods using the formula for the sum of the first n terms of a geometric sequence
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.85
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Annuities: contributions
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Geometric series
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Recurrence relations
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18738
+      source: generated
+      latex: |
+        Monthly rate $=\dfrac{3.6\%}{12}=0.3\%$, so $r=1.003$, and $n=35\times 12=420$ deposits. Each deposit is made at the start of a month, so the last deposit earns one month of interest, and the first earns 420 months:
+        $$A=2000r+2000r^2+\dots+2000r^{420}$$
+        This is a geometric series with first term $2000r$ and ratio $r$:
+        $$\begin{aligned}A&=\dfrac{2000(1.003)\left(1.003^{420}-1\right)}{1.003-1}\\ &=\$1\,684\,222.89\end{aligned}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Writes the series $2000r+\\dots+2000r^{420}$ or the correct sum formula, or equivalent merit"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Source gave no worked solution.", "self_check": "Computed in python: 1684222.892."}
+    difficulty
+      band: 4
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 195
+      confidence: medium
+      reason: Build annuity-due geometric series with start-of-month deposits
+      area: Y12_Financial_mathematics
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 4
+      wm_ai: PR
+      source: model
+  part b  id 18834
+    ordinal: 2
+    latex: |
+      After Ronald retires, he stops all deposits and now withdraws \$9 000 at the end of each month from this account. The account continues to gain interest at the same amount 3.6% pa compounded monthly. If $M_n$ is the amount available after $n$ withdrawals in his retirement, show that the account contains
+
+      $$M_n=3000000-(3000000-A)r^n \text{ where } r=1.003$$
+    marks: 3
+    needs_review: 1
+    tag 2024 Y12-225
+      focus_area: Sequences and series
+      dot_point: Develop the formula Sn = a(1―rn) 1―r for the sum of the first n terms of a GP where r ≠1, and use this formula to solve problems
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-356
+      focus_area: Financial mathematics
+      dot_point: Identify an annuity as either an investment account with regular, equal contributions and interest compounding at the end of each period, or as a single sum investment from which regular equal withdrawals are made
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-359
+      focus_area: Financial mathematics
+      dot_point: Solve problems involving annuities in which payments are made at the end of each time period and the future value of an annuity is calculated at the end of one of these periods using the formula for the sum of the first n terms of a geometric sequence
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Annuities: withdrawals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Geometric series
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Recurrence relations
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18739
+      source: generated
+      latex: |
+        Each month the balance gains interest (multiply by $r=1.003$) and then $\$9000$ is withdrawn.
+        $$\begin{aligned}M_1&=Ar-9000\\ M_2&=M_1r-9000=Ar^2-9000(1+r)\\ &\ \ \vdots\\ M_n&=Ar^n-9000\left(1+r+\dots+r^{n-1}\right)\end{aligned}$$
+        The bracket is a geometric series with sum $\dfrac{r^n-1}{r-1}=\dfrac{r^n-1}{0.003}$:
+        $$\begin{aligned}M_n&=Ar^n-\dfrac{9000}{0.003}\left(r^n-1\right)\\ &=Ar^n-3000000\left(r^n-1\right)\\ &=3000000-(3000000-A)r^n\end{aligned}$$
+        where $r=1.003$.
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Writes $M_n=Ar^n-9000(1+r+\\dots+r^{n-1})$ and sums the geometric series, or equivalent merit"], [1, "Writes $M_1=Ar-9000$ and $M_2$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "9000/0.003=3,000,000; checked n=1."}
+    difficulty
+      band: 5
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 288
+      confidence: medium
+      reason: General recurrence derivation of balance formula, algebraic rearrangement
+      area: Y12_Financial_mathematics
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 5
+      wm_ai: PR
+      source: model
+  part c  id 18835
+    ordinal: 3
+    latex: If Ronald turns 67 the day after the final interest is paid, at what age will Ronald no longer be able to withdraw his full \$9 000.
+    marks: 2
+    needs_review: 1
+    tag 2024 Y12-356
+      focus_area: Financial mathematics
+      dot_point: Identify an annuity as either an investment account with regular, equal contributions and interest compounding at the end of each period, or as a single sum investment from which regular equal withdrawals are made
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-359
+      focus_area: Financial mathematics
+      dot_point: Solve problems involving annuities in which payments are made at the end of each time period and the future value of an annuity is calculated at the end of one of these periods using the formula for the sum of the first n terms of a geometric sequence
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Annuities: withdrawals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Number of payments using logarithms
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18740
+      source: generated
+      latex: |
+        A full withdrawal is no longer possible once the balance would go below zero, that is when $M_n<0$.
+        $$\begin{aligned}3000000-(3000000-A)(1.003)^n&<0\\ (1.003)^n&>\dfrac{3000000}{3000000-1684222.89}\\ (1.003)^n&>2.2800\\ n&>\dfrac{\ln 2.2800}{\ln 1.003}\approx 275.14\end{aligned}$$
+        So $M_{275}\approx\$1259.35>0$ but the 276th withdrawal cannot be a full $\$9000$ (the balance before it is only about $\$1263$).
+
+        The 276th withdrawal is $276$ months $=23$ years after retirement. Ronald turned $67$ the day after retirement, so at this withdrawal he is one day short of his 90th birthday.
+        $$\therefore\ \text{he cannot withdraw the full } \$9000 \text{ at age } 89 \text{ (the day before he turns } 90)$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[2, "Correct answer"], [1, "Solves $M_n<0$ to obtain $n\\approx 275.14$, or equivalent merit"]]
+      meta_json: {"confidence": 0.8, "generated_note": "Source gave no worked solution. Interprets the first non-full withdrawal as the 276th, at the end of month 276, i.e. age 90.", "self_check": "M275=1259.35, M276 would be negative (checked in python)."}
+    difficulty
+      band: 5
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 289
+      confidence: medium
+      reason: Solve exponential inequality with logs, interpret months as age
+      area: Y12_Financial_mathematics
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 5
+      wm_ai: PR
+      source: model
+
+## Q37  key 2023-Danebank-TRIAL-Q37  id 11863
+  section: II
+  question_type: extended
+  stem_latex: |
+    The diagram below shows a unit square target for shooting on the Cartesian Plane. The target is divided into three regions, A, B and C by the curves $y=\sqrt{x}$ and $y=x^3$.
+
+    \exfigure{1863_q37_1}
+  marks_total: 6
+  page_start: 25
+  page_end: 26
+  needs_review: 1
+  review_status: unreviewed
+  review_note: scan transcription
+  options_layout: text
+  home_topic: sub:12|Integral calculus|Areas and the definite integral
+  home_source: computed
+  figure 1863_q37_1.png
+    page: 25
+    bbox: [38, 80, 305, 335]
+    png_path: figures/1863_q37_1.png
+    tikz_path: tikz/tex/1863_q37_1.tex
+    caption: unit square target divided into regions A, B, C by y=sqrt(x) and y=x^3
+    redraw_status: ok
+    redraw_class: graph
+    redraw_notes: Unit 'square' target kept at the crop's proportions (503 x 592 px, rule 1). The top edge is drawn level instead of tilted like the scan (rule 1, draw level). y=sqrt(x) and y=x^3 drawn from their equations at 0.9pt because they touch the axes (rules 9, 10). Dots at (0,0), (0,1) and (1,1), axis arrows, and labels A, B, C in maths italic (rule 19). In round 1 I misread the crop height; fixed in round 2. After that, two label-only moves (y=sqrt(x) moved up-left off the curve) so the label check passes. The original score is under 0.85 only because of the scan's heavy stroke thickness, its bold upright letters and the tilted top edge.
+  part a  id 18836
+    ordinal: 1
+    latex: Find the area of each of the three regions, A, B and C
+    marks: 3
+    needs_review: 1
+    tag 2024 Y12-247
+      focus_area: Integral calculus
+      dot_point: Determine the primitive of a given function f(x), where f(x) is a sum of functions of the form kxn for all real n ≠―1
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-275
+      focus_area: Integral calculus
+      dot_point: Apply ∫b a f(x) dx = F(b)― F(a), where F(x) is a primitive of f(x), to calculate definite integrals and solve related theoretical problems involving functions within the scope of the Mathematics Advanced course
+      year_level: 12
+      coverage: examinable
+      is_primary: 0
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y12-279
+      focus_area: Integral calculus
+      dot_point: Use definite integrals to solve problems involving the areas of regions bounded by the graph of the continuous function y = f(x), the x-axis and the lines x = a and x = b, in cases where f(x)≥0 throughout a ≤x ≤b, f(x)≤0 throughout a ≤x ≤b or where f(x) changes sign in the interval a ≤x ≤b, with or without the graph provided
+      year_level: 12
+      coverage: examinable
+      is_primary: 1
+      confidence: 0.8
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area between curves
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area under a curve
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Area with respect to the y-axis
+      coverage: can_use
+      is_primary: 0
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Definite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Indefinite integrals
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18741
+      source: generated
+      latex: |
+        The curves meet at $(0,0)$ and $(1,1)$. For $0\le x\le 1$, $x^3\le\sqrt{x}$.
+
+        Region B lies under $y=x^3$:
+        $$\begin{aligned}B&=\displaystyle\int_0^1 x^3\,dx\\ &=\dfrac{1}{4}\end{aligned}$$
+        The area under $y=\sqrt{x}$ is
+        $$\displaystyle\int_0^1 x^{\frac{1}{2}}\,dx=\left[\dfrac{2}{3}x^{\frac{3}{2}}\right]_0^1=\dfrac{2}{3}$$
+        Region A lies between the curves:
+        $$\begin{aligned}A&=\dfrac{2}{3}-\dfrac{1}{4}\\ &=\dfrac{5}{12}\end{aligned}$$
+        Region C is the rest of the unit square:
+        $$\begin{aligned}C&=1-\dfrac{2}{3}\\ &=\dfrac{1}{3}\end{aligned}$$
+        $$\therefore\ A=\dfrac{5}{12},\quad B=\dfrac{1}{4},\quad C=\dfrac{1}{3}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Finds two of the three areas correctly, or equivalent merit"], [1, "Finds $\\displaystyle\\int_0^1 x^3\\,dx$ or $\\displaystyle\\int_0^1\\sqrt{x}\\,dx$, or equivalent merit"]]
+      meta_json: {"confidence": 0.95, "generated_note": "Source gave no worked solution.", "self_check": "5/12+3/12+4/12=1."}
+    difficulty
+      band: 3
+      wm: UF
+      is_anchor: 0
+      nearest_anchor: 223
+      confidence: medium
+      reason: Standard integrals of powers, subtract to get three regions
+      area: Y12_Integral_calculus
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 3
+      wm_ai: UF
+      source: model
+  part b  id 18837
+    ordinal: 2
+    latex: |
+      The scores for hitting regions A, C and B are 5, 10 and 15 points respectively.
+
+      Barry shoots randomly at the target twice and both shots hit the target.
+
+      Given Barry scored 20 points, find the probability that that both his shots hit region C.
+    marks: 3
+    needs_review: 1
+    tag 2024 Y11-188
+      focus_area: Probability and data
+      dot_point: Use arrays and tree diagrams to determine the outcomes and probabilities for multistage events
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 0
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag 2024 Y11-192
+      focus_area: Probability and data
+      dot_point: Use the formulas for P(A|B) to solve practical problems involving conditional probability
+      year_level: 11
+      coverage: moved_to_year_11
+      is_primary: 1
+      confidence: 0.75
+      tag_source: agreed
+      mapping_version: v2
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Conditional probability
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    tag skill
+      dot_point: Multistage events and tree diagrams
+      coverage: required
+      is_primary: 1
+      tag_source: agreed
+      prompt_version: tag-v2.2
+    solution 18742
+      source: generated
+      latex: |
+        Since the target has area 1, the probability of hitting each region equals its area:
+        $$P(A)=\dfrac{5}{12},\quad P(B)=\dfrac{1}{4},\quad P(C)=\dfrac{1}{3}$$
+        Scores are $A=5$, $C=10$, $B=15$. A total of 20 from two shots happens in two ways: both shots in $C$ ($10+10$), or one in $A$ and one in $B$ ($5+15$, in either order).
+        $$\begin{aligned}P(CC)&=\dfrac{1}{3}\times\dfrac{1}{3}=\dfrac{1}{9}\\ P(AB \text{ or } BA)&=2\times\dfrac{5}{12}\times\dfrac{1}{4}=\dfrac{5}{24}\\ P(\text{score }20)&=\dfrac{1}{9}+\dfrac{5}{24}=\dfrac{8}{72}+\dfrac{15}{72}=\dfrac{23}{72}\end{aligned}$$
+        By conditional probability:
+        $$\begin{aligned}P(CC\mid \text{score }20)&=\dfrac{\frac{1}{9}}{\frac{23}{72}}\\ &=\dfrac{8}{23}\end{aligned}$$
+        $$\therefore\ \text{the probability is } \dfrac{8}{23}$$
+      source_document_id: 1863
+      model: claude-sonnet-5-5
+      prompt_version: gen-v2
+      criteria_json: [[3, "Correct answer"], [2, "Finds $P(\\text{score }20)=\\dfrac{23}{72}$ and $P(CC)=\\dfrac{1}{9}$, or equivalent merit"], [1, "Identifies the combinations giving a score of 20, or equivalent merit"]]
+      meta_json: {"confidence": 0.9, "generated_note": "Source gave no worked solution. Probability of region taken as area, since shots are random and hit the unit square.", "self_check": "8/23 from 8/72 over 23/72."}
+    difficulty
+      band: 5
+      wm: PR
+      is_anchor: 0
+      nearest_anchor: 819
+      confidence: medium
+      reason: Area as probability, enumerate score cases, conditional probability
+      area: Y11_Probability_and_data
+      prompt_version: diff-v1-api
+      rated_at: 2026-12-08
+      band_ai: 5
+      wm_ai: PR
+      source: model

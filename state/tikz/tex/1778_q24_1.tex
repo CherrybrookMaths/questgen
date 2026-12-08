@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\newcommand\ansbox[1]{\tikz\node[draw,line width=0.6pt,minimum size=0.95cm,inner sep=0pt]{#1};}
+\begin{document}
+\setlength\treeL{2.2cm}
+\treewidth{1}{\textit{red}}\treewidth{1}{\textit{green}}
+\treewidth{2}{\textit{red}}\treewidth{2}{\textit{green}}
+\treewidth{3}{\textit{red}}\treewidth{3}{\textit{green}}
+\treecolumns{3}
+\begin{tikzpicture}
+  \treeroot{R}{0cm}
+  \treenode{A1}{1}{1.6cm}{\textit{red}}
+  \treenode{A2}{1}{-1.6cm}{\textit{green}}
+  \treenode{B1}{2}{-0.6cm}{\textit{red}}
+  \treenode{B2}{2}{-2.6cm}{\textit{green}}
+  \treenode{C1}{3}{-1.9cm}{\textit{red}}
+  \treenode{C2}{3}{-3.3cm}{\textit{green}}
+  \treebranch{R}{A1}{$\dfrac{1}{6}$}
+  \treebranch{R}{A2}{$\dfrac{5}{6}$}
+  \treebranch{A2}{B1}{\ansbox{}}
+  \treebranch{A2}{B2}{\ansbox{}}
+  \treebranch{B2}{C1}{\ansbox{}}
+  \treebranch{B2}{C2}{\ansbox{}}
+  \treehead{1}{2.5cm}{\textit{Bag A}}
+  \treehead{2}{2.5cm}{\textit{Bag B}}
+  \treehead{3}{2.5cm}{\textit{Bag C}}
+\end{tikzpicture}
+\end{document}

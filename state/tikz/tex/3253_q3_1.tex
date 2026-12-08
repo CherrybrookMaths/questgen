@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade hatch] plot[smooth,domain=-60.7:126.7,samples=60] ({196+\x},{65+1.75*(\x/10)*(\x/10)}) -- cycle;
+\draw[->] (18,163)--(455,163);
+\draw[->] (196,440)--(196,20);
+\draw plot[smooth,domain=-144:144,samples=90] ({196+\x},{65+1.75*(\x/10)*(\x/10)});
+% arrowheads continuing the parabola's tangent
+\draw[->] (52,{65+1.75*14.4*14.4}) -- (49.6,{65+1.75*14.64*14.64});
+\draw[->] (340,{65+1.75*14.4*14.4}) -- (342.4,{65+1.75*14.64*14.64});
+\draw[<->] (88,75)--(410,447);
+\node[anchor=east] at (190,25) {$y$};
+\node at (460,190) {$x$};
+\node at (352,118) {$y=2-2x^2$};
+\node at (455,383) {$y=-5x-1$};
+\node at (600,187) {\footnotesize NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

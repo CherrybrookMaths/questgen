@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  declare function={h(\t)=55*10/(2*\t+5*sqrt(\t))/(1+0.05*(max(0,\t-1))^2);}]
+  \fill[shade] (103,276) -- plot[domain=1:4, samples=40, smooth] ({42+61.7*\x}, {276-h(\x)}) -- (288,276) -- cycle;
+  \draw (103,276) -- (103,{276-h(1)});
+  \draw (288,276) -- (288,{276-h(4)});
+  \node[font=\scriptsize] at (170,258) {\halo{$R$}};
+  \draw[->] (42,300) -- (42,20) node[left=1pt, font=\scriptsize, yshift=-3pt] {$y$};
+  \draw[->] (20,276) -- (400,276) node[right=1pt, font=\scriptsize, yshift=-3pt] {$x$};
+  \draw[line width=0.9pt] plot[domain=0.152:5.56, samples=90, smooth] ({42+61.7*\x}, {276-h(\x)});
+  \node[below left=1pt and 1pt, font=\scriptsize] at (42,276) {$O$};
+  \node[below=2pt, font=\scriptsize] at (103,276) {$1$};
+  \node[below=2pt, font=\scriptsize] at (288,276) {$4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \v in {2,4,...,148} \draw[black!20,dash pattern=on 1.5pt off 1pt] (130,{608-4.02*\v}) -- (1143,{608-4.02*\v});
+  \foreach \v in {10,20,...,150} \draw[black!35] (130,{608-4.02*\v}) -- (1143,{608-4.02*\v});
+  \foreach \l/\h in {136/120,550/59,756/29,964/13} \draw[fill=black!18] (\l,608) rectangle (\l+144,{608-4.02*\h});
+  \draw (130,5) -- (130,608) -- (1143,608) -- (1143,5);
+  \foreach \v in {0,10,...,150} {\draw (122,{608-4.02*\v}) -- (130,{608-4.02*\v});
+    \node[font=\footnotesize,anchor=east,inner sep=1.5pt] at (120,{608-4.02*\v}) {$\v$};}
+  \foreach \p in {0,10,...,100} {\draw (1143,{608-6.03*\p}) -- (1152,{608-6.03*\p});
+    \node[font=\footnotesize,anchor=west,inner sep=1.5pt] at (1153,{608-6.03*\p}) {$\p$};}
+  \draw[aux,->] (208,{608-6.03*40}) -- (1143,{608-6.03*40});
+  \draw[aux,->] (413,{608-6.03*65}) -- (1143,{608-6.03*65});
+  \draw (208,{608-6.03*40}) -- (413,{608-6.03*65});
+  \fill (208,{608-6.03*40}) circle (2pt) (413,{608-6.03*65}) circle (2pt);
+  \foreach \c/\t in {208/Supreme,413/Meat Lovers,622/BBQ Chicken,828/Margherita,1036/Vegetarian}
+    \node[font=\footnotesize,anchor=base] at (\c,640) {\t};
+  \node[font=\footnotesize,rotate=90] at (22,310) {Number of pizzas};
+  \node[font=\footnotesize,rotate=90] at (1208,310) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

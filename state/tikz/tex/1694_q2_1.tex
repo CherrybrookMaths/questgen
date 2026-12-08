@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\foreach \k in {0,...,19} {
+  \pgfmathsetmacro\a{99-18*\k}
+  \pgfmathsetmacro\b{81-18*\k}
+  \pgfmathtruncatemacro\odd{mod(\k,2)}
+  \ifnum\odd=1 \fill[black!14] (\a:48) arc (\a:\b:48) -- (\b:118) arc (\b:\a:118) -- cycle; \fi
+  \draw (\a:48) -- (\a:118);
+  \pgfmathsetmacro\c{90-18*\k}
+  \pgfmathtruncatemacro\n{mod(4+\k,20)+1}
+  \node[rotate=\c-90,font=\scriptsize,inner sep=0pt] at (\c:100) {$\n$};
+}
+\draw (0,0) circle (118);
+\draw (0,0) circle (48);
+\node[align=center,font=\scriptsize,inner sep=0pt] at (0,0) {You\\[-1pt]are so\\[-1pt]Smart!};
+\end{tikzpicture}
+\end{document}

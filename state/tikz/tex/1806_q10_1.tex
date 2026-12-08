@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (18,228) -- (442,228);
+  \draw[->] (221,445) -- (221,8);
+  \node[anchor=west, font=\small] at (430,250) {$x$};
+  \node[anchor=east, font=\small] at (216,18) {$y$};
+  \draw[line width=0.9pt, domain=-1.73:1.73, samples=90, smooth] plot ({221+98*\x},{228-98*(\x*\x-1)});
+  \draw[line width=0.9pt, domain=0.135:2.03, samples=90, smooth] plot ({221+98*\x},{228-98*ln(\x)});
+  \node[anchor=west, font=\small] at (400,26) {$y=g(x)$};
+  \node[anchor=west, font=\small] at (436,155) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

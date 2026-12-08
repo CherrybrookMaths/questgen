@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (268,147);
+\draw (128,63) -- (A);
+\draw[->] (A) -- (268,30);
+\node[anchor=south,font=\footnotesize] at (268,28) {$N$};
+\draw[aux] (128,63) -- (128,315);
+\fill (128,63) circle (1.3pt) (A) circle (1.3pt) (128,315) circle (1.3pt);
+\draw[->] ($(A)+(-90:46)$) arc[start angle=-90,end angle=211,radius=46];
+\node[anchor=east,font=\footnotesize] at (122,77) {$B$};
+\node[anchor=north east,font=\footnotesize,inner sep=1pt] at (262,152) {$A$};
+\node[anchor=east,font=\footnotesize] at (122,326) {$C$};
+\node[anchor=south west] at (190,90) {$145$};
+\node[anchor=east] at (122,205) {$208$ km};
+\node[anchor=west] at (318,168) {$305^\circ$};
+\node[align=center,font=\footnotesize] at (493,48) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

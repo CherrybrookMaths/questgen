@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {0,...,20}{
+    \pgfmathsetmacro\px{38+42.55*\i}
+    \pgfmathsetmacro\py{82+42.6*\i}
+    \pgfmathtruncatemacro\m{mod(\i,5)}
+    \ifnum\m=0
+      \draw[line width=0.4pt,black!45] (\px,82) -- (\px,934);
+      \draw[line width=0.4pt,black!45] (38,\py) -- (889,\py);
+    \else
+      \draw[line width=0.4pt,black!22] (\px,82) -- (\px,934);
+      \draw[line width=0.4pt,black!22] (38,\py) -- (889,\py);
+    \fi
+  }
+  \draw[<->] (22,508) -- (905,508);
+  \draw[<->] (463.5,968) -- (463.5,50);
+  \foreach \i in {0,...,20}{
+    \ifnum\i=10 \else
+      \pgfmathsetmacro\px{38+42.55*\i}
+      \pgfmathsetmacro\py{82+42.6*\i}
+      \draw (\px,502) -- (\px,514);
+      \draw (457.5,\py) -- (469.5,\py);
+    \fi
+  }
+  \node[anchor=west] at (909,508) {$x$};
+  \node[anchor=south] at (463.5,44) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\begin{scope}
+\clip (12,15) rectangle (368,298);
+\foreach \k in {-15,...,11} \draw[black!15,line width=0.3pt] ({215+13.5*\k},0)--({215+13.5*\k},310);
+\foreach \k in {-14,...,7} \draw[black!15,line width=0.3pt] (0,{205+13.5*\k})--(380,{205+13.5*\k});
+\foreach \k in {-4,...,3} \draw[black!40,line width=0.4pt] ({215+54*\k},0)--({215+54*\k},310);
+\foreach \k in {-4,...,2} \draw[black!40,line width=0.4pt] (0,{205+54*\k})--(380,{205+54*\k});
+\end{scope}
+\draw (12,205)--(370,205);
+\draw[->] (215,298)--(215,5);
+\draw[line width=0.9pt,smooth,samples=90,domain=-0.5:1.69,variable=\t] plot ({215+54*4*\t*(\t-1.5)*(\t+0.5)},{205-54*\t});
+\node[fill=white,inner sep=0.5pt] at (230,33) {$y$};
+\node[fill=white,inner sep=0.5pt] at (359,217) {$x$};
+\end{tikzpicture}
+\end{document}

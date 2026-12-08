@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  \draw[<->] (28,272)--(540,272) node[right]{$x$};
+  \draw[<->] (287,458)--(287,62) node[above]{$y$};
+  \draw[line width=0.9pt,<->] plot[smooth,domain=-4.57:0.74,samples=90] ({287+23.3*\x},{272-18.25*((0-(\x))*(\x+3)^2)});
+  \node[pt] at (217.1,272) {}; \node[pt] at (263.7,199) {}; \node[pt] at (287,272) {};
+  \node[anchor=east] at (176,180) {$y=g(x)$};
+  \node[anchor=south east,inner sep=1pt] at (281,188) {$(-1,4)$};
+  \node[anchor=north] at (217,280) {$(-3,0)$};
+  \node[anchor=west] at (301,296) {$O$};
+\end{tikzpicture}
+\end{document}

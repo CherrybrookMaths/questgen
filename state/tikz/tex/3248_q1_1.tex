@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (35,172); 66 px per x unit, 15.5 px per y unit
+  \def\X#1{(35+66*(#1))}
+  \path[shade hatch] (35,172) -- plot[smooth, domain=0:4, samples=60, variable=\t] ({35+66*\t},{172-15.5*(\t*\t-\t-6)}) -- (299,172) -- cycle;
+  \draw[aux] (299,172) -- (299,20);
+  \draw[<->] (35,300) -- (35,12);
+  \draw[->] (35,172) -- (390,172);
+  \draw[line width=0.9pt, ->] plot[smooth, domain=0:4.6, samples=90, variable=\t] ({35+66*\t},{172-15.5*(\t*\t-\t-6)});
+  \node[font=\large] at (299,194) {$4$};
+  \node[font=\large] at (388,196) {$x$};
+  \node[font=\large] at (56,18) {$y$};
+\end{tikzpicture}
+\end{document}

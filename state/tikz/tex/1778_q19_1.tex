@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large]
+  \draw[->] (20,297) -- (692,297);
+  \draw[->] (348,445) -- (348,28);
+  \draw[aux] (35,391) -- (655,391);
+  \draw[line width=0.9pt,<->] plot[smooth, domain=-13.1:13.1, samples=91] ({348+23.4*\x},{391-204/(1+abs(\x/4.75)^3)});
+  \fill (348,187) circle (5.5);
+  \fill (230,297) circle (5.5);
+  \fill (465,297) circle (5.5);
+  \fill (348,391) circle (5.5);
+  \node at (332,168) {$4$};
+  \node at (243,324) {$-5$};
+  \node at (320,324) {$O$};
+  \node at (455,324) {$5$};
+  \node at (683,322) {$x$};
+  \node at (325,32) {$y$};
+  \node[anchor=east] at (339,416) {$-2$};
+\end{tikzpicture}
+\end{document}

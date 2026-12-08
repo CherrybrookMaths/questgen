@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (0,0) rectangle (655,480);
+  \draw[<->] (50,437) -- (50,40);
+  \draw[->] (50,258) -- (618,258);
+  \node[anchor=south,font=\scriptsize] at (50,38) {$x$};
+  \node[anchor=west,font=\scriptsize] at (620,258) {$t$};
+  \node[anchor=east,font=\scriptsize] at (45,258) {$0$};
+  \foreach \i in {2,3,4,5,6} \node[anchor=north,font=\scriptsize] at ({50+90*\i},263) {$\i$};
+  \node[anchor=north west,font=\scriptsize] at (138,263) {$1$};
+  \draw[line width=0.9pt,->] plot[domain=0:6.25,samples=90,smooth] ({50+90*\x},{258-6.2*(\x-1)*(\x-4)^2});
+\end{tikzpicture}
+\end{document}

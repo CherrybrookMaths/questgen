@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.232cm,y=1.232cm]
+  \foreach \x in {-4,...,4} \draw[black!25,dash pattern=on 3pt off 2pt] (\x,-3) -- (\x,3);
+  \foreach \y in {-3,...,3} \draw[black!25,dash pattern=on 3pt off 2pt] (-4.1,\y) -- (4.0,\y);
+  \draw[<->] (-4.11,0) -- (3.88,0);
+  \draw[<->] (0,-3.11) -- (0,3.07);
+  \foreach \x in {-4,-3,-2,-1,0,1,2,3} \node[font=\small,anchor=north,inner sep=1pt] at (\x+0.15,-0.1) {$\x$};
+  \foreach \y in {-3,-2,1,2} \node[font=\small,anchor=east,inner sep=1pt] at (-0.07,\y+0.1) {$\y$};
+  \node[font=\small,anchor=north east,inner sep=1pt] at (-0.06,-1.05) {$-1$};
+  \node[font=\small,anchor=south east,inner sep=1pt] at (-0.06,0.05) {$0$};
+  \node[font=\Large,anchor=west] at (0.08,2.9) {$y$};
+  \node[font=\Large,anchor=north] at (3.98,-0.1) {$x$};
+  \draw[line width=0.9pt,<->] (-4.11,-2) -- (-1,-2) -- (1,2) -- (3.88,2);
+\end{tikzpicture}
+\end{document}

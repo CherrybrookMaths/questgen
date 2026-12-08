@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={X(\t)=483+114.3*\t; Y(\t)=368-106.3*\t; f(\t)=4*\t/(\t*\t+1);}]
+\fill[shade] (483,368) -- plot[smooth,samples=60,domain=0:2] ({X(\x)},{Y(f(\x))}) -- ({X(2)},368) -- cycle;
+\draw ({X(2)},368)--({X(2)},{Y(1.6)});
+\draw[<->] (8,368)--(957,368);
+\node[anchor=west,font=\small] at (959,368) {$x$};
+\draw[<->] (483,692)--(483,40);
+\node[anchor=south,font=\small] at (483,38) {$y$};
+\foreach \i in {-4,...,-1,1,2,...,4} {\draw ({X(\i)},362)--({X(\i)},374); \node[anchor=north,font=\small] at ({X(\i)},380) {$\i$};}
+\foreach \j in {-3,-2,-1,1,2,3} \draw (477,{Y(\j)})--(489,{Y(\j)});
+\foreach \j in {-3,-2,1,2,3} \node[anchor=east,font=\small] at (472,{Y(\j)}) {$\j$};
+\node[anchor=west,font=\small] at (494,{Y(-1)}) {$-1$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-4.15:4.15] ({X(\x)},{Y(f(\x))});
+\end{tikzpicture}
+\end{document}

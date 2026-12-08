@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.47cm,y=0.508cm,every node/.style={font=\footnotesize}]
+\draw[->] (-4.7,0)--(3.1,0) node[right,inner sep=1pt] {$x$};
+\draw[->] (0,-3.1)--(0,5.7) node[above,inner sep=1pt] {$y$};
+\draw[<->,line width=0.9pt] plot[smooth,samples=90,domain=-2.15:0.32] (\x,{-2*(\x+1)^3+2});
+\node[pt] at (-2,4) {};
+\node[pt] at (-1,2) {};
+\node[anchor=north east,inner sep=1pt] at (-2.12,3.9) {$(-2,4)$};
+\node[anchor=north east,inner sep=1pt] at (-1.1,1.85) {$(-1,2)$};
+\end{tikzpicture}
+\end{document}

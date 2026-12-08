@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% origin (104,494); x unit 112.3 px, y unit 61.7 px
+\foreach \i in {1,...,6} \draw[black!25] ({104+112.3*\i},10) -- ({104+112.3*\i},548);
+\foreach \j in {1,...,7} \draw[black!25] (25,{494-61.7*\j}) -- (818,{494-61.7*\j});
+\draw[<->] (25,494) -- (805,494);
+\draw[<->] (104,548) -- (104,33);
+\draw[line width=0.9pt] (104,494) -- ({104+112.3*2},{494-61.7*6}) -- ({104+112.3*4},{494-61.7*4}) -- ({104+112.3*6.2},{494-61.7*6.2});
+\begin{scope}[every node/.style={font=\footnotesize}]
+\node at (90,518) {$0$};
+\foreach \i in {1,...,6} \node at ({104+112.3*\i-2},518) {$\i$};
+\foreach \j in {1,...,7} \node[anchor=east] at (98,{494-61.7*\j-3}) {$\j$};
+\node at (100,22) {$f(x)$};
+\node[anchor=west] at (806,494) {$x$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

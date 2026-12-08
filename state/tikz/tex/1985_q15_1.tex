@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (U) at (75,-258);
+\coordinate (V) at ($(U)+(35:291)$);
+\coordinate (W) at ($(V)+(-60:329)$);
+\draw[aux,->] (U) -- ++(0,128);
+\draw[aux,->] (V) -- ++(0,78);
+\draw[aux] (U) ++(0,93) arc[start angle=90,end angle=35,radius=93];
+\draw[aux] (V) ++(0,75) arc[start angle=90,end angle=-60,radius=75];
+\draw (U) -- (V) node[pos=0.5,above,sloped,font=\scriptsize]{70 km};
+\draw (V) -- (W) node[pos=0.45,above,sloped,font=\scriptsize]{82 km};
+\fill (U) circle (2.5) (V) circle (2.5) (W) circle (2.5);
+\node[font=\large] at (42,-275) {$U$};
+\node[font=\large] at (298,-135) {$V$};
+\node[font=\large] at (507,-385) {$W$};
+\node[font=\scriptsize] at (63,-195) {N};
+\node[font=\scriptsize] at (301,-58) {N};
+\node[font=\scriptsize] at (110,-200) {$55^\circ$};
+\node[font=\scriptsize] at (355,-90) {$150^\circ$};
+\end{tikzpicture}
+\end{document}

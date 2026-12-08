@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % asymptotes / guides
+  \draw[aux, black!60] (338,45) -- (338,590);
+  \draw[aux, black!60] (578,45) -- (578,590);
+  % axes
+  \draw[->] (100,590) -- (100,48) node[above] {\large $y$};
+  \draw[->] (100,327) -- (600,327) node[right] {\large $x$};
+  % y ticks
+  \foreach \v in {2,1,-1,-2} { \draw (94,{327-115*\v}) -- (106,{327-115*\v}); \node[anchor=east] at (88,{327-115*\v}) {$\v$}; }
+  \node[anchor=east] at (88,338) {$0$};
+  % x ticks
+  \foreach \p in {218,457} \draw (\p,321) -- (\p,333);
+  \node[anchor=south] at (218,268) {$\dfrac{\pi}{2}$};
+  \node[anchor=south] at (457,268) {$\dfrac{3\pi}{2}$};
+  \node[anchor=north west] at (341,333) {$\pi$};
+  \node[anchor=north west] at (581,333) {$2\pi$};
+  % curves
+  \draw[line width=0.9pt] plot[smooth, samples=90, domain=0:6.2832] ({100+76.07*\x},{327-230*cos(\x r)});
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=0.388:2.715] ({100+76.07*\x},{327-115*cot(\x r)});
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=3.530:5.856] ({100+76.07*\x},{327-115*cot(\x r)});
+  \node[anchor=west] at (384,68) {$y=\cot x$};
+  \node[anchor=west] at (586,68) {$y=2\cos x$};
+\end{tikzpicture}
+\end{document}

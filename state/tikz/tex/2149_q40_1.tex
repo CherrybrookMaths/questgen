@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % ground
+  \draw (62,201) -- (805,201);
+  % puddle and splash crown
+  \draw[fill=black!30] plot[smooth cycle] coordinates {(562,206) (582,196) (620,199) (660,193) (700,198) (706,209) (680,218) (640,214) (600,220) (570,216)};
+  \draw[fill=black!10] plot[smooth cycle] coordinates {(590,191) (580,178) (566,166) (586,160) (601,169) (611,156) (631,150) (646,158) (640,171) (660,165) (681,162) (690,172) (671,182) (680,191) (640,197)};
+  \fill[black!30, rotate around={-35:(657,118)}] (657,118) ellipse (4 and 9);
+  \fill[black!30, rotate around={50:(705,140)}] (705,140) ellipse (4 and 8);
+  \fill[black!30, rotate around={20:(592,135)}] (592,135) ellipse (3 and 7);
+  \begin{scope}[dash pattern=on 0.6pt off 1.6pt, line width=0.6pt]
+    \draw (568,166) .. controls (535,165) and (525,178) .. (560,182);
+    \draw (612,150) .. controls (605,120) and (630,108) .. (640,116);
+    \draw (650,148) .. controls (665,115) and (690,110) .. (690,132);
+    \draw (690,168) .. controls (730,158) and (770,166) .. (780,178);
+    \draw (685,185) .. controls (730,180) and (760,186) .. (770,196);
+  \end{scope}
+  % trajectory
+  \draw[aux, domain=152:635, smooth, samples=90] plot (\x, {17.46*((\x-370)/100)^2+50});
+  % stand
+  \draw (134,154) -- (134,197);
+  \draw (122,197) -- (146,197);
+  % cannon
+  \draw[fill=black!35] (76.2,197.6) -- (67.8,186.4) -- (147.8,127.4) -- (156.2,138.6) -- cycle;
+  \draw (138.6,151.6) -- (130.2,140.4);
+  % angle
+  \draw[->] (156,201) arc[start angle=0, end angle=-36.5, radius=78];
+  \node at (175,176) {$\theta$};
+  % distance
+  \draw (72,228) -- (72,242);
+  \draw (705,228) -- (705,242);
+  \draw[->] (262,235) -- (72,235);
+  \draw[->] (440,235) -- (705,235);
+  \node at (350,235) {$d$ metres};
+\end{tikzpicture}
+\end{document}

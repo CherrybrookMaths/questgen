@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.80cm,y=0.66cm]
+\draw[<->] (-3.8,0) -- (5.1,0);
+\draw[<->] (0,-5.2) -- (0,4.85);
+\foreach \t in {-3,-2,-1,1,2,3,4} \draw (\t,0.09) -- (\t,-0.09);
+\foreach \t in {-4,-3,-2,-1,1,2,3,4} \draw (0.07,\t) -- (-0.07,\t);
+\foreach \t in {-3,-2,-1,1,2,4} \node[below,font=\small] at (\t,-0.1) {$\t$};
+\node[below right,font=\small,inner sep=1pt] at (3.02,-0.12) {$3$};
+\foreach \t in {-4,-3,-2,1,2,3,4} \node[left,font=\small] at (-0.08,\t) {$\t$};
+\node[above left,font=\small] at (0,0) {$0$};
+\draw[line width=0.9pt,->] plot[domain=-0.95:3.15,smooth,samples=90] (\x,{-\x*\x*\x+3*\x*\x-1});
+\fill (0,-1) circle (2pt) (1,1) circle (2pt) (2,3) circle (2pt);
+\node[anchor=south] at (2,3.2) {$(2,3)$};
+\node[anchor=north west] at (1.1,0.95) {$(1,1)$};
+\node[anchor=north west] at (0.1,-1.12) {$(0,-1)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (5,713) -- (1058,713);
+  \draw[<->] (40,760) -- (40,58);
+  \draw[line width=0.9pt] (40,87) -- (1033,87) -- (1033,713);
+  \draw[line width=0.9pt] plot[domain=0:1,samples=90,smooth,variable=\t] ({40+993*\t*\t},{713-626*\t});
+  \draw[line width=0.9pt] plot[domain=0:1,samples=90,smooth,variable=\t] ({40+993*\t},{713-626*\t*\t*\t});
+  \node at (40,36) {$y$};
+  \node at (1073,713) {$x$};
+  \node at (20,745) {$0$};
+  \node at (1050,30) {$(1,1)$};
+  \node at (202,253) {$\mathit{II}$};
+  \node at (290,545) {$\mathit{I}$};
+  \node at (722,608) {$\mathit{III}$};
+  \node at (512,367) {$y=\sqrt{x}$};
+  \node at (583,538) {$y=x^3$};
+\end{tikzpicture}
+\end{document}

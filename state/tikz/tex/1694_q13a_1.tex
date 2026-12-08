@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{7.5}{9}\selectfont]
+% grid: minor every 1, major every 5
+\foreach \u in {-9,...,-6,-4,-3,-2,-1,1,2,3,4,6,7,8,9}
+  \draw[line width=0.4pt,black!18] ({446+42*\u},27) -- ({446+42*\u},475);
+\foreach \v in {-9,...,-6,-4,-3,-2,-1,1,2,3,4,6,7,8,9}
+  \draw[line width=0.4pt,black!18] (26,{251-22.4*\v}) -- (866,{251-22.4*\v});
+\foreach \u in {-10,-5,5,10}
+  \draw[line width=0.4pt,black!40] ({446+42*\u},27) -- ({446+42*\u},475);
+\foreach \v in {-10,-5,5,10}
+  \draw[line width=0.4pt,black!40] (26,{251-22.4*\v}) -- (866,{251-22.4*\v});
+% axes
+\draw[<->] (5,251) -- (880,251);
+\draw[<->] (446,490) -- (446,14);
+\foreach \u in {-10,...,-1,1,2,...,10} \draw ({446+42*\u},248) -- ({446+42*\u},254);
+\foreach \v in {-10,...,-1,1,2,...,10} \draw (443,{251-22.4*\v}) -- (449,{251-22.4*\v});
+\node[anchor=west] at (882,251) {$x$};
+\node[anchor=south west,inner sep=1pt] at (449,12) {$y$};
+\foreach \u/\t in {-10/{-10},5/5,10/10} \node[anchor=north,inner sep=2pt] at ({446+42*\u},255) {$\t$};
+\node[anchor=south,inner sep=2pt] at (236,247) {$-5$};
+\foreach \v/\t in {10/10,5/5,-10/{-10}} \node[anchor=east,inner sep=2pt] at (442,{251-22.4*\v}) {$\t$};
+\node[anchor=east,inner sep=2pt] at (442,357) {$-5$};
+% line y=-x-6
+\draw[<->,line width=0.9pt] (5,150.2) -- (645,491.6);
+\node at (163,189) {$y=-x-6$};
+\end{tikzpicture}
+\end{document}

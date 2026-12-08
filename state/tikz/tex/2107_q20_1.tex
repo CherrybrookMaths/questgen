@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (48,250) -- (952,250);
+\foreach \v in {0,1,...,10} {\draw ({122+75.6*\v},240) -- ({122+75.6*\v},259);
+  \pgfmathtruncatemacro\lab{10*\v}\node at ({122+75.6*\v},285) {$\lab$};}
+\node[anchor=west,font=\small] at (45,75) {English};
+\node[anchor=west,font=\small] at (45,165) {Mathematics};
+\begin{scope}[line width=0.9pt]
+\draw (198,60) -- (198,88); \draw (198,73) -- (500,73);
+\draw (500,45) rectangle (727,100); \draw (651,45) -- (651,100);
+\draw (727,73) -- (840,73); \draw (840,60) -- (840,88);
+\draw (500,150) -- (500,177); \draw (500,163) -- (613,163);
+\draw (613,135) rectangle (727,192); \draw (689,135) -- (689,192);
+\draw (727,163) -- (802,163); \draw (802,150) -- (802,177);
+\end{scope}
+\end{tikzpicture}
+\end{document}

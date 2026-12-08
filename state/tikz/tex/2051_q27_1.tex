@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(264.7,389)},x=1.4817cm,y=0.9525cm]
+\path[shade hatch] (-1,0) -- plot[domain=-1:1,samples=40,smooth] (\x,{(\x+1)^2}) -- (5,-4) -- (5,0) -- cycle;
+\end{scope}
+\draw[->] (20,389)--(1025,389);
+\draw[->] (264.7,745)--(264.7,15);
+\begin{scope}[shift={(264.7,389)},x=1.4817cm,y=0.9525cm]
+\draw[line width=0.9pt] plot[domain=-1:1,samples=60,smooth] (\x,{(\x+1)^2}) -- (5,-4) -- (5,0);
+\node[anchor=south east,inner sep=2pt] at (-1,0) {$A$};
+\node[anchor=south,inner sep=3pt] at (1,4) {$B$};
+\node[anchor=north,inner sep=3pt] at (5,-4) {$C$};
+\node[anchor=south,inner sep=3pt] at (5,0) {$D$};
+\end{scope}
+\node[anchor=east] at (256,222) {$y=(x+1)^2$};
+\node[anchor=west] at (560,282) {$y=6-2x$};
+\node[anchor=south] at (1015,384) {$x$};
+\node[anchor=west] at (270,25) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (160,321)--(676,321);
+\draw[->] (455.75,375)--(455.75,18);
+\foreach \p in {284.25,370,627.25} \draw (\p,317)--(\p,325);
+\begin{scope}[shift={(455.75,321)},x=1.0890cm,y=0.6414cm]
+\draw[line width=0.9pt,black!45,line join=round] (-3,{exp(-9)*8}) -- (-2,{exp(-6)*6}) -- (-1,{exp(-3)*4}) -- (0,2) -- (1,0);
+\draw[line width=0.9pt] plot[domain=-3:1,samples=90,smooth] (\x,{exp(3*\x)*(2-2*\x)});
+\node[anchor=north,inner sep=4pt,font=\scriptsize] at (-3,0) {$-3$};
+\node[anchor=north,inner sep=4pt,font=\scriptsize] at (1,0) {$1$};
+\end{scope}
+\node[anchor=south,font=\small] at (668,316) {$x$};
+\node[anchor=west,font=\small] at (461,28) {$y$};
+\end{tikzpicture}
+\end{document}

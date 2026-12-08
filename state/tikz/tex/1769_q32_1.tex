@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (60,258);
+  \coordinate (B) at (296,258);
+  \coordinate (A) at ({60+236*cos(60)},{258-236*sin(60)});
+  \draw (A) -- (O) -- (B);
+  \draw (B) arc[start angle=0, end angle=-60, radius=236];
+  \draw ({60+36},258) arc[start angle=0, end angle=-60, radius=36];
+  \node[font=\large, anchor=south, inner sep=3pt] at (A) {$A$};
+  \node[font=\large, anchor=west, inner sep=4pt] at (B) {$B$};
+  \node[font=\large, anchor=east, inner sep=4pt] at (O) {$O$};
+  \node[font=\large, anchor=south east, inner sep=3pt] at ($(O)!0.5!(A)$) {$r$};
+  \node[font=\large, anchor=north, inner sep=3pt] at ($(O)!0.5!(B)$) {$r$};
+  \node[font=\large] at (112,228) {$\theta$};
+\end{tikzpicture}
+\end{document}

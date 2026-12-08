@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (35,360) -- (35,10);
+  \draw[->] (35,360) -- (726,360);
+  \foreach \px/\py in {92/88,149/155,205/128,262/183,318/170,373/142,431/211,487/292,544/264,600/304}
+    \draw (\px-6.5,\py-7.5) -- (\px+6.5,\py+7.5) (\px-6.5,\py+7.5) -- (\px+6.5,\py-7.5);
+\end{tikzpicture}
+\end{document}

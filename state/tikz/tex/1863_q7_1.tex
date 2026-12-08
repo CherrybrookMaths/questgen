@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=33.4*0.0127cm,y=16.6*0.0127cm,shift={(378*0.0127cm,-208*0.0127cm)}]
+  \draw[<->] (-10.6,0) -- (10.6,0);
+  \draw[<->] (0,-11.6) -- (0,11.6);
+  \foreach \i in {-9,-8,-7,-6,-4,-3,-2,-1,1,2,3,4,6,7,8,9} {\draw (\i,-0.35) -- (\i,0.35); \draw (-0.17,\i) -- (0.17,\i);}
+  \foreach \i in {-10,-5,5,10} {\draw (\i,-0.7) -- (\i,0.7); \draw (-0.35,\i) -- (0.35,\i);
+    \node[anchor=north,font=\scriptsize] at (\i,-1.3) {$\i$};
+    \node[anchor=east,font=\scriptsize] at (-0.5,\i) {$\i$};}
+  \node[anchor=west,font=\scriptsize] at (10.75,0) {$x$};
+  \node[anchor=south,font=\scriptsize] at (0,11.7) {$y$};
+  \draw[aux] (3,11.3) -- (3,-11.3);
+  \draw[line width=0.9pt,->] plot[domain=-10.6:1.85,samples=90,smooth,variable=\t] ({3+exp((\t-0.28)/0.78)},\t);
+\end{tikzpicture}
+\end{document}

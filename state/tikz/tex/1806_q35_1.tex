@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (113,389)--(735,389);
+\draw[->] (80,195)--(80,40);
+\draw[->] (80,232)--(80,387);
+\node at (75,212) {2 metres};
+\draw[aux] plot[domain=125:235,samples=40,smooth] (\x,{389-349*(1-((\x-125)/110)^2)});
+\draw[aux] plot[domain=235:410,samples=50,smooth] (\x,{389-279*(1-((\x-322.5)/87.5)^2)});
+\draw[aux] plot[domain=410:553,samples=50,smooth] (\x,{389-224*(1-((\x-481.5)/71.5)^2)});
+\draw[aux] plot[domain=553:667,samples=40,smooth] (\x,{389-177*(1-((\x-610)/57)^2)});
+\draw[aux] plot[domain=667:702,samples=20,smooth] (\x,{389-140*(1-((\x-712)/45)^2)});
+\draw (711,249) circle[radius=10];
+\node[anchor=west] at (733,250) {ball};
+\end{tikzpicture}
+\end{document}

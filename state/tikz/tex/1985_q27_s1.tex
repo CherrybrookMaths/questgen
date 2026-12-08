@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\draw[<->] (30,-265) -- (595,-265) node[anchor=west,font=\small]{$x$};
+\draw[<->] (313,-515) -- (313,-5) node[anchor=south,font=\small]{$y$};
+\draw[line width=0.9pt,<->] plot[domain=-3.15:6.37,samples=90,smooth] ({313+27*\x},{-265+4.9*(\x-2)*(\x+2)*(\x-5)});
+\begin{scope}[font=\footnotesize]
+\node at (222,-240) {$-2$};
+\node at (388,-240) {$2$};
+\node at (468,-240) {$5$};
+\node[anchor=west] at (318,-143) {$20$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

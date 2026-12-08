@@ -1,0 +1,36 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% shaded regions
+\fill[black!30] (58,105) rectangle (282,183);
+\fill[black!30] (282,183) rectangle (506,260);
+% grid (pi/8 by 0.25)
+\foreach \k in {-10,...,9}{\draw[black!14,line width=0.4pt] ({282+28*\k},0)--({282+28*\k},375);}
+\foreach \k in {-9,...,9}{\draw[black!14,line width=0.4pt] (0,{183+19.5*\k})--(535,{183+19.5*\k});}
+\foreach \k in {-2,-1,1,2}{\draw[black!32,line width=0.4pt] ({282+112*\k},0)--({282+112*\k},375);}
+\foreach \k in {-2,-1,1,2}{\draw[black!32,line width=0.4pt] (0,{183+78*\k})--(535,{183+78*\k});}
+% axes
+\draw[<->] (0,183)--(535,183);
+\draw[<->] (282,375)--(282,0);
+% lines y = mx  (m = -0.2, -1, -2)
+\begin{scope}
+\clip (0,0) rectangle (535,375);
+\draw (0,{183-78*0.2*3.955}) -- (535,{183+78*0.2*3.548});
+\draw ({282-183*71.3/78},0) -- ({282+192*71.3/78},375);
+\draw ({282-183*71.3/78/2},0) -- ({282+192*71.3/78/2},375);
+\end{scope}
+% y = sin x
+\draw[line width=0.9pt,domain=-3.1416:3.1416,samples=90,smooth,variable=\t] plot ({282+71.3*\t},{183-78*sin(\t r)});
+% labels
+\node[font=\scriptsize] at (42,195) {$-\pi$};
+\node[font=\scriptsize] at (170,207) {$-\dfrac{\pi}{2}$};
+\node[font=\scriptsize] at (274,217) {$0$};
+\node[font=\scriptsize] at (394,234) {\halo{$\dfrac{\pi}{2}$}};
+\node[font=\scriptsize] at (514,195) {$\pi$};
+\node[font=\scriptsize,anchor=east] at (277,27) {$2$};
+\node[font=\scriptsize,anchor=east] at (277,98) {\halo{$1$}};
+\node[font=\scriptsize,anchor=east] at (277,260) {$-1$};
+\node[font=\scriptsize,anchor=east] at (277,339) {$-2$};
+\end{tikzpicture}
+\end{document}

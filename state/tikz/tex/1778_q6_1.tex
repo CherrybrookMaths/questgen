@@ -1,0 +1,39 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % f
+  \draw[->] (30,235) -- (528,235);
+  \draw[->] (272,390) -- (272,18);
+  \foreach \t in {-2,-1,1,2} \draw ({272+97*\t},229) -- ({272+97*\t},241);
+  \foreach \t in {-3,3} \draw (266,{235-32*\t}) -- (278,{235-32*\t});
+  \draw[line width=0.9pt,<->] plot[domain=-2.47:-2,samples=12,smooth] ({272+97*\x},{235+32*(4.71*(-\x-2)+5.4*(\x+2)^2)})
+     -- plot[domain=-2:2,samples=90,smooth] ({272+97*\x},{235+96*sin(90*\x)})
+     -- plot[domain=2:2.47,samples=12,smooth] ({272+97*\x},{235-32*(4.71*(\x-2)+5.4*(\x-2)^2)});
+  \node at (237,33) {$f(x)$};
+  \node at (524,258) {$x$};
+  \node at (256,258) {$O$};
+  \node at (244,138) {$3$};
+  \node at (240,330) {$-3$};
+  \node at (83,262) {$-2$};
+  \node at (172,262) {$-1$};
+  \node at (370,262) {$1$};
+  \node at (481,262) {$2$};
+  % g
+  \draw[->] (660,235) -- (1160,235);
+  \draw[->] (902,390) -- (902,18);
+  \foreach \t in {805,1097} \draw (\t,229) -- (\t,241);
+  \draw[line width=0.9pt] (805,330) -- (902,88);
+  \draw[line width=0.9pt] (902,330) -- (1097,330);
+  \node[open pt,inner sep=1.5pt] at (805,330) {};
+  \node[open pt,inner sep=1.5pt] at (902,330) {};
+  \node[pt,inner sep=1.6pt] at (902,88) {};
+  \node[pt,inner sep=1.6pt] at (1097,330) {};
+  \node at (868,33) {$g(x)$};
+  \node at (1158,258) {$x$};
+  \node at (880,88) {$2$};
+  \node at (870,330) {$-1$};
+  \node at (800,262) {$-1$};
+  \node at (1097,262) {$2$};
+\end{tikzpicture}
+\end{document}

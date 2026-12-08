@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[shade] (186,85) ellipse (145 and 17);
+  \draw (41,85) -- (41,385);
+  \draw (331,85) -- (331,385);
+  \draw (41,385) arc[start angle=180, end angle=0, x radius=145, y radius=30];
+  \draw[aux] (41,385) arc[start angle=180, end angle=0, x radius=145, y radius=-30];
+  \draw[->] (186,372) -- (272,342);
+  \node[font=\large] at (232,392) {$r$};
+  \node[font=\large] at (186,35) {open top};
+  \draw (357,85) -- (387,85);
+  \draw (357,415) -- (387,415);
+  \draw (372,85) -- (372,215);
+  \draw (372,275) -- (372,415);
+  \node[font=\large] at (372,245) {$h$};
+\end{tikzpicture}
+\end{document}

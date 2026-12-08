@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% origin (432,535); 142 px per x unit, 94 px per y unit
+\draw[->] (78,535) -- (642,535);
+\draw[->] (432,630) -- (432,68);
+\foreach \i/\l in {-2/{-2},-1/{-1},1/1}{
+  \draw (432+142*\i,525) -- (432+142*\i,545);
+  \node[below] at (432+142*\i,549) {$\l$};}
+\foreach \j/\xx in {1/416,2/400,3/400,4/400}{
+  \draw (422,535-94*\j) -- (442,535-94*\j);
+  \node[anchor=east] at (\xx,535-94*\j) {$\j$};}
+\node[font=\Large] at (655,568) {$x$};
+\node[font=\Large,anchor=east] at (418,78) {$f'(x)$};
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-2.284:0.284] plot ({432+142*\x},{535-94*3*(\x+1)^2});
+\end{tikzpicture}
+\end{document}

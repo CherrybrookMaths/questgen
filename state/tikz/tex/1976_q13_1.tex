@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(103,532)},x=0.031560cm,y=0.0012548cm]
+\foreach \i in {20,40,...,240} \draw[gray!50,line width=0.4pt] (\i,0) -- (\i,5000);
+\foreach \j in {500,1000,...,5000} \draw[gray!50,line width=0.4pt] (0,\j) -- (240,\j);
+\draw (0,0) -- (240,0);
+\draw (0,0) -- (0,5000);
+\foreach \i in {0,100,200} {\draw (\i,0) -- (\i,-60); \node[below,font=\footnotesize,inner sep=2pt] at (\i,-60) {$\i$};}
+\foreach \j in {0,500,...,5000} {\draw (0,\j) -- (-2.5,\j); \node[left,font=\footnotesize,inner sep=2pt] at (-2.5,\j) {$\j$};}
+\draw[line width=0.9pt] (0,0) -- (240,4800);
+\draw[line width=0.9pt] (0,700) -- (240,3580);
+\node[rotate=38.5,anchor=south,font=\footnotesize,inner sep=2pt] at (207,4140) {Income};
+\node[rotate=25.5,anchor=south,font=\footnotesize,inner sep=2pt] at (212,3244) {Costs};
+\node[font=\footnotesize] at (120,-630) {Number of people ($x$)};
+\node[rotate=90,font=\footnotesize] at (-40,2500) {Dollars};
+\node[font=\footnotesize] at (120,5375) {Planned income and costs for the dance};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[exam axes, width=7cm, height=7cm, xmin=-4, xmax=2.6, ymin=-0.6, ymax=5.6,
+  xtick=\empty, ytick=\empty, axis equal image=false]
+  \addplot[aux, domain=-4:2.2] {1};
+  \addplot[line width=0.9pt, smooth, samples=90, domain=-4:1.95] {2^x+1};
+  \node[pt] at (axis cs:0,2) {};
+  \node[anchor=south east, inner sep=1.5pt] at (axis cs:-0.08,2.05) {$(0,2)$};
+  \node[anchor=north, inner sep=2pt] at (axis cs:-3.2,0.95) {$y=1$};
+  \node[anchor=north east, inner sep=2pt] at (axis cs:0,0) {$O$};
+  \node[anchor=west, inner sep=2pt] at (axis cs:1.95,4.86) {$y=2^x+1$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

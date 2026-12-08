@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin at (95,192); 67.5 px per unit; curve height 14*3^x px (fitted to crop)
+  \fill[shade] (162,192) -- plot[smooth,domain=1:2,samples=30] ({95+67.5*\x},{192-14*3^(\x)}) -- (230,192) -- cycle;
+  \draw (95,268) -- (95,40);
+  \draw (95,192) -- (265,192);
+  \draw (5,192) -- (95,192);
+  \draw (162,192) -- (162,{192-14*3});
+  \draw (230,192) -- (230,{192-14*9});
+  \draw[line width=0.9pt,<->] plot[smooth,domain=-1.33:2.15,samples=90] ({95+67.5*\x},{192-14*3^(\x)});
+  \node at (93,28) {$y$};
+  \node at (277,191) {$x$};
+  \node[anchor=north] at (162,198) {$1$};
+  \node[anchor=north] at (231,198) {$2$};
+  \node at (290,17) {$y=4^x$};
+\end{tikzpicture}
+\end{document}

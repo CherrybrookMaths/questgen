@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\fill[shade] plot[domain=1:4,samples=60,smooth] ({87+73.4*\x},{-372+73.6*4/\x})
+  -- plot[domain=4:1,samples=60,smooth] ({87+73.4*\x},{-372+73.6*sqrt(2*\x)}) -- cycle;
+\draw (28,-372) -- (518,-372);
+\draw (87,-15) -- (87,-435);
+\draw ({87+73.4},{-372+73.6*sqrt(2)}) -- ({87+73.4},{-372+73.6*4});
+\draw ({87+73.4*4},{-372+73.6}) -- ({87+73.4*4},{-372+73.6*sqrt(8)});
+\draw[line width=0.9pt] plot[domain=0.825:5.87,samples=90,smooth] ({87+73.4*\x},{-372+73.6*4/\x});
+\draw[line width=0.9pt] plot[domain=0:3.426,samples=90,smooth] ({87+73.4*\x*\x/2},{-372+73.6*\x});
+\end{tikzpicture}
+\end{document}

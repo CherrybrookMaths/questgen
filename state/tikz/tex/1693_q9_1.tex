@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\def\branch#1#2#3#4#5{%
+ \ifnum#5>0
+  \pgfmathsetmacro\xe{#1+#4*cos(#3)}\pgfmathsetmacro\ye{#2+#4*sin(#3)}%
+  \draw (#1,#2)--(\xe,\ye);
+  \pgfmathsetmacro\la{#3+60}\pgfmathsetmacro\lb{#3-60}\pgfmathsetmacro\ln{#4/2}%
+  \pgfmathtruncatemacro\dn{#5-1}%
+  \edef\next{\noexpand\branch{\xe}{\ye}{\la}{\ln}{\dn}\noexpand\branch{\xe}{\ye}{\lb}{\ln}{\dn}}\next
+ \fi}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \branch{48}{20}{90}{118}{1}
+  \branch{234}{20}{90}{118}{2}
+  \branch{425}{20}{90}{118}{3}
+  \branch{610}{20}{90}{118}{4}
+  \branch{800}{20}{90}{118}{5}
+  \draw plot[smooth,domain=30:150,samples=30] ({234+22*cos(\x)},{138+22*sin(\x)});
+  \node[anchor=north,inner sep=1pt,font=\fontsize{7}{8}\selectfont] at (234,163) {$120^\circ$};
+  \foreach \x/\n in {48/0,234/1,425/2,610/3,800/4}
+    \node[font=\fontsize{9}{11}\selectfont] at (\x,233) {Stage \n};
+\end{tikzpicture}
+\end{document}

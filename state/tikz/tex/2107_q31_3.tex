@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (0,481) -- (1197,481);
+  \draw (599,0) -- (599,885);
+  \draw[line width=0.9pt] plot[domain=0:1197,samples=120,smooth] (\x,{442.5-151.5*cos((\x-638)/309*360)});
+\end{tikzpicture}
+\end{document}

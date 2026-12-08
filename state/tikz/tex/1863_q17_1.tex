@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.155*0.0127cm,y=-0.0127cm]
+  % x = price - 2000 (1 unit = 0.155 crop px)
+  \foreach \v in {2000,2500,...,9000} {
+    \draw[black!45,line width=0.4pt] ({\v-2000},25) -- ({\v-2000},190);
+    \draw ({\v-2000},190) -- ({\v-2000},197);
+    \node[anchor=north,font=\scriptsize] at ({\v-2000},200) {$\v$};
+  }
+  \draw (-150,190) -- (7400,190);
+  \node[anchor=west,font=\scriptsize] at (7420,190) {Price (\$)};
+  \begin{scope}[line width=0.9pt]
+    \draw (300,110) -- (300,134);
+    \draw (300,122) -- (2200,122);
+    \draw (2200,80) rectangle (4400,165);
+    \draw (3400,80) -- (3400,165);
+    \draw (4400,122) -- (6700,122);
+    \draw (6700,110) -- (6700,134);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

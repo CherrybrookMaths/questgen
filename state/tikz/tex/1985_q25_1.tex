@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (O) at (316.5,-262.3);
+\coordinate (C) at (316.5,-40);
+\coordinate (A) at (146,-405);
+\coordinate (B) at (487,-405);
+\fill[shade] (A) -- (C) -- (B) -- (O) -- cycle;
+\fill[shade] (A) arc[start angle=220.07,end angle=320.07,radius=222.3] -- cycle;
+\draw (O) circle (222.3);
+\draw (A) -- (C) -- (B) -- cycle;
+\draw (A) -- (O) -- (B);
+\node at (316.5,-16) {$C$};
+\node at (125,-425) {$A$};
+\node at (508,-425) {$B$};
+\node at (335,-248) {\halo{$O$}};
+\node[font=\small] at (316.5,-100) {\halo{$60^\circ$}};
+\node[font=\footnotesize] at (312,-302) {$120^\circ$};
+\node[font=\small] at (172,-208) {$6\sqrt{3}$ cm};
+\node[font=\small] at (455,-208) {$6\sqrt{3}$ cm};
+\node[font=\small] at (240,-363) {6 cm};
+\node[font=\small] at (388,-360) {6 cm};
+\end{tikzpicture}
+\end{document}

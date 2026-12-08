@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(363,453)},x=0.99cm,y=0.97cm]
+\draw[<->] (-4.4,0) -- (2.4,0) node[right] {$x$};
+\draw[<->] (0,-1.45) -- (0,5.6) node[above,inner sep=1pt] {$y$};
+\foreach \i in {-4,-3,-1,1,2} {\draw (\i,0.08) -- (\i,-0.08); \node[below,inner sep=3pt] at (\i,-0.08) {$\i$};}
+\draw (-2,0.08) -- (-2,-0.08); \node[anchor=south east,inner sep=0pt] at (-2.06,0.13) {$-2$};
+\foreach \j in {-1,1,2,3,4,5} {\draw (-0.08,\j) -- (0.08,\j); \node[left,inner sep=2pt] at (-0.08,\j) {$\j$};}
+\draw[<->,line width=0.9pt] (-2.6,-1.2) -- (0.7,5.4);
+\node[right] at (0.75,5.15) {$y=f'(x)$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

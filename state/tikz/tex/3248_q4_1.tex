@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (105,305); 99 px per unit in x, 97 px per unit in y
+  \draw[->] (5,305) -- (395,305);
+  \draw[->] (105,395) -- (105,5);
+  \draw (303,298) -- (303,312);
+  \draw[line width=0.9pt, <->] plot[smooth, domain=-0.98:2.82, samples=90, variable=\t] ({105+99*\t},{305-97*sqrt(\t*\t+1)});
+  \node at (303,327) {$2$};
+  \node at (386,326) {$x$};
+  \node at (88,18) {$y$};
+\end{tikzpicture}
+\end{document}

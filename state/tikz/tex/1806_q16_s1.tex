@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {0,...,10} {
+    \draw[black!35] ({58+94.2*\i},100) -- ({58+94.2*\i},855);
+    \draw[black!35] (58,{100+75.5*\i}) -- (1000,{100+75.5*\i});
+  }
+  \draw[<->] (18,477.5) -- (1045,477.5);
+  \draw[<->] (529,890) -- (529,65);
+  % asymptote x = -4
+  \draw[aux] (152.2,90) -- (152.2,880);
+  % x tick labels (1, 2, 3 above the axis: the curve runs just below it there)
+  \foreach \i in {-5,...,0,4,5}
+    \node[anchor=north west, inner sep=0pt] at ({529+94.2*\i+5},488) {$\i$};
+  \foreach \i in {1,2,3}
+    \node[anchor=south west, inner sep=0pt] at ({529+94.2*\i+5},467) {$\i$};
+  \foreach \i in {1,...,5}
+    \node[anchor=north west, inner sep=0pt] at (537,{477.5-75.5*\i+5}) {$\i$};
+  \foreach \i in {-1,...,-5}
+    \node[anchor=north west, inner sep=0pt] at (537,{477.5-75.5*\i+5}) {$\i$};
+  % y = ln(x+4) - 2, parametrised by s with x + 4 = s^2
+  \draw[<->, line width=0.9pt, domain=0.2:3, samples=90, smooth]
+    plot ({529+94.2*(\x*\x-4)},{477.5-75.5*(2*ln(\x)-2)});
+  \node[pt] at (529,523.8) {};
+  \node[pt] at (848.3,477.5) {};
+  \node[anchor=north, inner sep=0pt] at (482,561) {{\medmuskip=1mu $\ln 4-2$}};
+  \node[anchor=north west, inner sep=0pt] at (818,489) {$e^2-4$};
+\end{tikzpicture}
+\end{document}

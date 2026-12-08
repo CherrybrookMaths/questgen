@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{8}{10}\selectfont]
+\coordinate (E) at (112,20);
+\coordinate (D) at (43.1,152);
+\coordinate (F) at (180.9,152);
+\coordinate (P) at (112,152);
+\coordinate (O) at (112,104);
+\draw (O) circle (84);
+\draw (D) -- (E) -- (F) -- cycle;
+\draw (O) -- (D);
+\draw[aux] (O) -- (P);
+\fill (O) circle (2.5);
+\draw (112,144) -- (120,144) -- (120,152);
+\draw (77.5,147) -- (77.5,157);
+\draw (146.5,147) -- (146.5,157);
+\draw (71.8,86.4) -- (80.6,91.0);
+\draw (74.5,81.0) -- (83.3,85.6);
+\draw (140.7,85.6) -- (149.5,81.0);
+\draw (143.4,91.0) -- (152.2,86.4);
+\node[anchor=south,inner sep=2pt] at (E) {$E$};
+\node[anchor=east,inner sep=2pt] at (D) {$D$};
+\node[anchor=west,inner sep=2pt] at (F) {$F$};
+\node[anchor=north,inner sep=2pt] at (112,156) {$P$};
+\node[anchor=south,inner sep=2pt] at (112,99) {$O$};
+\node[anchor=west,inner sep=2pt] at (115,127) {$x$};
+\end{tikzpicture}
+\end{document}

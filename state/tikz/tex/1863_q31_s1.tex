@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=3.2cm,y=1.3cm]
+\draw[->] (-0.15,0)--(2.45,0) node[right]{$x$};
+\draw[->] (0,-2.45)--(0,0.9) node[above]{$y$};
+\draw[aux] (0,-1)--(2.0944,-1);
+\foreach \t/\l in {0.5236/\dfrac{\pi}{6},1.0472/\dfrac{\pi}{3},1.5708/\dfrac{\pi}{2}} {\draw (\t,-0.06)--(\t,0.06); \node[above] at (\t,0.06) {$\l$};}
+\draw (2.0944,-0.06)--(2.0944,0.06);
+\foreach \v in {-1,-2} {\draw (-0.02,\v)--(0.02,\v); \node[left] at (-0.03,\v) {$\v$};}
+\draw[line width=0.9pt] plot[domain=0:2.0944,samples=90,smooth] (\x,{cos(3*\x r)-1});
+\node[pt] at (0,0) {}; \node[pt] at (1.0472,-2) {}; \node[pt] at (2.0944,0) {};
+\node[anchor=south east] at (-0.03,0.04) {$(0,0)$};
+\node[anchor=north] at (1.0472,-2.1) {$\left(\dfrac{\pi}{3},-2\right)$};
+\node[anchor=south] at (2.0944,0.08) {$\left(\dfrac{2\pi}{3},0\right)$};
+\end{tikzpicture}
+\end{document}

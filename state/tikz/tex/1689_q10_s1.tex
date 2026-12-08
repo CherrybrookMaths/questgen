@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$R$}\treewidth{1}{$\bar{R}$}
+  \treewidth{2}{$W$}\treewidth{2}{$L$}
+  \treecolumns{2}
+  \treeroot{O}{0cm}
+  \treenode{R}{1}{1.7cm}{$R$}
+  \treenode{NR}{1}{-1.7cm}{$\bar{R}$}
+  \treenode{RW}{2}{2.6cm}{$W$}
+  \treenode{RL}{2}{0.8cm}{$L$}
+  \treenode{NW}{2}{-0.8cm}{$W$}
+  \treenode{NL}{2}{-2.6cm}{$L$}
+  \treebranch{O}{R}{$0.3$}
+  \treebranch{O}{NR}{$0.7$}
+  \treebranch{R}{RW}{$0.7$}
+  \treebranch{R}{RL}{$0.3$}
+  \treebranch{NR}{NW}{$0.4$}
+  \treebranch{NR}{NL}{$0.6$}
+\end{tikzpicture}
+\end{document}

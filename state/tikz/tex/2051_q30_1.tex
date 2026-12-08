@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(127,293)},x=0.6604cm,y=0.41656cm]
+\path[shade hatch] plot[domain=1:6,samples=60,smooth] (\x,{-\x*\x+5*\x}) -- plot[domain=6:1,samples=60,smooth] (\x,{\x*\x-9*\x+12}) -- cycle;
+\end{scope}
+\draw[->] (12,293)--(720,293);
+\draw[->] (127,592)--(127,15);
+\begin{scope}[shift={(127,293)},x=0.6604cm,y=0.41656cm]
+\draw[line width=0.9pt] plot[domain=-1.41:6.41,samples=90,smooth] (\x,{-\x*\x+5*\x});
+\draw[line width=0.9pt] plot[domain=0.41:8.59,samples=90,smooth] (\x,{\x*\x-9*\x+12});
+\end{scope}
+\node[anchor=south] at (712,285) {$x$};
+\node[anchor=east] at (121,22) {$y$};
+\end{tikzpicture}
+\end{document}

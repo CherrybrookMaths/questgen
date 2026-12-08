@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % bucket
+  \fill[shade] (38,95) -- (62,215) .. controls (90,232) and (140,232) .. (168,215) -- (190,95) -- cycle;
+  \fill[black!30] (114,97) ellipse[x radius=70,y radius=13];
+  \draw (38,95) -- (62,215) .. controls (90,232) and (140,232) .. (168,215) -- (190,95);
+  \draw (114,95) ellipse[x radius=76,y radius=17];
+  \draw (114,97) ellipse[x radius=70,y radius=13];
+  \draw (100,124) -- (94,60) .. controls (94,32) and (138,32) .. (138,60) -- (138,95);
+  \draw[fill=white] (102,130) circle (7);
+  % line
+  \draw (228,188) -- (815,188);
+  \fill (228,188) circle (7);
+  \foreach \x in {345,470,597,722} \draw (\x,180) -- (\x,196);
+  \foreach \x in {345,470,597,722} {
+    \draw (\x-10,141) circle[x radius=26,y radius=24];
+    \draw (\x-10,117) -- (\x-4,103);
+  }
+  \node[font=\bfseries] at (234,155) {$\boldsymbol{P}$};
+  \foreach \x/\t in {282/6,405/4,530/4,655/4} \node[font=\small\bfseries] at (\x,240) {\t\ m};
+  \node[font=\small\bfseries] at (968,135) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

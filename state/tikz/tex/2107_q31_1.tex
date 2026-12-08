@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (0,245) -- (940,245);
+  \draw (459,0) -- (459,430);
+  \draw[line width=0.9pt] plot[domain=0:940,samples=90,smooth] (\x,{245-85*sin((\x-459)/136*90)});
+\end{tikzpicture}
+\end{document}

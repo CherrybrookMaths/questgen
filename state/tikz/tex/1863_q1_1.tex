@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (35,275) -- (35,12);
+  \draw[->] (35,275) -- (362,275);
+  \node[anchor=east, font=\large] at (30,18) {$P$};
+  \node[anchor=west, font=\large] at (364,278) {$t$};
+  \draw[line width=0.9pt,->] plot[domain=35:275,samples=60,smooth] (\x,{105+100*((\x-35)/240)^2});
+\end{tikzpicture}
+\end{document}

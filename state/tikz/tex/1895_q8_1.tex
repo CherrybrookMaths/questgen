@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,
+  declare function={F(\x)=307-61*(((\x-135)/100)^4/4-1.76333*((\x-135)/100)^3+2.9727*((\x-135)/100)^2);}]
+  \draw[->] (10,307) -- (645,307);
+  \draw[->] (378,445) -- (378,20);
+  \node at (648,331) {$x$};
+  \node at (403,36) {$y$};
+  \draw[aux] (297,{F(297)}) -- (297,307);
+  \draw[aux] (502,{F(502)}) -- (502,307);
+  \draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=34:608] (\x,{F(\x)});
+  \node at (122,115) {$y=f(x)$};
+  \node at (137,336) {$a$};
+  \node at (298,338) {$b$};
+  \node at (502,292) {$c$};
+\end{tikzpicture}
+\end{document}

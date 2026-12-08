@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=0.0127cm]
+  \path (11,-11) rectangle (459,-505); % frame matching the crop's extent
+  \coordinate (O) at (36,-435);
+  \draw (O) -- ++(394,0) arc (0:60:394) -- cycle;
+  \draw[->] ($(O)+(60:86)$) arc (60:0:86);
+  \node at (150,-375) {$60^\circ$};
+  \node at (44,-272) {$r$ cm};
+  \node at (230,-488) {$r$ cm};
+\end{tikzpicture}
+\end{document}

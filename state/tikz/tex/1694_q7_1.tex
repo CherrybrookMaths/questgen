@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+\def\crv{plot[smooth,tension=0.6] coordinates {(40,142) (65,166) (93,193) (140,213) (190,193) (260,128) (335,105) (410,128) (483,193) (530,237) (580,193) (605,166) (630,141)}}
+\begin{scope}
+\clip (93,193) rectangle (190,260);
+\path[shade dense dots] \crv -- (640,0) -- (30,0) -- cycle;
+\end{scope}
+\begin{scope}
+\clip (483,193) rectangle (580,260);
+\path[shade dense dots] \crv -- (640,0) -- (30,0) -- cycle;
+\end{scope}
+\draw[->] (25,193)--(645,193);
+\draw[->] (190,247)--(190,28);
+\foreach \t in {93,288,385,483,580} \draw (\t,193)--(\t,187);
+\draw[line width=0.9pt] \crv;
+\node at (84,213) {$-1$};
+\node at (201,209) {$O$};
+\node at (481,213) {$3$};
+\node at (586,212) {$4$};
+\node at (637,209) {$x$};
+\node at (180,34) {$y$};
+\node at (460,120) {$y=f(x)$};
+\node at (141,229) {$R_1$};
+\node at (537,252) {$R_2$};
+\node[align=center] at (603,55) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

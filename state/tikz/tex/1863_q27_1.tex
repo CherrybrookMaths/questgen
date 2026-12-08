@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \t in {5,10,15,25,30,35,45,50,55} \draw[black!15] (90+7.5*\t,697) -- (90+7.5*\t,60);
+  \foreach \b in {10,30,50,70,90} \draw[black!15] (90,697-5.87*\b) -- (570,697-5.87*\b);
+  \foreach \t in {20,40,60} \draw[black!45] (90+7.5*\t,697) -- (90+7.5*\t,60);
+  \foreach \b in {20,40,60,80,100} {
+    \draw[black!45] (90,697-5.87*\b) -- (570,697-5.87*\b);
+    \draw (82,697-5.87*\b) -- (90,697-5.87*\b) node[left=1pt,font=\scriptsize]{$\b$};}
+  \draw[->] (30,697) -- (590,697) node[right]{$t$};
+  \draw[->] (90,735) -- (90,45) node[above left=1pt and 3pt]{$b$};
+  \node[below left,font=\scriptsize] at (90,697) {$0$};
+  \foreach \t in {20,40,60} {\draw (90+7.5*\t,697) -- (90+7.5*\t,704) node[below,font=\scriptsize]{$\t$};}
+  \foreach \t/\b in {2/72,5/80,8/68,16/72,20/80,30/84,42/77,48/90,53/99}
+    \node[pt] at (90+7.5*\t,697-5.87*\b) {};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(136.3,457)},x=0.058166cm,y=0.063341cm,font=\small]
+  \draw[->] (0,0) -- (188.6,0);
+  \draw[->] (0,0) -- (0,88.6);
+  \foreach \v in {10,20,...,80} {\draw (-1.5,\v) -- (0,\v); \node[anchor=east,inner sep=0] at (-5,\v) {$\v$};}
+  \foreach \v in {15,30,...,180} {\draw (\v,0) -- (\v,-1.4); \node[anchor=north,inner sep=0] at (\v,-5.6) {$\v$};}
+  \node at (-2.7,-2.6) {$0$};
+  \node at (95.8,-18.2) {Duration of game (minutes)};
+  \node[rotate=90] at (-21.7,39.9) {Cumulative frequency};
+  \draw[line width=0.9pt] plot coordinates {(15,0)(30,5)(45,10)(60,15)(75,25)(90,35)(105,55)(120,65)(135,70)(150,75)(165,78)(180,80)};
+  \foreach \p in {(15,0),(30,5),(45,10),(60,15),(75,25),(90,35),(105,55),(120,65),(135,70),(150,75),(165,78),(180,80)} \node[pt] at \p {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

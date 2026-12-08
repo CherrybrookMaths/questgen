@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  \draw (0,237)--(525,237);
+  \draw (158,10)--(158,310);
+  \draw[line width=0.9pt,<->] plot[smooth,domain=-0.68:8.6,samples=90] ({158+34.8*\x},{237-21*((\x/2)*(3-\x/2)^2)});
+  \node[pt] at (158,237) {}; \node[pt] at (227.6,153) {}; \node[pt] at (366.8,237) {};
+  \node[anchor=south] at (227.6,146) {$(2,4)$};
+  \node[anchor=north west] at (164,243) {$(0,0)$};
+  \node[anchor=north west] at (372,243) {$(6,0)$};
+\end{tikzpicture}
+\end{document}

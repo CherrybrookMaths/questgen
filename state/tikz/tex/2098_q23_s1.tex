@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (148,648) -- (1132,648);
+\draw[->] (148,648) -- (148,108);
+\node[anchor=west] at (1138,648) {$t$};
+\node[anchor=west] at (162,114) {$P(t)$};
+\draw[aux] (148,381) -- (1130,381);
+\foreach \t in {45.75,91.5,137.25,183,228.75,274.5,320.25,366} {
+  \draw ({148+2.505*\t},642) -- ({148+2.505*\t},654);
+  \node[anchor=north] at ({148+2.505*\t},660) {$\t$};
+}
+\foreach \p in {12,60,108} {
+  \draw (142,{648-4.45*\p}) -- (154,{648-4.45*\p});
+  \node[anchor=east] at (136,{648-4.45*\p}) {$\p$};
+}
+\draw[line width=0.9pt] plot[domain=0:366,samples=90,smooth] ({148+2.505*\x},{648-4.45*(60+48*sin(\x/183*360))});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (15,536)--(835,536);
+\draw[->] (485,615)--(485,15);
+\foreach \p in {215,350,755} \draw (\p,531)--(\p,541);
+\begin{scope}[shift={(485,536)},x=1.7145cm,y=1.1049cm]
+\draw[line width=0.9pt] plot[domain=-3:1,samples=90,smooth] (\x,{exp(3*\x)*(2-2*\x)});
+\node[pt] at (-3,0) {}; \node[pt] at (1,0) {};
+\node[anchor=north,inner sep=4pt,font=\small] at (-3,0) {$-3$};
+\node[anchor=north,inner sep=4pt,font=\small] at (1,0) {$1$};
+\end{scope}
+\node[anchor=south] at (825,530) {$x$};
+\node[anchor=west] at (492,32) {$y$};
+\end{tikzpicture}
+\end{document}

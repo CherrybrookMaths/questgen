@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\path (40,-15);
+\draw (40,-95) -- (1145,-95);
+\foreach \i in {0,...,90}{
+  \pgfmathsetmacro\h{ifthenelse(mod(\i,10)==0,11,ifthenelse(mod(\i,5)==0,8,5))}
+  \draw[line width=0.4pt] ({40+12.28*\i},-95) -- ++(0,\h);}
+\foreach \k in {0,...,9}{
+  \pgfmathtruncatemacro\v{1000+1000*\k}
+  \node[font=\large] at ({40+122.8*\k},-135) {\v};}
+\node[font=\large,anchor=west] at (1160,-92) {Price(\$)};
+\begin{scope}[line width=0.9pt]
+\draw[shade] (433,-40) rectangle (703.1,-83);
+\draw (580.3,-40) -- (580.3,-83);
+\draw (199.6,-62) -- (433,-62) (703.1,-62) -- (985.6,-62);
+\draw (199.6,-50) -- (199.6,-74) (985.6,-50) -- (985.6,-74);
+\end{scope}
+\end{tikzpicture}
+\end{document}

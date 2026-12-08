@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (140,342) -- (742,342);
+  \draw[->] (105,174) -- (105,36);
+  \draw[->] (105,203) -- (105,340);
+  \node[inner sep=1pt,font=\small] at (88,188) {2 metres};
+  % first drop: half parabola, apex (155,35), lands at 258
+  \draw[aux] plot[smooth, domain=155:258, samples=40] (\x,{35+305*((\x-155)/103)^2});
+  % arches
+  \draw[aux] plot[smooth, domain=258:428, samples=60] (\x,{340-242*4*((\x-258)/170)*((428-\x)/170)});
+  \draw[aux] plot[smooth, domain=428:568, samples=60] (\x,{340-194*4*((\x-428)/140)*((568-\x)/140)});
+  \draw[aux] plot[smooth, domain=568:678, samples=50] (\x,{340-154*4*((\x-568)/110)*((678-\x)/110)});
+  \draw[aux] plot[smooth, domain=678:709, samples=20] (\x,{340-0.0542*(\x-678)*(772-\x)});
+  \draw (718,218) circle (9);
+  \node[anchor=west,inner sep=1pt,font=\small] at (740,216) {ball};
+  \node[align=center,inner sep=1pt,font=\small] at (890,88) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

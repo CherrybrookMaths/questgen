@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (0,133) -- (615,133);
+  \draw (313,0) -- (313,262);
+  \draw[line width=0.9pt,black!50] plot[domain=0:615,samples=120,smooth] (\x,{108-65*cos((\x-333)/170*360)});
+  \draw[line width=0.9pt] plot[domain=0:615,samples=120,smooth] (\x,{133.5-98.5*cos((\x-293)/170*360)});
+\end{tikzpicture}
+\end{document}

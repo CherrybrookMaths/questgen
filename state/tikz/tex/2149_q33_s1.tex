@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\fontsize{8.5}{10}\selectfont]
+  \def\L#1{490-3.29*#1}
+  \def\P#1{490-4.78*#1}
+  % bars
+  \draw[shade] (108,490) rectangle (229,{\L{120}});
+  \draw[shade hatch reverse] (281,490) rectangle (401,{\L{75}});
+  \draw[shade] (452,490) rectangle (569,{\L{59}});
+  \draw[shade] (622,490) rectangle (740,{\L{30}});
+  \draw[shade] (791,490) rectangle (908,{\L{15}});
+  % axes
+  \draw (82,0) -- (82,490) -- (925,490) -- (925,0);
+  \foreach \v in {0,10,...,150} {
+    \draw (82,{\L{\v}}) -- (76,{\L{\v}});
+    \node[anchor=east, inner sep=1pt] at (73,{\L{\v}}) {\v};
+  }
+  \foreach \p in {0,10,...,100} {
+    \draw (925,{\P{\p}}) -- (931,{\P{\p}});
+    \node[anchor=west, inner sep=1pt] at (934,{\P{\p}}) {\p};
+  }
+  \node[rotate=90] at (20,245) {Number of pizzas};
+  \node[rotate=90] at (985,245) {Cumulative percentage};
+  \foreach \x/\t in {168/Supreme,341/Meat Lovers,510/BBQ Chicken,681/Margherita,849/Vegetarian}
+    \node[anchor=base] at (\x,516) {\t};
+  % cumulative line
+  \foreach \x/\p in {168/40,340/65,511/85,683/95,852/100}
+    \draw[aux,->] (\x,{\P{\p}}) -- (925,{\P{\p}});
+  \draw (168,{\P{40}}) -- (340,{\P{65}}) -- (511,{\P{85}}) -- (683,{\P{95}}) -- (852,{\P{100}});
+  \foreach \x/\p in {168/40,340/65,511/85,683/95,852/100}
+    \fill (\x,{\P{\p}}) circle (3.2);
+\end{tikzpicture}
+\end{document}

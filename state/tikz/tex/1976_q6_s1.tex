@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (110,75) -- (550,75);
+\draw (135,25) -- (135,432);
+\node at (40,115) {Die 2};
+\foreach \j in {1,...,6} {\node at ({185+66*(\j-1)},45) {$\j$};}
+\foreach \i in {1,...,6} {
+  \node at (108,{115+58*(\i-1)}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \pgfmathtruncatemacro\s{\i+\j}
+    \node (c) at ({185+66*(\j-1)},{115+58*(\i-1)}) {$\s$};
+    \ifnum\s>5 \draw ($(c.south west)+(-7,0)$) -- ($(c.west)+(0,-5)$); \fi
+  }}
+\end{tikzpicture}
+\end{document}

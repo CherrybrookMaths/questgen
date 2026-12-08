@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (152,142);
+  \fill[shade] (O) -- ($(O)+(-72:120)$) arc[start angle=-72,end angle=41,radius=120] -- cycle;
+  \draw (O) circle[radius=120];
+  \draw ($(O)+(-72:120)$) -- (O) -- ($(O)+(41:120)$);
+  \draw ($(O)+(-72:60)$) arc[start angle=-72,end angle=41,radius=60];
+  \node[font=\small] at ($(O)+(-15:38)$) {\halo{$\theta$}};
+  \node[left=1pt,font=\small] at (O) {$O$};
+  \node[font=\small] at ($(O)+(7,-68)$) {$r$};
+  \node[font=\small] at ($(O)+(52,64)$) {$r$};
+\end{tikzpicture}
+\end{document}

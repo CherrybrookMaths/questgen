@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.955cm,y=0.953cm]
+  \begin{scope}
+    \clip (-2.4,-0.88) rectangle (4.05,3.52);
+    \draw[black!12,line width=0.4pt] (-3,-1) grid[step=0.2] (5,4);
+    \draw[black!35,line width=0.5pt] (-3,-1) grid[step=1] (5,4);
+  \end{scope}
+  \draw (-2.4,0)--(4.05,0);
+  \draw (0,-0.88)--(0,3.52);
+  \draw[line width=0.9pt] (-2.4,3.4)--(1,0)--(4.05,3.05);
+  \draw[line width=0.9pt] (-2.4,2)--(4.05,2);
+  \foreach \i in {-2,-1,1,2,3,4} \node[font=\scriptsize,anchor=north,inner sep=1pt] at (\i,-0.08) {$\i$};
+  \node[font=\scriptsize,anchor=north east,inner sep=1pt] at (-0.06,-0.08) {$0$};
+  \foreach \j in {1,2,3} \node[font=\scriptsize,anchor=north east,inner sep=1pt] at (-0.06,\j-0.06) {$\j$};
+\end{tikzpicture}
+\end{document}

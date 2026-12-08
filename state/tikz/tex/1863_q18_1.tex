@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[shade] (445,350) -- plot[domain=0:2,samples=60,smooth] ({445+99.5*\x},{350-380*\x/(\x*\x+1)}) -- (644,350) -- cycle;
+  \draw[<->] (30,350) -- (868,350) node[right]{$x$};
+  \draw[<->] (445,660) -- (445,32) node[above]{$y$};
+  \foreach \i in {-4,-3,-2,-1,1,2,3,4} {
+    \draw (445+99.5*\i,344) -- (445+99.5*\i,356) node[below=1pt,font=\small]{$\i$};}
+  \foreach \j in {-3,-2,1,2,3} {
+    \draw (439,350-95*\j) -- (451,350-95*\j) node[left=12pt,font=\small]{$\j$};}
+  \draw (439,445) -- (451,445) node[right=1pt,font=\small]{$-1$};
+  \draw (644,350) -- (644,198);
+  \draw[<->,line width=0.9pt] plot[domain=-4:4,samples=91,smooth] ({445+99.5*\x},{350-380*\x/(\x*\x+1)});
+\end{tikzpicture}
+\end{document}

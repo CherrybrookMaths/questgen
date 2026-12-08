@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\draw[->] (0,70) -- (122,70);
+\draw[->] (30,150) -- (30,2);
+\node at (130,72) {$x$};
+\node[anchor=east] at (26,6) {$y$};
+\node[anchor=north east] at (23,77) {$0$};
+\draw[line width=0.9pt] plot[smooth,domain=10:112,samples=90] (\x,{70+0.0312*(\x-30)*(\x-92)});
+\node[anchor=south west,inner sep=1pt] at (96,60) {$\dfrac{1}{6}$};
+\end{tikzpicture}
+\end{document}

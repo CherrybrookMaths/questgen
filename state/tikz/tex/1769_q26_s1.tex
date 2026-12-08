@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % axes
+  \draw[->] (25,325) -- (392,325);
+  \draw[->] (31,348) -- (31,8);
+  \node[font=\small, anchor=south west, inner sep=1pt] at (34,8) {$N$};
+  \node[font=\small, anchor=south, inner sep=1.5pt] at (386,322) {$t$};
+  \node[font=\scriptsize, anchor=north east, inner sep=1.5pt] at (29,327) {$0$};
+  \foreach \i in {1,...,15} \draw ({31+23.5*\i},325) -- ({31+23.5*\i},329);
+  \foreach \i in {2,4,...,14}
+    \node[font=\scriptsize, anchor=north, inner sep=1.5pt] at ({31+23.5*\i},330) {$\i$};
+  \foreach \j in {1,...,10} {
+    \draw (27,{325-30.9*\j}) -- (31,{325-30.9*\j});
+    \node[font=\scriptsize, anchor=east, inner sep=1.5pt] at (26,{325-30.9*\j}) {$\j$};
+  }
+  % N = 3.3
+  \draw[aux] (31,{325-30.9*3.3}) -- (385,{325-30.9*3.3});
+  % curve
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:15.2, variable=\t]
+    plot ({31+23.5*\t},{325-30.9*(3.6*sin(deg(5*pi/28*\t))+5.1)});
+  \fill ({31+23.5*98/15},{325-30.9*3.3}) circle (1.6pt);
+  \fill ({31+23.5*154/15},{325-30.9*3.3}) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

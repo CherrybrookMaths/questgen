@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% origin (446,535); 142 px per x unit, 94 px per y unit
+\draw[->] (92,535) -- (656,535);
+\draw[->] (446,630) -- (446,68);
+\foreach \i/\l in {-2/{-2},-1/{-1},1/1}{
+  \draw (446+142*\i,525) -- (446+142*\i,545);
+  \node[below] at (446+142*\i,549) {$\l$};}
+\foreach \j/\xx in {1/430,2/414,3/414,4/414}{
+  \draw (436,535-94*\j) -- (456,535-94*\j);
+  \node[anchor=east] at (\xx,535-94*\j) {$\j$};}
+\node[font=\Large] at (667,568) {$x$};
+\node[font=\Large,anchor=east] at (432,78) {$f'(x)$};
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-2.284:0.284] plot ({446+142*\x},{535-94*3*(\x+1)^2});
+% sign of y'' either side of x=-1
+\foreach \y in {185,250,320,390,455,510}{
+  \pgfmathsetmacro\u{-1-sqrt((535-\y)/282)}
+  \node[font=\large] at ({446+142*\u-42},\y) {$-$};}
+\foreach \p in {(372,512),(408,482),(427,395),(472,300),(490,222)}
+  \node[font=\large] at \p {$+$};
+\node[font=\large] at (304,500) {$0$};
+\node[font=\large] at (78,268) {$y''$};
+\end{tikzpicture}
+\end{document}

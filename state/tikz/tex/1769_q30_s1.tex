@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\ox{372}\def\oy{270}\def\s{57}
+  % axes
+  \draw[->] (2,\oy) -- (510,\oy);
+  \draw[->] (\ox,413) -- (\ox,6);
+  \node[font=\small, anchor=south west, inner sep=1.5pt] at (\ox+3,10) {$y$};
+  \node[font=\small, anchor=north, inner sep=2pt] at (503,\oy+3) {$x$};
+  \foreach \i in {-6,...,-1,1,2} {
+    \draw ({\ox+\s*\i},\oy) -- ({\ox+\s*\i},\oy-4);
+    \node[font=\scriptsize, anchor=south, inner sep=2pt] at ({\ox+\s*\i},\oy-4) {$\i$};
+  }
+  \node[font=\scriptsize, anchor=south east, inner sep=2pt] at (\ox-1,\oy-1) {$0$};
+  \foreach \j in {-2,-1,1,2,3,4} {
+    \draw (\ox-4,{\oy-\s*\j}) -- (\ox,{\oy-\s*\j});
+    \node[font=\scriptsize, anchor=east, inner sep=2pt] at (\ox-4,{\oy-\s*\j}) {$\j$};
+  }
+  % curve
+  \draw[line width=0.9pt, smooth, samples=90, domain=-6.5:0.78, variable=\t]
+    plot ({\ox+\s*\t},{\oy-\s*(\t*exp(\t+1))});
+  \fill ({\ox-2*\s},{\oy+\s*2/exp(1)}) circle (1.6pt);
+  \fill ({\ox-\s},{\oy+\s}) circle (1.6pt);
+  \node[font=\small, anchor=north east, inner sep=2pt] at ({\ox-2*\s-1},{\oy+\s*2/exp(1)+3}) {$(-2,-2e^{-1})$};
+  \node[font=\small, anchor=north, inner sep=2pt] at ({\ox-\s-6},{\oy+\s+8}) {$(-1,-1)$};
+\end{tikzpicture}
+\end{document}

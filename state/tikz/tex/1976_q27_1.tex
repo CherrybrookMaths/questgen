@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.7145cm,y=1.7145cm]
+\path[shade] plot[domain=0:0.8660,smooth,samples=40] (\x,{2*\x*\x}) arc[start angle=30,end angle=-90,radius=1] -- cycle;
+\draw[<->] (-1.44,0) -- (1.7,0) node[right] {$x$};
+\draw[<->] (0,-0.33) -- (0,2.55) node[above] {$y$};
+\foreach \t in {-1,1} \draw (\t,0.035) -- (\t,-0.035);
+\draw (-0.035,2) -- (0.035,2);
+\node[below,font=\small] at (-1,-0.05) {$-1$};
+\node[below,font=\small] at (1,-0.05) {$1$};
+\node[below right,font=\small] at (0.02,-0.02) {$0$};
+\node[anchor=north west,font=\small] at (0.04,1.94) {$2$};
+\draw (0,1) circle (1);
+\draw[line width=0.9pt] plot[domain=-1.1:1.1,smooth,samples=90] (\x,{2*\x*\x});
+\draw (-0.25,-0.433) -- (1.38,2.39);
+\draw (0,1) -- (0.866,1.5);
+\fill (0,0) circle (1.5pt) (0,1) circle (1.5pt) (0.866,1.5) circle (1.5pt);
+\node[anchor=south east,font=\footnotesize,inner sep=1pt] at (-0.035,1.07) {$A(0{,}\,1)$};
+\node[anchor=west] at (0.93,1.5) {$B$};
+\node[anchor=south] at (1.12,2.47) {$y=2x^2$};
+\node[anchor=west] at (1.43,2.3) {$(l)$};
+\end{tikzpicture}
+\end{document}

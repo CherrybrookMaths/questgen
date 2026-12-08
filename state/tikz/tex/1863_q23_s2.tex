@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.065cm,y=0.065cm]
+\coordinate (U) at (0,0); \coordinate (V) at (57.34,40.15); \coordinate (W) at (98.34,-30.86);
+\draw (U)--node[above left=1pt]{$70$ km}(V)--node[above right=1pt]{$82$ km}(W)--node[below left=1pt]{$103$ km}(U);
+\draw[->] (W)--++(0,30) node[above]{$N$};
+\draw ($(W)+(90:7)$) arc[start angle=90,end angle=-197,radius=7];
+\node at ($(W)+(-50:15)$) {$287^\circ$};
+\draw ($(W)+(120:14)$) arc[start angle=120,end angle=163,radius=14];
+\node at ($(W)+(141.5:21)$) {$43^\circ$};
+\node[below left] at (U) {$U$};
+\node[above left] at (V) {$V$};
+\node[anchor=west] at ($(W)+(15:9.5)$) {$W$};
+\end{tikzpicture}
+\end{document}

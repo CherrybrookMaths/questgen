@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (28,575) -- (812,575);
+\draw[->] (157,640) -- (157,22);
+\foreach \i in {-1,1,2,3,4,5,6} {\draw ({157+\i*84.2},575) -- ({157+\i*84.2},583);
+  \node at ({157+\i*84.2},608) {$\i$};}
+\foreach \i in {1,2,3,4,5} {\draw (149,{575-\i*85}) -- (157,{575-\i*85});
+  \node[anchor=east] at (145,{575-\i*85}) {$\i$};}
+\node at (133,595) {$O$};
+\node at (797,600) {$x$};
+\node at (138,30) {$y$};
+\draw[line width=0.9pt,black!45,<->] plot[smooth,domain=-0.45:6.45,samples=90] ({157+84.2*\x},{575-85*0.5*(\x-3)^2});
+\draw[line width=0.9pt,->] plot[smooth,domain=-1.2:6.6,samples=90] ({157+84.2*\x},{575-85*2*exp(-(\x-0.75)^2/3.88)});
+\node at (705,270) {$y=g(x)$};
+\node at (375,420) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

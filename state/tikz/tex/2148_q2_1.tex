@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% axes
+\draw[<->] (6,296)--(764,296);
+\draw[<->] (383,552)--(383,36);
+% x ticks every 0.2
+\foreach \k in {-17,...,17}{\draw ({383+104.7*\k/5},289)--({383+104.7*\k/5},303);}
+% y ticks every 0.5 (integers longer)
+\foreach \k in {-1.5,-0.5,0.5,1.5}{\draw (376,{296-114.5*\k})--(390,{296-114.5*\k});}
+\foreach \k in {-2,-1,1,2}{\draw (370,{296-114.5*\k})--(396,{296-114.5*\k});}
+% curve y = 1/2 sin 3x
+\draw[line width=0.9pt,<->,domain=-3.57:3.56,samples=90,smooth,variable=\t] plot ({383+104.7*\t},{296-57.25*sin(3*\t r)});
+% labels
+\node[font=\small] at (69,276) {$-3$};
+\node[font=\small] at ({383-104.7*2},338) {$-2$};
+\node[font=\small] at ({383-104.7-6},342) {$-1$};
+\foreach \k in {1,2,3}{\node[font=\small] at ({383+104.7*\k+3},337) {$\k$};}
+\node[font=\small,anchor=east] at (365,{296-114.5*2}) {$2$};
+\node[font=\small,anchor=east] at (365,{296-114.5}) {$1$};
+\node[font=\small,anchor=east] at (365,{296+114.5}) {$-1$};
+\node[font=\small,anchor=east] at (365,{296+229}) {$-2$};
+\node[anchor=west] at (768,296) {$x$};
+\node[anchor=south] at (383,24) {$y$};
+\end{tikzpicture}
+\end{document}

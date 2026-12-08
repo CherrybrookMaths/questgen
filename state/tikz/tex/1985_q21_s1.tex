@@ -1,0 +1,38 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5537cm,y=0.5512cm]
+\begin{scope}
+\clip (-7.05,-8.4) rectangle (12.45,10);
+\draw[black!12,line width=0.4pt] (-8,-9) grid[step=1] (13,10);
+\draw[black!30,line width=0.4pt] (-10,-10) grid[step=5] (15,10);
+\end{scope}
+\draw (-7.05,0) -- (12.45,0);
+\draw (0,-8.4) -- (0,10);
+\draw[aux] (4,-8.4) -- (4,10);
+\draw[aux] (-7.05,2) -- (12.45,2);
+\draw[line width=0.9pt] plot[domain=-7.05:3.875,samples=90,smooth] (\x,{2-1/(\x-4)});
+\draw[line width=0.9pt] plot[domain=4.096:12.45,samples=90,smooth] (\x,{2-1/(\x-4)});
+\node[pt] at (0,2.25) {};
+\node[pt] at (0,2) {};
+\node[pt] at (4,0) {};
+\node[pt] at (4.5,0) {};
+\node[pt,fill=black!40] at (4,2) {};
+\begin{scope}[font=\footnotesize]
+\node[anchor=north] at (-5,-0.12) {$-5$};
+\node[anchor=north east] at (-0.05,-0.12) {$0$};
+\node[anchor=north] at (10,-0.12) {$10$};
+\node[anchor=east] at (-0.1,5) {$5$};
+\node[anchor=east] at (-0.1,9.75) {$10$};
+\node[anchor=east] at (-0.1,-5) {$-5$};
+\end{scope}
+\begin{scope}[font=\small]
+\node at (-1.56,3.02) {$(0,\,2.25)$};
+\node at (-1.26,1.27) {$(0,\,2)$};
+\node at (2.73,-0.8) {$(4,\,0)$};
+\node at (5.71,-0.8) {$(4.5,\,0)$};
+\end{scope}
+\node at (6.06,7.14) {$x=4$};
+\node at (8.58,2.88) {$y=2$};
+\end{tikzpicture}
+\end{document}

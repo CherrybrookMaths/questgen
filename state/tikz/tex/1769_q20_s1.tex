@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\f#1{10/(2*(#1)+5*sqrt(#1))}
+  % shaded trapezia
+  \fill[shade] (92.7,184) -- (92.7,{184-104*1.4286}) -- (145.4,{184-104*0.9033}) -- (198.1,{184-104*0.6821}) -- (250.8,{184-104*0.5556}) -- (250.8,184) -- cycle;
+  % axes
+  \draw[->] (5,184) -- (362,184);
+  \draw[->] (40,218) -- (40,4);
+  \node[font=\scriptsize, anchor=south west, inner sep=1pt] at (42,4) {$y$};
+  \node[font=\scriptsize, anchor=south, inner sep=1pt] at (348,180) {$x$};
+  \node[font=\scriptsize, anchor=north east, inner sep=1.5pt] at (36,186) {$0$};
+  \foreach \i in {1,...,5} {
+    \draw ({40+52.7*\i},184) -- ({40+52.7*\i},188);
+    \node[font=\scriptsize, anchor=north, inner sep=1.5pt] at ({40+52.7*\i},189) {$\i$};
+  }
+  % verticals and chords
+  \foreach \i/\v in {1/1.4286,2/0.9033,3/0.6821,4/0.5556}
+    \draw ({40+52.7*\i},184) -- ({40+52.7*\i},{184-104*\v});
+  \draw (92.7,{184-104*1.4286}) -- (145.4,{184-104*0.9033}) -- (198.1,{184-104*0.6821}) -- (250.8,{184-104*0.5556});
+  % curve
+  \draw[line width=0.9pt, smooth, samples=90, domain=0.76:5.95, variable=\t]
+    plot ({40+52.7*\t},{184-104*\f{\t}});
+\end{tikzpicture}
+\end{document}

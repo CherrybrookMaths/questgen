@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\scriptsize}]
+  \draw[->] (17,207) -- (340,207);
+  \draw[<->] (17,360) -- (17,25);
+  \node at (350,207) {$x$};
+  \node at (17,13) {$y$};
+  \draw (113,202) -- (113,212);
+  \draw (240,202) -- (240,212);
+  \node[anchor=north east] at (112,211) {$1$};
+  \node[anchor=north west] at (243,211) {$2$};
+  \draw[line width=0.9pt,->] plot[smooth, samples=90, domain=0:256, variable=\t] ({17+\t},{207-1.51e-4*\t*(\t-96)*(\t-223)*(1+0.0012*(96-\t))});
+  \draw[fill=white] (17,207) circle (5.5);
+  \node at (63,186) {$\boldsymbol{A}$};
+  \node at (183,243) {$\boldsymbol{B}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8255cm,y=0.7366cm,every node/.style={font=\footnotesize}]
+\draw[<->] (-0.97,0)--(3.3,0) node[right,inner sep=1pt] {$x$};
+\draw[<->] (0,-0.95)--(0,2.25) node[above,inner sep=1pt] {$y$};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-0.92:2.6] (\x,{2*\x/(\x*\x+1)});
+\draw[line width=0.9pt] (-0.03,2.03)--(2.55,-0.55);
+\draw[aux] (1,1)--(1,0);
+\draw (-0.06,1)--(0.06,1);
+\draw (2,-0.07)--(2,0.07);
+\node[anchor=east,inner sep=2pt] at (-0.07,1) {$1$};
+\node[anchor=north,inner sep=2pt] at (1,-0.06) {$1$};
+\node[anchor=north east,inner sep=2pt] at (1.98,-0.06) {$2$};
+\node at (0.6,0.38) {$A_1$};
+\node at (1.27,0.27) {$A_2$};
+\end{tikzpicture}
+\end{document}

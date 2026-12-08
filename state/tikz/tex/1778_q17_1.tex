@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (22,412) -- (1012,412);
+  \draw[<->] (447,785) -- (447,37);
+  \draw[line width=0.9pt,<->] plot[domain=-4.4:5.4,samples=90,smooth] ({447+65*\x},{412-110*sin(45*\x)});
+  \node at (424,48) {$y$};
+  \node at (1035,412) {$x$};
+  \node at (172,440) {$-4$};
+  \node at (309,440) {$-2$};
+  \node at (462,440) {$0$};
+  \node at (577,440) {$2$};
+  \node at (697,440) {$4$};
+  \node at (430,307) {$2$};
+  \node at (424,525) {$-2$};
+\end{tikzpicture}
+\end{document}

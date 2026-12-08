@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (512,435); sketch units: 143 px per x unit, 93 px per y unit
+  % smooth curve with minimum exactly at (1,1), fitted to the sketch's ends: v = 1 + 0.84(u-1-ln u) + 0.65(u+1/u-2)
+  \draw[->] (0,435) -- (1100,435);
+  \draw[->] (512,800) -- (512,60);
+  \draw[line width=0.9pt, <->] plot[smooth, domain=0.2:4.0, samples=90, variable=\u] ({512+143*\u},{435-93*(1+0.84*(\u-1-ln(\u))+0.65*(\u+1/\u-2))});
+  \node[pt] at (655,342) {};
+  \node[font=\large, anchor=south] at (685,318) {$(1,1)$};
+  \node at (1122,447) {$x$};
+  \node at (517,30) {$y$};
+  \node[font=\large, align=center, anchor=north] at (560,830) {asymptote at\\ $x=0$};
+\end{tikzpicture}
+\end{document}

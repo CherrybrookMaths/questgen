@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (15,150) -- (335,150);
+  \draw (112,45) -- (112,250);
+  \draw (180,145) -- (180,155);
+  \draw (107,74) -- (117,74);
+  \draw[->, line width=0.9pt] (112,150) -- (30,150);
+  \draw[line width=0.9pt, smooth, samples=90, domain=0:pi/2]
+    plot ({112+43.3*\x},{150-76*sin(\x r)});
+  \draw[->, line width=0.9pt] (180,74) -- (355,74);
+  \node[anchor=north, font=\small] at (182,158) {$\dfrac{\pi}{2}$};
+  \node[anchor=east, font=\small] at (104,74) {$1$};
+\end{tikzpicture}
+\end{document}

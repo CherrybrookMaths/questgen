@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{10.5}{12}\selectfont]
+  % grid
+  \foreach \v in {20,40,60,80,100} \draw[black!45] ({123+4.81*\v},545) -- ({123+4.81*\v},63);
+  \foreach \v in {10,20,...,100} \draw[black!45] (123,{545-4.82*\v}) -- (604,{545-4.82*\v});
+  % axes
+  \draw[->] (123,545) -- (662,545);
+  \draw[->] (123,545) -- (123,8);
+  % tick labels
+  \foreach \v in {20,40,60,80,100} \node at ({123+4.81*\v},574) {\v};
+  \node at (112,563) {0};
+  \foreach \v in {10,20,...,100} \node[anchor=east] at (114,{545-4.82*\v}) {\v};
+  \node at (367,608) {School attendance (\%)};
+  \node[rotate=90] at (42,300) {Mathematics test results (\%)};
+  % regression line
+  \draw ({123+4.81*45},{545-4.82*(0.7341*45+12.151)}) -- ({123+4.81*96.5},{545-4.82*(0.7341*96.5+12.151)});
+  % points
+  \foreach \a/\b in {45/35,65/65,65/55,70/74,70/71,75/69,75/65,80/79,80/72,85/82,85/72,88/75,90/77,90/66,91/68,92/70,92/81,94/92,95/88,98/80}
+    \fill ({123+4.81*\a},{545-4.82*\b}) circle (5.5);
+\end{tikzpicture}
+\end{document}

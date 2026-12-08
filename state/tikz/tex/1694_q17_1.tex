@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{9}{11}\selectfont]
+\coordinate (E) at (250,45);
+\coordinate (D) at (103.3,321);
+\coordinate (F) at (396.7,321);
+\coordinate (P) at (250,321);
+\coordinate (O) at (250,222);
+\draw (250,222) circle (177);
+\draw (D) -- (E) -- (F) -- cycle;
+\draw[aux] (O) -- (P);
+\fill (O) circle (3);
+\draw (250,309) -- (262,309) -- (262,321);
+\draw (176.6,314) -- (176.6,328);
+\draw (323.3,314) -- (323.3,328);
+\draw (168.6,183.2) -- (181.0,189.8);
+\draw (172.3,176.2) -- (184.7,182.8);
+\draw (315.3,182.8) -- (327.7,176.2);
+\draw (319.0,189.8) -- (331.4,183.2);
+\node[anchor=south,inner sep=2pt] at (E) {$E$};
+\node[anchor=north east,inner sep=1pt] at (99,323) {$D$};
+\node[anchor=north west,inner sep=1pt] at (401,323) {$F$};
+\node[anchor=north,inner sep=2pt] at (250,325) {$P$};
+\node[anchor=south,inner sep=2pt] at (250,217) {$O$};
+\node[anchor=west,inner sep=2pt] at (254,268) {$x$};
+\node[font=\fontsize{8}{10}\selectfont] at (427,42) {Not to Scale};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \def\ox{132}\def\oy{207}\def\sx{36}\def\sy{46.8}
+  % shaded region between line (top) and hyperbola (bottom), -1<=x<=1.5
+  \path[shade hatch] plot[smooth, samples=40, domain=-1:1.5, variable=\t] ({\ox+\sx*\t},{\oy-\sy*3/(2*\t+3)}) -- ({\ox+\sx*(-1)},{\oy-\sy*3}) -- cycle;
+  \path[shade hatch reverse] plot[smooth, samples=40, domain=-1:1.5, variable=\t] ({\ox+\sx*\t},{\oy-\sy*3/(2*\t+3)}) -- ({\ox+\sx*(-1)},{\oy-\sy*3}) -- cycle;
+  % axes
+  \draw[->] (40,\oy) -- (300,\oy);
+  \draw[->] (\ox,236) -- (\ox,28);
+  \node[font=\footnotesize, anchor=west, inner sep=1.5pt] at (\ox+2,36) {$y$};
+  \node[font=\footnotesize, anchor=south, inner sep=1.5pt] at (291,\oy-2) {$x$};
+  % line x+y=2
+  \draw (63,{\oy-\sy*(2-(63-\ox)/\sx)}) -- (232,{\oy-\sy*(2-(232-\ox)/\sx)});
+  % hyperbola
+  \draw[line width=0.9pt, smooth, samples=90, domain=-1.125:3.95, variable=\t]
+    plot ({\ox+\sx*\t},{\oy-\sy*3/(2*\t+3)});
+  \fill ({\ox-\sx},{\oy-3*\sy}) circle (1.5pt);
+  \fill ({\ox+1.5*\sx},{\oy-0.5*\sy}) circle (1.5pt);
+  \node[font=\small, anchor=south west, inner sep=1.5pt] at ({\ox-\sx+3},{\oy-3*\sy+1}) {$A$};
+  \node[font=\small, anchor=south west, inner sep=1.5pt] at ({\ox+1.5*\sx+4},{\oy-0.5*\sy-1}) {$B$};
+\end{tikzpicture}
+\end{document}

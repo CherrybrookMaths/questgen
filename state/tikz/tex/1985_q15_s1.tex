@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\path (42,21);
+\coordinate (U) at (155,-315);
+\coordinate (V) at ($(U)+(35:364.7)$);
+\coordinate (W) at ($(V)+(-60:411)$);
+\draw[aux,->] (U) -- ++(0,155);
+\draw[aux,->] (V) -- ++(0,94);
+\draw[aux,->] (W) -- ++(0,140);
+\draw[aux] (V) -- ++(0,-169);
+\draw[aux] (U) -- (W);
+\draw[aux] (U) ++(0,118) arc[start angle=90,end angle=35,radius=118];
+\draw[aux] (V) ++(0,97) arc[start angle=90,end angle=-60,radius=97];
+\draw[aux] (V) ++(215:85) arc[start angle=215,end angle=270,radius=85];
+\draw[aux] (V) ++(270:120) arc[start angle=270,end angle=300,radius=120];
+\draw[aux] (V) ++(215:188) arc[start angle=215,end angle=300,radius=188];
+\draw (U) -- (V) node[pos=0.49,above,sloped,font=\footnotesize]{70 km};
+\draw (V) -- (W) node[pos=0.56,above,sloped,font=\footnotesize]{82 km};
+\node[font=\LARGE] at (115,-335) {$U$};
+\node[font=\LARGE] at (430,-100) {$V$};
+\node[font=\LARGE] at (690,-462) {$W$};
+\node[font=\Large] at (128,-185) {$X$};
+\node[font=\Large] at (433,-15) {$Y$};
+\node[font=\Large] at (686,-355) {$Z$};
+\node[font=\footnotesize] at (140,-240) {N};
+\node[font=\footnotesize] at (440,-60) {N};
+\node[font=\footnotesize] at (199,-235) {$55^\circ$};
+\node[font=\footnotesize] at (512,-100) {$150^\circ$};
+\node[font=\footnotesize] at (430,-162) {$55^\circ$};
+\node[font=\footnotesize] at (482,-198) {$30^\circ$};
+\node[font=\footnotesize] at (420,-268) {$85^\circ$};
+\end{tikzpicture}
+\end{document}

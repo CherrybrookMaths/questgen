@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (62,204); 49.66 px per radian; 53 px per unit vertically
+  \def\u{49.66}\def\v{53}
+  % shaded: under y=sin x+2, above y=cos x (0..a) and above the x-axis (a..b), as on the paper
+  \fill[shade] plot[smooth,domain=0:4.7124,samples=60] ({62+\u*\x},{204-\v*(sin(\x r)+2)})
+     -- ({62+\u*4.7124},204) -- ({62+\u*1.5708},204)
+     -- plot[smooth,domain=1.5708:0,samples=30] ({62+\u*\x},{204-\v*cos(\x r)}) -- cycle;
+  \draw (62,20) -- (62,308);
+  \draw (5,204) -- (340,204);
+  \draw[line width=0.9pt,<->] plot[smooth,domain=-1.15:5.6,samples=90] ({62+\u*\x},{204-\v*(sin(\x r)+2)});
+  \draw[line width=0.9pt,<->] plot[smooth,domain=-1.15:5.6,samples=90] ({62+\u*\x},{204-\v*cos(\x r)});
+  \node[pt] at ({62+\u*pi/2},204) {};
+  \node[pt] at ({62+\u*3*pi/2},204) {};
+  \node at (51,28) {$y$};
+  \node at (350,203) {$x$};
+  \node at ({62+\u*pi/2-4},224) {$a$};
+  \node at ({62+\u*3*pi/2+6},226) {$b$};
+  \node at (232,18) {$y=\sin x+2$};
+  \node at (215,276) {$y=\cos x$};
+\end{tikzpicture}
+\end{document}

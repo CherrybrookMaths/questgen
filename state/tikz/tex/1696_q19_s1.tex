@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\scriptsize}]
+\draw (85,158)--(211,60)--(275,229)--cycle;
+% north lines
+\draw[->] (85,158)--(85,120);
+\node at (74,113) {$N$};
+\draw[->] (211,60)--(211,20);
+\draw[aux] (211,60)--(211,205.1);
+% bearing at A
+\draw (85,158) ++(-90:24) arc[start angle=-90,end angle=-37.9,radius=24];
+\node at (105,121) {$50^\circ$};
+% bearing 165 at B
+\draw (211,60) ++(-90:16) arc[start angle=-90,end angle=69.3,radius=16];
+\node at (248,34) {$165^\circ$};
+% alternate angle 50 and 15 at B
+\draw (211,60) ++(90:26) arc[start angle=90,end angle=142.1,radius=26];
+\node at (188,107) {$50^\circ$};
+\draw (211,60) ++(69.3:110) arc[start angle=69.3,end angle=90,radius=110];
+\node at (235,198) {$15^\circ$};
+\node at (72,165) {$A$};
+\node at (198,46) {$B$};
+\node at (284,238) {$C$};
+\node[rotate=37.9] at (159,84) {37 km};
+\node[anchor=west] at (250,130) {45 km};
+\end{tikzpicture}
+\end{document}

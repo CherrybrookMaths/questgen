@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\footnotesize}]
+\coordinate (P) at (62,90); \coordinate (L) at (62,362); \coordinate (Q) at (377,273); \coordinate (R) at (499,343.9);
+\draw[->] (L)--(62,12);
+\draw[->] (P)--(R);
+\draw (L)--(Q); \draw (L)--(R);
+\draw[aux,->] (Q)--(377,165);
+\draw[->] ($(P)+(-90:25)$) arc[start angle=-90,end angle=30.16,radius=25];
+\draw[->] ($(Q)+(-90:28)$) arc[start angle=-90,end angle=164.2,radius=28];
+\draw ($(Q)+(210.16:40)$) arc[start angle=210.16,end angle=270,radius=40];
+\draw ($(Q)+(164.2:60)$) arc[start angle=164.2,end angle=210.16,radius=60];
+\draw ($(L)+(-90:50)$) arc[start angle=-90,end angle=-15.8,radius=50];
+\draw ($(R)+(177.6:45)$) arc[start angle=177.6,end angle=210.16,radius=45];
+\node[anchor=west] at (90,62) {$160^\circ$};
+\node[anchor=east] at (54,100) {$P$};
+\node at (62,382) {$L$};
+\node at (332,267.5) {$Q$};
+\node[anchor=west] at (507,335) {$R$};
+\node at ($(Q)+(240:62)$) {$20^\circ$};
+\node at ($(Q)+(187:95)$) {$110^\circ$};
+\node at (425,232) {$230^\circ$};
+\node at ($(L)+(-53:75)$) {$50^\circ$};
+\node at ($(R)+(193.9:85)$) {$70^\circ$};
+\node[rotate=-30.16] at (227.5,167.7) {$10$ km};
+\node at (446,294.6) {$m$};
+\node[anchor=east] at (52,226) {$x$};
+\node[anchor=north west] at (500,353) {travelling 15 km/$h$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\node at (62,45) {B.};
+\draw[->] (230,272) -- (230,24);
+\draw[aux,->] (95,148) -- (362,148);
+\node[anchor=east] at (226,26) {$y$};
+\node at (358,160) {$x$};
+\node at (215,162) {$O$};
+\node[anchor=east] at (196,162) {asymptote at $y=0$};
+\draw[<->,line width=0.9pt] plot[smooth,domain=-120:112,samples=90] ({230+\x},{148+6.27*\x/(1+(\x/22)^2)});
+\end{tikzpicture}
+\end{document}

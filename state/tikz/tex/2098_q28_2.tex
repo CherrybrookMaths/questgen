@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{10}{12}\selectfont}]
+\fill[black!30] plot[domain=0:1.7320508,samples=30,smooth] ({258+24*\x*\x},{304-72*\x}) -- plot[domain=60:0,samples=30,smooth] ({258+144*cos(\x)},{304-144*sin(\x)}) -- cycle;
+\draw[<->] (6,304) -- (545,304);
+\draw[<->] (258,565) -- (258,60);
+\node at (555,305) {$x$};
+\node at (257,44) {$y$};
+\draw[line width=0.9pt] plot[domain=0:360,samples=90,smooth] ({258+144*cos(\x)},{304-144*sin(\x)});
+\draw[line width=0.9pt,<->] plot[domain=-3.15:3.15,samples=90,smooth] ({258+24*\x*\x},{304-72*\x});
+\fill (258,304) circle (1.6pt);
+\node at (240,324) {$0$};
+\node at (312,135) {$(1,\sqrt{3})$};
+\node at (497,24) {$x=ay^2$};
+\node at (98,170) {$x^2+y^2=4$};
+\end{tikzpicture}
+\end{document}

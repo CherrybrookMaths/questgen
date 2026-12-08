@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % t: 0 -> 112 px, 7.692 px per week; m: 5000 -> 277 px, 35000 -> 82 px (m(t)=15000 sin(pi t/26)+20000 -> 179.5 - 97.5 sin)
+  \draw[->] (85,318) -- (585,318);
+  \draw[->] (112,345) -- (112,8);
+  \draw (105,82) -- (119,82);
+  \draw (105,277) -- (119,277);
+  \draw (512,311) -- (512,325);
+  \draw[line width=0.9pt] plot[smooth, domain=0:52, samples=90, variable=\t] ({112+7.6923*\t},{179.5-97.5*sin(180*\t/26)});
+  \node[anchor=east, font=\small] at (101,82) {$35\,000$};
+  \node[anchor=east, font=\small] at (101,277) {$5000$};
+  \node[font=\small] at (512,338) {$52$};
+  \node[font=\small] at (570,340) {$t$};
+  \node[anchor=east, font=\small] at (102,20) {$m(t)$};
+\end{tikzpicture}
+\end{document}

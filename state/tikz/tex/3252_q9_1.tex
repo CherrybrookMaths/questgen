@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (22,101) -- (998,101);
+\draw (22,431) -- (998,431);
+\draw (183,101) -- (402,431);
+\draw[aux] (402,101) -- (402,431);
+\draw[aux] (781,101) -- (781,431);
+\draw (402,101) rectangle (417,116);
+\draw (781,101) rectangle (796,116);
+\node at (166,82) {$R$};
+\node at (400,453) {$B$};
+\node at (778,453) {$J$};
+\node[anchor=west] at (784,262) {2 km};
+\node (xk) at (290,48) {$x$ km};
+\draw[->] (xk.west) -- (183,48);
+\draw[->] (xk.east) -- (400,48);
+\node (sk) at (560,78) {6 km};
+\draw[->] (sk.west) -- (183,78);
+\draw[->] (sk.east) -- (783,78);
+\end{tikzpicture}
+\end{document}

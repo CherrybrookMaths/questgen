@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% 1 unit = 1 crop px; t = x/(pi/3): px = 555+143.5 t ; y px = 272-63 y
+\foreach \t in {-3,-2,-1,1,2,3,4} \draw[black!20] ({555+143.5*\t},5) -- ({555+143.5*\t},432);
+\foreach \y in {-2,-1,1,2,3,4} \draw[black!20] (12,{272-63*\y}) -- (1183,{272-63*\y});
+\draw (12,272) -- (1183,272);
+\draw (555,5) -- (555,432);
+\draw[line width=0.9pt] plot[smooth, domain=-3.78:4.38, samples=120] ({555+143.5*\x},{272-63*(2*sin(180*\x)+1)});
+\begin{scope}[every node/.style={font=\small, inner sep=1pt}]
+\node[anchor=north] at ({555-143.5*3},277) {$-\pi$};
+\node[anchor=north] at ({555-143.5*2+10},277) {$-\dfrac{2\pi}{3}$};
+\node[anchor=north] at ({555-143.5*1-10},277) {$-\dfrac{\pi}{3}$};
+\node[anchor=north east] at (551,277) {$0$};
+\node[anchor=north] at ({555+143.5*1},277) {$\dfrac{\pi}{3}$};
+\node[anchor=north] at ({555+143.5*2},277) {$\dfrac{2\pi}{3}$};
+\node[anchor=north] at ({555+143.5*3},277) {$\pi$};
+\node[anchor=north] at ({555+143.5*4},277) {$\dfrac{4\pi}{3}$};
+\foreach \y in {2,3,4} \node[anchor=east] at (550,{272-63*\y}) {$\y$};
+\node[anchor=south east] at (551,207) {$1$};
+\foreach \y in {-1,-2} \node[anchor=east] at (550,{272-63*\y}) {$\y$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

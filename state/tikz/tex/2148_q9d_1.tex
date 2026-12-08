@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (40,326)--(510,326);
+\draw[->] (40,326)--(40,42);
+\draw (34,78)--(40,78);
+\draw[line width=0.9pt,domain=0:1.5708,samples=90,smooth,variable=\t] plot ({40+275*\t},{326-248*sin(2*\t r)});
+\draw[line width=0.9pt,domain=0:1.5708,samples=90,smooth,variable=\t] plot ({40+275*\t},{326-248*cos(\t r)});
+\node[font=\small,anchor=west] at (512,326) {$x$};
+\node[font=\small,anchor=south] at (42,36) {$y$};
+\node[font=\small,anchor=east] at (32,78) {$1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.0414cm,y=1.0414cm]
+  \path (-8.74,-7.0) rectangle (9.6,6.7);% crop frame (same placement as the paper)
+  % grid: 20 x 20 cells of 0.5 units
+  \foreach \i in {0,...,20}{
+    \pgfmathsetmacro\v{-5+0.5*\i}
+    \pgfmathtruncatemacro\m{mod(\i,5)}
+    \ifnum\m=0
+      \draw[line width=0.4pt,black!45] (\v,-5) -- (\v,5);
+      \draw[line width=0.4pt,black!45] (-5,\v) -- (5,\v);
+    \else
+      \draw[line width=0.4pt,black!22] (\v,-5) -- (\v,5);
+      \draw[line width=0.4pt,black!22] (-5,\v) -- (5,\v);
+    \fi
+  }
+  % axes
+  \draw[<->] (-5.45,0) -- (5.85,0);
+  \draw[<->] (0,-5.3) -- (0,6.15);
+  \foreach \i in {0,...,20}{
+    \ifnum\i=10 \else
+      \pgfmathsetmacro\v{-5+0.5*\i}
+      \draw (\v,-0.06) -- (\v,0.06);
+      \draw (-0.06,\v) -- (0.06,\v);
+    \fi
+  }
+  \node[anchor=west] at (5.9,0) {$x$};
+  \node[anchor=south] at (0,6.2) {$y$};
+  % vertical asymptote
+  \draw[aux] (1,6.2) -- (1,-5.9);
+  \node[anchor=north] at (1,-5.95) {$x=1$ asymptote};
+  \node[align=center,anchor=east] at (-5.6,0.35) {asymptote\\$y=0$};
+  % curve (shape fitted to the sketch; marked points exact)
+  \draw[line width=0.9pt,<->] plot[smooth,tension=0.55] coordinates
+    {(-5.2,-0.3)(-4,-0.62)(-3,-1.05)(-2,-1.6)(-1.4,-1.92)(-1,-2)(-0.72,-1.92)(-0.48,-1.62)(-0.24,-0.95)(0,0)(0.25,1.1)(0.5,2.85)(0.73,5)(0.8,5.85)};
+  \draw[line width=0.9pt,<->] plot[smooth,tension=0.55] coordinates
+    {(1.24,5.85)(1.33,4.9)(1.5,3.9)(1.76,2.9)(2,2.25)(2.5,1.55)(3,1.12)(3.5,0.83)(4,0.6)(4.6,0.4)(5.5,0.22)};
+  % marked points
+  \node[pt] at (0,0) {};
+  \node[pt] at (-1,-2) {};
+  \node[anchor=north] at (-1,-2.12) {$(-1,-2)$};
+  \node[anchor=south east,inner sep=2pt] at (-0.05,0.05) {$O$};
+  % tick labels
+  \node[anchor=north] at (-1,-0.1) {$-1$};
+  \node[anchor=north east,inner sep=2pt] at (0.94,-0.08) {$1$};
+  \node[anchor=west] at (0.1,-1) {$-1$};
+  \node[anchor=west] at (0.1,-2) {$-2$};
+\end{tikzpicture}
+\end{document}

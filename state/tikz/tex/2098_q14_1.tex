@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.3547cm,y=0.4318cm]
+  \begin{scope}
+    \clip (-3.2625,-5.74) rectangle (6.225,5.68);
+    \draw[black!12,line width=0.4pt] (-3.375,-6) grid[xstep=0.1875,ystep=0.5] (6.375,6);
+    \draw[black!35,line width=0.5pt] (-3.75,-6) grid[xstep=0.75,ystep=1] (6.75,6);
+  \end{scope}
+  \draw (-3.2625,0)--(6.225,0);
+  \draw (0,-5.74)--(0,5.68);
+  \draw[line width=0.9pt,smooth,domain=-3.2625:6.225,samples=120] plot (\x,{3*cos(120*\x)});
+  % labels at turning points: centred below the axis
+  \foreach \x/\t in {-3/-3\pi, -1.5/-\dfrac{3\pi}{2}, 1.5/\dfrac{3\pi}{2}, 3/3\pi, 4.5/\dfrac{9\pi}{2}, 6/6\pi}
+    \node[font=\footnotesize,anchor=north,inner sep=1pt] at (\x,-0.18) {$\t$};
+  \node[font=\footnotesize,anchor=north west,inner sep=1pt] at (0.04,-0.18) {$0$};
+  % zeros: label beside the tick, on the side away from the curve
+  \foreach \x/\t in {-2.25/-\dfrac{9\pi}{4}, 0.75/\dfrac{3\pi}{4}, 3.75/\dfrac{15\pi}{4}}
+    \node[font=\footnotesize,anchor=north east,inner sep=1pt] at (\x-0.05,-0.18) {$\t$};
+  \foreach \x/\t in {-0.75/-\dfrac{3\pi}{4}, 2.25/\dfrac{9\pi}{4}, 5.25/\dfrac{21\pi}{4}}
+    \node[font=\footnotesize,anchor=north west,inner sep=1pt] at (\x+0.05,-0.18) {$\t$};
+  \node[font=\footnotesize,anchor=east,inner sep=1pt] at (-0.05,5) {$5$};
+  \node[font=\footnotesize,anchor=east,inner sep=1pt] at (-0.05,-5) {$-5$};
+\end{tikzpicture}
+\end{document}

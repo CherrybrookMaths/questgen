@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,declare function={X(\v)=53+0.122667*(\v-1000);}]
+\draw (53,122)--(1157,122);
+\foreach \i in {0,...,90}{\pgfmathsetmacro\h{ifthenelse(mod(\i,10)==0,12,6)}\draw (53+12.2667*\i,122)--++(0,-\h);}
+\foreach \v in {1000,2000,...,10000} \node[anchor=north] at ({X(\v)},140) {$\v$};
+\node[anchor=west] at (1168,122) {Price(\$)};
+\draw[line width=0.9pt,fill=black!18] ({X(4200)},42) rectangle ({X(6400)},112);
+\draw[line width=0.9pt] ({X(5400)},42)--({X(5400)},112);
+\draw[line width=0.9pt] ({X(2300)},77)--({X(4200)},77) ({X(6400)},77)--({X(8700)},77);
+\draw[line width=0.9pt] ({X(2300)},55)--({X(2300)},100) ({X(8700)},55)--({X(8700)},100);
+\end{tikzpicture}
+\end{document}

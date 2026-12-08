@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  \draw (30,147)--(375,147);
+  \draw (198,30)--(198,345);
+  \draw[aux] (146,40)--(146,300);
+  \foreach \x in {94,146,302} \draw (\x,143)--(\x,151);
+  \draw (194,247)--(202,247);
+  \node[anchor=north] at (94,153) {$-1$};
+  \node[anchor=north west,inner sep=1pt] at (150,152) {$-\dfrac{1}{2}$};
+  \node[anchor=north] at (302,153) {$1$};
+  \node[anchor=east] at (192,247) {$-1$};
+  \draw[line width=0.9pt,<->] plot[smooth,domain=-0.342:1.17,samples=90] ({198+104*\x},{147+100*ln(1+2*\x)});
+  \node[pt] at (198,147) {};
+  \node[anchor=south west] at (204,141) {$(0,0)$};
+  \node[anchor=north] at (146,305) {$x=-\dfrac{1}{2}$};
+\end{tikzpicture}
+\end{document}

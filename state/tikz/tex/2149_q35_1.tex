@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeL{1.6cm}
+  \treewidth{1}{\textit{green}}
+  \treecolumns{1}
+  \treeroot{r}{0cm}
+  \treenode{a1}{1}{1.2cm}{\textit{red}}
+  \treenode{a2}{1}{-1.2cm}{\textit{green}}
+  \treebranch{r}{a1}{$\dfrac{1}{6}$}
+  \treebranch{r}{a2}{$\dfrac{5}{6}$}
+  \treehead{1}{2.0cm}{\textit{Bag A}}
+\end{tikzpicture}
+\end{document}

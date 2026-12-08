@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,3);
+  \coordinate (C) at (2.356,-1.832);
+  \coordinate (D) at (-3.314,-1.832);
+  \draw (A) -- (B);
+  \draw (A) -- (C) -- (D) -- cycle;
+  \draw (B) -- (C);
+  \draw (B) -- (D);
+  \draw[->] (A) -- (-0.6,0.467) node[above left,inner sep=1pt]{$N$};
+  \pic[draw, angle radius=2mm] {right angle = B--A--C};
+  \pic[draw, angle radius=2mm] {right angle = D--A--B};
+  \pic[draw, angle radius=2.2mm] {right angle = A--C--D};
+  \pic[draw, "$16^\circ$", angle radius=0.8cm, angle eccentricity=1.75] {angle = B--C--A};
+  \pic[draw, "$11^\circ$", angle radius=1.2cm, angle eccentricity=1.55] {angle = A--D--B};
+  \pic[draw, "$\theta$", angle radius=0.6cm, angle eccentricity=1.5] {angle = D--A--C};
+  \node[anchor=west] at (0.22,0.22) {$A$};
+  \node[above] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below left] at (D) {$D$};
+  \node[rotate=90, anchor=south] at (-0.05,1.75) {$30$ m};
+\end{tikzpicture}
+\end{document}

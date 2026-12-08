@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{2.4cm}
+\treewidth{1}{\textit{green}}
+\treewidth{2}{\textit{green}}
+\treewidth{3}{\textit{green}}
+\treecolumns{3}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{a1}{1}{1.2cm}{\textit{red}}
+  \treenode{a2}{1}{-1.2cm}{\textit{green}}
+  \treenode{b1}{2}{0cm}{\textit{red}}
+  \treenode{b2}{2}{-2.4cm}{\textit{green}}
+  \treenode{c1}{3}{-1.2cm}{\textit{red}}
+  \treenode{c2}{3}{-3.6cm}{\textit{green}}
+  \treebranch{r}{a1}{$\dfrac{1}{6}$}
+  \treebranch{r}{a2}{$\dfrac{5}{6}$}
+  \treebranch{a2}{b1}{$\dfrac{1}{4}$}
+  \treebranch{a2}{b2}{$\dfrac{3}{4}$}
+  \treebranch{b2}{c1}{$\dfrac{1}{3}$}
+  \treebranch{b2}{c2}{$\dfrac{2}{3}$}
+  \treehead{1}{2.0cm}{\textit{Bag A}}
+  \treehead{2}{2.0cm}{\textit{Bag B}}
+  \treehead{3}{2.0cm}{\textit{Bag C}}
+\end{tikzpicture}
+\end{document}

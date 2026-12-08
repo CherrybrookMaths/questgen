@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[black!30] (454.5,310) -- plot[domain=60:0,samples=30,smooth] ({360+189*cos(\x)},{310-189*sin(\x)}) -- cycle;
+\draw[<->] (8,310) -- (705,310);
+\draw[<->] (360,580) -- (360,35);
+\node at (716,310) {$x$};
+\node at (360,20) {$y$};
+\draw[line width=0.9pt] plot[domain=0:360,samples=90,smooth] ({360+189*cos(\x)},{310-189*sin(\x)});
+\draw (360,310) -- (454.5,146.3) -- (454.5,310);
+\fill (360,310) circle (1.8pt);
+\node at (397,283) {$\theta$};
+\node at (333,352) {$0$};
+\node at (490,118) {$(1,\sqrt{3})$};
+\node[font=\large] at (95,155) {$x^2+y^2=4$};
+\end{tikzpicture}
+\end{document}

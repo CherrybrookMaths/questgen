@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\fill[shade] (185,162) rectangle (619,810);
+\draw (185,162) rectangle (619,810);
+\draw (121,96) rectangle (683,862);
+% x dimension
+\draw (121,15)--(121,72); \draw (683,15)--(683,72);
+\draw[aux] (121,43)--(335,43); \draw[aux] (440,43)--(683,43);
+\node[font=\small] at (387,45) {$x$\,cm};
+% y dimension
+\draw (33,96)--(95,96); \draw (33,862)--(95,862);
+\draw[aux] (63,96)--(63,398); \draw[aux] (63,458)--(63,862);
+\node[font=\small] at (42,428) {$y$\,cm};
+% borders
+\draw[aux] (366,96)--(366,162); \node[font=\small,anchor=west] at (378,133) {3\,cm};
+\draw[aux] (346,810)--(346,862); \node[font=\small,anchor=west] at (358,836) {2\,cm};
+\draw[aux] (121,482)--(185,482); \node[font=\small] at (153,507) {2\,cm};
+\draw[aux] (619,466)--(683,466); \node[font=\small] at (651,492) {2\,cm};
+\node[font=\Large,align=center] at (390,420) {Print and\\pictures};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\large,
+  declare function={s(\t)=0.152*\t; g(\t)=s(\t)/(1+s(\t)*s(\t)*s(\t)*s(\t));}]
+  \draw[->] (20,490) -- (1010,490);
+  \draw[->] (512,995) -- (512,8);
+  \draw (382,478) -- (382,502);
+  \draw (642,478) -- (642,502);
+  \draw[line width=0.9pt,<->] plot[smooth, domain=-17.5:17.5, samples=91] ({512+26*\x},{490+188/0.5699*g(\x)});
+  \node[anchor=north] at (382,510) {$-5$};
+  \node[anchor=north] at (642,510) {$5$};
+  \node at (486,518) {$O$};
+  \node[anchor=south west] at (520,478) {$(0,0)$};
+  \node at (1005,520) {$x$};
+  \node at (492,14) {$y$};
+\end{tikzpicture}
+\end{document}

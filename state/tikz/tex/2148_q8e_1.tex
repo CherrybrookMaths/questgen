@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% shaded region OPQR
+\fill[black!30] (178,326) -- plot[domain=0:1,samples=40,smooth,variable=\t] ({178+267*\t},{326-151*\t*\t}) -- (710,477) -- (710,326) -- cycle;
+% axes
+\draw (5,326)--(1045,326);
+\draw (178,612)--(178,10);
+% boundary
+\draw[line width=0.9pt] plot[domain=0:1,samples=40,smooth,variable=\t] ({178+267*\t},{326-151*\t*\t}) -- (710,477) -- (710,326);
+% labels
+\node[font=\large,anchor=west] at (186,36) {$y$};
+\node[font=\large] at (1026,362) {$x$};
+\node[font=\large] at (127,353) {$O$};
+\node[font=\large] at (445,150) {$P$};
+\node[font=\large] at (710,302) {$R$};
+\node[font=\large] at (710,500) {$Q$};
+\node at (302,234) {$y=x^2$};
+\node[anchor=west] at (560,248) {$y=3-2x$};
+\node at (432,477) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

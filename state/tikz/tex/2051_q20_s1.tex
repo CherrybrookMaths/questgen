@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.381cm,y=0.2738cm]
+% light grid
+\foreach \i in {-6,...,15} \draw[black!10, line width=0.4pt] (\i,-17.3)--(\i,11.3);
+\foreach \j in {-17,...,11} \draw[black!10, line width=0.4pt] (-6.8,\j)--(15.5,\j);
+\foreach \i in {-5,5,10,15} \draw[black!28, line width=0.4pt] (\i,-17.3)--(\i,11.3);
+\foreach \j in {-15,-10,-5,5,10} \draw[black!28, line width=0.4pt] (-6.8,\j)--(15.5,\j);
+% axes
+\draw[->] (-6.8,0)--(15.9,0) node[right] {$x$};
+\draw[->] (0,-17.6)--(0,11.7) node[right] {$y$};
+% tick labels
+\foreach \i in {-5,5,15} \node[below, font=\small] at (\i,-0.1) {$\i$};
+\node[below right, font=\small, inner sep=2pt] at (10.05,-0.1) {$10$};
+\foreach \j in {-15,-10,-5,5,10} \node[left, font=\small] at (-0.1,\j) {$\j$};
+\node[below left, font=\small, inner sep=2pt] at (-0.05,-0.05) {$0$};
+% curve
+\draw[line width=0.9pt] plot[domain=-2.14:10.48, samples=90, smooth] (\x,{(\x*\x*\x*\x-14*\x*\x*\x+40*\x*\x)/30});
+% points
+\node[pt] at (0,0) {}; \node[pt] at (2.5,2.344) {}; \node[pt] at (8,-17.067) {};
+\node[pt, black!55] at (4,0) {}; \node[pt, black!55] at (10,0) {};
+\node[anchor=south, font=\small] at (2.6,3.0) {$(2.5,\,2.344)$};
+\node[anchor=north west, font=\small] at (0.35,-0.6) {$(0,\,0)$};
+\node[anchor=west, font=\small] at (9.0,-16.9) {$(8,\,-17.067)$};
+\end{tikzpicture}
+\end{document}

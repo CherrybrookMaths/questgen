@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\fill[fill=black!30] (140,378) -- (140,226) -- plot[smooth] coordinates {(140,226) (180,211) (220,207) (250,215) (272,209) (295,190) (318,175) (338,180) (360,186) (382,196) (420,207) (472,210)} -- (472,378) -- cycle;
+\draw plot[smooth] coordinates {(140,226) (180,211) (220,207) (250,215) (272,209) (295,190) (318,175) (338,180) (360,186) (382,196) (420,207) (472,210)};
+\draw (140,42) rectangle (472,378);
+\foreach \t in {196,305,410}{\draw (\t-3,34) -- (\t-3,50); \draw (\t+3,34) -- (\t+3,50);}
+\draw (125,190) -- (155,190); \draw (457,190) -- (487,190);
+\draw (305,370) -- (305,386);
+\draw[aux,<->] (248,44) -- (248,213);
+\draw[aux,<->] (365,44) -- (365,185);
+\node at (305,20) {Riverbank};
+\node at (300,102) {River};
+\node[anchor=west] at (253,133) {4.7 m};
+\node[anchor=west] at (370,133) {3.8 m};
+\draw (68,42) -- (68,378); \draw (60,42) -- (76,42); \draw (60,378) -- (76,378);
+\node[anchor=east] at (62,218) {9 m};
+\draw (120,228) -- (120,378); \draw (113,228) -- (127,228); \draw (113,378) -- (127,378);
+\node[anchor=east,inner sep=1pt] at (114,298) {4 m};
+\draw (482,210) -- (482,378); \draw (475,210) -- (489,210); \draw (475,378) -- (489,378);
+\node[anchor=west] at (489,298) {4.2 m};
+\node (F) at (310,300) {Fences};
+\draw[->] (F.west) ++(-10,0) -- (160,300);
+\draw[->] (F.east) ++(10,0) -- (447,300);
+\node at (305,410) {9 m};
+\node at (115,405) {D};
+\node at (488,405) {C};
+\node at (118,25) {A};
+\node at (488,27) {B};
+\end{tikzpicture}
+\end{document}

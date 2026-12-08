@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \fill[shade] (370,265) -- plot[domain=0:2, samples=60, smooth] ({370+85.6*\x},{265-79*4*\x/(\x*\x+1)}) -- (541.2,265) -- cycle;
+  \draw (541.2,265) -- (541.2,138.6);
+  \draw[<->] (5,265) -- (735,265);
+  \draw[<->] (370,522) -- (370,8);
+  \node[anchor=west, font=\small] at (736,265) {$x$};
+  \node[anchor=south, font=\small] at (370,6) {$y$};
+  \foreach \i in {-4,...,-1,1,2,3,4} {
+    \draw ({370+85.6*\i},260) -- ({370+85.6*\i},270);
+    \node[anchor=north, font=\footnotesize] at ({370+85.6*\i},276) {$\i$};
+  }
+  \foreach \i in {-3,-2,1,2,3} {
+    \draw (365,{265-79*\i}) -- (375,{265-79*\i});
+    \node[anchor=east, font=\footnotesize] at (361,{265-79*\i}) {$\i$};
+  }
+  \draw (365,344) -- (375,344);
+  \node[anchor=west, font=\footnotesize] at (379,344) {$-1$};
+  \draw[<->, line width=0.9pt, domain=-4:4, samples=90, smooth] plot ({370+85.6*\x},{265-79*4*\x/(\x*\x+1)});
+\end{tikzpicture}
+\end{document}

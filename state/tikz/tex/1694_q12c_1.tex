@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\fontsize{7.5}{9}\selectfont]
+\draw[<->] (5,269) -- (900,269);
+\draw[<->] (453,518) -- (453,8);
+\node[anchor=west] at (902,269) {$x$};
+\node[anchor=south west,inner sep=1pt] at (456,6) {$y$};
+\draw[<->,line width=0.9pt] plot[domain=-1.64:6.64,smooth,samples=90] ({453+42.8*\x},{269-22.9*(\x*\x-5*\x)});
+\draw[<->,line width=0.9pt] (207,515.2) -- (900,144.4);
+\fill (495.8,360.6) circle (3.5);
+\fill (667,269) circle (3.5);
+\node[inner sep=1pt] at (488,384) {$A$};
+\node[anchor=north west,inner sep=1pt] at (670,276) {$(5,0)$};
+\node[anchor=west] at (722,88) {$y=x^2-5x$};
+\node at (297,424) {$y=x-5$};
+\end{tikzpicture}
+\end{document}

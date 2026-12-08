@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{blue}\treewidth{1}{brown}%
+\treewidth{2}{blue}\treewidth{2}{brown}%
+\treewidth{3}{blue}\treewidth{3}{brown}%
+\treecolumns{3}%
+\begin{tikzpicture}
+\treeroot{r}{0cm}
+\treenode{a1}{1}{2.15cm}{blue}
+\treenode{a2}{1}{-2.15cm}{brown}
+\treenode{b1}{2}{-0.53cm}{blue}
+\treenode{b2}{2}{-3.77cm}{brown}
+\treenode{c1}{3}{-2.67cm}{blue}
+\treenode{c2}{3}{-4.87cm}{brown}
+\treebranch{r}{a1}{$\dfrac{1}{6}$}
+\treebranch{r}{a2}{$\dfrac{5}{6}$}
+\treebranch{a2}{b1}{}
+\treebranch{a2}{b2}{}
+\treebranch{b2}{c1}{}
+\treebranch{b2}{c2}{}
+\treehead{1}{3.0cm}{\large\textit{Bag A}}
+\treehead{2}{3.0cm}{\large\textit{Bag B}}
+\treehead{3}{3.0cm}{\large\textit{Bag C}}
+\end{tikzpicture}
+\end{document}

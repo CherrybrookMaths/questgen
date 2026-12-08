@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+\draw[aux,->] (85,197)--(352,197);
+\draw[->] (217,325)--(217,75);
+\draw[<->,line width=0.9pt] plot[smooth,tension=0.6] coordinates {(103,189) (140,184) (165,178) (182,180) (193,190) (200,215) (205,295)};
+\draw[<->,line width=0.9pt] plot[smooth,tension=0.6] coordinates {(229,295) (234,215) (241,190) (252,180) (269,178) (294,184) (331,189)};
+\node at (14,95) {A.};
+\node at (206,74) {$y$};
+\node at (348,213) {$x$};
+\node at (183,213) {$O$};
+\node at (82,216) {asymptote at $y=0$};
+\end{tikzpicture}
+\end{document}

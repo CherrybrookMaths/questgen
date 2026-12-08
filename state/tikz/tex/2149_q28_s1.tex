@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.381cm,y=0.3823cm]
+  \foreach \x in {-2.0,-1.5,...,8.5} \draw[black!8,line width=0.4pt] (\x,-6.2) -- (\x,16.5);
+  \foreach \y in {-6.0,-5.5,...,16.5} \draw[black!8,line width=0.4pt] (-2.2,\y) -- (8.8,\y);
+  \foreach \x in {-2,0,...,8} \draw[black!25] (\x,-6.2) -- (\x,16.5);
+  \foreach \y in {-6,-4,...,16} \draw[black!25] (-2.2,\y) -- (8.8,\y);
+  \draw[->] (-2.2,0) -- (9.1,0);
+  \draw[->] (0,-6.2) -- (0,16.9);
+  \node[anchor=west,font=\small] at (0.15,16.3) {$y$};
+  \foreach \x in {-2,2,6,8} \node[font=\scriptsize,anchor=north,inner sep=1pt] at (\x,-0.15) {$\x$};
+  \node[font=\scriptsize,anchor=north east,inner sep=1pt] at (3.75,-0.15) {$4$};
+  \node[font=\scriptsize,anchor=north east,inner sep=1pt] at (-0.15,-0.15) {$0$};
+  \foreach \y in {-2,2,4,...,16} \node[font=\scriptsize,anchor=east,inner sep=1pt] at (-0.2,\y) {$\y$};
+  \node[font=\scriptsize,anchor=east,inner sep=1pt] at (-0.45,-4) {$-4$};
+  \draw[line width=0.9pt, domain=0:5, samples=90, smooth] plot (\x,{\x*\x*\x-6*\x*\x+9*\x-4});
+  \foreach \p in {(0,-4),(1,0),(2,-2),(3,-4),(5,16)} \fill \p circle (2.6pt);
+  \node[font=\footnotesize,anchor=north west,inner sep=1pt] at (0.05,-4.45) {$A(0,-4)$};
+  \node[font=\footnotesize,anchor=south west,inner sep=1pt] at (0.75,0.45) {$B(1,0)$};
+  \node[font=\footnotesize,anchor=west,inner sep=1pt] at (4.2,-2) {$C(2,-2)$};
+  \node[font=\footnotesize,anchor=north west,inner sep=1pt] at (3.45,-4.35) {$D(3,-4)$};
+  \node[font=\footnotesize,anchor=west,inner sep=1pt] at (5.3,16) {$E(5,16)$};
+\end{tikzpicture}
+\end{document}

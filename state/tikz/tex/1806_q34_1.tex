@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (18,288)--(1002,288);
+\draw[->] (162,525)--(162,55);
+\draw (60,265.9)--(988,466.8);
+\draw[line width=0.9pt] plot[domain=0:360,samples=90,smooth] ({162+2.06667*\x},{288-118*sin(\x)});
+\fill (694.07,403.18) circle[radius=2pt];
+\node at (1000,309) {$x$};
+\node at (138,70) {$y$};
+\node at (478,160) {$y=\sin x$};
+\node at (517,311) {$\pi$};
+\node at (905,264) {$2\pi$};
+\node at (640,446) {$P(h,\sin h)$};
+\end{tikzpicture}
+\end{document}

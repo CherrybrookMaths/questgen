@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(88,183)},x=0.495cm,y=0.48cm]
+\foreach \i in {2,4,...,10} \draw[gray!50,line width=0.4pt,dash pattern=on 1pt off 1pt] (\i,-7.3) -- (\i,4.3);
+\foreach \j in {-6,-4,-2,2,4} \draw[gray!50,line width=0.4pt,dash pattern=on 1pt off 1pt] (-1.5,\j) -- (11.2,\j);
+\draw (-1.5,0) -- (11.2,0);
+\draw (0,-7.3) -- (0,4.3);
+\foreach \i in {2,4,...,10} \node[below,font=\scriptsize,inner sep=3pt] at (\i,0) {$\i$};
+\node[below right,font=\scriptsize,inner sep=2pt] at (0,0) {$0$};
+\foreach \j in {-6,-4,-2,2,4} \node[left,font=\scriptsize,inner sep=2pt] at (0,\j) {$\j$};
+\draw[line width=0.9pt,smooth,samples=90,domain=-7.3:2.535,variable=\t] plot ({exp(\t)-1},{\t});
+\end{scope}
+\end{tikzpicture}
+\end{document}

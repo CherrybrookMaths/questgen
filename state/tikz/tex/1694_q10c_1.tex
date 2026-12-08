@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\path[shade hatch reverse] (284,213) -- plot[smooth,domain=0:44,samples=60] ({50+234*cos(\x)},{213-234*sin(\x)}) -- cycle;
+\draw (50,213) -- (284,213) -- ({50+234*cos(44)},{213-234*sin(44)}) -- cycle;
+\draw plot[smooth,domain=0:44,samples=60] ({50+234*cos(\x)},{213-234*sin(\x)});
+\node at (218,36) {$A$};
+\node at (286,230) {$B$};
+\node at (47,230) {$O$};
+\node at (106,114) {6 cm};
+\node at (168,230) {6 cm};
+\node at (100,199) {$30^\circ$};
+\node[align=center] at (383,120) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

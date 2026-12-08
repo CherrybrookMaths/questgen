@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\oy#1{452-14.27*#1}
+\foreach \v in {5,10,...,30}{\draw[black!25,line width=0.4pt] (118,{452-14.27*\v}) -- (545,{452-14.27*\v});}
+\foreach \c in {190,262,333,404,475}{\draw[black!25,line width=0.4pt] (\c,452) -- (\c,24);}
+\foreach \a/\b/\h in {155/226/25,226/297/9,297/369/7.5,369/440/5.25,440/511/2.6}{
+  \draw[fill=black!40] (\a,452) rectangle (\b,{452-14.27*\h});}
+\draw (118,24) -- (118,452) -- (545,452) -- (545,24);
+\foreach \v in {0,5,...,30}{\draw (118,{452-14.27*\v}) -- (110,{452-14.27*\v});
+  \node[anchor=east,font=\large] at (106,{452-14.27*\v}) {\v};}
+\foreach \p in {0,10,...,100}{\draw (545,{452-4.28*\p}) -- (553,{452-4.28*\p});
+  \node[anchor=west,font=\large] at (556,{452-4.28*\p}) {\p};}
+\foreach \c/\m in {190/Apr,262/May,333/Mar,404/Feb,475/Jan}{\draw (\c,452) -- (\c,461);
+  \node[anchor=north east,rotate=45,font=\large,inner sep=1pt] at (\c+6,466) {\m};}
+\draw[line width=0.9pt] (190,238) -- (262,162) -- (333,91) -- (404,45) -- (475,24);
+\foreach \p in {(190,238),(262,162),(333,91),(404,45),(475,24)}{\fill \p circle (5.5);}
+\node[rotate=90,font=\large] at (28,238) {Orders};
+\node[rotate=-90,font=\large] at (648,238) {Cumulative percentage};
+\end{tikzpicture}
+\end{document}

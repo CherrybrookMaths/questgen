@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.473cm,y=0.47cm]
+\path[shade hatch reverse] plot[domain=0:1.0986,smooth,samples=40] (\x,{2+3*exp(-\x)}) -- plot[domain=1.0986:0,smooth,samples=40] (\x,{exp(\x)}) -- cycle;
+\draw (0,1) -- (0,5);
+\draw[->] (-1.57,0) -- (2.1,0) node[below right] {$x$};
+\draw[->] (0,-0.9) -- (0,7.76) node[above] {$y$};
+\draw[line width=0.9pt,<->] plot[domain=-1.05:2.01,smooth,samples=90] (\x,{exp(\x)});
+\draw[line width=0.9pt,<->] plot[domain=-0.73:1.71,smooth,samples=90] (\x,{2+3*exp(-\x)});
+\node[anchor=east,font=\small] at (-0.8,7.5) {$y=2+3e^{-x}$};
+\node[anchor=west,font=\small] at (2.1,6.9) {$y=e^{x}$};
+\node[anchor=south,font=\small] at (1.1,3.55) {$P$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9059cm, y=1.0436cm]
+  \draw[black!13, line width=0.4pt, xstep=0.1, ystep=0.2] (-0.22,-1.79) grid (12.88,5.45);
+  \draw[black!35, line width=0.4pt, xstep=0.5, ystep=1] (-0.22,-1.79) grid (12.88,5.45);
+  \draw (-0.22,0) -- (12.88,0);
+  \draw (0,-1.79) -- (0,5.45);
+  \foreach \x in {0.5,1,...,5,6,6.5,...,11,12,12.5} \node[anchor=north, inner sep=1.5pt, font=\fontsize{7.5}{9}\selectfont] at (\x,-0.03) {\halo{\x}};
+  \foreach \x in {5.5,11.5} \node[anchor=north, inner sep=1.5pt, font=\fontsize{7.5}{9}\selectfont] at (\x+0.08,-0.03) {\halo{\x}};
+  \node[anchor=north east, inner sep=1.5pt, font=\fontsize{7.5}{9}\selectfont] at (-0.02,-0.03) {\halo{0}};
+  \foreach \y in {-1,1,2,3,4,5} \node[anchor=east, inner sep=1.5pt, font=\fontsize{7.5}{9}\selectfont] at (-0.04,\y) {\halo{$\y$}};
+  \draw[line width=0.9pt, domain=0:12.566, smooth, samples=90] plot (\x,{2+3*sin(deg(pi*\x/3))});
+  \foreach \p in {(0,2),(1.5,5),(7.5,5),(4.5,-1),(10.5,-1)} \node[pt] at \p {};
+  \begin{scope}[font=\footnotesize]
+  \node[anchor=south west, inner sep=1pt] at (1.62,5.06) {\halo{$(1.5,5)$}};
+  \node[anchor=south east, inner sep=1pt] at (7.38,5.06) {\halo{$(7.5,5)$}};
+  \node[anchor=north east, inner sep=1pt] at (4.42,-1.12) {\halo{$(4.5,-1)$}};
+  \node[anchor=north west, inner sep=1pt] at (10.58,-1.12) {\halo{$(10.5,-1)$}};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

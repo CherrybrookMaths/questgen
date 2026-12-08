@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \k in {-4,...,11} \draw[black!20,line width=0.4pt] ({211+48*\k},10)--({211+48*\k},520);
+\foreach \py in {91,163,235,307,451} \draw[black!20,line width=0.4pt] (0,\py)--(775,\py);
+\draw[->] (0,379)--(778,379);
+\draw[->] (211,520)--(211,22);
+\foreach \k in {-4,...,-1,1,2,...,11} {
+  \draw ({211+48*\k},375)--({211+48*\k},383);
+  \node[anchor=north,font=\scriptsize,inner sep=2pt] at ({211+48*\k},385) {\halo{$\k$}};}
+\foreach \v/\py in {0.1/307,0.2/235,0.3/163,0.4/91,-0.1/451} {
+  \draw (207,\py)--(215,\py);
+  \node[anchor=east,font=\scriptsize,inner sep=2pt] at (204,\py) {\halo{$\v$}};}
+\begin{scope}[shift={(211,379)},x=0.6096cm,y=9.144cm]
+\draw[line width=0.9pt,line join=round] (-4.2,0) -- (0,0) -- plot[domain=0:3,samples=40,smooth] (\x,{\x*\x/45}) -- (4,0.2) -- (10,0) -- (11.3,0);
+\end{scope}
+\node[anchor=south] at (770,371) {$x$};
+\node[anchor=west] at (218,30) {$y$};
+\end{tikzpicture}
+\end{document}

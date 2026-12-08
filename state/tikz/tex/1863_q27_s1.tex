@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=7.5cm,xmin=0,xmax=60,ymin=0,ymax=100,axis lines=left,
+  xtick={0,10,...,60}, ytick={0,20,...,100}, grid=major, grid style={black!20,line width=0.4pt},
+  xlabel={$t$}, ylabel={$b$}, ylabel style={rotate=-90}, tick label style={font=\small}, clip=false,
+  every axis plot/.append style={black}]
+\addplot[only marks, mark=x, mark size=3pt, line width=0.6pt] coordinates {(2,72)(5,80)(8,68)(16,72)(20,80)(30,84)(42,77)(48,90)(53,99)};
+\addplot[domain=0:60, line width=0.9pt, samples=2] {0.404*x+70.175};
+\node[anchor=west,font=\small] at (axis cs:3,93) {$b=0.404t+70.175$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
