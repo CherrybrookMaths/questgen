@@ -171,8 +171,8 @@ document
       marks_breakdown: Both statements (sum = 1 and all probabilities positive) needed; solutions file shows marks changed from 2 to 1
       source_document_id: 1589
       prompt_version: parse-v1
-      criteria_json: [[1, "Correct answer"]]
-      meta_json: {"marker_note": "Both statements (sum equals 1 and all probabilities positive) are needed. The solutions file shows the marks changed from 2 to 1."}
+      criteria_json: [[2, "Correct answer"], [1, "Shows the probabilities sum to 1, or shows each probability is between 0 and 1, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"make a second crieterion for part a\". Criteria now 2 marks for both statements, 1 mark for one of them.", "marker_note": "Both statements (sum equals 1 and all probabilities positive) are needed. The solutions file shows the marks changed from 2 to 1."}
     difficulty
       band: 2
       wm: UF
@@ -618,15 +618,15 @@ document
       $$\begin{aligned} A_3 &= (200\times 1.005^2+200\times 1.005+200)\times 1.005 \\ &= 200\times 1.005^3+200\times 1.005^2+200\times 1.005 \\ &= 200\left(1.005+1.005^2+1.005^3\right) \end{aligned}$$
       So $A_{n}$ is a GP with $a=1.005$, $r=1.005$, and $n=12\times 10=120$.
       $$\begin{aligned} A_{120} &= 200\left(\dfrac{1.005\left(1.005^{120}-1\right)}{1.005-1}\right) \\ &\approx 32939.748 \\ &\approx \$32\,940 \end{aligned}$$
-    marks_breakdown: 1: developing first few terms (A_3 with 3 terms); 1: GP formula and evaluation to 32939.748 (solutions file marks this part as 3 marks with an extra mark for identifying the GP; printed paper says 2)
+    marks_breakdown: 1: developing first few terms (A_3 with 3 terms); 1: identifying the GP; 1: GP formula and evaluation to 32939.748
     source_document_id: 1589
     prompt_version: parse-v1
-    criteria_json: [[2, "Correct answer"], [1, "Develops the first few terms (e.g. $A_3$), or equivalent merit"]]
-    meta_json: {"format_note": "Mark total differs between printed paper (2) and solutions file (3).", "marker_note": "The solutions file marks this part as 3 marks, with an extra mark for identifying the GP; the printed paper says 2."}
+    criteria_json: [[3, "Correct answer"], [2, "Identifies the GP with $a=1.005$, $r=1.005$ and $n=120$, or equivalent merit"], [1, "Develops the first few terms (e.g. $A_3$), or equivalent merit"]]
+    meta_json: {"edited_from_original": "Checker 9 Dec: \"add the third criterion\". Now 3 marks with three criteria, as in the solutions file (the printed paper says 2 marks).", "format_note": "Mark total differs between printed paper (2) and solutions file (3).", "marker_note": "The solutions file marks this part as 3 marks, with an extra mark for identifying the GP; the printed paper says 2."}
   part -  id 18410
     ordinal: 1
     latex: Ben payed \$200 at the beginning of each month into a superannuation fund. The contributions compounded monthly at an interest rate of 6\% per annum. Show that at the end of 10 years he has \$32940 to the nearest dollar.
-    marks: 2
+    marks: 3
     needs_review: 1
     tag 2024 Y12-225
       focus_area: Sequences and series
@@ -1314,12 +1314,12 @@ document
       The expected value is also a GP, with first term $a$ and ratio $2a$:
       $$\begin{aligned} E(X) &= 1(a)+2a^2+4a^3+\cdots \\ &= \dfrac{a\left((2a)^n-1\right)}{2a-1} \end{aligned}$$
       Substituting $(*)$ for the denominator:
-      $$\begin{aligned} E(X) &= \dfrac{a(2a)^n-a}{a^{n+1}} \\ &= \dfrac{2^na^n-1}{a^n} \\ &= 2^n-\dfrac{1}{a^n} \end{aligned}$$
+      $$\begin{aligned} E(X) &= \dfrac{a(2a)^n-a}{a^{n+1}} \\ &= \dfrac{a\left(2^na^n-1\right)}{a\cdot a^n} \\ &= \dfrac{2^na^n-1}{a^n} \qquad (\text{cancelling } a) \\ &= \dfrac{2^na^n}{a^n}-\dfrac{1}{a^n} \\ &= 2^n-\dfrac{1}{a^n} \end{aligned}$$
     marks_breakdown: 1: showing probabilities sum to 1; 1: using GP sum formula for either $\sum p$ or $\sum xp$ (e.g. $a^{n+1}=2a-1$ or $E(X)=a((2a)^n-1)/(2a-1)$); 1: substituting and simplifying
     source_document_id: 1589
     prompt_version: parse-v1
     criteria_json: [[3, "Correct answer"], [2, "Uses the GP sum formula for $\\sum p$ or $\\sum xp$ (e.g. $a^{n+1}=2a-1$ or $E(X)=\\dfrac{a\\left((2a)^n-1\\right)}{2a-1}$), or equivalent merit"], [1, "Shows the probabilities sum to 1, or equivalent merit"]]
-    meta_json: {"source_flag": "Source substitution step: $a(2a)^n-1\\cdot a$ over $a^{n+1}$ is written as numerator $a(2a)^n-a$ and the simplification to $\\dfrac{2^na^n-1}{a^n}$ needs $a\\cdot a^{n}$ cancelling; I kept the source's steps."}
+    meta_json: {"edited_from_original": "Checker 9 Dec: \"add the a cancelling step\". The working now takes out the common factor a and cancels it before splitting the fraction."}
   part -  id 18420
     ordinal: 1
     latex: |

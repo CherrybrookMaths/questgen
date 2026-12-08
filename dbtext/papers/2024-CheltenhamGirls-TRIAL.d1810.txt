@@ -324,19 +324,19 @@ document
     source_document_id: 1810
     prompt_version: parse-v1
     criteria_json: [[2, "Correct answer"], [1, "Draws the semicircle $y=\\sqrt{81-x^2}$, or equivalent merit"]]
-    meta_json: {"format_note": "Rubric written by us."}
+    meta_json: {"edited_from_original": "Checker 9 Dec: \"remove the (not on grid paper)\". Printed: \"Sketch (not on grid paper) the region ...\"; now \"Sketch the region ...\".", "format_note": "Rubric written by us."}
   figure 1810_q2a_s1.png
     page: 7
     bbox: [0, 120, 100, 240]
     png_path: figures/1810_q2a_s1.png
     tikz_path: tikz/tex/1810_q2a_s1.tex
     caption: solution sketch: hatched region below semicircle of radius 9
-    redraw_status: approx
+    redraw_status: ok
     redraw_class: graph
-    redraw_notes: The region y<sqrt(81-x^2) is drawn as a dashed semicircle (strict inequality) with the region under it hatched, from -9 to 9. The hatching runs past the bottom of the axes, and a down arrow shows that the region continues downwards. The intercepts 9 (y-axis) and 9 (x-axis) are labelled as in the crop. The crop was cut off at the left and drawn on lined paper, so the whole semicircle is now shown, centred, with radius equal in both directions (rule 25). The scan's sparse freehand hatching became the house 'shade hatch' (rule 5), and the notebook lines were dropped (rule 17). The geometry is regularised, hence 'approx'. The low overlay scores come from the notebook lines, the hatch pattern and the left edge the crop cut off. Rules used: 1, 5, 5a, 5b, 10, 17, 25, 27.
+    redraw_notes: The region y<sqrt(81-x^2) is drawn as a dashed semicircle (strict inequality) with the region under it hatched, from -9 to 9. The hatching runs past the bottom of the axes, and a down arrow shows that the region continues downwards. The intercepts 9 (y-axis) and 9 (x-axis) are labelled as in the crop. The crop was cut off at the left and drawn on lined paper, so the whole semicircle is now shown, centred, with radius equal in both directions (rule 25). The scan's sparse freehand hatching became the house 'shade hatch' (rule 5), and the notebook lines were dropped (rule 17). The geometry is regularised, hence 'approx'. The low overlay scores come from the notebook lines, the hatch pattern and the left edge the crop cut off. Rules used: 1, 5, 5a, 5b, 10, 17, 25, 27. Checker 9 Dec (1810_q2a_s1): "instead of stripes make the shaded area a solid light grey" -> The striped shading is now a flat light grey.
   part -  id 18271
     ordinal: 1
-    latex: Sketch (not on grid paper) the region defined by $y<\sqrt{81-x^2}$.
+    latex: Sketch the region defined by $y<\sqrt{81-x^2}$.
     needs_review: 1
     tag 2024 Y11-052
       focus_area: Working with functions
@@ -1429,6 +1429,8 @@ document
 
 ## Q5(a)  key 2024-CheltenhamGirls-TRIAL-Q5a  id 11519
   question_type: short
+  stem_latex: Consider the function $y=1+3\cos 2x$.
+  marks_total: 2
   page_start: 3
   page_end: 3
   needs_review: 1
@@ -1437,21 +1439,10 @@ document
   options_layout: text
   home_topic: sub:12|Further graph transformations and modelling|Transformations of trigonometric functions
   home_source: computed
-  solution 17740
-    source: extracted
-    latex: |
-      The period of $\cos nx$ is $\dfrac{2\pi}{n}$.
-
-      (i) $\dfrac{2\pi}{2}=\pi$
-
-      (ii) The amplitude is $3$.
-    source_document_id: 1810
-    prompt_version: parse-v1
-    criteria_json: [[2, "Correct answer"], [1, "Finds one of the period or amplitude, or equivalent merit"]]
-    meta_json: {"format_note": "Rubric written by us."}
-  part -  id 18289
+  part i  id 18289
     ordinal: 1
-    latex: Find the (i) period, (ii) amplitude of the function $y=1+3\cos2x$.
+    latex: Find the period.
+    marks: 1
     needs_review: 1
     tag 2024 Y12-203
       focus_area: Further graph transformations and modelling
@@ -1469,6 +1460,16 @@ document
       is_primary: 1
       tag_source: agreed
       prompt_version: tag-v2.2
+    solution 17740
+      source: extracted
+      latex: |
+        The period of $\cos nx$ is $\dfrac{2\pi}{n}$, so the period is
+
+        $$\dfrac{2\pi}{2}=\pi$$
+      source_document_id: 1810
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"split this into two parts\". Printed as one 2-mark part \"Find the (i) period, (ii) amplitude of the function y = 1 + 3cos2x\"; now part (i) period and part (ii) amplitude, 1 mark each.", "format_note": "Rubric written by us."}
     difficulty
       band: 2
       wm: UF
@@ -1482,6 +1483,18 @@ document
       band_ai: 2
       wm_ai: UF
       source: model
+  part ii  id 50000003
+    ordinal: 2
+    latex: Find the amplitude.
+    marks: 1
+    needs_review: 0
+    solution 50000003
+      source: extracted
+      latex: The amplitude is the coefficient of $\cos 2x$, so the amplitude is $3$.
+      source_document_id: 1810
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"format_note": "Rubric written by us."}
 
 ## Q5(b)  key 2024-CheltenhamGirls-TRIAL-Q5b  id 11520
   question_type: extended
@@ -2369,7 +2382,7 @@ document
     caption: sector ABC with angle theta radians at A and equal radii
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Sector ABC: radius 398 px, half-angle 33 deg about the vertical, true circular arc BC, angle arc at A with theta^c inside it, dot at A, the handwritten radius marks drawn as r placed just outside each radius (rule 11). Left out: page text bleeding into the crop ('that', 'mum area is 9 units^2') and scan specks. That missing text is why the original-coverage score is low. Rules 1, 6a/11, 14, 17, 19.
+    redraw_notes: Sector ABC: radius 398 px, half-angle 33 deg about the vertical, true circular arc BC, angle arc at A with theta^c inside it, dot at A, the handwritten radius marks drawn as r placed just outside each radius (rule 11). Left out: page text bleeding into the crop ('that', 'mum area is 9 units^2') and scan specks. That missing text is why the original-coverage score is low. Rules 1, 6a/11, 14, 17, 19. Checker 9 Dec (1810_q7c_1): "remove the c next to the theta" -> The angle label is now just theta (the small c is gone).
   part a  id 18304
     ordinal: 1
     latex: Write an expression for the arc $BC$.
@@ -2641,7 +2654,7 @@ document
     caption: roller coaster loop of height h metres
     redraw_status: ok
     redraw_class: other
-    redraw_notes: Loop circle touching the ground line, h-metres dimension line with arrows at both ends and a top bar, curved direction arrows inside the loop, two ground arrows. The roller-coaster cars are simplified to plain rectangles along the flat track and around the lower right of the loop. The crop's slightly tilted ground line is drawn level. Remaining colour is the scan's detailed car artwork and stroke thickness. Rules 1, 3, 4.
+    redraw_notes: Loop circle touching the ground line, h-metres dimension line with arrows at both ends and a top bar, curved direction arrows inside the loop, two ground arrows. The roller-coaster cars are simplified to plain rectangles along the flat track and around the lower right of the loop. The crop's slightly tilted ground line is drawn level. Remaining colour is the scan's detailed car artwork and stroke thickness. Rules 1, 3, 4. Checker 9 Dec (1810_q8a_1): "add wheels to the trail" -> Each carriage now sits on two small wheels, on the ground and around the loop.
   part a  id 18308
     ordinal: 1
     latex: Find the height of a loop that can be completed at an entry speed of $18\ \text{ms}^{-1}$.

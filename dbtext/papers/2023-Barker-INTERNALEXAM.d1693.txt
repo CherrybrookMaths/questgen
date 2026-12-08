@@ -22,34 +22,52 @@ document
 
 ## Q1  key 2023-Barker-INTERNALEXAM-Q1  id 11636
   section: II
-  question_type: short
-  marks_total: 2
+  question_type: mcq
+  marks_total: 1
   page_start: 0
   page_end: 0
   needs_review: 0
   review_status: unreviewed
   home_topic: sub:12|Random variables|Discrete random variables
   home_source: computed
+  option A
+    latex: Table 1
+    is_correct: 0
+    key_source: edited
+  option B
+    latex: Table 2
+    is_correct: 0
+    key_source: edited
+  option C
+    latex: Table 3
+    is_correct: 1
+    key_source: edited
+  option D
+    latex: Table 4
+    is_correct: 0
+    key_source: edited
   solution 17939
     source: extracted
     latex: |
-      Table 1 has $x = 0.1, 0.2, 0.3, 0.4$. The probabilities sum to
+      A discrete probability distribution needs every $P(X=x)\ge 0$ and $\sum P(X=x)=1$.
 
-      $$\sum P(x) = 1.1$$
+      Table 1: $0.2+0.3+0.4+0.1=1$, all non-negative, so it is valid.
 
-      so it is not a discrete probability distribution.
+      Table 2: $0.25\times 4=1$, all non-negative, so it is valid.
 
-      Table 3 has $x = 5, 10, 15, 20$. It contains $P(x) = -0.1$, but $P(x) \geq 0$ is required, so it is not a discrete probability distribution.
+      Table 3 contains $P(X=5)=-0.1<0$, so it is NOT valid.
 
-      $$\therefore\ \text{circle tables 1 and 3}$$
+      Table 4: $0.5+0+0+0.5=1$, all non-negative, so it is valid.
+
+      $$\therefore\ \text{C}$$
     source_document_id: 1693
     prompt_version: parse-v1
-    criteria_json: []
-    meta_json: {}
+    criteria_json: [[1, "Correct answer"]]
+    meta_json: {"edited_from_original": "Checker 9 Dec: \"Fix this so that this is a multiple choice question which asks which one is not a discrete prob distribution. Change table 1 so that it is a discrete prob distribution\". Printed: a 2-mark question, circle all tables that are not valid (Tables 1 and 3; Table 1 had P = 0.2, 0.3, 0.5, 0.1). Now a 1-mark multiple choice question with options Table 1 to Table 4; Table 1 is now 0.2, 0.3, 0.4, 0.1, so only Table 3 (C) is not valid."}
   part -  id 18482
     ordinal: 1
     latex: |
-      Circle all tables below that are NOT valid discrete probability distributions.
+      Which of the tables below is NOT a valid discrete probability distribution?
 
       \extable{1693_q1_t1}
 
@@ -58,24 +76,28 @@ document
       \extable{1693_q1_t3}
 
       \extable{1693_q1_t4}
-    marks: 2
+    marks: 1
     needs_review: 0
     data_table 1693_q1_t1
+      caption: Table 1
       header_rows: 0
       label_col: 1
-      rows_json: [["x", "0.1", "0.2", "0.3", "0.4"], ["P(X=x)", "0.2", "0.3", "0.5", "0.1"]]
+      rows_json: [["x", "0.1", "0.2", "0.3", "0.4"], ["P(X=x)", "0.2", "0.3", "0.4", "0.1"]]
       spans_json: []
     data_table 1693_q1_t2
+      caption: Table 2
       header_rows: 0
       label_col: 1
       rows_json: [["x", "1", "2", "3", "4"], ["P(X=x)", "0.25", "0.25", "0.25", "0.25"]]
       spans_json: []
     data_table 1693_q1_t3
+      caption: Table 3
       header_rows: 0
       label_col: 1
       rows_json: [["x", "5", "10", "15", "20"], ["P(X=x)", "-0.1", "0.2", "0.4", "0.5"]]
       spans_json: []
     data_table 1693_q1_t4
+      caption: Table 4
       header_rows: 0
       label_col: 1
       rows_json: [["x", "-9", "-3", "3", "9"], ["P(X=x)", "0.5", "0", "0", "0.5"]]
@@ -1007,19 +1029,19 @@ document
     solution 17950
       source: extracted
       latex: |
-        Vertical height at each stage:
+        Each new stage adds branches half as long as the previous ones. Only the lowest branches add to the vertical height.
 
-        $$\begin{aligned} \text{Stage 1} &= 1 + \dfrac{1}{4} \\ \text{Stage 2} &= 1\dfrac{1}{4} + \dfrac{1}{4} = 1\dfrac{1}{2} \end{aligned}$$
+        Stage 1: the two branches of length $\dfrac{1}{2}$ point down at $60^\circ$ to the vertical, adding $\dfrac{1}{2}\cos 60^\circ=\dfrac{1}{4}$.
 
-        At Stage 3 the new branches have length $\dfrac{1}{8}$, so the increase is
+        Stage 2: at the end of each Stage 1 branch, one new branch of length $\dfrac{1}{4}$ points straight down, adding $\dfrac{1}{4}$.
 
-        $$\dfrac{1}{8}\cos 60^\circ = \dfrac{1}{16}$$
+        Stage 3: at the end of each vertical branch, two new branches of length $\dfrac{1}{8}$ point down at $60^\circ$ to the vertical, adding $\dfrac{1}{8}\cos 60^\circ=\dfrac{1}{16}$.
 
-        $$\therefore\ \text{height} = 1\dfrac{1}{2} + \dfrac{1}{16} = 1\dfrac{9}{16}$$
+        $$\begin{aligned} \text{height at Stage 3} &= 1+\dfrac{1}{4}+\dfrac{1}{4}+\dfrac{1}{16} \\ &= 1\dfrac{9}{16} \end{aligned}$$
       source_document_id: 1693
       prompt_version: parse-v1
       criteria_json: []
-      meta_json: {}
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"make the working otu correct\". Working rewritten: each stage now says which branches add height and how much (1/4, 1/4, 1/16), so the Stage 3 total 1 9/16 follows."}
     difficulty
       band: 4
       wm: PR
@@ -1073,17 +1095,19 @@ document
     solution 17951
       source: extracted
       latex: |
-        $$\begin{aligned} \text{Limiting height} &= 1 + \dfrac{1}{4} + \dfrac{1}{4} + \dfrac{1}{16} + \dfrac{1}{16} + \dfrac{1}{64} + \dfrac{1}{64} + \cdots \\ &= 1 + 2\left(\dfrac{1}{4} + \dfrac{1}{16} + \dfrac{1}{64} + \cdots\right) \end{aligned}$$
+        The pattern repeats every two stages: a sloped stage adds $\dfrac{1}{2}$ of its branch length (since $\cos 60^\circ=\dfrac{1}{2}$), and the next stage's vertical branch, half as long, adds the same amount.
 
-        The bracket is taken as a geometric series with $a = \dfrac{1}{4}$ and $r = \dfrac{1}{4}$.
+        $$\begin{aligned} \text{Limiting height} &= 1+\dfrac{1}{4}+\dfrac{1}{4}+\dfrac{1}{16}+\dfrac{1}{16}+\dfrac{1}{64}+\dfrac{1}{64}+\cdots \\ &= 1+2\left(\dfrac{1}{4}+\dfrac{1}{16}+\dfrac{1}{64}+\cdots\right) \end{aligned}$$
 
-        $$\begin{aligned} S_\infty &= \dfrac{a}{1-r} \\ &= \dfrac{\frac{1}{4}}{1 - \frac{1}{4}} \\ &= \dfrac{1}{3} \end{aligned}$$
+        The bracket is a geometric series with $a=\dfrac{1}{4}$ and $r=\dfrac{1}{4}$, so
 
-        $$\begin{aligned} \text{limiting height} &= 1 + 2\left(\dfrac{1}{3}\right) \\ &= \dfrac{5}{3} \end{aligned}$$
+        $$\begin{aligned} S_\infty &= \dfrac{a}{1-r} \\ &= \dfrac{\frac{1}{4}}{1-\frac{1}{4}} \\ &= \dfrac{1}{3} \end{aligned}$$
+
+        $$\begin{aligned} \text{limiting height} &= 1+2\left(\dfrac{1}{3}\right) \\ &= \dfrac{5}{3} \end{aligned}$$
       source_document_id: 1693
       prompt_version: parse-v1
       criteria_json: []
-      meta_json: {"format_note": "Source series is written 1/4 + 1/16 + 1/32 + ..., which is not a GP as printed (1/64 expected); kept as in source, result 5/3 follows from a = r = 1/4."}
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"make the working otu correct\". The source wrote the series as 1/4 + 1/16 + 1/32 + ... (not a GP); now 1/4 + 1/16 + 1/64 + ..., with the reason the terms come in pairs. Answer 5/3 unchanged."}
     difficulty
       band: 5
       wm: PR

@@ -35,17 +35,17 @@ document
     latex: |
       The graphs of $y=|2x-3|$ and $y=3-x$ intersect at $x=0$ and $x=2$.
 
-      Using Desmos, $y=|2x-3|$ lies below $y=3-x$ between these points.
+      Between these points $y=|2x-3|$ lies below $y=3-x$.
 
       $$\therefore\ 0<x<2$$
     marks_breakdown: 1: intersection identified or progress towards solution; 2: correct interval (justification not required)
     source_document_id: 3256
     prompt_version: parse-v1
     criteria_json: [[2, "Correct answer"], [1, "Identifies the points of intersection, or equivalent merit"]]
-    meta_json: {"format_note": "Sketch still to draw: graphs of $y=|2x-3|$ and $y=3-x$ intersecting at $(0,3)$ and $(2,1)$, with $0<x<2$ marked. Top criterion reworded to 'Correct answer'; the source rubric is top-down already."}
+    meta_json: {"edited_from_original": "Checker 9 Dec: \"remove the \\\"use desmos.com/calculator\\\"\". Printed: \"Use desmos.com/calculator, or otherwise, to solve ...\"; now \"Solve ...\".", "format_note": "Sketch still to draw: graphs of $y=|2x-3|$ and $y=3-x$ intersecting at $(0,3)$ and $(2,1)$, with $0<x<2$ marked. Top criterion reworded to 'Correct answer'; the source rubric is top-down already."}
   part -  id 18096
     ordinal: 1
-    latex: Use desmos.com/calculator, or otherwise, to solve $|2x-3|<3-x$.
+    latex: Solve $|2x-3|<3-x$.
     marks: 2
     needs_review: 0
     tag 2024 Y11-070
@@ -97,16 +97,48 @@ document
 ## Q2  key 2025-WilliamClarke-INTERNALEXAM-Q2  id 11398
   section: II
   question_type: extended
-  stem_latex: Use desmos.com/calculator to sketch the graph of the function $f(x)=-\dfrac{1}{3}x^3+x^2+x$.
-  marks_total: 4
+  stem_latex: Consider the function $f(x)=-\dfrac{1}{3}x^3+x^2+x$.
+  marks_total: 6
   page_start: 4
   page_end: 4
   needs_review: 0
   review_status: unreviewed
   home_topic: sub:12|Applications of calculus|Turning points, inflections and graphing
   home_source: computed
-  part a  id 18097
+  part a  id 50000004
     ordinal: 1
+    latex: Sketch the graph of $f(x)$, showing the stationary points and the $y$-intercept.
+    marks: 2
+    needs_review: 0
+    solution 50000004
+      source: generated
+      latex: |
+        $$f'(x)=-x^2+2x+1$$
+
+        Stationary points where $f'(x)=0$:
+
+        $$\begin{aligned} x^2-2x-1&=0 \\ x&=1\pm\sqrt{2} \end{aligned}$$
+
+        $$f\left(1-\sqrt{2}\right)=\dfrac{5-4\sqrt{2}}{3}\approx-0.22,\qquad f\left(1+\sqrt{2}\right)=\dfrac{5+4\sqrt{2}}{3}\approx3.55$$
+
+        Since $f''(x)=-2x+2$, $f''(1-\sqrt2)>0$ (minimum) and $f''(1+\sqrt2)<0$ (maximum). The curve passes through the origin and, as the leading coefficient is negative, rises to the left and falls to the right.
+
+        Local minimum $\approx(-0.41,-0.22)$, local maximum $\approx(2.41,3.55)$, $y$-intercept $0$.
+
+        \exfigure{3256_q2_s1}
+      criteria_json: [[2, "Correct sketch showing both stationary points and the $y$-intercept"], [1, "Correct shape of the cubic, or finds the stationary points, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"remove the use desmos.com/calculator. Make there to be a first part that asks to graph f(x).\" New part (a) (2 marks, written by us); the old parts (a) and (b) are now (b) and (c).", "format_note": "Rubric and solution written by us."}
+    figure 3256_q2_s1.png
+      page: 0
+      bbox: []
+      png_path: figures/3256_q2_s1.png
+      tikz_path: tikz/tex/3256_q2_s1.tex
+      caption: solution sketch: cubic f(x) = -x^3/3 + x^2 + x with stationary points (drawn by Claude)
+      redraw_status: ok
+      redraw_class: graph
+      redraw_notes: New solution sketch (checker 9 Dec, 2025-WilliamClarke-INTERNALEXAM-Q2: "Make there to be a first part that asks to graph f(x)."): f(x) = -x^3/3 + x^2 + x with local minimum (1-sqrt2, (5-4sqrt2)/3), local maximum (1+sqrt2, (5+4sqrt2)/3), inflection (1, 5/3) and the origin.
+  part b  id 18097
+    ordinal: 2
     latex: |
       Show that there is a point of inflection at $\left(1,\dfrac{5}{3}\right)$.
 
@@ -177,7 +209,7 @@ document
       source_document_id: 3256
       prompt_version: parse-v1
       criteria_json: [[3, "Correct answer"], [2, "Shows the concavity changes, either with a table of concavity values or by stating that $\\left(1,\\dfrac{5}{3}\\right)$ lies between the minimum and maximum stationary points, or equivalent merit"], [1, "Confirms with $f''(x)$ that $f''(1)=0$, or equivalent merit"]]
-      meta_json: {"format_note": "Sketch still to draw: graph of $f(x)=-\\dfrac13x^3+x^2+x$ with local minimum $(-0.4,-0.2)$ (approx.), local maximum $(2.4,3.6)$ (approx.) and inflection $\\left(1,\\dfrac53\\right)$ (only if the question's sketch is needed). Rubric re-ordered top-down."}
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"remove the use desmos.com/calculator\". Printed stem: \"Use desmos.com/calculator to sketch the graph of the function ...\"; now \"Consider the function ...\", with the sketch as the new part (a).", "format_note": "Rubric re-ordered top-down."}
       data_table Ts17498_1
         header_rows: 0
         label_col: 1
@@ -196,8 +228,8 @@ document
       band_ai: 3
       wm_ai: UF
       source: model
-  part b  id 18098
-    ordinal: 2
+  part c  id 18098
+    ordinal: 3
     latex: Use the sketch, or otherwise, to find the minimum and maximum values of the function $f(x)=-\dfrac{1}{3}x^3+x^2+x$ in the domain $[-3,4]$.
     marks: 1
     needs_review: 0
@@ -230,7 +262,7 @@ document
     solution 17499
       source: extracted
       latex: |
-        Using Desmos, the local minimum is at $(-0.4,-0.2)$ and the local maximum is at $(2.4,3.6)$.
+        From part (a), the local minimum is at $(-0.4,-0.2)$ and the local maximum is at $(2.4,3.6)$ (approximately).
 
         Compare with the end points of the domain $[-3,4]$:
 
@@ -243,7 +275,7 @@ document
       source_document_id: 3256
       prompt_version: parse-v1
       criteria_json: [[1, "Correct answer"]]
-      meta_json: {"format_note": "Possible slip in source kept as is: $f(4)=-1\\dfrac13$ equals $-\\dfrac43$, consistent with the stated minimum. Sketch (3256_q2_s1) not required for the working."}
+      meta_json: {"format_note": "Possible slip in source kept as is: $f(4)=-1\\dfrac13$ equals $-\\dfrac43$, consistent with the stated minimum."}
     difficulty
       band: 3
       wm: UF
@@ -594,16 +626,42 @@ document
 ## Q5  key 2025-WilliamClarke-INTERNALEXAM-Q5  id 11401
   section: II
   question_type: short
-  stem_latex: Use desmos.com/calculator to graph the curve $y=\dfrac{1}{9-x^2}$.
-  marks_total: 3
+  stem_latex: Consider the curve $y=\dfrac{1}{9-x^2}$.
+  marks_total: 5
   page_start: 8
   page_end: 8
   needs_review: 0
   review_status: unreviewed
   home_topic: sub:12|Applications of calculus|Turning points, inflections and graphing
   home_source: computed
-  part a  id 18103
+  part a  id 50000005
     ordinal: 1
+    latex: Sketch the graph of $y=\dfrac{1}{9-x^2}$, showing any asymptotes and the $y$-intercept.
+    marks: 2
+    needs_review: 0
+    solution 50000005
+      source: generated
+      latex: |
+        The curve is undefined at $x=\pm3$ (vertical asymptotes). As $x\to\pm\infty$, $y\to0$, so $y=0$ is a horizontal asymptote.
+
+        For $-3<x<3$, $9-x^2>0$ so $y>0$; the $y$-intercept is $\left(0,\dfrac{1}{9}\right)$, the lowest point of that branch. For $|x|>3$, $9-x^2<0$ so $y<0$.
+
+        The curve is symmetric about the $y$-axis, since $y(-x)=y(x)$.
+
+        \exfigure{3256_q5_s1}
+      criteria_json: [[2, "Correct sketch showing $x=\\pm3$, $y=0$ and the $y$-intercept $\\frac{1}{9}$"], [1, "Shows the vertical asymptotes and the middle branch, or equivalent merit"]]
+      meta_json: {"edited_from_original": "Checker 9 Dec: \"remove the use desmos.com/calculator. Make there to be a first part that asks to graph f(x).\" Printed stem: \"Use desmos.com/calculator to graph the curve ...\"; now \"Consider the curve ...\", with new part (a) (2 marks, written by us); the old parts (a) and (b) are now (b) and (c).", "format_note": "Rubric and solution written by us."}
+    figure 3256_q5_s1.png
+      page: 0
+      bbox: []
+      png_path: figures/3256_q5_s1.png
+      tikz_path: tikz/tex/3256_q5_s1.tex
+      caption: solution sketch: y = 1/(9 - x^2) with asymptotes x = -3, x = 3, y = 0 (drawn by Claude)
+      redraw_status: ok
+      redraw_class: graph
+      redraw_notes: New solution sketch (checker 9 Dec, 2025-WilliamClarke-INTERNALEXAM-Q5: "Make there to be a first part that asks to graph f(x)."): y = 1/(9-x^2) with dashed asymptotes x = -3 and x = 3, the x-axis as horizontal asymptote, and the y-intercept 1/9.
+  part b  id 18103
+    ordinal: 2
     latex: Determine the equation of any vertical asymptotes, using mathematical reasoning to justify your answer.
     marks: 1
     needs_review: 0
@@ -649,8 +707,8 @@ document
       band_ai: 2
       wm_ai: UF
       source: model
-  part b  id 18104
-    ordinal: 2
+  part c  id 18104
+    ordinal: 3
     latex: Use calculus to show that the stationary point at $\left(0,\dfrac{1}{9}\right)$ is a minimum.
     marks: 2
     needs_review: 0
@@ -987,7 +1045,7 @@ document
     caption: square-based pyramid inscribed in a sphere with centre O
     redraw_status: ok
     redraw_class: geometry
-    redraw_notes: Printed pyramid in a sphere, redrawn at the crop's positions: sphere circle, dashed equator ellipse, solid base ABCD and lateral edges, dashed diagonals AC and BD and dashed TX, and a dot at O. X is the exact intersection of the diagonals; O and T sit on the vertical through X. The stray scan dot on the left is dropped. A third compile only moved label A off the circle, because the label check must pass (rule 3a). Rules 1, 3, 6a, 11 applied.
+    redraw_notes: Printed pyramid in a sphere, redrawn at the crop's positions: sphere circle, dashed equator ellipse, solid base ABCD and lateral edges, dashed diagonals AC and BD and dashed TX, and a dot at O. X is the exact intersection of the diagonals; O and T sit on the vertical through X. The stray scan dot on the left is dropped. A third compile only moved label A off the circle, because the label check must pass (rule 3a). Rules 1, 3, 6a, 11 applied. Checker 9 Dec (3256_q7_1): "make it so that the front right corner touches the edge of the circle. same with A" -> Corners A and B moved down onto the dashed equator, so all four corners of the base touch it.
   part a  id 18107
     ordinal: 1
     latex: Show that the volume $V$ of the inscribed pyramid is given by $V=\dfrac{2}{3}\left(1+x-x^2-x^3\right)$.
@@ -1040,7 +1098,7 @@ document
       caption: solution sketch: annotated pyramid diagram with lengths 1, x, x+1
       redraw_status: ok
       redraw_class: geometry
-      redraw_notes: Same geometry as 3256_q7_1, shifted to the crop's position, plus the annotations in black (rule 6): TO solid labelled 1, OX solid labelled x, triangle AOX drawn solid, the radius arrow from O ending exactly on the sphere labelled 1 m along it (rule 12), and one equal-length tick on each base edge. The separate segment TX at the right is kept, but its label is changed from the sketch's x to x+1, because the solution has XT = x+1 (rule 18). A third compile only moved label A off the circle (rule 3a).
+      redraw_notes: Same geometry as 3256_q7_1, shifted to the crop's position, plus the annotations in black (rule 6): TO solid labelled 1, OX solid labelled x, triangle AOX drawn solid, the radius arrow from O ending exactly on the sphere labelled 1 m along it (rule 12), and one equal-length tick on each base edge. The separate segment TX at the right is kept, but its label is changed from the sketch's x to x+1, because the solution has XT = x+1 (rule 18). A third compile only moved label A off the circle (rule 3a). Checker 9 Dec (3256_q7_s1): "make it so that the front right corner touches the edge of the circle. same with A" -> Corners A and B moved down onto the dashed equator, so all four corners of the base touch it (same change as the question figure).
     figure 3256_q7_s2.png
       page: 27
       bbox: [30, 405, 235, 595]

@@ -1041,7 +1041,7 @@ document
   review_status: unreviewed
   home_topic: sub:12|Applications of calculus|Rates of change
   home_source: computed
-  part a  id 18556
+  part i  id 18556
     ordinal: 1
     latex: Find the initial height of the buoy above sea level.
     marks: 1
@@ -1070,7 +1070,7 @@ document
       source_document_id: 1695
       prompt_version: parse-v1
       criteria_json: []
-      meta_json: {"format_note": "Source has no marking criteria. Part (c) sketch is not among the solutions supplied here."}
+      meta_json: {"format_note": "Source has no marking criteria."}
     difficulty
       band: 2
       wm: UF
@@ -1084,7 +1084,7 @@ document
       band_ai: 2
       wm_ai: UF
       source: model
-  part b  id 18557
+  part ii  id 18557
     ordinal: 2
     latex: Calculate the first time when the buoy’s initial height is halved.
     marks: 2
@@ -1144,7 +1144,7 @@ document
       band_ai: 3
       wm_ai: UF
       source: shifted
-  part c  id 18558
+  part iii  id 18558
     ordinal: 3
     latex: Sketch the graph of the buoy’s acceleration versus time for the first four seconds, labelling all key features.
     marks: 4
@@ -1236,11 +1236,22 @@ document
         For $0\le t\le 4$ the graph of $a$ is a cosine curve reflected in the $t$-axis, with amplitude $0.2\pi^2\approx1.97$ m/s$^2$ and period $\dfrac{2\pi}{\pi/2}=4$ s.
 
         Key features: starts at $(0,\,-0.2\pi^2)\approx(0,-1.97)$; crosses the $t$-axis at $t=1$ and $t=3$; maximum $(2,\,0.2\pi^2)\approx(2,1.97)$; ends at $(4,\,-0.2\pi^2)$.
+
+        \exfigure{1695_q4a_s1}
       source_document_id: 1695
       model: claude
       prompt_version: c43
       criteria_json: [[4, "Correct sketch of $a=-0.2\\pi^2\\cos(\\pi t/2)$ with intercepts $t=1, 3$, endpoints and maximum labelled"], [3, "Correct sketch, one key feature missing"], [2, "Finds $a=-0.2\\pi^2\\cos(\\pi t/2)$"], [1, "Finds $v$"]]
-      meta_json: {"confidence": 0.9, "generated_note": "Source gave no solution for (c) (verifier finding, C43)."}
+      meta_json: {"confidence": 0.9, "edited_from_original": "Checker 9 Dec: \"fix so that itis correct\". Parts relabelled (i), (ii), (iii) as printed on the paper (they showed as (a), (b), (c) inside Q4(a)), and the sketch of the acceleration graph is now drawn in the solution to (iii).", "generated_note": "Source gave no solution for (c) (verifier finding, C43)."}
+    figure 1695_q4a_s1.png
+      page: 0
+      bbox: []
+      png_path: figures/1695_q4a_s1.png
+      tikz_path: tikz/tex/1695_q4a_s1.tex
+      caption: solution sketch: acceleration a = -0.2 pi^2 cos(pi t / 2) for 0 <= t <= 4 (drawn by Claude)
+      redraw_status: ok
+      redraw_class: graph
+      redraw_notes: New solution sketch (checker 9 Dec, 2023-Barker-INTERNALEXAM-Q4a: "fix so  that itis correct"): graph of a = -0.2 pi^2 cos(pi t/2) for 0 <= t <= 4, with t-intercepts 1 and 3, maximum (2, 0.2 pi^2) and end points (0, -0.2 pi^2), (4, -0.2 pi^2) labelled.
     difficulty
       band: 4
       wm: UF
