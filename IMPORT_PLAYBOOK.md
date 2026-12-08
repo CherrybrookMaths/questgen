@@ -316,6 +316,14 @@ without the held papers before testing (owner 18 Nov: "yeah fix whatever needs f
 through. Publishing during an import works in the same session only: each session has its own questions.db. Since 30 Nov the other
 sessions publish anyway through the lanes (CLAUDE.md "Publish procedure"): they rebuild from the newest Drive backup, which holds no row of
 a held batch until the batch's own publish replays its delta ("The batch's publish goes through the lanes").
+- **Second cause, 9 Dec (b25 publish).** The driver itself was never killed again once the session stayed busy, but the publish's last
+  step stalled: the first Drive upload (L5 a) came up for approval at about 1 am and nobody answered; while the turn waited, the machine
+  was restarted, and every later scheduled check-in turn was cut off after one or two calls by another restart. v418 was live at 00:50,
+  but the backup, push and lock release only finished at 07:31. Lessons: (1) a long unattended run must not end in a step that can ask
+  for approval: check that every tool the publish uses runs without a prompt in this session BEFORE the import starts (a dry Drive
+  search_files plus one create_file of a tiny test file into the scratch folder); (2) when a check-in turn wakes, send the remaining
+  outward calls in ONE message (all uploads + push together): a turn may get only one round of calls before the next restart.
+
 
 ## Big PDFs wait outside the batches (18 Nov)
 Owner 18 Nov: "for Batch 8,9, and future, if the pdf is too big, just move it somewhere else for later (big pdfs)". A ready paper
