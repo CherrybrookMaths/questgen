@@ -294,6 +294,14 @@ may not fit it. His 1 Dec message is the go for ONE trial batch (run t1); import
   the run is saved. Tested 2 Dec with a fake API: a stream run stopped at turn 3 finished at turn 4 without repeating a turn; a batch run
   stopped mid-round picked up that round's batch and sent no turn twice. Still to resume by hand (or by a scheduled check-in) after a
   restart: nothing restarts the driver itself. The mode stays the owner's call per run ("batch" or "normal").
+- **Keep the session busy while an import runs (8 Dec).** Owner 8 Dec: "why does it keep getting killed? Find a way to prevent it when
+  jobs like import are running". Cause: the session's machine is stopped while the session is IDLE (no turn running) and booted again on
+  the next message or scheduled check-in (b25: the driver died after 21:15; `uptime` showed the machine booted at 21:43, when the owner's
+  message arrived). A background task or agent does not count as busy (they died with it on 7 Dec); a turn does (s20 ran 3 h busy).
+  Rule: the session that starts a detached import stays in its turn until the run ends, calling
+  `TZ=Australia/Sydney python3 tools/watch_import.py <batch>` in the FOREGROUND again and again (each call blocks up to 9 min, returns early
+  on a step change, and restarts the driver from its last step via work/<batch>/start.sh if it finds it dead). Messages from the owner
+  still reach the running turn. Scheduled check-ins (:09 and :39 for b25) stay as the fallback if the turn ends anyway.
 ## Imports never hold up flag fixes: the import hold (18 Nov)
 Owner 18 Nov: "We have to find a way for imports to be independent of flag checking, it shouldn't stall flagging and checking".
 An import writes into the shared questions.db step by step, and every publish rebuilds the bank from the whole database. So at the
