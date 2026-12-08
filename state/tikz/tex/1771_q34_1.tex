@@ -5,7 +5,15 @@
 \draw[fill=black!45] (22,111) -- (120,6) -- (350,6) -- (252,111) -- cycle;
 \draw[fill=black!35] (252,111) -- (350,6) -- (350,161) -- (252,266) -- cycle;
 \draw[fill=black!20] (22,111) rectangle (252,266);
-\draw[fill=black!10] (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
+% hole: floor, back wall and the darker left wall show its depth (checker 9 Dec)
+\fill[black!12] (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
+\begin{scope}
+\clip (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
+\fill[black!28] (165,39) -- (240,39) -- (240,62) -- (165,62) -- cycle;
+\fill[black!70] (135,74) -- (165,39) -- (165,62) -- (135,97) -- cycle;
+\draw (165,39) -- (165,62) -- (240,62);
+\end{scope}
+\draw (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
 \node[rotate=33,font=\footnotesize] at (135,190) {CHOCOLATES};
 \end{tikzpicture}
 \end{document}
