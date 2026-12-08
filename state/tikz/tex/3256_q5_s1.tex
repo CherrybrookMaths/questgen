@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.7cm,y=6cm]
+  % y = 1/(9 - x^2); vertical asymptotes x = -3, 3; horizontal asymptote y = 0; y-intercept 1/9
+  \draw[->] (-6.6,0) -- (6.8,0) node[right] {$x$};
+  \draw[->] (0,-0.62) -- (0,0.68) node[above] {$y$};
+  \draw[aux] (-3,-0.6) -- (-3,0.62);
+  \draw[aux] (3,-0.6) -- (3,0.62);
+  \draw[<->, line width=0.9pt, smooth, samples=80, domain=-2.82:2.82] plot (\x,{1/(9-\x*\x)});
+  \draw[<->, line width=0.9pt, smooth, samples=80, domain=3.18:6.4] plot (\x,{1/(9-\x*\x)});
+  \draw[<->, line width=0.9pt, smooth, samples=80, domain=-6.4:-3.18] plot (\x,{1/(9-\x*\x)});
+  \node[pt] at (0,0.1111) {};
+  \node[anchor=south west, inner sep=2pt] at (0.05,0.115) {$\dfrac{1}{9}$};
+  \node[anchor=north west, inner sep=2pt] at (-3,0) {$-3$};
+  \node[anchor=north east, inner sep=2pt] at (3,0) {$3$};
+  \node[anchor=north east, inner sep=2pt] at (0,0) {$O$};
+  \node[anchor=south east] at (-3.1,0.45) {$x=-3$};
+  \node[anchor=south west] at (3.1,0.45) {$x=3$};
+\end{tikzpicture}
+\end{document}

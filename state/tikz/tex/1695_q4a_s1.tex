@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=2.2cm,y=1.2cm]
+  % a = -0.2 pi^2 cos(pi t / 2), 0 <= t <= 4; amplitude 0.2 pi^2 ~ 1.97
+  \draw[->] (-0.15,0) -- (4.45,0) node[right] {$t$};
+  \draw[->] (0,-2.45) -- (0,2.6) node[above] {$a$};
+  \draw[line width=0.9pt, smooth, samples=120, domain=0:4] plot (\x,{-1.974*cos(90*\x)});
+  \draw[aux] (0,1.974) -- (2,1.974);
+  \draw[aux] (2,0) -- (2,1.974);
+  \draw[aux] (0,-1.974) -- (4,-1.974);
+  \draw[aux] (4,0) -- (4,-1.974);
+  \foreach \p in {(0,-1.974),(1,0),(2,1.974),(3,0),(4,-1.974)} \node[pt] at \p {};
+  \node[anchor=south east, inner sep=2pt] at (1,0) {$1$};
+  \node[anchor=south west, inner sep=2pt] at (3,0) {$3$};
+  \node[anchor=north, inner sep=3pt] at (2,0) {$2$};
+  \node[anchor=south, inner sep=3pt] at (4,0) {$4$};
+  \node[anchor=east] at (-0.05,1.974) {$0.2\pi^2$};
+  \node[anchor=east] at (-0.05,-1.974) {$-0.2\pi^2$};
+  \node[anchor=south west] at (2.05,1.974) {$\left(2,\,0.2\pi^2\right)$};
+  \node[anchor=north west] at (4.02,-1.974) {$\left(4,\,-0.2\pi^2\right)$};
+  \node[anchor=west] at (2.6,1.2) {$a=-0.2\pi^2\cos\!\left(\dfrac{\pi}{2}t\right)$};
+\end{tikzpicture}
+\end{document}
