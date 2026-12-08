@@ -113,6 +113,13 @@ if not os.path.exists(paths.S + 'work/sample_locked.json'): W('work/sample_locke
 qids = {r['id'] for r in db.execute('select id from questions')}
 untri = [q for q in qids if str(q) not in tri]
 if untri: I(f'{len(untri)} questions have no triage entry (pilot questions predate triage; new imports must have one)')
+# 9 Dec (owner: "yes go ahead with all three"): v418 published b25's 575 questions with no triage entry (Review had no tiers for them).
+# A paper in a lane batch must be triaged; only the pre-lane pilot papers may have none.
+try:
+    _lane = {i for _v in json.load(open(paths.S + 'work/batches.json'))['lanes'].values() for _b in _v.get('batches', []) for i in _b}
+    _ut = sorted({r[0] for r in db.execute('select document_id, id from questions') if r[0] in _lane and str(r[1]) not in tri})
+    if _ut: B(f'{len(_ut)} lane paper(s) have questions with no triage entry (run tools/triage.py): {", ".join(map(str, _ut[:12]))}')
+except Exception as _e: W(f'lane triage check could not run: {_e}')
 
 # 4. Bank build freshness
 if max(mt(paths.S + 'work/triage.json'), mt(DB), mt(paths.S + 'tikz/all_results.json')) > mt(P + 'site/data/bank.json') + 1:

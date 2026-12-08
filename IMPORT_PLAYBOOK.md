@@ -29,7 +29,7 @@ Run one batch at a time, about 9 papers per batch.
 | 5 | Solutions | solution formatting (SOLUTION_SPEC), missing solutions, inferred criteria | Every part has a solution and criteria |
 | 6 | Redraw diagrams | DIAGRAM_SPEC agents → `tikz/result_<batch>_*.json` → **`apply_diagrams.py` on every result file** → `tikz_render.sh` | `batch_check` shows no unmerged redraws |
 | 7 | Verify | `prep_verify.py`, workflow `batch-verify` (VERIFY_SPEC), `render_audit.js` | `verify_out_*.json` for every question |
-| 8 | Triage | `triage.py` | No `pending` questions |
+| 8 | Triage | `triage.py` (keeps every existing entry; only the batch's new questions get tiers, 9 Dec; never `--all` in an import) | No `pending` questions, and every question of the batch has an entry |
 | 9 | Build | `build_bank.py` | `bank.json` and every `svg/<doc>.json` are rebuilt |
 | 10 | Check | **`bash tools/prepublish.sh`**: build, export sources, page test, `batch_check.py` (see "Pre-publish page test" below) | It exits 0: every page check passed and 0 blockers. Publish exactly what `python3 tools/publish_set.py` lists (`--json` for the `files` map; its null entries delete files the artifact no longer needs, keep them), then `batch_check.py --mark-published` |
 | 11 | Publish | Artifact publish of review.html plus **every** changed data file in one call (and any changed `site/vendor/` file: the map is `files` in tools/vendor_manifest.json), then `batch_check.py --mark-published` | The manifest is recorded |
@@ -361,6 +361,23 @@ Each of these happened. `batch_check.py` catches the ones a script can catch.
 - **Solution figures recorded but never cut** (16 Nov, Batch 6). Two parsers listed solution figures by bbox without writing the PNG, so prep_batch left them out of every diagram group. Rule: after load, every `solution_figures` entry has its crop in `figures/` (crop any missing from its `source_pdf` page and bbox) before prep_batch.
 - **Solution sketches cut but never attached** (17 Nov, Batch 7, Abbotsleigh AT1: 7 of the school's sketches were in solution_figures with no `\exfigure` in any solution; the formatter then flagged "needs drawn solution" and Write missing solutions asked for a new drawing of one that existed). Rule: after load, list every `<doc>_q*_s*` figure no solution references and attach it before the text step.
 - **tables.py ran over the whole database** (16 Nov, Batch 6, via post_load.py): it re-converted the owner's display array in 2025 HSC Q8 ("the four integrals are a 2x2 layout ... not a table") and an approved solution's sign tables (reverted). Rule: after post_load, diff the older papers' text against the pre-batch backup; anything changed outside the batch is reverted unless the owner asked for it. **It happened again on 17 Nov (Batch 7: the same 2025 HSC Q8 and sign tables, plus a Batch 6 solution): fixed at the source; tables.py now takes doc ids and post_load.py passes the batch.**
+- **An import's full re-triage reopened finished batches; a batch-mode run was published with no names and no tiers** (9 Dec, b25 /
+  v418). Owner, seeing Batches 3 and 11 open again: "why are batches 3 and 11 open again?"; to the three fixes: "yes go ahead with all
+  three, I'll get the checker to leave batch 3 and 11 alone and to start on batch 22". What happened:
+  - a full `triage.py` run during b25 moved 80 tiers on 56 papers already in Review (new spot-check picks on cleared papers);
+  - b25 was never written into the run log (state/work/import/batches.json), and triage took Advanced papers only from there, so its
+    24 papers (and 1763/1772, swapped into Batch 20 on 13 Nov without a run-log update) had no tiers;
+  - exam_name.py could not name them (no school_formal / task_code), so v418 showed 24 blank labels;
+  - doc 567 (Baulkham Hills "H1 Adv 2024") had the same label as doc 566, so Review merged the two papers into Batch 3's row.
+  Fixed 9 Dec: v417's tiers put back on every other paper; b25 named; 567 -> "2025 Baulkham Hills High School AT1" and 1761 (cover
+  "HSC Assessment Task 1 2025") -> "2026 Baulkham Hills High School AT1" (graduation-year rule, exam_name.py); triage run for the
+  new papers only. Rules:
+  - `triage.py` keeps every existing entry by default and takes every lane paper with questions (tools/triage.py); `--all` re-triages
+    everything and is never run during an import;
+  - after naming, no two papers of a course share a label (Review groups papers by label): check
+    `select course, display_label, count(*) from documents ... group by 1, 2 having count(*) > 1` before the publish;
+  - a batch is not released until exam_name.py reports 0 papers needing attention and triage has an entry for every question of the
+    batch (the driver stops at `cost`; naming, triage and homes are the session's steps after it).
 - **Parallel diagram groups corrupted overlay_scores.json** (16 Nov). overlay.py rewrites one shared file; seven groups at once left trailing data. Rule: groups score into their own work/ file, or run overlay.py after the groups finish.
 
 ### Tables (owner flags, 12 Nov)

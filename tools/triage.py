@@ -8,7 +8,9 @@ Every imported question gets q.tri in bank.json (merged by build_bank.py):
   why   plain-English reasons; look: what to check; ok_figs / ok_sols: redraws and Claude-written solutions cleared
   automatically; chk_figs: redraws that need a look.
 Inputs: database, work/verify/render.json (render_audit.js), work/*/verify_out_*.json, tikz/all_results.json.
-Usage: python3 triage.py  -> work/triage.json and a summary."""
+Usage: python3 triage.py  -> work/triage.json and a summary. Questions already triaged keep their entry (9 Dec, see --keep-tiers below);
+       python3 triage.py --refresh <qid,...>  also takes this run's entry for those questions;
+       python3 triage.py --all  re-triages every question (moves tiers on papers already in Review: never during an import)."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
 import sqlite3, json, glob, re, os, hashlib, collections, sys
 import pymupdf
@@ -21,7 +23,10 @@ DOCS = [i for b in S['batches'] for i in b['ids']]
 # that are in the database (work/batches.json, tools/batches.py).
 _L = json.load(open(paths.S + 'work/batches.json'))['lanes'] if os.path.exists(paths.S + 'work/batches.json') else {}
 _have = {r[0] for r in db.execute('select distinct document_id from questions')}
-DOCS += [i for ln, v in _L.items() if not ln.startswith('advanced|') for b in v.get('batches', []) for i in b if i in _have and i not in DOCS]
+# 9 Dec (owner, on Batches 3 and 11 reopening and b25 showing no tiers: "yes go ahead with all three"): Advanced lane papers too. The
+# batch-mode run b25 (24 papers) and 1763/1772 (imported with Batch 20 in place of two dropped papers) were never written into the run
+# log, so triage skipped them and Review had no tiers for them. Every lane paper with questions is triaged, whatever the run log says.
+DOCS += [i for ln, v in _L.items() for b in v.get('batches', []) for i in b if i in _have and i not in DOCS]
 render = {x['id']: x['err'] for x in json.load(open(paths.S + 'work/verify/render.json'))['problems']} if os.path.exists(paths.S + 'work/verify/render.json') else {}
 render_done = os.path.exists(paths.S + 'work/verify/render.json')
 ver = {}
@@ -151,7 +156,10 @@ for doc, ids in by.items():
 # only put back the reasons in full (owner 24 Nov: "the why this is here box get cut off": the reasons were cut at 200-240
 # characters). A reason of the last run that this run has in full is replaced; any other reason, the tier and the lists stay.
 # --refresh <qid,qid,...> takes this run's whole entry for those questions (a fix that changed what their reasons should say).
-if '--keep-tiers' in sys.argv:
+# 9 Dec, owner: "yes go ahead with all three" (fix 3: an import's triage touches only the papers being imported). The b25 publish ran
+# a full re-triage: 80 tiers on 56 papers already in Review moved (Batches 3 and 11 reopened). Keeping tiers is now the DEFAULT; only
+# questions with no entry yet get this run's tier. A full re-triage of every paper needs --all (never during an import).
+if '--keep-tiers' in sys.argv or '--all' not in sys.argv:
     ref = set(sys.argv[sys.argv.index('--refresh') + 1].split(',')) if '--refresh' in sys.argv else set()
     kept, longer = {}, 0
     for k, v in OLD.items():
