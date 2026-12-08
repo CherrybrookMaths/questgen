@@ -11,9 +11,12 @@
 \draw[->] (309,191) ++(0:135) arc[start angle=0, end angle=-28, radius=135];
 \draw[->] (20,325) -- (78,325);
 \draw[->] (437,340) -- (505,340);
-\foreach \cx in {99,129,159,189,219,249,279}
-  \node[draw, line width=0.6pt, minimum width=0.33cm, minimum height=0.14cm, inner sep=0pt] at (\cx,349) {};
-\foreach \t in {90,79,68,57,46,35,24}
-  \node[draw, line width=0.6pt, minimum width=0.33cm, minimum height=0.14cm, inner sep=0pt, rotate=90-\t] at ($(309,191)+(\t:158)$) {};
+% checker 9 Dec: "add wheels to the trail" -> cars raised to sit on two wheels each
+\foreach \cx in {99,129,159,189,219,249,279}{
+  \node[draw, line width=0.6pt, minimum width=0.33cm, minimum height=0.14cm, inner sep=0pt] at (\cx,343.5) {};
+  \draw (\cx-8,353.5) circle (4.5); \draw (\cx+8,353.5) circle (4.5);}
+\foreach \t in {90,79,68,57,46,35,24}{
+  \node[draw, line width=0.6pt, minimum width=0.33cm, minimum height=0.14cm, inner sep=0pt, rotate=90-\t] at ($(309,191)+(\t:152.5)$) {};
+  \draw ($(309,191)+(\t-2.82:162.5)$) circle (4.5); \draw ($(309,191)+(\t+2.82:162.5)$) circle (4.5);}
 \end{tikzpicture}
 \end{document}

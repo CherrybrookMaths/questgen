@@ -7,7 +7,8 @@
 \draw[aux] (H) -- (F); \draw[aux] (H) -- (G); \draw[aux] (H) -- (A); \draw[aux] (H) -- (B); \draw[aux] (H) -- (C);
 \draw (A) -- (C) -- (B) -- cycle;
 \draw[->] (290,370) -- (372,240);
-\draw (313,309) -- (313,291) -- (333,284) -- (353,291) -- (353,310);
+% right angles HCA and HCB: each marker has sides of 22 along CH and along CA / CB (checker 9 Dec: "fix the right angle markers")
+\draw ($(C)!0.2794cm!(A)$) -- ++(0,-22) -- ($(C)!0.2794cm!(H)$) -- ($(C)!0.2794cm!(B)+(0,-22)$) -- ($(C)!0.2794cm!(B)$);
 \draw[->] plot[domain=128:153.3,samples=25] ({333+118*cos(\x)},{65+118*sin(\x)});
 \draw[->] plot[domain=34.5:62.7,samples=25] ({333+120*cos(\x)},{65+120*sin(\x)});
 \node at (330,43) {$H$};

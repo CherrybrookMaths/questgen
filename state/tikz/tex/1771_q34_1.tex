@@ -5,13 +5,13 @@
 \draw[fill=black!45] (22,111) -- (120,6) -- (350,6) -- (252,111) -- cycle;
 \draw[fill=black!35] (252,111) -- (350,6) -- (350,161) -- (252,266) -- cycle;
 \draw[fill=black!20] (22,111) rectangle (252,266);
-% hole: floor, back wall and the darker left wall show its depth (checker 9 Dec)
-\fill[black!12] (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
+% hole: a grey back wall and a darker left wall that both run down out of sight, no floor (checker 9 Dec:
+% "the left and right sides of the center hole should extend down. there shouldnt be a lighter bottom part in that hole")
 \begin{scope}
 \clip (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
-\fill[black!28] (165,39) -- (240,39) -- (240,62) -- (165,62) -- cycle;
-\fill[black!70] (135,74) -- (165,39) -- (165,62) -- (135,97) -- cycle;
-\draw (165,39) -- (165,62) -- (240,62);
+\fill[black!28] (135,39) rectangle (240,74);
+\fill[black!70] (135,74) -- (165,39) -- (165,74) -- (135,109) -- cycle;
+\draw (165,39) -- (165,74);
 \end{scope}
 \draw (135,74) -- (165,39) -- (240,39) -- (210,74) -- cycle;
 \node[rotate=33,font=\footnotesize] at (135,190) {CHOCOLATES};

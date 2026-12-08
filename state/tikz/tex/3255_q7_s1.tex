@@ -7,7 +7,9 @@
 \treecolumns{2}%
 \begin{tikzpicture}
   \treeroot{r}{0cm}
-  \treenode{b}{1}{1.9cm}{Bella plays}
+  % checker 9 Dec: "Bella plays" centred between its branches, not left-aligned in the column
+  \treenode{b}{1}{1.9cm}{}
+  \node[tree outcome, anchor=mid] at ({\treeX{1}+0.5*\treeW{1}},1.9cm) {Bella plays};
   \treenode{n}{1}{-1.9cm}{Bella doesn't play}
   \treenode{bw}{2}{2.9cm}{$W$}
   \treenode{bd}{2}{1.9cm}{$D$}
