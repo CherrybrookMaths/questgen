@@ -253,5 +253,23 @@
   },
   "notes": "Import b25 (Advanced 20-22, batch mode, started 21:08) running in another session: added Night run to progress/jobs beside it. Lock free (v417 released 13:26); taken 22:12, released 22:26 'nothing to publish'. Restored questions_20261208-1324 (= v417); all flag scripts and deltas b22-b24, s20, s21 already in. Fetched 63 files + 40 asset packs (first paths read hit the 64 MB per-call cap: 2 calls). No requests. Rescan by subagent, one ancestors query (72 pages, 7,104 items): 6,056 PDFs, 0 new, 0 moved, 0 copies, 31 missing (same). Reviews export 8 pages (7,540) + difficulty 225 by subagent. Images 0 cleared. Difficulty: DB byte-identical. Rebuilt bank differed only in build stamp/src hash: reverted to the published copies. Lean: 0 CSS; reviewer 1 duplication finding -> note lean-20261208; ticked verify-other-json-1207 (fixed 14955af, v417 published). Nothing changed -> no publish, no backup. Full page test 305/305 (440 s, --jobs 4).",
   "effort": "light: nothing changed; the folder walk and the exports are most of the tokens (delegated)"
+ },
+ {
+  "night": "2026-12-09",
+  "started": "2026-12-09T22:11+11:00",
+  "finished": "2026-12-09T22:40+11:00",
+  "minutes": {
+   "setup_restore_fetch": 8,
+   "requests": 0,
+   "folder_rescan": 4,
+   "images": 6,
+   "difficulty": 1,
+   "lean": 2,
+   "prepublish_publish": 2,
+   "full_page_test": 8,
+   "backup_push": 1
+  },
+  "notes": "No import running. Lock taken 22:12, released 22:31 'nothing published: prepublish blocked'. Restored questions_20261209-1250 (= v424); every flag script and delta b22-b25, s20, s21 already in. GitHub lacks the v424 publish commit (0b1f1a4, flag session 9 Dec 12:51: 'GitHub push refused'), so this checkout's site/data/assets.json and publish manifest were v423's: 3 asset ids 404'd; took the live data/assets.json and fetched the 40 live packs; 5 page-scan packs (1769,1976,2098,2149,3253) the live page dropped in v424 are still in the stale manifest and cannot be fetched or archived here. No requests. Rescan: ancestors query, 8 pages of 1000 (7,104 items): 6,056 PDFs, 0 new, 0 moved, 0 copies, 31 missing (same as before). image_lifecycle: 4 papers cleared (1696,3247,3248,3250), 18 crops and 31 overlays dropped (not published). Difficulty: 225 ratings already in the DB, unchanged. Lean: 0 CSS; reviewer found 3 items in 9 Dec tools diff (Next up note). Prepublish: page test 79/79 but 4 blockers (stale checkout: last publish from another session, 5 missing img packs, cmp/g0 differs, crop/g0 re-upload) -> not published. Full page test 304 passed, 1 failed (review: the Inbox summary lists 1763 and 1772). DB unchanged: no backup. Local site/ changes discarded.",
+  "effort": "medium: routine steps, plus diagnosing the stale-checkout blockers; the reviews export (8,012 docs, 9 pages) went to a subagent to save context."
  }
 ]
