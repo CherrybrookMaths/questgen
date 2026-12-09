@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-5,5} {
+  \draw[black!35,line width=0.6pt] ({297+41.4*\i},15) -- ({297+41.4*\i},525);
+  \draw[black!35,line width=0.6pt] (40,{269-41.2*\i}) -- (555,{269-41.2*\i});
+}
+\draw (40,269) -- (555,269);
+\draw (297,15) -- (297,525);
+\draw[line width=0.9pt,<->] (236.1,4.9) -- (393.5,474.6);
+\node[pt] at (297,186.6) {};
+\node[pt] at (324.6,269) {};
+\node[anchor=east,inner sep=1pt] at (289,187) {$2$};
+\node[anchor=north,inner sep=1pt] at (313,274) {$\dfrac{2}{3}$};
+\node[anchor=west,inner sep=1pt] at (405,515) {$y=2-3x$};
+\begin{scope}[every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[anchor=north east] at (88,273) {$-5$};
+\node[anchor=north east] at (293,273) {$0$};
+\node[anchor=north east] at (502,273) {$5$};
+\node[anchor=south east] at (293,60) {$5$};
+\node[anchor=south east] at (293,473) {$-5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

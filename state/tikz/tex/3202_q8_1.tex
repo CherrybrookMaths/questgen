@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\tickmark}[2]{\coordinate (m) at ($(#1)!0.5!(#2)$); \draw ($(m)!0.15cm!90:(#2)$) -- ($(m)!0.15cm!-90:(#2)$);}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (735,45); \coordinate (B) at (985,475);
+  \coordinate (C) at (477,475); \coordinate (D) at (48,220);
+  \draw (D) -- (A) -- (B) -- (C) -- (D);
+  \draw (C) -- (A);
+  \tickmark{D}{C}\tickmark{C}{A}\tickmark{A}{B}\tickmark{C}{B}
+  \draw (451.2,459.7) -- (466.6,434) -- (492.5,449.3);
+  \node at (740,22) {$A$};
+  \node at (1012,483) {$B$};
+  \node at (463,507) {$C$};
+  \node at (27,220) {$D$};
+  \node at (910,233) {$1$};
+\end{tikzpicture}
+\end{document}

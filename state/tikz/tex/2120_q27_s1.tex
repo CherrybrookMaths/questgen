@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % minor grid (every 0.2), skipping major positions
+  \foreach \k in {-6,...,32} {\pgfmathtruncatemacro\m{mod(\k+100,5)}\ifnum\m=0\else
+    \draw[black!12,line width=0.3pt] ({146+18.4*\k},20)--({146+18.4*\k},1045);\fi}
+  \foreach \k in {-4,...,51} {\pgfmathtruncatemacro\m{mod(\k+100,5)}\ifnum\m=0\else
+    \draw[black!12,line width=0.3pt] (30,{963-18.24*\k})--(738,{963-18.24*\k});\fi}
+  % major grid
+  \foreach \k in {-1,1,2,3,4,5,6} \draw[black!30,line width=0.5pt] ({146+92*\k},20)--({146+92*\k},1045);
+  \foreach \k in {1,...,10} \draw[black!30,line width=0.5pt] (30,{963-91.2*\k})--(738,{963-91.2*\k});
+  % axes
+  \draw[<->] (30,963)--(740,963);
+  \draw[<->] (146,1045)--(146,30);
+  % labels
+  \node[font=\footnotesize] at (42,985) {$-1$};
+  \node[font=\footnotesize] at (126,985) {$0$};
+  \foreach \k in {1,...,6} \node[font=\footnotesize] at ({146+92*\k},985) {$\k$};
+  \foreach \k in {1,2,3,4,5,7,8,9,10} \node[font=\footnotesize,anchor=east] at (137,{963-91.2*\k}) {$\k$};
+  \node[font=\footnotesize,anchor=west] at (152,{963-91.2*6}) {$6$};
+  % curve
+  \draw[<->,line width=0.9pt,smooth,samples=90,domain=-1.02:5.8] plot ({146+92*\x},{963-91.2*5*2^(-\x)});
+  \node[font=\large] at (487,750) {$y=5\left(2^{-x}\right)$};
+\end{tikzpicture}
+\end{document}

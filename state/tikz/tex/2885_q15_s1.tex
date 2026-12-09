@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.0033cm,y=1.0033cm]
+  % light grey grid
+  \draw[black!30, line width=0.4pt, dash pattern=on 0.6pt off 1.2pt] (-8.0,-6.0) grid (7.0,6.0);
+  % axes
+  \draw[->] (-8.3,0) -- (7.35,0) node[right] {$x$};
+  \draw[->] (0,-6.55) -- (0,6.3) node[above] {$y$};
+  % asymptote
+  \draw[aux] (-4.5,6.3) -- (-4.5,-6.0);
+  \node[anchor=north] at (-4.5,-6.1) {$x=-\dfrac{9}{2}$};
+  % ticks
+  \draw (-5,0.1) -- (-5,-0.1);
+  \node[anchor=north] at (-5,-0.12) {$-5$};
+  \node[anchor=north west, inner sep=1pt] at (-3.98,-0.1) {$-4$};
+  % curve y = log_3(2x+9), parametrised by y
+  \draw[line width=0.9pt, <->, smooth, samples=90, domain=-3.9:2.73, variable=\t]
+    plot ({(3^(\t)-9)/2}, {\t});
+  \fill (-4,0) circle (2pt);
+  \fill (0,2) circle (2pt);
+  \node[anchor=north west, inner sep=1pt] at (0.08,1.9) {$2$};
+\end{tikzpicture}
+\end{document}

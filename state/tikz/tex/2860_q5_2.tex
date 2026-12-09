@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \node[font=\small] at (57,51) {B.};
+  \draw[->] (60,258) -- (490,258) node[right=1pt, font=\small] {$x$};
+  \draw[->] (275,436) -- (275,47) node[above=1pt, font=\small] {$y$};
+  \draw[line width=0.9pt, <->, smooth, samples=90, domain=93.3:441] plot (\x, {258 - 61.05*((\x-130)/100)^2*((\x-370)/100)^3});
+\end{tikzpicture}
+\end{document}

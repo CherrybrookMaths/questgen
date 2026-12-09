@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (82,216) -- (517,216) node[right=1pt, font=\scriptsize] {$x$};
+  \draw[->] (297,385) -- (297,33) node[above=1pt, font=\scriptsize] {$y$};
+  \draw[line width=0.9pt, smooth, samples=90, domain=124:493] plot (\x, {216 - 64.94*((\x-160)/100)*((\x-333)/100)*((\x-450)/100)});
+  \node[pt] at (230.1,113) {};
+  \node[pt] at (398.6,268.2) {};
+  \node[font=\scriptsize] at (223,90) {$(-3,\,5)$};
+  \node[font=\scriptsize] at (393,292) {$(3,\,-4)$};
+  \node[font=\scriptsize] at (139,235) {$-5$};
+  \node[font=\scriptsize] at (284,235) {$O$};
+  \node[font=\scriptsize] at (327,235) {$1$};
+  \node[font=\scriptsize] at (457,233) {$4$};
+\end{tikzpicture}
+\end{document}

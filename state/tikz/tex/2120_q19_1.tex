@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (366,318);
+  \coordinate (B) at (85,183);
+  \coordinate (C) at (647,183);
+  \coordinate (D) at (366,536);
+  \draw (B) arc[start angle=-154.34,end angle=-25.66,radius=311.74];
+  \draw (B) -- (D) -- (C);
+  \draw[aux] (B) -- (A) -- (C);
+  \draw[aux] (A) -- (D);
+  \draw ($(A)+(-25.66:25)$) arc[start angle=-25.66,end angle=-154.34,radius=25];
+  \node[left,font=\small] at (B) {$B$};
+  \node[right,font=\small] at (C) {$C$};
+  \node[font=\small] at (346,338) {$A$};
+  \node[below,font=\small] at (D) {$D$};
+  \node[font=\small] at (250,232) {6 cm};
+  \node[font=\small] at (484,232) {6 cm};
+  \node[anchor=south,inner sep=1pt,font=\small] at (366,291) {2.2 rad};
+  \node[anchor=west,font=\small] at (372,410) {4 cm};
+\end{tikzpicture}
+\end{document}

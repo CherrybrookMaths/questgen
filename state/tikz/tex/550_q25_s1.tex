@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (12,326)--(935,326) node[right]{$x$};
+\draw[<->] (474,600)--(474,50) node[above]{$y$};
+% y = f(x), dashed
+\draw[<->,aux,line width=0.9pt] plot[domain=367:702,samples=90,smooth] (\x,{326-81.1*((\x-393)/100)*pow((\x-600)/100,3)});
+% y = f'(x), solid
+\draw[line width=0.9pt] plot[domain=397:690,samples=90,smooth] (\x,{326-33*pow((\x-600)/100,2)*((4*\x-1779)/100)});
+\end{tikzpicture}
+\end{document}

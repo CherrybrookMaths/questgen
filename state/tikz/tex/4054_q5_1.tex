@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\fontsize{10}{12}\selectfont,inner sep=1pt}]
+\draw[<->] (5,232) -- (525,232);
+\draw[<->] (262,438) -- (262,28);
+\foreach \k in {-9,...,-1,1,2,...,9} \draw ({262+25.2*\k},228) -- ({262+25.2*\k},236);
+\foreach \k in {-16,...,-1,1,2,...,16} \draw (258,{232-11.4*\k}) -- (266,{232-11.4*\k});
+\draw[<->,line width=0.9pt] plot[domain=-2.87:2.87,samples=90,smooth] ({262+25.2*\x},{232+11.4*((\x*\x-4)*(\x*\x-4))});
+\node[lab,anchor=north] at (131,241) {$-5$};
+\node[lab,anchor=north] at (390,241) {$5$};
+\node[lab,anchor=north east] at (254,238) {$0$};
+\node[lab,anchor=east] at (254,61) {$15$};
+\node[lab,anchor=east] at (254,118) {$10$};
+\node[lab,anchor=east] at (254,175) {$5$};
+\node[lab,anchor=east] at (184,289) {$-5$};
+\node[lab,anchor=east] at (184,346) {$-10$};
+\node[lab,anchor=east] at (182,403) {$-15$};
+\node[lab,anchor=south] at (262,26) {$y$};
+\node[lab,anchor=west] at (527,232) {$x$};
+\end{tikzpicture}
+\end{document}

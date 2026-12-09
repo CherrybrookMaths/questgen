@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.0185cm,y=0.3086cm]
+  \foreach \x in {-8,...,5} \draw[black!35, line width=0.5pt] (\x,-23)--(\x,10);
+  \foreach \y in {-23,...,10} \draw[black!35, line width=0.5pt] (-8,\y)--(5,\y);
+  \draw[<->] (-8.8,0)--(5.8,0);
+  \draw[<->] (0,-25.1)--(0,11.93);
+  \foreach \x in {-8,...,-1,1,2,...,5} {\draw (\x,-0.41)--(\x,0.41);
+    \node[anchor=north,inner sep=0,font=\footnotesize] at (\x,-1.1) {\halo{$\x$}};}
+  \foreach \y in {-23,...,-1,1,2,...,10} \draw (-0.125,\y)--(0.125,\y);
+  \foreach \y in {-23,-22,-21,-17,-16,...,-1,1,2,...,10}
+    \node[anchor=east,inner sep=0,font=\scriptsize] at (-0.16,\y) {\halo{$\y$}};
+  \foreach \y in {-20,-19,-18}
+    \node[anchor=west,inner sep=0,font=\scriptsize] at (0.16,\y) {\halo{$\y$}};
+  \node[anchor=west,font=\large] at (5.85,0) {$x$};
+  \node[anchor=south,font=\large] at (0,12.3) {$y$};
+  \draw[<->,line width=0.9pt,smooth,samples=90,domain=-7.82:3.83] plot (\x,{\x*\x+4*\x-18});
+\end{tikzpicture}
+\end{document}

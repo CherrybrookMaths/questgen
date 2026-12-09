@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {0,...,16} \draw[black!45,line width=0.4pt] ({17+42*\i},75) -- ({17+42*\i},560);
+\foreach \j in {0,...,11} \draw[black!45,line width=0.4pt] (17,{75+42*\j}) -- (689,{75+42*\j});
+\draw (17,453) -- (735,453);
+\draw (185,62) -- (185,565);
+\node[font=\LARGE] at (187,25) {$x$};
+\node[font=\LARGE] at (775,440) {$t$};
+\node[font=\large] at (164,478) {\halo{$O$}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\def\ox{363}\def\oy{335}\def\ux{55}\def\uy{45}
+\foreach \i in {-6,...,6} {
+  \draw[black!25,line width=0.4pt] ({\ox+\i*\ux},{\oy-6*\uy}) -- ({\ox+\i*\ux},{\oy+6*\uy});
+  \draw[black!25,line width=0.4pt] ({\ox-6*\ux},{\oy+\i*\uy}) -- ({\ox+6*\ux},{\oy+\i*\uy});
+}
+\draw[<->] (10,\oy) -- (715,\oy);
+\draw[<->] (\ox,628) -- (\ox,42);
+\foreach \i in {-6,...,-1,1,2,...,6} {
+  \draw ({\ox+\i*\ux},{\oy-5}) -- ++(0,10);
+  \draw ({\ox-5},{\oy-\i*\uy}) -- ++(10,0);
+}
+\foreach \i in {-6,-4,-2,2,4,6} {
+  \node[below,font=\footnotesize,inner sep=2pt] at ({\ox+\i*\ux},{\oy+6}) {$\i$};
+  \node[left,font=\footnotesize,inner sep=2pt] at ({\ox-6},{\oy-\i*\uy}) {$\i$};
+}
+\draw (\ox,\oy) circle (7);
+\node[right,inner sep=2pt] at (715,\oy) {$x$};
+\node[above,inner sep=1pt] at (\ox,42) {$y$};
+% asymptote x=-1
+\draw[aux] ({\ox-\ux},{\oy-6.3*\uy}) -- ({\ox-\ux},{\oy+6*\uy});
+% branches
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-6:-1.1667,variable=\t] plot ({\ox+\ux*\t},{\oy+\uy/(\t+1)});
+\draw[line width=0.9pt,->] ({\ox-\ux},\oy) -- ({\ox+5*\ux},{\oy-6*\uy});
+\node[pt] at ({\ox-\ux},\oy) {};
+\node[pt] at (\ox,{\oy-\uy}) {};
+\end{tikzpicture}
+\end{document}

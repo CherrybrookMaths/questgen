@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.3747cm,y=0.3747cm]
+  \foreach \v in {-10,...,11} {\draw[black!18,line width=0.4pt] (\v,-10.9)--(\v,11); }
+  \foreach \v in {-10,...,11} {\draw[black!18,line width=0.4pt] (-10.7,\v)--(11.1,\v);}
+  \foreach \v in {-10,-5,5,10} {\draw[black!50,line width=0.5pt] (\v,-10.9)--(\v,11); \draw[black!50,line width=0.5pt] (-10.7,\v)--(11.1,\v);}
+  \draw[<->] (-11.2,0)--(11.4,0) node[anchor=west] {$x$};
+  \draw[<->] (0,-10.9)--(0,11.2) node[anchor=south] {$y$};
+  \foreach \v in {-10,-5,10} {\node[anchor=north,font=\small,inner sep=1pt] at (\v-0.15,-0.35) {$\v$};}
+  \node[anchor=north,font=\small,inner sep=1pt] at (5.3,-0.35) {$5$};
+  \foreach \v in {-10,-5,5} {\node[anchor=east,font=\small,inner sep=1pt] at (-0.2,\v) {$\v$};}
+  \node[anchor=north,font=\small,inner sep=1pt] at (-0.6,-0.35) {$0$};
+  % y = 6
+  \draw[aux,<->] (-10,6)--(11,6);
+  \draw[aux] (1,6)--(1,0) (7,6)--(7,0);
+  % graph
+  \draw[line width=0.9pt,<->] (-1,10)--(4,0)--(9,10);
+  \node[pt] at (1,6) {}; \node[pt] at (7,6) {};
+  \draw (-0.3,8)--(0.3,8);
+  \node[anchor=east,font=\small,inner sep=1pt] at (-0.4,8.05) {$8$};
+  \node[anchor=south east,font=\small,inner sep=1pt] at (-0.2,6.15) {$6$};
+  \node[anchor=north,font=\small,inner sep=1pt] at (3.9,-0.35) {$4$};
+  \node[anchor=north,font=\small,inner sep=1pt] at (1,-0.35) {$1$};
+  \node[anchor=north,font=\small,inner sep=1pt] at (7,-0.35) {$7$};
+\end{tikzpicture}
+\end{document}

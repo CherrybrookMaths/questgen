@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (52,408);
+  \coordinate (B) at (527,408);
+  \coordinate (A) at (387.88,72.12);
+  \path[shade hatch] (B) arc[start angle=0,end angle=-45,radius=475] -- cycle;
+  \draw (B) -- (O) -- (A) -- cycle;
+  \draw (B) arc[start angle=0,end angle=-45,radius=475];
+  \draw (177,408) arc[start angle=0,end angle=-45,radius=125];
+  \node at (134,370) {$\dfrac{\pi}{4}$};
+  \node[font=\Large] at (22,425) {$O$};
+  \node[font=\Large] at (372,45) {$A$};
+  \node[font=\Large] at (540,433) {$B$};
+\end{tikzpicture}
+\end{document}

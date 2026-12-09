@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\angarc[4]{\draw let \p1=($(#2)-(#1)$), \p2=($(#3)-(#1)$), \n1={atan2(\y1,\x1)}, \n2={atan2(\y2,\x2)} in
+  ($(#1)+(\n1:#4)$) arc[start angle=\n1, end angle=\n2, radius=#4];}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (Q) at (228,57);
+\coordinate (R) at (228,330);
+\coordinate (Y) at (515,330);
+\coordinate (X) at (38,530);
+\draw (Q) -- (R) -- (Y) -- cycle;
+\draw (Q) -- (X) -- (R);
+\draw (X) -- (Y);
+\angarc{Y}{Q}{R}{34pt}
+\angarc{X}{R}{Q}{46pt}
+\angarc{R}{X}{Y}{14pt}
+\node[font=\small] at (446,315) {$45^\circ$};
+\node[font=\small,rotate=57] at (89,450) {$28^\circ$};
+\node[above=2pt] at (Q) {$Q$};
+\node[above left=0pt and 2pt] at (R) {$R$};
+\node[right=2pt] at (Y) {$Y$};
+\node[anchor=north west,inner sep=1pt] at (468,360) {(due east)};
+\node[below left=0pt and 0pt] at (X) {$X$};
+\node[right=1pt] at (228,212) {$80\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

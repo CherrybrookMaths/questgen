@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (12,307) -- (553,307);
+  \draw[<->] (285,568) -- (285,45);
+  \node[font=\large] at (571,308) {$x$};
+  \node[font=\large] at (283,22) {$y$};
+  \draw[line width=0.9pt] (353.5,307) circle (116);
+  \pgfmathsetmacro\ay{307-sqrt(116*116-68.5*68.5)}
+  \node[pt, inner sep=1.4pt] at (285,\ay) {};
+  \node[pt, inner sep=1.4pt] at (469.5,307) {};
+  \node[font=\large] at (263,\ay-12) {$A$};
+  \node[font=\large] at (496,337) {$B$};
+  \node at (673,212) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

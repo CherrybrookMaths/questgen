@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.524cm,y=0.524cm]
+  \foreach \v in {-6.5,-5.5,...,6.5} {\draw[black!15,line width=0.4pt] (\v,-6.5)--(\v,6.5); \draw[black!15,line width=0.4pt] (-6.5,\v)--(6.5,\v);}
+  \foreach \v in {-6,-5,...,6} {\draw[black!15,line width=0.4pt] (\v,-6.5)--(\v,6.5); \draw[black!15,line width=0.4pt] (-6.5,\v)--(6.5,\v);}
+  \foreach \v in {-6,-4,-2,2,4,6} {\draw[black!45,line width=0.5pt] (\v,-6.5)--(\v,6.5); \draw[black!45,line width=0.5pt] (-6.5,\v)--(6.5,\v);}
+  \draw[<->] (-6.75,0)--(6.75,0);
+  \draw[<->] (0,-6.85)--(0,6.7);
+  \node[anchor=south,font=\large] at (-0.3,6.75) {$y$};
+  \foreach \v in {-6,-4,-2,2,4,6} {\node[anchor=north,font=\tiny,inner sep=1pt] at (\v-0.05,-0.18) {$\v$};}
+  \foreach \v in {-6,-4,-2,2,4,6} {\node[anchor=east,font=\tiny,inner sep=1pt] at (-0.12,\v-0.25) {$\v$};}
+  \node[anchor=north east,font=\tiny,inner sep=1pt] at (-0.1,-0.18) {$0$};
+  \draw[line width=0.9pt,<->] plot[domain=-3.76:2.46,smooth,samples=90] (\x,{-(\x+2.4)*(\x-1.1)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (60,248) -- (490,248);
+\draw (258,400) -- (258,90);
+\draw[<->] (308,410) -- (308,25);
+\draw[aux] (258,120.1) -- (308,120.1);
+\draw (252,155) -- (264,155);
+\draw (252,120.1) -- (264,120.1);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-0.783:1.783] plot ({258+100*\x},{248-46.5*(-3*(\x-0.5)^2+2.75)});
+\node[anchor=west] at (494,246) {\large$x$};
+\node[anchor=north west] at (263,159) {$2$};
+\node[anchor=east] at (249,118) {$\dfrac{11}{4}$};
+\node[anchor=north west] at (262,252) {$0$};
+\node[anchor=north west] at (312,252) {$\dfrac{1}{2}$};
+\node[anchor=north east] at (185,254) {$\dfrac{-3+\sqrt{33}}{-6}$};
+\node[anchor=north west] at (434,254) {$\dfrac{-3-\sqrt{33}}{-6}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % minor grid
+  \foreach \i in {-18,...,11} \draw[black!10,line width=0.4pt] ({349+19.2*\i},0) -- ({349+19.2*\i},568);
+  \foreach \j in {-12,...,17} \draw[black!10,line width=0.4pt] (0,{241+19.2*\j}) -- (565,{241+19.2*\j});
+  % major grid
+  \foreach \k in {-3,...,2} \draw[black!30,line width=0.5pt] ({349+96*\k},0) -- ({349+96*\k},568);
+  \foreach \k in {-3,...,2} \draw[black!30,line width=0.5pt] (0,{241-96*\k}) -- (565,{241-96*\k});
+  % axes
+  \draw (0,241) -- (565,241);
+  \draw (349,0) -- (349,568);
+  % labels
+  \foreach \x/\t in {64/-3,160/-2,266/-1,447/1,543/2} \node[font=\small,inner sep=0pt] at (\x,264) {\halo{$\t$}};
+  \node[font=\small,inner sep=0pt] at (333,264) {\halo{$0$}};
+  \foreach \y/\t in {51/2,146/1,337/-1,432/-2,527/-3} \node[font=\small,inner sep=0pt,anchor=east] at (342,\y) {\halo{$\t$}};
+  % curve
+  \draw[line width=0.9pt] plot[domain=-3.34:-0.48, samples=90, smooth] ({349+96*\x},{241-96*((\x+2)*(\x+2)*(\x+2)-1)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeL{3.38cm}
+  \treewidth{1}{Win}\treewidth{1}{Lose}
+  \treecolumns{1}
+  \treeroot{r}{0cm}
+  \treenode{w}{1}{1.84cm}{Win}
+  \treenode{l}{1}{-1.84cm}{Lose}
+  \treebranch{r}{w}{$\dfrac{3}{4}$}
+  \treebranch{r}{l}{}
+  \node[font=\treeoutfont] at (2.04cm,4.13cm) {Quarter final};
+\end{tikzpicture}
+\end{document}

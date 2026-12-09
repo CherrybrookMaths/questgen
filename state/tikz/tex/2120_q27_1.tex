@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \k in {0,...,20} \draw[black!35,line width=0.5pt] ({36+64.9*\k},74)--({36+64.9*\k},730);
+  \foreach \k in {1,...,10} \draw[black!35,line width=0.5pt] (36,{730-65.6*\k})--(1334,{730-65.6*\k});
+  \draw[<->] (8,730)--(1362,730);
+  \draw[->] (685,730)--(685,45);
+  \foreach \k in {0,...,20} \draw ({36+64.9*\k},723)--({36+64.9*\k},737);
+  \foreach \k in {1,...,10} \draw (685,{730-65.6*\k})--(694,{730-65.6*\k});
+  \foreach \k in {-10,...,-1} \node at ({685+64.9*\k},768) {$-\the\numexpr-\k\relax$};
+  \foreach \k in {1,...,10} \node at ({685+64.9*\k},768) {$\k$};
+  \node at (665,768) {$0$};
+  \foreach \k in {1,...,10} \node[anchor=east] at (679,{730-65.6*\k}) {$\k$};
+  \node at (685,20) {$y$};
+  \node at (1380,733) {$x$};
+\end{tikzpicture}
+\end{document}

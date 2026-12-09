@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (65,151) -- (318,151);
+  \draw[->] (192,278) -- (192,15);
+  \draw[line width=0.9pt, domain=-66:66, samples=90, smooth] plot ({192+\x},{151-0.0255*\x*\x});
+  \node[font=\footnotesize] at (36,20) {(C)};
+  \node[font=\footnotesize] at (177,166) {$O$};
+  \node[font=\footnotesize] at (314,163) {$x$};
+  \node[font=\footnotesize] at (182,20) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (P) at (52,-17);
+  \coordinate (X) at (52,-183);
+  \coordinate (Q) at (52,-418);
+  \coordinate (A) at (420,-685);
+  \coordinate (S) at (655,-480);
+  \coordinate (R) at (655,-248);
+  \draw (P) -- (Q) -- (A) -- (S) -- (R) -- (P);
+  \draw (X) -- (R);
+  \draw (Q) -- (S);
+  \draw (A) -- (P);
+  \draw (A) -- (X);
+  \draw (A) -- (R);
+  % right-angle marks
+  \draw (52,-158) -- (77,-161) -- (77,-186);
+  \draw (52,-393) -- (77,-396) -- (77,-421);
+  \draw (52,-393) -- (72,-408) -- (72,-433);
+  \draw (655,-455) -- (630,-452) -- (630,-477);
+  \draw (655,-455) -- (636,-471) -- (636,-496);
+  % angles
+  \pic[draw, angle radius=103*0.0127cm] {angle = P--R--X};
+  \pic[draw, angle radius=99*0.0127cm] {angle = S--A--R};
+  \pic[draw, <-, angle radius=100*0.0127cm] {angle = X--A--Q};
+  \pic[draw, <-, angle radius=228*0.0127cm] {angle = P--A--Q};
+  % labels
+  \node at (27,-17) {$P$};
+  \node at (25,-183) {$X$};
+  \node at (25,-418) {$Q$};
+  \node at (30,-302) {$h$};
+  \node at (420,-708) {$A$};
+  \node at (678,-485) {$S$};
+  \node at (680,-250) {$R$};
+  \node at (523,-217) {$\theta$};
+  \node at (355,-428) {1.6 km};
+  \node at (245,-490) {$47^\circ$};
+  \node at (293,-560) {$35^\circ$};
+  \node at (511,-576) {$38^\circ$};
+\end{tikzpicture}
+\end{document}

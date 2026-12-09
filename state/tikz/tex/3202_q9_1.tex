@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+  \coordinate (A) at (333,50); \coordinate (B) at (100,323);
+  \coordinate (C) at (305,407); \coordinate (D) at (517,323);
+  \draw (A) -- (B) -- (C) -- (D) -- (A) -- (C);
+  \draw (B) -- (D);
+  \node at (333,32) {$A$};
+  \node at (85,325) {$B$};
+  \node at (305,431) {$C$};
+  \node at (533,325) {$D$};
+  \node at (150,385) {$5.1$ cm};
+  \node at (437,390) {$6.3$ cm};
+  \node at (280,372) {$78^\circ$};
+  \node at (420,341) {$35^\circ$};
+\end{tikzpicture}
+\end{document}

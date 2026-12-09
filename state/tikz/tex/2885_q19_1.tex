@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (E) at (50,-268);
+  \coordinate (G) at (364,-33);
+  \coordinate (F) at (600,-423);
+  \draw (E) -- (G) -- (F) -- cycle;
+  \pic[draw, angle radius=79*0.0127cm] {angle = F--E--G};
+  \pic[draw, angle radius=77*0.0127cm] {angle = G--F--E};
+  \node at (364,-10) {$G$};
+  \node at (25,-268) {$E$};
+  \node at (626,-428) {$F$};
+  \node at (172,-127) {7 cm};
+  \node at (537,-213) {10 cm};
+  \node at (165,-247) {$\theta$};
+  \node at (505,-355) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

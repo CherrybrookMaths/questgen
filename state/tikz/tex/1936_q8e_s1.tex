@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9144cm,y=0.3556cm]
+  \draw[<->] (-6.78,0) -- (5.58,0);
+  \draw[<->] (0,-16.7) -- (0,13.8);
+  \foreach \t in {-3,-2,-1,1,2,3,4} \draw (\t,0) ++(0,2.5pt) -- ++(0,-5pt);
+  \foreach \t in {-9,-6,-3,3,6,9} \draw (0,\t) ++(2.5pt,0) -- ++(-5pt,0);
+  \draw[line width=0.9pt, <->, domain=-0.236:4.236, samples=90, smooth] plot (\x, {-3*(\x-2)^2+3});
+  \foreach \t in {-3,-2,-1,2,4} \node[anchor=north] at (\t,-0.35) {$\t$};
+  \node[anchor=south east] at (0.95,0.15) {$1$};
+  \node[anchor=north east] at (2.96,-0.2) {$3$};
+  \foreach \t in {-9,-6,-3,3,6,9} \node[anchor=east] at (-0.1,\t) {$\t$};
+  \node[pt] at (2,3) {};
+  \node[anchor=south west] at (2.12,3.4) {$(2,3)$};
+  \node[anchor=east] at (-0.12,13.3) {$y$};
+  \node[anchor=west] at (5.62,0) {$x$};
+\end{tikzpicture}
+\end{document}

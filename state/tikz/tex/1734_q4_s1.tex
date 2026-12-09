@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->,black!40] (12,276.5)--(385,276.5);
+  \draw[<->] (12,312)--(385,312);
+  \draw[<->] (201,402)--(201,48);
+  \node[anchor=west] at (392,312) {$x$};
+  \node[anchor=south] at (201,38) {$y$};
+  \draw[aux] (126,276.5)--(276,276.5);
+  \draw[aux] (276,276.5)--(276,312);
+  \draw[aux] (307,170)--(307,312);
+  \draw[line width=0.9pt,<->] plot[domain=-1.168:1.168,samples=91,smooth] ({201+106*\x},{312-142*\x*\x*\x*\x});
+  \node[pt] at (307,170) {};
+  \node[pt] at (201,276.5) {};
+  \node at (360,243) {$(1,\ 1)$};
+  \node[anchor=south west] at (204,271) {$0.25$};
+  \node at (636,186) {\textit{DRAWN\ TO\ SCALE}};
+\end{tikzpicture}
+\end{document}

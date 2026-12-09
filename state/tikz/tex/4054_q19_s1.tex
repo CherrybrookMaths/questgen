@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\Large,inner sep=1pt}]
+\draw[<->] (5,580) -- (1072,580);
+\draw[->] (500,1200) -- (500,22);
+\foreach \k in {-6,...,-1,1,2,...,7} \draw ({500+77.5*\k},573) -- ({500+77.5*\k},587);
+\foreach \k in {-7,...,-1,1,2,...,6} \draw (493,{580-78*\k}) -- (507,{580-78*\k});
+\draw[<->,line width=0.9pt] plot[domain=-2.55:2.28,samples=90,smooth] ({500+77.5*\x},{580+78*(\x-2)*(\x+1)*(\x+2)});
+\foreach \p in {(345,580),(422.5,580),(655,580),(500,268)} \node[pt] at \p {};
+\node[lab,anchor=north east] at (338,594) {$-2$};
+\node[lab,anchor=north west] at (432,594) {$-1$};
+\node[lab,anchor=north east] at (646,594) {$2$};
+\node[lab,anchor=south east] at (488,262) {$4$};
+\node[lab,anchor=west] at (522,42) {$y$};
+\end{tikzpicture}
+\end{document}

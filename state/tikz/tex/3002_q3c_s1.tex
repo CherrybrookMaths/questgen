@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\small}]
+\coordinate (A) at (57,178); \coordinate (C) at (190,290); \coordinate (B) at (413,95);
+\draw (A)--(C)--(B);
+\draw[aux] (A)--(B);
+\draw[->] (57,178)--(57,36);
+\draw[aux] (57,178)--(57,310);
+\node at (57,20) {North};
+\draw[->] (413,190)--(413,40);
+\node at (413,25) {North};
+\draw[->] (190,290)--(190,215);
+\node[anchor=south] at (190,213) {North};
+\draw (A) ++(-90:16) arc[start angle=-90,end angle=40.1,radius=16];
+\draw (A) ++(40.1:24) arc[start angle=40.1,end angle=90,radius=24];
+\draw (C) ++(-139.9:22) arc[start angle=-139.9,end angle=-90,radius=22];
+\draw (C) ++(-90:28) arc[start angle=-90,end angle=-41.2,radius=28];
+\draw (B) ++(90:26) arc[start angle=90,end angle=138.8,radius=26];
+\node at (90,142) {$140^\circ$};
+\node at (85,243) {$40^\circ$};
+\node at (164,232) {$40^\circ$};
+\node at (219,230) {$38^\circ$};
+\node at (386,154) {$38^\circ$};
+\node at (116,278) {35 km};
+\node at (322,216) {42 km};
+\node[anchor=east] at (51,180) {$A$};
+\node[anchor=north] at (190,295) {$C$};
+\node[anchor=west] at (420,92) {$B$};
+\node at (492,170) {Not scale};
+\end{tikzpicture}
+\end{document}

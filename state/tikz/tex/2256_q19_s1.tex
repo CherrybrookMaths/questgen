@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (L) at (42,280); \coordinate (M) at (215,150); \coordinate (N) at (435,330);
+  % north lines
+  \draw[->] (L)--(42,68);
+  \draw[->] (M)--(215,28);
+  \node[anchor=west] at (50,70) {$N$};
+  \node[anchor=west] at (223,30) {$N$};
+  % legs
+  \draw (L)--(M)--(N);
+  \draw[aux] (L)--(N);
+  \draw[aux] (M)--(215,235);
+  % 45 deg bearing at L
+  \draw plot[domain=0:53.1,samples=30,smooth] ({42+90*sin(\x)},{280-90*cos(\x)});
+  \node at (72,226) {$45^\circ$};
+  % 120 deg bearing at M
+  \draw plot[domain=0:129.3,samples=40,smooth] ({215+26*sin(\x)},{150-26*cos(\x)});
+  \node[anchor=west] at (250,140) {$120^\circ$};
+  % angles at M from south
+  \draw plot[domain=180:233.1,samples=20,smooth] ({215+36*sin(\x)},{150-36*cos(\x)});
+  \draw plot[domain=129.3:180,samples=20,smooth] ({215+40*sin(\x)},{150-40*cos(\x)});
+  \node[font=\small] at (190,212) {$45^\circ$};
+  \node[font=\small] at (243,212) {$60^\circ$};
+  % lengths
+  \node at (150,245) {$12$};
+  \node at (350,222) {$15$};
+  % points
+  \node at (40,306) {$L$};
+  \node at (196,136) {$M$};
+  \node at (456,343) {$N$};
+\end{tikzpicture}
+\end{document}

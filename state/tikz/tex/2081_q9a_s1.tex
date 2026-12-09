@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{368}\def\oy{311}\def\cx{43}\def\cy{24.6}
+\def\px{172}\def\py{123}
+\foreach \i in {-7,...,20} \draw[black!22,line width=0.4pt] ({\ox+\i*\cx},65) -- ({\ox+\i*\cx},557);
+\foreach \j in {-10,...,10} \draw[black!22,line width=0.4pt] (67,{\oy+\j*\cy}) -- (1228,{\oy+\j*\cy});
+\foreach \i in {-4,4,8,12,16,20} \draw[black!45,line width=0.4pt] ({\ox+\i*\cx},65) -- ({\ox+\i*\cx},557);
+\foreach \j in {-10,-5,5,10} \draw[black!45,line width=0.4pt] (67,{\oy+\j*\cy}) -- (1228,{\oy+\j*\cy});
+\draw[black!45,line width=0.4pt] (67,65) -- (67,557);
+\draw[<->] (8,\oy) -- (1298,\oy) node[right] {$x$};
+\draw[<->] (\ox,588) -- (\ox,35) node[above] {$y$};
+\foreach \k in {-1,1,2,3,4} \draw ({\ox+\k*\px},{\oy-5}) -- ({\ox+\k*\px},{\oy+5});
+\foreach \k in {-1,1} \draw ({\ox-5},{\oy-\k*\py}) -- ({\ox+5},{\oy-\k*\py});
+\draw[line width=0.9pt] plot[domain=-1:4,samples=90,smooth] ({\ox+\x*\px},{\oy-\py*cos(\x*90)});
+\node[below] at ({\ox-\px},{\oy+6}) {$-\dfrac{\pi}{2}$};
+\node[below right,inner sep=2pt] at ({\ox+2},{\oy+2}) {$0$};
+\node[below left,inner sep=2pt] at ({\ox+\px+4},{\oy+6}) {$\dfrac{\pi}{2}$};
+\node[below] at ({\ox+2*\px},{\oy+6}) {$\pi$};
+\node[below right,inner sep=2pt] at ({\ox+3*\px-4},{\oy+6}) {$\dfrac{3\pi}{2}$};
+\node[below] at ({\ox+4*\px},{\oy+6}) {$2\pi$};
+\node[above right,inner sep=2pt] at ({\ox+3},{\oy-\py-6}) {$1$};
+\node[left] at ({\ox-6},{\oy+\py}) {$-1$};
+\end{tikzpicture}
+\end{document}

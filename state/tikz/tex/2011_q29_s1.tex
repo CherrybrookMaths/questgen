@@ -1,0 +1,44 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4712cm,y=0.3975cm]
+  \draw[black!35, line width=0.3pt, dash pattern=on 0.5pt off 1pt]
+    foreach \i in {-31,...,31}{ (\i/2,-15.6) -- (\i/2,15.6) }
+    foreach \j in {-31,...,31}{ (-15.55,\j/2) -- (15.7,\j/2) };
+  \draw[->] (-15.55,0) -- (15.6,0);
+  \draw (0,-15.7) -- (0,0);
+  \draw[->] (0,0) -- (0,15.7);
+  \foreach \i in {1,2,...,15}{
+    \draw (\i,-0.25) -- (\i,0.25);
+    \draw (-\i,-0.25) -- (-\i,0.25);
+    \draw (-0.2,\i) -- (0.2,\i);
+    \draw (-0.2,-\i) -- (0.2,-\i);
+  }
+  \foreach \i in {2,...,15}{
+    \node[below, font=\scriptsize, inner sep=1pt] at (\i,-0.3) {$\i$};
+    \node[below, font=\scriptsize, inner sep=1pt] at (-\i,-0.3) {$\text{--}\i$};
+    \node[left, font=\scriptsize, inner sep=1pt] at (-0.25,-\i) {$\text{--}\i$};
+  }
+  \node[above, font=\scriptsize, inner sep=1pt] at (1,0.3) {$1$};
+  \foreach \i in {1,2,3,9,10,11,12,13,14,15}
+    \node[left, font=\scriptsize, inner sep=1pt] at (-0.25,\i) {$\i$};
+  \foreach \i in {4,...,8}
+    \node[right, font=\scriptsize, inner sep=1pt] at (0.25,\i) {$\i$};
+  \node at (15.25,0.8) {$x$};
+  \node at (0.8,15.1) {$y$};
+  % curves
+  \draw[line width=0.9pt] plot[domain=-2.53:2.53, samples=90, smooth] (\x,{-2.5*\x*\x+1});
+  \draw[line width=0.9pt] (-2.6,-15) -- (0.4,15);
+  % points
+  \foreach \p in {(0,1),(0.6325,0),(-0.6325,0),(-1.1,0),(0,11),(-2,-9)} \fill \p circle (1.6pt);
+  \node[anchor=south west, font=\small, inner sep=1pt] at (0.4,1.6) {$(0,1)$};
+  \node[anchor=south west, font=\small, inner sep=1pt] at (1.45,0.35) {$(0.63,0)$};
+  \node[anchor=south east, font=\small, inner sep=1pt] at (-1.4,0.3) {$(-1.1,0)$};
+  \node[anchor=south east, font=\small, inner sep=1pt] (lm) at (-2.4,3.2) {$(-0.63,0)$};
+  \draw[line width=0.4pt] (lm.south east) -- (-0.7,0.2);
+  \node[anchor=west, font=\small, inner sep=1pt] at (0.35,10.6) {$(0,11)$};
+  \node[anchor=east, font=\small, inner sep=1pt] at (-2.5,-8.4) {$(-2,-9)$};
+  \node[anchor=east, font=\small, inner sep=1pt] at (-1.7,13) {$y=10x+11$};
+  \node[anchor=west, font=\small, inner sep=1pt] at (2.8,-12) {$y=-2.5x^2+1$};
+\end{tikzpicture}
+\end{document}

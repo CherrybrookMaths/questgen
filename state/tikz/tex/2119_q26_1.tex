@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (20,328)--(1145,328);
+  \draw[<->] (197,612)--(197,22);
+  \foreach \k in {-1,1,2,3,4,5,6,7,8,9} \draw ({197+96.6*\k},322)--({197+96.6*\k},334);
+  \foreach \k in {-1,1,2,3,4,5,6,7,9} \node[font=\small] at ({197+96.6*\k},360) {$\k$};
+  \node[font=\small] at (953,360) {$8$};
+  \node[font=\large, anchor=west] at (1147,330) {$x$};
+  \node[font=\large] at (183,22) {$y$};
+  \draw[line width=0.9pt, <->] (113,47) .. controls (140,150) and (175,280) .. (197,328)
+     .. controls (225,390) and (255,423) .. (293,423)
+     .. controls (360,423) and (390,375) .. (437,353)
+     .. controls (489,329) and (530,328) .. (581,328)
+     .. controls (640,328) and (670,320) .. (720,295)
+     .. controls (790,260) and (820,200) .. (869,200)
+     .. controls (920,200) and (945,270) .. (966,328)
+     .. controls (990,394) and (1015,520) .. (1030,612);
+\end{tikzpicture}
+\end{document}

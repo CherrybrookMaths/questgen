@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (15,383)--(662,383);
+\draw[<->] (338,718)--(338,40);
+\node[anchor=west] at (668,386) {$x$};
+\node[anchor=south] at (334,36) {$y$};
+\draw[line width=0.9pt,<->,domain=-2.24:2.24,samples=90,smooth] plot ({338+30*\x},{383-29*(4*\x^3-\x^5)});
+\node[anchor=north east,inner sep=1pt] at (272,391) {$-2$};
+\node[anchor=north west,inner sep=1pt] at (342,391) {$0$};
+\node[anchor=north west,inner sep=1pt] at (405,391) {$2$};
+\end{tikzpicture}
+\end{document}

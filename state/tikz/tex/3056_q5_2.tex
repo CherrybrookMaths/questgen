@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5232cm,y=0.5232cm]
+\draw[black!12,line width=0.3pt] (-6.5,-6.5) grid[step=0.5] (6.5,6.5);
+\draw[black!35,line width=0.4pt] (-6.5,-6.5) grid[step=2] (6.5,6.5);
+\draw[<->] (-6.9,0) -- (6.7,0);
+\draw[<->] (0,-6.6) -- (0,6.8);
+\foreach \k/\d in {-6/0,-4/-0.28,-2/0,2/-0.25,4/0,6/0} {
+  \node[font=\tiny] at (\k+\d,-0.33) {$\k$};
+}
+\foreach \k in {-6,-4,-2,2,4,6} {
+  \node[font=\tiny,anchor=east] at (-0.1,\k) {$\k$};
+}
+\node[font=\tiny] at (0.3,-0.36) {$0$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-5.36:3.81] (\x,{-0.125*(\x*\x*\x+2*\x*\x-8*\x)});
+\node[font=\large,anchor=south] at (0,6.85) {$y$};
+\node[font=\large,anchor=west] at (6.8,0) {$x$};
+\end{tikzpicture}
+\end{document}

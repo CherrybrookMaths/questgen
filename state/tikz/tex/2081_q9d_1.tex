@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (T) at (459,76); \coordinate (A) at (459,388); \coordinate (B) at (185,625); \coordinate (C) at (928,546);
+\fill[black!25] (459,388) -- (449.2,396.5) -- (449.2,383.5) -- (459,375) -- cycle;
+\draw[line width=0.4pt] (449.2,396.5) -- (449.2,383.5) -- (459,375);
+\draw[line width=0.4pt] (471.3,392.2) -- (471.3,379.2) -- (459,375);
+\draw (T) -- (A); \draw (T) -- (B) -- (C) -- cycle; \draw (B) -- (A) -- (C);
+\draw[->] (B) -- (42,728);
+\node[above] at (T) {$T$};
+\node at (485,358) {$A$};
+\node at (157,610) {$B$};
+\node at (948,526) {$C$};
+\node at (21,728) {\textbf{S}};
+\node at (475,238) {$h$};
+\node at (283,505) {$23^\circ$};
+\node at (830,486) {$18^\circ$};
+\node at (484,621) {$200\ m$};
+\node at (798,125) {\textbf{Not to scale}};
+\end{tikzpicture}
+\end{document}

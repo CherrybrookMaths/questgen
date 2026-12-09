@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (153,184);
+\coordinate (B) at ($(O)+(-32:140)$);
+\coordinate (D) at ($(O)+(-92:140)$);
+\coordinate (E) at ($(O)+(28:140)$);
+\coordinate (X) at ($(O)!0.5!(B)$);
+\fill[shade] (D) arc[start angle=-92,end angle=28,radius=140] -- cycle;
+\draw (O) circle[radius=140];
+\draw (D) -- (E);
+\draw (O) -- (B);
+\draw (O) -- (D);
+\coordinate (M1) at ($(O)!0.5!(X)$);
+\coordinate (M2) at ($(X)!0.5!(B)$);
+\draw ($(M1)!4pt!90:(X)$) -- ($(M1)!4pt!-90:(X)$);
+\draw ($(M2)!4pt!90:(B)$) -- ($(M2)!4pt!-90:(B)$);
+\coordinate (P1) at ($(X)!6pt!(O)$);
+\coordinate (P3) at ($(X)!6pt!(D)$);
+\draw (P1) -- ($(P1)+(P3)-(X)$) -- (P3);
+\draw let \p1=($(D)-(O)$), \p2=($(B)-(O)$), \n1={atan2(\y1,\x1)}, \n2={atan2(\y2,\x2)} in
+  ($(O)+(\n2:13pt)$) arc[start angle=\n2, end angle=\n1, radius=13pt];
+\foreach \p in {O,B,D,E,X} \node[pt] at (\p) {};
+\node[above=3pt] at (D) {$D$};
+\node[above right=1pt and 3pt] at (B) {$B$};
+\node[left=3pt] at (O) {$O$};
+\node[below right=1pt and 3pt] at (E) {$E$};
+\node[left=3pt] at ($(O)!0.55!(D)$) {$6$};
+\node at ($(O)+(-65:60)$) {$\theta$};
+\node[below right=0pt and 0pt] at ($(M1)+(5,8)$) {$3$};
+\node at (262,160) {\halo{$3$}};
+\node at (219,111) {\halo{$X$}};
+\end{tikzpicture}
+\end{document}

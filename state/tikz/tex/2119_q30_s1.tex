@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (113,484); t: 9.87 px/unit, E: 4.0 px/unit
+  \begin{scope}[line width=0.4pt]
+  \foreach \t in {-8,-6,-4,-2,2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58,62,64,66,68,72,74}
+    \draw[black!8] ({113+9.87*\t},35) -- ({113+9.87*\t},538);
+  \foreach \e in {-12,-8,-4,4,8,12,16,24,28,32,36,44,48,52,56,64,68,72,76,84,88,92,96,104,108}
+    \draw[black!8] (30,{484-4*\e}) -- (842,{484-4*\e});
+  \foreach \t in {10,20,...,70}
+    \draw[black!25] ({113+9.87*\t},35) -- ({113+9.87*\t},538);
+  \foreach \e in {20,40,...,100}
+    \draw[black!25] (30,{484-4*\e}) -- (842,{484-4*\e});
+  \end{scope}
+  \draw[->] (28,484) -- (858,484);
+  \draw[->] (113,538) -- (113,25);
+  \foreach \t in {10,20,...,70}
+    \node[font=\tiny, inner sep=1pt] at ({119+9.87*\t},498) {\halo{$\t$}};
+  \foreach \e in {20,40,...,100}
+    \node[font=\tiny, anchor=east, inner sep=1pt] at (106,{484-4*\e}) {\halo{$\e$}};
+  \node[font=\normalsize] at (90,32) {$E$};
+  \node[font=\normalsize] at (866,505) {$t$};
+  \draw[line width=0.9pt, smooth, samples=90, domain=-2.3:73.5]
+    plot ({113+9.87*\x},{484-4*(100-90*exp(-0.1*\x))});
+  \node[font=\footnotesize, anchor=base] at (800,66) {\halo{$E(t)=100-90e^{-0.1t}$}};
+\end{tikzpicture}
+\end{document}

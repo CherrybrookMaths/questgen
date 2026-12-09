@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=0.8cm]
+  \draw[->] (-0.4,0) -- (7.2,0) node[right] {$t$ (hours)};
+  \draw[->] (0,-4.8) -- (0,3.1) node[above] {$v$ (km/h)};
+  \draw[line width=0.9pt] (0,2) -- (6,-4);
+  \fill (0,2) circle (2pt);
+  \fill (2,0) circle (2pt);
+  \fill (6,-4) circle (2pt);
+  \node[left] at (-0.08,2) {$(0,2)$};
+  \node[anchor=south west] at (2.1,0.1) {$(2,0)$};
+  \node[right] at (6.1,-4) {$(6,-4)$};
+  \node[anchor=south west] at (4.2,-1.9) {$v=-t+2$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

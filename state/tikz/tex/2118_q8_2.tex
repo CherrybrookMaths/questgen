@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (0,0) rectangle (430,240);
+  % grey shadow band (as on the paper)
+  \fill[black!35] (152,228) -- (152,168) -- (232,168) -- (232,100) -- (320,100) -- (320,31) -- (402,31)
+     -- (402,37) -- (326,37) -- (326,106) -- (238,106) -- (238,174) -- (158,174) -- (158,228) -- cycle;
+  \draw (151,228) -- (151,166) -- (231,166) -- (231,98) -- (319,98) -- (319,29) -- (402,29);
+  % dimension
+  \draw (151,152) -- (227,152);
+  \draw (151,144) -- (151,160);
+  \draw (227,144) -- (227,160);
+  \node[anchor=south, inner sep=1pt, font=\small] at (187,142) {22 cm};
+\end{tikzpicture}
+\end{document}

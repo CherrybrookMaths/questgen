@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (28,207) -- (375,207);
+  \draw[<->] (183,362) -- (183,15);
+  \node[font=\large] at (352,223) {$x$};
+  \node[font=\large] at (168,22) {$y$};
+  \draw[<->,line width=0.9pt] plot[domain=48:237, samples=90, smooth] (\x,{267-0.01869*(\x-160.6)*(\x-160.6)}) -- (365,158);
+\end{tikzpicture}
+\end{document}

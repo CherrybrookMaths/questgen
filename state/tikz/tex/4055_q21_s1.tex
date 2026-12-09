@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \path (5,5) rectangle (1082,1008);
+  \draw[<->] (112,492) -- (975,492) node[anchor=west, inner sep=4pt] {\large $x$};
+  \draw[<->] (315,893) -- (315,123) node[anchor=south, inner sep=4pt] {\large $y$};
+  \foreach \t in {-1,1,2,3,4,5} \draw ({315+125*\t},484) -- ({315+125*\t},500);
+  \draw (307,192) -- (323,192);
+  \draw[line width=0.9pt, <->] plot[domain=-1.25:5.6, samples=90, smooth] ({315+125*\x},{492-20*(\x-3)*(\x-5)*(\x+1)});
+  \node[anchor=west] at (330,192) {\large 15};
+  \node[anchor=north] at (205,500) {\large $-1$};
+  \node[anchor=north] at (672,500) {\large 3};
+  \node[anchor=south] at (918,486) {\large 5};
+\end{tikzpicture}
+\end{document}

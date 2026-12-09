@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (243,455)--(243,15);
+  \draw[->] (22,245)--(465,245);
+  \draw[<->,line width=0.9pt] plot[smooth,domain=203:378,samples=61] (\x,{198-0.02*(\x-290)*(\x-290)});
+  \node[font=\large] at (226,22) {$y$};
+  \node[font=\large] at (455,268) {$x$};
+  \node[font=\large] at (218,270) {$O$};
+\end{tikzpicture}
+\end{document}

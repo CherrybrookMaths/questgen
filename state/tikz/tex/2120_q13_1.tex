@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-16,...,15} \draw[black!18,line width=0.4pt] ({623+38.4*\i},0) -- ({623+38.4*\i},632);
+  \foreach \j in {-10,...,5} \draw[black!18,line width=0.4pt] (0,{217-38.4*\j}) -- (1229,{217-38.4*\j});
+  \foreach \i in {-15,-10,-5,5,10,15} \draw[black!55,line width=0.4pt] ({623+38.4*\i},0) -- ({623+38.4*\i},632);
+  \foreach \j in {-10,-5,5} \draw[black!55,line width=0.4pt] (0,{217-38.4*\j}) -- (1229,{217-38.4*\j});
+  \draw (0,217) -- (1229,217);
+  \draw (623,0) -- (623,632);
+  \foreach \i in {-15,-10,-5,5,10,15} \node[below,inner sep=2pt,font=\small] at ({623+38.4*\i},219) {$\i$};
+  \node[below left,inner sep=2pt,font=\small] at (621,219) {$0$};
+  \foreach \j in {-10,-5,5} \node[left,inner sep=2pt,font=\small] at (620,{217-38.4*\j}) {$\j$};
+\end{tikzpicture}
+\end{document}

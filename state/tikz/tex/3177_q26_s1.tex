@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\coordinate (P) at (45,217); \coordinate (Q) at (490,217); \coordinate (R) at (190,45);
+\coordinate (NP) at (45,92); \coordinate (NQ) at (490,140);
+\draw (P)--(R); \draw (P)--(Q);
+\draw[aux] (R)--(Q);
+\draw[->] (P)--(NP);
+\draw[->] (Q)--(NQ);
+\node at (33,98) {N};
+\node at (507,148) {N};
+\node at (183,31) {$R$};
+\node at (32,226) {$P$};
+\node at (500,231) {$Q$};
+\pic[draw, angle radius=0.5cm] {angle=R--P--NP};
+\node at (66,156) {$30^\circ$};
+\pic[draw, angle radius=0.45cm] {angle=Q--P--R};
+\node at (98,195) {$60^\circ$};
+\pic[draw, angle radius=0.65cm] {angle=R--Q--P};
+\node at (430,207) {$\theta$};
+\node at (160,134) {16 km};
+\node at (265,235) {24 km};
+\node[align=center] at (465,80) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm,every node/.style={font=\fontsize{8.5}{10}\selectfont}]
+\coordinate (A) at (85,212); \coordinate (C) at (222,322); \coordinate (B) at (440,127);
+\draw (A) -- (C) -- (B);
+\draw[->] (A) -- (85,72);
+\draw[->] (B) -- (440,77);
+\draw[->] (C) -- (222,270);
+\node[anchor=south,inner sep=1pt] at (85,72) {North};
+\node[anchor=south,inner sep=1pt] at (440,77) {North};
+\node[anchor=south,inner sep=1pt] at (222,270) {North};
+\node[anchor=east,inner sep=3pt] at (85,214) {$A$};
+\node[anchor=west,inner sep=3pt] at (442,122) {$B$};
+\node[anchor=north,inner sep=2pt] at (C) {$C$};
+\node at (122,198) {$140^\circ$};
+\node at (118,280) {35 km};
+\node[anchor=north west,inner sep=1pt] at (330,230) {42 km};
+\node at (560,195) {Not to scale};
+\end{tikzpicture}
+\end{document}

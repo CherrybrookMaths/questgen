@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \clip (0,0) rectangle (1121,651);
+  \foreach \k in {-7,...,11} \draw[black!30,line width=0.5pt] ({465+59.25*\k},0)--({465+59.25*\k},651);
+  \foreach \k in {-3,...,2} \draw[black!30,line width=0.5pt] (0,{355+99.7*\k})--(1121,{355+99.7*\k});
+  \draw (0,355)--(1121,355);
+  \draw (465,0)--(465,651);
+  \draw[line width=0.9pt,smooth,samples=90,domain=-7.45:9.95] plot ({465+59.25*\x},{355-1.5056*(\x*\x*\x-4*\x*\x-44*\x+96)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\draw[<->] (-464,0)--(701,0);
+\draw[<->] (0,-448)--(0,395);
+\draw[line width=0.9pt, smooth, samples=90, domain=-0.93:3.687] plot ({100*\x},{-41.6*\x*\x*(\x-2.11)*(\x-3.18)});
+\node[font=\large, anchor=west] at (8,372) {$y$};
+\node[font=\large, anchor=south] at (675,8) {$x$};
+\node[font=\large, anchor=west] at (374,-365) {$f(x)$};
+\end{tikzpicture}
+\end{document}

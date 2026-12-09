@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (220,200); \coordinate (A) at (358,48.3); \coordinate (B) at (358,351.7); \coordinate (P) at (358,200);
+\begin{scope}\clip (220,200) ellipse (218 and 196); \fill[shade] (358,0) rectangle (450,410);\end{scope}
+\draw (220,200) ellipse (218 and 196);
+\draw (A) -- (B); \draw (A) -- (O) -- (B); \draw (O) -- (P);
+\draw (351,200) -- (351,193) -- (358,193);
+\node[left] at (O) {$O$};
+\node[above right,inner sep=1pt] at (360,40) {$A$};
+\node[below right,inner sep=1pt] at (356,356) {$B$};
+\node[right] at (360,200) {$P$};
+\node at (265,115) {$2$};
+\node at (293,178) {$1$};
+\end{tikzpicture}
+\end{document}

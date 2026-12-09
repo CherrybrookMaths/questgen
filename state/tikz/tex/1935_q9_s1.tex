@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (62,212) -- (397,212);
+\draw[<->] (210,355) -- (210,88);
+\node[anchor=west] at (400,213) {\large$x$};
+\node[anchor=south] at (210,84) {\large$y$};
+\node[anchor=north west] at (214,216) {\large$0$};
+\node[anchor=south east] at (201,175) {\large$1$};
+\draw[line width=0.9pt,<-,smooth,samples=90,domain=-2:0] plot ({210+60*\x},{212-32*2^(\x)});
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=0.33:2.3] plot ({210+60*\x},{212-32/\x});
+\node[pt,inner sep=1.6pt] at (210,180) {};
+\end{tikzpicture}
+\end{document}

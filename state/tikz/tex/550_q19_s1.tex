@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,
+  declare function={f(\x)=1/(\x*\x*\x-3*\x); XA(\t)=1.8033+1.3967*\t*\t; XB(\t)=-0.9017+0.749*sin(\t);}]
+% asymptotes
+\draw[aux] (196.9,38)--(196.9,652);
+\draw[aux] (609.1,38)--(609.1,652);
+% axes
+\draw[<->] (6,347)--(800,347) node[right]{$x$};
+\draw[<->] (403,662)--(403,32) node[above]{$y$};
+% branches
+\begin{scope}[line width=0.9pt]
+\draw[<->] plot[domain=0:1,samples=90,smooth,variable=\t] ({403+119*XA(\t)},{347-136*f(XA(\t))});
+\draw[<->] plot[domain=0:1,samples=90,smooth,variable=\t] ({403-119*XA(\t)},{347+136*f(XA(\t))});
+\draw[<->] plot[domain=-90:90,samples=90,smooth,variable=\t] ({403+119*XB(\t)},{347-136*f(XB(\t))});
+\draw[<->] plot[domain=-90:90,samples=90,smooth,variable=\t] ({403-119*XB(\t)},{347+136*f(XB(\t))});
+\end{scope}
+% points
+\node[pt] (P) at (284,279) {};
+\node[pt] (Q) at (522,415) {};
+\node[above=2pt,font=\small] at (P) {$\left(-1,\dfrac{1}{2}\right)$};
+\node[below=2pt,font=\small] at (Q) {$\left(1,-\dfrac{1}{2}\right)$};
+% tick labels
+\node[anchor=north west,font=\small] at (199,351) {${-}\sqrt{3}$};
+\node[anchor=north east,font=\small] at (400,351) {$0$};
+\node[anchor=north west,font=\small] at (612,351) {$\sqrt{3}$};
+\end{tikzpicture}
+\end{document}

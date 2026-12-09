@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (187,133);
+  \draw[->] (O) -- (187,22);
+  \draw[->] (O) -- (187,245);
+  \draw[->] (O) -- (75,133);
+  \draw[->] (O) -- (302,133);
+  \node[font=\large] at (187,4) {N};
+  \node[font=\large] at (187,268) {S};
+  \node[font=\large] at (55,133) {W};
+  \node[font=\large] at (325,133) {E};
+  \node[font=\large] at (164,106) {$O$};
+  \draw (O) -- (98,237);
+  \fill (98,237) circle (2.2pt);
+  \node[font=\large] at (76,238) {$A$};
+  \node[font=\large] at (130,160) {$50^\circ$};
+  % bearing arc from N clockwise to OA (y axis points down: N = -90, OA = 130.6)
+  \draw[->] ([shift={(-90:26)}]O) arc[start angle=-90, end angle=130.6, radius=26];
+  \node[font=\large] at (254,94) {$220^\circ$};
+  % 40 degree angle between S and OA
+  \draw ([shift={(90:48)}]O) arc[start angle=90, end angle=130.6, radius=48];
+  \node[font=\large] at (157,230) {$40^\circ$};
+  \node[font=\large, anchor=west] at (232,240) {Bearing};
+  \node[font=\large, anchor=west] at (232,282) {$=180^\circ+40^\circ$};
+  \node[font=\large, anchor=west] at (232,330) {$=220^\circ$};
+\end{tikzpicture}
+\end{document}

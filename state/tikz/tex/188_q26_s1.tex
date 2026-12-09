@@ -1,0 +1,41 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (P) at (0,0);
+  \coordinate (A) at (-1.82,4.09);
+  \coordinate (B) at (-3.26,-5.88);
+  % compass lines at P
+  \draw[->] (0,-6.3) -- (0,5) node[above] {$N$};
+  \draw (-4.3,0) -- (1.6,0);
+  % sides
+  \draw (P) -- (A);
+  \draw (P) -- (B);
+  \draw[aux] (A) -- (B);
+  % north line at B
+  \draw[->] (B) -- ++(0,4.4) node[above] {$N$};
+  \node[pt] at (A) {}; \node[pt] at (B) {}; \node[pt] at (P) {};
+  \node[anchor=south east] at (A) {$A$};
+  \node[anchor=north east] at (B) {$B$};
+  \node[anchor=north west] at (0.05,-0.05) {$P$};
+  % angles at P
+  \draw (0,1.2) arc[start angle=90, end angle=114, radius=1.2];
+  \node[font=\small] at (102:1.9) {$24^\circ$};
+  \draw (0,-1.2) arc[start angle=270, end angle=241, radius=1.2];
+  \node[font=\small] at (255.5:1.9) {$29^\circ$};
+  \draw (114:0.5) arc[start angle=114, end angle=241, radius=0.5];
+  \node[font=\small] at (150:1.05) {$127^\circ$};
+  % lengths
+  \node[font=\small] at (-0.68,3.1) {$32$ km};
+  \node[font=\small] at (-1.3,-3.8) {$48$ km};
+  \node[font=\small, anchor=east] at (-2.45,1.0) {$71.9$ km};
+  % angles at B
+  \draw ($(B)+(90:3.4)$) arc[start angle=90, end angle=81.8, radius=3.4];
+  \node[font=\small] at ($(B)+(86:3.85)$) {$8^\circ$};
+  \draw ($(B)+(81.8:2.1)$) arc[start angle=81.8, end angle=61, radius=2.1];
+  \node[font=\small] at ($(B)+(71.4:2.6)$) {$20.8^\circ$};
+  \draw ($(B)+(90:0.8)$) arc[start angle=90, end angle=61, radius=0.8];
+  \node[font=\small, anchor=west] (l29) at ($(B)+(1.25,0.25)$) {$29^\circ$};
+  \draw[line width=0.4pt] (l29.west) -- ($(B)+(68:0.8)$);
+\end{tikzpicture}
+\end{document}

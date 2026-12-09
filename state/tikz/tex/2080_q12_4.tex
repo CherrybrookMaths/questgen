@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (78,151) -- (330,151);
+  \draw[->] (207,278) -- (207,15);
+  \draw[line width=0.9pt, domain=-120:120, samples=90, smooth] plot ({210+37*exp(-(\x/55)^2)},{151+\x});
+  \node[font=\footnotesize] at (46,20) {(D)};
+  \node[font=\footnotesize] at (193,166) {$O$};
+  \node[font=\footnotesize] at (326,163) {$x$};
+  \node[font=\footnotesize] at (197,20) {$y$};
+\end{tikzpicture}
+\end{document}

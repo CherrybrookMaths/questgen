@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-5,5} \draw[black!35,line width=0.6pt] ({575+80.2*\i},55) -- ({575+80.2*\i},805);
+\draw[black!35,line width=0.6pt] (25,542) -- (1190,542);
+\draw (25,220) -- (1190,220);
+\draw (575,55) -- (575,805);
+\node at (1215,218) {$x$};
+\node at (570,35) {$y$};
+\draw[line width=0.9pt,smooth,samples=90,domain=-5.175:1.175] plot ({575+80.2*\x},{220+64.4*(\x*\x+4*\x+3)});
+\draw[line width=0.9pt,smooth,samples=90,domain=-1.2:5.2,<->] plot ({575+80.2*\x},{220+64.4*(\x*\x-4*\x+3)});
+\node[pt] at (575,413.2) {};
+\node[pt] at (655.2,220) {};
+\node[pt] at (815.6,220) {};
+\node[pt] at (735.4,155.6) {};
+\begin{scope}[every node/.style={inner sep=1pt}]
+\node[anchor=north] at (285,226) {$-3$};
+\node[anchor=north east] at (488,226) {$-1$};
+\node[anchor=north west] at (661,226) {$1$};
+\node[anchor=north east] at (809,226) {$3$};
+\node[anchor=east] at (561,418) {$-3$};
+\end{scope}
+\begin{scope}[every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[anchor=north east] at (171,226) {$-5$};
+\node[anchor=north east] at (569,226) {$0$};
+\node[anchor=north east] at (972,226) {$5$};
+\node[anchor=north east] at (572,580) {$-5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

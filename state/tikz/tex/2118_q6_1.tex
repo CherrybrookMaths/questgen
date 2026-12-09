@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (15,208) -- (345,208);
+  \draw[<->] (172,362) -- (172,25);
+  \node[font=\large] at (333,227) {$x$};
+  \node[font=\large] at (155,30) {$y$};
+  \draw[<->,line width=0.9pt] plot[domain=330:176, samples=90, smooth] ({186+14*exp((208-\x)/12.85)},\x);
+\end{tikzpicture}
+\end{document}

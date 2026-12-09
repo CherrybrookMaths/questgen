@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\angarc}[4]{\draw ($(#1)+(#2:#4)$) arc[start angle=#2, end angle=#3, radius=#4];}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (B) at (62,27); \coordinate (D) at (400,27); \coordinate (C) at (268,282);
+  \draw (B) -- (D) -- (C) -- cycle;
+  \angarc{D}{117.37}{180}{32}
+  \angarc{B}{0}{51.06}{35}
+  \node at ($(D)+(148.7:64)$) {$35^\circ$};
+  \node at ($(B)+(25.5:68)$) {$\alpha$};
+  \node[anchor=east] at (148,162) {$5.1$ cm};
+  \node[anchor=west] at (350,162) {$6.3$ cm};
+  \node at (42,14) {$B$};
+  \node at (424,14) {$D$};
+  \node at (268,308) {$C$};
+\end{tikzpicture}
+\end{document}

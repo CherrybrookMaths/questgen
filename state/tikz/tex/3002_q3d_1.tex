@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (P1) at (85,42); \coordinate (P2) at (224,42); \coordinate (P3) at (297,168);
+\coordinate (P4) at (224,292); \coordinate (P5) at (85,292); \coordinate (P6) at (12,168);
+\coordinate (O) at (155,168);
+\foreach \p in {P1,P2,P3,P4,P5,P6} \draw[aux] (O)--(\p);
+\draw (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+\foreach \a/\b in {P1/P2,P2/P3,P3/P4,P4/P5,P5/P6,P6/P1}
+  \draw ($($(\a)!0.5!(\b)$)!2.6pt!90:(\b)$)--($($(\a)!0.5!(\b)$)!2.6pt!-90:(\b)$);
+\node at (281,97) {$6$};
+\end{tikzpicture}
+\end{document}

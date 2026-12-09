@@ -1,0 +1,40 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.018cm,y=0.018cm]
+  \coordinate (O) at (0,0);
+  \coordinate (D) at (0,-370);
+  \coordinate (E) at (426.9,-219.4);
+  \coordinate (A) at (0,-160);
+  \coordinate (B) at (151.2,-77.7);
+  \draw (O) -- (D) -- (E) -- cycle;
+  \draw (A) -- (B);
+  % north lines
+  \draw[->] (O) -- (0,75) node[above] {$N$};
+  \draw[aux,->] (E) -- (426.9,-110) node[above] {$N$};
+  % angle at O
+  \draw ([shift={(-90:45)}]O) arc[start angle=-90,end angle=-27.2,radius=45];
+  \node at ($(O)+(-58.6:82)$) {$62.8^\circ$};
+  % angle ODE and bearing of E from D
+  \draw ([shift={(90:45)}]D) arc[start angle=90,end angle=19.4,radius=45];
+  \node at ($(D)+(55:86)$) {$70.6^\circ$};
+  \draw[->] ([shift={(90:120)}]D) arc[start angle=90,end angle=19.4,radius=120];
+  \node at ($(D)+(42:150)$) {$071^\circ$};
+  % bearing of D from E
+  \draw[->] ([shift={(90:40)}]E) arc[start angle=90,end angle=-160.6,radius=40];
+  \node at ($(E)+(-35:72)$) {$251^\circ$};
+  % lengths
+  \node[left] at (0,-80) {$160$};
+  \node[left] at (0,-265) {$210$};
+  \node[anchor=south west] at (80,-32) {$170$};
+  \node[anchor=south west] at (292,-142) {$310$};
+  \node[anchor=north west] at (80,-125) {$172.2$};
+  \node[anchor=north west] at (222,-300) {$452.8$ m};
+  % points
+  \node[left] at (-4,0) {$O$};
+  \node[left] at (-2,-160) {$A$};
+  \node[below] at (D) {$D$};
+  \node[above] at (151.2,-72) {$B$};
+  \node[right] at (E) {$E$};
+\end{tikzpicture}
+\end{document}

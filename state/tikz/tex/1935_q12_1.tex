@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (115,475) -- (975,475);
+\draw[<->] (532,860) -- (532,78);
+\draw[smooth,samples=180,domain=0:360] plot ({532+236*cos(\x)},{475-236*sin(\x)});
+\draw[line width=0.9pt,smooth,samples=90,domain=0:135] plot ({532+236*cos(\x)},{475-236*sin(\x)});
+\draw (532,475) -- (365.1,308.1);
+\draw[smooth,samples=40,domain=0:135] plot ({532+40*cos(\x)},{475-40*sin(\x)});
+\node[anchor=west] at (558,410) {\Large$135^\circ$};
+\node[anchor=north east] at (524,483) {\Large$O$};
+\node[anchor=south west] at (776,465) {\Large$A$};
+\node[anchor=south east] at (352,300) {\Large$B$};
+\node[anchor=north] at (962,495) {\Large$x$};
+\node[anchor=east] at (518,92) {\Large$y$};
+\end{tikzpicture}
+\end{document}

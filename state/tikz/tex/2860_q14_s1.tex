@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (O) at (740,-490);
+\coordinate (L) at (361,-387);
+\coordinate (R) at (238,-1094);
+\draw (740,-52) -- (740,-927);
+\draw (298,-490) -- (1183,-490);
+\draw[aux] (238,-640) -- (238,-1247);
+\draw[aux] (23,-1094) -- (433,-1094);
+\draw[aux] (L) -- ++(0,69);
+\draw (O) -- (L) -- (R) -- cycle;
+\draw[->] ([shift={(90:70)}]O) arc[start angle=90,end angle=-195.2,radius=70];
+\draw ([shift={(164.8:110)}]O) arc[start angle=164.8,end angle=180,radius=110];
+\draw ([shift={(180:100)}]O) arc[start angle=180,end angle=230.3,radius=100];
+\draw ([shift={(259.9:105)}]L) arc[start angle=259.9,end angle=344.8,radius=105];
+\draw ([shift={(50.3:125)}]R) arc[start angle=50.3,end angle=80.1,radius=125];
+\draw ([shift={(80.1:380)}]R) arc[start angle=80.1,end angle=90,radius=380];
+\node[font=\Large] at ($(O)+(-25:130)$) {$285^\circ$};
+\node[font=\Large] at (512,-463) {$15^\circ$};
+\node[font=\Large] at ($(O)+(205:150)$) {$55^\circ$};
+\node[font=\Large] at (395.8,-441.9) {$87^\circ$};
+\node[font=\Large] at (312.5,-941.2) {$23^\circ$};
+\node[font=\Large] at (274.6,-674) {$12^\circ$};
+\node[font=\Large,anchor=east] at (318,-560) {$12$ km};
+\node[font=\Large] at (519.8,-817.6) {$x$};
+\node[font=\Large,anchor=south east] at ($(L)+(-10,8)$) {$L$};
+\node[font=\Large,anchor=north west] at ($(R)+(10,-10)$) {$R$};
+\node[font=\Large,anchor=north west] at ($(O)+(8,-8)$) {$O$};
+\end{tikzpicture}
+\end{document}

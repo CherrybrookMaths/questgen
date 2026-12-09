@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (30,390)--(855,390);
+  \draw[<->] (437,695)--(437,88);
+  \draw[aux] (325,280)--(325,390);
+  \node at (325,414) {$3.5$};
+  \node[anchor=south] at (437,72) {$y$};
+  \node[anchor=west] at (860,390) {$x$};
+  % line Y = 0.739X + 7 (X = x-437, Y = 390-y)
+  \draw[<->,line width=0.9pt] (28,685.3)--(840,85.2);
+  % hyperbola XY = 15000
+  \draw[<->,line width=0.9pt,smooth,samples=90,domain=3.892:6.043] plot ({437+exp(\x)},{390-15000/exp(\x)});
+  \draw[<->,line width=0.9pt,smooth,samples=90,domain=3.892:6.043] plot ({437-exp(\x)},{390+15000/exp(\x)});
+  \node[anchor=west] at (506,76) {$y=\dfrac{k}{x}$};
+  \node[anchor=west] at (862,78) {$y=2x+1$};
+\end{tikzpicture}
+\end{document}

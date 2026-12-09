@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {0,...,16} \draw[black!45,line width=0.4pt] ({72+42.1*\i},81) -- ({72+42.1*\i},570);
+\foreach \j in {-9,...,2} \draw[black!45,line width=0.4pt] (72,{461+42.2*\j}) -- (746,{461+42.2*\j});
+\draw (70,461) -- (790,461);
+\draw (241,65) -- (241,570);
+\foreach \t in {1,...,6} \draw ({241+84.2*\t},455) -- ({241+84.2*\t},467);
+\foreach \v in {2,4,...,16} \draw (235,{461-21.1*\v}) -- (247,{461-21.1*\v});
+\draw[line width=0.9pt,smooth,samples=90,domain=0:6] plot ({241+84.2*\x},{461-21.1*(12+4*\x-\x*\x)});
+\fill (241,207.8) circle (4.5);
+\fill (409.4,123.4) circle (4.5);
+\fill (746.2,461) circle (4.5);
+\node[font=\LARGE] at (243,30) {$x$};
+\node[font=\LARGE] at (830,450) {$t$};
+\node[font=\large] at (220,490) {\halo{$O$}};
+\node[font=\large,anchor=north] at (409.4,474) {\halo{$2$}};
+\node[font=\large,anchor=north] at (746.2,474) {\halo{$6$}};
+\node[font=\large,anchor=east] at (229,376.6) {\halo{$4$}};
+\node[font=\large,anchor=east] at (229,207.8) {\halo{$12$}};
+\node[font=\large,anchor=east] at (229,123.4) {\halo{$16$}};
+\end{tikzpicture}
+\end{document}

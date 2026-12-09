@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (12,289) -- (553,289);
+  \draw[<->] (285,525) -- (285,45);
+  \node[font=\large] at (571,290) {$x$};
+  \node[font=\large] at (283,22) {$y$};
+  \coordinate (O) at (285,289);
+  \coordinate (A) at (45,329);
+  \coordinate (B) at (380,77);
+  \coordinate (C) at ($(A)!(O)!(B)$);
+  \draw (A) -- (B);
+  \draw (O) -- (C);
+  % right-angle mark at C
+  \coordinate (c1) at ($(C)!4.5pt!(B)$);
+  \coordinate (c2) at ($(C)!4.5pt!(O)$);
+  \draw (c1) -- ($(c1)+(c2)-(C)$) -- (c2);
+  \foreach \p in {A,B,C,O} \node[pt, inner sep=1.4pt] at (\p) {};
+  \node[font=\large] at (42,354) {$A$};
+  \node[font=\large] at (405,102) {$B$};
+  \node[font=\large] at (194,187) {$C$};
+  \node[font=\large] at (259,312) {$O$};
+  \node at (668,172) {NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

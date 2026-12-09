@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4356cm,y=0.4356cm]
+  \foreach \v in {-11,...,11} {\draw[black!18,line width=0.4pt] (\v,-11)--(\v,11); \draw[black!18,line width=0.4pt] (-11,\v)--(11,\v);}
+  \foreach \v in {-10,-5,5,10} {\draw[black!50,line width=0.5pt] (\v,-11)--(\v,11); \draw[black!50,line width=0.5pt] (-11,\v)--(11,\v);}
+  \draw[<->] (-11.1,0)--(11.1,0);
+  \draw[<->] (0,-11.1)--(0,11.1);
+  \foreach \v in {-10,-5,5,10} {\node[anchor=north,font=\small,inner sep=1pt] at (\v-0.1,-0.3) {$\v$};}
+  \foreach \v in {-10,-5,5,10} {\node[anchor=east,font=\small,inner sep=1pt] at (-0.2,\v) {$\v$};}
+  \node[anchor=north,font=\small,inner sep=1pt] at (-0.5,-0.3) {$0$};
+\end{tikzpicture}
+\end{document}

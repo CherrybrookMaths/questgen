@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (15,360) -- (745,360);
+  \draw[<->] (381,676) -- (381,40);
+  \node[anchor=west, inner sep=2pt] at (750,360) {$x$};
+  \node[anchor=south, inner sep=2pt] at (381,34) {$y$};
+  \draw[line width=0.9pt, <->] plot[domain=-2.905:4.905, samples=90, smooth] ({381+33*\x},{360-28*(-(\x*\x)+2*\x+3)});
+  \node[anchor=south, inner sep=0pt, font=\large] at (450,234) {$(1,4)$};
+  \node[anchor=south east, inner sep=0pt, font=\large] at (375,272) {$3$};
+  \node[anchor=north east, inner sep=0pt, font=\large] at (330,367) {$-1$};
+  \node[anchor=north west, inner sep=0pt, font=\large] at (496,367) {$3$};
+\end{tikzpicture}
+\end{document}

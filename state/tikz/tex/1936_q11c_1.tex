@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\small}]
+  \coordinate (A) at (260,40);
+  \coordinate (C) at (260,365);
+  \coordinate (B) at (37,365);
+  \coordinate (K) at ($(A)!254/394.2!(B)$);
+  \coordinate (P) at (260,294);
+  \coordinate (Q) at (177.2,365);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (238,365) -- (238,343) -- (260,343);
+  \draw (K) arc[start angle=124.45, end angle=90, radius=254];
+  \draw (K) arc[start angle=-55.55, end angle=0, radius=140.2];
+  \draw ([shift={(124.45:42)}]A) arc[start angle=124.45, end angle=90, radius=42];
+  \foreach \p in {A,B,C,K,P,Q} \node[pt, inner sep=0.9pt] at (\p) {};
+  \node at (241,124) {$\dfrac{\pi}{6}$};
+  \node at (276,24) {$A$};
+  \node at (24,383) {$B$};
+  \node at (276,365) {$C$};
+  \node at (102,236) {$K$};
+  \node at (276,288) {$P$};
+  \node at (178,387) {$Q$};
+  \node at (468,104) {\footnotesize\bfseries NOT TO SCALE};
+\end{tikzpicture}
+\end{document}

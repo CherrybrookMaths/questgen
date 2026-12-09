@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\tickmark}[2]{\coordinate (m) at ($(#1)!0.5!(#2)$); \draw ($(m)!0.15cm!90:(#2)$) -- ($(m)!0.15cm!-90:(#2)$);}
+\newcommand{\angarc}[4]{\draw ($(#1)+(#2:#4)$) arc[start angle=#2, end angle=#3, radius=#4];}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (318,42); \coordinate (B) at (85,305); \coordinate (C) at (425,400);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \tickmark{A}{B}\tickmark{A}{C}
+  \angarc{A}{73.36}{131.54}{32}
+  \angarc{B}{-48.46}{15.6}{32}
+  \angarc{C}{195.6}{253.36}{30}
+  \node at ($(A)+(102.4:62)$) {$24^\circ$};
+  \node at ($(B)+(-16:78)$) {$78^\circ$};
+  \node at ($(C)+(224.5:64)$) {$78^\circ$};
+  \node at (242,380) {$5.1$};
+  \node at (342,32) {$A$};
+  \node at (62,310) {$B$};
+  \node at (447,410) {$C$};
+\end{tikzpicture}
+\end{document}

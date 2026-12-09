@@ -1,0 +1,49 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{$H$}\treewidth{1}{$M$}\treewidth{2}{$H$}\treewidth{2}{$M$}\treewidth{3}{$H$}\treewidth{3}{$M$}
+\treecolumns{3}
+\newcommand\pup[4]{\node[tree prob,anchor=south] at ($(#1-out)!0.5!(#2-in)+(0,#3)$) {#4};}
+\newcommand\pdn[4]{\node[tree prob,anchor=north] at ($(#1-out)!0.5!(#2-in)+(0,-#3)$) {#4};}
+\begin{tikzpicture}
+  \treeroot{r}{0cm}
+  \treenode{H}{1}{1.6cm}{$H$}
+  \treenode{M}{1}{-1.6cm}{$M$}
+  \treenode{HH}{2}{2.4cm}{$H$}
+  \treenode{HM}{2}{0.8cm}{$M$}
+  \treenode{MH}{2}{-0.8cm}{$H$}
+  \treenode{MM}{2}{-2.4cm}{$M$}
+  \treenode{HHH}{3}{2.74cm}{$H$}
+  \treenode{HHM}{3}{2.06cm}{$M$}
+  \treenode{HMH}{3}{1.14cm}{$H$}
+  \treenode{HMM}{3}{0.46cm}{$M$}
+  \treenode{MHH}{3}{-0.46cm}{$H$}
+  \treenode{MHM}{3}{-1.14cm}{$M$}
+  \treenode{MMH}{3}{-2.06cm}{$H$}
+  \treenode{MMM}{3}{-2.74cm}{$M$}
+  \treebranch{r}{H}{}\treebranch{r}{M}{}
+  \treebranch{H}{HH}{}\treebranch{H}{HM}{}
+  \treebranch{M}{MH}{}\treebranch{M}{MM}{}
+  \treebranch{HH}{HHH}{}\treebranch{HH}{HHM}{}
+  \treebranch{HM}{HMH}{}\treebranch{HM}{HMM}{}
+  \treebranch{MH}{MHH}{}\treebranch{MH}{MHM}{}
+  \treebranch{MM}{MMH}{}\treebranch{MM}{MMM}{}
+  \pup{r}{H}{0.32cm}{0.87}\pdn{r}{M}{0.32cm}{0.13}
+  \pup{H}{HH}{0.2cm}{0.87}\pdn{H}{HM}{0.2cm}{0.13}
+  \pup{M}{MH}{0.2cm}{0.87}\pdn{M}{MM}{0.2cm}{0.13}
+  \pup{HH}{HHH}{0.14cm}{0.87}\pdn{HH}{HHM}{0.14cm}{0.13}
+  \pup{HM}{HMH}{0.14cm}{0.87}\pdn{HM}{HMM}{0.14cm}{0.13}
+  \pup{MH}{MHH}{0.14cm}{0.87}\pdn{MH}{MHM}{0.14cm}{0.13}
+  \pup{MM}{MMH}{0.14cm}{0.87}\pdn{MM}{MMM}{0.14cm}{0.13}
+  \treeresulthead{3.35cm}{Sample space}
+  \treeresult{2.74cm}{$HHH$}
+  \treeresult{2.06cm}{$HHM$}
+  \treeresult{1.14cm}{$HMH$}
+  \treeresult{0.46cm}{$HMM$}
+  \treeresult{-0.46cm}{$MHH$}
+  \treeresult{-1.14cm}{$MHM$}
+  \treeresult{-2.06cm}{$MMH$}
+  \treeresult{-2.74cm}{$MMM$}
+\end{tikzpicture}
+\end{document}

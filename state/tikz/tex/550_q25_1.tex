@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (12,326)--(935,326) node[right]{$x$};
+\draw[<->] (474,600)--(474,50) node[above]{$y$};
+\draw[<->,line width=0.9pt] plot[domain=364:703,samples=90,smooth] (\x,{326-ifthenelse(\x<595,82.7,69.5)*((\x-390)/100)*pow((\x-595)/100,3)});
+\end{tikzpicture}
+\end{document}

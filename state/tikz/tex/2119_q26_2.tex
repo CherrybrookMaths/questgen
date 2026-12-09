@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (30,355) -- (1245,355) node[right, inner sep=2pt] {\large $x$};
+  \draw[<->] (224,665) -- (224,50) node[above left, inner sep=1pt, xshift=2pt] {\large $y$};
+  \foreach \k in {-1,1,2,...,9} {
+    \pgfmathsetmacro\xx{224+103.4*\k}
+    \draw (\xx,349) -- (\xx,361);
+    \node[below, inner sep=3pt, font=\large] at (\xx,362) {$\k$};
+  }
+\end{tikzpicture}
+\end{document}

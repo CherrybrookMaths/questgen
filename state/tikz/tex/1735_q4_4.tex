@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (12,187) -- (283,187);
+  \draw[<->] (147,333) -- (147,47);
+  \node at (299,189) {$x$};
+  \node at (148,20) {$y$};
+  \draw[<->,line width=0.9pt] plot[smooth,samples=90,domain=137:221] (\x,{143+187*((\x-179)/42)^2});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\xa{123}\def\ya{816}\def\xb{1129}\def\yb{18}\def\sx{1.2575}\def\sy{114}
+  \foreach \i in {1,...,39}{\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else
+     \draw[black!22,line width=0.4pt] ({\xa+\i*20*\sx},\yb) -- ({\xa+\i*20*\sx},\ya);
+     \draw ({\xa+\i*20*\sx},\ya) -- ({\xa+\i*20*\sx},{\ya-9});\fi}
+  \foreach \i in {1,...,34}{\pgfmathtruncatemacro\r{mod(\i,5)}\ifnum\r=0\else
+     \draw[black!22,line width=0.4pt] (\xa,{\ya-\i*0.2*\sy}) -- (\xb,{\ya-\i*0.2*\sy});
+     \draw (\xa,{\ya-\i*0.2*\sy}) -- ({\xa+9},{\ya-\i*0.2*\sy});\fi}
+  \foreach \i in {1,...,7} \draw[black!50,line width=0.4pt] ({\xa+\i*100*\sx},\yb) -- ({\xa+\i*100*\sx},\ya);
+  \foreach \j in {1,...,6} \draw[black!50,line width=0.4pt] (\xa,{\ya-\j*\sy}) -- (\xb,{\ya-\j*\sy});
+  \draw (\xa,\yb) rectangle (\xb,\ya);
+  \foreach \n in {0,100,...,800} \node[anchor=north,font=\large] at ({\xa+\n*\sx},846) {\n};
+  \foreach \v in {0,...,7} \node[anchor=east,font=\large] at (102,{\ya-\v*\sy}) {\v};
+  \node[font=\large] at (622,920) {Number of caps};
+  \node[rotate=90,font=\large] at (40,412) {Amount(\$'000)};
+  \draw[aux] ({\xa+300*\sx},\ya) -- ({\xa+300*\sx},312);
+  \node[anchor=south,font=\large] at ({\xa+300*\sx+20},304) {300 caps};
+  \draw[line width=0.9pt,->] (\xa,{\ya-1.8*\sy}) -- (\xb,{\ya-4.2*\sy});
+  \node[font=\large] at (1157,333) {$C$};
+  \draw[line width=0.9pt,->] (\xa,\ya) -- ({\xa+785*\sx},{\ya-6.28*\sy});
+  \node[anchor=west,font=\large] at (1122,95) {$I=8n$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,9 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (35,271) -- (483,271) node[right, inner sep=1.5pt, font=\small] {$x$};
+  \draw[<->] (258,510) -- (258,30) node[above, inner sep=1.5pt, font=\small] {$y$};
+  \draw[line width=0.9pt, <->] plot[domain=108:331.7, smooth, samples=90] (\x, {271-293.3*((\x-173)/100)^2*((\x-300)/100)});
+\end{tikzpicture}
+\end{document}

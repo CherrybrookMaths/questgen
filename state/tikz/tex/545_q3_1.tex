@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (5,272) -- (693,272);
+\draw[->] (355,272) -- (693,272);
+\draw[->] (355,495) -- (355,38);
+\node[anchor=west] at (695,274) {$x$};
+\node[anchor=south] at (355,36) {$y$};
+\foreach \i in {-3,-2,-1,1,2,3} {\draw (355+91.7*\i,265) -- (355+91.7*\i,279);}
+\foreach \j in {-2,-1,1,2,3} {\draw (348,272-66*\j) -- (362,272-66*\j);}
+\foreach \i/\l in {-3/$-3$,-2/$-2$,-1/$-1$,1/$1$,2/$2$,3/$3$} {\node[anchor=north,font=\small,inner sep=1pt] at (355+91.7*\i,311) {\l};}
+\foreach \j in {1,2,3} {\node[anchor=east,font=\small,inner sep=1pt] at (340,272-66*\j) {$\j$};}
+\foreach \j in {-1,-2} {\node[anchor=west,font=\small,inner sep=1pt] at (369,272-66*\j) {$\j$};}
+\draw[<->,line width=0.9pt,smooth,samples=90,domain=-1.931:1.218,variable=\t] plot ({355+91.7*exp(\t)},{272-66*0.5/exp(\t)});
+\draw[<->,line width=0.9pt,smooth,samples=90,domain=-1.911:1.319,variable=\t] plot ({355-91.7*exp(\t)},{272+66*0.5/exp(\t)});
+\node[font=\small] at (565,29) {Drawn to scale};
+\end{tikzpicture}
+\end{document}

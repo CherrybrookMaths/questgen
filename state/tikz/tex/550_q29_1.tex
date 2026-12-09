@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{3.2cm}
+\treewidth{1}{not $6$}\treewidth{2}{not $6$}\treewidth{3}{not $6$}
+\treecolumns{3}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\treeroot{r}{258}
+\treenode{a}{1}{96}{$6$}
+\treenode{b}{1}{420}{not $6$}
+\treenode{c}{2}{340}{$6$}
+\treenode{d}{2}{500}{not $6$}
+\treenode{e}{3}{462}{$6$}
+\treenode{f}{3}{538}{not $6$}
+\treebranch{r}{a}{}
+\treebranch{r}{b}{}
+\treebranch{b}{c}{}
+\treebranch{b}{d}{}
+\treebranch{d}{e}{}
+\treebranch{d}{f}{}
+\treehead{1}{30}{Thoo}
+\treehead{2}{30}{Prithesh}
+\treehead{3}{30}{Thoo}
+\end{tikzpicture}
+\end{document}

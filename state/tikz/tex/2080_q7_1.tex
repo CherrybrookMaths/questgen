@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-6,...,6} {
+  \draw[black!15,line width=0.4pt] ({256+41.4*\i},0) -- ({256+41.4*\i},512);
+  \draw[black!15,line width=0.4pt] (0,{255+41.4*\i}) -- (514,{255+41.4*\i});
+}
+\foreach \i in {-5,5} {
+  \draw[black!45,line width=0.6pt] ({256+41.4*\i},0) -- ({256+41.4*\i},512);
+  \draw[black!45,line width=0.6pt] (0,{255+41.4*\i}) -- (514,{255+41.4*\i});
+}
+\draw (0,255) -- (514,255);
+\draw (256,0) -- (256,512);
+\begin{scope}[every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[anchor=north east] at (47,259) {$-5$};
+\node[anchor=north east] at (252,259) {$0$};
+\node[anchor=north east] at (460,259) {$5$};
+\node[anchor=south east] at (252,45) {$5$};
+\node[anchor=south east] at (252,458) {$-5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

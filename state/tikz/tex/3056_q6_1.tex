@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.2451cm,y=0.4394cm]
+  \draw[<->] (-3.37,0)--(36.6,0) node[anchor=west] {$x$};
+  \draw[<->] (0,-4.54)--(0,15.4);
+  \node[anchor=east] at (-0.4,15.3) {$y$};
+  \draw[line width=0.9pt,<->] plot[domain=0.848:5.186,smooth,samples=90] ({2^(\x)},{4*\x-8});
+  \node[pt] at (32,12) {};
+  \node[anchor=south east] at (32.2,12.3) {$(32,\,12)$};
+  \node[anchor=north west] at (4.2,-0.25) {$4$};
+\end{tikzpicture}
+\end{document}

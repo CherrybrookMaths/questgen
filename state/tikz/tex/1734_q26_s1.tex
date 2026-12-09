@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (12,442)--(622,442);
+  \draw[<->] (317,520)--(317,58);
+  \node[anchor=west] at (630,442) {$x$};
+  \node[anchor=south] at (314,44) {$y$};
+  \draw[line width=0.9pt,<->] plot[domain=-3.28:1.28,samples=91,smooth] ({317+53*\x},{442-34*(2*(\x+1)*(\x+1)+1)});
+  \node[pt] at (264,408) {};
+  \node[anchor=north west] at (318,336) {$3$};
+  \node[anchor=east,inner sep=0pt] at (246,421) {$(-1,\ 1)$};
+\end{tikzpicture}
+\end{document}

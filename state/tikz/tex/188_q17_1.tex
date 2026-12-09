@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\newcommand\dbox{\tikz[baseline=0pt]\draw[dash pattern=on 0.6pt off 0.8pt, line width=0.5pt] (0,0) rectangle (7pt,7pt);}
+\setlength\treeL{4.9cm}
+\setlength\treeresultsep{1.45cm}
+\begin{document}
+\begin{tikzpicture}
+\treewidth{1}{$R$}\treewidth{1}{$B$}\treewidth{1}{$W$}
+\treecolumns{2}
+\treeroot{O}{0cm}
+\treenode{R}{1}{2.9cm}{$R$}
+\treenode{B}{1}{0cm}{$B$}
+\treenode{W}{1}{-2.9cm}{$W$}
+\treenode{R1}{2}{4.02cm}{}
+\treenode{R2}{2}{2.9cm}{}
+\treenode{R3}{2}{1.78cm}{}
+\treenode{B1}{2}{1.12cm}{}
+\treenode{B2}{2}{0cm}{}
+\treenode{B3}{2}{-1.12cm}{}
+\treenode{W1}{2}{-1.78cm}{}
+\treenode{W2}{2}{-2.9cm}{}
+\treenode{W3}{2}{-4.02cm}{}
+\treebranch{O}{R}{$\dfrac{\dbox}{8}$}
+\treebranch{O}{B}{}
+\treebranch{O}{W}{}
+\treebranch{R}{R1}{}\treebranch{R}{R2}{}\treebranch{R}{R3}{}
+\treebranch{B}{B1}{}\treebranch{B}{B2}{}\treebranch{B}{B3}{}
+\treebranch{W}{W1}{}\treebranch{W}{W2}{}\treebranch{W}{W3}{}
+\treehead{1}{4.95cm}{1\textsuperscript{st} Sock}
+\node[tree head, anchor=base east] at ({\treeX{2}-\treepad},4.95cm) {2\textsuperscript{nd} Sock};
+\treeresulthead{4.95cm}{Outcomes}
+\end{tikzpicture}
+\end{document}

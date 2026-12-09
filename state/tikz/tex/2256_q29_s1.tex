@@ -1,0 +1,44 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand\angarc[4]{\draw let \p1=($(#2)-(#1)$), \p2=($(#3)-(#1)$), \n1={atan2(\y1,\x1)}, \n2={atan2(\y2,\x2)} in
+  ($(#1)+(\n1:#4)$) arc[start angle=\n1, end angle=\n2, radius=#4];}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (Q) at (235,88);
+\coordinate (R) at (235,355);
+\coordinate (Y) at (518,355);
+\coordinate (X) at (55,555);
+\draw (Q) -- (R) -- (Y) -- cycle;
+\draw (Q) -- (X) -- (R);
+\draw (X) -- (Y);
+\angarc{Y}{Q}{R}{32pt}
+\angarc{X}{R}{Q}{46pt}
+\angarc{R}{X}{Y}{15pt}
+\angarc{Q}{X}{R}{20pt}
+\draw (223,285) -- (247,285);
+\draw (355,343) -- (355,367);
+\node[font=\small] at (465,336) {$45^\circ$};
+\node[font=\small,rotate=58] at (105,474) {$28^\circ$};
+\node[font=\small] at (211,216) {$62^\circ$};
+\node[above=2pt] at (Q) {$Q$};
+\node[above left=0pt and 2pt] at (R) {$R$};
+\node[right=2pt] at (Y) {$Y$};
+\node[anchor=north west,inner sep=1pt] at (475,382) {(due east)};
+\node[below left=0pt and 0pt] at (X) {$X$};
+\node[right=1pt] at (235,250) {$80\,\mathrm{m}$};
+% bearing sketch
+\coordinate (P) at (783,355);
+\coordinate (X2) at (648,500);
+\draw[->] (P) -- (783,185) node[right=4pt] {$N$};
+\draw (P) -- (985,355) node[below=6pt] {$Y$};
+\draw (P) -- (X2) node[below left=1pt and 0pt] {$X$};
+\draw[->] (X2) -- (648,335);
+\draw[aux] (P) -- (783,425);
+\draw (783,341) -- (797,341) -- (797,355);
+\draw (797,355) -- (797,369) -- (783,369);
+\angarc{X2}{P}{648,400}{24pt}
+\angarc{P}{783,400}{X2}{20pt}
+\node[font=\small] at (685,405) {$30^\circ$};
+\node[font=\small] at (752,432) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

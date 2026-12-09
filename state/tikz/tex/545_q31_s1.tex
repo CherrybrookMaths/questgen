@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (15,355) -- (685,355);
+  \draw[<->] (348,668) -- (348,40);
+  \node[anchor=west, inner sep=2pt] at (690,355) {$x$};
+  \node[anchor=south, inner sep=2pt] at (348,34) {$y$};
+  \draw[line width=0.9pt] plot[domain=180:0, samples=90, smooth] ({349+199*cos(\x)},{355-182*sin(\x)});
+  \node[anchor=south west, inner sep=0pt, font=\large] at (362,166) {$2$};
+  \node[anchor=north, inner sep=0pt, font=\large] at (145,364) {$-2$};
+  \node[anchor=north, inner sep=0pt, font=\large] at (545,364) {$2$};
+\end{tikzpicture}
+\end{document}

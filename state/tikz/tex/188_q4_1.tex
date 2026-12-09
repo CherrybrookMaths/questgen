@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \fill[shade, even odd rule] (13,14) rectangle (527,345) (193,180) ellipse [x radius=128, y radius=118];
+  \begin{scope}
+    \clip (193,180) ellipse [x radius=128, y radius=118];
+    \fill[shade] (347,180) ellipse [x radius=128, y radius=118];
+  \end{scope}
+  \draw (13,14) rectangle (527,345);
+  \draw (193,180) ellipse [x radius=128, y radius=118];
+  \draw (347,180) ellipse [x radius=128, y radius=118];
+  \node[font=\large] at (92,72) {\halo{$A$}};
+  \node[font=\large] at (448,72) {\halo{$B$}};
+\end{tikzpicture}
+\end{document}

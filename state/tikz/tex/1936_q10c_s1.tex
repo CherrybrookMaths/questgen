@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.27cm,y=3.048cm]
+  \draw[<->] (-6.4,0) -- (8.0,0);
+  \draw[<->] (0,-2.2) -- (0,2.22);
+  \draw[aux] (0,1) -- (8.0,1);
+  \foreach \t in {1,2,3,4} \draw (\t,0) ++(0,2.5pt) -- ++(0,-5pt);
+  \foreach \t in {1,-0.75,-1} \draw (0,\t) ++(2.5pt,0) -- ++(-5pt,0);
+  \draw[line width=0.9pt, ->, domain=0:7.4, samples=90, smooth] plot (\x, {1-7/(\x+4)});
+  \foreach \t in {1,4} \node[anchor=north] at (\t,-0.03) {$\t$};
+  \node[anchor=south] at (2,0.03) {$2$};
+  \node[anchor=north] at (3.1,-0.03) {$3$};
+  \node[anchor=north east] at (-0.04,-0.03) {$0$};
+  \node[anchor=east] at (-0.08,1) {$1$};
+  \node[anchor=east] at (-0.08,-0.74) {$-\dfrac{3}{4}$};
+  \node[anchor=east] at (-0.08,-1.03) {$-1$};
+  \node[anchor=east] at (-0.1,2.12) {$x$};
+  \node[anchor=north] at (7.75,-0.05) {$t$};
+\end{tikzpicture}
+\end{document}

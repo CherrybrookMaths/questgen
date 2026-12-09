@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % semicircle on the diameter (15,246)-(471,246)
+  \draw (15,246) arc[start angle=180, end angle=360, radius=228];
+  \draw[aux] (15,246) -- (471,246);
+  % sector edge and arc (as on the paper, not to scale)
+  \draw (15,246) -- (300,530);
+  \draw (471,246) arc[start angle=6.57, end angle=55.5, radius=400];
+  \node[font=\large] at (243,207) {$r$};
+  \node[font=\large] at (107,293) {$\theta$};
+  \node[font=\large] at (128,398) {$r$};
+\end{tikzpicture}
+\end{document}

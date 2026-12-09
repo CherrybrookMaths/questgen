@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (30,188) -- (335,188);
+\draw[->] (192,320) -- (192,38);
+\draw[line width=0.9pt,smooth,samples=90,domain=0:180] plot ({192+100*cos(\x)},{188-100*sin(\x)});
+\draw (92,183) -- (92,193);
+\draw (292,183) -- (292,193);
+\node[anchor=west] at (338,188) {\large$x$};
+\node[anchor=south] at (192,34) {\large$y$};
+\node[anchor=north] at (92,196) {\large$-4$};
+\node[anchor=north east] at (187,193) {\large$0$};
+\node[anchor=north] at (292,196) {\large$4$};
+\node[anchor=south west] at (196,84) {\large$4$};
+\node[anchor=west] at (296,82) {\large$y=\sqrt{16-x^2}$};
+\end{tikzpicture}
+\end{document}

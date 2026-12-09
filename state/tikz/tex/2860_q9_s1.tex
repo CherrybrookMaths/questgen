@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (42,390) -- (880,390);
+\draw[<->] (293,118) -- (293,615);
+\foreach \t in {-1,1,2,3,4} \draw ({293+100*\t},382) -- ({293+100*\t},398);
+\draw[<->,line width=0.9pt,smooth,samples=90,domain=-1.8:4.35] plot ({293+100*\x},{390-7.78*(\x*\x*\x*\x-4*\x*\x*\x)});
+\fill (593,600.1) circle (4.5);
+\node[font=\LARGE] at (300,62) {$y$};
+\node[font=\LARGE] at (910,435) {$x$};
+\node[font=\large,anchor=north] at (193,404) {$-1$};
+\node[font=\large,anchor=north] at (593,404) {$3$};
+\node[font=\large,anchor=north west] at (700,398) {$4$};
+\node[font=\large,anchor=north] at (593,614) {$(3,-27)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-6,...,7} \draw[black!15,line width=0.4pt] ({546+79.9*\i},60) -- ({546+79.9*\i},812);
+\foreach \j in {-9,...,2} \draw[black!15,line width=0.4pt] (0,{228-64*\j}) -- (1163,{228-64*\j});
+\foreach \i in {-5,5} \draw[black!45,line width=0.6pt] ({546+79.9*\i},60) -- ({546+79.9*\i},812);
+\draw[black!45,line width=0.6pt] (0,548) -- (1163,548);
+\draw (0,228) -- (1163,228);
+\draw (546,60) -- (546,812);
+\node at (1183,222) {$x$};
+\node at (541,40) {$y$};
+\draw[line width=0.9pt,smooth,samples=90,domain=-5.18:1.18] plot ({546+79.9*\x},{228+64*(\x*\x+4*\x+3)});
+\begin{scope}[every node/.style={font=\footnotesize,inner sep=1pt}]
+\node[anchor=north east] at (144,233) {$-5$};
+\node[anchor=north east] at (540,233) {$0$};
+\node[anchor=north east] at (943,233) {$5$};
+\node[anchor=south east] at (540,544) {$-5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (10,345)--(508,345);
+  \draw[<->] (257,462)--(257,35);
+  \draw[aux] (18,247)--(495,247);
+  \draw[->,line width=0.9pt] (222,345)--(292,345) plot[smooth,domain=0:203,samples=70,variable=\d]
+    ({292+\d},{345-98*(pow(\d/50,1.8)/(1+pow(\d/50,1.8)))});
+  \draw[->,line width=0.9pt] (222,345) plot[smooth,domain=0:203,samples=70,variable=\d]
+    ({222-\d},{345-98*(pow(\d/50,1.8)/(1+pow(\d/50,1.8)))});
+  \node[font=\large] at (522,345) {$x$};
+  \node[font=\large] at (257,15) {$y$};
+  \node at (270,262) {$1$};
+  \node[font=\Large] at (358,183) {$y{=}g(x)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % grid, 1 unit = 52.3 px
+  \foreach \k in {-5,...,4} \draw[black!25,line width=0.4pt] ({299+52.3*\k},12) -- ({299+52.3*\k},560);
+  \foreach \k in {-6,...,4} \draw[black!25,line width=0.4pt] (15,{244-52.3*\k}) -- (520,{244-52.3*\k});
+  % axes
+  \draw[->] (15,244) -- (522,244);
+  \draw[->] (299,560) -- (299,8);
+  \node[font=\small] at (512,258) {$x$};
+  \node[font=\small,anchor=east] at (290,24) {$y$};
+  % curve y = (x+4)(x-2)/2
+  \draw[line width=0.9pt] plot[domain=-5.25:3.25, samples=90, smooth] ({299+52.3*\x},{244-52.3*0.5*(\x+4)*(\x-2)});
+  % labels
+  \node[anchor=east,inner sep=0pt] at (86,264) {$-4$};
+  \node[anchor=west,inner sep=0pt] at (410,264) {$2$};
+  \node[anchor=north west,inner sep=0pt] at (309,453) {$-4$};
+\end{tikzpicture}
+\end{document}

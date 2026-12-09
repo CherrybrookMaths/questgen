@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.6985cm,y=0.6985cm]
+\draw[black!45, line width=0.4pt, step=1] (-8.5,-4.2) grid (11.5,9.1);
+\draw[<->] (-8.48,0)--(11.45,0);
+\draw[<->] (0,-4.2)--(0,9.1);
+\foreach \k in {-8,...,-1,1,2,...,11} \draw (\k,-0.08)--(\k,0.08);
+\foreach \k in {-4,...,-1,1,2,...,8} \draw (-0.08,\k)--(0.08,\k);
+\foreach \k in {-8,...,11} \node[anchor=north east, inner sep=0.5pt, font=\fontsize{6}{7}\selectfont] at (\k-0.04,-0.16) {$\k$};
+\foreach \k in {-4,...,-1,1,2,...,8} \node[anchor=north east, inner sep=0.5pt, font=\fontsize{6}{7}\selectfont] at (-0.06,\k-0.04) {$\k$};
+\node[anchor=north east, inner sep=0.5pt, font=\fontsize{6}{7}\selectfont] at (-0.16,8.96) {$9$};
+\node[font=\footnotesize] at (-0.55,8.69) {$y$};
+\node[font=\footnotesize] at (11.2,-0.6) {$x$};
+\draw[line width=0.9pt] (-3.05,9.1)--(1.5,0)--(6.05,9.1);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[aux,<->] (15,348) -- (790,348);
+\draw[aux,<->] (400,650) -- (400,40);
+\draw[aux] (606,45) -- (606,645);
+\node at (805,351) {$x$};
+\node at (403,22) {$y$};
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=0.15:1.652]
+  plot ({400+119*\x},{348-134/(\x^3-3*\x)});
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=1.801:3.235]
+  plot ({400+119*\x},{348-134/(\x^3-3*\x)});
+\fill (519,415) circle (3.2);
+\node[anchor=north,inner sep=1pt,font=\footnotesize] at (515,430) {$\left(1,-\dfrac{1}{2}\right)$};
+\end{tikzpicture}
+\end{document}

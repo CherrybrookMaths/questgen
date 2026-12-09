@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\small}]
+  \coordinate (D) at (88,45);
+  \coordinate (C) at (88,253);
+  \coordinate (B) at (208,417);
+  \coordinate (A) at (660,417);
+  \draw (42,253) -- (705,253);
+  \draw (42,417) -- (705,417);
+  \draw[line width=0.9pt] (C) -- (D);
+  \draw (D) -- (B) (D) -- (A) (C) -- (B) (C) -- (A);
+  \draw (88,226) -- ++(26.9,7.7) -- ++(0,27);
+  \draw[->] ([shift={(196:130)}]A) arc[start angle=196, end angle=213, radius=130];
+  \node at (490,345) {$30^\circ$};
+  \draw[<->] ([shift={(16:65)}]C) arc[start angle=16, end angle=53.8, radius=65];
+  \node at (207,322) {$60^\circ$};
+  \draw ([shift={(-126.2:40)}]B) arc[start angle=-126.2, end angle=-107.9, radius=40];
+  \draw[->] (64,384) .. controls (100,345) and (160,345) .. (190,382);
+  \node at (36,398) {$60^\circ$};
+  \draw[<->] (720,253) -- (720,417);
+  \draw (712,253) -- (728,253) (712,417) -- (728,417);
+  \node[anchor=west] at (727,335) {$w$};
+  \draw (208,474) -- (208,490) (660,474) -- (660,490);
+  \draw[->] (405,482) -- (208,482);
+  \draw[->] (463,482) -- (660,482);
+  \node at (434,482) {$7$ m};
+  \node at (88,26) {$D$};
+  \node at (68,160) {$h$};
+  \node at (68,270) {$C$};
+  \node at (208,440) {$B$};
+  \node at (660,440) {$A$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (O) at (180,238);
+\coordinate (B) at ($(O)+(-32:143)$);
+\coordinate (D) at ($(O)+(-92:143)$);
+\coordinate (E) at ($(O)+(28:143)$);
+\coordinate (X) at ($(O)!0.5!(B)$);
+\fill[shade] (D) arc[start angle=-92,end angle=28,radius=143] -- cycle;
+\draw (O) circle[radius=143];
+\draw (D) -- (E);
+\draw (O) -- (B);
+\coordinate (M1) at ($(O)!0.5!(X)$);
+\coordinate (M2) at ($(X)!0.5!(B)$);
+\draw ($(M1)!4pt!90:(X)$) -- ($(M1)!4pt!-90:(X)$);
+\draw ($(M2)!4pt!90:(B)$) -- ($(M2)!4pt!-90:(B)$);
+\coordinate (P1) at ($(X)!6pt!(O)$);
+\coordinate (P3) at ($(X)!6pt!(D)$);
+\draw (P1) -- ($(P1)+(P3)-(X)$) -- (P3);
+\foreach \p in {O,B,D,E,X} \node[pt] at (\p) {};
+\node[above=3pt] at (D) {$D$};
+\node[above right=1pt and 3pt] at (B) {$B$};
+\node[left=3pt] at (O) {$O$};
+\node[below right=1pt and 3pt] at (E) {$E$};
+\end{tikzpicture}
+\end{document}

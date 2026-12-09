@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{396}\def\oy{354}\def\ux{34.4}\def\uy{28.2}
+\foreach \i in {-10,...,10} \draw[black!22,line width=0.4pt] ({\ox-10*\ux},{\oy+\i*\uy}) -- ({\ox+10*\ux},{\oy+\i*\uy});
+\foreach \i in {-10,...,10} \draw[black!22,line width=0.4pt] ({\ox+\i*\ux},{\oy-10*\uy}) -- ({\ox+\i*\ux},{\oy+10*\uy});
+\foreach \i in {-10,-5,5,10} {\draw[black!45,line width=0.4pt] ({\ox+\i*\ux},{\oy-10*\uy}) -- ({\ox+\i*\ux},{\oy+10*\uy});
+  \draw[black!45,line width=0.4pt] ({\ox-10*\ux},{\oy+\i*\uy}) -- ({\ox+10*\ux},{\oy+\i*\uy});}
+\draw[<->] (8,\oy) -- (785,\oy) node[right] {$x$};
+\draw[<->] (\ox,665) -- (\ox,38) node[above] {$y$};
+\foreach \i in {-10,...,-1,1,2,...,10} {\draw ({\ox+\i*\ux},{\oy-4}) -- ({\ox+\i*\ux},{\oy+4});
+  \draw ({\ox-4},{\oy+\i*\uy}) -- ({\ox+4},{\oy+\i*\uy});}
+\foreach \i in {-10,5,10} \node[below] at ({\ox+\i*\ux},{\oy+10}) {$\i$};
+\node[above] at ({\ox-5*\ux},{\oy-8}) {$-5$};
+\foreach \i in {-10,-5,5,10} \node[left] at ({\ox-6},{\oy-\i*\uy}) {$\i$};
+\draw[line width=0.9pt,->] plot[domain=0:3,samples=60,smooth] ({\ox+\x*\ux},{\oy+\x*\x*\uy}) -- plot[domain=0:20.2,samples=40,smooth] ({\ox+(3+0.1703*\x-0.0025*\x*\x)*\ux},{\oy-(\x-9)*\uy});
+\draw[line width=0.9pt,->] plot[domain=0:-3,samples=60,smooth] ({\ox+\x*\ux},{\oy-\x*\x*\uy}) -- plot[domain=0:20.2,samples=40,smooth] ({\ox-(3+0.1703*\x-0.0025*\x*\x)*\ux},{\oy+(\x-9)*\uy});
+\end{tikzpicture}
+\end{document}

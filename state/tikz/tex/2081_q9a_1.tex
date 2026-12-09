@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{362}\def\oy{318}\def\cx{43}\def\cy{24.75}
+\foreach \i in {-7,...,20} \draw[black!22,line width=0.4pt] ({\ox+\i*\cx},70) -- ({\ox+\i*\cx},565);
+\foreach \j in {-10,...,10} \draw[black!22,line width=0.4pt] (61,{\oy+\j*\cy}) -- (1222,{\oy+\j*\cy});
+\foreach \i in {-4,4,8,12,16,20} \draw[black!45,line width=0.4pt] ({\ox+\i*\cx},70) -- ({\ox+\i*\cx},565);
+\foreach \j in {-10,-5,5,10} \draw[black!45,line width=0.4pt] (61,{\oy+\j*\cy}) -- (1222,{\oy+\j*\cy});
+\draw[black!45,line width=0.4pt] (61,70) -- (61,565);
+\draw[<->] (5,\oy) -- (1295,\oy) node[right] {$x$};
+\draw[<->] (\ox,595) -- (\ox,40) node[above] {$y$};
+\end{tikzpicture}
+\end{document}

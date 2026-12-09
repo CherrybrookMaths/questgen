@@ -1,0 +1,41 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \setlength\treeL{2.2cm}
+  \treewidth{1}{$R$}\treewidth{1}{$Y$}
+  \treewidth{2}{$R$}\treewidth{2}{$Y$}
+  \treewidth{3}{$R$}\treewidth{3}{$Y$}
+  \treecolumns{3}
+  \treeroot{o}{0cm}
+  \treenode{R}{1}{2.4cm}{$R$}
+  \treenode{Y}{1}{-2.4cm}{$Y$}
+  \treebranch{o}{R}{$\dfrac{5}{10}$}
+  \treebranch{o}{Y}{$\dfrac{5}{10}$}
+  \treenode{RR}{2}{3.6cm}{$R$}
+  \treenode{RY}{2}{1.2cm}{$Y$}
+  \treenode{YR}{2}{-1.2cm}{$R$}
+  \treenode{YY}{2}{-3.6cm}{$Y$}
+  \treebranch{R}{RR}{$\dfrac{5}{10}$}
+  \treebranch{R}{RY}{$\dfrac{5}{10}$}
+  \treebranch{Y}{YR}{$\dfrac{5}{9}$}
+  \treebranch{Y}{YY}{$\dfrac{4}{9}$}
+  \treenode{RRR}{3}{4.1cm}{$R$}
+  \treenode{RRY}{3}{3.1cm}{$Y$}
+  \treenode{RYR}{3}{1.7cm}{$R$}
+  \treenode{RYY}{3}{0.7cm}{$Y$}
+  \treenode{YRR}{3}{-0.7cm}{$R$}
+  \treenode{YRY}{3}{-1.7cm}{$Y$}
+  \treenode{YYR}{3}{-3.1cm}{$R$}
+  \treenode{YYY}{3}{-4.1cm}{$Y$}
+  \treebranch{RR}{RRR}{$\dfrac{5}{10}$}
+  \treebranch{RR}{RRY}{$\dfrac{5}{10}$}
+  \treebranch{RY}{RYR}{$\dfrac{5}{9}$}
+  \treebranch{RY}{RYY}{$\dfrac{4}{9}$}
+  \treebranch{YR}{YRR}{$\dfrac{5}{9}$}
+  \treebranch{YR}{YRY}{$\dfrac{4}{9}$}
+  \treebranch{YY}{YYR}{$\dfrac{5}{8}$}
+  \treebranch{YY}{YYY}{$\dfrac{3}{8}$}
+\end{tikzpicture}
+\end{document}

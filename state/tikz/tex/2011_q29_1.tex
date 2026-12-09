@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.4712cm,y=0.3975cm]
+  \draw[black!35, line width=0.3pt, dash pattern=on 0.5pt off 1pt]
+    foreach \i in {-31,...,31}{ (\i/2,-15.6) -- (\i/2,15.6) }
+    foreach \j in {-31,...,31}{ (-15.55,\j/2) -- (15.7,\j/2) };
+  \draw[->] (-15.55,0) -- (15.6,0);
+  \draw (0,-15.7) -- (0,0);
+  \draw[->] (0,0) -- (0,15.7);
+  \foreach \i in {1,2,...,15}{
+    \draw (\i,-0.25) -- (\i,0.25);
+    \draw (-\i,-0.25) -- (-\i,0.25);
+    \node[below, font=\scriptsize, inner sep=1pt] at (\i,-0.3) {$\i$};
+    \node[below, font=\scriptsize, inner sep=1pt] at (-\i,-0.3) {$\text{--}\i$};
+    \draw (-0.2,\i) -- (0.2,\i);
+    \draw (-0.2,-\i) -- (0.2,-\i);
+    \node[left, font=\scriptsize, inner sep=1pt] at (-0.25,\i) {$\i$};
+    \node[left, font=\scriptsize, inner sep=1pt] at (-0.25,-\i) {$\text{--}\i$};
+  }
+  \node at (15.25,0.8) {$x$};
+  \node at (0.8,15.1) {$y$};
+\end{tikzpicture}
+\end{document}

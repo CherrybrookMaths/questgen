@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{scope}[shift={(256,255)}, x=49*0.0127cm, y=48.8*0.0127cm]
+  \def\xa{-5.2}\def\xb{5.5}\def\ya{-5.4}\def\yb{5.2}
+  \foreach \i in {-4,...,-1,1,2,...,4} {
+    \draw[black!22, line width=0.4pt] (\i,\ya) -- (\i,\yb);
+    \draw[black!22, line width=0.4pt] (\xa,\i) -- (\xb,\i);}
+  \foreach \i in {-5,5} {
+    \draw[black!45, line width=0.4pt] (\i,\ya) -- (\i,\yb);
+    \draw[black!45, line width=0.4pt] (\xa,\i) -- (\xb,\i);}
+  \draw (\xa,0) -- (\xb,0);
+  \draw (0,\ya) -- (0,\yb);
+  \node[font=\footnotesize, anchor=north west, inner sep=1.5pt] at (-4.96,-0.06) {$-5$};
+  \node[font=\footnotesize, anchor=north east, inner sep=1.5pt] at (-0.06,-0.06) {$0$};
+  \node[font=\footnotesize, anchor=north east, inner sep=1.5pt] at (4.96,-0.06) {$5$};
+  \node[font=\footnotesize, anchor=east, inner sep=1.5pt] at (-0.06,5.12) {$5$};
+  \node[font=\footnotesize, anchor=east, inner sep=1.5pt] at (-0.06,-4.88) {$-5$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % invisible frame = the crop's answer box (box itself not drawn)
+  \path (40,42) rectangle (1178,768);
+  % origin (605,413); 61 px per unit in x, 66 px per unit in y
+  \draw[->] (140,413)--(1170,413);
+  \draw[->] (605,725)--(605,75);
+  \node[anchor=north] at (1158,421) {$x$};
+  \node[anchor=east] at (595,85) {$y$};
+  \foreach \t in {-2,2,4,6} \draw ({605+61*\t},407)--({605+61*\t},419);
+  \node[anchor=north east] at (479,419) {$-2$};
+  \node[anchor=north] at (727,421) {$2$};
+  \node[anchor=south] at (849,405) {$4$};
+  \node[anchor=north] at (973,423) {$6$};
+  \node[anchor=north east] at (599,417) {$O$};
+  \draw[aux] (483,145)--(483,725);
+  \draw[line width=0.9pt,<->] plot[domain=-1.717:8.7,samples=90,smooth] ({605+61*\x},{413-66*(ln(\x+2)/ln(2)-3)});
+  \node[pt] at (605,545) {};
+  \node[pt] at (971,413) {};
+  \node[pt] at (544,611) {};
+  \node[anchor=west] at (618,565) {$-2$};
+  \node[anchor=west,font=\small] at (613,612) {$(-1,-3)$};
+\end{tikzpicture}
+\end{document}

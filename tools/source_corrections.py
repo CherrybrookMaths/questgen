@@ -31,6 +31,10 @@ A = re.compile(r'(?<![A-Za-z\\])a(?![A-Za-z])')
 def apply(sid, lat, crit, note, extra=None):
     l0, c0, m0 = db.execute('select latex, criteria_json, meta_json from solutions where id=?', (sid,)).fetchone()
     l, c = l0, json.loads(c0 or '[]')
+    # re-runs (10 Dec): a solution corrected in an earlier block and edited since (a flag fix rewrote meta without "corrected", e.g. 15424)
+    # no longer holds the old text; skip it rather than stop every later block. A first-time fix still asserts below.
+    if 'source_original' in json.loads(m0 or '{}') and any(o not in l for o, n in lat):
+        print('  skip', sid, '(already corrected and edited since)'); return
     for o, n in lat:
         assert o in l, (sid, o); l = l.replace(o, n)
     for o, n in crit:
@@ -117,7 +121,9 @@ C9 = [
 for sid, lat, crit, note in C9:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 if db.execute("select is_correct from mcq_options where question_id=2610 and label='D'").fetchone()[0]:
     db.execute("update mcq_options set is_correct=(label='A') where question_id=2610")
@@ -188,7 +194,9 @@ C10 = [
 for sid, lat, crit, note in C10:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2022 Gosford AT4 Q15(ii) sign table: f'(-1) = 8(-1)^3 - 5(-1)^4 = -13, not -12 (the sign, and so the conclusion, was right)
 _r = db.execute("select rows_json from data_tables where id='Ts4321_1'").fetchone()
@@ -249,7 +257,9 @@ C11 = [
 for sid, lat, crit, note, extra in C11:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2022 Hurlstone AT4 Q13(c) (part 5118): the paper's "approximately 3.748" is a misprint for 3.737 (PARSE_SPEC "Mistakes in the paper are fixed")
 db.execute("update parts set latex=replace(latex, 'approximately 3.748', 'approximately 3.737') where id=5118 and latex like '%3.748%'")
@@ -283,7 +293,9 @@ C12 = [
 for sid, lat, crit, note, extra in C12:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2022 Manly AT4 Q32(c) sign-test table (solution 4987): dA/dtheta at 50 degrees is 4cos100 + 4cos50 = 1.877, not 0.719
 db.execute("""update data_tables set rows_json=replace(rows_json, '"0.719"', '"1.877"') where id='Ts4987_1' and rows_json like '%"0.719"%'""")
@@ -342,7 +354,9 @@ C13 = [
 for sid, lat, crit, note, extra in C13:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2022 Western Mathematics AT4 Q7 (part 6153): the paper asked for P(f(x) < e-2) and means P(X < e-2) (PARSE_SPEC "Mistakes in the paper are fixed")
 db.execute("update parts set latex=replace(latex, 'Find the probability that $f(x)<e-2$.', 'Find the probability that $X<e-2$.') where id=6153")
@@ -359,7 +373,9 @@ C14 = [
 for sid, lat, crit, note, extra in C14:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Batch 15 (23 Nov; owner: "run another two batches in the background", then "budget is now 600 monthly"): the verifier's findings on 2021
 # Fort Street, Hornsby Girls, Hurlstone, Killara, Knox AT1-AT4 and NEAP, each checked by hand. 2021 Knox AT4 Q8 (options B and D both
@@ -397,7 +413,9 @@ C15 = [
 for sid, lat, crit, note, extra in C15:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Batch 16 (23 Nov night; owner: "Can u please import 5 batches of advanced I won't be able to give any permissions until tomorrow morning"):
 # the verifier's 16 findings on 2021 Northern Beaches, North Sydney Boys, PEM, Sydney Girls, Sydney Tech and Oakhill AT1, checked by hand.
@@ -429,7 +447,9 @@ C16 = [
 for sid, lat, crit, note, extra in C16:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Two parts the guideline left without working (2021 Northern Beaches AT4 Q23(b), Q34(b)): written here, marked generated.
 _GEN16 = [
@@ -507,7 +527,9 @@ C17 = [
 for sid, lat, crit, note, extra in C17:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 if db.execute("select is_correct from mcq_options where question_id=4916 and label='A'").fetchone()[0]:   # 2021 King's AT3 Q5: key A -> C
     db.execute("update mcq_options set is_correct=(label='C') where question_id=4916")
@@ -571,7 +593,9 @@ C18 = [
 for sid, lat, crit, note, extra in C18:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.execute("update data_tables set rows_json=replace(rows_json, '\"-6\", \"0\", \"12\"]', '\"-6\", \"0\", \"6\"]') where id='Ts7880_1'")   # 2020 Girraween Q14: f''(2)=6
 db.execute(r"""update parts set latex=replace(latex, 'at the point $(2, 0)$', 'at the point $(2, 2)$') where id=8529""")   # 2020 Hunters Hill Q12: (2,0) is not on the curve
@@ -613,7 +637,9 @@ C19 = [
 for sid, lat, crit, note, extra in C19:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 for qid, opts in [(5471, ['$0$', '$1$', '$2$', '$3$']), (5476, ['$3x^2$', r'$\dfrac{x^4}{4}$', r'$\dfrac{t^4}{4}$', '$x^3$']),
                   (5483, ['$y=f(x-3)$ and $y-2=f(x)$', '$y-3=f(x)$ and $y=f(x-2)$', '$y=f(x-3)$ and $y+2=f(x)$', '$y+3=f(x)$ and $y=f(x-2)$']),
@@ -673,7 +699,9 @@ C20 = [
 for sid, lat, crit, note, extra in C20:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.execute("""update data_tables set rows_json=? where id='Ts8797_1'""", (json.dumps([["\\theta", "60^\\circ", "63.43^\\circ", "65^\\circ"], ["\\dfrac{d\\,AB}{d\\theta}", "-1.87", "0", "0.96"]]),))
 db.execute("""update data_tables set rows_json=? where id='Ts9001_1'""", (json.dumps([["a", "0.5", "\\dfrac{2}{\\sqrt{15}}", "0.6"], ["\\dfrac{dT}{da}", "-0.0019", "0", "0.0093"], ["\\text{slope}", "\\backslash", "\\_", "/"]]),))
@@ -695,7 +723,9 @@ C21 = [
 for sid, lat, crit, note, extra in C21:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Checker flags 24 Nov late morning (Steve: "yes do that"), fixed in Steve's session:
 # 2020 Blacktown Boys AT4 Q29: "ake it os that the total marks is 4" (parts are 1 + 3)
@@ -756,7 +786,9 @@ C22 = [
 for sid, lat, crit, note, extra in C22:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 if db.execute("select is_correct from mcq_options where question_id=6093 and label='C'").fetchone()[0]:   # 2024 Oakhill AT2 Q1: key C -> D
     db.execute("update mcq_options set is_correct=(label='D') where question_id=6093")   # 0.002073 to 2 s.f. is 2.1 x 10^-3 (the school circled C)
@@ -794,7 +826,9 @@ C23 = [
 for sid, lat, crit, note, extra in C23:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2023 Oakhill AT3 Q14(c) (part 10059) had no solution: the school's key answers another version (EST 6, LST 8)
 if not db.execute('select 1 from solutions where part_id=10059').fetchone():
@@ -837,7 +871,9 @@ C24 = [
 for sid, lat, crit, note, extra in C24:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2023 King's AT3 Q29(a): the paper printed A = 40x - 20x^2; the working (and the graph) give 40x - 2x^2
 db.execute("update parts set latex=replace(latex, 'A = 40x - 20x^2', 'A = 40x - 2x^2') where id=10189 and latex like '%A = 40x - 20x^2%'")
@@ -855,7 +891,9 @@ C25 = [
 for sid, lat, crit, note, extra in C25:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Standard batch 7 (run s7, 25 Nov just after midnight): the verifier's 29 findings on 2022 Knox AT2/AT3, NEAP AT4, William Clarke AT1,
 # Oakhill AT1 and Manly Campus AT4, checked by hand. Your calls: Knox 2022 AT3 Q5(b) and Q7, NEAP 2022 Q27 and Q33 (see open_decisions).
@@ -886,7 +924,9 @@ C26 = [
 for sid, lat, crit, note, extra in C26:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Standard batch 8 (run s8, 25 Nov early morning): the verifier's 18 findings on 2022 King's AT2/AT3/AT4, Oakhill AT2/AT3, CTHS AT1/AT3/
 # AT4 and 2021 Knox AT1, checked by hand. Your call: Oakhill 2022 AT3 Q14(c) (simple or compound appreciation). Left for the checker:
@@ -924,7 +964,9 @@ C27 = [
 for sid, lat, crit, note, extra in C27:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2022 Oakhill AT2 Q28(b) (part 11196) had no solution
 if not db.execute('select 1 from solutions where part_id=11196').fetchone():
@@ -960,7 +1002,9 @@ C28 = [
 for sid, lat, crit, note, extra in C28:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.execute("update questions set stem_latex='She will fly from Sydney to Broome and stay for two weeks at a resort.' where id=7450 and coalesce(stem_latex,'')=''")
 if db.execute("select is_correct from mcq_options where question_id=7262 and label='B'").fetchone()[0]:   # 2021 Knox AT3 Q4(a): 6 vertices -> 5 edges
@@ -996,7 +1040,9 @@ C29 = [
 for sid, lat, crit, note, extra in C29:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28, C29')
 
@@ -1021,7 +1067,9 @@ C30 = [
 for sid, lat, crit, note, extra in C30:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C30 (s12)')
 
@@ -1043,7 +1091,9 @@ C31 = [
 for sid, lat, crit, note, extra in C31:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C31 (s13)')
 
@@ -1121,7 +1171,9 @@ $$\text{Bearing} = 225^\circ + 20.82^\circ \approx 246^\circ\text{T}$$""")),
 for sid, lat, crit, note, extra in C32:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Blacktown Boys 2026 Q35(a): no solution after the import (the guideline left it blank)
 if not db.execute('select 1 from solutions where part_id=12690').fetchone():
@@ -1229,7 +1281,9 @@ $$\therefore\ Q_1 = 9 \text{ and } Q_3 = 15$$""")),
 for sid, lat, crit, note, extra in C33:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C33 (s15)')
 
@@ -1332,7 +1386,9 @@ $$\begin{aligned}\text{Cost}&=500+5\times 50=\$750\\ \text{Income}&=-2(15)^2+60(
 for sid, lat, crit, note, extra in C34:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Hurlstone 2024 Q38(b): the working table's D6 read $21,557.08 (from the guideline); 21 414.29 + 142.76 = 21 557.05 (= E6 + 800)
 _r = db.execute("select rows_json from data_tables where id='Ts13635_1'").fetchone()
@@ -1440,7 +1496,9 @@ $$\therefore\ \text{8th crocodile } 3.4 \text{ m; average of all eight } 2.6 \te
 for sid, lat, crit, note, extra in C35:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 db.commit(); print('done C35 (s17)')
 
@@ -1549,7 +1607,9 @@ C36 = [
 for sid, lat, crit, note, extra in C36:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 if db.execute("select is_correct from mcq_options where question_id=9369 and label='C'").fetchone()[0]:   # 2023 Gosford AT4 Q1: key C -> B (positively skewed)
     db.execute("update mcq_options set is_correct=(label='B') where question_id=9369")
@@ -1648,7 +1708,9 @@ C37 = [
 for sid, lat, crit, note, extra in C37:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Generated solutions (Shore 2022, Abbotsleigh 2021: no solutions in the PDFs) fixed after the verifier; not "from source"
 def _gfix(sid, pairs, why):
@@ -1781,7 +1843,9 @@ C38 = [(sid, [(o.replace("\\'", "'"), n.replace("\\'", "'")) for o, n in lat], c
 for sid, lat, crit, note, extra in C38:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Shore 2021 Q27 (generated; no solutions in the PDF): (2/3) pi 13^3 = 4601.39
 _gfix(15863, [(r'&\approx 4601.47 \text{ cm}^3', r'&\approx 4601.39 \text{ cm}^3'), (r'V &= 38\,088 - 4601.47', r'V &= 38\,088 - 4601.39')],
@@ -1909,7 +1973,9 @@ C39 = [(sid, [(o.replace("\\'", "'"), n.replace("\\'", "'")) for o, n in lat], c
 for sid, lat, crit, note, extra in C39:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # Ascham 2019 Q6 (generated working): option A's cycle has 4 vertices, not 3
 _gfix(16774, [('Option A: it contains a cycle (a triangle), so it is not a tree.', 'Option A: it contains a cycle, so it is not a tree.')],
@@ -1959,7 +2025,9 @@ C40 = [
 for sid, lat, crit, note, extra in C40:
     if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
     apply(sid, lat, crit, note, extra)
-    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0]); m['overwritten_from_source'] = m['corrected']
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
     db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
 # 2026 Hurlstone AT4 Q14 stem (question 11104): \ldots outside maths shows as raw LaTeX on the page (page test, 7 Dec)
 db.execute(r"update questions set stem_latex=replace(stem_latex, 'years 2, 3, \ldots, 8', 'years $2, 3, \ldots, 8$') where id=11104")
@@ -1968,6 +2036,7 @@ db.commit(); print('done C40 (b22)')
 # C41 (b23, 7 Dec): verifier findings in Advanced Batch 18, each checked by hand before the fix
 def _c41(sid, old, new):
     t = db.execute('select latex from solutions where id=?', (sid,)).fetchone()[0]
+    if new in t: return   # already applied (re-run, 10 Dec; new may contain old, e.g. 17758)
     assert t.count(old) == 1, (sid, old, t.count(old))
     db.execute('update solutions set latex=? where id=?', (t.replace(old, new), sid))
 _c41(17519, r'&=1.75 \end{aligned}', r'&=1.7475 \\ &\approx 1.75 \end{aligned}')                    # 2024 Barker AT1 Q9(ii): 4.15-1.55^2=1.7475
@@ -1992,6 +2061,7 @@ db.commit(); print('done C41b (b23)')
 # C42 (b24, 7 Dec): verifier findings in Advanced Batch 19, each checked by hand before the fix
 def _c42(sid, old, new):
     t = db.execute('select latex from solutions where id=?', (sid,)).fetchone()[0]
+    if new in t: return   # already applied (re-run, 10 Dec; new may contain old, e.g. 17758)
     assert t.count(old) == 1, (sid, old, t.count(old))
     db.execute('update solutions set latex=? where id=?', (t.replace(old, new), sid))
 _c42(17854, r'\sigma^2 = 1.29$$', r'\sigma^2 = 1.29 \approx 1.3 \text{ (1 d.p.)}$$')
@@ -2006,3 +2076,80 @@ for _t, _i in [('parts', 18136), ('mcq_options', 15493), ('mcq_options', 15494),
     _s = db.execute(f'select latex from {_t} where id=?', (_i,)).fetchone()[0]
     if _s.count('$ \\quad ') == 1: db.execute(f'update {_t} set latex=? where id=?', (_s.replace('$ \\quad ', '$ $\\quad$ '), _i))
 db.commit(); print('done C42b (b24)')
+# C43 (b26, Year 11 Advanced batch 1, 10 Dec): verifier findings, each checked by hand before the fix (owner 12 Nov: "if you are
+# certain the source is wrong and your maths is right, just overwrite it"). Rejected: Cherrybrook Tech AP2 (doc 188) Q25, solution 19654:
+# its figure is right, f(x)=-(x^4/4-7x^3/3+5x^2) is negative and increasing for x<0, matching f'(x)=-x(x-2)(x-5)>0 there.
+def _c43crit(fn):
+    return lambda l, c: (l, fn(c))
+def _c43_19664(l, c):
+    i = l.index('Substitute the rule for $g(x)$')
+    return l[:i] + 'From the first part, $g(x)=e^{x+2}$, so\n$$\\begin{aligned} h(g(x))&=\\ln\\left(e^{x+2}\\right)^2 \\\\ &=\\ln e^{2x+4} \\\\ &=2x+4 \\end{aligned}$$', c
+C43 = [
+ (18878, [], [('Factorises using a common factor and attempts to complete the square', 'Sketch with some correct features (shape, intercepts or vertex)')],
+  'the 1-mark criterion for the sketch was copied from part (a)', None),
+ (18892, [(r'$$(-3)-(-2)\ \text{in reverse: } 2-(-3)=5$$', r'$$2-(-3)=5$$')], [], 'the working line for the shift was garbled', None),
+ (19664, [], [], r'the solution never found $g$; with $g(x)=e^{x+2}$ the answer is $2x+4$', _c43_19664),
+ (19441, [(r'+2-3\left(-\dfrac12\right)^2', r'+2+3\left(-\dfrac12\right)^2')], [], r'the completing-the-square line subtracted $3\left(\dfrac12\right)^2$ instead of adding it', None),
+ (19613, [(r'0.5x &= 4x \end{aligned}$$', r'0.5x &= 4x \\ 3.5x &= 0 \\ x &= 0 \end{aligned}$$')], [], 'the working stopped before the answer $x=0$', None),
+ (18957, [(r'N(2) &= 2(2)^4-5(2)^3+2^2+7 \\ &= 32-40+4+7 \\ &= 3 \end{aligned}$$' + '\nThis matches option A, the keyed answer.',
+           r"N'(t) &= 8t^3-15t^2+2t \\ N'(2) &= 8(8)-15(4)+2(2) \\ &= 8 \end{aligned}$$" + '\nThe rate of growth is the derivative, so the answer is B. (Option A, $3$, is $N(2)$, the size of the colony.)'),
+          ('Evaluating the function at $t=2$:', 'The instantaneous rate of growth is $N\'(2)$:')], [],
+  r"the key was A ($N(2)=3$); the instantaneous rate of growth is $N'(2)=8$, option B", None),
+ (19059, [(r"14^\circ 35'", r"15^\circ 35'")], [], r"the second angle at $G$ read $14^\circ 35'$; $180^\circ-30^\circ-134^\circ 25'=15^\circ 35'$", None),
+ (19065, [(r'&=39.97\ldots', r'&=39.946\ldots')], [], r'$\tan^{-1}\left(\dfrac{1.34}{1.6}\right)$ is $39.946\ldots$, not $39.97\ldots$', None),
+ (19145, [(r'&\approx 22 \text{ seconds}', r'&\approx 21 \text{ seconds (nearest second)}'),
+          (r'At 21 seconds the water has not yet reached $60^\circ\text{C}$.', r'(The water first reaches $60^\circ\text{C}$ during the 22nd second, so the school also accepted $22$; to the nearest second the answer is $21$.)')], [],
+  r'the answer was rounded up to $22$ s; $t=21.4077\ldots$ is $21$ s to the nearest second', None),
+ (19176, [(r'Using the area formula $A=\dfrac{1}{2}ab\sin C$ with $\angle Y\approx47^\circ$:', r'Using the area formula $A=\dfrac{1}{2}ab\sin C$ with the unrounded $\angle Y=46.567\ldots^\circ$:'),
+          (r'\sin47^\circ \\ &\approx 82 \text{ cm}^2', r'\sin46.567\ldots^\circ \\ &=81.33\ldots \\ &\approx 81 \text{ cm}^2')],
+  [], r'the area used the rounded $47^\circ$ and gave $82$; the unrounded angle gives $81.33\ldots\approx81$ cm$^2$ (using $47^\circ$ gives $81.9\approx82$)', None),
+ (19213, [(r'$$\therefore\ \theta = 180^\circ$$', r'In $0^\circ\le\theta\le360^\circ$ this gives $\theta=180^\circ$, but there $\sin\theta=0$, so $\cot\theta$ and $\operatorname{cosec}\theta$ are undefined and $\theta=180^\circ$ is not a solution.' + '\n' + r'$$\therefore\ \text{the equation has no solutions for } 0^\circ\le\theta\le360^\circ.$$')],
+  [], r'the answer was $\theta=180^\circ$, where $\cot\theta$ and $\operatorname{cosec}\theta$ are undefined', None),
+ (19262, [], [], r'the factor was written $(2x-1)$; $2x^4+x^3-8x^2-4x=x(x-2)(x+2)(2x+1)$',
+  lambda l, c: (l.replace('(2x-1)', '(2x+1)'), [[m, t.replace('(2x-1)', '(2x+1)')] for m, t in c])),
+ (19319, [('The number studying both is the total minus those studying neither, History only and Geography only. Using inclusion–exclusion on the students who study at least one subject:\n$$40-7-20-18 = -5$$\nso the overlap is $5$ students.',
+           'The students who study at least one subject number $40-7=33$. By inclusion–exclusion:\n$$20+18-33=5$$\nso $5$ students study both.')], [],
+  r'the working line read $40-7-20-18=-5$', None),
+ (19327, [], [], 'the criteria gave up to 3 marks for a 2-mark question (copied from the guideline)',
+  _c43crit(lambda c: [[2, 'Correct answer'], [1, 'Correctly factorises at least two expressions and multiplies by the reciprocal, or equivalent merit']])),
+ (19376, [(r'&=3.2 \end{aligned}$$', r'&=0+0.15+1.48+0.72 \\ &=2.35 \end{aligned}$$'), (r'&=3.2-1.13^2', r'&=2.35-1.13^2')], [],
+  r'$E(X^2)$ was written $3.2$; it is $2.35$, and $2.35-1.13^2=1.0731$', None),
+]
+for sid, lat, crit, note, extra in C43:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue   # skipped by apply (re-run)
+    m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Cherrybrook Tech AP2 (doc 188) Q23(c), question 12867: split off without the shared stem of Q23, so g(x) was undefined
+_s23 = 'The function $f(x)=-e^x$ is reflected about the $x$-axis and translated to the left by 2 units to give the function $g(x)$.'
+db.execute("update questions set stem_latex=? where id=12867 and coalesce(stem_latex,'')=''", (_s23,))
+# Knox (doc 2256) Q2, question 12293: key B ($N'(2)=8$), not A
+if db.execute("select is_correct from mcq_options where question_id=12293 and label='A'").fetchone()[0]:
+    db.execute("update mcq_options set is_correct=(label='B') where question_id=12293")
+# Normanhurst Boys (doc 2885) Q19(b): both triangles are obtuse; say which one the answer uses
+_t = db.execute('select latex from solutions where id=19059').fetchone()[0]
+if 'also obtuse' not in _t:
+    db.execute('update solutions set latex=? where id=19059', (_t + '\n' + r"(The triangle with $\theta=134^\circ 25'$ is also obtuse; its area is $\dfrac12\times7\times10\times\sin15^\circ 35'\approx 9.40$ cm$^2$.)", ))
+# Moriah (doc 2860) Section II Q8, question 12336: its solution figure 2860_q8_s1 was attached to Section I Q8 (12328), so the graph was missing
+db.execute("update figures set question_id=12336 where id=7954 and question_id=12328")
+db.commit(); print('done C43 (b26)')
+# b26 naming (Year 11 Advanced batch 1, 10 Dec): the papers came in with no school_formal / task_code, so exam_name.py could not label them.
+# School from the exams-drive folder, file name or cover (official NSW list spelling); task from the file name or cover (work/b26/names.json).
+# 1839 (a Year 11 Diagnostic Test: no AT/AP number) is left unnamed and held for the owner. The held build gave these questions keys
+# <year>-<School>-INTERNALEXAM-Y11-Q* (or -UNKNOWN-); the papers were never published, so those rows are dropped and the next build assigns the AT keys (s21 precedent).
+_B26 = (
+        (188, 'Cherrybrook Technology High School', 'AP2'), (193, 'Cherrybrook Technology High School', 'AP1'), (545, 'Baulkham Hills High School', 'AT1'),
+        (550, 'Baulkham Hills High School', 'AT3'), (1562, 'William Clarke College', 'AT3'), (1734, 'Baulkham Hills High School', 'AT1'),
+        (1735, 'Baulkham Hills High School', 'AT2'), (1935, 'Girraween High School', 'AT1'), (1936, 'Girraween High School', 'AT3'),
+        (2011, 'Gosford High School', 'AT3'), (2080, 'Hornsby Girls High School', 'AT1'), (2081, 'Hornsby Girls High School', 'AT2'),
+        (2118, 'Hurlstone Agricultural High School', 'AT1'), (2119, 'Hurlstone Agricultural High School', 'AT3'), (2120, 'Hurlstone Agricultural High School', 'AT3'),
+        (2256, 'Knox Grammar School', 'AT3'), (2860, 'Moriah College', 'AT3'), (2885, 'Normanhurst Boys High School', 'AT2'),
+        (3002, "Saint Ignatius' College", 'AT3'), (3056, 'St George Girls High School', 'AT3'), (3177, 'Trinity Grammar School', 'AT3'),
+        (3202, 'William Clarke College', 'AT2'), (4054, 'Abbotsleigh', 'AT1'), (4055, 'Abbotsleigh', 'AT1'),
+        )
+for _d, _s, _t in _B26:
+    db.execute("update documents set school_formal=?, task_code=? where id=? and school_formal is null", (_s, _t, _d))
+db.execute("delete from question_keys where document_id in (%s) and (key like '%%-INTERNALEXAM-%%' or key like '%%-UNKNOWN-%%')" % ','.join(str(d) for d, _, _ in _B26))
+db.commit(); print('done b26 naming')

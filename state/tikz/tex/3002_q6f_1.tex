@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \k in {-9,...,9} \draw[black!15, line width=0.4pt] ({453+49*\k},22.2)--({453+49*\k},412.8);
+\foreach \k in {-4,...,4} \draw[black!15, line width=0.4pt] (12,{218+48.7*\k})--(894,{218+48.7*\k});
+\draw[<->] (15,218)--(893,218);
+\draw[<->] (453,415)--(453,28);
+\foreach \k in {-4,...,4} \draw ({453+98*\k},213)--({453+98*\k},223);
+\draw (448,72)--(458,72); \draw (448,364)--(458,364);
+\begin{scope}[font=\small, inner sep=1pt]
+\node[anchor=north] at (61,226) {$-\pi$};
+\node[anchor=north east] at (155,226) {$-\dfrac{3\pi}{4}$};
+\node[anchor=south east] at (253,210) {$-\dfrac{\pi}{2}$};
+\node[anchor=north east] at (351,226) {$-\dfrac{\pi}{4}$};
+\node[anchor=north east] at (547,226) {$\dfrac{\pi}{4}$};
+\node[anchor=south east] at (645,210) {$\dfrac{\pi}{2}$};
+\node[anchor=north east] at (743,226) {$\dfrac{3\pi}{4}$};
+\node[anchor=north west] at (849,226) {$\pi$};
+\node[anchor=east] at (446,72) {$3$};
+\node[anchor=east] at (446,364) {$-3$};
+\end{scope}
+\node[anchor=west, inner sep=1pt] at (896,218) {$x$};
+\node[anchor=south east, inner sep=1pt] at (448,32) {$y$};
+\draw[line width=0.9pt, <->] plot[smooth, samples=161, domain=-3.1066:3.1066] ({453+124.78*\x},{218-146.1*sin(4*\x r)});
+\end{tikzpicture}
+\end{document}

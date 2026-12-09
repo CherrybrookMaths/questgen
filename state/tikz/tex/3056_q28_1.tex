@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.921cm,y=0.921cm]
+  \fill[shade] (0,0)--(2,0) arc (0:60:2)--cycle;
+  \draw[<->] (-4.34,0)--(4.37,0) node[anchor=west] {$x$};
+  \draw[<->] (0,-4.44)--(0,4.66) node[anchor=south west, inner sep=1pt] {$y$};
+  \draw[line width=0.9pt] (0,0) circle (2);
+  \draw[line width=0.9pt] (-0.5,{-sqrt(3)*(-0.5)+2*sqrt(3)})--(4.3,{-sqrt(3)*4.3+2*sqrt(3)});
+  \draw[line width=0.9pt] (0,0)--(2,0);
+  \draw (0,0)--(60:2);
+  \node[anchor=north east] at (-0.1,-0.08) {$O$};
+  \node[anchor=north east] at (1.95,-0.08) {$A$};
+  \node[anchor=south west] at ($(60:2)+(0.08,-0.15)$) {$B$};
+  \node at (2.23,4.11) {$x\sqrt{3}+y-2\sqrt{3}=0$};
+  \node at (-1.83,2.46) {$x^2+y^2=4$};
+\end{tikzpicture}
+\end{document}

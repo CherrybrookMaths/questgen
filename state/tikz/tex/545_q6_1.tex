@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw (10,10) rectangle (1270,440);
+\draw (472,10) -- (472,440);
+\draw (878,10) -- (878,440);
+\node[font=\large\bfseries] at (222,60) {I};
+\node[font=\large\bfseries] at (672,52) {II};
+\node[font=\large\bfseries] at (1080,50) {III};
+% I
+\draw[->] (75,212) -- (382,212);
+\draw[->] (228,375) -- (228,140);
+\node[anchor=west] at (384,213) {$x$};
+\node[anchor=south] at (228,138) {$y$};
+\draw[line width=0.9pt,smooth,samples=90,domain=0:180,variable=\t] plot ({228+93*cos(\t)},{212+103*sin(\t)});
+% II
+\node at (675,213) {$\{(-2,5),\,(4,5),\,(5,-2),\,(5,1)\}$};
+% III
+\draw (978,254) ellipse [x radius=67, y radius=164];
+\draw (1182,252) ellipse [x radius=67, y radius=162];
+\node at (978,185) {$-8$};
+\node at (978,237) {$-1$};
+\node at (978,290) {$0$};
+\node at (978,343) {$15$};
+\node at (1185,240) {$7$};
+\node at (1185,292) {$9$};
+\draw[->] (1003,184) -- (1162,231);
+\draw[->] (1003,236) -- (1162,286);
+\draw[->] (1003,289) -- (1162,294);
+\draw[->] (1003,338) -- (1162,240);
+\draw[->] (1003,342) -- (1162,302);
+\end{tikzpicture}
+\end{document}

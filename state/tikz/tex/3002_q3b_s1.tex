@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\coordinate (A) at (228,295); \coordinate (C) at (390,293); \coordinate (B) at (545,58);
+\draw (A) -- (C) -- (B) -- cycle;
+\draw (273,295) arc[start angle=0, end angle=-36.8, radius=45];
+\node[font=\small] at (300,270) {$58^\circ$};
+\foreach \p in {A,B,C} \node[pt,inner sep=0.9pt] at (\p) {};
+\node[anchor=north east,inner sep=2pt] at (A) {$A$};
+\node[anchor=north west,inner sep=2pt] at (C) {$C$};
+\node[anchor=west,inner sep=4pt] at (B) {$B$};
+\path (A) -- (C) node[midway,below,font=\small,inner sep=4pt] {32\,cm};
+\path (C) -- (B) node[midway,sloped,below,font=\small,inner sep=4pt] {45\,cm};
+\end{tikzpicture}
+\end{document}

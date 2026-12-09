@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (O) at (200,-172);
+\coordinate (A) at (326,-172);
+\coordinate (B) at ($(O)+(56:126)$);
+\fill[shade] (A) arc[start angle=0,end angle=56,radius=126] -- cycle;
+\draw (O) circle[radius=126];
+\draw (A) -- (O) -- (B) -- cycle;
+\draw[<->] ([shift={(54:157)}]O) arc[start angle=54,end angle=5,radius=157];
+\node[font=\scriptsize,anchor=south] at ($(B)+(0,5)$) {B};
+\node[font=\scriptsize,anchor=north west] at ($(A)+(3,-3)$) {A};
+\node[font=\scriptsize,anchor=north] at ($(O)+(-3,-4)$) {O};
+\node[font=\scriptsize] at ($(O)!0.5!(B)+(146:20)$) {$10$};
+\node[font=\scriptsize,anchor=north] at (263,-177) {$10$};
+\node[font=\scriptsize] at ($(O)+(28:32)$) {$\theta$};
+\node[font=\scriptsize] at ($(O)+(30:182)$) {$15$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % grid: t 15.21 px/unit (origin x=103), E 6.19 px/unit (origin y=757)
+  \begin{scope}[line width=0.4pt]
+  \foreach \t in {-4,-2,2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58,62,64,66,68,72,74,76}
+    \draw[black!8] ({103+15.21*\t},42) -- ({103+15.21*\t},815);
+  \foreach \e in {-8,-4,4,8,12,16,24,28,32,36,44,48,52,56,64,68,72,76,84,88,92,96,104,108,112}
+    \draw[black!8] (20,{757-6.19*\e}) -- (1248,{757-6.19*\e});
+  \foreach \t in {10,20,...,70}
+    \draw[black!25] ({103+15.21*\t},42) -- ({103+15.21*\t},815);
+  \foreach \e in {20,40,...,100}
+    \draw[black!25] (20,{757-6.19*\e}) -- (1248,{757-6.19*\e});
+  \end{scope}
+  \draw[->] (20,757) -- (1268,757);
+  \draw[->] (103,815) -- (103,32);
+  \foreach \t in {10,20,...,70}
+    \node[font=\scriptsize, inner sep=1pt] at ({111+15.21*\t},780) {\halo{$\t$}};
+  \node[font=\scriptsize, inner sep=1pt] at (83,780) {\halo{$0$}};
+  \foreach \e in {20,40,...,100}
+    \node[font=\scriptsize, anchor=east, inner sep=1pt] at (92,{757-6.19*\e}) {\halo{$\e$}};
+  \node[font=\large] at (66,38) {$E$};
+  \node[font=\large] at (1268,786) {$t$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\setlength\treeL{2.3cm}
+\begin{document}
+\treewidth{1}{Bag $A$}\treewidth{1}{Bag $B$}
+\treewidth{2}{$R$}\treewidth{2}{$G$}
+\treecolumns{2}
+\begin{tikzpicture}
+\treeroot{r}{0cm}
+\treenode{a}{1}{1.44cm}{Bag $A$}
+\treenode{b}{1}{-1.44cm}{Bag $B$}
+\treenode{ar}{2}{2.18cm}{$R$}
+\treenode{ag}{2}{0.72cm}{$G$}
+\treenode{br}{2}{-0.72cm}{$R$}
+\treenode{bg}{2}{-2.18cm}{$G$}
+\treebranch{r}{a}{$\dfrac{2}{6}$}
+\treebranch{r}{b}{$\dfrac{4}{6}$}
+\treebranch{a}{ar}{$\dfrac{3}{7}$}
+\treebranch{a}{ag}{$\dfrac{4}{7}$}
+\treebranch{b}{br}{$\dfrac{5}{7}$}
+\treebranch{b}{bg}{$\dfrac{2}{7}$}
+\node[font=\footnotesize,align=center,anchor=west] at (7.3cm,0.04cm) {Bag $A$ then Green $=\dfrac{2}{6}\times\dfrac{4}{7}=\dfrac{4}{21}$\\[3pt]
+Bag $B$ then Green $=\dfrac{4}{6}\times\dfrac{2}{7}=\dfrac{4}{21}$\\[3pt]
+$\therefore\ \dfrac{4}{21}+\dfrac{4}{21}=\dfrac{8}{21}$};
+\end{tikzpicture}
+\end{document}

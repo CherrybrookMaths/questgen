@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\setlength\treeL{3.1cm}
+\treewidth{1}{Hit}\treewidth{1}{Miss}\treewidth{2}{Hit}\treewidth{2}{Miss}
+\treecolumns{2}
+\begin{tikzpicture}
+  \treeroot{r}{0}
+  \treenode{h}{1}{1.8}{Hit}
+  \treenode{m}{1}{-1.8}{Miss}
+  \treenode{hh}{2}{2.75}{Hit}
+  \treenode{hm}{2}{0.85}{Miss}
+  \treenode{mh}{2}{-0.85}{Hit}
+  \treenode{mm}{2}{-2.75}{Miss}
+  \treebranch{r}{h}{}
+  \treebranch{r}{m}{}
+  \treebranch{h}{hh}{}
+  \treebranch{h}{hm}{}
+  \treebranch{m}{mh}{}
+  \treebranch{m}{mm}{}
+\end{tikzpicture}
+\end{document}

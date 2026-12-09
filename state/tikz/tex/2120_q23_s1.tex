@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \clip (0,0) rectangle (1426,712);
+  \foreach \k in {-8,...,10} \draw[black!30,line width=0.5pt] ({622+76.8*\k},0)--({622+76.8*\k},712);
+  \foreach \k in {-3,...,2} \draw[black!30,line width=0.5pt] (0,{437+123.3*\k})--(1426,{437+123.3*\k});
+  \draw (0,437)--(1426,437);
+  \draw (622,0)--(622,712);
+  % turning points of f: x = (8 -/+ sqrt(592))/6
+  \draw[aux] ({622+76.8*(-2.7218)},0)--({622+76.8*(-2.7218)},712);
+  \draw[aux] ({622+76.8*5.3885},0)--({622+76.8*5.3885},712);
+  % f'(x) (grey)
+  \draw[black!60,line width=0.9pt,smooth,samples=90,domain=-6.4:9.0] plot ({622+76.8*\x},{437-3.674*(3*\x*\x-8*\x-44)});
+  % f(x) (black)
+  \draw[line width=0.9pt,smooth,samples=90,domain=-7.2:10.0] plot ({622+76.8*\x},{437-1.862*(\x*\x*\x-4*\x*\x-44*\x+96)});
+  \node at (548,100) {$y=f(x)$};
+  \node at (730,660) {$y=f'(x)$};
+\end{tikzpicture}
+\end{document}

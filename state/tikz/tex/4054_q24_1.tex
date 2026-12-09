@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,lab/.style={font=\normalsize,inner sep=1pt}]
+\def\X#1{87+20.4*#1}\def\Y#1{776-2.27*#1}
+% grid
+\foreach \v in {2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52} \draw[black!20,line width=0.6pt] ({\X{\v}},{\Y{0}}) -- ({\X{\v}},{\Y{316}});
+\foreach \v in {10,20,...,310} \draw[black!20,line width=0.6pt] ({\X{0}},{\Y{\v}}) -- ({\X{53.2}},{\Y{\v}});
+\foreach \v in {10,20,30,40,50} \draw[black!45,line width=0.6pt] ({\X{\v}},{\Y{0}}) -- ({\X{\v}},{\Y{316}});
+\foreach \v in {50,100,...,300} \draw[black!45,line width=0.6pt] ({\X{0}},{\Y{\v}}) -- ({\X{53.2}},{\Y{\v}});
+% axes
+\draw[->] (87,776) -- (1182,776);
+\draw[->] (87,776) -- (87,50);
+\foreach \v in {2,4,...,52} \draw ({\X{\v}},771) -- ({\X{\v}},781);
+\foreach \v in {10,20,...,310} \draw (82,{\Y{\v}}) -- (92,{\Y{\v}});
+% cost line C = 90 + 2x
+\draw[->,line width=0.9pt] (87,{\Y{90}}) -- ({\X{53.2}},{\Y{196.4}});
+\foreach \v in {10,20,30,40,50} \node[lab,anchor=north] at ({\X{\v}},803) {$\v$};
+\node[lab,anchor=north] at (72,803) {$0$};
+\foreach \v in {50,100,...,300} \node[lab,anchor=east] at (71,{\Y{\v}}) {$\v$};
+\node[lab,anchor=south] at (87,46) {$y$};
+\node[lab,anchor=west] at (1186,776) {$x$};
+\end{tikzpicture}
+\end{document}

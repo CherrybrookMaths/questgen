@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-2,-1,1,2,3} \draw[black!25,line width=0.4pt] ({290+131*\i},0)--({290+131*\i},786);
+  \foreach \j in {1,...,5} \draw[black!25,line width=0.4pt] (0,{663-129.5*\j})--(706,{663-129.5*\j});
+  \draw[<->] (0,663)--(706,663);
+  \draw[<->] (290,786)--(290,0);
+  \draw[line width=0.9pt] plot[smooth,domain=-1.15:2.15,samples=90] ({290+131*\x},{663-129.5*(-2*\x*\x+2*\x+4)});
+  \foreach \i/\xx in {-2/28,0/268,1/421,3/683} \node at (\xx,690) {$\i$};
+  \node at (182,690) {$-1$};
+  \node at (535,690) {$2$};
+  \foreach \j in {1,...,4} \node at (268,{663-129.5*\j}) {$\j$};
+  \node[font=\large] at (312,24) {$y$};
+  \node[font=\large] at (680,643) {$x$};
+\end{tikzpicture}
+\end{document}

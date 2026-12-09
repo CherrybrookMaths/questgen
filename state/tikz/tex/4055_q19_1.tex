@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (378,467); \coordinate (B) at (197,217); \coordinate (C) at (473,322);
+  \draw[->] (20,467) -- (632,467) node[anchor=west, inner sep=2pt] {$x$};
+  \draw[->] (197,555) -- (197,58) node[anchor=south, inner sep=2pt] {$y$};
+  \draw ($(B)!-0.16!(A)$) -- ($(B)!1.11!(A)$);
+  \draw ($(B)!-0.112!(C)$) -- ($(B)!1.254!(C)$);
+  \draw ($(A)!-0.25!(C)$) -- ($(A)!1.44!(C)$);
+  \draw (455,467) arc[start angle=0, end angle=-56.77, radius=77];
+  \node at (430,445) {$\theta$};
+  \node[anchor=east] at (183,247) {$B$ (0,8)};
+  \node[anchor=south west, inner sep=0pt] at (497,322) {$C$ (7,4)};
+  \node[anchor=west, inner sep=0pt] at (350,523) {$A$ (1,0)};
+  \node[anchor=west, align=left, inner sep=0pt] at (718,138) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

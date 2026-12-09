@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (12,420)--(835,420);
+  \draw[->] (310,530)--(310,15);
+  \draw[aux] (358,130)--(358,420);
+  \draw[aux] (466,233)--(466,420);
+  \draw[aux] (583,266)--(583,420);
+  \draw[line width=0.9pt] (82,420) .. controls (145,282) and (255,132) .. (358,130)
+     .. controls (410,130) and (430,200) .. (466,233)
+     .. controls (502,266) and (545,266) .. (583,266);
+  \foreach \p in {(82,420),(358,130),(466,233),(583,266)} \node[pt] at \p {};
+  \node[font=\large] at (85,452) {$a$};
+  \node[font=\large] at (283,452) {$O$};
+  \node[font=\large] at (358,452) {$b$};
+  \node[font=\large] at (466,452) {$c$};
+  \node[font=\large] at (583,452) {$d$};
+  \node[font=\large] at (836,447) {$x$};
+  \node[font=\large] at (290,30) {$y$};
+\end{tikzpicture}
+\end{document}

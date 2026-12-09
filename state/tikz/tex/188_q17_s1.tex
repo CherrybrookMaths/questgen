@@ -1,0 +1,47 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \treewidth{1}{$R$}\treewidth{1}{$B$}\treewidth{1}{$W$}
+  \treewidth{2}{$R$}\treewidth{2}{$B$}\treewidth{2}{$W$}
+  \treecolumns{2}
+  \treeroot{s}{-5.6cm}
+  \treenode{R}{1}{-1.4cm}{$R$}
+  \treenode{B}{1}{-5.6cm}{$B$}
+  \treenode{W}{1}{-9.8cm}{$W$}
+  \treenode{RR}{2}{0cm}{$R$}
+  \treenode{RB}{2}{-1.4cm}{$B$}
+  \treenode{RW}{2}{-2.8cm}{$W$}
+  \treenode{BR}{2}{-4.2cm}{$R$}
+  \treenode{BB}{2}{-5.6cm}{$B$}
+  \treenode{BW}{2}{-7cm}{$W$}
+  \treenode{WR}{2}{-8.4cm}{$R$}
+  \treenode{WB}{2}{-9.8cm}{$B$}
+  \treenode{WW}{2}{-11.2cm}{$W$}
+  \treebranch{s}{R}{$\frac{4}{8}$}
+  \treebranch{s}{B}{$\frac{2}{8}$}
+  \treebranch{s}{W}{$\frac{2}{8}$}
+  \treebranch{R}{RR}{$\frac{3}{7}$}
+  \treebranch{R}{RB}{$\frac{2}{7}$}
+  \treebranch{R}{RW}{$\frac{2}{7}$}
+  \treebranch{B}{BR}{$\frac{4}{7}$}
+  \treebranch{B}{BB}{$\frac{1}{7}$}
+  \treebranch{B}{BW}{$\frac{2}{7}$}
+  \treebranch{W}{WR}{$\frac{4}{7}$}
+  \treebranch{W}{WB}{$\frac{2}{7}$}
+  \treebranch{W}{WW}{$\frac{1}{7}$}
+  \treehead{1}{1.1cm}{1st Sock}
+  \treehead{2}{1.1cm}{2nd Sock}
+  \treeresulthead{1.1cm}{Outcomes}
+  \treeresult{0cm}{$RR$}
+  \treeresult{-1.4cm}{$RB$}
+  \treeresult{-2.8cm}{$RW$}
+  \treeresult{-4.2cm}{$BR$}
+  \treeresult{-5.6cm}{$BB$}
+  \treeresult{-7cm}{$BW$}
+  \treeresult{-8.4cm}{$WR$}
+  \treeresult{-9.8cm}{$WB$}
+  \treeresult{-11.2cm}{$WW$}
+\end{tikzpicture}
+\end{document}

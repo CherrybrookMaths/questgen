@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.0033cm,y=1.0033cm]
+  % light grid, broken where the tick labels sit
+  \foreach \k in {-1,1,2,3,4,5,6} {
+    \draw[black!25, line width=0.4pt] (\k,-1.1)--(\k,-0.36);
+    \draw[black!25, line width=0.4pt] (\k,-0.02)--(\k,7.19);}
+  \foreach \k in {-1,1,2,3,4,5,6,7} {
+    \draw[black!25, line width=0.4pt] (-1.5,\k)--(-0.32,\k);
+    \draw[black!25, line width=0.4pt] (-0.02,\k)--(6.28,\k);}
+  \draw[->] (6.28,0)--(-1.45,0);
+  \draw[->] (0,-1.1)--(0,7.09);
+  \foreach \k in {-1,1,2,3,4,5,6} \node[font=\footnotesize, inner sep=1pt] at (\k,-0.19) {$\k$};
+  \node[font=\footnotesize, inner sep=1pt] at (-0.16,-0.19) {$0$};
+  \foreach \k in {-1,1,2,3,4,5,6,7} \node[font=\footnotesize, inner sep=1pt, anchor=east] at (-0.06,\k) {$\k$};
+  \node[font=\large] at (-0.52,6.71) {$y$};
+  \draw[line width=0.9pt] plot[domain=0.879:2, samples=40, smooth] (\x,{2*abs((\x-2)*(\x-4))});
+  \draw[line width=0.9pt] plot[domain=2:4, samples=60, smooth] (\x,{2*abs((\x-2)*(\x-4))});
+  \draw[line width=0.9pt] plot[domain=4:5.121, samples=40, smooth] (\x,{2*abs((\x-2)*(\x-4))});
+\end{tikzpicture}
+\end{document}

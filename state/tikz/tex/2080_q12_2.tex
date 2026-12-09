@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,shift={(207,143)}]
+\draw[->] (-127,0) -- (123,0);
+\draw[->] (0,93) -- (0,-120);
+\node[anchor=north,font=\footnotesize,inner sep=1pt] at (118,5) {$x$};
+\node[anchor=east,font=\footnotesize,inner sep=1pt] at (-4,-110) {$y$};
+\node[anchor=north east,font=\footnotesize,inner sep=1pt] at (-3,3) {$O$};
+\node[font=\footnotesize] at (-160,-108) {(B)};
+\draw[line width=0.9pt,smooth,samples=90,domain=-57:53] plot (\x,{-43-0.00047*(\x-3)*(\x-3)*(\x-3)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % origin (467,258); 100.5 px per unit
+  \draw (20,258)--(940,258);
+  \draw (467,18)--(467,510);
+  \foreach \t in {-3,-2,-1,1,2,3,4} \node[anchor=north,font=\small] at ({467+100.5*\t},270) {$\t$};
+  \node[anchor=south,font=\small] at ({467-4*100.5},248) {$-4$};
+  \node[anchor=north east,font=\small] at (462,270) {$0$};
+  \node[anchor=east,font=\small] at (459,57) {$2$};
+  \node[anchor=east,font=\small] at (457,140) {$1$};
+  \node[anchor=east,font=\small] at (459,359) {$-1$};
+  \node[anchor=east,font=\small] at (459,459) {$-2$};
+  \draw[line width=0.9pt] ({467-4.45*100.5},{258+100.5*4.45/3-100.5})--(467,157.5)--(567.5,459)--(940,459);
+  \node[pt] at (165.5,258) {};
+  \node[pt] at (467,157.5) {};
+  \node[pt] at (567.5,459) {};
+\end{tikzpicture}
+\end{document}

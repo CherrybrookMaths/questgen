@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (25,140) -- (540,140) node[right=1pt, font=\small] {$x$};
+  \draw[->] (290,293) -- (290,4) node[above=1pt, font=\small] {$y$};
+  \draw[aux] (20,40) -- (548,40);
+  \draw[line width=0.9pt, smooth, samples=90, domain=-1.3:1.27] plot ({290+178*\x}, {140-50*(2-3^\x)});
+  \node[pt] at (290,90) {};
+  \node[font=\small, anchor=south west] at (295,36) {$2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.194cm,y=0.709cm]
+  \draw[black!25, line width=0.4pt, step=1] (-4,-6) grid (4,6);
+  \draw (-4,0) -- (4,0);
+  \draw (0,-6) -- (0,6);
+  \foreach \x in {-4,-3,-2,-1,0,1,2,3,4} \node[font=\scriptsize, anchor=north east, inner sep=2pt] at (\x,0) {$\x$};
+  \foreach \y in {-6,-5,-4,-3,-2,-1,1,2,3,5,6} \node[font=\scriptsize, anchor=east, inner sep=2pt] at (0,\y) {$\y$};
+  \node[font=\scriptsize, anchor=south east, inner sep=2pt] at (0,4) {$4$};
+  \draw[aux, line width=0.9pt] plot[smooth, samples=90, domain=-3.21:1.49] (\x,{-(\x+2)^2*(\x-1)});
+  \node[anchor=west, font=\large] at (0.97,1.38) {$g(x)$};
+\end{tikzpicture}
+\end{document}

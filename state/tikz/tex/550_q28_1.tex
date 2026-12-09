@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (Y) at (372,48); \coordinate (W) at (372,372);
+\coordinate (G) at (38,340); \coordinate (M) at (604,568);
+\coordinate (N) at (138,173);
+\draw (G)--(Y)--(M);
+\draw (Y)--(W);
+\draw (G)--(W);
+\draw[->] (M)--(N);
+\draw[aux] (G)--(M);
+% right-angle marks at W
+\draw (345.1,369.4)--(345.1,342.4)--(372,345);
+\draw (392.6,389.4)--(392.6,362.4)--(372,345);
+% angle arcs
+\draw (G) ++(-41.2:55) arc[start angle=-41.2,end angle=5.5,radius=55];
+\draw (M) ++(-139.8:95) arc[start angle=-139.8,end angle=-114.0,radius=95];
+\node at (124,322) {$25^\circ$};
+\node at (527,455) {$27^\circ$};
+\node at (371,20) {$Y$};
+\node at (122,157) {$\mathbf{N}$};
+\node at (19,340) {$G$};
+\node at (355,398) {$W$};
+\node at (623,586) {$M$};
+\node at (322,213) {$h$ m};
+\node[rotate=-22] at (295,480) {$160$ m};
+\end{tikzpicture}
+\end{document}

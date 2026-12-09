@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.3cm, y=0.5cm]
+\draw[->] (-4.8,0)--(2.4,0) node[anchor=west] {$x$};
+\draw[->] (0,-7.6)--(0,7) node[anchor=south] {$y$};
+\draw[line width=0.9pt, smooth, samples=90, domain=-4.3:1.65] plot (\x, {-0.5*(\x-1)*(\x+3)^2});
+\fill (-3,0) circle (1.5pt); \fill (1,0) circle (1.5pt); \fill (0,4.5) circle (1.5pt);
+\node[anchor=north] at (-3,-0.35) {$(-3,0)$};
+\node[anchor=south west] at (1.05,0.2) {$(1,0)$};
+\node[anchor=west] at (0.12,5.8) {$\left(0,\dfrac{9}{2}\right)$};
+\node[anchor=north east] at (-0.05,-0.1) {$O$};
+\end{tikzpicture}
+\end{document}

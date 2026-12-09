@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (P) at (62,361);
+  \coordinate (Q) at (652,361);
+  \coordinate (R) at (456,47);
+  \coordinate (T) at ($(Q)!0.75!(R)$);
+  \draw (P) -- (Q) -- (R) -- cycle;
+  \draw (P) -- (T);
+  \pgfmathsetmacro\ang{atan2(47-361,456-652)}
+  \draw (Q) ++(180:65) arc[start angle=180, end angle={360+\ang}, radius=65];
+  \foreach \p in {P,Q,R,T} \node[pt, inner sep=1pt] at (\p) {};
+  \node[font=\large] at (25,373) {$P$};
+  \node[font=\large] at (683,382) {$Q$};
+  \node[font=\large] at (487,25) {$R$};
+  \node[font=\large] at (538,117) {$T$};
+  \node at (566,316) {$60^\circ$};
+  \node at (352,382) {$10\text{ cm}$};
+\end{tikzpicture}
+\end{document}

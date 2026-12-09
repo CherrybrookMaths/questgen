@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (8,265) -- (918,265) node[right, inner sep=2pt] {$x$};
+  \draw[<->] (152,495) -- (152,35) node[above left, inner sep=1pt, xshift=2pt] {$y$};
+  \foreach \k in {-1,1,2,...,9} {
+    \pgfmathsetmacro\xx{152+77.6*\k}
+    \draw (\xx,259) -- (\xx,271);
+  }
+  \foreach \k in {-1,2,3,5,6,8,9}
+    \node[below, inner sep=3pt, font=\small] at ({152+77.6*\k},272) {$\k$};
+  \node[below, inner sep=3pt, font=\small] at ({152+77.6*1+9},272) {$1$};
+  \node[below, inner sep=3pt, font=\small] at ({152+77.6*4},272) {$4$};
+  \node[below, inner sep=3pt, font=\small] at ({152+77.6*7-9},272) {$7$};
+  % sketch of y=f'(x): zeros at 1 and 7, touches the axis at 4, maxima near x=2.7 and x=5.4 as on the sketch
+  \draw[line width=0.9pt, <->, smooth, tension=0.6] plot coordinates {
+    (181,452) (204,355) (229.6,265) (252,222) (285,190) (322,167) (360,153) (393,172) (428,228) (462.4,265)
+    (492,245) (518,200) (540,166) (565,150) (605,153) (642,168) (668,193) (684,226) (695.2,265) (712,335) (733,445)};
+  \foreach \k in {1,4,7} \fill ({152+77.6*\k},265) circle (2.2pt);
+\end{tikzpicture}
+\end{document}

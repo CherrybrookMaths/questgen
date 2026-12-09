@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (18,231) -- (510,231);
+\draw[<->] (263,405) -- (263,57);
+\node at (528,233) {$x$};
+\node at (263,29) {$y$};
+\draw[line width=0.9pt,<->,variable=\t,smooth,samples=90,domain=-3.02:3.03]
+  plot ({263+22*sinh(\t)},{231-(250*sinh(\t)/(cosh(\t)^2)+0.06*22*sinh(\t)/sqrt(1+(0.025*22*sinh(\t))^2))});
+\end{tikzpicture}
+\end{document}

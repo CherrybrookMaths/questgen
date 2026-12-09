@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\def\ox{414}\def\oy{352}\def\u{60}
+\foreach \i in {-12,...,13} \draw[black!12,line width=0.4pt] ({\ox+\i*\u/2},22) -- ({\ox+\i*\u/2},724);
+\foreach \i in {-12,...,11} \draw[black!12,line width=0.4pt] (36,{\oy+\i*\u/2}) -- (828,{\oy+\i*\u/2});
+\foreach \i in {-6,-4,-2,2,4,6} \draw[black!40,line width=0.4pt] ({\ox+\i*\u},22) -- ({\ox+\i*\u},724);
+\foreach \i in {-6,-4,-2,2,4} \draw[black!40,line width=0.4pt] (36,{\oy-\i*\u}) -- (828,{\oy-\i*\u});
+\draw (36,\oy) -- (828,\oy);
+\draw (\ox,22) -- (\ox,724);
+\foreach \i in {-6,-4,-2,2,4,6} \node[below,font=\scriptsize,inner sep=3pt] at ({\ox+\i*\u},\oy) {$\i$};
+\foreach \i in {-6,-4,-2,2,4} \node[left,font=\scriptsize,inner sep=3pt] at (\ox,{\oy-\i*\u}) {$\i$};
+\node[below left,font=\scriptsize,inner sep=3pt] at (\ox,\oy) {$0$};
+\draw[line width=0.9pt] (36,34) -- ({\ox+\u},{\oy+2*\u}) -- (828,118);
+\node[pt] at ({\ox-\u},\oy) {};
+\node[pt] at (\ox,{\oy+\u}) {};
+\node[pt] at ({\ox+\u},{\oy+2*\u}) {};
+\node[pt] at ({\ox+3*\u},\oy) {};
+\node[font=\small] at (366,302) {$(-1,0)$};
+\node[font=\small] at (550,320) {$(3,0)$};
+\node[font=\small] at (472,385) {$(0,-1)$};
+\node[font=\small] at (475,509) {$(1,-2)$};
+\end{tikzpicture}
+\end{document}

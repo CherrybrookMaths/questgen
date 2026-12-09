@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.232cm,y=0.673cm]
+  \begin{scope}
+    \clip (-4.07,-7.3) rectangle (2.06,5.7);
+    \draw[black!20, line width=0.4pt, step=1] (-5,-8) grid (3,6);
+  \end{scope}
+  \draw (-4.07,0) -- (2.06,0);
+  \draw (0,-7.3) -- (0,5.7);
+  \foreach \x in {-3,-1} \node[font=\scriptsize, anchor=north east, inner sep=2pt] at (\x,0) {$\x$};
+  \node[font=\scriptsize, anchor=north, inner sep=3pt] at (-2,-0.05) {$-2$};
+  \node[font=\scriptsize, anchor=north east, inner sep=2pt] at (0,0) {$0$};
+  \foreach \y in {-6,-5,-3,-2,-1,1,2,3,5} \node[font=\scriptsize, anchor=east, inner sep=2pt] at (0,\y) {$\y$};
+  \node[font=\scriptsize, anchor=south east, inner sep=2pt] at (0,4) {$4$};
+  \node[font=\scriptsize, anchor=north east, inner sep=2pt] at (0,-4) {$-4$};
+  \draw[aux, black!55] plot[smooth, samples=90, domain=-3.17:1.5] (\x,{-(\x+2)^2*(\x-1)});
+  \node[anchor=west, black!70] at (1.28,0.9) {$g(x)$};
+  \draw[line width=0.9pt, <-] plot[smooth, samples=90, domain=-3.28:1.48] (\x,{(\x+2)^2*(\x-1)});
+  \foreach \p in {(-3,-4),(-2,0),(-1,-2),(0,-4),(1,0)} \fill \p circle (2pt);
+  \node[anchor=west, font=\large] at (-2.85,-5.3) {$y=-g(x)$};
+\end{tikzpicture}
+\end{document}

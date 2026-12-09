@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (15,279) -- (735,279);
+  \draw[<->] (330,520) -- (330,5);
+  \draw[line width=0.9pt,smooth,samples=90,domain={ln(0.446)}:{ln(16.4)}] plot ({330+24*exp(\x)},{279-25*(2+4/exp(\x))});
+  \draw[line width=0.9pt,smooth,samples=90,domain={ln(0.372)}:{ln(13)}] plot ({330-24*exp(\x)},{279-25*(2-4/exp(\x))});
+  \node[font=\small] at (317,18) {$y$};
+  \node[font=\small,anchor=north] at (712,286) {$x$};
+  \node[font=\small,anchor=north west,inner sep=1pt] at (335,285) {$O$};
+\end{tikzpicture}
+\end{document}

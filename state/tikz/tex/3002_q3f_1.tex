@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+% tower (grey lattice, simplified)
+\fill[black!30] (414,12) rectangle (424,40);
+\fill[black!30] (388,187)--(410,40)--(428,40)--(452,187)--(440,187)--(420,62)--(400,187)--cycle;
+\begin{scope}[black!30, line width=1.6pt]
+\draw (397,170)--(445,150)--(402,130)--(438,108)--(406,90)--(433,72)--(410,58);
+\end{scope}
+% ground and houses
+\draw (95,187)--(653,187);
+\fill[black!45] (95,177) rectangle (120,187); \draw (95,177) rectangle (120,187);
+\draw (91,177)--(107,166)--(123,177)--cycle;
+\fill[black!45] (627,177) rectangle (653,187); \draw (627,177) rectangle (653,187);
+\draw (623,177)--(640,166)--(657,177)--cycle;
+% sight lines
+\draw (118,187)--(418,38)--(628,187);
+\draw (418,38)--(418,187);
+\draw (418,167)--(436,167)--(436,187);
+\draw[aux] (280,38)--(565,38);
+\node at (337,58) {$31^\circ$};
+\node at (493,58) {$49^\circ$};
+\node[anchor=east] at (413,132) {\halo{$50$}};
+\node at (32,177) {\large $B$};
+\node at (710,174) {\large $A$};
+\draw[->] (340,241)--(118,241);
+\draw[->] (398,241)--(630,241);
+\node at (369,242) {\large $x$};
+\end{tikzpicture}
+\end{document}

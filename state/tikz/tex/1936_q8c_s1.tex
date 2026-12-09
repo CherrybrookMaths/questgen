@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.47625cm,y=0.3429cm]
+  \draw[<->] (-11.55,0) -- (11.65,0);
+  \draw[<->] (0,-7.96) -- (0,13.1);
+  \foreach \t in {-9,-6,-3,3} \draw (\t,0) ++(0,2.5pt) -- ++(0,-5pt);
+  \foreach \t in {3,6,9} \draw (0,\t) ++(2.5pt,0) -- ++(-5pt,0);
+  \draw[line width=0.9pt, <->] (-19.5,10.5) -- (-9,0) -- (0,9) -- plot[domain=0:3.55, smooth, samples=60] (\x, {9-\x*\x});
+  \foreach \t in {-9,-6,-3} \node[anchor=north] at (\t,-0.25) {$\t$};
+  \node[anchor=north east] at (2.9,-0.15) {$3$};
+  \node[anchor=east] at (-0.15,3) {$3$};
+  \node[anchor=east] at (-0.15,6) {$6$};
+  \node[anchor=south east] at (-0.12,9.1) {$9$};
+  \node[anchor=east] at (-0.2,12.7) {$y$};
+  \node[anchor=west] at (11.75,0) {$x$};
+\end{tikzpicture}
+\end{document}

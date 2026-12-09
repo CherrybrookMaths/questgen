@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (83,157) ellipse [x radius=62, y radius=134];
+  \draw (353,155) ellipse [x radius=61, y radius=133];
+  \foreach \t/\y in {1/60,2/107,3/155,4/202,5/248} {
+    \node at (72,\y) {$\t$};
+    \node at (356,\y) {$\t$};
+  }
+  \draw[->] (86,62) -- (342,200);
+  \draw[->] (86,109) -- (342,62);
+  \draw[->] (86,156) -- (342,108);
+  \draw[->] (86,204) -- (342,247);
+  \draw[->] (86,250) -- (342,205);
+\end{tikzpicture}
+\end{document}

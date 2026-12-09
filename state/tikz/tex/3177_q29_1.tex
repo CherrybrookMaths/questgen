@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{455}\def\oy{490}\def\ux{68.8}\def\uy{34.53}
+\draw[<->] (10,\oy)--(902,\oy);
+\draw[<->] (\ox,722)--(\ox,40);
+\node at (915,490) {$x$};
+\node at (455,20) {$y$};
+\node at (434,510) {$O$};
+\foreach \k in {-6,-4,-2,2,4,6}{
+  \draw ({\ox+\k*\ux},{\oy-10})--({\ox+\k*\ux},{\oy+10});
+  \node[anchor=north] at ({\ox+\k*\ux},{\oy+18}) {$\k$};}
+\foreach \k in {-5,5,10}{
+  \draw ({\ox-10},{\oy-\k*\uy})--({\ox+10},{\oy-\k*\uy});
+  \node[anchor=east] at ({\ox-16},{\oy-\k*\uy}) {$\k$};}
+\end{tikzpicture}
+\end{document}

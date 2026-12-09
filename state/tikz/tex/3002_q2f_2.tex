@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\def\ox{428}\def\oy{332}\def\ux{54.6}\def\uy{44.4}
+\foreach \i in {-6,...,6} {
+  \draw[black!25,line width=0.4pt] ({\ox+\i*\ux},{\oy-6*\uy}) -- ({\ox+\i*\ux},{\oy+6*\uy});
+  \draw[black!25,line width=0.4pt] ({\ox-6*\ux},{\oy+\i*\uy}) -- ({\ox+6*\ux},{\oy+\i*\uy});
+}
+\draw[<->] (72,\oy) -- (783,\oy);
+\draw[<->] (\ox,622) -- (\ox,42);
+\foreach \i in {-6,...,-1,1,2,...,6} {
+  \draw ({\ox+\i*\ux},{\oy-5}) -- ++(0,10);
+  \draw ({\ox-5},{\oy-\i*\uy}) -- ++(10,0);
+}
+\foreach \i in {-6,-4,-2,2,4,6} {
+  \node[below,font=\footnotesize,inner sep=2pt] at ({\ox+\i*\ux},{\oy+6}) {$\i$};
+  \node[left,font=\footnotesize,inner sep=2pt] at ({\ox-6},{\oy-\i*\uy}) {$\i$};
+}
+\draw (\ox,\oy) circle (7);
+\node[right,inner sep=2pt] at (783,\oy) {$x$};
+\node[above,inner sep=1pt] at (\ox,42) {$y$};
+\end{tikzpicture}
+\end{document}

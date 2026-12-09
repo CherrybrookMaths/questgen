@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\path (15,5) rectangle (1120,800);
+\draw[<->] (193,512) -- (985,512);
+\draw[<->] (583,688) -- (583,150);
+\draw[line width=0.9pt,<-] plot[smooth,samples=90,domain=1.645:0,variable=\s] ({825-242*\s*\s},{512-364*\s/sqrt(1+1.5*\s*\s)});
+\node[pt] at (583,282) {};
+\node[pt] at (825,512) {};
+\node[font=\large] at (563,120) {$y$};
+\node[font=\large,anchor=west] at (992,510) {$x$};
+\node[font=\large,anchor=north] at (825,526) {$3$};
+\node[font=\large,anchor=south west,inner sep=1pt] at (594,268) {$\sqrt{3}$};
+\node[font=\large] at (345,220) {$y=\sqrt{3-x}$};
+\node[align=center,font=\small] at (112,657) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

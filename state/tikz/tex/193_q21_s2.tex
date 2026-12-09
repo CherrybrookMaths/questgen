@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9cm, y=0.9cm]
+\draw[->] (-4.8,0)--(4.3,0) node[anchor=west] {$x$};
+\draw[->] (0,-3.4)--(0,4.8) node[anchor=south] {$y$};
+\draw[line width=0.9pt] (-1,4)--(1,0)--(3,4);
+\draw[line width=0.9pt] (-4,4)--(-1,-2)--(2,4);
+\fill (-1,-2) circle (1.5pt);
+\node[anchor=north] at (1.05,-0.12) {$\dfrac{k}{2}$};
+\node[anchor=east] at (-0.12,1.6) {$k$};
+\node[anchor=north west] at (0.08,-0.08) {$0$};
+\node[anchor=north east] at (-2.12,-0.08) {$-k$};
+\node[anchor=north east] at (-1.05,-2.15) {$\left(-\dfrac{k}{2},-k\right)$};
+\node[anchor=west] at (3.08,4) {$y=f(x)$};
+\node[anchor=east] at (-4.08,4) {$y=f(-x)-k$};
+\end{tikzpicture}
+\end{document}

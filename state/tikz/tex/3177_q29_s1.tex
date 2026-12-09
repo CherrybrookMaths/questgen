@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+\def\ox{293}\def\oy{305}\def\ux{42.3}\def\uy{21.5}
+\draw[<->] (18,\oy)--(565,\oy);
+\draw[<->] (\ox,463)--(\ox,30);
+\node at (574,302) {$x$};
+\node at (293,16) {$y$};
+\node at (279,293) {$O$};
+\foreach \k in {-6,-4,2,4,6}{
+  \draw ({\ox+\k*\ux},{\oy-6})--({\ox+\k*\ux},{\oy+6});
+  \node[anchor=north] at ({\ox+\k*\ux},{\oy+9}) {$\k$};}
+\draw ({\ox-2*\ux},{\oy-6})--({\ox-2*\ux},{\oy+6});
+\node[anchor=south] at ({\ox-2*\ux},{\oy-9}) {$-2$};
+\foreach \k in {-5,5,10}{
+  \draw ({\ox-6},{\oy-\k*\uy})--({\ox+6},{\oy-\k*\uy});
+  \node[anchor=east] at ({\ox-9},{\oy-\k*\uy}) {$\k$};}
+\draw[line width=0.9pt,->,smooth,samples=60,domain=0:3.3] plot ({\ox+\x*\ux},{\oy-\x*\x*\uy});
+\draw[line width=0.9pt,->] ({\ox-4},{\oy+\uy})--({\ox-3.3*\ux},{\oy+\uy});
+\draw[line width=0.6pt,fill=white] (\ox,{\oy+\uy}) circle[radius=4.5];
+\fill (\ox,\oy) circle[radius=5];
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (15,563) -- (688,563);
+\draw[->] (320,658) -- (320,68);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-2.1:2.1] plot ({320+91*\x},{563-93*(\x*\x+1)});
+\draw[<->] ({320+91*(-2.03)},{563-93*0.828427*(-1.03)}) -- ({320+91*3.05},{563-93*0.828427*4.05});
+\node[pt] at (229,563) {};
+\node[pt] at ({320+91*0.414214},{563-93*1.171573}) {};
+\node[anchor=east] at (310,84) {\large$y$};
+\node[anchor=south] at (676,548) {\large$x$};
+\node[anchor=west] at (515,112) {\large$y=x^2+1$};
+\node[anchor=north west] at (572,288) {\large$y=kx+k$};
+\node[anchor=north west] at (370,460) {\large$B$};
+\node[anchor=south east] at (226,554) {\large$A(-1,0)$};
+\end{tikzpicture}
+\end{document}

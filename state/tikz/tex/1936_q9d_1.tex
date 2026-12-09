@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (230,95);
+  \coordinate (B) at (73,371);
+  \coordinate (C) at (674,371);
+  \coordinate (D) at ($(A)!0.585!(C)$);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (D);
+  \node at (230,72) {$A$};
+  \node at (42,376) {$B$};
+  \node at (697,374) {$C$};
+  \node at (522,244) {$D$};
+  \node at (110,232) {$12$};
+  \node at (318,278) {$x$};
+  \node at (141,322) {$45^\circ$};
+  \node at (225,353) {$15^\circ$};
+  \node at (372,392) {$20$};
+\end{tikzpicture}
+\end{document}

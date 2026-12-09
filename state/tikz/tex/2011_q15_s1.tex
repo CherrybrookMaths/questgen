@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\input{../tree_style.tex}
+\begin{document}
+\treewidth{1}{Win}\treewidth{1}{Lose}%
+\treewidth{2}{Win}\treewidth{2}{Lose}%
+\treewidth{3}{Win}\treewidth{3}{Lose}%
+\treecolumns{3}%
+\begin{tikzpicture}
+  \treeroot{R}{0cm}
+  \treenode{W}{1}{1.3cm}{Win}
+  \treenode{L}{1}{-1.3cm}{Lose}
+  \treenode{WW}{2}{2.2cm}{Win}
+  \treenode{WL}{2}{0.4cm}{Lose}
+  \treenode{WWW}{3}{2.8cm}{Win}
+  \treenode{WWL}{3}{1.6cm}{Lose}
+  \treebranch{R}{W}{$\dfrac{3}{4}$}
+  \treebranch{R}{L}{$\dfrac{1}{4}$}
+  \treebranch{W}{WW}{$\dfrac{2}{3}$}
+  \treebranch{W}{WL}{$\dfrac{1}{3}$}
+  \treebranch{WW}{WWW}{$\dfrac{1}{2}$}
+  \treebranch{WW}{WWL}{$\dfrac{1}{2}$}
+  \treehead{1}{4.0cm}{Quarter final}
+  \treehead{2}{4.0cm}{Semi-final}
+  \treehead{3}{4.0cm}{Final}
+\end{tikzpicture}
+\end{document}

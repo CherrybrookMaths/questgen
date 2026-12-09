@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (35,268) -- (690,268);
+  \draw[->] (105,385) -- (105,35);
+  \draw[aux] (163,35) -- (163,383);
+  \draw[line width=0.9pt, domain=174.6:553, samples=90, smooth, variable=\u] plot (\u, {268-64*ln((\u-163)/58)});
+  \node[pt, inner sep=1pt] at (321,204) {};
+  \node[anchor=north west] at (324,207) {$(e+1,\,2)$};
+  \node[anchor=east] at (98,28) {$y$};
+  \node at (80,293) {$O$};
+  \node[anchor=west] at (694,282) {$x$};
+  \node at (163,408) {$x=1$};
+  \node at (590,104) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

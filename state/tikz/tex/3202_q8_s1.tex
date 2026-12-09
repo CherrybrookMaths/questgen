@@ -1,0 +1,42 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\newcommand{\tickmark}[2]{\coordinate (m) at ($(#1)!0.5!(#2)$); \draw ($(m)!0.15cm!90:(#2)$) -- ($(m)!0.15cm!-90:(#2)$);}
+\newcommand{\angarc}[4]{\draw ($(#1)+(#2:#4)$) arc[start angle=#2, end angle=#3, radius=#4];}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (A) at (718,45); \coordinate (B) at (970,473);
+  \coordinate (C) at (463,475); \coordinate (D) at (35,222);
+  \draw (D) -- (A) -- (B) -- (C) -- (D);
+  \draw (C) -- (A);
+  \draw (D) -- (B);
+  \tickmark{D}{C}\tickmark{C}{A}\tickmark{A}{B}\tickmark{C}{B}
+  % right angle at C
+  \draw ($(C)+(-149.4:25)$) -- ($(C)+(-149.4:25)+(-59.33:25)$) -- ($(C)+(-59.33:25)$);
+  % angle arcs
+  \angarc{D}{15.03}{30.59}{110}
+  \angarc{D}{-14.53}{15.03}{85}
+  \angarc{B}{179.77}{195.03}{100}
+  \angarc{B}{-164.97}{-120.5}{55}
+  \angarc{A}{120.67}{165.47}{50}
+  \angarc{A}{59.5}{120.67}{35}
+  \angarc{C}{-59.33}{-0.23}{45}
+  % angle values
+  \node at ($(D)+(23:190)$) {$15^\circ$};
+  \node at ($(D)+(0:140)$) {$30^\circ$};
+  \node at ($(B)+(187.5:148)$) {$15^\circ$};
+  \node at ($(B)+(-142.7:98)$) {$45^\circ$};
+  \node at ($(A)+(143:95)$) {$45^\circ$};
+  \node at ($(A)+(90:68)$) {$60^\circ$};
+  \node at ($(C)+(-27:85)$) {$60^\circ$};
+  % lengths
+  \node at (555,228) {$1$};
+  \node at (215,388) {$1$};
+  \node at (716,512) {$1$};
+  \node at (898,233) {$1$};
+  % vertices
+  \node at (726,22) {$A$};
+  \node at (996,483) {$B$};
+  \node at (450,507) {$C$};
+  \node at (15,220) {$D$};
+\end{tikzpicture}
+\end{document}

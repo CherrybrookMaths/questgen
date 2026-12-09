@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (8,110)--(572,110);
+  \draw[aux] (137,10)--(137,295);
+  \draw[line width=0.9pt] plot[smooth,domain=0:5.766,samples=90,variable=\t] ({137+193*exp(\t-5)},{110-36.6*(\t-5)});
+  \node[font=\large] at (588,110) {$x$};
+  \node[font=\large] at (122,18) {$y$};
+  \node at (330,128) {$1$};
+  \node[font=\Large] at (322,48) {$y{=}f(x)$};
+\end{tikzpicture}
+\end{document}

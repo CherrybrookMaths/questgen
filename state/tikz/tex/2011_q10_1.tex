@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (15,208) -- (930,208);
+  \draw[->] (335,600) -- (335,15);
+  \node[font=\small] at (922,193) {$x$};
+  \node[font=\small] at (351,22) {$y$};
+  \draw[line width=0.9pt] (175,453.33) -- (335,208);
+  \draw[line width=0.9pt] plot[smooth,samples=90,domain=335:767] (\x,{208+0.0042593*(\x-335)*(\x-695)});
+  \draw[line width=0.9pt] (767,340.48) -- (875,572.32);
+  \draw[aux] (335,340.48) -- (767,340.48);
+  \node[font=\large] at (533,363) {$12m$};
+  \node[pt] at (335,208) {};
+  \node[pt] at (767,340.48) {};
+  \node[pt] at (191,428.8) {};
+  \node[pt] at (838,492.9) {};
+  \node[font=\small] at (318,194) {$O$};
+  \node[font=\small] at (787,340) {$P$};
+  \node[font=\small] at (174,420) {$R$};
+  \node[font=\small] at (857,492) {$Q$};
+\end{tikzpicture}
+\end{document}

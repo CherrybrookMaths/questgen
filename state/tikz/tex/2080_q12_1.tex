@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,shift={(192,148)}]
+\draw[->] (-127,0) -- (123,0);
+\draw[->] (0,93) -- (0,-120);
+\node[anchor=north,font=\footnotesize,inner sep=1pt] at (118,5) {$x$};
+\node[anchor=east,font=\footnotesize,inner sep=1pt] at (-4,-110) {$y$};
+\node[anchor=north west,font=\footnotesize,inner sep=1pt] at (3,3) {$O$};
+\node[font=\footnotesize] at (-160,-108) {(A)};
+\draw[line width=0.9pt,smooth,samples=90,domain=-70:72] plot (\x,{-62*sin(4.5*\x)});
+\end{tikzpicture}
+\end{document}

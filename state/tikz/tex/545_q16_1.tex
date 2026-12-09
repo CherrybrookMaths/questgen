@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\u{68.5}\def\v{56.5}
+\foreach \i in {-4,...,4} {\draw[black!25,line width=0.4pt] (316+\u*\i,67) -- (316+\u*\i,519);}
+\foreach \j in {-4,...,4} {\draw[black!25,line width=0.4pt] (42,293-\v*\j) -- (590,293-\v*\j);}
+\draw[<->] (2,293) -- (630,293);
+\draw[<->] (316,548) -- (316,38);
+\node[anchor=west] at (632,295) {$x$};
+\node[anchor=south] at (316,36) {$y$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4} {\draw (316+\u*\i,288) -- (316+\u*\i,298);}
+\foreach \j in {-4,-3,-2,-1,1,2,3,4} {\draw (311,293-\v*\j) -- (321,293-\v*\j);}
+\foreach \i in {-4,-2,2,4} {\node[anchor=north,font=\small,inner sep=1pt] at (316+\u*\i,303) {$\i$};}
+\foreach \j in {-4,-2,2,4} {\node[anchor=east,font=\small,inner sep=1pt] at (305,293-\v*\j) {$\j$};}
+\draw[<->,line width=0.9pt] (10,406) -- (247.5,406) -- (418.75,123.5) -- (622,123.5);
+\end{tikzpicture}
+\end{document}

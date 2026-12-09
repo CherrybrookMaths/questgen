@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-8,...,5} \draw[black!18,line width=0.4pt] ({360+41.1*\i},0) -- ({360+41.1*\i},678);
+  \foreach \j in {-10,...,5} \draw[black!18,line width=0.4pt] (0,{246-41.1*\j}) -- (606,{246-41.1*\j});
+  \foreach \i in {-5,5} \draw[black!55,line width=0.4pt] ({360+41.1*\i},0) -- ({360+41.1*\i},678);
+  \foreach \j in {-10,-5,5} \draw[black!55,line width=0.4pt] (0,{246-41.1*\j}) -- (606,{246-41.1*\j});
+  \draw (0,246) -- (606,246);
+  \draw (360,0) -- (360,678);
+  \draw[line width=0.9pt] (154.5,246) arc[start angle=180,end angle=360,radius=205.5];
+  \draw[line width=0.9pt] (154.5,574.8) -- (51.75,677.6);
+  \node[pt] at (154.5,574.8) {};
+  \node[pt] at (565.5,246) {};
+  \node[open pt] at (154.5,246) {};
+  \node[below,inner sep=2pt,font=\small] at (154.5,254) {$-5$};
+  \node[below,inner sep=2pt,font=\small] at (565.5,254) {$5$};
+  \node[below left,inner sep=2pt,font=\small] at (358,248) {$0$};
+  \node[anchor=south east,inner sep=2pt,font=\small] at (357,38) {$5$};
+  \node[left,inner sep=2pt,font=\small] at (357,{246+5*41.1}) {$-5$};
+  \node[left,inner sep=2pt,font=\small] at (357,{246+10*41.1}) {$-10$};
+\end{tikzpicture}
+\end{document}
