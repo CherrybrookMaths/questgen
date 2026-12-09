@@ -28,6 +28,8 @@ sys.exit(0 if h and any(int(q['doc']) in h for q in json.load(open('site/data/ba
   echo '== 0/4 the bank holds papers still mid-import: rebuilding it without them'
   python3 tools/build_bank.py | tail -1 && python3 tools/bank_split.py | tail -1
 fi
+# owner 9 Dec: "Yes do that please." (to "about 10 small tests of the tools that make decisions, run as part of every pre-publish check")
+echo '== 0 tests';                   python3 -m unittest discover -s tests -q 2>&1 | tail -1; python3 -m unittest discover -s tests -q >/dev/null 2>&1 || { echo 'TESTS FAILED: python3 -m unittest discover -s tests -v'; exit 1; }
 echo '== 0 costs';                   python3 tools/costs.py   # owner 21 Nov: costs per paper and batch, always from the call logs
 echo '== 1/4 build page';            python3 tools/build_page.py | sed -n '1,2p'
 echo '== 2/4 page test fixture';     python3 tools/page_test_fixture.py

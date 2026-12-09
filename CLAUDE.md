@@ -133,7 +133,7 @@ the default path `<repo>/../questions.db`, or put `export QG_DB=...` in ~/.bashr
    and takes the next version from the "publish vNNN" commit messages as well as the tags (tags do not reach GitHub, so a
    fresh clone lacks the newest ones).
 1. `npm ci` (katex + mathjax for tools/check_latex.js and vendor checks).
-2. `pip install pymupdf pillow numpy scipy` (if `python3 -c "import pymupdf,PIL,numpy,scipy"` fails).
+2. `pip install -r requirements.txt` (pinned versions since 9 Dec; owner: "Yes do that please."). `python3 -m unittest discover -s tests -q` must say OK.
 3. Playwright for the page test: `node -e "require('playwright')"`. If that fails: `npm i --no-save playwright@1.63.0 &&
    npx playwright install --with-deps chromium`. Other tools, only when needed: pdflatex (TeX Live with standalone, pgfplots,
    txfonts, pdfrender), pdftoppm/pdftocairo, tesseract.
@@ -236,7 +236,8 @@ L5. `TZ=Australia/Sydney python3 tools/publish_lane.py end`. **Every publish, ev
    Then, still holding the lock: upload every file in work/dbparts/ to the Drive folder (as NIGHT.md step 5) and rename the previous set
    "<name> (superseded <date>, safe to delete)" (never trash); `git -c push.negotiate=true push origin HEAD:main` (tags cannot be pushed
    through the session's GitHub proxy, so the version lives in the commit message "publish vNNN ..."); then release the lock
-   (`publish_lock.py release --result "vNNN"`, make the printed call). Upload or push failed: retry, do not release; the next lane
+   (`publish_lock.py release --result "vNNN"`, make the printed call). Any ArtifactData write that prints "N of 25000 documents used": `python3 tools/pagedb_usage.py record N 25000`
+   (owner 9 Dec, the page database warning at 60%; batch_check warns when the record is over 14 days old). Upload or push failed: retry, do not release; the next lane
    still replays every delta and flag script from git, so nothing is lost.
 L6. Export `reviews` to project/reviews_backup.json on a Drive sync (IMPORT_PLAYBOOK "Standing rules").
 Dry run of the whole sequence: `python3 tools/publish_lane.py begin --lane flags --dry-run` / `end --dry-run` (no network, nothing written).

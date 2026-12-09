@@ -14,6 +14,7 @@ Usage: python3 triage.py  -> work/triage.json and a summary. Questions already t
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import paths  # repo locations (tools/paths.py)
 import sqlite3, json, glob, re, os, hashlib, collections, sys
 import pymupdf
+import triage_keep
 P = paths.P
 db = sqlite3.connect(paths.DBS); db.row_factory = sqlite3.Row
 S = json.load(open(paths.S + 'work/import/batches.json'))
@@ -152,28 +153,12 @@ for doc, ids in by.items():
     for qid in (keep + [i for i in sorted(ids, key=lambda i: hashlib.md5(str(i).encode()).hexdigest()) if str(i) not in locked])[:max(k, len(keep))]:
         out[qid]['tier'] = 'sample'; out[qid]['why'] = ['Random spot-check: passed every automatic check'] + out[qid]['why']
         out[qid]['look'] = ['Read the question and solution against the source page'] + out[qid]['look']
-# --keep-tiers (24 Nov; Next up note triage-drift-1123: a full re-triage flips unrelated tiers): keep every question's last entry and
-# only put back the reasons in full (owner 24 Nov: "the why this is here box get cut off": the reasons were cut at 200-240
-# characters). A reason of the last run that this run has in full is replaced; any other reason, the tier and the lists stay.
-# --refresh <qid,qid,...> takes this run's whole entry for those questions (a fix that changed what their reasons should say).
-# 9 Dec, owner: "yes go ahead with all three" (fix 3: an import's triage touches only the papers being imported). The b25 publish ran
-# a full re-triage: 80 tiers on 56 papers already in Review moved (Batches 3 and 11 reopened). Keeping tiers is now the DEFAULT; only
-# questions with no entry yet get this run's tier. A full re-triage of every paper needs --all (never during an import).
-if '--keep-tiers' in sys.argv or '--all' not in sys.argv:
+# Keeping each question's last entry is the default (9 Dec, owner: "yes go ahead with all three"); --all re-triages every question.
+# The rule and its history live in tools/triage_keep.py (moved there 9 Dec so tests/test_core.py can test it).
+if triage_keep.keeping(sys.argv):
     ref = set(sys.argv[sys.argv.index('--refresh') + 1].split(',')) if '--refresh' in sys.argv else set()
-    kept, longer = {}, 0
-    for k, v in OLD.items():
-        n = out.get(int(k)) if k.isdigit() else None
-        if n is None or k in ref: kept[k] = n if n is not None else v; continue
-        why = []
-        for w in v.get('why', []):
-            full = next((x for x in n['why'] if len(x) > len(w) and x.startswith(w)), None)
-            why.append(full or w); longer += full is not None
-        kept[k] = {**v, 'why': why}
-    for k, v in out.items():
-        if str(k) not in kept: kept[str(k)] = v
+    out, longer = triage_keep.keep(OLD, out, ref)
     print(f'--keep-tiers: {longer} reasons put back in full, {len(ref)} refreshed, tiers kept')
-    out = kept
 json.dump(out, open(paths.S + 'work/triage.json', 'w'))
 json.dump(sorted(str(k) for k, v in out.items() if v["tier"] == "sample"), open(LOCK, "w"))
 # batch_check: triage is stale when the database content has changed since this run

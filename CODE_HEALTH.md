@@ -18,6 +18,11 @@ This applies to every round, big or quick. Every builder prompt includes it, and
    a blocker (owner: "We can go past the limit if its not hard, that was just a giuode before, if features are optimal and not bloat, we
    can go past the limit"): going past it is a warning; the round's report says what grew and why it is needed, and reviewers check the
    growth is not bloat (dead code, duplicate features). Hard platform limits (16 MB per file, files per publish) stay blockers.
+7. **Decisions get a test.** (owner 9 Dec: "Yes do that please." to "Add a list of Python packages with fixed versions, plus about 10
+   small tests of the tools that make decisions, run as part of every pre-publish check".) Logic that decides what the checker sees, which
+   rows a publish carries, or how a paper is named lives in a function, not top-level script code, and has a test in tests/ (standard
+   library unittest, no database or network). `tools/prepublish.sh` runs them first and stops on a failure. A tool that is changed next
+   moves its decision into a function and gains a test then (no big rewrite). Python packages are pinned in requirements.txt.
 
 ## Every night (owner 21 Nov: "This should really be done every night so it stays lean")
 The night run (NIGHT.md step 3c) runs `tools/lean_check.py --fix-css`: it removes only CSS declarations a later identical selector

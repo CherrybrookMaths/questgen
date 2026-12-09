@@ -121,6 +121,11 @@ try:
     if _ut: B(f'{len(_ut)} lane paper(s) have questions with no triage entry (run tools/triage.py): {", ".join(map(str, _ut[:12]))}')
 except Exception as _e: W(f'lane triage check could not run: {_e}')
 
+# 9 Dec (owner: "Yes do that please." to "Make the publish checks warn when the page database passes 60% of its limit, before
+# Extension 1 and 2 are imported"): the page database holds at most 25,000 documents; tools/pagedb_usage.py keeps the last count seen.
+import pagedb_usage
+for _w in pagedb_usage.check(): W(_w)
+
 # 4. Bank build freshness
 if max(mt(paths.S + 'work/triage.json'), mt(DB), mt(paths.S + 'tikz/all_results.json')) > mt(P + 'site/data/bank.json') + 1:
     W('site/data/bank.json is older than the database / triage / redraws: run tools/build_bank.py')
