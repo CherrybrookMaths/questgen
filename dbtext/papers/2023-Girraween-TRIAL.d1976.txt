@@ -530,9 +530,9 @@ document
     png_path: figures/1976_q6_s1.png
     tikz_path: tikz/tex/1976_q6_s1.tex
     caption: solution sketch: two-dice sum table with sums of at least 6 marked
-    redraw_status: approx
+    redraw_status: ok
     redraw_class: other
-    redraw_notes: Teacher's handwritten two-dice sum table, redrawn as a clean typeset figure: header row 1-6, Die 2 label and column 1-6, and all 36 sums on even spacing (rule 17). Every sum of at least 6 (26 cells) has the same short slash mark before it, replacing the uneven pen strokes; this agrees with the solution's 26/36 (rule 18). The crop shows no 'Die 1' label, so none is added. The overlay is low only because handwriting is replaced by type; the layout matches. It is drawn as a figure, not a table, so the marks stay.
+    redraw_notes: Teacher's handwritten two-dice sum table, redrawn as a clean typeset figure: header row 1-6, Die 2 label and column 1-6, and all 36 sums on even spacing (rule 17). Every sum of at least 6 (26 cells) has the same short slash mark before it, replacing the uneven pen strokes; this agrees with the solution's 26/36 (rule 18). The crop shows no 'Die 1' label, so none is added. The overlay is low only because handwriting is replaced by type; the layout matches. It is drawn as a figure, not a table, so the marks stay. Checker 9 Dec (1976_q6_s1): "make the slashes actually slash the nubmer" -> Each sum of 6 or more now has its slash drawn through the middle of the number (part of the number's label) instead of beside it.
   part -  id 18895
     ordinal: 1
     latex: Two ordinary dice are rolled. What is the probability that sum of the numbers on the top faces is at least 6?
@@ -1611,12 +1611,12 @@ document
         The width is $20$ m, split into two strips of width $10$ m, so the trapezoidal rule is applied twice with $h=10$.
         $$\begin{aligned} A&=\dfrac{10}{2}\left[15+5.4+2\times 14\right]+\dfrac{10}{2}\left[14.4+8.8+2\times 15\right]\\ &=508\ \text{m}^2 \end{aligned}$$
         Alternatively,
-        $$A=5\left[(d_1+d_3)+2(d_2+d_5)+(d_4+d_6)\right]\ \dots\ =508\ \text{m}^2$$
+        $$\begin{aligned} A&=\dfrac{10}{2}\left[(d_1+d_3)+2(d_2+d_5)+(d_4+d_6)\right]\\ &=5\left[(15+5.4)+2(14+15)+(8.8+14.4)\right]\\ &=5\times101.6\\ &=508\ \text{m}^2 \end{aligned}$$
       marks_breakdown: 2: correct area; 1: correct use of trapezoidal rule
       source_document_id: 1976
       prompt_version: parse-v1
       criteria_json: [[2, "Correct answer"], [1, "Correctly uses the trapezoidal rule, or equivalent merit"]]
-      meta_json: {"format_note": "Source's alternative formula is incomplete (ellipsis) and was kept as written."}
+      meta_json: {"edited_from_original": "The source's alternative line was cut short (\"...\"); it is now written out in full with the table values (5 x 101.6 = 508). Checker 9 Dec: \"fix the alternitive lien\""}
     difficulty
       band: 2
       wm: UF

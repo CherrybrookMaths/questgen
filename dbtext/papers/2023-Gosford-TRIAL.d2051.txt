@@ -1432,17 +1432,17 @@ document
       wm_ai: UF
       source: model
 
-## Q15(a)  key 2023-Gosford-TRIAL-Q15a  id 11981
+## Q15  key 2023-Gosford-TRIAL-Q15a  id 11981
   section: II
   question_type: short
-  marks_total: 1
+  marks_total: 2
   page_start: 7
   page_end: 7
   needs_review: 0
   review_status: unreviewed
   home_topic: sub:11|Probability and data|Probability
   home_source: computed
-  part -  id 19010
+  part a  id 19010
     ordinal: 1
     latex: |
       The probability that Arabella will score more than $100$ points in a game of bowling is $\dfrac{21}{30}$. Isabella states that the probability that Arabella will score less than $100$ points in a game of bowling is $\dfrac{9}{30}$.
@@ -1488,6 +1488,22 @@ document
       band_ai: 3
       wm_ai: PR
       source: model
+  part b  id 50000006
+    ordinal: 2
+    latex: Arabella plays two games of bowling. What is the probability that she scores more than $100$ points in the first game and then again in the second game?
+    marks: 1
+    needs_review: 0
+    src_label: b
+    solution 50000006
+      source: extracted
+      latex: |
+        The two games are independent, so multiply the probabilities.
+        $$\begin{aligned} P(\text{more than }100,\ \text{more than }100) &= \dfrac{21}{30}\times\dfrac{21}{30} \\ &= \dfrac{49}{100} \end{aligned}$$
+      marks_breakdown: 1: correct answer
+      source_document_id: 2051
+      prompt_version: parse-v1
+      criteria_json: [[1, "Correct answer"]]
+      meta_json: {"edited_from_original": "Part (b) moved here from the separate question 15(b), so it follows part (a), which gives the probability 21/30 it uses. Checker 9 Dec: \"there is a part a you missed\""}
 
 ## Q15(b)  key 2023-Gosford-TRIAL-Q15b  id 12179
   section: II
