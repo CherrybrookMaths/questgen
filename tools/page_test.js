@@ -1540,6 +1540,9 @@ async function reviewFlow(browser, base, seed) {
         // 25 Nov (duplicate sweep): a paper's spot-checked High diagram (stable 10%, spotSet) moves to another question when the one it was
         // on becomes a hidden copy, and the new one is undecided (2020 Moorebank AT4, 1299, and 2022 NEAP AT4, 277, after copies in them were hidden)
         spot: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.hold(q) && chkFigs(q).some(k => figRisk(k)[0] === 'High' && spotSet().has(k) && !reviews['q' + q.id]?.fig?.[k])).map(q => String(mainDoc(q.doc))))],
+        // 9 Dec (night run and the Year 11 publish both stopped here): a paper part-way through review (b25: 1763, 1772 had some questions
+        // approved and others with no decision yet) has work, though it is neither fresh nor in the fixture's workload
+        part: [...new Set(B.questions.filter(q => !q.dup_of && !DUPQ.hold(q) && !reviews['q' + q.id] && !reviews['paper_' + q.doc]).map(q => String(mainDoc(q.doc))))],
         all: card('papers')?.querySelector('a.imore')?.getAttribute('href'), grouped: !!card('papers')?.querySelector('.rv-bgs'), vis: [...document.querySelectorAll('#inboxBox .iprow')].filter(a => a.getClientRects().length).length,
         repDone: card('reports')?.classList.contains('idone'), repTxt: card('reports')?.innerText, lvDone: card('difficulty')?.classList.contains('idone'), lvTxt: card('difficulty')?.innerText, lvHref: card('difficulty')?.querySelector('a')?.getAttribute('href'),
         tab: document.querySelector('#todoN').textContent, sw: document.querySelector('#curN').textContent,
@@ -1547,7 +1550,7 @@ async function reviewFlow(browser, base, seed) {
     });
     errs(); assert(r.view === 'inbox' && !r.rbar, `#review opened view ${r.view} (bar shown ${r.rbar})`);
     // the fixture's workload is 1346, 323, 1601; every paper with an open call raised on it (open_decisions.json "paper_<doc>") has work too (owner 13 Nov)
-    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot])].sort();   // owner 2 Dec: a possible copy (DUPQ) is not work in its paper ("not OPEN those exams again")
+    const wantDocs = [...new Set(['1346', '1601', '323', ...r.pc, ...r.fresh.map(String), ...r.redo, ...r.wait, ...r.spot, ...r.part])].sort();   // owner 2 Dec: a possible copy (DUPQ) is not work in its paper ("not OPEN those exams again")
     assert(r.want === wantDocs.length && r.docs.join(',') === wantDocs.join(','), `papers with work: ${r.docs.join(',')} (want ${wantDocs.join(',')})`);
     // the card opens at least 8 papers (08_review.js SHOW; 17 Nov: whole batch groups, later groups as a header line), then "Show all papers"
     assert(r.pn === String(r.want) && (r.grouped ? r.rows.length === r.want && r.vis >= Math.min(8, r.want) : r.rows.length === Math.min(8, r.want)), `Papers card says ${r.pn}, ${r.rows.length} rows (${r.vis} open, grouped ${r.grouped}), want ${r.want} (${Math.min(8, r.want)} rows)`);
