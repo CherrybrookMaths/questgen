@@ -34,9 +34,11 @@ const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%10
 const label=p=>p.l||(p.t==='HSC'?`${p.y} NESA HSC`:`${p.y} ${p.s} ${p.t}`);
 const courses=()=>(S.data&&S.data.courses)||[];
 const course=k=>courses().find(c=>c.key===k)||{key:k,name:k,ready:false};
-const short=k=>course(k).short||course(k).name||k;
+const short=(k,yl)=>{const C=course(k),Y=(C.yl||{})[yl]||{};return Y.short||C.short||C.name||k};
 // a lane's name, e.g. "Year 12 Advanced" (course names come from the inventory: CODE_HEALTH rule 5)
-const laneName=(c,yl)=>c==='unknown'?(yl==='?'?'Course and year not known':`${YN[yl]}, course not known`):yl==='?'?`${short(c)}, year not known`:`${YN[yl]} ${short(c)}`;
+const laneName=(c,yl)=>c==='unknown'?(yl==='?'?'Course and year not known':`${YN[yl]}, course not known`):yl==='?'?`${short(c)}, year not known`:`${YN[yl]} ${short(c,yl)}`;
+// owner 9 Dec: "open Y11 advanced and Y11 standard (it's not called Y11 standard 2)": a course's Year 11 name comes from the inventory
+// (courses[].yl, tools/inventory.py YL_NAMES), so the lane reads "Year 11 Standard"; courses[].y11 marks a course whose Year 11 is open
 const laneKey=(c,yl)=>c+'_'+(yl==='?'?'x':yl);
 const yrs=ps=>{const y=ps.map(p=>p.y).filter(Boolean);if(!y.length)return '';const a=Math.min(...y),b=Math.max(...y);return a===b?String(a):`${a}–${String(b).slice(-2)}`};
 const snap=QG.docs;
@@ -58,8 +60,8 @@ function accepted(){const pr=S.data&&S.data.proposed;if(!pr)return false;if(pr.a
 function rules(){const D=S.data;if(!D)return null;const pr=D.proposed;return pr&&!pr.accepted&&accepted()&&pr.rules_after?pr.rules_after:D.rules}
 // a paper the owner placed: the same decisions as tools/inventory.py status_of
 function placedStatus(c,yl,y){const C=course(c);
-  if(c!=='unknown'&&!C.ready)return 'held_course';if(yl==='11')return 'held_y11';if(c==='unknown'||yl==='?'||!y)return 'needs_check';
-  const old=(S.data.rules&&S.data.rules.old_syllabus_before)||2020;return y<old?'ready_old':'ready_current'}
+  if(c!=='unknown'&&!C.ready)return 'held_course';if(yl==='11'&&!C.y11&&c!=='unknown')return 'held_y11';if(c==='unknown'||yl==='?'||!y)return 'needs_check';
+  const old=((S.data.rules&&S.data.rules.old_syllabus_before)||2020)-(yl==='11'?1:0);return y<old?'ready_old':'ready_current'}   // Year 11: the year sat, a year before the HSC
 
 // ---- the one list every number comes from (memoised on the inventory, the Accept and the owner's answers)
 let M=null;
@@ -154,7 +156,7 @@ function laneHTML(L){const open=S.open&&S.open.key===L.key?S.open.n:null,todo=L.
     L.batches.filter(b=>b.ready.length||b.done).map(b=>{const s=sqState(b),t=`Batch ${b.n}, ${SQW[s]}`;
       return `<button type="button" class="pr-b ${s}${open===b.n?' on':''}" data-prb="${esc(L.key)}:${b.n}" title="${esc(t)}" aria-label="${esc(t)}" aria-expanded="${open===b.n}"></button>`}).join('');
   return `<div class="pr-lane" data-lane="${esc(L.key)}"><div class="pr-lrow"><div class="pr-lname"><b>${esc(L.name)}</b>
-      <small>${plural(im.length,'batch','batches')} imported (${im.some(x=>x.st==='other')?`switch the course to ${esc(L.name.replace(/^Year 12 /,''))} to see review progress`:`${nf(clr)} cleared review, ${im.length-clr?`<a href="#review" title="Review lists the papers still waiting">${nf(im.length-clr)} waiting</a>`:'0 waiting'}`}) · <span title="Ready papers in the batch squares below (one square per batch)">${nf(L.ready)} papers to go · ${plural(todo.length,'batch','batches')}</span>${L.unbatched?` · ${nf(L.unbatched)} wait for a batch`:''}${L.big?` · <a href="#prBig" data-prbig title="Over the ${PQ.bigMB()} limit: out of the batches until a smaller copy exists">${plural(L.big,'big PDF')}, for later</a>`:''}${L.newN?` · <span title="Papers first found after the first full Drive scan${S.data?.baseline_scan?` (${esc(new Date(S.data.baseline_scan).toLocaleDateString('en-AU',{day:'numeric',month:'short'}))})`:''}, in every status">${nf(L.newN)} found after the first scan</span>`:''}</small></div>
+      <small>${plural(im.length,'batch','batches')} imported (${im.some(x=>x.st==='other')?`switch the course to ${esc(L.name.replace(/^Year 1[12] /,''))} to see review progress`:`${nf(clr)} cleared review, ${im.length-clr?`<a href="#review" title="Review lists the papers still waiting">${nf(im.length-clr)} waiting</a>`:'0 waiting'}`}) · <span title="Ready papers in the batch squares below (one square per batch)">${nf(L.ready)} papers to go · ${plural(todo.length,'batch','batches')}</span>${L.unbatched?` · ${nf(L.unbatched)} wait for a batch`:''}${L.big?` · <a href="#prBig" data-prbig title="Over the ${PQ.bigMB()} limit: out of the batches until a smaller copy exists">${plural(L.big,'big PDF')}, for later</a>`:''}${L.newN?` · <span title="Papers first found after the first full Drive scan${S.data?.baseline_scan?` (${esc(new Date(S.data.baseline_scan).toLocaleDateString('en-AU',{day:'numeric',month:'short'}))})`:''}, in every status">${nf(L.newN)} found after the first scan</span>`:''}</small></div>
     <div class="pr-lacts"><button type="button" class="act" data-pradd="1" data-lane="${esc(L.key)}"${free?'':' disabled'}>+1 batch</button><button type="button" class="act" data-pradd="2" data-lane="${esc(L.key)}"${free>1?'':' disabled'}>+2 batches</button><button type="button" class="act primary" data-pradd="all" data-lane="${esc(L.key)}"${free?'':' disabled'}>Queue all ${nf(free)}</button></div></div>
     <div class="pr-sq" role="group" aria-label="${esc(L.name)} batches">${sq}</div>${open!=null?panelHTML(L,open):''}</div>`}
 // the batch panel: its papers and Swap

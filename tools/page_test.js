@@ -2226,6 +2226,7 @@ async function papersLanes(browser, base, seed, fx) {
       lock: document.querySelector('#prLock > summary')?.textContent, lockRows: [...document.querySelectorAll('#prLock li')].map(li => [...li.children].map(c => c.textContent.trim()).join(' ')),
       cps: document.querySelector('#prCopies > summary')?.textContent, cpRow: [...(document.querySelector('#prCopies li[data-cp="9701"]')?.children || [])].map(c => c.textContent.trim()).join(' '),
       cpLinks: [...document.querySelectorAll('#prCopies li[data-cp="9701"] a')].map(a => a.href), cpLis: document.querySelectorAll('#prCopies li').length, cpParts: [...document.querySelectorAll('#prCopies .pr-cpp')].map(d => d.dataset.cpp + ':' + d.querySelectorAll('li').length).join('|'),
+      yn: [PQ.laneName('standard', '11'), PQ.laneName('standard', '12')],
       legend: [...document.querySelectorAll('#prLanes .pr-legend span')].map(s => s.textContent), old: ['#ivGrid', '#ivGo', '#ivRun', '#ivPick', '#ivBy', '#ivStats'].filter(s => document.querySelector(s)),
       order: (() => { const at = s => document.querySelector(s); return ['#ivSub', '#prSum', '#prLanes', '#prQueue', '#procHist'].every((s, i, a) => !i || (at(a[i - 1]).compareDocumentPosition(at(s)) & 4)) })()}));
     errs();
@@ -2238,6 +2239,8 @@ async function papersLanes(browser, base, seed, fx) {
     assert(l.acts.join('|') === '+1 batch|+2 batches|Queue all 3', `lane buttons ${l.acts}`);
     assert(r.chk === '3 papers: year or course not read yet. Sorted into lanes once checked.' && r.chkActs.join('|') === 'Run the cover-page check|Resolve', `Needs a check lane: ${r.chk} ${r.chkActs}`);
     assert(r.lock === 'Locked · 3 courses, 8 papers' && r.lockRows.some(x => /^Year 11 Advanced 3 papers Held until Year 12 is finished$/.test(x)) && r.lockRows.some(x => /^Year 12 Extension 1 3 papers Needs course setup$/.test(x)), `locked: ${r.lock} ${JSON.stringify(r.lockRows)}`);
+    // owner 9 Dec: "open Y11 advanced and Y11 standard (it's not called Y11 standard 2)"
+    assert(r.yn.join('|') === 'Year 11 Standard|Year 12 Standard 2', `Standard lane names ${r.yn}`);
     // owner 16 Nov: copies listed beside their original with both Drive links; never in a lane batch
     // owner 16 Nov (screenshot): "can't tell anything from it": the verdict on the row, three folded parts, one line per file
     assert(r.cps === 'Copies and missing files · nothing needs you' && r.cpLis === 3 && r.cpParts === 'cp:1|mv:1|ms:1', `copies summary “${r.cps}”, ${r.cpLis} rows, parts ${r.cpParts}`);

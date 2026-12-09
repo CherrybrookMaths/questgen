@@ -148,7 +148,9 @@ def sample_papers():
            'courses': [{'key': 'advanced', 'name': 'Mathematics Advanced', 'short': 'Advanced', 'ready': True},
                        {'key': 'ext1', 'name': 'Mathematics Extension 1', 'short': 'Extension 1', 'ready': False, 'note': setup},
                        {'key': 'ext2', 'name': 'Mathematics Extension 2', 'short': 'Extension 2', 'ready': False, 'note': setup},
-                       {'key': 'standard', 'name': 'Mathematics Standard', 'short': 'Standard', 'ready': False, 'note': setup},
+                       # owner 9 Dec ("it's not called Y11 standard 2"): the course's Year 11 name (tools/inventory.py YL_NAMES)
+                       {'key': 'standard', 'name': 'Mathematics Standard 2', 'short': 'Standard 2', 'ready': False, 'note': setup,
+                        'yl': {'11': {'name': 'Mathematics Standard', 'short': 'Standard'}}},
                        {'key': 'unknown', 'name': 'Course not known yet', 'short': 'Course not known', 'ready': False, 'note': 'course not known from the file name: a cover-page check sorts these'}],
            # 21 Nov: cost_per_paper is measured (tools/costs.py); the page has no typed-in estimate any more
            'cost_per_paper': [3, 4], 'big_mb': 10, 'groups': groups, 'lanes': [lane], 'proposed': proposed, **sample_drive_known(),

@@ -933,3 +933,21 @@ as the school does, "AP3" / "AP4").
   may make it 2023: check its cover).
 
 - **QID 6403, 2023 CTHS AP4 Q4 (25 Nov).** Owner: "question with ID 6403 is wrong, the AI reads the 6 in the wheel as a 9, and thus the answer is wrong", then "It's a 6: fix the options". The second wheel reads 4, 1, 2, 6, so P(even score of at least 40) = 2/5 x 3/4 = 3/10, which none of the printed options gave (the school keyed B, 1/5, as if the 6 were a 9; the import's generated working took the digit as 9 to match that key). Option C changed from 1/4 to 3/10 and keyed; solution rewritten; meta edited_from_original. Lesson: a generated solution that bends a figure reading to fit the school's key (meta.self_check says so) is a Decide item, not a pass.
+
+## Year 11 lanes (9 Dec)
+Owner 9 Dec: "I need you to open Y11 advanced and Y11 standard (it's not called Y11 standard 2), i need to balance out Y11 questions a bit
+more", then "I mean in the processes papers page, it says locked". This lifts the 13 Nov ruling ("Year 11 papers leave alone for now, would
+like to finalise Y12 first") for Advanced and Standard; Extension 1 and 2 stay held for course setup.
+- tools/inventory.py `Y11_OPEN`: a Year 11 paper of these courses is ready (current or old syllabus) and gets its own lane
+  (`advanced|11`, `standard|11`, tools/batches.py, batches of 9: current syllabus first, newest year first). A Year 11 file the first
+  stock-take excluded only for its year level ("non-target course/year") is a candidate again. A Year 11 file whose course is not known
+  goes to Needs a check (the cover-page check sorts it), as a Year 12 one does. The Standard 1 hold is for Year 12 only.
+- Names: Year 11 Standard is one common course, "Mathematics Standard" (inventory `courses[].yl`, `YL_NAMES`); the lane reads
+  "Year 11 Standard", Year 12 stays "Year 12 Standard 2".
+- Old syllabus: a Year 11 paper carries the year it was sat (the file year), one year before its cohort's HSC, so its cut-off is a year
+  earlier: Advanced before 2019 (the 2 Unit course), Standard before 2018 (General Mathematics).
+- Opening is not an import go-ahead: imports stay paused until the owner names course, mode and batches (CLAUDE.md "Imports").
+- Before the first Year 11 import (to do in that session): (1) labels must say Year 11, or a Year 11 "2024 Abbotsleigh AT1" collides
+  with the Year 12 paper of the same name (Review groups papers by label); (2) the tag step must offer a Year 11 paper Year 11 dot points
+  only (TAG_SPEC "Y11 Qs can never be tagged with Y12 tags"); (3) which year a Year 11 paper is labelled with (sat or graduating) is the
+  owner's call (Next up note year-rule-at1-0909).

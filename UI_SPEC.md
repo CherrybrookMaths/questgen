@@ -1117,7 +1117,9 @@ Owner, 13 Nov: "We need a general summary at the top of the Paper's tab of proce
   recorded inventory `cost_per_paper` (number, [lo, hi] or {lo, hi}) replaces the estimate ("Cost US$… (US$x a paper)").
   Disabled, with the reason in place of the counts: a course that is not ready → its inventory note ("needs course setup
   (topics, dot points, difficulty references)"); a ready course whose year has nothing pickable but held papers → "held until
-  Year 12 is finished (your 13 Nov ruling)" (Year 11); nothing left → "nothing left to import in …"; an active run → "a run is
+  Year 12 is finished (your 13 Nov ruling)" (Year 11; since 9 Dec only for courses whose Year 11 is not open: owner "I need you to open
+  Y11 advanced and Y11 standard (it's not called Y11 standard 2)", "I mean in the processes papers page, it says locked": Year 11
+  Advanced and Year 11 Standard are lanes of their own, IMPORT_PLAYBOOK "Year 11 lanes"); nothing left → "nothing left to import in …"; an active run → "a run is
   already requested: cancel it under Running / next to start another".
 - **Go → inline confirm** (never `confirm()`): "Start importing 486 papers, ~US$5,832–8,262?" **Confirm** / **Cancel**. Confirm
   writes ONE doc to db collection **`runs`**, id `r<ms>`: `{year, course, papers:[doc ids], batch_size:9,

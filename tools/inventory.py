@@ -63,6 +63,12 @@ COURSES = [('advanced', 'Mathematics Advanced', 'Advanced', True), ('ext1', 'Mat
            # owner 23 Nov: "we need to start working on the standard course", "Standard 2 first" (STANDARD_SPEC.md): Standard is set up
            ('standard', 'Mathematics Standard 2', 'Standard 2', True),
            ('unknown', 'Course not known yet', 'Course not known', False)]
+# owner 9 Dec: "I need you to open Y11 advanced and Y11 standard (it's not called Y11 standard 2), i need to balance out Y11 questions a
+# bit more", then "I mean in the processes papers page, it says locked": Year 11 papers of these courses are no longer held (this lifts
+# the 13 Nov ruling "Year 11 papers leave alone for now, would like to finalise Y12 first" for them); they get their own lanes.
+Y11_OPEN = ('advanced', 'standard')
+# A course's Year 11 name where it differs: Year 11 Standard is one common course, "Mathematics Standard" (Standard 1 and 2 split in Year 12)
+YL_NAMES = {'standard': {'11': {'name': 'Mathematics Standard', 'short': 'Standard'}}}
 SETUP = 'needs course setup (topics, dot points, difficulty references)'
 UNKNOWN = 'course not known from the file name: a cover-page check sorts these'
 YLS = ['12', '11', '?']
@@ -244,9 +250,10 @@ def build(db, files=False, rules=None, overrides=None):
         yl = next((yl_of(f) for f in [prim] + fs if yl_of(f) != '?'), '?')
         y, s, t = prim['_y'], prim['_s'], prim['_t']
         names = ' '.join(os.path.basename(f['source_path']) for f in fs)
-        if course == 'advanced' and re.search(r'12ME|\bExt(ension)? ?1\b|\bMX1\b', names): course = 'ext1'   # the same rule as tools/import_manifest.py
+        if course == 'advanced' and re.search(r'1[12]ME|\bExt(ension)? ?1\b|\bMX1\b', names): course = 'ext1'   # the same rule as tools/import_manifest.py
         st, why = status_of(fs, course, yl, y, bool(q), has_q)
-        if course == 'standard' and st in ('ready_current', 'ready_old', 'needs_check') and STD1.search(' '.join(f['source_path'] for f in fs)):
+        # Year 11 Standard is one common course: the Standard 1 hold is for Year 12 only (owner 9 Dec, Y11_OPEN above)
+        if course == 'standard' and yl != '11' and st in ('ready_current', 'ready_old', 'needs_check') and STD1.search(' '.join(f['source_path'] for f in fs)):
             st, why = 'held_course', STD1_WHY
         label = prim['display_label'] or p.get('label')
         if not label and split_off & set(p['ids']):     # split from a paper of the same name: its file name tells them apart
@@ -277,8 +284,7 @@ def build(db, files=False, rules=None, overrides=None):
         # owner 18 Nov: "imports ... shouldn't stall flagging and checking": a paper mid-import (tools/import_hold.py) is not in the
         # published bank yet, so the page shows it as importing, not as cleared review
         if any(f['id'] in HOLD for f in fs): e['imp'] = 1
-        if course == 'advanced' and y and y < RULES['old_syllabus_before']: e['old'] = 1     # old syllabus: syllabus_version 'pre2017'
-        if course == 'standard' and y and y < OLD_BEFORE['standard']: e['old'] = 1     # General Mathematics (before Standard 1 and 2)
+        if course in READY and y and y < old_before(course, yl): e['old'] = 1     # Advanced: old 2 Unit; Standard: General Mathematics
         g = out[(course if course in keys else 'unknown', yl)]
         g['papers'].append(e)
         for f in fs: paper_of[f['id']] = e['id']
@@ -294,7 +300,8 @@ def build(db, files=False, rules=None, overrides=None):
         'built': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
         'last_scan': last, 'baseline_scan': BASELINE_SCAN, 'docs': len(docs), 'docs_with_questions': len(has_q & set(docs)), 'totals': dict(total),
         'statuses': STATUS_TEXT,
-        'courses': [{'key': c, 'name': n, 'short': sh, 'ready': r, **({} if r else {'note': UNKNOWN if c == 'unknown' else SETUP})} for c, n, sh, r in COURSES],
+        'courses': [{'key': c, 'name': n, 'short': sh, 'ready': r, **({} if r else {'note': UNKNOWN if c == 'unknown' else SETUP}),
+                     **({'y11': 1} if c in Y11_OPEN else {}), **({'yl': YL_NAMES[c]} if c in YL_NAMES else {})} for c, n, sh, r in COURSES],
         'cost_per_paper': cost_per_paper(),
         'big_mb': BIG // 1048576,   # the page's "Big PDFs" text reads the limit from here (owner 21 Nov: no hanging numbers)
         'groups': [g for g in out.values() if g['counts']['papers']],
@@ -348,6 +355,12 @@ STD1 = re.compile(r'standard ?1\b|\bstd ?1\b|\bst1\b|\bS1\b(?! *[-:]? *\d)|\bMST
 STD1_WHY = 'Standard 1: held until Standard 1 is set up (owner 23 Nov: "Standard 2 first")'
 
 
+def old_before(course, yl):
+    """The first year of a course's current syllabus for a paper of this year level. A Year 11 paper carries the year it was sat, one year
+    before its cohort's HSC, so its cut-off is a year earlier (Advanced: Year 11 from 2019 for the 2020 HSC; Standard: from 2018 for 2019)."""
+    return OLD_BEFORE.get(course, RULES['old_syllabus_before']) - (1 if yl == '11' else 0)
+
+
 def status_of(fs, course, yl, y, has_question_file, has_q):
     """ONE status and one reason per paper (owner 14 Nov: "there seems to be some inconsistencies in paper numbers"). The reason is
     '' when the status says it all (STATUS_TEXT); the page derives every number from these statuses."""
@@ -361,23 +374,29 @@ def status_of(fs, course, yl, y, has_question_file, has_q):
     if course in READY and course != 'advanced' and fs and all(f['status'] in ('excluded', 'duplicate_file') and (f['status'] == 'duplicate_file'
             or re.search(r'non-target course|not Advanced', f['failure_reason'] or '')) for f in fs) and any(f['status'] == 'excluded' for f in fs):
         placed = True
+    # owner 9 Dec (Y11_OPEN): a Year 11 file of an opened course that the first stock-take excluded only for its year level
+    # ("non-target course/year") is a candidate again, as Standard's files were on 23 Nov
+    # A Year 11 file whose course is not known yet goes to Needs a check (a cover check sorts it), as a Year 12 one does
+    if yl == '11' and (course in Y11_OPEN or course == 'unknown') and fs and all(f['status'] in ('excluded', 'duplicate_file') and (f['status'] == 'duplicate_file'
+            or re.search(r'non-target course', f['failure_reason'] or '')) for f in fs) and any(f['status'] == 'excluded' for f in fs):
+        placed = True
     if placed or sts & {'discovered', 'pending', 'parsed', 'tagged'}:
         if course in OFF_COURSES: return 'held_course', ''
-        if yl == '11': return 'held_y11', ''
+        if yl == '11' and course not in Y11_OPEN and course != 'unknown': return 'held_y11', ''
         if not has_question_file: return 'not_in_scope', 'solutions only: question paper not found'
         if course == 'unknown': return 'needs_check', 'course not known from the folder or file name'
         if yl == '?': return 'needs_check', 'year level not known from the folder or file name'
         if not y: return 'needs_check', 'year not known from the folder or file name'
         # owner 13 Nov: "We should take questions too, we'll just have to disretard out of scope things": old 2 Unit papers are
         # imported; at tagging, parts with no current dot point are dropped (IMPORT_PLAYBOOK "Old-syllabus papers")
-        if course in READY: return ('ready_old' if y < OLD_BEFORE.get(course, RULES['old_syllabus_before']) else 'ready_current'), ''
+        if course in READY: return ('ready_old' if y < old_before(course, yl) else 'ready_current'), ''
         return 'held_course', ''
     if sts <= {'excluded', 'duplicate_file'}:
         if course in OFF_COURSES: return 'held_course', ''
         fr = ' '.join(f['failure_reason'] or '' for f in fs).lower()
         if 'not a question paper' in fr: return 'not_in_scope', 'not a question paper'
         # owner 13 Nov: "Year 11 papers leave alone for now, would like to finalise Y12 first"
-        if yl == '11': return 'held_y11', ''
+        if yl == '11' and course not in Y11_OPEN and course != 'unknown': return 'held_y11', ''
         return 'not_in_scope', (next((f['failure_reason'] for f in fs if f['failure_reason']), '') or 'excluded at the first stock-take')
     return 'not_in_scope', '; '.join(sorted({f['status'] + (': ' + f['failure_reason'] if f['failure_reason'] else '') for f in fs if f['status'] not in ('discovered', 'excluded')}))[:120]
 
