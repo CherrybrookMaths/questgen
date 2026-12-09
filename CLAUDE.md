@@ -31,7 +31,7 @@ His standing instructions, verbatim (his account preferences; follow them in eve
 - A batch is released only when exam_name reports 0 papers needing attention and every question has a triage entry (9 Dec).
 - Record his go-ahead verbatim here (one line, replacing the last), and the previous one moves to RESUME "Rulings history".
 
-Last go-ahead (8 Dec): "I need you to run another 3 batches of advanced please, using batch is fine, not needed until tomorrow." Done (b25).
+Last go-ahead (9 Dec): "I need to import Y11 advanced papers tonight"; answers: "3 batches (Recommended)", label "2024 Abbotsleigh Y11 AT1 (Recommended)", stop "US$150". Batch mode.
 
 ## Standing rules
 - **Never trash Drive files.** Upload the new copy, then rename the old one "(superseded <date>, safe to delete)".

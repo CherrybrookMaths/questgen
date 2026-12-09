@@ -202,7 +202,9 @@ question pages (tools/check_pages.py renders them during the cover-page check in
 data/check_pages.json; placeholders until then), an in-page viewer and "Open the whole PDF in Drive"; the rules' course guess is
 pre-picked. No new db collection.
 
-## Rulings history (CLAUDE.md before 9 Dec, verbatim)
+## Rulings history
+
+- Import go-ahead (8 Dec, replaced 9 Dec): "I need you to run another 3 batches of advanced please, using batch is fine, not needed until tomorrow." Done (b25). (CLAUDE.md before 9 Dec, verbatim)
 Owner 9 Dec: "apply yes" (CLAUDE.md cut to the rules in force; this is the 9 Dec text it replaced, word for word, headings one level down).
 Rulings here that no longer apply (the dated import go-aheads, the finished first jobs) are history; the ones still in force are repeated in
 CLAUDE.md. A ruling that stops applying is added below with its date, never deleted.
