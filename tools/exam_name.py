@@ -28,15 +28,18 @@ def schools():
             return {r['School Name'].strip() for r in csv.DictReader(f)} | KNOWN, True
     return KNOWN, False
 
-def label(year, school, task):
-    return f'{year} NESA HSC' if task == 'HSC' else f'{year} {school} {task}'
+# owner 9 Dec, choosing how a Year 11 paper is named so it cannot share a name with the Year 12 paper of the same school, year and task:
+# "2024 Abbotsleigh Y11 AT1 (Recommended)" (the year it was sat, then the school, then Y11 before the task)
+def label(year, school, task, year_level=None):
+    if task == 'HSC': return f'{year} NESA HSC'
+    return f'{year} {school} Y11 {task}' if str(year_level) == '11' else f'{year} {school} {task}'
 
 def main():
     db = sqlite3.connect(DB)
     names, have_list = schools()
     used = {r[0] for r in db.execute('select distinct document_id from questions')}
     bad = []
-    for i, y, s, t in db.execute('select id, year, school_formal, task_code from documents where id in (%s)' % ','.join(map(str, used))):
+    for i, y, s, t, yl in db.execute('select id, year, school_formal, task_code, year_level from documents where id in (%s)' % ','.join(map(str, used))):
         probs = []
         # 7 Dec (b24): old-syllabus papers go back to the 1990s (1810 is the 1994 Cheltenham Girls trial), so 19xx is a year too
         if not (y and re.fullmatch(r'(19|20)\d\d', str(y))): probs.append('year missing')
@@ -45,8 +48,8 @@ def main():
         elif s not in names:
             near = difflib.get_close_matches(s, list(names), n=3, cutoff=0.6)
             probs.append((f'"{s}" is not in the official NSW school list' + (f' (closest: {"; ".join(near)})' if near else '')) if have_list else f'"{s}" not yet checked (no school list loaded)')
-        if y and s and t: db.execute('update documents set display_label=? where id=?', (label(y, s, t), i))
-        if probs: bad.append((i, label(y, s, t) if y and s and t else '?', probs))
+        if y and s and t: db.execute('update documents set display_label=? where id=?', (label(y, s, t, yl), i))
+        if probs: bad.append((i, label(y, s, t, yl) if y and s and t else '?', probs))
     db.commit()
     for b in bad: print('paper', b[0], b[1], '->', '; '.join(b[2]))
     print('naming: %d papers, %d need attention%s' % (len(used), len(bad), '' if have_list else ' (official school list not loaded yet)'))

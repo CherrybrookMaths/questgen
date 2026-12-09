@@ -126,6 +126,13 @@ class Names(unittest.TestCase):
         self.assertEqual(exam_name.label(2025, 'Baulkham Hills High School', 'AT1'), '2025 Baulkham Hills High School AT1')
         self.assertEqual(exam_name.label(2024, 'anything', 'HSC'), '2024 NESA HSC')
 
+    def test_year11_label_and_key(self):
+        # owner 9 Dec: "2024 Abbotsleigh Y11 AT1 (Recommended)"; the Year 12 paper of the same school, year and task keeps its name
+        self.assertEqual(exam_name.label(2024, 'Abbotsleigh', 'AT1', 11), '2024 Abbotsleigh Y11 AT1')
+        self.assertEqual(exam_name.label(2024, 'Abbotsleigh', 'AT1', 12), '2024 Abbotsleigh AT1')
+        d = {'id': 9, 'school': 'Abbotsleigh', 'school_formal': None, 'task_code': 'AT1', 'task_type': None, 'year': 2024, 'course': 'advanced'}
+        self.assertNotEqual(qkeys.paper_key({**d, 'year_level': 11}), qkeys.paper_key({**d, 'year_level': 12}))
+
     def test_paper_key_and_number(self):
         d = {'id': 9, 'school': 'CSSA', 'school_formal': None, 'task_code': 'AT4', 'task_type': None, 'year': 2022,
              'course': 'advanced', 'year_level': 12}
