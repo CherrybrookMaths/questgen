@@ -2,12 +2,12 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  % bars
-  \foreach \a/\b/\v in {101/202/185, 233/335/116, 366/468/100, 499/600/65, 631/733/36}
-    \fill[black!15] (\a,778) rectangle (\b,{778-3.63*\v});
   % grid
   \foreach \k in {1,...,10} \draw[black!45,line width=0.5pt] (85,{778-72.6*\k})--(748,{778-72.6*\k});
   \foreach \x in {217,350,483,616} \draw[black!45,line width=0.5pt] (\x,52)--(\x,778);
+  % bars, drawn after the grid so no grid line shows through them
+  \foreach \a/\b/\v in {101/202/185, 233/335/116, 366/468/100, 499/600/65, 631/733/36}
+    \fill[black!15] (\a,778) rectangle (\b,{778-3.63*\v});
   % axes
   \draw (85,45)--(85,778)--(748,778)--(748,45);
   \foreach \k in {0,...,10} {

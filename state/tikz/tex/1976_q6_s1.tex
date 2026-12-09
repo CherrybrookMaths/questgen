@@ -1,6 +1,8 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
+% checker 9 Dec: "make the slashes actually slash the nubmer": slash centred over the number, drawn as part of the node
+\newcommand\strike[3]{\sbox0{$#1$}\sbox2{\rotatebox[origin=c]{#2}{\rule{#3}{0.6pt}}}\usebox0\llap{\makebox[\wd0][c]{\raisebox{\dimexpr0.5\ht0-0.5\ht2+0.5\dp2\relax}{\usebox2}}}}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \draw (110,75) -- (550,75);
 \draw (135,25) -- (135,432);
@@ -10,8 +12,8 @@
   \node at (108,{115+58*(\i-1)}) {$\i$};
   \foreach \j in {1,...,6} {
     \pgfmathtruncatemacro\s{\i+\j}
-    \node (c) at ({185+66*(\j-1)},{115+58*(\i-1)}) {$\s$};
-    \ifnum\s>5 \draw ($(c.south west)+(-7,0)$) -- ($(c.west)+(0,-5)$); \fi
+    \ifnum\s>5 \node at ({185+66*(\j-1)},{115+58*(\i-1)}) {\ifnum\s>9 \strike{\s}{40}{17pt}\else\strike{\s}{50}{14pt}\fi};
+    \else \node at ({185+66*(\j-1)},{115+58*(\i-1)}) {$\s$}; \fi
   }}
 \end{tikzpicture}
 \end{document}

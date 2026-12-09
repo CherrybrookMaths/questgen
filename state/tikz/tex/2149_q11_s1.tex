@@ -10,22 +10,18 @@
 \foreach \y in {-1,1,2,3,4,5} \node[anchor=east,font=\tiny,inner sep=1.5pt] at (-0.07,\y) {\halo{$\y$}};
 \node[anchor=north east,font=\tiny,inner sep=1.5pt] at (-0.07,-0.07) {$0$};
 % f, g, h and the required curve p
-\draw[black!50,smooth,samples=60,domain=0:2.366] plot ({\x*\x},\x);
-\draw[black!50,aux,smooth,samples=60,domain=0:2.933] plot ({\x*\x-3},\x);
+\draw[smooth,samples=60,domain=0:2.366] plot ({\x*\x},\x);
+\draw[aux,smooth,samples=60,domain=0:2.933] plot ({\x*\x-3},\x);
 \draw[aux,smooth,samples=60,domain=0:2.6] plot ({\x*\x-3},{2*\x});
 \draw[line width=0.9pt,smooth,samples=60,domain=0:2.933] plot ({\x*\x-3},{2*\x-1});
-\node[anchor=west,font=\scriptsize,inner sep=1.5pt] at (5.62,2.37) {$f$};
-\node[anchor=west,font=\scriptsize,inner sep=1.5pt] at (5.62,2.93) {$g$};
-\node[anchor=west,font=\scriptsize,inner sep=1.5pt] at (5.62,4.87) {$p$};
-\node[anchor=west,font=\scriptsize,inner sep=1.5pt] at (3.8,5.1) {$h$};
-% legend (the GeoGebra algebra panel)
-\draw[black!50] (-11.16,4.75)--(-10.66,4.75);
-\node[anchor=west,font=\scriptsize] at (-10.5,4.75) {$f:\ y=\sqrt{x}$};
-\draw[black!50,aux] (-11.16,4.0)--(-10.66,4.0);
-\node[anchor=west,font=\scriptsize] at (-10.5,4.0) {$g:\ y=\sqrt{x+3}$};
-\draw[aux] (-11.16,3.28)--(-10.66,3.28);
-\node[anchor=west,font=\scriptsize] at (-10.5,3.28) {$h:\ y=2\sqrt{x+3}$};
-\draw[line width=0.9pt] (-11.16,2.57)--(-10.66,2.57);
-\node[anchor=west,font=\scriptsize] at (-10.5,2.57) {$p:\ y=2\sqrt{x+3}-1$};
+% each curve labelled on the graph with a short arrow (checker 9 Dec: no GeoGebra legend)
+\node[anchor=west,font=\scriptsize,inner sep=1.5pt] (lf) at (6.0,1.7) {$y=\sqrt{x}$};
+\draw[->,shorten >=1pt] (lf.west) -- (5.45,{sqrt(5.45)});
+\node[anchor=west,font=\scriptsize,inner sep=1.5pt] (lg) at (6.0,3.4) {$y=\sqrt{x+3}$};
+\draw[->,shorten >=1pt] (lg.west) -- (5.45,{sqrt(8.45)});
+\node[anchor=west,font=\scriptsize,inner sep=1.5pt] (lp) at (6.0,4.35) {$y=2\sqrt{x+3}-1$};
+\draw[->,shorten >=1pt] (lp.west) -- (5.45,{2*sqrt(8.45)-1});
+\node[anchor=west,font=\scriptsize,inner sep=1.5pt] (lh) at (4.5,5.75) {$y=2\sqrt{x+3}$};
+\draw[->,shorten >=1pt] (lh.west) -- (3.5,{2*sqrt(6.5)});
 \end{tikzpicture}
 \end{document}

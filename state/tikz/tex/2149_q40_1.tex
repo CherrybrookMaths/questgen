@@ -4,19 +4,20 @@
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
   % ground
   \draw (62,201) -- (805,201);
-  % puddle and splash crown
-  \draw[fill=black!30] plot[smooth cycle] coordinates {(562,206) (582,196) (620,199) (660,193) (700,198) (706,209) (680,218) (640,214) (600,220) (570,216)};
-  \draw[fill=black!10] plot[smooth cycle] coordinates {(590,191) (580,178) (566,166) (586,160) (601,169) (611,156) (631,150) (646,158) (640,171) (660,165) (681,162) (690,172) (671,182) (680,191) (640,197)};
-  \fill[black!30, rotate around={-35:(657,118)}] (657,118) ellipse (4 and 9);
-  \fill[black!30, rotate around={50:(705,140)}] (705,140) ellipse (4 and 8);
-  \fill[black!30, rotate around={20:(592,135)}] (592,135) ellipse (3 and 7);
+  % splash (redrawn 9 Dec to follow the crop: puddle across the ground line, petal crown rising from it, dotted spray loops, drops)
+  \draw[black!60, fill=black!35] plot[smooth cycle] coordinates {(592,196) (606,188) (630,189) (660,186) (690,188) (718,190) (725,198) (716,206) (690,208) (668,212) (640,214) (622,210) (610,215) (600,222) (602,212) (594,205)};
   \begin{scope}[dash pattern=on 0.6pt off 1.6pt, line width=0.6pt]
-    \draw (568,166) .. controls (535,165) and (525,178) .. (560,182);
-    \draw (612,150) .. controls (605,120) and (630,108) .. (640,116);
-    \draw (650,148) .. controls (665,115) and (690,110) .. (690,132);
-    \draw (690,168) .. controls (730,158) and (770,166) .. (780,178);
-    \draw (685,185) .. controls (730,180) and (760,186) .. (770,196);
+    \draw (626,182) .. controls (590,186) and (530,180) .. (532,166) .. controls (534,152) and (585,150) .. (604,160);
+    \draw (674,180) .. controls (720,178) and (786,172) .. (783,160) .. controls (779,148) and (722,146) .. (700,152);
+    \draw (692,150) .. controls (694,112) and (704,82) .. (717,84) .. controls (731,88) and (718,124) .. (706,152);
+    \draw (606,150) .. controls (597,126) and (597,102) .. (603,103) .. controls (611,106) and (616,126) .. (616,138);
+    \draw (640,134) .. controls (634,116) and (645,100) .. (653,104) .. controls (661,110) and (657,124) .. (654,132);
   \end{scope}
+  \draw[black!60, fill=white] plot[smooth cycle] coordinates {(628,189) (618,175) (604,164) (586,161) (574,153) (579,143) (594,142) (603,148) (608,139) (620,134) (630,140) (633,150) (638,137) (650,131) (660,136) (658,149) (667,141) (680,136) (691,142) (689,152) (701,145) (718,142) (730,148) (725,157) (707,161) (691,167) (679,177) (672,189)};
+  \fill[black!25, rotate around={-30:(567,126)}] (567,126) ellipse (3.5 and 8);
+  \fill[black!25, rotate around={15:(682,111)}] (682,111) ellipse (3.5 and 8);
+  \fill[black!25, rotate around={35:(750,129)}] (750,129) ellipse (4.5 and 9);
+  \fill[black!25] (548,161) ellipse (10 and 3);
   % trajectory
   \draw[aux, domain=152:635, smooth, samples=90] plot (\x, {17.46*((\x-370)/100)^2+50});
   % stand
