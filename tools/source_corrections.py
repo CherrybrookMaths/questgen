@@ -2223,3 +2223,15 @@ for sid, lat, crit, note, extra in C44:
 # Barker AT1 (doc 1665) Q5, question 13208: keyed A, B and C (the guideline accepted all three); only A is incorrect
 db.execute("update mcq_options set is_correct=(label='A') where question_id=13208")
 db.commit(); print('done C44 (b27)')
+# b27 keys (10 Dec, page test "CSSA 2022 copies share keys"): the held build keyed the papers before they were named, so Oakhill, CTHS 623,
+# William Clarke and Barker got placeholder keys doc<id>-Q<n>, and Abbotsleigh 4052/4053 (both "2023-Abbotsleigh-INTERNALEXAM-Y11")
+# looked like one paper filed twice: same-numbered questions were grouped and 4052 Q13 took the key of CSSA 2022 Q11 (4053 Q13's real copy).
+# None of the 21 papers was published, so all their keys are dropped once (while any doc<id> key is left) and the next build assigns them
+# from the names above; genuine copies (related_questions 'duplicate') get the shared key again.
+_b27ids = ','.join(str(d) for d, _, _ in _B27)
+if db.execute("select 1 from question_keys where document_id in (%s) and key like 'doc%%'" % _b27ids).fetchone():
+    db.execute("delete from question_keys where document_id in (%s)" % _b27ids)
+    db.commit(); print('done b27 keys (dropped for re-assignment)')
+# St George 2024 AT4 (doc 394) Q8, question 1897: "\qquad" sat between two maths spans, outside maths, and showed as raw LaTeX
+db.execute(r"update parts set latex=replace(latex, '$g(x)=\dfrac{x^2}{8}$ \qquad $h(x)=\sqrt{2x}+3$', '$g(x)=\dfrac{x^2}{8}\qquad h(x)=\sqrt{2x}+3$') where id=3069")
+db.commit()

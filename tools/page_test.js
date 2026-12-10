@@ -3302,7 +3302,9 @@ async function questionKeys(browser, base, seed) {
   const errs = () => { const e = takeErrs(page); assert(!e.length, e.slice(0, 3).join(' | ')) };
   await check('keys: the CSSA 2022 copies share keys and the approvals on 274/275 count for 44/45', page, async () => {
     const r = await page.evaluate(() => ['2022-CSSA-AT4-Q10', '2022-CSSA-AT4-Q11'].map(k => {
-      const qs = B.questions.filter(q => q.key === k);
+      // only the two CSSA filings (docs 510, 1346): a later paper that reused the question (b27: Abbotsleigh 2023 Y11 AT3 Q13 = CSSA Q11) is a
+      // genuine copy that shares the key too, and is not what this check is about (10 Dec)
+      const qs = B.questions.filter(q => q.key === k && [510, 1346].includes(q.doc));
       return {k, ids: qs.map(q => q.id).sort((a, b) => a - b), state: qs.map(q => [q.id, qState(q), !!q.dup_of]), raw: !!reviews['k_' + k]} }));
     errs();
     for (const x of r) {
