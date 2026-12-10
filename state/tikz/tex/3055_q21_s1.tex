@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (P) at (443,378);
+  \coordinate (R) at (32,188);
+  \coordinate (G) at (745,77);
+  \draw (P) -- (R) -- (G) -- cycle;
+  \draw ($(P)+(-44.9:58)$) arc[start angle=-44.9, end angle=-155.2, radius=58];
+  \node[anchor=south east] at (R) [xshift=6pt] {$R$};
+  \node[anchor=south] at ($(G)+(-12,-6)$) {$G$};
+  \node[anchor=north] at ($(P)+(-30,10)$) {$P$};
+  \node at (410,290) {$105^\circ$};
+  \node[rotate=-8] at (225,330) {$140$ km};
+  \node[rotate=12] at (660,232) {$120$ km};
+\end{tikzpicture}
+\end{document}
