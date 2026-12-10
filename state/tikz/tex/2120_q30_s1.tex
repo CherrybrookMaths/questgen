@@ -6,6 +6,9 @@
 \treecolumns{3}
 \newcommand\pup[4]{\node[tree prob,anchor=south] at ($(#1-out)!0.5!(#2-in)+(0,#3)$) {#4};}
 \newcommand\pdn[4]{\node[tree prob,anchor=north] at ($(#1-out)!0.5!(#2-in)+(0,-#3)$) {#4};}
+% checker 10 Dec: "make the sample space label centred rather than aligned left" -> head centred over the outcome column (this drawing only)
+\newlength\sscolw \settowidth\sscolw{\treeoutfont $MMM$}
+\makeatletter\newcommand\sshead[2]{\node[tree head] at ({\tree@Xend+\treeresultsep+0.5\sscolw},#1) {#2};}\makeatother
 \begin{tikzpicture}
   \treeroot{r}{0cm}
   \treenode{H}{1}{1.6cm}{$H$}
@@ -36,7 +39,7 @@
   \pup{HM}{HMH}{0.14cm}{0.87}\pdn{HM}{HMM}{0.14cm}{0.13}
   \pup{MH}{MHH}{0.14cm}{0.87}\pdn{MH}{MHM}{0.14cm}{0.13}
   \pup{MM}{MMH}{0.14cm}{0.87}\pdn{MM}{MMM}{0.14cm}{0.13}
-  \treeresulthead{3.35cm}{Sample space}
+  \sshead{3.35cm}{Sample space}
   \treeresult{2.74cm}{$HHH$}
   \treeresult{2.06cm}{$HHM$}
   \treeresult{1.14cm}{$HMH$}

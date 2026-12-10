@@ -12,7 +12,7 @@
 \draw (D) -- (E);
 \draw (O) -- (B);
 \draw (O) -- (D);
-\coordinate (M1) at ($(O)!0.5!(X)$);
+\coordinate (M1) at ($(O)!15pt!(X)$);
 \coordinate (M2) at ($(X)!0.5!(B)$);
 \draw ($(M1)!4pt!90:(X)$) -- ($(M1)!4pt!-90:(X)$);
 \draw ($(M2)!4pt!90:(B)$) -- ($(M2)!4pt!-90:(B)$);
@@ -20,7 +20,7 @@
 \coordinate (P3) at ($(X)!6pt!(D)$);
 \draw (P1) -- ($(P1)+(P3)-(X)$) -- (P3);
 \draw let \p1=($(D)-(O)$), \p2=($(B)-(O)$), \n1={atan2(\y1,\x1)}, \n2={atan2(\y2,\x2)} in
-  ($(O)+(\n2:13pt)$) arc[start angle=\n2, end angle=\n1, radius=13pt];
+  ($(O)+(\n2:9pt)$) arc[start angle=\n2, end angle=\n1, radius=9pt];
 \foreach \p in {O,B,D,E,X} \node[pt] at (\p) {};
 \node[above=3pt] at (D) {$D$};
 \node[above right=1pt and 3pt] at (B) {$B$};

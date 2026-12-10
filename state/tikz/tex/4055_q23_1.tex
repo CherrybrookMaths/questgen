@@ -1,0 +1,35 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % checker 10 Dec: "remake the diagram" -> clean redraw of the circus picture: cannon, pumpkin, track marked every 10 m, star at 70 m
+  % track along the ground: 0 m at the cannon's mouth (x=115), 10.5 px per metre, so 70 m at x=850
+  \fill[black!12] (115,162) rectangle (893,200);
+  \draw (115,162) -- (893,162) (115,200) -- (893,200);
+  \foreach \m in {10,20,...,70} {
+    \draw ({115+10.5*\m},162) -- ({115+10.5*\m},200);
+    \node[below, inner sep=3pt, font=\scriptsize] at ({115+10.5*\m},201) {$\m$};
+  }
+  \draw[aux] (160,181) -- (893,181);
+  % platform the cannon stands on
+  \draw (12,232) -- (186,232) -- (186,305);
+  \fill[black!12] (12,232) rectangle (186,305);
+  % support post under the dial
+  \draw[fill=black!55] (100,305) rectangle (134,270);
+  % elevation dial behind the cannon, as on the crop: light sector with its apex near the barrel's mouth (160,160) and a dark ring
+  % on its lower-left edge, screen angles 158 to 281 degrees (canvas angles are negated because y points down)
+  \fill[black!6] (160,160) -- ({160+140*cos(158)},{160-140*sin(158)}) arc[start angle=-158, end angle=-281, radius=140] -- cycle;
+  \draw[fill=black!45] ({160+140*cos(158)},{160-140*sin(158)}) arc[start angle=-158, end angle=-281, radius=140]
+     -- ({160+118*cos(281)},{160-118*sin(281)}) arc[start angle=-281, end angle=-158, radius=118] -- cycle;
+  % cannon: barrel pointing up the track, pivot wheel
+  \draw[fill=black!25, rotate around={50:(92,232)}] (92,214) -- (186,220) -- (186,244) -- (92,250) -- cycle;
+  \draw[fill=white] (92,232) circle (20);
+  \draw (92,232) circle (12);
+  % pumpkin in flight
+  \draw[fill=black!20] (382,35) ellipse [x radius=12, y radius=10];
+  \draw (382,25) -- (384,19);
+  \draw (377,26.5) .. controls (373,35) .. (377,43.5) (387,26.5) .. controls (391,35) .. (387,43.5);
+  % target star at 70 m
+  \fill ({850+24*cos(90)},{181-24*sin(90)}) \foreach \k in {1,...,9} { -- ({850+(mod(\k,2)==1 ? 9.5 : 24)*cos(90+36*\k)},{181-(mod(\k,2)==1 ? 9.5 : 24)*sin(90+36*\k)}) } -- cycle;
+\end{tikzpicture}
+\end{document}
