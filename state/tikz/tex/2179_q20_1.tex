@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (K) at (52,170); \coordinate (L) at (281,45); \coordinate (M) at (343,335);
+  \draw (K) -- (L) -- (M) -- cycle;
+  \draw ($(K)+({110*cos(-28.6)},{110*sin(-28.6)})$) arc[start angle=-28.6, end angle=29.6, radius=110];
+  \draw ($(M)+({106*cos(-150.4)},{106*sin(-150.4)})$) arc[start angle=-150.4, end angle=-102.1, radius=106];
+  \node[font=\footnotesize] at (36,170) {$K$};
+  \node[font=\footnotesize] at (296,40) {$L$};
+  \node[font=\footnotesize] at (360,343) {$M$};
+  \node[font=\scriptsize] at (136,171) {$58^\circ$};
+  \node[font=\scriptsize] at (296,268) {$50^\circ$};
+  \node[font=\footnotesize] at (344,156) {24 m};
+  \node[font=\scriptsize] at (591,140) {NOT TO};
+  \node[font=\scriptsize] at (591,171) {SCALE};
+\end{tikzpicture}
+\end{document}

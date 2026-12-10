@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\small}]
+  \draw (25,152) -- (345,152);
+  \draw (152,4) -- (152,236);
+  \draw[<->, line width=0.9pt, domain=-1.635:3.405, smooth, samples=120]
+    plot ({152+40*\x},{152+3.8*(\x+1)^3*(\x-2)*(\x-3)^2});
+  \foreach \p in {112,232,272} \fill (\p,152) circle[radius=2.6];
+  \fill (152,83.6) circle[radius=2.6];
+  \node[anchor=east, inner sep=2pt] at (150,79) {$18$};
+  \node at (121,168) {$-1$};
+  \node at (222,167) {$2$};
+  \node at (272,137) {$3$};
+\end{tikzpicture}
+\end{document}

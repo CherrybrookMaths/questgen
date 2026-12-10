@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\scriptsize}]
+  \coordinate (V) at (190,35); \coordinate (A) at (47,225); \coordinate (B) at (232,225);
+  \coordinate (C) at (333,155); \coordinate (D) at (155,155);
+  \draw (A) -- (B) -- (C) -- (V) -- cycle;
+  \draw (V) -- (B);
+  \draw[aux] (V) -- (D); \draw[aux] (A) -- (D) -- (C);
+  \node at (197,20) {$V$};
+  \node at (35,228) {$A$};
+  \node at (246,236) {$B$};
+  \node at (346,157) {$C$};
+  \node at (169,144) {$D$};
+  \draw[<->] (28,201) -- (178,22);
+  \node[anchor=east] at (93,117) {$20$ cm};
+  \node (L) at (140,243) {$15$ cm};
+  \draw[->] (L.west) -- (47,243);
+  \draw[->] (L.east) -- (232,243);
+\end{tikzpicture}
+\end{document}
