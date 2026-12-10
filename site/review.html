@@ -2439,13 +2439,14 @@ Object.assign(QG,{
   pending(q,mode){QG.need([q]).then(QG.fill);const bad=QG.failed.has(q.h)||QG.detFail;
     return `<div class="qbody qpend muted" data-qpend="${q.id}" data-qmode="${esc(mode)}">${bad?'This question did not load. <button class="act" type="button" data-qretry="1">Try again</button>':'Loading question…'}</div>`},
   // fill in every placeholder whose question has arrived. Review binds its buttons when it draws, so it is redrawn whole.
-  fill(){if(QG._fillT)return;QG._fillT=setTimeout(()=>{QG._fillT=0;let rv=false,lv=false;
+  fill(){if(QG._fillT)return;QG._fillT=setTimeout(()=>{QG._fillT=0;let rv=false,lv=false,cp=false;
     document.querySelectorAll('[data-qpend]').forEach(el=>{const q=QG.byId.get(+el.dataset.qpend);if(!q)return;
       if(!QG.has(q)){if((QG.failed.has(q.h)||QG.detFail)&&!el.querySelector('[data-qretry]'))el.innerHTML='This question did not load. <button class="act" type="button" data-qretry="1">Try again</button>';return}
       if(el.closest('#rout')){rv=true;return}
-      if(el.closest('#levelsBox')){lv=true;return}   // the Difficulty card marks its part and opens the solutions when it draws
+      if(el.closest('#levelsBox')){lv=true;return}
+      if(el.closest('#copiesBox')){cp=true;return}   // Possible copies opens the solutions when it draws (owner 10 Dec)   // the Difficulty card marks its part and opens the solutions when it draws
       const mode=el.dataset.qmode,t=document.createElement('div');t.innerHTML=qBody(q,mode);const n=t.firstElementChild;el.replaceWith(n);hydrate(n,q,mode);typeset(n)});
-    if(rv&&typeof renderReview==='function')renderReview();if(lv&&view==='levels')renderLevels(true)},0)},
+    if(rv&&typeof renderReview==='function')renderReview();if(lv&&view==='levels')renderLevels(true);if(cp&&view==='copies'){DUPQ.sig='';DUPQ.render()}},0)},
   // Review › a paper: its questions are about to be shown one by one, so their files load as soon as the paper opens
   prefetch(){const m=/^#review\/paper\/(\d+)/.exec(location.hash);if(!m||!QG.bank)return;const ids=(typeof docIds==='function'?docIds(m[1]):[+m[1]]).map(String);
     QG.need(QG.bank.questions.filter(q=>ids.includes(String(q.doc)))).then(QG.fill)}
@@ -2805,7 +2806,7 @@ function hydrate(root,q,mode){
 function leaf(q,p){return !q.parts.some(c=>c.parent===p.id)}
 // o.open (Difficulty, owner 24 Nov: "for the difficulty page, can u put the solution next to the question, its important I see both
 // quickly and properly to judge difficulty"): solutions open and the MCQ answer marked, as in Review; the options and their
-// solution share one .qpair box so the Difficulty card can set them side by side
+// solution share one .qpair box so the Difficulty card can set them side by side; o.flat (Possible copies) opens them without the pairing
 function qBody(q,mode,o){
   if(!QG.has(q))return QG.pending(q,mode);   // Fix 1 (owner 14 Nov: "Ok we should run Fix 1 and 2"): text not here yet: a placeholder that fills itself in
   const show=mode==='review'||!!o?.open||revealed.has(q.id), open=mode==='review'||!!o?.open?' open':'';
@@ -2835,7 +2836,7 @@ function qBody(q,mode,o){
   else if(q.options.length) opts=`<div class="opts">${q.options.map(o=>`<div class="opt ${o.is_correct?'correct':''} ${show?'show':''}"><b>${o.label}.</b><span class="tx">${tex(o.latex)}</span>${show&&o.is_correct?`<span class="badge ${o.key_source==='generated'?'b-gen':'b-ok'}">${o.key_source==='generated'?'model key':'answer'}</span>`:''}</div>`).join('')}</div>`;
   const qs=solsFor(q,mcq?'*':null,mode);
   const qsol=qs.count?`<details class="solbox"${open}><summary>${q.type==='mcq'?'Answer and solution':'Solution'}</summary>${qs.html}</details>`:(qs.hidden?'<div class="pending">Worked solution waiting for approval</div>':'');
-  return `<div class="qbody">${q.stem?`<div class="tx">${tex(q.stem)}</div>`:''}${loose}${parts}${o?.open&&opts&&qsol?`<div class="qpair">${opts}${qsol}</div>`:opts+qsol}</div>`;
+  return `<div class="qbody">${q.stem?`<div class="tx">${tex(q.stem)}</div>`:''}${loose}${parts}${o?.open&&!o?.flat&&opts&&qsol?`<div class="qpair">${opts}${qsol}</div>`:opts+qsol}</div>`;
 }
 
 /* ---------- topic index ---------- */
@@ -3086,31 +3087,45 @@ const DUPQ={i:0,sig:'',
   //   whether that copy is approved; keeping a copy that is not approved hides the approved one, so the question leaves the Bank and
   //   exams until it is approved, and the keep button says so
   ok(x){return qState(x)==='approved'},
-  side(x,tag){const a=DUPQ.ok(x);return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag} · <span class="rv-cp-st ${a?'ok':'warn'}">${a?'approved':'not approved yet'}</span></span></h3>${qBody(x,'bank')}</section>`},
+  side(x,tag){const a=DUPQ.ok(x);return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag} · <span class="rv-cp-st ${a?'ok':'warn'}">${a?'approved':'not approved yet'}</span></span></h3>${qBody(x,'bank',{open:true,flat:true})}</section>`},   // owner 10 Dec: "have it so the solutions come open"
   keepBtn(n,x,other){const warn=!DUPQ.ok(x)&&DUPQ.ok(other);return `<button class="act ${warn?'warn':'ok'}" type="button" data-cpkeep="${n}"${warn?' title="This copy is not approved yet: the approved one is hidden, so the question leaves the Bank and exams until this copy is approved"':''}><kbd>${n}</kbd> Keep ${n===1?'left':'right'}${warn?' (not approved yet: out of the Bank until approved)':''}</button>`},
   render(){const box=$('#copiesBox');if(!box||!B)return;const P=DUPQ.pairs(),N=P.length;DUPQ.i=Math.min(Math.max(0,DUPQ.i),Math.max(0,N-1));const x=P[DUPQ.i];
     const sig=N+'|'+(x?x.q.id+'~'+x.o.id:'');if(sig===DUPQ.sig&&box.firstElementChild)return;DUPQ.sig=sig;   // a live snapshot with nothing new redraws nothing
-    if(!x){box.innerHTML='<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div>';return}
+    if(!x){box.innerHTML=`<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div><div class="row rv-cp-act">${DUPQ.undoBtn()}</div>`;return}
     box.innerHTML=`<div class="rv-cp-top"><h2>Possible copies</h2><span class="rv-cp-n">Pair ${DUPQ.i+1} of ${N} · ${Math.round(x.s*100)}% the same wording</span>
       <span class="rv-cp-nav"><button class="act ghost" type="button" data-cpnav="-1"${DUPQ.i?'':' disabled'} title="Previous pair (J or ←)">←</button><button class="act ghost" type="button" data-cpnav="1"${DUPQ.i<N-1?'':' disabled'} title="Next pair (K or →)">→</button></span></div>
       <div class="rv-cp-pair">${DUPQ.side(x.o,'older')}${DUPQ.side(x.q,'newer · out of exams until you decide')}</div>
       <div class="row rv-cp-act">${DUPQ.picking?`<span class="rv-cp-ask">Same question. Keep which one?</span>${DUPQ.keepBtn(1,x.o,x.q)}${DUPQ.keepBtn(2,x.q,x.o)}<button class="act ghost" type="button" data-cpkeep="0"><kbd>Esc</kbd> Back</button>`
-        :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}</div>`;
+        :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}${DUPQ.undoBtn()}</div>`;
     $$('#copiesBox [data-cpq]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.cpq),'bank'));typeset(box);
     const nx=P[DUPQ.i+1];if(nx)QG.need([nx.q,nx.o])},   // the next pair's text loads while this one is read
   pick(on){DUPQ.picking=on;DUPQ.sig='';DUPQ.render()},
   decide(v,keep){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
     if(v==='same'&&!keep){DUPQ.pick(true);return}   // S asks which copy to keep (1 / 2) before anything is stored
     DUPQ.picking=false;const call={v,by:me||null,at:new Date().toISOString()};if(v==='same')call.keep=keep===2?(q.key||'q'+q.id):(o.key||'q'+o.id);
-    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:call}});   // as decide(): don't wait for the save; the next pair slides into the same place
+    DUPQ.noteUndo(q,o);write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:call}});   // as decide(): don't wait for the save; the next pair slides into the same place
     _xah=null;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})},   // _xah: the exam pool (23_exam_auto.js) changes
+  // owner 10 Dec: "For possible copy page, can u add both an undo button": the calls made in this tab (kept in sessionStorage, newest last,
+  //   up to 20); Undo (U) puts back only that pair's call as it was, leaves the rest of the review record alone, and shows the pair again
+  done:[],
+  loadUndo(){try{DUPQ.done=JSON.parse(sessionStorage.getItem('cpundo')||'[]')}catch(e){DUPQ.done=[]}return DUPQ.done},
+  noteUndo(q,o){const k=o.key||'q'+o.id,was=(reviews['q'+q.id]?.dupd||{})[k];DUPQ.loadUndo().push({q:q.id,o:o.id,k,was:was||null});DUPQ.done=DUPQ.done.slice(-20);
+    try{sessionStorage.setItem('cpundo',JSON.stringify(DUPQ.done))}catch(e){}},
+  undoBtn(){const n=DUPQ.loadUndo().length;return n?`<button class="act ghost" type="button" data-cpundo="1" title="Put back the last call on this page (${n} you can undo)"><kbd>U</kbd> Undo last call</button>`:''},
+  async undo(){const u=DUPQ.loadUndo().pop();if(!u)return;const q=QG.byId.get(u.q);if(!q)return;
+    const d={...(reviews['q'+q.id]?.dupd||{})};if(u.was)d[u.k]=u.was;else delete d[u.k];
+    if(await write(q,{dupd:d})===false)return;
+    try{sessionStorage.setItem('cpundo',JSON.stringify(DUPQ.done))}catch(e){}
+    _xah=null;DUPQ.picking=false;const i=DUPQ.pairs().findIndex(x=>x.q.id===u.q&&x.o.id===u.o);if(i>=0)DUPQ.i=i;
+    DUPQ.sig='';DUPQ.render();window.scrollTo({top:0});toast('Undone: the pair is back')},
   nav(n){DUPQ.i+=n;DUPQ.picking=false;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
-document.addEventListener('click',e=>{if(view!=='copies')return;const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
+document.addEventListener('click',e=>{if(view!=='copies')return;if(e.target.closest('[data-cpundo]')){DUPQ.undo();return}const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
   const kp=e.target.closest('[data-cpkeep]');if(kp){const n=+kp.dataset.cpkeep;if(n)DUPQ.decide('same',n);else DUPQ.pick(false);return}
   const n=e.target.closest('[data-cpnav]');if(n&&!n.disabled)DUPQ.nav(+n.dataset.cpnav)});
-// keys as in Review and Difficulty: S same, D different, K or → next, J or ← previous
+// keys as in Review and Difficulty: S same, D different, U undo the last call, K or → next, J or ← previous
 document.addEventListener('keydown',e=>{if(view!=='copies'||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
   if(DUPQ.picking){if(k==='1'||k==='2'){e.preventDefault();DUPQ.decide('same',+k)}else if(e.key==='Escape'){e.preventDefault();DUPQ.pick(false)}return}
+  if(k==='u'){e.preventDefault();DUPQ.undo();return}
   if(k==='s'||k==='d'){e.preventDefault();DUPQ.decide(k==='s'?'same':'different')}else if(k==='k'||e.key==='ArrowRight')DUPQ.nav(1);else if(k==='j'||e.key==='ArrowLeft')DUPQ.nav(-1)});
 function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>[QG.byId.get(x.q),x.rel]).filter(x=>x[0]);
   const same=o=>docLabel(B.docs[o.doc])===docLabel(B.docs[q.doc])&&String(o.number)===String(q.number);   // owner 12 Nov: "the also prose is redundant ... they're literally the same exam twice": a copy of the same paper filed twice says nothing
@@ -7418,7 +7433,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'c110c9aa1390d3c1',stale:false,t:null,at:0,
+const FRESH={build:'139f93aa6c269880',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
