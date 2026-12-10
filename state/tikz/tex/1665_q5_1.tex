@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(125,145)},x=0.2794cm,y=0.2794cm]
+  \draw[black!35,line width=0.4pt,step=1] (-5,-5) grid (7,5);
+  \draw[<->] (-5.65,0)--(7.6,0);
+  \draw[<->] (0,-5.4)--(0,5.5);
+  \node[anchor=west,inner sep=1pt,font=\small] at (7.65,0) {$x$};
+  \node[anchor=south,inner sep=1pt,font=\small] at (0,5.55) {$y$};
+  \node[anchor=north,inner sep=1.5pt,font=\small] at (-5.2,-0.12) {$-5$};
+  \node[anchor=north,inner sep=1.5pt,font=\small] at (5,-0.12) {$5$};
+  \node[anchor=east,inner sep=1.5pt,font=\small] at (-0.15,4.75) {$5$};
+  \node[anchor=east,inner sep=1.5pt,font=\small] at (-0.15,-5.05) {$-5$};
+  \draw[line width=0.9pt,->] (0,-4)--(-5.3,3.95);
+  \draw[line width=0.9pt,->,domain=0.0001:7,samples=90,smooth,variable=\t] plot ({\t},{-1+2.1*(\t/7)^0.3});
+  \node[pt,inner sep=1.6pt] at (0,-1) {};
+  \node[open pt,inner sep=1.6pt] at (0,-4) {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

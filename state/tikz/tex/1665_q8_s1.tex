@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{scope}[shift={(88,90)},y=0.0127cm]
+  \draw (-76,0)--(84,0);
+  \draw (0,-62)--(0,85);
+  \draw[line width=0.9pt,domain=-66:0,samples=90,smooth,variable=\t] plot ({\t},{\t*(\t+48)*(0.0115-0.000566*\t)});
+  \draw[line width=0.9pt,domain=0:66,samples=90,smooth,variable=\t] plot ({\t},{\t*(48-\t)*(0.0115+0.000566*\t)});
+\end{scope}
+\end{tikzpicture}
+\end{document}

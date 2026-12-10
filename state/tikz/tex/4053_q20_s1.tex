@@ -2,13 +2,13 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\def\ox{528}\def\oy{503}\def\sx{118.6}\def\sy{65.5}
+\def\ox{528}\def\oy{503}\def\sx{118.6}\def\sy{70}
 \draw[->] (35,\oy) -- (1065,\oy) node[right,inner sep=3pt] {$x$};
 \draw[->] (\ox,858) -- (\ox,40) node[left,inner sep=4pt,pos=0.98] {$y$};
-\draw[aux] (75,438) -- (1000,438);
-\draw (\ox-8,372) -- (\ox+8,372);
-\draw[line width=0.9pt,<->] plot[smooth,domain=-2.0:1.766,samples=90] ({\ox+\sx*\x},{\oy-\sy*(exp(\x)+1)});
-\node[inner sep=1pt] at (550,390) {$2$};
+\draw[aux] (75,433) -- (1000,433);
+\draw (\ox-8,363) -- (\ox+8,363);
+\draw[line width=0.9pt,<->] plot[smooth,domain=-2.2:1.69,samples=90] ({\ox+\sx*\x},{\oy-\sy*(exp(\x)+1)});
+\node[inner sep=1pt] at (550,380) {$2$};
 \node[inner sep=1pt] at (546,468) {$1$};
 \end{tikzpicture}
 \end{document}

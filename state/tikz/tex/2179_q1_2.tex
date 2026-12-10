@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.0922cm, y=0.90805cm, every node/.style={font=\footnotesize}]
+  % 1 unit = 86 px (x), 71.5 px (y), as on the paper; same frame for all four options
+  \draw[<->] (-2.51,0) -- (2.49,0);
+  \draw[<->] (0,-2.5) -- (0,2.5);
+  \foreach \x in {-2,2} \draw (\x,0.042) -- (\x,-0.042);
+  \foreach \y in {-2,2} \draw (-0.035,\y) -- (0.035,\y);
+  \node[below, inner sep=4pt] at (-2,-0.042) {$-2$};
+  \node[below, inner sep=4pt] at (2,-0.042) {$2$};
+  \node[left, inner sep=4pt] at (-0.035,2) {$2$};
+  \node[left, inner sep=4pt] at (-0.035,-2) {$-2$};
+  \node[inner sep=1pt] at (2.51,-0.18) {$x$};
+  \node[above, inner sep=4pt] at (0,2.53) {$y$};
+  \draw[line width=0.9pt] (-1.5,-2.5) -- (2.5,1.5);
+\end{tikzpicture}
+\end{document}

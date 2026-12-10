@@ -1,12 +1,12 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm, every node/.style={font=\small}]
   \coordinate (X) at (118,20); \coordinate (Y) at (118,100); \coordinate (B) at (285,100);
   \draw (X) -- (Y) -- (B) -- cycle;
   \draw (118,90) -- (128,90) -- (128,100);
-  \pic[draw, angle radius=0.85cm] {angle=X--B--Y};
-  \node at (228,89) {$12^\circ$};
+  \pic[draw, angle radius=0.65cm] {angle=X--B--Y};
+  \node[font=\footnotesize] at (208,87) {$12^\circ$};
   \node[left, inner sep=3pt] at (118,60) {$h$};
   \node[above left, inner sep=1pt] at (X) {$X$};
   \node[left, inner sep=3pt] at (Y) {$Y$};

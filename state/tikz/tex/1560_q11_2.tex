@@ -4,7 +4,7 @@
 \begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
   \draw[->] (0,235) -- (378,235);
   \draw[->] (110,395) -- (110,5);
-  \draw[line width=0.9pt,<->] plot[domain=60:320,samples=90,smooth] (\x,{65+0.017*(\x-190)^2});
+  \draw[line width=0.9pt,<->] plot[domain=-13:13,samples=90,smooth] ({190+10*\x},{65+1.7*\x*\x});
   \node[font=\small] at (93,161) {$3$};
   \node[font=\small] at (191,40) {$(2,7)$};
 \end{tikzpicture}

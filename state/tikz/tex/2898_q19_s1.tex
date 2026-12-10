@@ -2,10 +2,10 @@
 \input{../examstyle.tex}
 \def\fpath{(-4.92,10.1) .. controls (-4.613,5.53) and (-4.307,2.27) .. (-4,0) .. controls (-3.5,-3.7) and (-3,-5) .. (-2.5,-5) .. controls (-1.667,-5) and (-0.833,-2.29) .. (0,0) .. controls (0.833,2.29) and (1.667,4) .. (2.5,4) .. controls (3.667,4) and (4.833,0) .. (6,0) .. controls (6.767,0) and (7.533,1.81) .. (8.3,10.4)}
 \begin{document}
-\begin{tikzpicture}[x=0.4636cm,y=0.4064cm]
-\draw[->] (-7.6,0)--(11.8,0) node[right,inner sep=2pt]{$x$};
+\begin{tikzpicture}[x=0.4636cm,y=0.4064cm,every node/.append style={font=\footnotesize}]
+\draw[->] (-7.6,0)--(11.8,0) node[right,inner sep=2pt,font=\normalsize]{$x$};
 \draw[<->] (0,-9)--(0,9.9);
-\node[anchor=south east,inner sep=2pt] at (-0.05,9.6) {$y$};
+\node[anchor=south east,inner sep=2pt,font=\normalsize] at (-0.05,9.6) {$y$};
 \foreach \i in {-7,...,-1,1,2,...,10} \draw (\i,-0.15)--(\i,0.15);
 \foreach \i in {-5,10} \node[anchor=north,inner sep=2pt] at (\i,-0.3) {$\i$};
 \draw[<->,line width=0.9pt] \fpath;
@@ -14,12 +14,12 @@
 \end{scope}
 \foreach \p in {(-3,2),(-1.5,7),(1,2),(3.5,-2),(7,2)} \node[pt,inner sep=1pt] at \p {};
 \node[anchor=north west,inner sep=1pt] at (-2.82,1.8) {$(-3,\,2)$};
-\node[anchor=south] at (-1.5,7.2) {$(-1.5,\,7)$};
+\node[anchor=south] at (-1.5,7.3) {$(-1.5,\,7)$};
 \node[anchor=west,inner sep=1pt] at (1.45,1.75) {$(1,\,2)$};
 \node[anchor=north] at (3.5,-2.25) {$(3.5,\,-2)$};
 \node[anchor=south east,inner sep=1pt] at (6.85,2.25) {$(7,\,2)$};
 \node[anchor=south] at (2.5,4.2) {$(2.5,\,4)$};
-\node[anchor=north] at (-2.5,-5.3) {$(-2.5,\,-5)$};
-\node[anchor=south west,inner sep=2pt] at (8.45,10.0) {$f(x)$};
+\node[anchor=north west,inner sep=1pt] at (-3.5,-5.3) {$(-2.5,\,-5)$};
+\node[anchor=south west,inner sep=2pt,font=\normalsize] at (8.45,10.0) {$f(x)$};
 \end{tikzpicture}
 \end{document}

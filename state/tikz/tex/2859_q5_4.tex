@@ -4,9 +4,9 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
 \draw[<->] (5,215) -- (565,215);
 \draw[<->] (287,410) -- (287,20);
-\node[anchor=west,inner sep=2pt] at (565,215) {$x$};
-\node[anchor=south,inner sep=2pt] at (287,20) {$y$};
+\node[anchor=west,inner sep=2pt,font=\small] at (565,215) {$x$};
+\node[anchor=south,inner sep=2pt,font=\small] at (287,20) {$y$};
 \draw[line width=0.9pt, <->, smooth, samples=90, domain=44:469] plot (\x,{215-32.2*((\x-287)/100)*((\x-287)/100+2.02)^2*((\x-287)/100-1.35)^2});
-\node at (178,270) {$y=g'(x)$};
+\node[font=\footnotesize] at (180,268) {$y=g'(x)$};
 \end{tikzpicture}
 \end{document}

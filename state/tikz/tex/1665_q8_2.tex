@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (15,48) -- (250,48);
+  \draw (130,20) -- (130,185);
+  \node[font=\scriptsize] at (121,59) {$0$};
+  \draw[line width=0.9pt] plot[domain=0:92, samples=90, smooth] ({130+\x},{48+0.01595*\x*\x});
+\end{tikzpicture}
+\end{document}

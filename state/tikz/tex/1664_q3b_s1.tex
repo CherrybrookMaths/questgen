@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (28,108) -- (315,108);
+  \draw (157,0) -- (157,232);
+  \draw[aux,<->] (15,51) -- (305,51);
+  \node[anchor=west, inner sep=2pt, font=\small] at (305,49) {$y=2$};
+  \draw[->, line width=0.9pt, domain=3.6:-2.6, smooth, samples=90] plot ({157+27*\x},{108-28.5*(2-2^(-\x))});
+  \fill (130,108) circle[radius=2.6];
+  \fill (157,79.5) circle[radius=2.6];
+  \node[font=\small] at (172,88) {$1$};
+  \node[font=\small] at (116,127) {$-1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (8,231) -- (548,231);
+  \draw[<->] (277,8) -- (277,455);
+  \draw[line width=0.9pt, smooth, samples=90, domain=-114.4:114.4] plot ({277+\x},{219+111*((\x/73)^2-1)^2});
+  \node at (90,383) {$y=g'(x)$};
+\end{tikzpicture}
+\end{document}

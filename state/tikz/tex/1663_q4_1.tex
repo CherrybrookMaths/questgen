@@ -1,17 +1,17 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.2cm,y=0.1575cm,font=\fontsize{7}{8}\selectfont]
-\draw[black!20,line width=0.3pt] (-10,-5) grid (10,16);
-\draw[black!45,line width=0.4pt] (-10,-5) grid[step=5] (10,15);
+\begin{tikzpicture}[x=0.2cm,y=0.1575cm,font=\fontsize{5.5}{6.5}\selectfont]
+\draw[black!18,line width=0.3pt] (-10,-5) grid (10,16);
+\draw[black!35,line width=0.4pt] (-10,-5) grid[step=5] (10,15);
 \draw[<->] (-10.9,0)--(10.9,0);
-\draw[<->] (0,-6.2)--(0,17);
+\draw[<->] (0,-6.2)--(0,16.6);
 \foreach \i in {-10,...,-1,1,2,...,10} \draw[line width=0.4pt] (\i,-0.35)--(\i,0.35);
 \foreach \j in {-5,...,-1,1,2,...,16} \draw[line width=0.4pt] (-0.25,\j)--(0.25,\j);
 \foreach \i in {-10,-5,5,10} \node[below=2.5pt,inner sep=1pt] at (\i,0) {\halo{$\i$}};
 \foreach \j in {15,5,-5} \node[left=2.5pt,inner sep=1pt] at (0,\j) {\halo{$\j$}};
 \node[right=2.5pt,inner sep=1pt] at (0,10) {\halo{$10$}};
-\node[above=1pt,font=\footnotesize] at (0,17) {$f'(x)$};
+\node[above=1pt,font=\fontsize{8}{9}\selectfont] at (0,16.6) {$f'(x)$};
 \draw[line width=0.9pt,<->,smooth,samples=90,domain=-3.27:3.2] plot (\x,{\x*\x*\x-7*\x+6});
 \end{tikzpicture}
 \end{document}

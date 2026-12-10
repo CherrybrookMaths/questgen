@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (45,193) -- (355,193);
+  \draw[->] (183,242) -- (183,45);
+  \draw[<->, line width=0.9pt, smooth, samples=90, domain=-95:95] plot ({186+\x},{163-0.0116*\x*\x});
+  \node at (341,215) {$x$};
+  \node at (160,55) {$y$};
+  \node at (163,215) {$O$};
+  \node at (163,174) {$1$};
+\end{tikzpicture}
+\end{document}

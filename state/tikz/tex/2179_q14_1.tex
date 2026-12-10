@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-6,...,6} {\ifnum\i=0\else
+    \draw[black!20, line width=0.4pt] ({375+52*\i},42) -- ({375+52*\i},770);
+    \draw[black!20, line width=0.4pt] (10,{406-52*\i}) -- (740,{406-52*\i});\fi}
+  \draw[<->] (10,406) -- (740,406);
+  \draw[<->] (375,42) -- (375,770);
+  \node at (762,424) {$x$};
+  \node at (353,16) {$y$};
+  \foreach \i in {-6,...,-2} \node at ({381+52*\i},438) {$\i$};
+  \node at (328,438) {$-1$};
+  \foreach \i in {1,...,6} \node at ({375+52*\i},438) {$\i$};
+  \node at (357,430) {$0$};
+  \foreach \i in {1,...,6} \node[anchor=east] at (366,{406-52*\i}) {$\i$};
+  \node[anchor=east] at (366,463) {$-1$};
+  \foreach \i in {-6,...,-2} \node[anchor=east] at (366,{406-52*\i}) {$\i$};
+\end{tikzpicture}
+\end{document}

@@ -4,12 +4,12 @@
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
   \draw[<->] (10,323)--(568,323);
   \draw[<->] (307,18)--(307,570);
-  % given cubic
-  \draw[line width=0.9pt,smooth,samples=90,domain=-2.92:2.44] plot ({307+100*\x},{323-29*\x*(\x+2.268)*(\x-1.518)});
-  % gradient function: roots at the cubic's turning points (x = 307-135 and 307+85)
-  \draw[line width=0.9pt,<->,smooth,samples=90,domain=0.52:4.92] plot ({100*\x},{323+85*(\x-1.72)*(\x-3.92)});
-  \fill (172,323) circle (2.4);
-  \fill (392,323) circle (2.4);
+  % given cubic, roots at x = 68, 307, 432 (crop); turning points at v = -1.448, 0.688
+  \draw[line width=0.9pt,smooth,samples=90,domain=-3.06:2.275] plot ({307+100*\x},{323-28*\x*(\x+2.39)*(\x-1.25)});
+  % gradient function: upward parabola, roots at the cubic's turning points (x = 162.2, 375.8)
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=0.40:4.98] plot ({100*\x},{323-75*(\x-1.622)*(\x-3.758)});
+  \fill (162.2,323) circle (3.2);
+  \fill (375.8,323) circle (3.2);
   \node[font=\Large] at (282,35) {$y$};
   \node[font=\Large] at (568,352) {$x$};
 \end{tikzpicture}

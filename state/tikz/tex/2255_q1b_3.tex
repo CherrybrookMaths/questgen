@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (12,127) -- (300,127);
+  \draw[->] (155,222) -- (155,22);
+  \draw[<->, line width=0.9pt, smooth, samples=90, domain=-110:113] plot ({155+\x},{178-0.0122*\x*\x});
+  \node at (286,153) {$x$};
+  \node at (130,18) {$y$};
+  \node at (131,148) {$O$};
+  \node at (80,148) {$-1$};
+  \node at (230,148) {$1$};
+  \node at (137,203) {$-1$};
+\end{tikzpicture}
+\end{document}

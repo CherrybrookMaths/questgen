@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-6,...,6} {\ifnum\i=0\else
+    \draw[black!20, line width=0.4pt] ({375+52*\i},42) -- ({375+52*\i},770);
+    \draw[black!20, line width=0.4pt] (10,{406-52*\i}) -- (740,{406-52*\i});\fi}
+  \draw[<->] (10,406) -- (740,406);
+  \draw[<->] (375,42) -- (375,770);
+  \node at (762,424) {$x$};
+  \node at (353,16) {$y$};
+  \foreach \i in {-6,...,-2} \node at ({381+52*\i},438) {$\i$};
+  \node at (328,438) {$-1$};
+  \foreach \i in {1,...,6} \node at ({375+52*\i},438) {$\i$};
+  \node at (357,430) {$0$};
+  \foreach \i in {1,2,3,5,6} \node[anchor=east] at (366,{406-52*\i}) {$\i$};
+  \node[anchor=south east, inner sep=1pt] at (366,194) {$4$};
+  \node[anchor=east] at (366,463) {$-1$};
+  \foreach \i in {-6,...,-2} \node[anchor=east] at (366,{406-52*\i}) {$\i$};
+  % y = |2-x|
+  \draw[<->, line width=0.9pt] ({375+52*(-3.15)},{406-52*5.15}) -- ({375+52*2},406) -- ({375+52*7.25},{406-52*5.25});
+  % y = 4
+  \draw[<->] (45,198) -- (822,198);
+  \node[anchor=west, font=\large] at (848,194) {$y=4$};
+  \node[pt] at (375,302) {};
+  \node[pt] at (479,406) {};
+\end{tikzpicture}
+\end{document}

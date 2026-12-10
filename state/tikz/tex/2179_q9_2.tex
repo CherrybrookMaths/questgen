@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin at (280,299) crop px; y = 6030/u (px)
+  \draw[->] (10,299) -- (550,299);
+  \draw[->] (280,485) -- (280,38);
+  \node[above, inner sep=3pt] at (548,299) {$x$};
+  \node[above, inner sep=2pt] at (280,36) {$y$};
+  \draw[line width=0.9pt, domain=23.1:232, samples=90, smooth] plot ({280+\x}, {299-6030/\x});
+  \draw[line width=0.9pt, domain=-230:-32.4, samples=90, smooth] plot ({280+\x}, {299-6030/\x});
+  \node at (486,90) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

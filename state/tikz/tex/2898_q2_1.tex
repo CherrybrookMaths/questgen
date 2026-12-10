@@ -2,10 +2,10 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  \draw[<->] (15,285) -- (455,285) node[right]{$x$};
-  \draw[<->] (232,327) -- (232,40) node[above]{$y$};
+  \draw[<->] (15,285) -- (455,285) node[right,font=\footnotesize]{$x$};
+  \draw[<->] (232,327) -- (232,40) node[above,font=\footnotesize]{$y$};
   \draw[aux] (15,240) -- (446,240);
   \draw[<->, line width=0.9pt, domain=30:452, samples=90, smooth] plot (\x, {240-24*exp(-0.01045*(\x-232))});
-  \node[font=\footnotesize] at (318,185) {$y=a^x+b$};
+  \node[font=\scriptsize] at (318,185) {$y=a^x+b$};
 \end{tikzpicture}
 \end{document}

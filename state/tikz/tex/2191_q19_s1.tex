@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (P) at (0,0);
+  \coordinate (M) at (5.438,2.536);
+  \coordinate (S) at (9.063,4.226);
+  \coordinate (L) at (5.438,8.546);
+  % north lines
+  \draw[->] (P) -- (0,2.2) node[above] {$N$};
+  \draw[->] (S) -- ($(S)+(0,2.1)$) node[above] {$N$};
+  % path, dashed ML, SL
+  \draw (P) -- (S);
+  \draw[aux] (M) -- (L);
+  \draw (S) -- (L);
+  \foreach \p in {P,M,S,L} \fill (\p) circle[radius=1.6pt];
+  % angle at P: 65
+  \draw (0,0.9) arc[start angle=90, end angle=25, radius=0.9];
+  \node at (57.5:1.3) {$65^\circ$};
+  % at S: angle PSL = 75
+  \draw ($(S)+(130:0.5)$) arc[start angle=130, end angle=205, radius=0.5];
+  \node at ($(S)+(167.5:1.0)$) {$75^\circ$};
+  % at S: bearing of P = 245
+  \draw ($(S)+(90:1.1)$) arc[start angle=90, end angle=-155, radius=1.1];
+  \node at ($(S)+(-45:0.62)$) {$245^\circ$};
+  % at S: bearing of L = 320
+  \draw ($(S)+(90:1.6)$) arc[start angle=90, end angle=-230, radius=1.6];
+  \node[anchor=west] at ($(S)+(-15:1.68)$) {$320^\circ$};
+  % labels
+  \node[below left] at (P) {$P$};
+  \node[anchor=north west] at ($(M)+(0.05,-0.1)$) {$M$};
+  \node[anchor=south west] at ($(S)+(0.08,0.05)$) {$S$};
+  \node[above] at ($(L)+(0,0.05)$) {$L$};
+  \path (P) -- (M) node[midway, below, sloped] {20 km};
+  \path (M) -- (S) node[pos=0.45, below, sloped] {4 km};
+\end{tikzpicture}
+\end{document}

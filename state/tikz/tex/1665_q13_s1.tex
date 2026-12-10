@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw (22,79) -- (215,79);
+  \draw (127,2) -- (127,152);
+  \node[font=\scriptsize, anchor=west] at (224,80) {$y=0$};
+  \node[font=\scriptsize] at (125,165) {$x=0$};
+  \draw[<->, line width=0.9pt] plot[domain=0.338:2.83, samples=90, smooth] ({127+30*\x},{79-25/\x});
+  \draw[<->, line width=0.9pt] plot[domain=-3.4:-0.357, samples=90, smooth] ({127+30*\x},{79-25/\x});
+  \fill (157,54) circle (2.6);
+  \node[font=\scriptsize, anchor=south west] at (158,47) {$(1,1)$};
+\end{tikzpicture}
+\end{document}

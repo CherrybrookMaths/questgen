@@ -2,26 +2,26 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-  \draw[->] (0,110)--(800,110);
+  \draw[->] (25,110)--(800,110);
   \draw[->] (290,385)--(290,20);
   % parabola O -> P (vertex at u=104.1, 50 px above axis)
   \draw[smooth,samples=90,domain=0:300] plot ({290+\x},{110-0.004614*\x*(208.2-\x)});
   % tangent lines RO (slope 0.961) and PQ (slope 1.808)
   \draw (290,110)--(108,284.9);
   \draw (590,236.9)--(662,367.1);
-  \fill (290,110) circle (2.6);
-  \fill (128,265.7) circle (2.6);
-  \fill (590,236.9) circle (2.6);
-  \fill (650,345.4) circle (2.6);
+  \fill (290,110) circle (3.2);
+  \fill (128,265.7) circle (3.2);
+  \fill (590,236.9) circle (3.2);
+  \fill (650,345.4) circle (3.2);
   % d and 20 m
   \draw[aux,<->] (394.1,60)--(394.1,236.9);
   \draw[aux,<->] (290,236.9)--(586,236.9);
   \node[anchor=west] at (408,160) {$d$\,m};
   \node at (432,270) {20\,m};
   \node at (274,93) {$O$};
-  \node at (110,262) {$R$};
-  \node at (610,240) {$P$};
-  \node at (670,355) {$Q$};
+  \node at (104,257) {$R$};
+  \node at (614,232) {$P$};
+  \node at (680,343) {$Q$};
   \node at (279,16) {$y$};
   \node at (792,134) {$x$};
   \node[font=\small,align=center] at (682,52) {NOT TO\\SCALE};

@@ -1,0 +1,37 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\tiny}]
+  % dotted construction
+  \draw[aux] (165,172) -- (765,172);
+  \draw[aux] (337,100) -- (337,172);
+  \draw[aux] (467,100) -- (467,172);
+  \draw[aux] (637,28) -- (637,172);
+  \draw[aux] (765,28) -- (765,172);
+  \draw[aux] (467,100) -- (765,100);
+  % gaps
+  \draw[aux] (165,172) -- (337,100);
+  \draw[aux] (467,100) -- (637,28);
+  % treads
+  \fill (37,170.5) rectangle (165,175);
+  \fill (337,98) rectangle (467,102.5);
+  \fill (637,26) rectangle (765,30.5);
+  \node at (101,160) {$25\text{ cm}$};
+  \node at (402,88) {$25\text{ cm}$};
+  \node at (701,16) {$25\text{ cm}$};
+  \node[rotate=22.7] at (246,125) {$35\text{ cm}$};
+  \node[rotate=22.7] at (547,53) {$35\text{ cm}$};
+  \node at (24,172) {$A$};
+  \node at (160,158) {$D$};
+  \node at (330,88) {$B$};
+  \node at (326,162) {$C$};
+  \node at (245,162) {$20^\circ$};
+  \node at (358,138) {\textit{riser}};
+  % tread dimension
+  \draw (37,186) -- (37,204);
+  \draw (337,186) -- (337,204);
+  \draw[<-] (37,195) -- (166,195);
+  \draw[->] (206,195) -- (337,195);
+  \node at (186,195) {\textit{tread}};
+\end{tikzpicture}
+\end{document}

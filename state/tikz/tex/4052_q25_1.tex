@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.27432cm, y=0.030518cm]
+  % grid
+  \foreach \i in {2,4,...,52}{\draw[line width=0.4pt, black!20] (\i,0) -- (\i,320);}
+  \foreach \j in {10,20,...,320}{\draw[line width=0.4pt, black!20] (0,\j) -- (53.06,\j);}
+  \foreach \i in {10,20,...,50}{\draw[line width=0.4pt, black!40] (\i,0) -- (\i,320);}
+  \foreach \j in {50,100,...,300}{\draw[line width=0.4pt, black!40] (0,\j) -- (53.06,\j);}
+  % axes
+  \draw[->] (0,0) -- (53.1,0) node[right=1pt] {$x$};
+  \draw[->] (0,0) -- (0,320) node[above=1pt] {$y$};
+  \foreach \i in {2,4,...,52}{\draw (\i,-2) -- (\i,2);}
+  \foreach \j in {10,20,...,310}{\draw (-0.23,\j) -- (0.23,\j);}
+  \foreach \i in {10,20,...,50}{\node at (\i,-18.7) {$\i$};}
+  \node at (-0.83,-18.7) {$0$};
+  \foreach \j in {50,100,...,300}{\node[anchor=east, inner sep=0pt] at (-0.62,\j) {$\j$};}
+  % cost line
+  \draw[line width=0.9pt, ->] (0,90) -- (53.1,302.4);
+\end{tikzpicture}
+\end{document}

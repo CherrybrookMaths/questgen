@@ -5,13 +5,13 @@
   \draw[<->] (5,215) -- (565,215) node[right,inner sep=2pt]{$x$};
   \draw[<->] (287,408) -- (287,20) node[above,inner sep=2pt]{$y$};
   \draw[aux] (5,168) -- (565,168);
-  % g = 47 + 1974/u, u = x-287
+  % g = 47 + A/u, u = x-287 (A = 1600 right, 2115 left)
   \draw[<->, line width=0.9pt, variable=\u, smooth]
-    plot[domain=13.6:50, samples=40] ({287+\u}, {215-(47+1974/\u)})
-    -- plot[domain=52:278, samples=45] ({287+\u}, {215-(47+1974/\u)});
+    plot[domain=11:50, samples=40] ({287+\u}, {215-(47+1600/(\u))})
+    -- plot[domain=52:278, samples=45] ({287+\u}, {215-(47+1600/(\u))});
   \draw[<->, line width=0.9pt, variable=\u, smooth]
-    plot[domain=-282:-50, samples=45] ({287+\u}, {215-(47+1974/\u)})
-    -- plot[domain=-48:-8.3, samples=40] ({287+\u}, {215-(47+1974/\u)});
-  \node at (385,122) {$y=f(x)$};
+    plot[domain=-282:-50, samples=45] ({287+\u}, {215-(47+2115/(\u))})
+    -- plot[domain=-48:-8.8, samples=40] ({287+\u}, {215-(47+2115/(\u))});
+  \node at (385,126) {$y=f(x)$};
 \end{tikzpicture}
 \end{document}

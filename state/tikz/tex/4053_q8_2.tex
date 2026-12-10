@@ -14,11 +14,11 @@
   \draw (\ox,{\oy-\sy*\i}) -- ++(-\m,0);
 }
 \foreach \i in {10,20,30,40}{
-  \node[below,font=\small,inner sep=2pt] at ({\ox+\sx*\i},\oy+7) {$\i$};
-  \node[left,font=\small,inner sep=2pt] at (\ox-7,{\oy-\sy*\i}) {$\i$};
+  \node[below,font=\footnotesize,inner sep=2pt] at ({\ox+\sx*\i},\oy+9) {$\i$};
+  \node[left,font=\footnotesize,inner sep=2pt] at (\ox-7,{\oy-\sy*\i}) {$\i$};
 }
-\draw[->] (\ox,\oy) -- (566,\oy) node[right,inner sep=2pt] {$N$};
-\draw[->] (\ox,\oy) -- (\ox,62) node[above,inner sep=2pt] {$t$};
+\draw[->] (\ox,\oy) -- (566,\oy) node[right,inner sep=2pt,font=\small] {$N$};
+\draw[->] (\ox,\oy) -- (\ox,62) node[above,inner sep=2pt,font=\small] {$t$};
 \draw[line width=0.9pt,<->] plot[smooth,variable=\s,domain=0.4947:3.7377,samples=70] ({\ox+\sx*exp(\s)},{\oy-\sy*72/exp(\s)});
 \end{tikzpicture}
 \end{document}

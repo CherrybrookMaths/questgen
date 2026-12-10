@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.276606cm, y=0.030569cm]
+  % grid
+  \foreach \i in {2,4,...,52}{\draw[line width=0.4pt, black!14] (\i,0) -- (\i,318);}
+  \foreach \j in {10,20,...,310}{\draw[line width=0.4pt, black!14] (0,\j) -- (53.1,\j);}
+  \foreach \i in {10,20,...,50}{\draw[line width=0.4pt, black!32] (\i,0) -- (\i,318);}
+  \foreach \j in {50,100,...,300}{\draw[line width=0.4pt, black!32] (0,\j) -- (53.1,\j);}
+  % axes
+  \draw[->] (0,0) -- (53.1,0) node[right=1pt] {$x$};
+  \draw[->] (0,0) -- (0,318.6) node[above=1pt] {$y$};
+  \foreach \i in {2,4,...,52}{\draw (\i,-2) -- (\i,2);}
+  \foreach \j in {10,20,...,310}{\draw (-0.23,\j) -- (0.23,\j);}
+  \foreach \i in {10,20,...,50}{\node at (\i,-20.8) {$\i$};}
+  \node at (-0.83,-20.8) {$0$};
+  \foreach \j in {50,100,...,300}{\node[anchor=east, inner sep=0pt] at (-1.0,\j) {$\j$};}
+  % cost line C = 90 + 4x
+  \draw[line width=0.9pt, ->] (0,90) -- (53.1,302.4);
+  % income line I = 10x
+  \draw[line width=0.9pt, ->] (0,0) -- (30.8,308);
+  \fill (10,100) circle (1.4pt);
+  \fill (20,200) circle (1.4pt);
+\end{tikzpicture}
+\end{document}

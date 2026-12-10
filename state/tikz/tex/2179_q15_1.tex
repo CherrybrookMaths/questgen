@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\X#1{(314+60.6*(#1))}\def\Y#1{(532-26*(#1))}
+  \foreach \i in {-4,-2,2,4,6} \draw[black!20, line width=0.4pt] ({314+60.6*\i},37) -- ({314+60.6*\i},765);
+  \foreach \j in {-8,-6,...,18} {\ifnum\j=0\else \draw[black!20, line width=0.4pt] (10,{532-26*\j}) -- (740,{532-26*\j});\fi}
+  \draw[<->] (10,532) -- (740,532);
+  \draw[<->] (314,37) -- (314,765);
+  \node at (762,550) {$x$};
+  \node at (293,13) {$y$};
+  \foreach \i in {-4,-2} \node at ({320+60.6*\i},563) {$\i$};
+  \foreach \i in {2,4,6} \node at ({314+60.6*\i},563) {$\i$};
+  \node at (295,555) {$0$};
+  \foreach \j in {2,4,...,18} \node[anchor=east] at (306,{532-26*\j}) {$\j$};
+  \node[anchor=east] at (306,588) {$-2$};
+  \foreach \j in {-8,-6,-4} \node[anchor=east] at (306,{532-26*\j}) {$\j$};
+\end{tikzpicture}
+\end{document}

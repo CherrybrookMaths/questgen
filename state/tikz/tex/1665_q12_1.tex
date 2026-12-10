@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (15,262) -- (507,262);
+  \draw[<->] (262,15) -- (262,495);
+  \node[font=\small] at (492,279) {$x$};
+  \draw[<->, line width=0.9pt] plot[domain=-3.97:2.85, samples=90, smooth] ({262+57.6*\x},{262-13.5*(\x+3)*(\x+1)*(\x-2)});
+  \foreach \p in {(89.2,262),(204.4,262),(377.2,262),(262,343)} \fill \p circle (7);
+  \node at (52,292) {$-3$};
+  \node at (190,293) {$-1$};
+  \node at (393,293) {$2$};
+  \node[anchor=west] at (279,318) {$-12$};
+\end{tikzpicture}
+\end{document}

@@ -2,13 +2,14 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % y = 34|sin(pi X/108)| px, origin (193,207)
   \draw[<->] (5,207)--(385,207);
   \draw[<->] (193,390)--(193,30);
-  \node[anchor=west] at (387,207) {$x$};
-  \node[anchor=south] at (193,26) {$y$};
-  \draw[<-, line width=0.9pt, smooth, samples=40, domain=-185:-108] plot ({193+\x},{207-34*abs(sin(180*\x/108))});
-  \draw[line width=0.9pt, smooth, samples=50, domain=-108:0] plot ({193+\x},{207-34*abs(sin(180*\x/108))});
-  \draw[line width=0.9pt, smooth, samples=50, domain=0:108] plot ({193+\x},{207-34*abs(sin(180*\x/108))});
-  \draw[->, line width=0.9pt, smooth, samples=40, domain=108:188] plot ({193+\x},{207-34*abs(sin(180*\x/108))});
+  \node[anchor=west, font=\footnotesize] at (387,207) {$x$};
+  \node[anchor=south, font=\footnotesize] at (193,28) {$y$};
+  \draw[<-, line width=0.9pt, smooth, samples=40, domain=-185:-108] plot ({193+\x},{207-34*abs(sin(1.66667*\x))});
+  \draw[line width=0.9pt, smooth, samples=50, domain=-108:0] plot ({193+\x},{207-34*abs(sin(1.66667*\x))});
+  \draw[line width=0.9pt, smooth, samples=50, domain=0:108] plot ({193+\x},{207-34*abs(sin(1.66667*\x))});
+  \draw[->, line width=0.9pt, smooth, samples=40, domain=108:188] plot ({193+\x},{207-34*abs(sin(1.66667*\x))});
 \end{tikzpicture}
 \end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, font=\small]
+  \draw[<->] (5,199) -- (530,199) node[right=1pt] {$x$};
+  \draw[<->] (267,375) -- (267,25) node[above=1pt] {$y$};
+  \foreach \i in {-5,...,-1,1,2,...,5}{\draw ({267+46*\i},195) -- ({267+46*\i},203);}
+  \foreach \j in {-10,...,-1,1,2,...,10}{\draw (263,{199-16.8*\j}) -- (271,{199-16.8*\j});}
+  \foreach \i in {-4,-2,2,4}{\node at ({267+46*\i},222) {$\i$};}
+  \node at (255,222) {$0$};
+  \node[anchor=east, inner sep=0pt] at (260,115) {$5$};
+  \node[anchor=west, inner sep=0pt] at (275,283) {$-5$};
+  \draw[line width=0.9pt, <->] plot[domain=-3.9:4.3, smooth, samples=90]
+    ({267+46*\x},{199-16.8*(-(\x+3)*(\x-1)*(\x-3)/3)});
+\end{tikzpicture}
+\end{document}

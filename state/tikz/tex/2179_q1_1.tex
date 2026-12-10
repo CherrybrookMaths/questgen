@@ -1,17 +1,18 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
-  \draw[<->] (10,228) -- (440,228);
-  \draw[<->] (226,405) -- (226,75);
-  \foreach \x in {54,399} \draw (\x,224) -- (\x,232);
-  \foreach \y in {85,370} \draw (222,\y) -- (230,\y);
-  \node[below] at (54,232) {$-2$};
-  \node[below] at (399,232) {$2$};
-  \node[left] at (222,85) {$2$};
-  \node[left] at (222,370) {$-2$};
-  \node[right, inner sep=2pt] at (440,240) {$x$};
-  \node[above, inner sep=2pt] at (226,73) {$y$};
-  \draw[line width=0.9pt] (10,405) -- (440,47);
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\footnotesize}]
+  % origin at (226,258) in crop pixels
+  \draw[<->] (10,258) -- (440,258);
+  \draw[<->] (226,437) -- (226,80);
+  \foreach \x in {54,399} \draw (\x,255) -- (\x,261);
+  \foreach \y in {115,401} \draw (223,\y) -- (229,\y);
+  \node[below, inner sep=4pt] at (54,261) {$-2$};
+  \node[below, inner sep=4pt] at (399,261) {$2$};
+  \node[left, inner sep=4pt] at (223,115) {$2$};
+  \node[left, inner sep=4pt] at (223,401) {$-2$};
+  \node[inner sep=1pt] at (441,271) {$x$};
+  \node[above, inner sep=4pt] at (226,78) {$y$};
+  \draw[line width=0.9pt] (10,437) -- (440,78);
 \end{tikzpicture}
 \end{document}

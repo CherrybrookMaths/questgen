@@ -1,7 +1,7 @@
 \documentclass[border=4pt,12pt]{standalone}
 \input{../examstyle.tex}
 \begin{document}
-\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm, every node/.style={font=\footnotesize}]
   \draw (117,8) -- (117,160);
   \draw (28,133) -- (228,133);
   \draw[<->, line width=0.9pt] plot[domain=58:180, samples=90, smooth, variable=\t] ({\t},{133-65*exp(-0.0208*(\t-85))});
@@ -9,6 +9,6 @@
   \draw (111,68) -- (123,68);
   \node[anchor=west] at (126,68) {$128$};
   \draw (85,127) -- (85,139);
-  \node[anchor=north] at (85,143) {$-11.30$};
+  \node[anchor=north east] at (110,146) {$-11.30$};
 \end{tikzpicture}
 \end{document}

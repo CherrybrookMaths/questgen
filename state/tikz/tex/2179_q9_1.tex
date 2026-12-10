@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin at (234,302) crop px
+  \draw[->] (10,302) -- (550,302);
+  \draw[->] (234,490) -- (234,40);
+  \node[above, inner sep=3pt] at (548,302) {$x$};
+  \node[above, inner sep=2pt] at (234,38) {$y$};
+  \draw[line width=0.9pt, domain=55:348, samples=90, smooth] plot (\x, {302-74*exp(0.01109*(\x-234))});
+  \node at (438,130) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

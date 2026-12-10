@@ -5,13 +5,13 @@
   % 100 px per x unit, 30 px per y unit, origin (420,284)
   \draw[<->] (0,284)--(843,284);
   \draw[<->] (420,455)--(420,22);
-  \node[anchor=west] at (845,284) {$x$};
-  \node[anchor=south] at (420,18) {$y$};
+  \node[anchor=west, font=\small] at (845,284) {$x$};
+  \node[anchor=south, font=\small] at (420,18) {$y$};
   \foreach \i in {-8,...,-1,1,2,...,8} \draw (420+50*\i,280)--(420+50*\i,288);
   \foreach \j in {-10,...,-1,1,2,...,16} \draw (416,284-15*\j)--(424,284-15*\j);
   \foreach \v in {-4,-2,2,4} \node[anchor=north, font=\small] at (420+100*\v,294) {$\v$};
-  \foreach \v in {-2,2,4,6,8} \node[anchor=east, font=\small] at (411,284-30*\v) {$\v$};
-  \node[anchor=north east, font=\small] at (413,409) {$-4$};
+  \foreach \v in {-2,2,4,6,8} \node[anchor=east, font=\small] at (412,284-30*\v) {$\v$};
+  \node[anchor=north east, font=\small] at (413,408) {$-4$};
   \draw[<->, line width=0.9pt, smooth, samples=90, domain=-3.51:3.51] plot ({420+100*\x},{284-30*(\x*\x-4)});
 \end{tikzpicture}
 \end{document}

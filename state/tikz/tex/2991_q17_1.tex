@@ -2,20 +2,20 @@
 \input{../examstyle.tex}
 \begin{document}
 \begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
-\coordinate (O) at (197,192);
-\coordinate (A) at ($(O)+(-36:186)$);
-\coordinate (B) at ($(O)+(36:186)$);
-\fill[shade] (A) arc[start angle=-36,end angle=36,radius=186] -- cycle;
-\draw (O) circle[radius=186];
+\coordinate (O) at (197,191);
+\coordinate (A) at ($(O)+(-36:183)$);
+\coordinate (B) at ($(O)+(36:183)$);
+\fill[shade] (A) arc[start angle=-36,end angle=36,radius=183] -- cycle;
+\draw (O) circle[radius=183];
 \draw (A)--(O)--(B)--cycle;
 \coordinate (M1) at ($(O)!0.5!(A)$); \coordinate (M2) at ($(O)!0.5!(B)$);
 \draw ($(M1)!0.11cm!90:(A)$)--($(M1)!0.11cm!-90:(A)$);
 \draw ($(M2)!0.11cm!90:(B)$)--($(M2)!0.11cm!-90:(B)$);
 \draw[->] ($(O)+(-36:57)$) arc[start angle=-36,end angle=-324,radius=57];
-\node at (100,167) {$\dfrac{11\pi}{6}$};
+\node at (100,172) {$\dfrac{11\pi}{6}$};
 \node at (186,207) {$O$};
 \node at (368,72) {$A$};
 \node at (367,315) {$B$};
-\node[align=center] at (548,260) {NOT TO\\SCALE};
+\node[align=center,font=\small] at (548,260) {NOT TO\\SCALE};
 \end{tikzpicture}
 \end{document}
