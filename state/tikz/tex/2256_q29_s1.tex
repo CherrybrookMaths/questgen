@@ -13,7 +13,14 @@
 \draw (X) -- (Y);
 \angarc{Y}{Q}{R}{32pt}
 \angarc{X}{R}{Q}{46pt}
-\angarc{R}{X}{Y}{15pt}
+% angle XRY drawn in the ground plane XRY (checker 10 Dec): an ellipse arc through the points 17pt along RY and RX,
+% parametrised with the plane's true angle XRY = 120 deg (X bears 210, Y bears 090 from R)
+\coordinate (pU) at ($(R)!17pt!(Y)$);
+\coordinate (pD) at ($(R)!17pt!(X)$);
+\coordinate (pu) at ($(pU)-(R)$);
+\coordinate (pd) at ($(pD)-(R)$);
+\coordinate (pv) at ($1.1547*(pd)+0.57735*(pu)$);
+\draw (pU) \foreach \t in {3,6,...,120} { -- ($(R)+{cos(\t)}*(pu)+{sin(\t)}*(pv)$) };
 \angarc{Q}{X}{R}{20pt}
 \draw (223,285) -- (247,285);
 \draw (355,343) -- (355,367);

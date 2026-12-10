@@ -92,7 +92,7 @@ def _renumber(con, ops):
 def record(run, base, db=None):
     con = dd.connect(db)
     con.execute('ATTACH DATABASE ? AS base', (base,))
-    ops = dd.diff(con)
+    ops = dd.ordered(dd.diff(con))   # owners first, deletes last (10 Dec: a question split)
     con.execute('DETACH DATABASE base')
     if not ops: print('flag_edits: no database changes since the base: nothing to record'); return None
     moves = _renumber(con, ops)

@@ -96,6 +96,31 @@ class DeltaReplay(unittest.TestCase):
             with open(a, 'rb') as fa, open(b, 'rb') as fb: self.assertEqual(fa.read(), fb.read())
 
 
+class DeltaOrder(unittest.TestCase):
+    """10 Dec (question split in flag run flags_1796862776688): ops replay owners first and deletes last, so moving a part and its
+    figure to a new question passes the integrity trigger even though diff() lists 'figures' before 'parts'."""
+    def test_split_replays_in_owner_order(self):
+        db = sqlite3.connect(':memory:')
+        db.executescript("""create table questions(id integer primary key, n text);
+          create table parts(id integer primary key, question_id int);
+          create table figures(id integer primary key, question_id int, part_id int);
+          create trigger chk before update on figures when NEW.question_id != (select question_id from parts where id=NEW.part_id)
+            begin select raise(abort, 'figures.question_id must match its part''s question'); end;
+          create trigger mv after update of question_id on parts begin update figures set question_id=NEW.question_id where part_id=NEW.id; end;
+          insert into questions values (1, 'Q14'); insert into parts values (10, 1); insert into figures values (100, 1, 10);""")
+        ops = [  # the order diff() gives: tables by name
+            {'table': 'figures', 'key': {'id': 100}, 'before': {'id': 100, 'question_id': 1, 'part_id': 10}, 'after': {'id': 100, 'question_id': 2, 'part_id': 10}},
+            {'table': 'parts', 'key': {'id': 10}, 'before': {'id': 10, 'question_id': 1}, 'after': {'id': 10, 'question_id': 2}},
+            {'table': 'questions', 'key': {'id': 1}, 'before': {'id': 1, 'n': 'Q14'}, 'after': None},
+            {'table': 'questions', 'key': {'id': 2}, 'before': None, 'after': {'id': 2, 'n': 'Q14a'}}]
+        self.assertEqual([o['table'] for o in db_delta.ordered(ops)], ['questions', 'parts', 'figures', 'questions'])
+        conflicts, counts = [], {'same': 0, 'changed': 0}
+        db_delta.apply_ops(db, ops, conflicts, counts)
+        self.assertEqual(conflicts, [])
+        self.assertEqual(db.execute('select question_id from figures').fetchone()[0], 2)
+        self.assertEqual([r[0] for r in db.execute('select id from questions')], [2])
+
+
 class PublishLock(unittest.TestCase):
     """One publish at a time: a lock past its `until` is stale and may be taken over; otherwise another lane waits."""
     T = datetime(2026, 12, 9, 12, 0, tzinfo=publish_lock.TZ)

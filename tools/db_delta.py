@@ -209,9 +209,20 @@ def _put(con, t, row):
     con.execute(f'INSERT INTO "{t}"({",".join(chr(34) + k + chr(34) for k in ks)}) VALUES ({",".join("?" * len(ks))})', [row[k] for k in ks])
 
 
+def ordered(ops):
+    """Ops in a replay-safe order (10 Dec, flag run flags_1796862776688: a question split moved parts AND their figures; diff() lists
+    tables by name, so the figures update ran before the parts update and the integrity trigger refused it): inserts/updates owners
+    first (ORDER), then deletes in reverse ORDER (children before the rows they point at). Stable within a table."""
+    rank = {t: i for i, t in enumerate(ORDER)}
+    r = lambda o: rank.get(o['table'], len(ORDER))
+    keep = sorted((o for o in ops if o['after'] is not None), key=r)
+    dels = sorted((o for o in ops if o['after'] is None), key=r, reverse=True)
+    return keep + dels
+
+
 def apply_ops(con, ops, conflicts, counts):
     """Guarded ops: a row equal to `after` is skipped; equal to `before` is changed; anything else is a conflict."""
-    for o in ops:
+    for o in ordered(ops):
         t, key = o['table'], o['key']
         b = {k: _dec(v) for k, v in o['before'].items()} if o['before'] else None
         a = {k: _dec(v) for k, v in o['after'].items()} if o['after'] else None

@@ -118959,13 +118959,10 @@
   "class": "graph",
   "status": "approx",
   "rounds": 3,
-  "notes": "y=x(x+1)(x+3)^2 drawn from its equation, with ticks at -3, -2, -1 evenly spaced (rule 17). The vertical scale is a compromise between the sketch's uneven maximum and minimum. The true curve is steeper at both ends than the hand sketch, so the arrowed ends sit closer in (rules 10, 16). The -1 label sits below-left of its tick so it clears the curve and the -2 label. Round 3 was used only to pass the label-overlap check (rule 3a).",
+  "notes": "y=x(x+1)(x+3)^2 drawn from its equation, with ticks at -3, -2, -1 evenly spaced (rule 17). The vertical scale is a compromise between the sketch's uneven maximum and minimum. The true curve is steeper at both ends than the hand sketch, so the arrowed ends sit closer in (rules 10, 16). The -1 label sits below-left of its tick so it clears the curve and the -2 label. Round 3 was used only to pass the label-overlap check (rule 3a). Checker 10 Dec (1935_q10_s2): \"make the xaxis label -1 in line iwth the other xaxis labels\" -> The -1 label now uses the same anchor and spacing as -3 and -2, so all three sit on one line. It is centred a little left of its tick so it clears the curve and the -2.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.346,
-   0.435
-  ]
+  "overlay": null
  },
  {
   "id": "1935_q11_s1",
@@ -119380,7 +119377,7 @@
   "class": "geometry",
   "status": "ok",
   "rounds": 1,
-  "notes": "New sketch, deliberately not to scale: the true angles (8 to 10 degrees) are too flat to read, so the triangle is drawn taller. A, B and C lie on a horizontal line with a right angle at C, T is above C, and TC = h. Marked: 8\u00b012' at A, the exterior angle 10\u00b027' at B, 2\u00b015' at T, AB = 80 m and BT = 290.6 m. The small angle at T is labelled through a leader arrow to its arc (rule 22). Rules 11, 14 and 22 applied.",
+  "notes": "New sketch, deliberately not to scale: the true angles (8 to 10 degrees) are too flat to read, so the triangle is drawn taller. A, B and C lie on a horizontal line with a right angle at C, T is above C, and TC = h. Marked: 8\u00b012' at A, the exterior angle 10\u00b027' at B, 2\u00b015' at T, AB = 80 m and BT = 290.6 m. The small angle at T is labelled through a leader arrow to its arc (rule 22). Rules 11, 14 and 22 applied. Checker 10 Dec (2011_q26_s1): \"The arrow cant really be seen as it is touching the arc for angle atb\" -> The arc for angle ATB is now larger (radius 1.6 to 2.4) so the angle is wider. The leader arrow from the 2\u00b015' label (moved slightly down to (8.1,2.3)) now ends inside the angle, short of the arc. Its head is clear of the arc and both lines.",
   "table": null,
   "version": 1,
   "overlay": null
@@ -119931,15 +119928,12 @@
  {
   "id": "2119_q26_s1",
   "class": "graph",
-  "status": "approx",
-  "rounds": 2,
-  "notes": "Sketch of y=f'(x), drawn in black (rule 6) at 0.9pt (rule 9) as one smooth spline fitted to the red sketch (rules 3a, 10). It crosses the axis at x=1 and x=7 and touches it at x=4, with dots at all three. The maxima sit near x=2.7 and x=5.4 as on the sketch (rule 1), and both ends have arrowheads. Left out the teacher's stray mark beside y (rule 17). Tick labels 1 and 7 are nudged slightly away from the curve (rules 11, 24). The scores are low mainly because the red pen stroke is thick and wobbly; the curve's path matches. Status approx because the shape is a fitted sketch, not an equation.",
+  "status": "ok",
+  "rounds": 1,
+  "notes": "Sketch of y=f'(x), drawn in black (rule 6) at 0.9pt (rule 9) as one smooth spline fitted to the red sketch (rules 3a, 10). It crosses the axis at x=1 and x=7 and touches it at x=4, with dots at all three. The maxima sit near x=2.7 and x=5.4 as on the sketch (rule 1), and both ends have arrowheads. Left out the teacher's stray mark beside y (rule 17). Tick labels 1 and 7 are nudged slightly away from the curve (rules 11, 24). The scores are low mainly because the red pen stroke is thick and wobbly; the curve's path matches. Status approx because the shape is a fitted sketch, not an equation. Checker 10 Dec (2119_q26_s1): \"make the quartic be an actual quartic equationr ather than a redraw\" -> the traced spline is replaced by a TikZ plot of the actual quartic f'(x)=-k(x-1)(x-4)^2(x-7) (90 samples, smooth, 0.9pt, arrowheads at both ends), with zeros at x=1 and x=7 and the double root touching the axis at x=4 (dots on all three); k is scaled so the two maxima sit at the sketch's height, and they now fall at their true x=4-3/sqrt2 and 4+3/sqrt2 (about 1.88 and 6.12) instead of the sketch's 2.7 and 5.4 (checker ask beats rule 1, this drawing only). Axes, ticks and tick labels unchanged. Label check passes.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.7,
-   0.727
-  ]
+  "overlay": null
  },
  {
   "id": "2119_q30_1",
@@ -120115,13 +120109,10 @@
   "class": "tree",
   "status": "ok",
   "rounds": 2,
-  "notes": "Three-level H/M tree on the tree_style template (rule 21), with the 'Sample space' column (HHH ... MMM) in the paper's order. Every level has the same horizontal run and branches fan symmetrically. The paper spaces all eight leaves evenly, but I widened the gap between groups (level-1 nodes at \u00b11.6cm, level-2 nodes \u00b10.8cm, level-3 nodes \u00b10.34cm). Otherwise a 0.13 and the next group's 0.87 would sit within a label-height of each other. On the first render \\treebranch drew no probability labels. I placed them myself instead: centred on each branch midpoint, horizontal, at the template's prob font, above the up branches and below the down branches. Because of that the template's automatic placement deserves a look. The low overlay is expected: the template spacing and fonts differ from the paper's layout. The label check passes.",
+  "notes": "Three-level H/M tree on the tree_style template (rule 21), with the 'Sample space' column (HHH ... MMM) in the paper's order. Every level has the same horizontal run and branches fan symmetrically. The paper spaces all eight leaves evenly, but I widened the gap between groups (level-1 nodes at \u00b11.6cm, level-2 nodes \u00b10.8cm, level-3 nodes \u00b10.34cm). Otherwise a 0.13 and the next group's 0.87 would sit within a label-height of each other. On the first render \\treebranch drew no probability labels. I placed them myself instead: centred on each branch midpoint, horizontal, at the template's prob font, above the up branches and below the down branches. Because of that the template's automatic placement deserves a look. The low overlay is expected: the template spacing and fonts differ from the paper's layout. The label check passes. Checker 10 Dec (2120_q30_s1): \"make the sample space label centred rather than aligned left\" -> The 'Sample space' heading is now centred over the outcome column instead of left-aligned with it. A local \\sshead macro does this for this drawing only; the tree template is unchanged.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.238,
-   0.194
-  ]
+  "overlay": null
  },
  {
   "id": "2256_q10_1",
@@ -120180,26 +120171,20 @@
   "class": "geometry",
   "status": "ok",
   "rounds": 1,
-  "notes": "Circle centre O, r=143 px, OB at 32 deg; D and E at \u00b160 deg from OB, so DE is the true perpendicular bisector (X is the midpoint of OB). The minor segment is filled with house grey (the scan's grey). Equal-tick marks on OX and XB, right-angle mark at X, dots at O, X, B, D and E. The question text caught in the top of the crop is left out. The low original score comes from that text and the scan's grey fill; the lines line up. Rules 1, 3, 5, 6a, 11, 19, 22.",
+  "notes": "Circle centre O, r=143 px, OB at 32 deg; D and E at \u00b160 deg from OB, so DE is the true perpendicular bisector (X is the midpoint of OB). The minor segment is filled with house grey (the scan's grey). Equal-tick marks on OX and XB, right-angle mark at X, dots at O, X, B, D and E. The question text caught in the top of the crop is left out. The low original score comes from that text and the scan's grey fill; the lines line up. Rules 1, 3, 5, 6a, 11, 19, 22. Checker 10 Dec (2256_q22_1): \"make so that the equal distance marker and angle marker dont touch each other\" -> The equal-length tick on OX moved from the middle of OX to 0.38 of the way from O, so it sits well clear of the right-angle mark at X; the tick on XB is unchanged.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.413,
-   0.72
-  ]
+  "overlay": null
  },
  {
   "id": "2256_q22_s1",
   "class": "geometry",
   "status": "ok",
-  "rounds": 3,
-  "notes": "Same geometry as the question figure, with r=140 px matching where the scan shows D, B and E. Added the radius OD, the theta arc at O, and the labels 6, 3 and 3. The handwritten x is now X, the midpoint named in the solution (rules 18, 19). Labels on the grey use \\halo. A third compile only moved X clear of the tick on XB (label check). The remaining colour is the handwritten label shapes and the scan's grey fill. Rules 1, 5, 5b, 11, 17, 22.",
+  "rounds": 1,
+  "notes": "Same geometry as the question figure, with r=140 px matching where the scan shows D, B and E. Added the radius OD, the theta arc at O, and the labels 6, 3 and 3. The handwritten x is now X, the midpoint named in the solution (rules 18, 19). Labels on the grey use \\halo. A third compile only moved X clear of the tick on XB (label check). The remaining colour is the handwritten label shapes and the scan's grey fill. Rules 1, 5, 5b, 11, 17, 22. Checker 10 Dec (2256_q22_s1): \"make so that the equal distance marker and angle marker dont touch each other\" -> The theta arc at O shrank from 13pt to 9pt radius and the equal-length tick on OX moved to 15pt from O, so the tick now sits clear of both the theta arc and the right-angle mark at X; the tick on XB is unchanged.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.737,
-   0.795
-  ]
+  "overlay": null
  },
  {
   "id": "2256_q24_s1",
@@ -120218,27 +120203,21 @@
   "id": "2256_q29_1",
   "class": "geometry",
   "status": "ok",
-  "rounds": 2,
-  "notes": "Points Q, R, Y and X taken from the crop. Angle arcs at Y (45\u00b0), X (28\u00b0, label rotated along the bisector as on the paper) and R (unlabelled). Labels: 80 m and (due east). The question text line under the figure is left out, which explains most of the red. Rules 1, 3, 6a, 11, 14, 22.",
+  "rounds": 1,
+  "notes": "Points Q, R, Y and X taken from the crop. Angle arcs at Y (45\u00b0), X (28\u00b0, label rotated along the bisector as on the paper) and R (unlabelled). Labels: 80 m and (due east). The question text line under the figure is left out, which explains most of the red. Rules 1, 3, 6a, 11, 14, 22. Checker 10 Dec (2256_q29_1): \"Fix angle xry marker so that it looks like it is on the plane xry\" -> The flat screen-space arc at R was replaced by an arc drawn in the ground plane XRY: it runs from a point 17pt along RY to a point 17pt along RX, parametrised with the true 120 deg angle (X bears 210, Y bears 090), so it projects as a flattened ellipse arc lying on the ground.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.52,
-   0.777
-  ]
+  "overlay": null
  },
  {
   "id": "2256_q29_s1",
   "class": "geometry",
   "status": "ok",
-  "rounds": 2,
-  "notes": "Left: the tower diagram as in the question, plus the solution's marks: equal ticks on QR and RY, and a 62\u00b0 angle at Q, now with an arc (rule 22). Right: the bearing sketch keeps the crop's layout: N arrows at X and at R, the east line to Y, a dotted south line, right-angle marks NE and SE, and 30\u00b0 arcs at X and at R. The handwritten x, N and Y are now maths italic (rule 19). Scribbles and scan dots are left out (rule 17). Remaining colour is handwriting shapes and scan noise. Rules 3, 4, 11, 14, 17, 19, 22.",
+  "rounds": 1,
+  "notes": "Left: the tower diagram as in the question, plus the solution's marks: equal ticks on QR and RY, and a 62\u00b0 angle at Q, now with an arc (rule 22). Right: the bearing sketch keeps the crop's layout: N arrows at X and at R, the east line to Y, a dotted south line, right-angle marks NE and SE, and 30\u00b0 arcs at X and at R. The handwritten x, N and Y are now maths italic (rule 19). Scribbles and scan dots are left out (rule 17). Remaining colour is handwriting shapes and scan noise. Rules 3, 4, 11, 14, 17, 19, 22. Checker 10 Dec (2256_q29_s1): \"Fix angle xry marker so that it looks like it is on the plane xry\" -> The flat screen-space arc at R was replaced by an arc drawn in the ground plane XRY: it runs from a point 17pt along RY to a point 17pt along RX, parametrised with the true 120 deg angle (X bears 210, Y bears 090), so it projects as a flattened ellipse arc lying on the ground.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.6,
-   0.701
-  ]
+  "overlay": null
  },
  {
   "id": "2860_q1_1",
@@ -120452,14 +120431,11 @@
   "id": "2885_q21_1",
   "class": "geometry",
   "status": "ok",
-  "rounds": 3,
-  "notes": "3D diagram drawn with all vertices at the crop's positions. Right-angle marks are at X, Q (two) and S as on the paper. The \u03b8 arc is at R, the 38\u00b0 arc at A, and the 35\u00b0 and 47\u00b0 arcs have filled latex arrowheads (rule 4). The label check needed a third pass, because the 35\u00b0 label cannot fit clear of the lines in the narrow wedge between AQ and AX at the paper's position (rule 11). To fix this, the 47\u00b0 arc radius was enlarged from about 200 to 228 px, and the 35\u00b0 and 47\u00b0 labels were moved outward along their wedges. Only the markings moved, not the geometry. A reviewer should check this area first.",
+  "rounds": 1,
+  "notes": "3D diagram drawn with all vertices at the crop's positions. Right-angle marks are at X, Q (two) and S as on the paper. The \u03b8 arc is at R, the 38\u00b0 arc at A, and the 35\u00b0 and 47\u00b0 arcs have filled latex arrowheads (rule 4). The label check needed a third pass, because the 35\u00b0 label cannot fit clear of the lines in the narrow wedge between AQ and AX at the paper's position (rule 11). To fix this, the 47\u00b0 arc radius was enlarged from about 200 to 228 px, and the 35\u00b0 and 47\u00b0 labels were moved outward along their wedges. Only the markings moved, not the geometry. A reviewer should check this area first. Checker 10 Dec (2885_q21_1): \"make the 1.6km label parallel to the line it marks\" -> The 1.6 km label is now a sloped node at the middle of QS, rotated to the line's angle (about -6 deg) and sitting 1pt above it.",
   "table": null,
   "version": 1,
-  "overlay": [
-   0.917,
-   0.908
-  ]
+  "overlay": null
  },
  {
   "id": "3002_q2d_1",
@@ -121243,10 +121219,10 @@
  },
  {
   "id": "4055_q23_1",
-  "class": "photo",
-  "status": "keep_crop",
-  "rounds": 0,
-  "notes": "Colour clip-art illustration (cannon, pumpkin, football-field strip, star target). It is a picture, not a mathematical diagram, so I kept the crop (rule 8).",
+  "class": "other",
+  "status": "ok",
+  "rounds": 1,
+  "notes": "Clean redraw of the circus picture in black and grey (rule 6) on a transparent background (rule 5c; the scan's grey sky is dropped): the track along the ground as a light grey strip with a dashed centre line and a cross line every 10 m, labelled 10 to 70 below on a true scale (0 m at the cannon's mouth); the target star filled black at 70; a simple cannon (grey barrel pointing up the track from a pivot wheel) in front of a light elevation-dial sector with a dark ring on its lower-left edge, on a light grey platform with its support post; the pumpkin in flight high above the 25 m mark. No flight path is drawn because the crop shows none, and no separate 70 m dimension line is added: the 70 tick under the star carries it, as on the crop (rule 1). Tick numbers are \\scriptsize to match the paper's small print (rule 2). The '1' on the cannon's wheel and the track's hatch texture are left out as decoration. Label check passes. Checker 10 Dec: \"remake the diagram\" -> redrawn in TikZ from the crop.",
   "table": null,
   "version": 1,
   "overlay": null
