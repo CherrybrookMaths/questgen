@@ -7285,14 +7285,14 @@ function viewer(){let d=$('#prView');if(d)return d;d=document.createElement('dia
   d.innerHTML=`<div class="pr-vhead"><b id="prViewT"></b><span class="pr-vn" aria-live="polite"></span><button type="button" class="pr-x" data-prvx aria-label="Close">×</button></div>
     <div class="pr-vbody"><button type="button" class="pr-vstep" data-prvs="-1" aria-label="Previous page">‹</button><img alt=""><button type="button" class="pr-vstep" data-prvs="1" aria-label="Next page">›</button></div>`;
   ($('#processesView')||document.body).appendChild(d);
-  d.addEventListener('close',()=>{const v=C.vw;C.vw=null;const b=v&&(v.from&&v.from.isConnected?v.from:$(`#prCheck [data-prpg="${v.id}:0"]`));if(b)b.focus()});   // Esc closes it natively
+  d.addEventListener('close',()=>{const v=C.vw;C.vw=null;const b=v&&(v.from&&v.from.isConnected?v.from:$(`#prCheck [data-prpg="${v.id}:${v.at||0}"]`));if(b)b.focus()});   // Esc closes it natively; 10 Dec: a list redrawn while the viewer was open replaced the clicked button, so focus went to the cover: refocus the clicked page by its index
   d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
   d.addEventListener('click',e=>{if(e.target===d)closeView();else if(e.target.closest('[data-prvx]'))closeView();else{const b=e.target.closest('[data-prvs]');if(b)step(+b.dataset.prvs)}});
   return d}
 function showPage(){const v=C.vw,x=C.packs[v.id],pg=x.pages[v.i],d=viewer(),m=PQ.model(),p=m&&m.byId.get(v.id);
   d.querySelector('#prViewT').textContent=`${p?PQ.label(p):'Paper'}: ${pgName(pg,v.i)}`;d.querySelector('.pr-vn').textContent=`${v.i+1} of ${Math.min(PAGES,x.pages.length)}`;
   const im=d.querySelector('img');im.src=pg.full;im.alt=`${pgName(pg,v.i)} of the PDF`}
-function openView(id,i,from){const x=C.packs[id];if(!x||typeof x!=='object')return;C.vw={id:+id,i:+i,from};const d=viewer();showPage();if(!d.open)d.showModal();d.querySelector('[data-prvx]').focus()}
+function openView(id,i,from){const x=C.packs[id];if(!x||typeof x!=='object')return;C.vw={id:+id,i:+i,at:+i,from};const d=viewer();showPage();if(!d.open)d.showModal();d.querySelector('[data-prvx]').focus()}
 function step(k){const v=C.vw;if(!v)return;const n=Math.min(PAGES,C.packs[v.id].pages.length);v.i=(v.i+k+n)%n;showPage()}
 function closeView(){const d=$('#prView');if(d&&d.open)d.close()}
 // what the rules make of a paper: its course if they named one, what is missing, the year, solutions
@@ -7433,7 +7433,7 @@ const RUNDO={N:20,prev:{},undone:[],
    comes back into view and right before every approval; once a newer version is live, a bar asks for a reload and approvals
    (questions, diagrams, papers, paper calls, difficulty) are refused until then. Flags and notes still save. One page-wide name
    (CODE_HEALTH rule 1). */
-const FRESH={build:'139f93aa6c269880',stale:false,t:null,at:0,
+const FRESH={build:'9b2e00ff1e64ee2e',stale:false,t:null,at:0,
   async check(){if(this.stale||this.build.startsWith('__'))return this.stale;
     try{const r=await fetch('data/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const v=await r.json();
       this.at=Date.now();if(v&&v.build&&v.build!==this.build){this.stale=true;this.bar()}}catch(e){}
