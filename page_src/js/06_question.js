@@ -2,7 +2,7 @@
 function leaf(q,p){return !q.parts.some(c=>c.parent===p.id)}
 // o.open (Difficulty, owner 24 Nov: "for the difficulty page, can u put the solution next to the question, its important I see both
 // quickly and properly to judge difficulty"): solutions open and the MCQ answer marked, as in Review; the options and their
-// solution share one .qpair box so the Difficulty card can set them side by side
+// solution share one .qpair box so the Difficulty card can set them side by side; o.flat (Possible copies) opens them without the pairing
 function qBody(q,mode,o){
   if(!QG.has(q))return QG.pending(q,mode);   // Fix 1 (owner 14 Nov: "Ok we should run Fix 1 and 2"): text not here yet: a placeholder that fills itself in
   const show=mode==='review'||!!o?.open||revealed.has(q.id), open=mode==='review'||!!o?.open?' open':'';
@@ -32,6 +32,6 @@ function qBody(q,mode,o){
   else if(q.options.length) opts=`<div class="opts">${q.options.map(o=>`<div class="opt ${o.is_correct?'correct':''} ${show?'show':''}"><b>${o.label}.</b><span class="tx">${tex(o.latex)}</span>${show&&o.is_correct?`<span class="badge ${o.key_source==='generated'?'b-gen':'b-ok'}">${o.key_source==='generated'?'model key':'answer'}</span>`:''}</div>`).join('')}</div>`;
   const qs=solsFor(q,mcq?'*':null,mode);
   const qsol=qs.count?`<details class="solbox"${open}><summary>${q.type==='mcq'?'Answer and solution':'Solution'}</summary>${qs.html}</details>`:(qs.hidden?'<div class="pending">Worked solution waiting for approval</div>':'');
-  return `<div class="qbody">${q.stem?`<div class="tx">${tex(q.stem)}</div>`:''}${loose}${parts}${o?.open&&opts&&qsol?`<div class="qpair">${opts}${qsol}</div>`:opts+qsol}</div>`;
+  return `<div class="qbody">${q.stem?`<div class="tx">${tex(q.stem)}</div>`:''}${loose}${parts}${o?.open&&!o?.flat&&opts&&qsol?`<div class="qpair">${opts}${qsol}</div>`:opts+qsol}</div>`;
 }
 

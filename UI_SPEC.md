@@ -1803,7 +1803,7 @@ what the page does with the middle one ('check').
   place, not OPEN those exams again." The pairs are their own place, **Review › Possible copies** (`#review/copies`), reached from its own
   Inbox card (count of pairs waiting, title, one line "Same question or not? Side by side."; shown only while any pair waits). One pair at a
   time: two columns, left the older copy, right the newer one (held), each headed by paper name + Q number (QID and "older" / "newer · out of
-  exams until you decide" beside it), its full question as the Bank shows it (diagrams, maths typeset, solutions collapsed); above them
+  exams until you decide" beside it), its full question as the Bank shows it (diagrams, maths typeset; solutions open since 10 Dec, below); above them
   "Pair n of N · 87% the same wording" with ← → buttons; under them **Same question (hide one)** and **Different questions**. A call moves
   on to the next pair at once. Keys: S same, D different, K or → next, J or ← previous (as in Review and Difficulty). Under 900 px the
   columns stack.
@@ -1826,6 +1826,11 @@ what the page does with the middle one ('check').
   Each side also says "approved" or "not approved yet" (owner 2 Dec: "What if we choose the question which is newer but it hasn't
   been approved yet?" -> "yes I want that"). Keeping a copy that is not approved hides the approved one, so the question leaves the Bank
   and exams until that copy is approved; its keep button says so.
+- **Solutions open, and Undo** (owner 10 Dec: "For possible copy page, can u add both an undo button and have it so the solutions come
+  open"). Both columns show every solution open and the MCQ answer marked (qBody `{open, flat}`: open as in Review, without the Difficulty
+  card's options-beside-solution pairing). **Undo last call** (key U) sits beside the call buttons, also on the empty "No possible copies
+  waiting" screen, once a call was made in this tab: it puts back only that pair's `dupd` entry as it was (other calls and the rest of the
+  review record untouched) and shows that pair again. The last 20 calls in this tab can be undone, newest first (sessionStorage `cpundo`).
 - **An approval carries across courses** (owner 2 Dec, on Standard papers reopened by the copies above: "carry it over, come on."). A
   question with the same key in the other course (`q.xc` = [twin id, twin's paper key], build_bank.py) counts as approved, its own
   diagrams included, once the twin is approved: the shared k_ doc says approved, or the twin's paper was approved in one click. Not while

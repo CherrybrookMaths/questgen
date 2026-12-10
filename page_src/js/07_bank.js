@@ -246,31 +246,45 @@ const DUPQ={i:0,sig:'',
   //   whether that copy is approved; keeping a copy that is not approved hides the approved one, so the question leaves the Bank and
   //   exams until it is approved, and the keep button says so
   ok(x){return qState(x)==='approved'},
-  side(x,tag){const a=DUPQ.ok(x);return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag} · <span class="rv-cp-st ${a?'ok':'warn'}">${a?'approved':'not approved yet'}</span></span></h3>${qBody(x,'bank')}</section>`},
+  side(x,tag){const a=DUPQ.ok(x);return `<section class="rv-cp-side" data-cpq="${x.id}"><h3 class="rv-cp-h"><b>${esc(docLabel(B.docs[x.doc]))} Q${esc(x.nlabel||x.number)}</b><span class="muted">${qid(x)} · ${tag} · <span class="rv-cp-st ${a?'ok':'warn'}">${a?'approved':'not approved yet'}</span></span></h3>${qBody(x,'bank',{open:true,flat:true})}</section>`},   // owner 10 Dec: "have it so the solutions come open"
   keepBtn(n,x,other){const warn=!DUPQ.ok(x)&&DUPQ.ok(other);return `<button class="act ${warn?'warn':'ok'}" type="button" data-cpkeep="${n}"${warn?' title="This copy is not approved yet: the approved one is hidden, so the question leaves the Bank and exams until this copy is approved"':''}><kbd>${n}</kbd> Keep ${n===1?'left':'right'}${warn?' (not approved yet: out of the Bank until approved)':''}</button>`},
   render(){const box=$('#copiesBox');if(!box||!B)return;const P=DUPQ.pairs(),N=P.length;DUPQ.i=Math.min(Math.max(0,DUPQ.i),Math.max(0,N-1));const x=P[DUPQ.i];
     const sig=N+'|'+(x?x.q.id+'~'+x.o.id:'');if(sig===DUPQ.sig&&box.firstElementChild)return;DUPQ.sig=sig;   // a live snapshot with nothing new redraws nothing
-    if(!x){box.innerHTML='<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div>';return}
+    if(!x){box.innerHTML=`<h2>Possible copies</h2><div class="empty rv-pempty"><b>No possible copies waiting.</b></div><div class="row rv-cp-act">${DUPQ.undoBtn()}</div>`;return}
     box.innerHTML=`<div class="rv-cp-top"><h2>Possible copies</h2><span class="rv-cp-n">Pair ${DUPQ.i+1} of ${N} · ${Math.round(x.s*100)}% the same wording</span>
       <span class="rv-cp-nav"><button class="act ghost" type="button" data-cpnav="-1"${DUPQ.i?'':' disabled'} title="Previous pair (J or ←)">←</button><button class="act ghost" type="button" data-cpnav="1"${DUPQ.i<N-1?'':' disabled'} title="Next pair (K or →)">→</button></span></div>
       <div class="rv-cp-pair">${DUPQ.side(x.o,'older')}${DUPQ.side(x.q,'newer · out of exams until you decide')}</div>
       <div class="row rv-cp-act">${DUPQ.picking?`<span class="rv-cp-ask">Same question. Keep which one?</span>${DUPQ.keepBtn(1,x.o,x.q)}${DUPQ.keepBtn(2,x.q,x.o)}<button class="act ghost" type="button" data-cpkeep="0"><kbd>Esc</kbd> Back</button>`
-        :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}</div>`;
+        :`<button class="act" type="button" data-cpv="same"><kbd>S</kbd> Same question (hide one)</button><button class="act" type="button" data-cpv="different"><kbd>D</kbd> Different questions</button>`}${DUPQ.undoBtn()}</div>`;
     $$('#copiesBox [data-cpq]').forEach(el=>hydrate(el,QG.byId.get(+el.dataset.cpq),'bank'));typeset(box);
     const nx=P[DUPQ.i+1];if(nx)QG.need([nx.q,nx.o])},   // the next pair's text loads while this one is read
   pick(on){DUPQ.picking=on;DUPQ.sig='';DUPQ.render()},
   decide(v,keep){const x=DUPQ.pairs()[DUPQ.i];if(!x)return;const {q,o}=x;
     if(v==='same'&&!keep){DUPQ.pick(true);return}   // S asks which copy to keep (1 / 2) before anything is stored
     DUPQ.picking=false;const call={v,by:me||null,at:new Date().toISOString()};if(v==='same')call.keep=keep===2?(q.key||'q'+q.id):(o.key||'q'+o.id);
-    write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:call}});   // as decide(): don't wait for the save; the next pair slides into the same place
+    DUPQ.noteUndo(q,o);write(q,{dupd:{...(reviews['q'+q.id]?.dupd||{}),[o.key||'q'+o.id]:call}});   // as decide(): don't wait for the save; the next pair slides into the same place
     _xah=null;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})},   // _xah: the exam pool (23_exam_auto.js) changes
+  // owner 10 Dec: "For possible copy page, can u add both an undo button": the calls made in this tab (kept in sessionStorage, newest last,
+  //   up to 20); Undo (U) puts back only that pair's call as it was, leaves the rest of the review record alone, and shows the pair again
+  done:[],
+  loadUndo(){try{DUPQ.done=JSON.parse(sessionStorage.getItem('cpundo')||'[]')}catch(e){DUPQ.done=[]}return DUPQ.done},
+  noteUndo(q,o){const k=o.key||'q'+o.id,was=(reviews['q'+q.id]?.dupd||{})[k];DUPQ.loadUndo().push({q:q.id,o:o.id,k,was:was||null});DUPQ.done=DUPQ.done.slice(-20);
+    try{sessionStorage.setItem('cpundo',JSON.stringify(DUPQ.done))}catch(e){}},
+  undoBtn(){const n=DUPQ.loadUndo().length;return n?`<button class="act ghost" type="button" data-cpundo="1" title="Put back the last call on this page (${n} you can undo)"><kbd>U</kbd> Undo last call</button>`:''},
+  async undo(){const u=DUPQ.loadUndo().pop();if(!u)return;const q=QG.byId.get(u.q);if(!q)return;
+    const d={...(reviews['q'+q.id]?.dupd||{})};if(u.was)d[u.k]=u.was;else delete d[u.k];
+    if(await write(q,{dupd:d})===false)return;
+    try{sessionStorage.setItem('cpundo',JSON.stringify(DUPQ.done))}catch(e){}
+    _xah=null;DUPQ.picking=false;const i=DUPQ.pairs().findIndex(x=>x.q.id===u.q&&x.o.id===u.o);if(i>=0)DUPQ.i=i;
+    DUPQ.sig='';DUPQ.render();window.scrollTo({top:0});toast('Undone: the pair is back')},
   nav(n){DUPQ.i+=n;DUPQ.picking=false;DUPQ.sig='';DUPQ.render();window.scrollTo({top:0})}};
-document.addEventListener('click',e=>{if(view!=='copies')return;const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
+document.addEventListener('click',e=>{if(view!=='copies')return;if(e.target.closest('[data-cpundo]')){DUPQ.undo();return}const v=e.target.closest('[data-cpv]');if(v){DUPQ.decide(v.dataset.cpv);return}
   const kp=e.target.closest('[data-cpkeep]');if(kp){const n=+kp.dataset.cpkeep;if(n)DUPQ.decide('same',n);else DUPQ.pick(false);return}
   const n=e.target.closest('[data-cpnav]');if(n&&!n.disabled)DUPQ.nav(+n.dataset.cpnav)});
-// keys as in Review and Difficulty: S same, D different, K or → next, J or ← previous
+// keys as in Review and Difficulty: S same, D different, U undo the last call, K or → next, J or ← previous
 document.addEventListener('keydown',e=>{if(view!=='copies'||e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
   if(DUPQ.picking){if(k==='1'||k==='2'){e.preventDefault();DUPQ.decide('same',+k)}else if(e.key==='Escape'){e.preventDefault();DUPQ.pick(false)}return}
+  if(k==='u'){e.preventDefault();DUPQ.undo();return}
   if(k==='s'||k==='d'){e.preventDefault();DUPQ.decide(k==='s'?'same':'different')}else if(k==='k'||e.key==='ArrowRight')DUPQ.nav(1);else if(k==='j'||e.key==='ArrowLeft')DUPQ.nav(-1)});
 function dupLine(q){const c=dupsOf(q.id);const v=q.related.filter(x=>x.rel!=='duplicate').map(x=>[QG.byId.get(x.q),x.rel]).filter(x=>x[0]);
   const same=o=>docLabel(B.docs[o.doc])===docLabel(B.docs[q.doc])&&String(o.number)===String(q.number);   // owner 12 Nov: "the also prose is redundant ... they're literally the same exam twice": a copy of the same paper filed twice says nothing

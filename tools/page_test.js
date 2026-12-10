@@ -1808,13 +1808,13 @@ async function reviewFlow(browser, base, seed) {
     await page.click('#inboxBox [data-card="copies"] a.ihead'); await settle(page, 5000, 2);
     await page.waitForFunction(() => document.querySelectorAll('#copiesBox .rv-cp-side .qbody:not(.qpend)').length === 2, null, {timeout: 15000});
     await settle(page, 3000, 2);
-    const look = () => page.evaluate(() => { const s = [...document.querySelectorAll('#copiesBox .rv-cp-side')].map(e => { const b = e.getBoundingClientRect(); return {id: +e.dataset.cpq, l: b.left, t: b.top, b: b.bottom, w: b.width, h: e.querySelector('.rv-cp-h')?.textContent || '', body: e.querySelector('.qbody')?.textContent.length || 0, open: e.querySelectorAll('details.solbox[open]').length} });
+    const look = () => page.evaluate(() => { const s = [...document.querySelectorAll('#copiesBox .rv-cp-side')].map(e => { const b = e.getBoundingClientRect(); return {id: +e.dataset.cpq, l: b.left, t: b.top, b: b.bottom, w: b.width, h: e.querySelector('.rv-cp-h')?.textContent || '', body: e.querySelector('.qbody')?.textContent.length || 0, open: e.querySelectorAll('details.solbox[open]').length, sol: e.querySelectorAll('details.solbox').length} });
       const x = DUPQ.pairs()[DUPQ.i]; return {hash: location.hash, view, i: DUPQ.i, N: DUPQ.pairs().length, q: x?.q.id, o: x?.o.id, qkey: x?.q.key, okey: x?.o.key || 'q' + x?.o.id, s, top: document.querySelector('#copiesBox .rv-cp-n')?.textContent || '',
         btn: [...document.querySelectorAll('#copiesBox [data-cpv]')].map(b => b.textContent.trim())} });
     let a = await look(); errs();
     assert(a.hash === '#review/copies' && a.view === 'copies' && a.s.length === 2, `card opened ${a.hash} (view ${a.view}), ${a.s.length} columns`);
     const [L, R] = a.s;
-    assert(L.id === a.o && R.id === a.q && Math.abs(L.t - R.t) < 2 && R.l >= L.l + L.w - 1 && L.body > 20 && R.body > 20 && !L.open && !R.open, `columns: ${JSON.stringify(a.s)} for pair ${a.o} | ${a.q}`);
+    assert(L.id === a.o && R.id === a.q && Math.abs(L.t - R.t) < 2 && R.l >= L.l + L.w - 1 && L.body > 20 && R.body > 20 && L.open === L.sol && R.open === R.sol, `columns: ${JSON.stringify(a.s)} for pair ${a.o} | ${a.q}`);
     assert(/\bQ\S+/.test(L.h) && /\bQ\S+/.test(R.h) && new RegExp(`^Pair 1 of ${a.N} · \\d+% the same wording$`).test(a.top), `headers “${L.h}” | “${R.h}”, top “${a.top}”`);
     assert(a.btn.some(t => /Same question \(hide one\)/.test(t)) && a.btn.some(t => /Different questions/.test(t)), `buttons ${a.btn}`);
     // narrow screens stack the two columns
@@ -1845,7 +1845,12 @@ async function reviewFlow(browser, base, seed) {
     await page.keyboard.press('s'); await settle(page, 1000, 1); await page.keyboard.press('1'); await settle(page, 3000, 2);
     w = await writes(n0, 'reviews/'); const c = await look(), h = await page.evaluate(id => DUPQ.hold(QG.byId.get(id)), b.q);
     errs(); assert(w.length === 1 && w[0].v.dupd?.[b.okey]?.v === 'same' && w[0].v.dupd?.[b.okey]?.keep === b.okey && w[0].v.question_id === b.q && h && c.N === b.N - 1, `S then 1 wrote ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}; held ${h}; ${c.N} pairs left`);
-    return `${a.N} pairs; ${a.o} | ${a.q} side by side (stacked at 800 px); D → different by key, S asks 1 / 2 (Esc back), S 1 → same, keep the older (still held); ${c.N} left`;
+    // owner 10 Dec ("can u add both an undo button"): U puts back only the last call (S 1 on b's pair) and shows that pair again
+    assert(await page.evaluate(() => !!document.querySelector('#copiesBox [data-cpundo]')), 'no Undo button after a call');
+    n0 = await logN(); await page.keyboard.press('u'); await settle(page, 3000, 2);
+    w = await writes(n0, 'reviews/'); const u = await look();
+    errs(); assert(w.length === 1 && w[0].v.question_id === b.q && !(b.okey in (w[0].v.dupd || {})) && u.N === b.N && u.q === b.q && u.o === b.o, `U wrote ${JSON.stringify(w.map(x => [x.k, x.v.dupd]))}; ${u.N} pairs (want ${b.N}), showing ${u.o} | ${u.q} (want ${b.o} | ${b.q})`);
+    return `${a.N} pairs; ${a.o} | ${a.q} side by side, solutions open (stacked at 800 px); D → different by key, S asks 1 / 2 (Esc back), S 1 → same, keep the older (still held); U undid it; ${u.N} left`;
   });
   await page.context().close();
 
