@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (O) at (55,-274); \coordinate (A) at (240,-274); \coordinate (B) at (240,-88);
+\fill[fill=black!10] (O)--(A)--(B)--cycle;
+\draw (O)--(A)--(B)--cycle;
+\draw (222,-274)--(222,-256)--(240,-256);
+\draw[aux,->] (B)--(240,-35);
+\draw[aux,->] (A)--(300,-274);
+\node[align=center,font=\small,inner sep=1pt] at (240,-16) {due\\[-3pt]N};
+\node[align=center,font=\small,inner sep=1pt] at (322,-268) {due\\[-3pt]E};
+\node at (263,-90) {$B$};
+\node at (275,-175) {$1500$};
+\node at (36,-292) {$O$};
+\node at (240,-298) {$A$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (15,418) -- (592,418);
+  \draw[->] (300,485) -- (300,30);
+  \draw[line width=0.9pt] plot[domain=-6.6:6.7, samples=90, smooth] ({300+43.25*\x}, {418-67.6*(20*(4-\x*\x)/((\x*\x+4)*(\x*\x+4)))});
+  \node[font=\large] at (278,450) {$0$};
+  \node[font=\large] at (602,420) {$x$};
+  \node[font=\large] at (281,38) {$y$};
+\end{tikzpicture}
+\end{document}

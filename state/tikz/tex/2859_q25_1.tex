@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (A) at (158,158);
+  \coordinate (B) at (305,158);
+  \coordinate (C) at (231.5,285.3);
+  \fill[black!30] (A) arc[start angle=-120,end angle=-60,radius=147]
+     arc[start angle=0,end angle=60,radius=147]
+     arc[start angle=120,end angle=180,radius=147] -- cycle;
+  \draw (A) circle (147);
+  \draw (B) circle (147);
+  \draw (C) circle (147);
+  \foreach \p in {A,B,C}{\fill (\p) circle (4.5);}
+  \node[font=\boldmath] at (131,146) {$A$};
+  \node[font=\boldmath] at (326,145) {$B$};
+  \node[font=\boldmath] at (231.5,313) {$C$};
+\end{tikzpicture}
+\end{document}

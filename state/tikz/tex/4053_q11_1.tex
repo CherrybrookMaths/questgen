@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (371,186); \coordinate (B) at (565,544);
+\coordinate (M) at (468,365); \coordinate (N) at (137.7,544);
+\draw[->] (62,544) -- (732,544);
+\draw[->] (371,590) -- (371,66);
+\node[inner sep=1pt] at (710,578) {$x$};
+\node[inner sep=1pt] at (403,85) {$y$};
+% AB
+\draw ($(A)!-0.12!(B)$) -- ($(A)!1.078!(B)$);
+% MN (perpendicular bisector through true midpoint)
+\draw ($(M)+(-1.108*358,1.108*194)$) -- ($(M)+(0.226*358,-0.226*194)$);
+% right angle at M (towards N and towards B)
+\draw[line width=0.6pt] ($(M)+(-0.879*18,0.476*18)$) -- ++(0.476*18,0.879*18) -- ($(M)+(0.476*18,0.879*18)$);
+% equal ticks
+\foreach \p in {($(A)!0.25!(B)$),($(A)!0.75!(B)$)}{
+  \draw ($\p+(-0.879*11,0.476*11)$) -- ($\p+(0.879*11,-0.476*11)$);
+}
+\node[anchor=west,inner sep=1pt] at (360,176) {$A\,(0,4)$};
+\node[anchor=west] at (A) {};
+\node[inner sep=1pt] at (498,362) {$M$};
+\node[inner sep=1pt] at (622,519) {$B\,(2,0)$};
+\node[inner sep=1pt] at (108,522) {$N$};
+\node[inner sep=1pt] at (203,525) {$\theta$};
+\node[align=center,inner sep=1pt] at (776,182) {NOT TO\\[-2pt]SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-3,...,3} {
+    \draw[black!20, line width=0.4pt] ({436+131*\i},76)--({436+131*\i},730);
+    \draw[black!20, line width=0.4pt] (43,{403+109*\i})--(829,{403+109*\i});
+  }
+  \draw[<->] (12,403)--(860,403) node[right] {$x$};
+  \draw[<->] (436,745)--(436,35) node[above=1pt] {$y$};
+  \draw[<->, line width=0.9pt] plot[domain=-1.588:2.39, samples=90, smooth] ({436+131*\x},{403-109*(\x*\x*\x-\x*\x-2*\x)});
+  \draw[<->, line width=0.9pt] plot[domain=-2.39:1.588, samples=90, smooth] ({436+131*\x},{403-109*(-\x*\x*\x-\x*\x+2*\x)});
+  \node[open pt] at (436,403) {};
+  \node at (150,436) {$-2$};
+  \node at (262,436) {$-1$};
+  \node at (550,428) {$1$};
+  \node at (716,436) {$2$};
+  \node[font=\large] at (252,232) {$y=k(-x)$};
+  \node[font=\large] at (808,245) {$y=k(x)$};
+\end{tikzpicture}
+\end{document}

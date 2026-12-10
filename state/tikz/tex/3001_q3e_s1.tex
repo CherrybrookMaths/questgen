@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % P(132,287), R(383,135), Q(683,287)
+  \draw[->] (132,287)--(132,62) node[above] {$N$};
+  \draw (132,287)--(383,135)--(683,287)--cycle;
+  \draw[->] (683,380)--(683,165) node[above] {$N$};
+  % 70 deg bearing at P
+  \draw plot[domain=0:58.8, samples=40, smooth] ({132+80*sin(\x)},{287-80*cos(\x)});
+  % 20 deg at P
+  \draw plot[domain=58.8:90, samples=30, smooth] ({132+55*sin(\x)},{287-55*cos(\x)});
+  % theta at Q
+  \draw plot[domain=270:296.9, samples=20, smooth] ({683+50*sin(\x)},{287-50*cos(\x)});
+  % bearing of R from Q
+  \draw[->] plot[domain=0:296.9, samples=90, smooth] ({683+62*sin(\x)},{287-62*cos(\x)});
+  \node[pt] at (132,287) {};
+  \node[pt] at (383,135) {};
+  \node[pt] at (683,287) {};
+  \node at (108,289) {$P$};
+  \node at (712,270) {$Q$};
+  \node at (405,118) {$R$};
+  \node at (158,238) {$70^\circ$};
+  \node at (216,265) {$20^\circ$};
+  \node at (600,268) {$\theta$};
+  \node at (770,360) {$282^\circ$};
+  \node at (232,178) {12 km};
+  \node at (410,320) {30 km};
+  \node[align=center] at (830,148) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

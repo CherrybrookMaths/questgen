@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (R) at (22,-48); \coordinate (Q) at (490,-205); \coordinate (P) at (366,-486);
+  \draw (398,-205) -- (585,-205); \draw (490,-115) -- (490,-298);
+  \draw (272,-486) -- (465,-486); \draw (366,-392) -- (366,-580);
+  \draw (R) -- (Q) -- (P);
+  \foreach \p in {R,Q,P} \fill (\p) circle (1.6pt);
+  \node[font=\large] at (20,-20) {$R$};
+  \node[font=\large] at (518,-243) {$Q$};
+  \node[font=\large] at (343,-512) {$P$};
+  \node[font=\large] at (250,-88) {12 km};
+  \node[font=\large] at (478,-365) {8 km};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (553,625) -- (553,40);
+  \draw[<->] (8,333) -- (842,333);
+  \draw[aux] (340,212) -- (840,212);
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=-10.36:2.19]
+     ({553+52.6*\x},{333-13.44*(exp(2.1972*\x)-10*exp(1.0986*\x)+9)});
+  \node[font=\large] at (548,18) {$y$};
+  \node[font=\large, anchor=west] at (845,333) {$x$};
+  \node[font=\large] at (795,186) {$y\,=\,9$};
+\end{tikzpicture}
+\end{document}

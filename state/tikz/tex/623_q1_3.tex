@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (10,313)--(590,313);
+  \draw[<->] (137,2)--(137,590);
+  \draw[line width=0.9pt,smooth,samples=90,domain=1.737:6.12] plot ({137+exp(\x)},{356-1853/exp(\x)});
+  \node[font=\Large] at (113,35) {$y$};
+  \node[font=\Large] at (603,322) {$x$};
+\end{tikzpicture}
+\end{document}

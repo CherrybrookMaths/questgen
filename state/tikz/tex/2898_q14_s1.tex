@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{410}\def\oy{362}\def\ux{76}\def\uy{32}
+  \foreach \i in {-5,...,-1,1,2,...,5} \draw[black!25,line width=0.4pt] ({\ox+\ux*\i},{\oy-10*\uy}) -- ({\ox+\ux*\i},{\oy+5*\uy});
+  \foreach \j in {-5,...,-1,1,2,...,10} \draw[black!25,line width=0.4pt] ({\ox-5*\ux},{\oy-\uy*\j}) -- ({\ox+5*\ux},{\oy-\uy*\j});
+  \draw[<->] (22,\oy) -- (850,\oy) node[right]{$x$};
+  \draw[<->] (\ox,545) -- (\ox,25) node[above]{$y$};
+  \foreach \i in {-5,...,-1,1,2,...,5} \draw ({\ox+\ux*\i},{\oy-5}) -- ({\ox+\ux*\i},{\oy+5});
+  \foreach \j in {-5,...,-1,1,2,...,10} \draw ({\ox-5},{\oy-\uy*\j}) -- ({\ox+5},{\oy-\uy*\j});
+  \foreach \i in {-4,-2,2,4} \node[font=\scriptsize,anchor=north] at ({\ox+\ux*\i},{\oy+5}) {$\i$};
+  \foreach \j in {-4,-2,2,4,6,8,10} \node[font=\scriptsize,anchor=east] at ({\ox-6},{\oy-\uy*\j}) {$\j$};
+  \node[font=\scriptsize,anchor=north east] at ({\ox-4},{\oy+5}) {$0$};
+  % y = |2x-6|
+  \draw[<->, line width=0.9pt] ({\ox-2*\ux},{\oy-10*\uy}) -- ({\ox+3*\ux},\oy) -- ({\ox+6*\ux},{\oy-6*\uy});
+  \node[pt] at (\ox,{\oy-6*\uy}) {};
+  \node[pt] at ({\ox+3*\ux},\oy) {};
+  \node[font=\footnotesize,rotate=-40.1] at (500,220) {$y=-2x+6$};
+  \node[font=\footnotesize,rotate=40.1] at (818,235) {$y=2x-6$};
+\end{tikzpicture}
+\end{document}

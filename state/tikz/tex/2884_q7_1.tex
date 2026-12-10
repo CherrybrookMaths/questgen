@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (285,555) -- (285,18);
+  \draw[->] (25,397) -- (532,397);
+  \node at (266,24) {$y$};
+  \node at (516,418) {$x$};
+  \node at (264,421) {$O$};
+  \draw[<->, line width=0.9pt] plot[domain=-2.13:1.16, samples=90, smooth, variable=\t] ({285+98.5*\t},{397-93.5*(\t*\t*\t+\t*\t-\t+2)});
+  \fill (186.5,116.5) circle (4);
+  \fill (317.8,227.3) circle (4);
+  \fill (285,210) circle (4);
+  \node at (188,94) {$A$};
+  \node at (328,248) {$B$};
+  \node[anchor=east] at (279,214) {$(0,2)$};
+\end{tikzpicture}
+\end{document}

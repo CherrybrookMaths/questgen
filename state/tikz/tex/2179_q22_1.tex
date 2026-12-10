@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8382cm,y=0.6985cm,font=\small]
+\foreach \i in {-4,...,4} \draw[black!18,line width=0.4pt] (\i,-5)--(\i,7);
+\foreach \j in {-4,...,6} \draw[black!18,line width=0.4pt] (-5,\j)--(5,\j);
+\draw[<->] (-5,0)--(5,0) node[below right=0pt] {$x$};
+\draw[<->] (0,-5)--(0,7) node[above left=0pt] {$y$};
+\foreach \i in {-4,...,-1,1,2,...,4} \draw (\i,0.07)--(\i,-0.07);
+\foreach \j in {-4,...,-1,1,2,...,6} \draw (-0.06,\j)--(0.06,\j);
+\foreach \i in {-4,...,-1,1,2,...,4} \node[below] at (\i,-0.05) {$\i$};
+\foreach \j in {-4,...,-1,1,2,...,6} \node[left] at (-0.05,\j) {$\j$};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=0.714:4.5] (\x,{5/\x});
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-4.5:-1] (\x,{5/\x});
+\node at (3.3,2.9) {$y=\dfrac{k}{x}$};
+\end{tikzpicture}
+\end{document}

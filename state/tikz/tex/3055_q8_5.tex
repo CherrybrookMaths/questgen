@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (8,434) -- (585,434);
+  \draw[->] (450,530) -- (450,22);
+  \node[anchor=east] at (442,24) {$y$};
+  \node[anchor=south east] at (444,428) {$0$};
+  \draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {
+    (8,460) (70,472) (140,481) (172,468) (200,434) (222,345) (245,200) (264,100) (283,72)
+    (302,100) (321,200) (344,345) (365,434) (392,470) (430,481) (490,473) (568,458)};
+\end{tikzpicture}
+\end{document}

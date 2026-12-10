@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw plot[domain=180:360,samples=90,smooth] ({172+158*cos(\x)},{172+158*sin(\x)});
+\draw plot[domain=0:45,samples=60,smooth] ({14+316*cos(\x)},{172+316*sin(\x)});
+\draw (14,172)--(237.4,395.4);
+\draw[aux] (14,172)--(330,172);
+\node[anchor=south] at (172,164) {$r$};
+\node at (62,192) {$\theta$};
+\node at (98,300) {$r$};
+\node[anchor=west] at (10,432) {Figure not to scale};
+\end{tikzpicture}
+\end{document}

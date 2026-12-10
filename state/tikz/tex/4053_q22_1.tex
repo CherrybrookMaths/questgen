@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (32,381)--(478,381);
+\draw[->] (149,485)--(149,78);
+\foreach \t in {-2,2,4,6} \draw (149+46*\t,375)--(149+46*\t,387);
+\draw (141,124)--(157,124);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-2.15:6.33] plot ({149+46*\x},{381-8.03*(-\x*\x*\x+6*\x*\x)});
+\node at (128,70) {$y$};
+\node at (285,80) {$y=f(x)$};
+\node[anchor=east] at (139,124) {32};
+\node at (57,413) {$-2$};
+\node at (130,413) {0};
+\node at (244,415) {2};
+\node at (336,413) {4};
+\node at (412,415) {6};
+\node at (486,408) {$x$};
+\end{tikzpicture}
+\end{document}

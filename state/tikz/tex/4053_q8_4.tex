@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{80}\def\oy{297}\def\sx{11.3}\def\sy{5.2}
+\foreach \i in {2,4,...,40}{
+  \pgfmathtruncatemacro\c{mod(\i,10)==0 ? 45 : 25}
+  \draw[black!\c,line width=0.4pt] ({\ox+\sx*\i},\oy) -- ({\ox+\sx*\i},{\oy-\sy*40});
+  \draw[black!\c,line width=0.4pt] (\ox,{\oy-\sy*\i}) -- ({\ox+\sx*40},{\oy-\sy*\i});
+}
+\foreach \i in {2,4,...,40}{
+  \pgfmathtruncatemacro\m{mod(\i,10)==0 ? 7 : 4}
+  \draw ({\ox+\sx*\i},\oy) -- ++(0,\m);
+  \draw (\ox,{\oy-\sy*\i}) -- ++(-\m,0);
+}
+\foreach \i in {10,20,30,40}{
+  \node[below,font=\small,inner sep=2pt] at ({\ox+\sx*\i},\oy+7) {$\i$};
+  \node[left,font=\small,inner sep=2pt] at (\ox-7,{\oy-\sy*\i}) {$\i$};
+}
+\draw[->] (\ox,\oy) -- (566,\oy) node[right,inner sep=2pt] {$N$};
+\draw[->] (\ox,\oy) -- (\ox,62) node[above,inner sep=2pt] {$t$};
+\draw[line width=0.9pt,->] plot[smooth,variable=\s,domain=0:3.4012,samples=70] ({\ox+\sx*exp(\s)},{\oy-\sy*13*\s});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,every node/.style={font=\small}]
+\coordinate (T) at (359,45); \coordinate (O) at (359,305);
+\coordinate (A) at (170,427); \coordinate (B) at (618,427);
+\draw[aux,->] (O) -- (556.4,177.6);
+\draw[aux,->] (A) -- (31.4,516.4);
+\draw[aux,->] (B) -- (762,427);
+\draw (A) -- (T) -- (B) -- cycle;
+\draw (T) -- (O); \draw (A) -- (O) -- (B);
+\draw ($(A)+(-32.8:105)$) arc[start angle=-32.8,end angle=-63.8,radius=105];
+\draw ($(B)+(-154.8:112)$) arc[start angle=-154.8,end angle=-124.2,radius=112];
+\draw (195.2,410.7) -- (220.2,410.7) -- (195,427);
+\draw (340.5,316.9) -- (340.5,294.9) -- (359,283) -- (378.9,292.4) -- (378.9,314.4);
+\node at (229,368) {$60^\circ$};
+\node at (546,368) {$45^\circ$};
+\node[anchor=south] at (359,40) {$T$};
+\node at (378,338) {$O$};
+\node[anchor=west] at (366,182) {$h$};
+\node[anchor=east] at (162,418) {$A$};
+\node[anchor=south west] at (624,422) {$B$};
+\node[anchor=west] at (768,427) {$E$};
+\node[anchor=west] at (562,172) {$N$};
+\node[anchor=north east] at (28,516) {$S$};
+\node at (525,22) {Not to scale};
+\end{tikzpicture}
+\end{document}

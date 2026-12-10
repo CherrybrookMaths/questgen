@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % 71.3 px per x unit, origin (378,312)
+  \draw[<->] (5,312)--(897,312);
+  \draw[<->] (378,485)--(378,32);
+  \node[anchor=west] at (899,312) {$x$};
+  \node[anchor=south] at (378,28) {$y$};
+  \foreach \i in {-9,...,-1,1,2,...,13} \draw (378+35.65*\i,308)--(378+35.65*\i,316);
+  \foreach \v in {-4,-2,4} \node[anchor=north, font=\small] at (378+71.3*\v,320) {$\v$};
+  \node[anchor=north, font=\small] at (513,320) {$2$};
+  \node[anchor=north, font=\small] at (814,320) {$6$};
+  \draw[<->, line width=0.9pt, smooth, samples=100, domain=-3.62:7.05] plot ({378+71.3*\x},{312-5.2*(\x+3)*(\x-2)*(\x-6)});
+\end{tikzpicture}
+\end{document}

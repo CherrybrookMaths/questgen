@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (130,298)--(695,298);
+\draw[->] (410,470)--(410,48);
+\draw[line width=0.9pt,smooth,samples=90,domain=-1.64:1.64] plot ({410+122*\x},{298-110*(\x*\x-1)});
+\node[pt] at (288,298) {};
+\node[pt] at (532,298) {};
+\node[pt] at (410,408) {};
+\node[font=\large] at (410,24) {$y$};
+\node[font=\large,anchor=west] at (699,298) {$x$};
+\node[font=\large] at (384,322) {$O$};
+\node[font=\large] at (238,322) {$(-1,0)$};
+\node[font=\large] at (584,322) {$(1,0)$};
+\node[font=\large] at (565,83) {$y=f'(x)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[<->] (855,550) -- (855,90);
+  \draw[<->] (515,320) -- (1237,320);
+  \node at (1258,322) {$\theta$};
+  \node at (822,96) {$y$};
+  \draw (848,160) -- (862,160);
+  \node[anchor=west] at (868,160) {$4$};
+  \draw (848,240) -- (862,240);
+  \node[anchor=north west] at (862,244) {$2$};
+  \draw (997,313) -- (997,327);
+  \node[anchor=north] at (997,345) {$90^\circ$};
+  \node[anchor=north] at (730,345) {$-90^\circ$};
+  \draw[line width=0.9pt] plot[domain=-90:90, samples=90, smooth, variable=\t] ({855+139.5*\t/90},{320-40*(2+2*sin(\t))});
+  \node[open pt, inner sep=2.2pt] at (715.5,320) {};
+  \node[open pt, inner sep=2.2pt] at (994.5,160) {};
+\end{tikzpicture}
+\end{document}

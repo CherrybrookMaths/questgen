@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.65024cm,y=0.5925cm]
+\draw[black!25,line width=0.4pt] (-10,-10) grid (10,10);
+\draw[aux] (-1,-10.75)--(-1,11.3);
+\draw[aux] (-10.7,2)--(10.6,2);
+\draw[<->] (-10.64,0)--(10.55,0) node[right,inner sep=2pt]{$x$};
+\draw[<->] (0,-10.7)--(0,10.75) node[above,inner sep=2pt]{$y$};
+\foreach \i in {-10,...,-1,1,2,...,10} \draw (\i,-0.12)--(\i,0.12);
+\foreach \j in {-10,...,-1,1,2,...,10} \draw (0,\j)--(0.13,\j);
+\foreach \i in {-10,...,-2,1,2,...,10} \node[font=\small] at (\i,-0.8) {$\i$};
+\node[font=\small,anchor=north west,inner sep=1pt] at (-0.93,-0.2) {$-1$};
+\foreach \j in {-10,...,-1,1,4,5,...,10} \node[font=\small,anchor=east,inner sep=1pt] at (-0.04,\j) {$\j$};
+\node[font=\small,anchor=north east,inner sep=1pt] at (-0.04,1.9) {$2$};
+\node[font=\small,anchor=north east,inner sep=1pt] at (-0.04,2.92) {$3$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-2.0794:2.3979,variable=\t] ({-1+exp(\t)},{2+exp(-\t)});
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=2.1972:-2.4849,variable=\t] ({-1-exp(\t)},{2-exp(-\t)});
+\end{tikzpicture}
+\end{document}

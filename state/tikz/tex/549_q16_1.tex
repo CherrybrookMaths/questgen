@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (O) at (186,197);
+  \coordinate (P) at (36,103);
+  \coordinate (Q) at (311,72);
+  \draw (O) circle[radius=2.248cm];
+  \draw (P)--(Q);
+  \draw (P)--(O)--(Q);
+  \draw ($(O)+(45:0.30cm)$) arc[start angle=45,end angle=147.9,radius=0.30cm];
+  \fill (O) circle[radius=1.2pt];
+  \node at (186,138) {$\dfrac{\pi}{6}$};
+  \node at (122,190) {8\,cm};
+  \node at (186,220) {$O$};
+  \node at (22,88) {$P$};
+  \node at (337,65) {$Q$};
+  \node at (386,18) {Not to scale};
+\end{tikzpicture}
+\end{document}

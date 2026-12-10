@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (H) at (338,45); \coordinate (G) at (338,272);
+\coordinate (F) at (55,415); \coordinate (E) at (652,383);
+\draw[aux] (F)--(H)--(E)--cycle;
+\draw (H)--(G)--(F); \draw (G)--(E);
+\draw (338,232)--(375.7,245.3)--(375.7,285.3);
+\draw plot[domain=-52.6:-26.8,samples=30,smooth] ({55+200*cos(\x)},{415+200*sin(\x)});
+\draw plot[domain=199.5:227.1,samples=30,smooth] ({652+195*cos(\x)},{383+195*sin(\x)});
+\node[anchor=south,font=\large] at (338,40) {$H$};
+\node[anchor=east,font=\large] at (330,258) {$G$};
+\node[anchor=east,font=\large] at (45,418) {$F$};
+\node[anchor=west,font=\large] at (662,385) {$E$};
+\node at (162,328) {$28^\circ$};
+\node at (510,312) {$25^\circ$};
+\node[rotate=26.8] at (206,360) {$520$ m};
+\node[anchor=north] at (345,410) {$1.1$ km};
+\node[align=center] at (868,123) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

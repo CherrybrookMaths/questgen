@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (60,335)--(682,335);
+\draw[->] (370,520)--(370,52);
+\draw[line width=0.9pt,smooth,samples=90,domain=-2.11:2.28] plot ({370+137*\x},{335-50*(\x*\x*\x-3*\x)});
+\node[pt] at (233,235) {};
+\node[pt] at (507,435) {};
+\node[font=\large] at (370,28) {$y$};
+\node[font=\large,anchor=west] at (686,335) {$x$};
+\node[font=\large] at (336,357) {$O$};
+\node[font=\large] at (92,358) {$-\sqrt{3}$};
+\node[font=\large] at (620,357) {$\sqrt{3}$};
+\node[font=\large] at (232,210) {$(-1\,,\,2)$};
+\node[font=\large] at (510,462) {$(1\,,\,-2)$};
+\node[font=\large] at (592,100) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

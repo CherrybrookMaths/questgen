@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (15,495)--(832,495) node[right,inner sep=3pt]{\large$x$};
+\draw[->] (422,735)--(422,42) node[above,inner sep=2pt]{\large$y$};
+\foreach \i in {-5,-4,-3,-2,-1,1,2,3,4,5}{
+  \draw (422+74.1*\i,488)--(422+74.1*\i,502);
+  \node[anchor=north,inner sep=0pt,font=\large] at (422+74.1*\i,522) {$\i$};}
+\draw[line width=0.9pt,->] (265,288)--(50,288);
+\draw[line width=0.9pt] (643,288)--(792,288);
+\draw[line width=0.9pt] (281,601)--(643,601);
+\node[open pt,inner sep=2pt] at (273,288) {};
+\node[pt,inner sep=2.3pt] at (643,288) {};
+\node[pt,inner sep=2.3pt] at (793,288) {};
+\node[open pt,inner sep=2pt] at (273,601) {};
+\node[pt,inner sep=2.3pt] at (643,601) {};
+\end{tikzpicture}
+\end{document}

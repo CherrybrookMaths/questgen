@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{370}\def\oy{285}\def\s{110.6}
+\draw[->] (12,285)--(722,285) node[right,inner sep=3pt]{\large$x$};
+\draw[->] (370,528)--(370,38) node[above,inner sep=2pt]{\large$y$};
+\draw[line width=0.9pt,<->] plot[domain=-2.5:1.18,samples=90,smooth] ({\ox+\s*\x},{\oy+\s*\x*(\x-1)*(\x+2)^2});
+\node[anchor=south,inner sep=1pt] at (\ox-2*\s,\oy-6) {$-2$};
+\node[anchor=north west,inner sep=1pt] at (\ox+\s+8,\oy+5) {$1$};
+\end{tikzpicture}
+\end{document}

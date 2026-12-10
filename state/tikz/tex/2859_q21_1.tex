@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (8,232) -- (1122,232);
+  \draw[<->] (456,596) -- (456,40);
+  \foreach \i in {-10,...,15}{\ifnum\i=0 \else \draw (456+42.8*\i,227) -- (456+42.8*\i,237);\fi}
+  \foreach \j in {-20,...,10}{\ifnum\j=0 \else \draw (451,232-17.15*\j) -- (461,232-17.15*\j);\fi}
+  \foreach \i in {-2,-1,1,2,3}{\node at (456+214*\i,266) {$\i$};}
+  \foreach \j in {-20,-15,-10,-5,5,10}{\node[anchor=east] at (446,232-17.15*\j) {$\j$};}
+  \node[anchor=west] at (1126,234) {$x$};
+  \node at (456,20) {$y$};
+\end{tikzpicture}
+\end{document}

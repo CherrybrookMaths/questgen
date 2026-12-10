@@ -1,0 +1,22 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (M) at (133,82); \coordinate (O) at (133,327);
+  \coordinate (B) at (552,262); \coordinate (A) at (352,515);
+  \fill[black!12] (M) -- (O) -- (B) -- cycle;
+  \path[shade dots] (M) -- (O) -- (A) -- cycle;
+  \draw (A) -- (B);
+  \draw[line width=0.9pt] (M) -- (O) -- (B) -- cycle;
+  \draw[line width=0.9pt] (M) -- (O) -- (A) -- cycle;
+  \draw (133,305) -- (150,319) -- (150,341);
+  \pic[draw,angle radius=0.83cm]{angle=M--B--O};
+  \pic[draw,angle radius=0.85cm]{angle=M--A--O};
+  \draw[->] (190,420) .. controls (235,438) and (272,420) .. (296,442);
+  \node at (130,55) {$M$}; \node at (103,332) {$O$};
+  \node at (578,266) {$B$}; \node at (352,545) {$A$};
+  \node at (110,208) {$h$};
+  \node at (456,252) {\halo{$12^\circ$}}; \node at (152,412) {$18^\circ$};
+  \node at (522,388) {$1500$ m};
+\end{tikzpicture}
+\end{document}

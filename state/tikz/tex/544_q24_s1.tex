@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{395}\def\oy{390}\def\sx{58}\def\sy{40}
+\draw[<->] (15,390)--(775,390);
+\draw[<->] (395,770)--(395,12);
+\node[font=\Large] at (735,422) {$x$};
+\node[font=\Large] at (370,68) {$y$};
+\foreach \i in {1,2,3,4}{\draw (\ox+\sx*\i,383)--(\ox+\sx*\i,397);}
+\draw (388,\oy+\sy)--(402,\oy+\sy);
+\draw[line width=0.9pt,<->] plot[domain=-0.24:6.24,samples=90,smooth] ({\ox+\sx*\x},{\oy-\sy*((\x-3)^2-1)});
+\node[pt] at (\ox,\oy-8*\sy) {};
+\node[pt] at (\ox+2*\sx,\oy) {};
+\node[pt] at (\ox+4*\sx,\oy) {};
+\node[pt] at (\ox+3*\sx,\oy+\sy) {};
+\node[anchor=west,font=\large] at (\ox+10,\oy-8*\sy) {$8$};
+\node[anchor=north east,font=\large,inner sep=1pt] at (\ox+2*\sx-6,\oy+6) {$2$};
+\node[anchor=north,font=\large,inner sep=1pt] at (\ox+3*\sx,\oy+9) {$3$};
+\node[anchor=north west,font=\large,inner sep=1pt] at (\ox+4*\sx+6,\oy+6) {$4$};
+\node[anchor=east,font=\large,inner sep=1pt] at (382,\oy+\sy) {$-1$};
+\node[anchor=north,font=\large,inner sep=1pt] at (\ox+\sx,\oy+9) {$1$};
+\end{tikzpicture}
+\end{document}

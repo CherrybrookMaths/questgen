@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % light grid
+  \foreach \px in {173,278,383,488,593,698,803,908} \draw[black!25, line width=0.4pt] (\px,40) -- (\px,295);
+  \draw[black!25, line width=0.4pt] (68,60) -- (908,60);
+  % axes
+  \draw[<->] (68,295) -- (68,38);
+  \draw[->] (68,155) -- (942,155);
+  \node at (962,155) {$x$};
+  \node at (68,14) {$y$};
+  \foreach \px in {173,278,383,488,593,698,803,908} \draw (\px,149) -- (\px,161);
+  \node[anchor=east] at (56,60) {$1$};
+  \node[anchor=east] at (56,250) {$-1$};
+  % tick labels
+  \foreach \px/\t in {173/\pi, 383/3\pi, 593/5\pi, 803/7\pi} \node at (\px,192) {$\dfrac{\t}{2}$};
+  \foreach \px/\t in {278/\pi, 488/2\pi, 698/3\pi, 908/4\pi} \node[fill=white, inner sep=1.5pt] at (\px,182) {$\t$};
+  % graphs
+  \draw[line width=0.9pt, ->] plot[smooth, samples=90, domain=68:908, variable=\x] (\x,{155-95*cos((\x-68)*360/420)});
+  \draw[line width=0.9pt, ->] (68,250) -- (908,250);
+\end{tikzpicture}
+\end{document}

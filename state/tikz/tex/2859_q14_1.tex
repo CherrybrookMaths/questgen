@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{358}\def\oy{348.5}\def\sx{54.6}\def\sy{47.75}
+\draw[<->] (10,\oy) -- (705,\oy);
+\draw[<->] (\ox,655) -- (\ox,38);
+\node[anchor=west,inner sep=2pt,font=\Large] at (705,\oy) {$x$};
+\node[anchor=south,inner sep=1pt,font=\Large] at (\ox,38) {$y$};
+\foreach \i in {-6,...,-1,1,2,...,6}{
+  \draw (\ox+\sx*\i,\oy-6) -- (\ox+\sx*\i,\oy+6);
+  \node[anchor=north,font=\small,inner sep=1pt] at (\ox+\sx*\i,\oy+15) {$\i$};
+  \draw (\ox-6,\oy-\sy*\i) -- (\ox+6,\oy-\sy*\i);
+  \node[anchor=east,font=\small,inner sep=1pt] at (\ox-10,\oy-\sy*\i) {$\i$};
+}
+\node[anchor=north east,font=\small,inner sep=1pt] at (\ox-8,\oy+15) {$0$};
+\end{tikzpicture}
+\end{document}

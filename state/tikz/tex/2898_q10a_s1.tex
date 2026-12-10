@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\draw[->] (-6.6,0)--(5.4,0) node[right,inner sep=2pt]{$x$};
+\draw[->] (0,-0.8)--(0,4) node[above,inner sep=2pt]{$y$};
+\node[anchor=north east,inner sep=2pt] at (0,0) {$O$};
+\draw[->,line width=0.9pt,smooth,samples=90,domain=0:3.15] plot ({4-\x*\x},\x);
+\node[pt] at (4,0) {};
+\node[pt] at (0,2) {};
+\node[anchor=north,inner sep=2pt] at (4,-0.15) {$(4,0)$};
+\node[anchor=south west,inner sep=2pt] at (0.1,2.08) {$(0,2)$};
+\end{tikzpicture}
+\end{document}

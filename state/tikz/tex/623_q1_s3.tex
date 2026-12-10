@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (5,302)--(580,302);
+  \draw[<->] (128,2)--(128,582);
+  % given curve
+  \draw[line width=0.9pt,smooth,samples=90,domain=1.80:6.11] plot ({128+exp(\x)},{347-1898/exp(\x)});
+  % gradient function: negative everywhere, -> -infinity as x -> 0+, -> 0 as x -> infinity
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-1.339:1.286] plot ({128+100*exp(\x)},{302+12/exp(2*\x)+30/exp(\x)});
+  \node[font=\Large] at (100,25) {$y$};
+  \node[font=\Large] at (593,314) {$x$};
+\end{tikzpicture}
+\end{document}

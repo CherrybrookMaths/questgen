@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.2591cm,y=0.3467cm]
+  \draw[black!22,line width=0.4pt] (-10,-5) grid[xstep=1,ystep=0.5] (10,10);
+  \draw[black!45,line width=0.5pt] (-10,-5) grid[step=5] (10,10);
+  \draw[<->] (-11.5,0) -- (11.4,0) node[right=1pt] {$x$};
+  \draw[<->] (0,-5.9) -- (0,11.1) node[above=0pt] {$y$};
+  \foreach \i in {-10,...,10} \draw[line width=0.5pt] (\i,-0.18) -- (\i,0.18);
+  \foreach \j in {-5,-4.5,...,10} \draw[line width=0.5pt] (-0.25,\j) -- (0.25,\j);
+  \foreach \i/\l in {-10/{-10},-5/{-5},5/5,10/10} \node[below=3pt,font=\large] at (\i,0) {$\l$};
+  \foreach \j/\l in {10/10,5/5,-5/{-5}} \node[left=3pt,font=\large] at (0,\j) {$\l$};
+  \draw[line width=0.9pt,->] plot[smooth,tension=0.65] coordinates {(0,-1) (0.8,-0.6) (0.45,0.1) (-2.3,1.05) (-5.5,1.75) (-5.8,2.25) (-3,2.8) (0,2.98) (5.5,3.35) (11.1,3.65)};
+  \node[pt,inner sep=2.4pt] at (0,-1) {};
+\end{tikzpicture}
+\end{document}

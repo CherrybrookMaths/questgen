@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+% origin at crop px (238,357), 32 px per unit
+\begin{scope}[shift={(238,-357)},x=0.4064cm,y=0.4064cm]
+  \draw[black!25,line width=0.4pt] (-6,-8.5) grid (6,8.5);
+  \draw[<->] (-6.6,0) -- (6.6,0) node[right] {$x$};
+  \draw[<->] (0,-9.6) -- (0,9.1) node[above] {$y$};
+  \foreach \t in {-6,-5,...,6} \draw (\t,-0.15) -- (\t,0.15);
+  \foreach \t in {-8,-7,...,8} \draw (-0.15,\t) -- (0.15,\t);
+  \foreach \t in {-6,-4,-2,2,4,6} \node[below] at (\t,-0.4) {$\t$};
+  \node[left] at (-0.25,5) {$5$};
+  \node[left] at (-0.25,-5) {$-5$};
+  \draw[line width=0.9pt,<->] (-4.8,8.4) -- (-2,0) -- (0.9,8.7);
+  \draw[line width=0.9pt] (-6,6) -- (6.5,-6.5);
+  \node[right] at (1.4,8.4) {$y=|3x+6|$};
+  \node[right] at (6.7,-7.0) {$y=-x$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

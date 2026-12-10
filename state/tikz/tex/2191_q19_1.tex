@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (P) at (55,580); \coordinate (S) at (662,278); \coordinate (L) at (480,42);
+\draw (P)--(S)--(L);
+\draw[aux] (L)--(480,369.6);
+\node[circle,fill,inner sep=0.9pt] at (L) {};
+\node[circle,fill,inner sep=0.9pt] at (S) {};
+\node[circle,fill,inner sep=0.9pt] at (P) {};
+\draw[->] (P)--(55,400);
+\draw[->] (S)--(662,192);
+\draw[->] (55,515) arc[start angle=-90,end angle=-26.45,radius=65];
+\draw[->] (662,248) arc[start angle=-90,end angle=232.4,radius=30];
+\node[font=\bfseries] at (104,472) {$\boldsymbol{65^\circ}$};
+\node[font=\bfseries,anchor=west] at (695,252) {$\boldsymbol{320^\circ}$};
+\node[font=\fontsize{8.5}{10}\selectfont] at (480,20) {Lighthouse ($L$)};
+\node[font=\fontsize{8.5}{10}\selectfont] at (712,320) {Ship ($S$)};
+\node[font=\fontsize{8.5}{10}\selectfont] at (40,610) {Port ($P$)};
+\node[font=\fontsize{9}{11}\selectfont\bfseries,align=left,anchor=north west] at (18,58) {NOT\\TO SCALE};
+% dimension line
+\draw (92,657)--(268,561.9) (342,521.9)--(573,397.2) (640,361.0)--(705,326);
+\draw (89.6,652.6)--(94.4,661.4) (514.6,425.6)--(519.4,434.4) (702.6,321.6)--(707.4,330.4);
+\node[rotate=28.4,font=\small] at (305,541.9) {$20$ $\boldsymbol{km}$};
+\node[rotate=28.4,font=\small] at (606.5,379.1) {$4$ $\boldsymbol{km}$};
+\end{tikzpicture}
+\end{document}

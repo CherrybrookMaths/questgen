@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9525cm,y=0.762cm,font=\small]
+\foreach \i in {-5,...,5} \draw[black!18,line width=0.4pt] (\i,-4.5)--(\i,6.5);
+\foreach \j in {-4,...,6} \draw[black!18,line width=0.4pt] (-5.5,\j)--(5.5,\j);
+\draw[<->] (-5.5,0)--(5.5,0) node[below right=0pt] {$x$};
+\draw[<->] (0,-4.5)--(0,6.5) node[above left=0pt] {$y$};
+\foreach \i in {-5,...,-1,1,2,...,5} \draw (\i,0.06)--(\i,-0.06);
+\foreach \j in {-4,...,-1,1,2,...,6} \draw (-0.05,\j)--(0.05,\j);
+\foreach \i in {-5,...,-1,1,2,...,5} \node[below] at (\i,-0.05) {$\i$};
+\foreach \j in {-4,...,-1,1,2,...,6} \node[left] at (-0.05,\j) {$\j$};
+\end{tikzpicture}
+\end{document}

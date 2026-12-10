@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\useasboundingbox (0,0) rectangle (1330,1130);
+\draw[<->] (55,830)--(1005,830);
+\draw[<->] (318,1095)--(318,55);
+\node[anchor=west] at (1018,830) {$x$};
+\node[anchor=south] at (318,50) {$y$};
+\foreach \i in {1,2,3,4} \draw (318+80*\i,824)--(318+80*\i,836);
+\foreach \j in {8,3,-1} \draw (312,830-78*\j)--(324,830-78*\j);
+\draw[line width=0.9pt,<->] (40,596)--(1000,596);
+\node[anchor=west] at (1012,596) {$y=3$};
+\draw[line width=0.9pt,<->] plot[smooth,samples=90,domain=-0.25:6.25] ({318+80*\x},{830-78*(\x*\x-6*\x+8)});
+\node[pt] at (558,908) {};
+\node[anchor=north] at (398,840) {$1$};
+\node[anchor=north east] at (474,838) {$2$};
+\node[anchor=north] at (558,840) {$3$};
+\node[anchor=north west] at (642,838) {$4$};
+\node[anchor=east] at (305,206) {$8$};
+\node[anchor=north east] at (310,602) {$3$};
+\node[anchor=east] at (308,909) {$-1$};
+\node[anchor=north] at (566,918) {$(3,-1)$};
+\end{tikzpicture}
+\end{document}

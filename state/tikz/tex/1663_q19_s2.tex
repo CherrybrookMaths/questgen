@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (X) at (85,15); \coordinate (Y) at (85,97); \coordinate (A) at (240,97);
+  \draw (X) -- (Y) -- (A) -- cycle;
+  \draw (85,87) -- (95,87) -- (95,97);
+  \pic[draw, angle radius=0.85cm] {angle=X--A--Y};
+  \node at (184,86) {$16^\circ$};
+  \node[left, inner sep=3pt] at (85,56) {$h$};
+  \node[above left, inner sep=1pt] at (X) {$X$};
+  \node[left, inner sep=3pt] at (Y) {$Y$};
+  \node[right, inner sep=3pt] at (A) {$A$};
+\end{tikzpicture}
+\end{document}

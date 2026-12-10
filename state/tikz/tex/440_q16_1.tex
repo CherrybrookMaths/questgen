@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw (330,42) -- (83,467) -- (575,467) -- cycle;
+  % equal-side ticks at midpoints
+  \draw ($(330,42)!0.5!(83,467)$) ++(-10,-6) -- ++(20,12);
+  \draw ($(330,42)!0.5!(575,467)$) ++(-10,6) -- ++(20,-12);
+  \draw (329,454) -- (329,480);
+  % dimension arrows
+  \draw[<-] (20,462) -- (108,310);
+  \draw[->] (193,163) -- (278,14);
+  \node[rotate=60] at (150,215) {$3x+2y$};
+  \draw[<-] (375,14) -- (440,128);
+  \draw[->] (543,310) -- (630,462);
+  \node[rotate=-60] at (490,220) {$2x-y+1$};
+  % base label (on the question's paper below the base)
+  \node at (329,510) {$6y-3x$};
+\end{tikzpicture}
+\end{document}

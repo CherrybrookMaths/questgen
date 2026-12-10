@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-6,...,6} {
+  \draw[black!30,line width=0.4pt] (446+61*\i,118)--(446+61*\i,842);
+  \draw[black!30,line width=0.4pt] (80,480-60.3*\i)--(812,480-60.3*\i);
+}
+\draw[<->] (55,480)--(830,480);
+\draw[<->] (446,862)--(446,98);
+\foreach \i in {-6,...,-1,1,2,...,6} {
+  \draw (446+61*\i,473)--(446+61*\i,487);
+  \draw (439,480-60.3*\i)--(453,480-60.3*\i);
+}
+\foreach \i in {-6,-5,-4,-2,-1,2,3,4,5,6} \node[anchor=north,font=\small] at (446+61*\i,489) {$\i$};
+\node[anchor=north east,font=\small] at (257,489) {$-3$};
+\node[anchor=north west,font=\small] at (512,489) {$1$};
+\foreach \i in {-6,-5,-2,-1,1,2,3,4,6} \node[anchor=east,font=\small] at (437,480-60.3*\i) {$\i$};
+\node[anchor=south east,font=\small] at (437,174) {$5$};
+\node[anchor=west,font=\small] at (460,661) {$-3$};
+\node[anchor=west,font=\small] at (460,721.2) {$-4$};
+\draw[line width=0.9pt,<->] (55,178.5)--(830,178.5);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-4.435:2.435] plot ({446+61*\x},{480-60.3*((\x-1)*(\x+3))});
+\foreach \p/\q in {-4/5,2/5,-3/0,1/0,0/-3,-1/-4} \node[pt] at (446+61*\p,480-60.3*\q) {};
+\node[anchor=west] at (835,480) {$x$};
+\node[anchor=south] at (446,96) {$y$};
+\node[anchor=west] at (840,178.5) {$y=5$};
+\end{tikzpicture}
+\end{document}

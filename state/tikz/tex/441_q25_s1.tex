@@ -1,0 +1,34 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (R) at (148,-133); \coordinate (Q) at (588,-280); \coordinate (P) at (472,-547);
+  \coordinate (RE) at (322,-133); \coordinate (RN) at (148,-40);
+  \coordinate (QW) at (500,-280); \coordinate (QS) at (588,-370);
+  \coordinate (PN) at (472,-460);
+  \draw (122,-133) -- (RE); \draw (RN) -- (148,-270);
+  \draw (QW) -- (678,-280); \draw (588,-197) -- (QS);
+  \draw (382,-547) -- (565,-547); \draw (PN) -- (472,-635);
+  \draw (R) -- (Q) -- (P) -- cycle;
+  \foreach \p in {R,Q,P} \fill (\p) circle (1.6pt);
+  % angle marks
+  \draw[->] (R) ++(90:40) arc[start angle=90, end angle=-51.9, radius=40];
+  \draw (R) ++(-18.5:75) arc[start angle=-18.5, end angle=0, radius=75];
+  \draw (R) ++(-51.9:58) arc[start angle=-51.9, end angle=-18.5, radius=58];
+  \draw (Q) ++(161.5:50) arc[start angle=161.5, end angle=180, radius=50];
+  \draw (Q) ++(180:28) arc[start angle=180, end angle=246.5, radius=28];
+  \draw (Q) ++(246.5:55) arc[start angle=246.5, end angle=270, radius=55];
+  \draw (P) ++(66.5:50) arc[start angle=66.5, end angle=90, radius=50];
+  \node at ($(R)+(-9:100)$) {$20^\circ$};
+  \node at ($(R)+(-37:82)$) {$\theta$};
+  \node at ($(Q)+(171:82)$) {$20^\circ$};
+  \node at ($(Q)+(214:58)$) {$60^\circ$};
+  \node at ($(Q)+(258:82)$) {$30^\circ$};
+  \node at ($(P)+(78:78)$) {$30^\circ$};
+  \node[font=\large] at (138,-112) {$R$};
+  \node[font=\large] at (618,-318) {$Q$};
+  \node[font=\large] at (456,-572) {$P$};
+  \node[font=\large] at (362,-170) {12 km};
+  \node[font=\large] at (575,-433) {8 km};
+\end{tikzpicture}
+\end{document}

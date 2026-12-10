@@ -1,0 +1,24 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.762cm,y=0.762cm]
+  \draw[aux] (-2,-5.5)--(-2,5.5) (2,-5.5)--(2,5.5);
+  \draw[aux] (-6.2,2)--(6.4,2) (-6.2,-2)--(6.4,-2);
+  \draw[<->] (-6.5,0)--(6.6,0);
+  \draw[<->] (0,-5.6)--(0,5.7);
+  % first possible function (blue on the paper)
+  \draw[line width=0.9pt,smooth,samples=90,domain=2.25:6.2] plot (\x,{2+0.8/(\x-2)});
+  \draw[line width=0.9pt,smooth,samples=90,domain=-6.2:-2.25] plot (\x,{-2+0.8/(\x+2)});
+  % second possible function (green on the paper)
+  \draw[line width=0.9pt,black!45,smooth,samples=90,domain=-6.2:-2.25] plot (\x,{2-0.8/(\x+2)});
+  \draw[line width=0.9pt,black!45,smooth,samples=90,domain=2.25:6.2] plot (\x,{-2-0.8/(\x-2)});
+  \fill (0,0) circle[radius=2.2pt];
+  \node[anchor=north east] at (-2.08,-0.08) {$-2$};
+  \node[anchor=north west] at (2.08,-0.08) {$2$};
+  \node[anchor=south east] at (-0.08,2.08) {$2$};
+  \node[anchor=north east] at (-0.08,-2.08) {$-2$};
+  \node[anchor=north west] at (0.12,-0.12) {$O$};
+  \node[anchor=west] at (6.65,0) {$x$};
+  \node[anchor=south] at (0,5.75) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[->] (32,98) -- (300,98);
+  \draw[->] (60,178) -- (60,10);
+  \draw[line width=0.9pt,domain=0:360,samples=90,smooth,variable=\t] plot ({62+\t*201/360},{98-46*sin(\t)});
+  \foreach \x in {62,163,263} {\draw (\x-9,89) -- (\x+9,107); \draw (\x-9,107) -- (\x+9,89);}
+  \node[font=\large] at (146,134) {$180$};
+  \node[font=\large] at (276,68) {$360$};
+\end{tikzpicture}
+\end{document}

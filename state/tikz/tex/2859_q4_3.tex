@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+  \draw[<->] (5,215) -- (565,215) node[right,inner sep=2pt]{$x$};
+  \draw[<->] (287,408) -- (287,20) node[above,inner sep=2pt]{$y$};
+  % line y = 265 - 0.3393(x-5); hole at x=217
+  \coordinate (H) at (217,{265-0.3393*212});
+  \draw[<-, line width=0.9pt] (5,265) -- ($(H)!7!(5,265)$);
+  \draw[->, line width=0.9pt] ($(H)!7!(565,75)$) -- (565,75);
+  \draw[line width=0.6pt] (H) circle (7);
+  \node[rotate=18.7] at (372,123) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

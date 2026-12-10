@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (P) at (270,315);
+  \coordinate (G) at (466,60);
+  \coordinate (R) at (28,217);
+  \draw (R) -- (P) -- (G);
+  \draw[->] (P) -- (270,250);
+  \draw[->] (P) -- (205,315);
+  \draw[->] (P) -- (333,315);
+  \draw[->] (P) -- (270,380);
+  \fill (P) circle (4); \fill (G) circle (4); \fill (R) circle (4);
+  \node[anchor=south] at (268,246) {$\mathbf{N}$};
+  \node[anchor=north east] at (262,321) {$P$};
+  \node[anchor=south] at (468,54) {$G$};
+  \node[anchor=south] at (28,211) {$R$};
+  \node[align=center, font=\normalsize] at (600,200) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

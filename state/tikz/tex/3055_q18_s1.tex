@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % axes
+  \draw[->] (28,441) -- (980,441);
+  \draw[->] (455,700) -- (455,50);
+  \node[anchor=west] at (984,441) {$x$};
+  \node[anchor=south] at (455,48) {$y$};
+  % asymptotes
+  \draw[aux] (533,68) -- (533,618);
+  \draw[aux] (85,284) -- (945,284);
+  % curve y = 2 + 1/(x-1), 1 unit = 78 px (x), 78.5 px (y)
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=-3.5:0.765, variable=\t]
+    ({455+78*\t},{441-78.5*(2+1/(\t-1))});
+  \draw[<->, line width=0.9pt] plot[smooth, samples=90, domain=1.4:4.3, variable=\t]
+    ({455+78*\t},{441-78.5*(2+1/(\t-1))});
+  % points
+  \fill (455,362.5) circle (2.6);
+  \fill (494,441) circle (2.6);
+  \fill (611,205.5) circle (2.6);
+  % labels
+  \node[anchor=south east] at (450,286) {$2$};
+  \node[anchor=east] at (449,375) {$1$};
+  \node[anchor=north east] at (488,446) {$\dfrac{1}{2}$};
+  \node[anchor=north west] at (538,446) {$1$};
+  \node[anchor=south west] at (622,200) {$(2,3)$};
+\end{tikzpicture}
+\end{document}

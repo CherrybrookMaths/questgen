@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \k in {1,...,25} {\pgfmathtruncatemacro\m{mod(\k,6)}\ifnum\m=0\else\draw[black!10,line width=0.4pt] ({193+23.75*\k},10)--({193+23.75*\k},820);\fi}
+\foreach \k in {-22,...,22} {\pgfmathtruncatemacro\m{mod(abs(\k),5)}\ifnum\m=0\else\draw[black!10,line width=0.4pt] (193,{410+18*\k})--(790,{410+18*\k});\fi}
+\foreach \k in {1,2,3,4} \draw[black!30,line width=0.5pt] ({193+142.5*\k},10)--({193+142.5*\k},820);
+\foreach \k in {-4,...,-1,1,2,3,4} \draw[black!30,line width=0.5pt] (193,{410-90*\k})--(790,{410-90*\k});
+\draw (193,10)--(193,820);
+\draw (193,410)--(790,410);
+\draw[line width=0.9pt,smooth,samples=90,domain=0:2*pi] plot ({193+90.72*\x},{410-90*sin(\x r)});
+\foreach \k in {-4,...,4} \node[font=\small,anchor=east] at (180,{410-90*\k}) {$\k$};
+\node[font=\small] at (329,440) {\halo{$\dfrac{\pi}{2}$}};
+\node[font=\small] at (478,438) {\halo{$\pi$}};
+\node[font=\small] at (614,440) {\halo{$\dfrac{3\pi}{2}$}};
+\node[font=\small] at (763,438) {\halo{$2\pi$}};
+\end{tikzpicture}
+\end{document}

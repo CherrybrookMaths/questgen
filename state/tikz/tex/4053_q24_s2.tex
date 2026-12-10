@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[aux] (230,65)--(230,755);
+\draw[->] (55,400)--(1065,400);
+\draw[->] (520,712)--(520,38);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-2.535:5.22] plot ({520+96.7*\x},{400-170*(1-ln(\x+3))});
+\node[pt] at (492.8,400) {};
+\node[pt] at (520,416.8) {};
+\node[anchor=east] at (508,45) {$y$};
+\node at (1070,432) {$x$};
+\node at (195,425) {$-3$};
+\node at (452,425) {$e-3$};
+\node[anchor=west] at (562,418) {$1-\ln 3$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (235,285); x: 38.75 px/unit, y: 35 px/unit
+  \draw[<->] (45,285) -- (420,285);
+  \draw[<->] (235,405) -- (235,45);
+  \node at (434,285) {$x$};
+  \node at (235,20) {$y$};
+  \node at (25,18) {(D)};
+  \foreach \px in {80,157,312,390} \draw (\px,278) -- (\px,292);
+  \foreach \py in {75,145,215,355} \draw (228,\py) -- (242,\py);
+  \node at (78,318) {$-4$};
+  \node at (155,318) {$-2$};
+  \node at (312,318) {$2$};
+  \node at (390,318) {$4$};
+  \foreach \py/\l in {75/6,145/4,215/2} \node[anchor=east] at (222,\py) {$\l$};
+  \node[anchor=east] at (222,355) {$-2$};
+  \draw[line width=0.9pt, <->] (78,72) -- (235,215) -- (392,72);
+\end{tikzpicture}
+\end{document}

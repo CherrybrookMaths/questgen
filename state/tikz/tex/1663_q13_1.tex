@@ -1,0 +1,13 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\draw[<->] (28,72)--(285,72);
+\draw[<->] (98,260)--(98,16);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-0.85:4.85] plot ({98+31*\x},{72-25.7*(\x*\x-4*\x-2)});
+\node[pt] (A) at ({98+31*(2-sqrt(6))},72) {};
+\node[pt] at (160,226.2) {};
+\node[anchor=north east,inner sep=1pt] at (80,76) {$A$};
+\node[anchor=north,inner sep=1pt] at (160,232) {$V$};
+\end{tikzpicture}
+\end{document}

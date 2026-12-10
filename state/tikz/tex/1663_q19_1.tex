@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (X) at (30,25); \coordinate (Y) at (30,160);
+  \coordinate (A) at (335,193); \coordinate (B) at (412,83);
+  \draw (X) -- (Y) -- (A) -- (B) -- (X) -- (A);
+  \draw (Y) -- (B);
+  % right angles
+  \draw ($(Y)!14pt!(X)$) -- ($(Y)!14pt!(X)+(Y)!14pt!(B)-(Y)$) -- ($(Y)!14pt!(B)$);
+  \draw ($(A)!8pt!(Y)$) -- ($(A)!8pt!(Y)+(A)!8pt!(B)-(A)$) -- ($(A)!8pt!(B)$);
+  \pic[draw, angle radius=1.2cm] {angle=X--B--Y};
+  \pic[draw, angle radius=1.2cm] {angle=X--A--Y};
+  \node at (333,86) {$12^\circ$};
+  \node at (262,177) {$16^\circ$};
+  \node[left] at (28,93) {$h$};
+  \node[above left, inner sep=1pt] at (X) {$X$};
+  \node[left] at (27,162) {$Y$};
+  \node[below, inner sep=3pt] at (338,195) {$A$};
+  \node[right, inner sep=3pt] at (B) {$B$};
+  \node[right, inner sep=4pt] at ($(A)!0.5!(B)+(4,0)$) {$1600\,m$};
+\end{tikzpicture}
+\end{document}

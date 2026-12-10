@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\def\fpath{(-4.92,10.1) .. controls (-4.613,5.53) and (-4.307,2.27) .. (-4,0) .. controls (-3.5,-3.7) and (-3,-5) .. (-2.5,-5) .. controls (-1.667,-5) and (-0.833,-2.29) .. (0,0) .. controls (0.833,2.29) and (1.667,4) .. (2.5,4) .. controls (3.667,4) and (4.833,0) .. (6,0) .. controls (6.767,0) and (7.533,1.81) .. (8.3,10.4)}
+\begin{document}
+\begin{tikzpicture}[x=0.5cm,y=0.362cm]
+\draw[<->] (-10.6,0)--(10.8,0) node[right,inner sep=2pt]{$x$};
+\draw[<->] (0,-10.5)--(0,10.7);
+\node[anchor=south east,inner sep=2pt] at (-0.05,10.5) {$y$};
+\foreach \i in {-10,...,-1,1,2,...,10} \draw (\i,-0.17)--(\i,0.17);
+\foreach \i in {-10,-5,5,10} \node[anchor=north,inner sep=2pt] at (\i,-0.3) {$\i$};
+\draw[<->,line width=0.9pt] \fpath;
+\node[anchor=south] at (2.5,4.25) {$(2.5,\,4)$};
+\node[anchor=north] at (-2.5,-5.3) {$(-2.5,\,-5)$};
+\node[anchor=south west,inner sep=2pt] at (8.45,10.3) {$f(x)$};
+\end{tikzpicture}
+\end{document}

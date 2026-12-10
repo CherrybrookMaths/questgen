@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  % origin (162,266); x: 38 px/unit, y: 31.5 px/unit
+  \draw[<->] (55,266) -- (455,266);
+  \draw[<->] (162,355) -- (162,50);
+  \node at (472,266) {$x$};
+  \node at (162,24) {$y$};
+  \node at (38,50) {(A)};
+  \foreach \px in {86,238,314,390} \draw (\px,259) -- (\px,273);
+  \foreach \py in {77,140,203,329} \draw (155,\py) -- (169,\py);
+  \foreach \px/\l in {238/2,314/4,390/6} \node at (\px,300) {$\l$};
+  \node at (80,300) {$-2$};
+  \foreach \py/\l in {77/6,140/4,203/2} \node[anchor=east] at (150,\py) {$\l$};
+  \node[anchor=east] at (150,329) {$-2$};
+  \draw[line width=0.9pt, <->] (55,116) -- (238,266) -- (430,108);
+\end{tikzpicture}
+\end{document}

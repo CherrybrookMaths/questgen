@@ -1,0 +1,19 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\def\ox{339}\def\oy{308.5}\def\sx{46.9}\def\sy{41.4}
+\draw[<->] (35,\oy) -- (632,\oy);
+\draw[<->] (\ox,573) -- (\ox,45);
+\node[anchor=west,inner sep=2pt,font=\large] at (632,\oy) {$x$};
+\node[anchor=south,inner sep=1pt,font=\large] at (\ox,45) {$y$};
+\foreach \i in {-6,...,-1,1,2,...,6}{
+  \draw (\ox+\sx*\i,\oy-5) -- (\ox+\sx*\i,\oy+5);
+  \node[anchor=north,font=\footnotesize,inner sep=1pt] at (\ox+\sx*\i,\oy+12) {$\i$};
+  \draw (\ox-5,\oy-\sy*\i) -- (\ox+5,\oy-\sy*\i);
+  \node[anchor=east,font=\footnotesize,inner sep=1pt] at (\ox-8,\oy-\sy*\i) {$\i$};
+}
+\node[anchor=north east,font=\footnotesize,inner sep=1pt] at (\ox-4,\oy+12) {$0$};
+\draw[line width=0.9pt] (\ox-3*\sx,\oy-7*\sy) -- (\ox+4*\sx,\oy) -- (\ox+10.8*\sx,\oy-6.8*\sy);
+\end{tikzpicture}
+\end{document}

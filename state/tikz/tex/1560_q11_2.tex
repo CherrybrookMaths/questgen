@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (0,235) -- (378,235);
+  \draw[->] (110,395) -- (110,5);
+  \draw[line width=0.9pt,<->] plot[domain=60:320,samples=90,smooth] (\x,{65+0.017*(\x-190)^2});
+  \node[font=\small] at (93,161) {$3$};
+  \node[font=\small] at (191,40) {$(2,7)$};
+\end{tikzpicture}
+\end{document}

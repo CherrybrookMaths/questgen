@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (0,212) -- (352,212);
+  \draw[->] (260,365) -- (260,0);
+  \draw[line width=0.9pt,<->] plot[domain=-6.667:0.667,samples=90,smooth] ({260+33*\x},{212-19.33*((\x+3)^2-4)});
+  \node[font=\small] at (283,127) {$5$};
+  \node[font=\small] at (163,322) {$(-3,-4)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (20,279)--(557,279);
+\draw[->] (290,503)--(290,45);
+\node[font=\small] at (561,297) {$x$};
+\node[font=\small, anchor=south] at (290,43) {$y$};
+\foreach \p in {110,469} \draw (\p,275)--(\p,283);
+\foreach \q in {186,372,465} \draw (286,\q)--(294,\q);
+\node[font=\small, anchor=north east] at (106,285) {$-2$};
+\node[font=\small, anchor=north] at (469,285) {$2$};
+\node[font=\small, anchor=west] at (298,186) {$5$};
+\node[font=\small, anchor=west] at (298,372) {$-5$};
+\node[font=\small, anchor=west] at (298,465) {$-10$};
+\draw[line width=0.9pt, domain=-2.285:2.91, samples=90, smooth, variable=\t] plot ({290+89.75*\t},{279-18.6*\t*(\t+2)*(\t-2)*(\t-2)});
+\end{tikzpicture}
+\end{document}

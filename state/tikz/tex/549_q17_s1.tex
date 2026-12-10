@@ -1,0 +1,30 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (H) at (118,165);
+  \coordinate (A) at (413,363);
+  \coordinate (B) at (248,495);
+  \draw (H)--(A)--(B)--cycle;
+  \draw[->] (H)--(118,30);
+  \draw[->] (A)--(413,228);
+  \node at (52,35) {North};
+  \node at (482,237) {North};
+  \node at (370,22) {Not to scale};
+  \node at (90,167) {$H$};
+  \node at (452,352) {$A$};
+  \node at (232,510) {$B$};
+  % bearing 100 at H
+  \draw[->] ($(H)+(90:0.44cm)$) arc[start angle=90,end angle=-33.9,radius=0.44cm];
+  \node at (175,134) {$100^\circ$};
+  % alpha at A
+  \draw ($(A)+(90:0.40cm)$) arc[start angle=90,end angle=146.1,radius=0.40cm];
+  \node at (388,318) {$\alpha$};
+  % bearing 185 at A (reflex)
+  \draw[->] ($(A)+(90:0.26cm)$) arc[start angle=90,end angle=-141.3,radius=0.26cm];
+  \node at (452,412) {$185^\circ$};
+  % lengths
+  \node[rotate=-33.9] at (276,248) {20 km};
+  \node[rotate=38.7] at (343,444) {10 km};
+\end{tikzpicture}
+\end{document}

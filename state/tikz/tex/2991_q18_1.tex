@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (P) at (245,48); \coordinate (Q) at (243,282); \coordinate (A) at (555,282); \coordinate (B) at (45,397);
+% tower lattice
+\begin{scope}[black!45]
+\coordinate (L) at (207,300); \coordinate (R) at (298,282);
+\draw (P)--(L); \draw (P)--(R);
+\foreach \a/\b in {0.25/0.37,0.37/0.5,0.5/0.62,0.62/0.75,0.75/0.87} {}
+\draw ($(P)!0.25!(L)$)--($(P)!0.25!(R)$)--($(P)!0.42!(L)$)--($(P)!0.58!(R)$)--($(P)!0.58!(L)$)--($(P)!0.58!(R)$);
+\draw ($(P)!0.58!(R)$)--($(P)!0.75!(L)$)--($(P)!0.82!(R)$);
+\draw ($(P)!0.42!(L)$)--($(P)!0.42!(R)$);
+\end{scope}
+\draw (P)--(Q)--(A)--cycle;
+\draw (P)--(B)--(Q);
+\draw (B)--(A);
+\draw (243,262)--(265,262)--(265,282);
+\draw (243,262)--(225.7,272)--(225.7,292);
+\draw ($(A)+(180:123)$) arc[start angle=180,end angle=217.1,radius=123];
+\draw ($(B)+(-60.2:105)$) arc[start angle=-60.2,end angle=-30.1,radius=105];
+\node at (465,256) {$12^\circ$};
+\node at (102,345) {$11^\circ$};
+\node at (290,165) {$h$};
+\node at (243,22) {$P$};
+\node at (243,308) {$Q$};
+\node at (574,285) {$A$};
+\node at (25,408) {$B$};
+\node at (395,362) {1000 metres};
+\node[align=center] at (502,82) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

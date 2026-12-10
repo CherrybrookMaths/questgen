@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\coordinate (A) at (37,467); \coordinate (B) at (459,467); \coordinate (O) at (831,467); \coordinate (T) at (831,45);
+\draw (A)--(O)--(T)--cycle; \draw (B)--(T);
+\draw (794,467)--(794,430)--(831,430);
+\draw[->] (459,467)++(-48.6:80) arc[start angle=-48.6,end angle=0,radius=80];
+\node at (561,421) {$74^\circ$};
+\node at (20,493) {$A$};
+\node at (459,500) {$B$};
+\node at (831,500) {$O$};
+\node at (845,20) {$T$};
+\node at (235,500) {$20$ m};
+\node[rotate=28,anchor=south,inner sep=3pt] at (405,262) {Cable $1$};
+\node[rotate=48.6,anchor=south,inner sep=3pt] at (583,300) {Cable $2$};
+\node[anchor=west,align=left] at (846,265) {Building\\$70$ m};
+\node[font=\bfseries,align=left,anchor=north west] at (14,62) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (286,320);
+  % shaded minor segment above chord (chord at half radius: half-angle 60 deg)
+  \fill[shade] (43.5,180) -- (528.5,180) arc[start angle=30, end angle=150, radius=280] -- cycle;
+  \draw (O) circle[radius=280];
+  \draw (43.5,180) -- (528.5,180);
+  \draw (286,40) -- (286,320);
+  \fill (O) circle[radius=3];
+  % right angle
+  \draw (286,180) -- (302,180) -- (302,196) -- (286,196);
+  % equal-length ticks
+  \foreach \yy in {110,250} { \draw (279,\yy-3) -- (293,\yy-3); \draw (279,\yy+3) -- (293,\yy+3); }
+  \node[anchor=west, font=\large] at (303,111) {3 cm};
+  \node[anchor=west, font=\large] at (303,251) {3 cm};
+  \node[font=\large] at (28,172) {$A$};
+  \node[font=\large] at (543,177) {$B$};
+  \node[font=\large] at (297,337) {$O$};
+  \node[anchor=north west, font=\bfseries, align=left, inner sep=0pt] at (434,6) {NOT\\TO SCALE};
+\end{tikzpicture}
+\end{document}

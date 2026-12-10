@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (5,207)--(385,207);
+  \draw[<->] (193,390)--(193,30);
+  \node[anchor=west] at (387,207) {$x$};
+  \node[anchor=south] at (193,26) {$y$};
+  \draw[aux] (125,22)--(125,388);
+  \draw[aux] (230,22)--(230,388);
+  \draw[->, line width=0.9pt, smooth, samples=100, domain=-188:-75.5] plot ({193+\x},{207-2030*\x/((\x+68)*(\x-37))});
+  \draw[<->, line width=0.9pt, smooth, samples=120, domain=-60.9:33.3] plot ({193+\x},{207-2030*\x/((\x+68)*(\x-37))});
+  \draw[<-, line width=0.9pt, smooth, samples=100, domain=41.3:190] plot ({193+\x},{207-2030*\x/((\x+68)*(\x-37))});
+\end{tikzpicture}
+\end{document}

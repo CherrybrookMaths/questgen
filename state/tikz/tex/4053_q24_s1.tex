@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[aux] (555,60)--(555,760);
+\draw[->] (295,387)--(1305,387);
+\draw[->] (762,697)--(762,22);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-2.35:5.33] plot ({762+69*\x},{387-150*(ln(\x+3)-1)});
+\node[pt] at (742.6,387) {};
+\node[pt] at (762,372.2) {};
+\node[anchor=east] at (752,28) {$y$};
+\node at (1300,412) {$x$};
+\node at (520,412) {$-3$};
+\node at (668,412) {$e-3$};
+\node[anchor=east] at (750,356) {$\ln 3-1$};
+\node[anchor=west] at (1145,212) {$y=\log_e(x+3)-1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \foreach \i in {-3,...,3} {
+    \draw[black!20, line width=0.4pt] ({418+129*\i},65)--({418+129*\i},701);
+    \draw[black!20, line width=0.4pt] (31,{383+106*\i})--(805,{383+106*\i});
+  }
+  \draw[<->] (0,383)--(834,383);
+  \draw[<->] (418,725)--(418,40) node[above=1pt] {$y$};
+  \draw[<->, line width=0.9pt] plot[domain=-1.574:2.40, samples=90, smooth] ({418+129*\x},{383-104*(\x*\x*\x-\x*\x-2*\x)});
+  \node[open pt] at (418,383) {};
+  \node at (240,415) {$-1$};
+  \node at (703,415) {$2$};
+\end{tikzpicture}
+\end{document}

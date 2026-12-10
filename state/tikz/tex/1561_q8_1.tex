@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (M) at (133,82); \coordinate (O) at (133,330);
+  \coordinate (B) at (552,262); \coordinate (A) at (350,515);
+  \draw (M) -- (O) -- (A) -- (B) -- cycle;
+  \draw (M) -- (A); \draw (O) -- (B);
+  \draw (133,308) -- (150,322) -- (150,344);
+  \draw (M) -- (B);
+  \pic[draw,angle radius=0.83cm]{angle=M--B--O};
+  \pic[draw,angle radius=0.85cm]{angle=M--A--O};
+  \draw[->] (190,420) .. controls (235,438) and (272,420) .. (296,442);
+  \node at (133,55) {$M$}; \node at (105,332) {$O$};
+  \node at (578,265) {$B$}; \node at (350,545) {$A$};
+  \node at (113,208) {$h$};
+  \node at (456,252) {$12^\circ$}; \node at (152,412) {$18^\circ$};
+  \node at (520,388) {$1500$ m};
+\end{tikzpicture}
+\end{document}

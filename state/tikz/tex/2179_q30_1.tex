@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+\coordinate (H) at (241,38);
+\coordinate (G) at (241,193);
+\coordinate (F) at (45,293);
+\coordinate (E) at (455,268);
+\draw (H)--(G)--(F);
+\draw (G)--(E);
+\draw[aux] (F)--(H)--(E)--cycle;
+\draw[line width=0.5pt] ($(G)+(0,-15)$) -- ($(G)+(0,-15)+(14.2,5.0)$) -- ($(G)+(14.2,5.0)$);
+\pic[draw,angle radius=1.75cm] {angle=G--F--H};
+\pic[draw,angle radius=1.68cm] {angle=H--E--G};
+\node at (255,18) {$H$};
+\node at (224,178) {$G$};
+\node at (22,300) {$F$};
+\node at (477,280) {$E$};
+\node at (113,233) {$28^\circ$};
+\node at (381,219) {$25^\circ$};
+\node[rotate=27] at (163,252) {520 m};
+\node at (240,300) {1.1 km};
+\node[align=center,font=\footnotesize] at (560,90) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

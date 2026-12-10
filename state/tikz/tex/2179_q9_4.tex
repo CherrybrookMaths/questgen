@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (7,225)--(547,225);
+\draw[->] (277,485)--(277,40);
+\node[font=\small] at (545,278) {$x$};
+\node[font=\small] at (270,16) {$y$};
+\draw[aux] (168,37)--(168,488);
+\draw[aux] (386,37)--(386,488);
+\draw[line width=0.9pt, domain=-230:-119.2, samples=90, smooth, variable=\t] plot ({277+\t},{225-37/((\t/109)*(\t/109)-1)});
+\draw[line width=0.9pt, domain=119.2:230, samples=90, smooth, variable=\t] plot ({277+\t},{225-37/((\t/109)*(\t/109)-1)});
+\draw[line width=0.9pt, domain=-101:101, samples=90, smooth, variable=\t] plot ({277+\t},{225-37/((\t/109)*(\t/109)-1)});
+\node[font=\small, anchor=west] at (406,50) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

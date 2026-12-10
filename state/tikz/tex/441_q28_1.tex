@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\begin{scope}[shift={(172,-505)},x=0.84201cm,y=0.60452cm]
+  \draw[->] (-2.59,0) -- (5.7,0);
+  \draw[->] (0,-3.0) -- (0,9.0);
+  \node[font=\Large] at (5.5,-0.75) {$t$};
+  \node[font=\Large] at (-0.55,8.6) {$Q$};
+  \draw (-0.12,7) -- (0,7); \draw (-0.12,1) -- (0,1); \draw (3,0) -- (3,-0.15);
+  \node[font=\large,left] at (-0.18,7) {$7$};
+  \node[font=\large,left] at (-0.18,1) {$1$};
+  \node[font=\large,below] at (3,-0.3) {$3$};
+  \draw[aux] (0,7) -- (3,7) -- (3,0);
+  \draw[line width=0.9pt,<->] plot[domain=-0.8:3.14,samples=90,smooth] (\x,{\x^3-3*\x^2+2*\x+1});
+\end{scope}
+\end{tikzpicture}
+\end{document}

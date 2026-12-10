@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (8,335) -- (922,335);
+  \draw[->] (472,440) -- (472,8);
+  \draw[aux] (8,225) -- (900,225);
+  \draw[line width=0.9pt] plot[domain=-20.6:19, samples=121, smooth] ({472+22.5*\x}, {335-36.67*(3+20*\x/(\x*\x+4))});
+  \node[font=\large] at (612,20) {$\max(2,8)$};
+  \node[font=\large] at (360,430) {$\min(-2,-2)$};
+  \node[font=\large] at (426,197) {$(0,3)$};
+  \node[font=\large] at (915,247) {$y=3$};
+  \node[font=\large] at (506,356) {$0$};
+  \node[font=\large] at (915,352) {$x$};
+  \node[font=\large] at (452,18) {$y$};
+\end{tikzpicture}
+\end{document}

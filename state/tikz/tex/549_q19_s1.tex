@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (14,368)--(975,368);
+  \draw[<->] (494,725)--(494,25);
+  \node at (995,368) {$x$};
+  \node at (494,5) {$y$};
+  \draw[aux,<->] (14,423)--(975,423);
+  \draw[aux] (14,313)--(975,313);
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-3.02:0.73] plot ({494+159*\x},{368-55*(3^(\x+1)-1)});
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-3.02:0.73] plot ({494+159*\x},{368+55*(3^(\x+1)-1)});
+  \node at (514,272) {$2$};
+  \node at (518,463) {$-2$};
+  \node at (330,402) {$-1$};
+  \node at (902,443) {$y=-1$};
+  \node at (902,293) {$y=1$};
+  \node[anchor=west] at (640,75) {$y=f(x)$};
+  \node[anchor=west] at (640,661) {$y=-f(x)$};
+\end{tikzpicture}
+\end{document}

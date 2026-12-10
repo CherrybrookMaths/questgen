@@ -1,0 +1,26 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (T) at (279,52);
+  \coordinate (O) at (279,240);
+  \coordinate (A) at (45,382);
+  \coordinate (B) at (420,382);
+  \draw (A) -- (B) -- (T) -- cycle;
+  \draw (T) -- (O) -- (A);
+  \draw (O) -- (B);
+  \draw[aux, ->] (O) -- (398,172);
+  \draw (107,382) -- (154,354) -- (92,354);
+  \draw (A) ++(31.25:137) arc[start angle=31.25, end angle=54.65, radius=137];
+  \draw (B) ++(113.1:125) arc[start angle=113.1, end angle=134.8, radius=125];
+  \node at (279,24) {$T$};
+  \node at (257,150) {$h$};
+  \node at (279,266) {$O$};
+  \node at (418,150) {$N$};
+  \node at (18,370) {$A$};
+  \node at (437,408) {$B$};
+  \node at (232,410) {$50\,\mathrm{m}$};
+  \node at (128,313) {$45^\circ$};
+  \node at (356,291) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

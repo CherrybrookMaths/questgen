@@ -1,0 +1,18 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+  \coordinate (A) at (355,-320); \coordinate (D) at (47,-320); \coordinate (C) at (787,-320);
+  \coordinate (B) at ($(A)+(60:308)$);
+  \fill[shade] (A) -- (B) arc[start angle=60, end angle=180, radius=308] -- cycle;
+  \draw (A) -- (B) arc[start angle=60, end angle=180, radius=308] -- (C) -- (B);
+  \foreach \p in {A,B,C,D} \fill (\p) circle (1.6pt);
+  \node[font=\large] at (524,-28) {$B$};
+  \node[font=\large] at (814,-325) {$C$};
+  \node[font=\large] at (20,-338) {$D$};
+  \node[font=\large] at (348,-352) {$A$};
+  \node[font=\large] at (467,-210) {5 cm};
+  \node[font=\large] at (668,-130) {7 cm};
+  \node[font=\large] at (565,-348) {8 cm};
+\end{tikzpicture}
+\end{document}

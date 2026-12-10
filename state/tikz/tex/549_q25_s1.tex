@@ -1,0 +1,15 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (40,330)--(680,330);
+  \draw[<->] (250,480)--(250,40);
+  \node at (700,330) {$x$};
+  \node at (250,20) {$y$};
+  \draw[line width=0.9pt,<->,smooth,samples=90,domain=-0.55:2.35] plot ({250+140*\x},{330-55*((\x-1)^3+2)});
+  \fill (390,220) circle[radius=1.6pt];
+  \node at (345,196) {$(1,2)$};
+  \node at (237,262) {$1$};
+  \node at (172,310) {$1-\sqrt[3]{2}$};
+\end{tikzpicture}
+\end{document}

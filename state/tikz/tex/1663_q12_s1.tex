@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\footnotesize]
+\draw (15,125)--(245,125);
+\draw (128,18)--(128,220);
+\draw[aux,<->] (18,90)--(290,90);
+\node[right] at (290,90) {$y=2$};
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-1.75:1.15] plot ({128+35*\x},{125-17.5*(2-2*exp(\x))});
+\end{tikzpicture}
+\end{document}

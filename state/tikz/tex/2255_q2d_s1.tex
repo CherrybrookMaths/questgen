@@ -1,0 +1,32 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\small]
+  \draw[->] (10,157)--(410,157);
+  \draw[->] (127,300)--(127,18);
+  \draw (127,157) circle[radius=98];
+  \draw (261,157) circle[radius=98];
+  % solution construction
+  \draw[aux] (127,157)--(194,85.5)--(261,157);
+  \draw[aux] (194,85.5)--(194,157);
+  \draw (185,157)--(185,148)--(194,148);
+  \node at (150,111) {$5$};
+  \node at (238,111) {$5$};
+  % dimension marks 3, 3
+  \draw (127,200)--(152,200) (169,200)--(194,200) (194,200)--(219,200) (236,200)--(261,200);
+  \draw (194,193)--(194,207) (261,193)--(261,207);
+  \node at (160.5,200) {$3$};
+  \node at (227.5,200) {$3$};
+  \node[pt] at (194,85.5) {};
+  \node[pt] at (194,228.5) {};
+  \node[pt] at (261,157) {};
+  \node at (194,46) {$(3,\,4)$};
+  \node at (194,268) {$(3,\,-4)$};
+  \node[anchor=east] at (122,28) {$y$};
+  \node at (402,183) {$x$};
+  \node[anchor=north east] at (124,160) {$O$};
+  \node[anchor=north] at (261,162) {$P$};
+  \node[anchor=north east] at (160,160) {$R$};
+  \node[anchor=south] at (210,155) {$S$};
+\end{tikzpicture}
+\end{document}

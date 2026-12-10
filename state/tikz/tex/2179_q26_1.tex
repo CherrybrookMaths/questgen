@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.5207cm,y=0.193cm,font=\small]
+\draw[<->] (-5.5,0)--(15.5,0) node[right] {$x$};
+\draw[<->] (0,-11)--(0,18.8) node[above] {$y$};
+\foreach \i in {-5,5,10,15} \draw (\i,0.3)--(\i,-0.3);
+\foreach \j in {-10,-5,5,10,15} \draw (-0.1,\j)--(0.1,\j);
+\foreach \i in {-5,5,10,15} \node[below] at (\i,-0.3) {$\i$};
+\foreach \j in {5,10,15} \node[left] at (-0.1,\j) {$\j$};
+\foreach \j in {-5,-10} \node[right] at (0.1,\j) {$\j$};
+\draw[line width=0.9pt] plot[smooth,samples=90,domain=-1.09:9.09] (\x,{8*\x-\x*\x});
+\draw[line width=0.9pt] (-2.5,-10)--(4.5,18);
+\node at (8.4,13.5) {$y=8x-x^2$};
+\node at (3.5,7.5) {$y=mx$};
+\end{tikzpicture}
+\end{document}

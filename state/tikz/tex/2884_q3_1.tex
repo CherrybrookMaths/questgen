@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \draw[->] (38,436) -- (38,22);
+  \draw[->] (38,436) -- (458,436);
+  \node at (14,34) {$y$};
+  \node at (466,452) {$x$};
+  \draw[line width=0.9pt] plot[smooth, tension=0.6] coordinates {(72,408) (70,370) (72,333) (105,295) (163,274) (205,272) (270,232) (340,178) (400,205) (473,244) (505,232) (530,210)};
+  \foreach \p in {(72,333),(163,274),(340,178),(473,244)} \fill \p circle (4.5);
+  \node at (81,352) {$A$};
+  \node at (171,296) {$B$};
+  \node at (349,198) {$C$};
+  \node at (482,265) {$D$};
+\end{tikzpicture}
+\end{document}

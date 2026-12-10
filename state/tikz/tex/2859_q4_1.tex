@@ -1,0 +1,11 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm,font=\scriptsize]
+  \draw[<->] (5,215) -- (565,215) node[right,inner sep=2pt]{$x$};
+  \draw[<->] (287,408) -- (287,20) node[above,inner sep=2pt]{$y$};
+  \draw[aux] (5,171) -- (565,171);
+  \draw[<->, line width=0.9pt, domain=5:508, samples=90, smooth, variable=\x] plot (\x, {171-3*exp(0.01773*(\x-287))});
+  \node[rotate=48] at (412,104) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

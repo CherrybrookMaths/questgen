@@ -1,0 +1,20 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \i in {-6,...,6} {
+  \draw[black!30,line width=0.4pt] (428+63*\i,84)--(428+63*\i,840);
+  \draw[black!30,line width=0.4pt] (50,462-63*\i)--(806,462-63*\i);
+}
+\draw[<->] (25,462)--(832,462);
+\draw[<->] (428,862)--(428,62);
+\foreach \i in {-6,...,-1,1,2,...,6} {
+  \draw (428+63*\i,455)--(428+63*\i,469);
+  \draw (421,462-63*\i)--(435,462-63*\i);
+  \node[anchor=north] at (428+63*\i,471) {$\i$};
+  \node[anchor=east] at (418,462-63*\i) {$\i$};
+}
+\node[anchor=west] at (834,462) {$x$};
+\node[anchor=south] at (428,60) {$y$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (T) at (240,42);
+  \coordinate (A) at (240,428);
+  \coordinate (B) at (97,605);
+  \coordinate (C) at (418,668);
+  \draw (T) -- (A);
+  \draw (T) -- (B);
+  \draw (T) -- (C);
+  \draw (A) -- (C);
+  \draw (15,589) -- (C);          % west-east line through B
+  \draw (44,671) -- (A);          % south-north line through B
+  \draw[aux,->] (A) -- (378,257.2);
+  % right angle at B
+  \draw (126.4,610.8) -- (139,595.2) -- (109.6,589.4);
+  % 45 deg at B, theta at C
+  \draw[->] (B) ++(-75.75:95) arc[start angle=-75.75,end angle=-51.06,radius=95];
+  \draw[->] (C) ++(-126.56:118) arc[start angle=-126.56,end angle=-105.87,radius=118];
+  \node at (150,503) {$45^\circ$};
+  \node at (382,600) {$\theta$};
+  \node at (241,20) {$T$};
+  \node at (392,245) {$N$};
+  \node at (222,420) {$A$};
+  \node at (97,637) {$B$};
+  \node at (434,690) {$C$};
+  \node at (270,268) {$20\ m$};
+  \node at (212,656) {$20\sqrt{2}\ m$};
+\end{tikzpicture}
+\end{document}

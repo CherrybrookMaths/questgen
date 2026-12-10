@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[->] (40,365)--(485,365);
+\draw[->] (139,462)--(139,50);
+\draw[line width=0.9pt,<->,smooth,samples=90,domain=-0.424:4.424] plot ({139+75.25*\x},{365-48*\x*(4-\x)});
+\node at (118,60) {$y$};
+\node at (318,72) {$y=f'(x)$};
+\node[anchor=north west] at (143,369) {0};
+\node at (420,392) {4};
+\node[anchor=west] at (490,365) {$x$};
+\end{tikzpicture}
+\end{document}

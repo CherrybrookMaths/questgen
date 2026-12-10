@@ -1,0 +1,16 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \def\ox{406}\def\oy{352}\def\ux{77.2}\def\uy{30.3}
+  \foreach \i in {-5,...,-1,1,2,...,5} \draw[black!25,line width=0.4pt] ({\ox+\ux*\i},{\oy-10*\uy}) -- ({\ox+\ux*\i},{\oy+5*\uy});
+  \foreach \j in {-5,...,-1,1,2,...,10} \draw[black!25,line width=0.4pt] ({\ox-5*\ux},{\oy-\uy*\j}) -- ({\ox+5*\ux},{\oy-\uy*\j});
+  \draw[<->] (18,\oy) -- (815,\oy) node[right]{$x$};
+  \draw[<->] (\ox,580) -- (\ox,20) node[above]{$y$};
+  \foreach \i in {-5,...,-1,1,2,...,5} \draw ({\ox+\ux*\i},{\oy-5}) -- ({\ox+\ux*\i},{\oy+5});
+  \foreach \j in {-5,...,-1,1,2,...,10} \draw ({\ox-5},{\oy-\uy*\j}) -- ({\ox+5},{\oy-\uy*\j});
+  \foreach \i in {-4,-2,2,4} \node[font=\scriptsize,anchor=north] at ({\ox+\ux*\i},{\oy+5}) {$\i$};
+  \foreach \j in {-4,-2,2,4,6,8,10} \node[font=\scriptsize,anchor=east] at ({\ox-6},{\oy-\uy*\j}) {$\j$};
+  \node[font=\scriptsize,anchor=north east] at ({\ox-4},{\oy+5}) {$0$};
+\end{tikzpicture}
+\end{document}

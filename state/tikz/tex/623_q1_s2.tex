@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \draw[<->] (0,277)--(607,277);
+  \draw[<->] (219,15)--(219,620);
+  \draw[line width=0.9pt,smooth,samples=90,domain=-1.55:1.5] plot ({355+100*\x},{277+142*\x*\x});
+  % gradient function: straight line, negative slope, x-intercept at the turning point
+  \draw[line width=0.9pt,<->] (95,17)--(605,527);
+  \fill (355,277) circle (2.4);
+  \node[font=\Large] at (199,32) {$y$};
+  \node[font=\Large] at (603,299) {$x$};
+\end{tikzpicture}
+\end{document}

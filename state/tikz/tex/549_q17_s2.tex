@@ -1,0 +1,25 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}
+\coordinate (H) at (0,0);
+\coordinate (A) at (-10:7);
+\coordinate (B) at ($(A)+(-95:3.5)$);
+\draw[->] (H) -- ++(0,2) node[above]{$N$};
+\draw[->] (A) -- ++(0,1.9) node[above]{$N$};
+\draw (H) -- (A) -- (B) -- cycle;
+\draw ($(H)+(90:0.8)$) arc[start angle=90,end angle=-10,radius=0.8];
+\node at ($(H)+(40:1.2)$) {$100^\circ$};
+\draw ($(A)+(90:0.7)$) arc[start angle=90,end angle=170,radius=0.7];
+\node at ($(A)+(130:1.05)$) {$\alpha$};
+\draw ($(A)+(170:0.55)$) arc[start angle=170,end angle=265,radius=0.55];
+\node at ($(A)+(217:0.98)$) {$95^\circ$};
+\draw ($(A)+(90:0.8)$) arc[start angle=90,end angle=-95,radius=0.8];
+\node[anchor=west] at ($(A)+(0:0.92)$) {$185^\circ$};
+\node[anchor=south] at ($(H)!0.5!(A)+(0,0.2)$) {$20$ km};
+\node[anchor=west] at ($(A)!0.5!(B)+(0.16,0)$) {$10$ km};
+\node[anchor=east] at (-0.1,0) {$H$};
+\node at ($(A)+(40:0.4)$) {$A$};
+\node[anchor=north] at ($(B)+(0,-0.08)$) {$B$};
+\end{tikzpicture}
+\end{document}

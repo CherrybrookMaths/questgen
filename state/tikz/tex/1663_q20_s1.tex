@@ -1,0 +1,14 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (T) at (50,20); \coordinate (C) at (50,125); \coordinate (K) at (175,125);
+  \draw (T) -- (C) -- (K) -- cycle;
+  \draw (50,115) -- (60,115) -- (60,125);
+  \pic[draw, angle radius=0.5cm] {angle=T--K--C};
+  \node at (147,114) {$k$};
+  \node[left, inner sep=4pt] at (50,72) {$5$};
+  \path (T) -- (K) node[midway, above right, inner sep=2pt] {$6$};
+  \node[below, inner sep=4pt] at (112,125) {$\sqrt{6^2-5^2}=\sqrt{11}$};
+\end{tikzpicture}
+\end{document}

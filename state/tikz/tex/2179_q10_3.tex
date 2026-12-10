@@ -1,0 +1,10 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\draw[<->] (10,232)--(548,232);
+\draw[<->] (280,452)--(280,8);
+\draw[line width=0.9pt, domain=163.6:449, samples=90, smooth, variable=\t] plot ({\t},{232-206*((\t-190)/100)*((\t-325)/100)*((\t-415)/100)});
+\node[font=\small] at (120,133) {$y=g'(x)$};
+\end{tikzpicture}
+\end{document}

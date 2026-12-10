@@ -1,0 +1,17 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % f(x) = -2x^3-5x^2+4x+3 ; 88 px per x unit, 6.8 px per y unit, origin (466,398)
+  \draw[<->] (8,398)--(928,398);
+  \draw[<->] (466,760)--(466,25);
+  \node[anchor=west] at (930,398) {$x$};
+  \node[anchor=south] at (466,22) {$y$};
+  \draw[<->, line width=0.9pt, smooth, samples=120, domain=-4.31:2.55] plot ({466+88*\x},{398-6.8*(-2*\x*\x*\x-5*\x*\x+4*\x+3)});
+  \node[pt] at (290,459.2) {};
+  \node[pt] at (495.33,372.81) {};
+  \node[anchor=north] at (300,474) {$(-2,-9)$};
+  \node[anchor=south] at (530,362) {$\left(\dfrac{1}{3},\dfrac{100}{27}\right)$};
+  \node[anchor=north west, align=left, font=\bfseries] at (695,78) {NOT TO\\SCALE};
+\end{tikzpicture}
+\end{document}

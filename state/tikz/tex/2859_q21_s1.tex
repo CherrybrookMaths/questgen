@@ -1,0 +1,29 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  % light grid (minor every 0.1 / 1, major every 0.5 / 5)
+  \foreach \i in {-20,...,30}{\draw[black!8,line width=0.4pt] (453+20.07*\i,15) -- (453+20.07*\i,579);}
+  \foreach \j in {-20,...,10}{\draw[black!8,line width=0.4pt] (51.6,203-18.8*\j) -- (1055.1,203-18.8*\j);}
+  \foreach \i in {-4,...,6}{\draw[black!25,line width=0.4pt] (453+100.35*\i,15) -- (453+100.35*\i,579);}
+  \foreach \j in {-4,...,2}{\draw[black!25,line width=0.4pt] (51.6,203-94*\j) -- (1055.1,203-94*\j);}
+  % axes
+  \draw (51.6,203) -- (1055.1,203);
+  \draw (453,15) -- (453,579);
+  % tick labels
+  \foreach \v/\t in {-2/-2,-1.5/-1.5,-1/-1,-0.5/-0.5,0.5/0.5,1/1,1.5/1.5,2/2,2.5/2.5,3/3}{\node[font=\scriptsize,anchor=north] at (453+200.7*\v,207) {$\t$};}
+  \foreach \v in {-20,-15,-10,-5,5,10}{\node[font=\scriptsize,anchor=east] at (450,203-18.8*\v) {$\v$};}
+  % curve
+  \draw[line width=0.9pt] plot[domain=-2:3,samples=90,smooth] ({453+200.7*\x},{203-18.8*(2*\x*\x*\x-3*\x*\x-12*\x+2)});
+  % marked points
+  \foreach \p in {(51.6,240.6),(252.3,33.8),(453,165.4),(553.35,287.6),(854.4,541.4),(1055.1,334.6)}{\fill \p circle (4.5);}
+  \node at (85,282) {$(-2,-2)$};
+  \node at (252,76) {$(-1,9)$};
+  \node[anchor=south west] at (264,24) {max};
+  \node[anchor=south west] at (461,160) {$2$};
+  \node[anchor=south west] at (566,282) {$\left(\dfrac{1}{2},-4.5\right)$};
+  \node[anchor=north east] at (543,296) {POI};
+  \node[anchor=north] at (880,553) {$(2,-18)$ min};
+  \node[anchor=west] at (1066,334.6) {$(3,-7)$};
+\end{tikzpicture}
+\end{document}

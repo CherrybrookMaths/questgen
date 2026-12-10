@@ -1,0 +1,27 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm,y=0.0127cm]
+\coordinate (A) at (52,-101); \coordinate (B) at (466,-101); \coordinate (C) at (466,-515); \coordinate (D) at (52,-515);
+\coordinate (P) at (368,-197);
+\fill[fill=black!18] (A)--(B)--(P)--cycle;
+\fill[fill=black!8] (P)--(B)--(C)--cycle;
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(P)--(B) (P)--(C);
+\node at (30,-101) {$A$};
+\node at (488,-101) {$B$};
+\node at (488,-518) {$C$};
+\node at (30,-518) {$D$};
+\node at (351,-217) {$P$};
+\node at (258,-84) {$x$};
+\node at (484,-310) {$x$};
+\node at (398,-141) {$2$};
+\node at (444,-144) {$\alpha$};
+\node at (190,-186) {$2\sqrt{5}$};
+\node at (390,-347) {$6$};
+\node[align=center] at (683,-280) {NOT\\TO\\SCALE};
+\node[anchor=west] at (525,-32) {$\angle ABC=90^\circ$};
+\node[anchor=west] at (540,-88) {$\therefore\ \angle ABP=90^\circ-\alpha$};
+\draw[->] (520,-36) to[out=180,in=80] (446,-122);
+\end{tikzpicture}
+\end{document}
