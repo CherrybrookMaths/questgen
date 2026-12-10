@@ -2170,3 +2170,56 @@ for _d, _s, _t in _B27:
 db.execute("update documents set year=2024 where id in (440, 441, 623, 1560, 1561) and year is null")
 db.execute("delete from question_keys where document_id in (%s) and (key like '%%-INTERNALEXAM-%%' or key like '%%-UNKNOWN-%%')" % ','.join(str(d) for d, _, _ in _B27))
 db.commit(); print('done b27 naming')
+# C44 (b27, 10 Dec, found by the API verifier and re-checked by hand): working lines and answers that do not follow from the question
+_c44_12988 = ("Noumea is the origin; Sydney is $694$ M south and $761$ M west, so the flight heads south-west.\n\n"
+    "By Pythagoras' theorem:\n$$\\begin{aligned}d&=\\sqrt{694^2+761^2}\\\\&\\approx1029.93\\\\&\\approx1030\\text{ M}\\end{aligned}$$\n"
+    "Let $\\alpha$ be the angle between due south and the flight path:\n$$\\tan\\alpha=\\dfrac{761}{694},\\quad\\alpha\\approx47.64^\\circ$$\n"
+    "The bearing is measured clockwise from north, so\n$$\\theta=180^\\circ+47.64^\\circ\\approx228^\\circ$$\n"
+    "$$\\therefore\\ \\text{distance }1030\\text{ M, bearing }228^\\circ\\text{T}$$\n"
+    "(The school's answer, $048^\\circ$T, is the bearing of Noumea from Sydney, the return flight.)")
+_c44_13208 = ("The question asks for the incorrect statement.\n\n"
+    "A: there is a closed dot at $(0,-1)$, so $x=0$ is in the domain; the domain is all real $x$. A is incorrect.\n\n"
+    "B: the line comes up from the open circle at $(0,-4)$ and the curve stays between $-1$ and $2$, so the range is $y>-4$. B is correct.\n\n"
+    "C: the line through $(0,-4)$ has gradient $-\\dfrac{3}{2}$, so at $x=-4$, $y=6-4=2$. C is correct.\n\n"
+    "D: the graph has no symmetry about the $y$-axis or the origin. D is correct.\n\n"
+    "The answer is A. (The school's guideline accepted A, B or C.)")
+C44 = [
+ (20174, [(r'$$\therefore\ x=2\sqrt{10} \text{ cm or } x=4 \text{ cm}$$',
+           r'If $x=4$, then $\cos\alpha=\dfrac{16-32}{16}=-1$, so $\alpha=180^\circ$ and $P$ lies on the line $BC$ outside the square ($PB+BC=2+4=6=PC$). So $x=4$ is rejected.' + '\n' + r'$$\therefore\ x=2\sqrt{10} \text{ cm}$$')],
+  [], r'the answer kept $x=4$, which puts $P$ on line $BC$ outside the square', None),
+ (20005, [('The $y$-values lie above the asymptote $y=-3$... the curve stays above $-3$ and reaches a maximum of $-1$, so the range is $(-3,-1]$.',
+           'The curve starts at the open point $(2,-3)$, rises to a maximum of $-1$, then falls towards the asymptote $y=-2.5$, so the range is $(-3,-1]$.')],
+  [], r'the range line called $y=-3$ the asymptote; the asymptote is $y=-2.5$ and $-3$ is the open end point', None),
+ (20025, [(r'\dfrac{5}{19}\times\dfrac{4}{18}+\dfrac{14}{19}\times\dfrac{5}{18}', r'\dfrac{5}{19}\times\dfrac{14}{18}+\dfrac{14}{19}\times\dfrac{5}{18}'),
+          (r'&= \dfrac{20}{342}+\dfrac{70}{342} \\ &= \dfrac{90}{342} \\ &= \dfrac{5}{19} \end{aligned}$$', r'&= \dfrac{70}{342}+\dfrac{70}{342} \\ &= \dfrac{140}{342} \\ &= \dfrac{70}{171} \end{aligned}$$'),
+          (r'$$\therefore\ P(\text{different colours}) = \dfrac{5}{19}$$', r'$$\therefore\ P(\text{different colours}) = \dfrac{70}{171}$$')],
+  [], r'$P(RG)$ used $\dfrac{4}{18}$ (red again) instead of $\dfrac{14}{18}$; the answer is $\dfrac{70}{171}$, as the school had', None),
+ (20121, [], [], 'only A is incorrect (closed dot at $x=0$); the school accepted A, B or C', lambda l, c: (_c44_13208, c)),
+ (19764, [(r'A &= \dfrac{1}{2}\times 27\times 24\times\sin50^\circ \\ &= 247.279\ldots', r'A &= \dfrac{1}{2}\times 26.915\ldots\times 24\times\sin50^\circ \\ &= 247.418\ldots')],
+  [], r'the working used the rounded $KM=27$ but wrote $247.279$; the unrounded $KM$ gives $247.4\approx247$ (with $27$ it is $248.2$)', None),
+ (19815, [(r'A&=\dfrac{1}{2}\times24\times27\times\sin50^\circ\\&\approx247', r'A&=\dfrac{1}{2}\times24\times26.915\ldots\times\sin50^\circ\\&=247.418\ldots\\&\approx247')],
+  [], r'the working used the rounded $KM=27$, which gives $248$; the unrounded $KM$ gives $247$', None),
+ (19778, [(r'EG &= \dfrac{276}{\tan25^\circ}', r'EG &= \dfrac{276.49\ldots}{\tan25^\circ}'),
+          (r'&= -0.95859\ldots \end{aligned}$$', r'&= -0.95335\ldots \end{aligned}$$'),
+          (r'\angle EGF=162.4759\ldots^\circ', r'\angle EGF=162.43\ldots^\circ'),
+          (r'If the rounded $HG$ is not used, $EG\approx592\text{ m}$', r'If the rounded $HG=276$ is used, $EG\approx592\text{ m}$')],
+  [], r'$592.93$ needs the unrounded $HG$; with $EG=593$, $\cos\angle EGF=-0.95335$, and the note on rounding had the two cases swapped', None),
+ (19856, [], [], r'the bearing was $048^\circ$T, the return direction; Sydney is south-west of Noumea, so the bearing is $228^\circ$T', lambda l, c: (_c44_12988, c)),
+ (20286, [('(with $D$ due north of $A$ level with $B$)', '(with $D$ due east of $A$ and due south of $B$)'),
+          ('Find the angle at $A$ from the north-south line.', 'Find the angle at $A$ above the east line.'),
+          ('so $CB=68.1$ km.', 'so $CB=68.36$ km.'), ('so $CA=95.8$ km.', 'so $CA=95.79$ km.'),
+          (r'&= 68.1+95.8+91.181 \\ &= 255.081\ldots', r'&= 68.36+95.79+91.18 \\ &= 255.33\ldots')],
+  [], r'$CB$ is $68.36$, not $68.1$ (total $255.33$), and $D$ is due east of $A$, not north', None),
+ (20373, [(r'$$k=\dfrac{4}{4\times8}=\dfrac{1}{8}$$', r'$$k=\dfrac{4}{4\times8}=\dfrac{1}{8}$$' + '\n' + r'(If $k=0$ the equation is linear, $2x+8=0$, with the single root $x=-4$; the question intends a quadratic, so $k=\dfrac{1}{8}$.)')],
+  [], r'$k=0$ also gives one root (a linear equation); noted', None),
+]
+for sid, lat, crit, note, extra in C44:
+    if db.execute("select 1 from solutions where id=? and meta_json like '%\"corrected\"%'", (sid,)).fetchone(): continue
+    apply(sid, lat, crit, note, extra)
+    m = json.loads(db.execute('select meta_json from solutions where id=?', (sid,)).fetchone()[0])
+    if 'corrected' not in m: continue
+    m['overwritten_from_source'] = m['corrected']
+    db.execute('update solutions set meta_json=? where id=?', (json.dumps(m, ensure_ascii=False), sid))
+# Barker AT1 (doc 1665) Q5, question 13208: keyed A, B and C (the guideline accepted all three); only A is incorrect
+db.execute("update mcq_options set is_correct=(label='A') where question_id=13208")
+db.commit(); print('done C44 (b27)')
