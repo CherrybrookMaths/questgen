@@ -2153,3 +2153,20 @@ for _d, _s, _t in _B26:
     db.execute("update documents set school_formal=?, task_code=? where id=? and school_formal is null", (_s, _t, _d))
 db.execute("delete from question_keys where document_id in (%s) and (key like '%%-INTERNALEXAM-%%' or key like '%%-UNKNOWN-%%')" % ','.join(str(d) for d, _, _ in _B26))
 db.commit(); print('done b26 naming')
+# b27 naming (Year 11 Advanced batches 4-6, 10 Dec): as b26, school from folder/file name/cover (official NSW list spelling), task from the
+# file name or cover. Oakhill (440, 441), CTHS (623) and William Clarke (1560, 1561) came in with no year: 2024 from the file name.
+# Barker 1663 is "2024 Year 11 Preliminary Examination" (10 Sep 2024) with no task number on the cover: AT3 (Barker's AT1 is March, AT2 May).
+_B27 = (
+        (2179, 'Kambala', 'AT3'), (2191, 'Killara High School', 'AT3'), (2255, 'Knox Grammar School', 'AT1'),
+        (2859, 'Moriah College', 'AT3'), (2884, 'Normanhurst Boys High School', 'AT2'), (2898, 'North Sydney Boys High School', 'AT3'),
+        (2991, "Pymble Ladies' College", 'AT2'), (3001, "Saint Ignatius' College", 'AT3'), (3055, 'St George Girls High School', 'AT3'),
+        (1663, 'Barker College', 'AT3'), (1664, 'Barker College', 'AT2'), (1665, 'Barker College', 'AT1'),
+        (440, 'Oakhill College', 'AT1'), (441, 'Oakhill College', 'AT3'), (623, 'Cherrybrook Technology High School', 'AT2'),
+        (1560, 'William Clarke College', 'AT1'), (1561, 'William Clarke College', 'AT2'),
+        (4052, 'Abbotsleigh', 'AT1'), (4053, 'Abbotsleigh', 'AT3'), (544, 'Baulkham Hills High School', 'AT1'), (549, 'Baulkham Hills High School', 'AT3'),
+        )
+for _d, _s, _t in _B27:
+    db.execute("update documents set school_formal=?, task_code=? where id=? and school_formal is null", (_s, _t, _d))
+db.execute("update documents set year=2024 where id in (440, 441, 623, 1560, 1561) and year is null")
+db.execute("delete from question_keys where document_id in (%s) and (key like '%%-INTERNALEXAM-%%' or key like '%%-UNKNOWN-%%')" % ','.join(str(d) for d, _, _ in _B27))
+db.commit(); print('done b27 naming')
