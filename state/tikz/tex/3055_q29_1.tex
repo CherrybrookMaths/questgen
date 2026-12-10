@@ -1,0 +1,21 @@
+\documentclass[border=4pt,12pt]{standalone}
+\input{../examstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+  \coordinate (O) at (103,257);
+  \coordinate (A) at (491,257);
+  \coordinate (C) at ($(O)+(-31.8:388)$);
+  \coordinate (B) at (345,257);
+  \fill[shade] (A) arc[start angle=0, end angle=-31.8, radius=388] -- cycle;
+  \draw (A) arc[start angle=0, end angle=-31.8, radius=388];
+  \draw (O) -- (A) -- (C) -- cycle;
+  \draw (B) -- (C);
+  % equal-length ticks
+  \draw (224,249) -- (224,265);
+  \draw ($(B)!0.5!(C)+(-7.3,-3.1)$) -- ($(B)!0.5!(C)+(7.3,3.1)$);
+  \node[anchor=north east] at ($(O)+(2,4)$) {$O$};
+  \node[anchor=north] at ($(B)+(0,5)$) {$B$};
+  \node[anchor=north] at ($(A)+(0,5)$) {$A$};
+  \node[anchor=south] at ($(C)+(4,4)$) {$C$};
+\end{tikzpicture}
+\end{document}
