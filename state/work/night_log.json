@@ -271,5 +271,23 @@
   },
   "notes": "No import running. Lock taken 22:12, released 22:31 'nothing published: prepublish blocked'. Restored questions_20261209-1250 (= v424); every flag script and delta b22-b25, s20, s21 already in. GitHub lacks the v424 publish commit (0b1f1a4, flag session 9 Dec 12:51: 'GitHub push refused'), so this checkout's site/data/assets.json and publish manifest were v423's: 3 asset ids 404'd; took the live data/assets.json and fetched the 40 live packs; 5 page-scan packs (1769,1976,2098,2149,3253) the live page dropped in v424 are still in the stale manifest and cannot be fetched or archived here. No requests. Rescan: ancestors query, 8 pages of 1000 (7,104 items): 6,056 PDFs, 0 new, 0 moved, 0 copies, 31 missing (same as before). image_lifecycle: 4 papers cleared (1696,3247,3248,3250), 18 crops and 31 overlays dropped (not published). Difficulty: 225 ratings already in the DB, unchanged. Lean: 0 CSS; reviewer found 3 items in 9 Dec tools diff (Next up note). Prepublish: page test 79/79 but 4 blockers (stale checkout: last publish from another session, 5 missing img packs, cmp/g0 differs, crop/g0 re-upload) -> not published. Full page test 304 passed, 1 failed (review: the Inbox summary lists 1763 and 1772). DB unchanged: no backup. Local site/ changes discarded.",
   "effort": "medium: routine steps, plus diagnosing the stale-checkout blockers; the reviews export (8,012 docs, 9 pages) went to a subagent to save context."
+ },
+ {
+  "night": "2026-12-10",
+  "started": "2026-12-10T22:11+11:00",
+  "finished": "2026-12-10T23:05+11:00",
+  "minutes": {
+   "setup_restore_fetch": 20,
+   "requests": 3,
+   "folder_rescan": 44,
+   "images": 2,
+   "difficulty": 3,
+   "lean": 3,
+   "prepublish_publish": 0,
+   "full_page_test": 14,
+   "backup_push": 3
+  },
+  "notes": "Import session (b27, v428 live at 18:17) left the publish lock held (push refused), stale since 20:51; taken over 22:12, released 23:02 'nothing to publish'. Its 13 b27 commits were only on claude/modest-maxwell-gjlqxu: fast-forwarded and pushed to main. Restore of questions_20261210-1817 stopped on delta b27: the committed delta predated the 21-paper re-key (527 question_keys rows, 1 op differed only in key/assigned_at); patched the delta to the live values (dry run on a fresh join: 0 inserted, 0 changed, 6424 already there) and committed. The 'publish v428' commit was missing (next publish would have been numbered v427 again): added a record commit with the manifest/asset index synced from the live page (21 new b27 scan packs fetched, 23 dropped packs removed from the manifest). Flags request flags_1796872158221: nothing open for Claude (2 drawings wait for Steve). Rescan (subagent, folder-by-folder walk, 582 folders): 6,056 PDFs, 0 new, 0 moved, 0 copies, 31 missing (same; 30 are old Abbotsleigh paths after a folder reorganisation). image_lifecycle 0 cleared. Difficulty 225, unchanged. Lean: 0 CSS, 6 review findings (note lean-20261210). Full page test 1st run 295/305: page built from an older checkout against the live data/version.json (page saw itself as stale); after build_page.py 305/305. DB data unchanged: no backup.",
+  "effort": "high: diagnosing the stale import hand-off (lock, branch, delta, missing publish commit) took most of the effort; reviews export, folder walk and lean review went to subagents. Next time use the ancestors query for the rescan (9 Dec: 8 pages) instead of the folder walk (44 min)."
  }
 ]
