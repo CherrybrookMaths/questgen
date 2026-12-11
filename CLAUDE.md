@@ -53,6 +53,9 @@ Last go-ahead (10 Dec): "Also can u do another 3 batches of Y11 Advanced" (b27: 
 - No machine paths in tools/: locations come from tools/paths.py (batch_check blocks a hard-coded one).
 - **Nothing stops to ask** (owner 16 Nov: "So can u stop asking me FOR PERMISSION? I GIVE ALL PERMISSION"): .claude/settings.json
   pre-approves every tool this project uses, so these rules are the only guard. Publish only the review page, only through the lanes.
+  Owner 11 Dec: "i'm happy for all of it to be just done without me can that be possible? Mostly its around git and drve" and
+  "can u put these rules in for me": settings.json also names git push/fetch/merge/commit/add, the Drive tools (never trash) and
+  scheduled-task tools one by one, because Auto mode does not honour the blanket "Bash" rule (tests/test_core.py PermissionRules).
 
 ## Where everything lives
 | What | Where |

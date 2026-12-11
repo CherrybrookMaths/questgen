@@ -174,5 +174,17 @@ class HouseStyle(unittest.TestCase):
         self.assertEqual(fracstyle.restyle(r'$e^{\frac{x}{2}}$'), r'$e^{\frac{x}{2}}$')
 
 
+class PermissionRules(unittest.TestCase):
+    # owner 11 Dec: "i'm happy for all of it to be just done without me can that be possible? Mostly its around git and drve"
+    def test_git_and_drive_named(self):
+        import json
+        allow = json.load(open(os.path.join(os.path.dirname(__file__), '..', '.claude', 'settings.json')))['permissions']['allow']
+        for rule in ('Bash(git push:*)', 'Bash(git -c push.negotiate=true push:*)', 'Bash(git fetch:*)', 'Bash(git merge:*)',
+                     'Bash(git commit:*)', 'mcp__Google_Drive__create_file', 'mcp__Google_Drive__update_file',
+                     'mcp__Google_Drive__search_files', 'mcp__claude-code-remote__delete_trigger'):
+            self.assertIn(rule, allow)
+        self.assertNotIn('mcp__Google_Drive__trash_file', allow)   # standing rule: never trash Drive files
+
+
 if __name__ == '__main__':
     unittest.main()
