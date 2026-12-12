@@ -307,5 +307,23 @@
   },
   "notes": "Clean night. Lock free, taken and released ('nothing to publish'). Restored questions_20261210-1817 (all deltas already applied). No requested runs. Rescan via the ancestors query (8 pages of up to 1000, 7104 items; all folders marked listed since the query is complete): 6056 PDFs, 0 new/moved/copies, 31 missing (same). image_lifecycle 0 cleared. Difficulty 225 unchanged (DB hash identical; bank files differed only in the build stamp, reverted). Lean 0 CSS, no page_src/tools commits since the 10 Dec run, so no review. Full page test 305/305 (--jobs 4, 465 s). DB unchanged: no backup.",
   "effort": "low: routine; the reviews export (8 pages) went to a subagent. The ancestors query keeps the rescan at ~4 min."
+ },
+ {
+  "night": "2026-12-12",
+  "started": "2026-12-12T22:12+11:00",
+  "finished": "2026-12-12T22:33+11:00",
+  "minutes": {
+   "setup_restore_fetch": 5,
+   "requests": 0,
+   "folder_rescan": 2,
+   "images": 1,
+   "difficulty": 2,
+   "lean": 1,
+   "prepublish_publish": 0,
+   "full_page_test": 13,
+   "backup_push": 1
+  },
+  "notes": "Clean night. Lock free, taken and released ('nothing to publish'). Restored questions_20261210-1817 (all deltas already applied; b27 0 changes). No requested runs. Rescan via the ancestors query (8 pages, 7104 items): 6056 PDFs, 0 new/moved/copies, 31 missing (same). image_lifecycle 0 cleared. Difficulty 225 ratings, DB hash unchanged. Lean 0 CSS; no page_src/tools commits since the 11 Dec run, so no review. Full page test: first run 8 failures because the page's build stamp (committed review.html) did not match the fetched live version.json (page saw itself stale); after build_page.py a --jobs 4 run hit 42 'Target crashed' browser failures; --jobs 2 then passed 305/305 in 291 s. Build stamp reverted. DB unchanged: no backup.",
+  "effort": "low-medium: routine; reviews/difficulty export went to a subagent. Lesson: run build_page.py BEFORE the full page test (stamp must match version.json), and fall back to --jobs 2 if --jobs 4 crashes."
  }
 ]
